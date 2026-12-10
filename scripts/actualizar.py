@@ -11,16 +11,33 @@ SOURCES={
  'Santander':('https://banco.santander.cl/beneficios','banco.santander.cl'),
  'Bci':('https://www.bci.cl/beneficios/beneficios-del-mes','www.bci.cl')}
 class HTML(HTMLParser):
- def __init__(self): super().__init__(convert_charrefs=True); self.links=[]; self.parts=[]; self.skip=0
+ def __init__(self): super().__init__(convert_charrefs=True); self.links=[]; self.parts=[]; self.skip=0; self.tables=[]; self.table=None; self.row=None; self.cell=None; self.anchor=None
  def handle_starttag(self,tag,attrs):
   if tag in ('script','style','noscript'): self.skip+=1
+  if tag=='table': self.table=[]
+  if tag=='tr' and self.table is not None: self.row=[]
+  if tag in ('td','th') and self.row is not None: self.cell={'text':[], 'links':[], 'alt':[], 'header':tag=='th'}
+  if tag=='img' and self.cell is not None: self.cell['alt'].append(dict(attrs).get('alt',''))
   if tag=='a':
    href=dict(attrs).get('href')
-   if href:self.links.append(href)
+   if href:
+    self.links.append(href)
+    if self.cell is not None:
+     self.anchor=[href,[]]; self.cell['links'].append(self.anchor)
  def handle_endtag(self,tag):
   if tag in ('script','style','noscript'):self.skip=max(0,self.skip-1)
+  if tag=='a': self.anchor=None
+  if tag in ('td','th') and self.cell is not None:
+   self.row.append(self.cell); self.cell=None; self.anchor=None
+  if tag=='tr' and self.row is not None:
+   self.table.append(self.row); self.row=None
+  if tag=='table' and self.table is not None:
+   self.tables.append(self.table); self.table=None
  def handle_data(self,data):
-  if not self.skip:self.parts.append(data)
+  if not self.skip:
+   self.parts.append(data)
+   if self.cell is not None: self.cell['text'].append(data)
+   if self.anchor is not None: self.anchor[1].append(data)
  def content(self):return ' '.join(' '.join(self.parts).split())
 def digest(text):return hashlib.sha256(text.encode()).hexdigest()
 def allowed(url,host):
@@ -49,15 +66,65 @@ def discover(bank,base,links):
   ok=(bank=='Santander' and '/beneficios/promociones/' in path) or (bank=='Bci' and '/beneficios/beneficios-bci/detalle/' in path) or (bank=='BancoEstado' and '/todosuma---bancoestado-personas/' in path and path.endswith('.html') and ('beneficios-bancoestado' in path or 'bieeeneficios-que-te-vienen-bien' in path or 'bieneeeneficios-que-te-vienen-bien' in path))
   if ok and u!=base:out.add(u)
  return sorted(out)
+
+def norm(value): return ' '.join(value.split())
+def celltext(cell): return norm(' '.join(cell['text']))
+def fold(value):
+ import unicodedata
+ return ''.join(c for c in unicodedata.normalize('NFD',value.lower()) if not unicodedata.combining(c))
+def bci_rows(page, day):
+ """Extract only explicit percentage rows; never infer missing eligibility or dates."""
+ import calendar
+ base,host=SOURCES['Bci']; today=dt.date.fromisoformat(day)
+ months='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+ # Require explicit month and year from the actual page, not from the clock alone.
+ match=re.search(r'hasta\s+el\s+(\d{1,2})\s+de\s+('+'|'.join(months)+r')\s+de\s+(20\d{2})',fold(page.content()))
+ if not match:return []
+ end=dt.date(int(match[3]),months.index(match[2])+1,int(match[1]))
+ if end<today:return []
+ out={}
+ for table in getattr(page,'tables',[]):
+  if not table:continue
+  header=[fold(celltext(c)) for c in table[0]]
+  if len(header)!=5 or not any(k in header[0] for k in ('restaurante','comercio')) or not all(k in h for k,h in zip(('descuento','dia','condicion','vigencia'),header[1:])):continue
+  restaurant='restaurante' in header[0]
+  for row in table[1:]:
+   if len(row)!=5:continue
+   first,discount,days,terms,valid=map(celltext,row)
+   m=re.fullmatch(r'(hasta\s+)?(\d{1,2})\s*%\s*(?:dcto\.?|descuento)?',fold(discount))
+   if not m or not 0<int(m[2])<=100 or not terms:continue
+   if not re.fullmatch(r'hasta\s+el\s+'+str(end.day)+r'\s+de\s+'+months[end.month-1]+r'(?:\s+de\s+'+str(end.year)+r')?',fold(valid)):continue
+   d=fold(days); nums=[i for i,n in enumerate(['domingo','lunes','martes','miercoles','jueves','viernes','sabado']) if re.search(r'\b'+n+r'(?:s)?\b',d)]
+   if 'todos los dias' in d:nums=list(range(7))
+   if not nums:continue
+   # Keep location and any additional text verbatim in conditions.
+   links=row[0]['links']; url=base; name=''
+   for href,txt in links:
+    u=urllib.parse.urljoin(base,href)
+    if allowed(u,host) and '/beneficios/beneficios-bci/detalle/' in urllib.parse.urlsplit(u).path:
+     url=u; name=re.split(r':\s*conoce el beneficio',norm(' '.join(txt)),flags=re.I)[0];break
+   if not name or fold(name)=='conoce el beneficio':
+    name=next((re.sub(r'^logo\s+','',a,flags=re.I) for a in row[0]['alt'] if a.lower().startswith('logo ')), '')
+   if not name:continue
+   if 'credito' not in fold(terms) and 'debito' not in fold(terms):continue
+   card='Crédito y débito' if 'credito' in fold(terms) and 'debito' in fold(terms) else ('Crédito' if 'credito' in fold(terms) else 'Débito')
+   record={'name':name,'bank':'Bci','category':'Gastronomía' if restaurant else 'Otros','discount':('Hasta ' if m[1] else '')+m[2]+'%','card':card,'start':end.replace(day=1).isoformat(),'end':end.isoformat(),'days':nums,'terms':norm(first+' — '+terms+' — '+days+'. Consulta las condiciones oficiales.'),'url':url,'checked':day}
+   key=digest(json.dumps({k:v for k,v in record.items() if k!='checked'},sort_keys=True,ensure_ascii=False));record['id']='bci-tabla-'+key[:20];record['row_hash']=key
+   out[key]=record
+ return list(out.values())
+
 def connect(path):
  db=sqlite3.connect(path);db.row_factory=sqlite3.Row
  db.executescript('''CREATE TABLE IF NOT EXISTS pages(url TEXT PRIMARY KEY,bank TEXT NOT NULL,hash TEXT,checked TEXT,error TEXT); CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY,day TEXT,report TEXT); CREATE TABLE IF NOT EXISTS offers(id TEXT PRIMARY KEY,url TEXT,record TEXT,review_hash TEXT);''');return db
 def write(path,obj):path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def sync(db,approved,day,fetcher=fetch,limit=12):
- report={'date':day,'sources':{},'pending':0,'published':0}; pending=[]; published=[]
+ report={'date':day,'sources':{},'pending':0,'published':0}; pending=[]; published=[]; table_rows=[]
+ row_approved={o.get('row_hash'):o for o in approved if o.get('row_hash')}; approved=[o for o in approved if not o.get('row_hash')]
  for bank,(base,host) in SOURCES.items():
   existing=[o['url'] for o in approved if o['bank']==bank]; links=[]; errors=[]
-  try:links=discover(bank,base,fetcher(base,host).links)
+  try:
+   portal=fetcher(base,host);links=discover(bank,base,portal.links)
+   if bank=='Bci':table_rows=bci_rows(portal,day)
   except Exception as e:errors.append('Portal: '+str(e))
   # Rotate unreviewed links by oldest check, with reviewed offers checked first.
   def priority(u):
@@ -87,6 +154,14 @@ def sync(db,approved,day,fetcher=fetch,limit=12):
    if r and r['hash'] and not r['error']:continue
    if (dt.date.fromisoformat(day)-dt.date.fromisoformat(o['checked'])).days>3:continue
   published.append(o)
+ for record in table_rows:
+  key=record['row_hash']
+  if key in row_approved:
+   clean=dict(record);clean.pop('row_hash');published.append(clean)
+   db.execute('INSERT OR REPLACE INTO offers VALUES(?,?,?,?)',(clean['id'],clean['url'],json.dumps(clean,ensure_ascii=False),key))
+  else:pending.append({'bank':'Bci','url':record['url'],'date':day,'hash':key,'type':'bci_table','record':record})
+ report['sources']['Bci']['table_candidates']=len(table_rows)
+ report['sources']['Bci']['table_approved']=sum(r['row_hash'] in row_approved for r in table_rows)
  report['pending']=len(pending);report['published']=len(published);db.execute('INSERT INTO runs(day,report) VALUES(?,?)',(day,json.dumps(report,ensure_ascii=False)));db.commit();return published,pending,report
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=12);args=p.parse_args();day=dt.datetime.now(ZoneInfo('America/Santiago')).date().isoformat();approved=json.loads((DATA/'aprobadas.json').read_text());db=connect(DATA/'radar.sqlite3');offers,pending,report=sync(db,approved,day,limit=max(0,min(30,args.limit)));write(SITE/'ofertas.json',offers);write(DATA/'pendientes.json',pending);write(SITE/'estado.json',report);print(json.dumps(report,ensure_ascii=False,indent=2))
