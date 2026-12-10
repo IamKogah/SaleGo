@@ -66,19 +66,6 @@
     "checked": "2026-12-10"
   },
   {
-    "id": "pedidos",
-    "name": "PedidosYa Market",
-    "bank": "Bci",
-    "category": "Supermercado",
-    "discount": "5× cashback",
-    "card": "Crédito Bci (excepto AAdvantage)",
-    "start": "2026-11-11",
-    "end": "2026-12-31",
-    "terms": "Compras en la sección Market de la app. Multiplica el cashback habitual; no equivale a 5% fijo. Consulta topes y requisitos.",
-    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/multiplica-x5-tu-cashback-en-pedidosya-market-ksgbwla",
-    "checked": "2026-12-10"
-  },
-  {
     "id": "uber",
     "name": "Uber",
     "bank": "BancoEstado",

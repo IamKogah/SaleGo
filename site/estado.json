@@ -1,1 +1,31 @@
-{"date": null, "sources": {}, "pending": 0, "published": 7}
+{
+  "date": "2026-12-10",
+  "sources": {
+    "BancoEstado": {
+      "discovered": 0,
+      "checked_ok": 0,
+      "errors": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/casaideas---bancoestado--bieeeneficios-que-te-vienen-bien.html: Contenido insuficiente o dinámico",
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pollo-stop---beneficios-bancoestado.html: Contenido insuficiente o dinámico",
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/Unimarc---bancoestado--bieeeneficios-que-te-vienen-bien.html: Contenido insuficiente o dinámico",
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/uber-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html: Contenido insuficiente o dinámico",
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pizza-pizza---beneficios-bancoestado.html: Contenido insuficiente o dinámico"
+      ]
+    },
+    "Santander": {
+      "discovered": 0,
+      "checked_ok": 0,
+      "errors": [
+        "Portal: HTTP Error 403: Forbidden",
+        "https://banco.santander.cl/beneficios/promociones/vina-vik: HTTP Error 403: Forbidden"
+      ]
+    },
+    "Bci": {
+      "discovered": 214,
+      "checked_ok": 13,
+      "errors": []
+    }
+  },
+  "pending": 13,
+  "published": 6
+}
