@@ -23,9 +23,11 @@
     "Bci": {
       "discovered": 214,
       "checked_ok": 13,
-      "errors": []
+      "errors": [],
+      "table_candidates": 238,
+      "table_approved": 0
     }
   },
-  "pending": 13,
+  "pending": 251,
   "published": 6
 }
