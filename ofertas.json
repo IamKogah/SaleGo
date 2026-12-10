@@ -1,0 +1,112 @@
+[
+  {
+    "id": "casa",
+    "name": "Casaideas",
+    "bank": "BancoEstado",
+    "category": "Hogar",
+    "discount": "40%",
+    "card": "Débito o crédito",
+    "start": "2026-12-03",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Tope $20.000 por compra. Tiendas y web, sin outlet ni despacho. Cupos limitados; consulta cómo activar el beneficio.",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/casaideas---bancoestado--bieeeneficios-que-te-vienen-bien.html",
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "pollo",
+    "name": "Pollo Stop",
+    "bank": "BancoEstado",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "CuentaRUT, débito o crédito",
+    "start": "2026-11-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Tope $15.000 por compra presencial. Solicita el descuento antes de pagar. Locales adheridos; no acumulable.",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pollo-stop---beneficios-bancoestado.html",
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "uni",
+    "name": "Unimarc",
+    "bank": "BancoEstado",
+    "category": "Supermercado",
+    "discount": "30%",
+    "card": "Débito o crédito físico / Rutpay presencial",
+    "start": "2026-12-22",
+    "end": "2026-12-31",
+    "dates": [
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31"
+    ],
+    "terms": "Productos seleccionados. Socios Club Unimarc; $10.000 máximo por RUT y período, una compra por período. Consulta canales y condiciones.",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/Unimarc---bancoestado--bieeeneficios-que-te-vienen-bien.html",
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "vik",
+    "name": "VIK Chile Hotel",
+    "bank": "Santander",
+    "category": "Viajes",
+    "discount": "20%",
+    "card": "Visa Santander (consulta elegibilidad)",
+    "start": "2026-10-01",
+    "end": "2026-12-18",
+    "terms": "Estadías Full Experience. Consulta fechas de reserva, tarjetas elegibles y condiciones en la fuente.",
+    "url": "https://banco.santander.cl/beneficios/promociones/vina-vik",
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "pedidos",
+    "name": "PedidosYa Market",
+    "bank": "Bci",
+    "category": "Supermercado",
+    "discount": "5× cashback",
+    "card": "Crédito Bci (excepto AAdvantage)",
+    "start": "2026-11-11",
+    "end": "2026-12-31",
+    "terms": "Compras en la sección Market de la app. Multiplica el cashback habitual; no equivale a 5% fijo. Consulta topes y requisitos.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/multiplica-x5-tu-cashback-en-pedidosya-market-ksgbwla",
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "uber",
+    "name": "Uber",
+    "bank": "BancoEstado",
+    "category": "Transporte",
+    "discount": "$5.000",
+    "card": "Mastercard Black",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Tres cupones de $5.000 para viajes. Ingresar códigos en Uber; hasta agotar cupos. Revisa la fuente.",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/uber-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html",
+    "checked": "2026-12-10"
+  },
+  {
+    "id": "pizza",
+    "name": "Pizza Pizza",
+    "bank": "BancoEstado",
+    "category": "Gastronomía",
+    "discount": "$4.000",
+    "card": "Débito o crédito",
+    "start": "2026-11-02",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "terms": "Compra online desde $12.000 con el botón Compraquí. Sujeto a fondos disponibles.",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pizza-pizza---beneficios-bancoestado.html",
+    "checked": "2026-12-10"
+  }
+]
