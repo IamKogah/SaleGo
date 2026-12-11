@@ -98,8 +98,8 @@
       "errors": [],
       "planned_details": 18,
       "new_budget": 18,
-      "detail_candidates": 12,
-      "detail_incomplete": 6,
+      "detail_candidates": 4,
+      "detail_incomplete": 14,
       "detail_approved": 0,
       "monitor": {
         "status": "operativo",
@@ -116,11 +116,11 @@
       "errors": [],
       "planned_details": 12,
       "new_budget": 12,
-      "detail_candidates": 1,
-      "detail_incomplete": 11,
+      "detail_candidates": 0,
+      "detail_incomplete": 12,
       "detail_approved": 0,
       "monitor": {
-        "status": "operativo",
+        "status": "sin_fichas",
         "http_ok": 13,
         "browser_attempts": 0,
         "browser_ok": 0,
@@ -167,8 +167,8 @@
       }
     }
   },
-  "pending": 150,
+  "pending": 160,
   "published": 194,
   "collector_version": "4.4",
-  "retained_pending": 42
+  "retained_pending": 52
 }
