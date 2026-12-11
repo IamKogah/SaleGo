@@ -1,0 +1,158 @@
+[
+  {
+    "name": "Dominga Bistró Iquique",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Legend Itaú",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Consumo presencial; avisa antes de pagar con crédito Legend Itaú o billetera digital de esa tarjeta. Titular persona natural sin giro comercial; tarjeta emitida en Chile. Excluye propinas y acumulación con otras promociones. Tope mensual $100.000 por cliente titular; confirma saldo disponible y si se comparte con otros beneficios. No aplica el 31/12/2026. Confirma sucursal y condiciones en la fuente oficial.",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/dominga-bistro-iquique-2/",
+    "checked": "2026-12-11",
+    "id": "itau-ficha-0ecd9b5c75c760744ed2",
+    "excluded_dates": [
+      "2026-12-31"
+    ],
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [
+      "Legend"
+    ],
+    "reviewed_precision": true
+  },
+  {
+    "name": "Entre Ríeles",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Legend Itaú",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      4
+    ],
+    "terms": "Consumo presencial; avisa antes de pagar con crédito Legend Itaú o billetera digital de esa tarjeta. Titular persona natural sin giro comercial; tarjeta emitida en Chile. Excluye propinas y acumulación con otras promociones. Tope mensual $100.000 por cliente titular; confirma saldo disponible y si se comparte con otros beneficios. No aplica el 31/12/2026. Confirma sucursal y condiciones en la fuente oficial.",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/entre-rieles-2/",
+    "checked": "2026-12-11",
+    "id": "itau-ficha-4104bc6bbbd0c0d28bee",
+    "excluded_dates": [
+      "2026-12-31"
+    ],
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [
+      "Legend"
+    ],
+    "reviewed_precision": true
+  },
+  {
+    "name": "Fogón del Mar",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Legend Itaú",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Consumo presencial; avisa antes de pagar con crédito Legend Itaú o billetera digital de esa tarjeta. Titular persona natural sin giro comercial; tarjeta emitida en Chile. Excluye propinas y acumulación con otras promociones. Tope mensual $100.000 por cliente titular; confirma saldo disponible y si se comparte con otros beneficios. No aplica el 31/12/2026. Confirma sucursal y condiciones en la fuente oficial.",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/fogon-del-mar-4/",
+    "checked": "2026-12-11",
+    "id": "itau-ficha-1f5fb5e25a4f5df8b582",
+    "excluded_dates": [
+      "2026-12-31"
+    ],
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [
+      "Legend"
+    ],
+    "reviewed_precision": true
+  },
+  {
+    "name": "La Cocina de Javier",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Legend Itaú",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Consumo presencial; avisa antes de pagar con crédito Legend Itaú o billetera digital de esa tarjeta. Titular persona natural sin giro comercial; tarjeta emitida en Chile. Excluye propinas y acumulación con otras promociones. Tope mensual $100.000 por cliente titular; confirma saldo disponible y si se comparte con otros beneficios. No aplica el 31/12/2026. Confirma sucursal y condiciones en la fuente oficial.",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/la-cocina-de-javier/",
+    "checked": "2026-12-11",
+    "id": "itau-ficha-54af086f8f208ddb31f1",
+    "excluded_dates": [
+      "2026-12-31"
+    ],
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [
+      "Legend"
+    ],
+    "reviewed_precision": true
+  },
+  {
+    "name": "La Maestranza",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Legend Itaú",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Consumo presencial; avisa antes de pagar con crédito Legend Itaú o billetera digital de esa tarjeta. Titular persona natural sin giro comercial; tarjeta emitida en Chile. Excluye propinas y acumulación con otras promociones. Tope mensual $100.000 por cliente titular; confirma saldo disponible y si se comparte con otros beneficios. No aplica el 31/12/2026. Confirma sucursal y condiciones en la fuente oficial.",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/la-maestranza-2/",
+    "checked": "2026-12-11",
+    "id": "itau-ficha-672f8da826040f18c219",
+    "excluded_dates": [
+      "2026-12-31"
+    ],
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [
+      "Legend"
+    ],
+    "reviewed_precision": true
+  },
+  {
+    "name": "Moscowa Restobar",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Legend Itaú",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Consumo presencial; avisa antes de pagar con crédito Legend Itaú o billetera digital de esa tarjeta. Titular persona natural sin giro comercial; tarjeta emitida en Chile. Excluye propinas y acumulación con otras promociones. Tope mensual $100.000 por cliente titular; confirma saldo disponible y si se comparte con otros beneficios. No aplica el 31/12/2026. Confirma sucursal y condiciones en la fuente oficial.",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/moscowa-restobar-3/",
+    "checked": "2026-12-11",
+    "id": "itau-ficha-c73b10a0757c8b9b6755",
+    "excluded_dates": [
+      "2026-12-31"
+    ],
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [
+      "Legend"
+    ],
+    "reviewed_precision": true
+  }
+]
