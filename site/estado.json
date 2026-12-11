@@ -16,8 +16,7 @@
       "discovered": 0,
       "checked_ok": 0,
       "errors": [
-        "Portal: HTTP Error 403: Forbidden",
-        "https://banco.santander.cl/beneficios/promociones/vina-vik: HTTP Error 403: Forbidden"
+        "Portal: HTTP Error 403: Forbidden"
       ]
     },
     "Bci": {
@@ -26,8 +25,59 @@
       "errors": [],
       "table_candidates": 238,
       "table_approved": 0
+    },
+    "Banco de Chile": {
+      "discovered": 3,
+      "checked_ok": 3,
+      "errors": [],
+      "detail_candidates": 0,
+      "detail_incomplete": 3,
+      "detail_approved": 0
+    },
+    "Banco Falabella": {
+      "discovered": 2,
+      "checked_ok": 2,
+      "errors": [],
+      "detail_candidates": 0,
+      "detail_incomplete": 2,
+      "detail_approved": 0
+    },
+    "Itaú": {
+      "discovered": 100,
+      "checked_ok": 6,
+      "errors": [],
+      "detail_candidates": 4,
+      "detail_incomplete": 2,
+      "detail_approved": 0
+    },
+    "Tenpo": {
+      "discovered": 15,
+      "checked_ok": 6,
+      "errors": [],
+      "detail_candidates": 1,
+      "detail_incomplete": 5,
+      "detail_approved": 0
+    },
+    "MACHBANK": {
+      "discovered": 1,
+      "checked_ok": 0,
+      "errors": [
+        "Portal: Respuesta demasiado grande",
+        "https://www.machbank.cl/beneficios/detalle/20-descuento-app-mcdonald: Respuesta demasiado grande"
+      ],
+      "detail_candidates": 0,
+      "detail_incomplete": 0,
+      "detail_approved": 0
+    },
+    "Scotiabank": {
+      "discovered": 1,
+      "checked_ok": 1,
+      "errors": [],
+      "detail_candidates": 0,
+      "detail_incomplete": 1,
+      "detail_approved": 0
     }
   },
-  "pending": 251,
+  "pending": 269,
   "published": 6
 }
