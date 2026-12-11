@@ -1,0 +1,36 @@
+name: SaleGo - Auditoría Precision 4.7
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Nuevas fichas de Itaú por lote
+        default: '12'
+        type: choice
+        options: ['6', '12']
+permissions:
+  contents: read
+concurrency:
+  group: salego-audit47
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas
+        run: python -m unittest discover -s collector47 -v
+      - name: Auditoría Itaú
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: python collector47/audit47.py --limit "$LIMIT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SaleGo47-auditoria
+          path: audit47/*
+          if-no-files-found: warn
+          retention-days: 7
