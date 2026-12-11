@@ -13,8 +13,8 @@ SOURCES={
 SEEDS={
  'Banco de Chile':['/personas/beneficios/detalle/mamut','/personas/beneficios/detalle/origami','/personas/beneficios/detalle/la-base'],
  'Banco Falabella':['/descuentos/detalle/navidad-sodimac','/descuentos/detalle/club-de-restaurantes'],
- 'Itaú':['/lunes-gourmet/jazz-restaurant-2/','/restaurantes/burger-king-2/'],
- 'Tenpo':['/beneficios/bar-sociedad-diciembre-2026','/beneficios/sokobox-diciembre-2026','/beneficios/jumbo-prime-diciembre-2026'],
+ 'Itaú':['/lunes-gourmet/jazz-restaurant-2/','/restaurantes/burger-king-2/','/de-compras/kitchen-center/','/de-compras/caracol-natural/'],
+ 'Tenpo':['/beneficios/bar-sociedad-diciembre-2026','/beneficios/sokobox-diciembre-2026','/beneficios/jumbo-prime-diciembre-2026','/beneficios/expendio-diciembre-2026','/beneficios/ruca-bar-diciembre-2026','/beneficios/we-are-four-diciembre-2026'],
  'MACHBANK':['/beneficios/detalle/20-descuento-app-mcdonald'],
  'Scotiabank':['/wealth-management/beneficios/mishka'],
 }
@@ -51,12 +51,27 @@ def date_ranges(text):
   y=int(m[4]);mo=MONTHS.index(m[3])+1;add((y,mo,int(m[1])),(y,mo,int(m[2])))
  for m in re.finditer(r'(?:desde\s+(?:el\s+)?|del\s+)(\d{1,2})[/-](\d{1,2})[/-](\d{2}|20\d{2})\s+(?:al|hasta\s+(?:el\s+)?)\s*(\d{1,2})[/-](\d{1,2})[/-](\d{2}|20\d{2})\b',t):
   a,b,c,d,e,f=map(int,m.groups());add((2000+c if c<100 else c,b,a),(2000+f if f<100 else f,e,d))
+ # Both endpoints written out, potentially spanning months/years.
+ for m in re.finditer(r'(?:desde\s+(?:el\s+)?|del\s+)(\d{1,2})\s+de\s+'+month+r'\s+(?:de\s+)?(20\d{2})\s+(?:al|hasta\s+(?:el\s+)?)\s*(\d{1,2})\s+de\s+'+month+r'\s+(?:de\s+)?(20\d{2})',t):
+  add((int(m[3]),MONTHS.index(m[2])+1,int(m[1])),(int(m[6]),MONTHS.index(m[5])+1,int(m[4])))
  return out
+
+def explicit_dates(text):
+ """Read explicit dated lists with a year, never infer from current date."""
+ t=fold(text); out=set(); months='|'.join(MONTHS)
+ pattern=r'(?:todos los )?('+ '|'.join(DAYS)+r')s? de ('+months+r') de (20\d{2})\s*:\s*(\d{1,2}(?:\s*,\s*\d{1,2})*(?:\s+y\s+\d{1,2})?)\s+de ('+months+r')'
+ for m in re.finditer(pattern,t):
+  if m[2]!=m[5]:return None
+  try: ds=[dt.date(int(m[3]),MONTHS.index(m[2])+1,int(n)) for n in re.findall(r'\d+',m[4])]
+  except ValueError:return None
+  if any((d.weekday()+1)%7!=DAYS.index(m[1]) for d in ds):return None
+  out.update(d.isoformat() for d in ds)
+ return sorted(out)
 
 def days_from(text):
  t=fold(text)
  if re.search(r'\b(?:excepto|salvo)\s+(?:los\s+)?(?:'+'|'.join(DAYS)+r')',t):return None
- if 'todos los dias' in t or 'lunes a domingo' in t:return list(range(7))
+ if 'todos los dias' in t or 'lunes a domingo' in t or re.search(r'\b(?:diariamente|de lunes a domingo)\b',t):return list(range(7))
  ranges=list(re.finditer(r'\b('+'|'.join(DAYS)+r')\s+a\s+('+'|'.join(DAYS)+r')\b',t))
  nums=set()
  for m in ranges:
@@ -75,6 +90,9 @@ def extract(bank,u,page,day):
  if bank=='Tenpo':
   title=next((s for tag,s in heads if tag=='h1' and '%' in s),'')
   if title:body=text.split(title,1)[-1].split('También te puede interesar')[0].split('¿Aún no tienes Tenpo?')[0];eligibility=body
+  if not title:
+   title=next((s for tag,s in heads if tag=='h1' and s.lower() not in ('beneficios','tenpo')), '')
+   if title:body=text.split(title,1)[-1].split('También te puede interesar')[0].split('¿Aún no tienes Tenpo?')[0];eligibility=body
   title=re.sub(r'^\s*(?:hasta\s+)?\d{1,3}\s*%\s*(?:de\s+)?(?:dcto\.?|dscto\.?|descuento)\s+en\s+','',title,flags=re.I)
  elif bank=='MACHBANK':
   heading=next((s for tag,s in heads if tag=='h1' and '%' in s),'')
@@ -100,9 +118,11 @@ def extract(bank,u,page,day):
  if re.search(r'\b(?:cashback|tenpesos|devolucion|cuotas sin interes|sorteo|canje)\b',t):return None,'Beneficio mixto o no porcentual: revisar manualmente'
  percentages={int(n) for n in re.findall(r'(?<!\d)(\d{1,3})\s*%',t)}
  if len(percentages)!=1 or not 1<=next(iter(percentages),0)<=100:return None,'Porcentaje ausente o ambiguo'
- ranges=date_ranges(t)
- if len(ranges)!=1:return None,'Vigencia completa no explícita o contradictoria'
- start,end=next(iter(ranges))
+ ranges=date_ranges(t); exact=explicit_dates(t)
+ if exact is None:return None,'Fechas explícitas contradictorias'
+ if len(ranges)>1 or (not ranges and not exact):return None,'Vigencia completa no explícita o contradictoria'
+ start,end=next(iter(ranges)) if ranges else (exact[0],exact[-1])
+ if exact and any(not start<=x<=end for x in exact):return None,'Fechas fuera de la vigencia'
  if start>end or end<day:return None,'Vencido o vigencia inválida'
  # Conflicting months in recurring-day text are not silently corrected.
  if re.search(r'\b(?:dias|semana|semanas)\b[^.]{0,70}\bde\s+('+'|'.join(MONTHS)+r')\b',t):
@@ -110,7 +130,9 @@ def extract(bank,u,page,day):
    if MONTHS.index(m[1])+1 not in (int(start[5:7]),int(end[5:7])):return None,'Mes de aplicación contradictorio'
  # Do not infer everyday from silence or combine multiple schedules.
  days=days_from(eligibility)
+ if not days and exact:days=sorted({(dt.date.fromisoformat(d).weekday()+1)%7 for d in exact})
  if not days:return None,'Días de aplicación no explícitos'
+ if exact and any((dt.date.fromisoformat(d).weekday()+1)%7 not in days for d in exact):return None,'Días y fechas contradictorios'
  if not re.search(r'\b(?:tarjetas?|cmr)\b',e):return None,'Medio de pago no explícito'
  if bank=='Tenpo' and 'tenpo' not in e:return None,'Tarjeta Tenpo no confirmada'
  if bank=='MACHBANK' and 'machbank' not in e:return None,'Tarjeta MACHBANK no confirmada'
@@ -126,5 +148,6 @@ def extract(bank,u,page,day):
  fingerprint=hashlib.sha256(body.encode()).hexdigest()
  terms='Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.'
  record=dict(name=title,bank=bank,category=cat,discount=discount,card=card,start=start,end=end,days=days,terms=terms,url=u,checked=day,source_hash=fingerprint)
+ if exact:record['dates']=exact
  key=hashlib.sha256(json.dumps({k:v for k,v in record.items() if k!='checked'},sort_keys=True,ensure_ascii=False).encode()).hexdigest();record.update(id=SLUG[bank]+'-ficha-'+key[:20],row_hash=key)
  return record,None
