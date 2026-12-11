@@ -1,0 +1,354 @@
+[
+  {
+    "bank": "Itaú",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/dominga-bistro-iquique-2/",
+    "checked": "2026-12-11",
+    "hash": "01cee75d94143586d5f4feed14b13bdee26bea69e5106f9f078ce5284a54ece1",
+    "name": "Dominga Bistró Iquique",
+    "record": {
+      "name": "Dominga Bistró Iquique",
+      "bank": "Itaú",
+      "category": "Gastronomía",
+      "discount": "40%",
+      "card": "Tarjetas Itaú elegibles (ver condiciones)",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "days": [
+        4
+      ],
+      "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/dominga-bistro-iquique-2/",
+      "checked": "2026-12-11",
+      "source_hash": "a9560af10165b22a4afe608108381a489574772dbfcf3c46b822109dc4381c33",
+      "id": "itau-ficha-0ecd9b5c75c760744ed2",
+      "row_hash": "0ecd9b5c75c760744ed2d38001e81254f81543278d441f861b595e6fbb6f5a47"
+    },
+    "evidence": {
+      "caps": [],
+      "minimum_clp": [],
+      "explicit_no_cap": false,
+      "flags": [
+        "accumulated",
+        "exclusions"
+      ],
+      "status": "review_required",
+      "card_context": [
+        "met jueves gourmet beneficio 40% de descuento todos los jueves con tu tarjeta de credito legend itau condiciones: valido exclusivamente para consumo en el local",
+        " debes mencionar, al momento de pedir la cuenta, que pagaras con tu tarjeta de credito legend itau o con tu billetera digital credito legend itau",
+        "iones por personas naturales sin giro comercial que sean titulares de tarjetas de credito legend y black (mastercard black y visa signature) emitidas en chile",
+        " ( excluye tarjetas de debito condell ,tarjetas de credito gold, platinum y rappi card by itau )",
+        " maximo descuento mensual con tarjetas de credito legend y black (mastercard black y visa signature) $100",
+        " el pago con tarjetas de credito puede tener costos asociados"
+      ],
+      "percentages": [
+        40
+      ],
+      "date_ranges": [
+        [
+          "2026-12-01",
+          "2026-12-31"
+        ]
+      ],
+      "specific_dates": [],
+      "conflicting_caps": false,
+      "scope": "page_fallback"
+    },
+    "reason": "Revisión humana obligatoria",
+    "status": "review_required",
+    "excerpt": "Dominga Bistró Iquique Inicio Beneficios Dominga Bistró Iquique Dominga Bistró Iquique Jueves Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Dirección: Web: https://www.domingabistro.cl/ Email: Teléfono: Redes: Jueves Gourmet Jueves Gourmet Beneficio 40% de descuento todos los jueves con tu Tarjeta de Crédito Legend Itaú Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Legend Itaú o con tu billetera digital Crédito Legend Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Beneficio no disponible el 31 de diciembre de 2026. Descripción Desde nuestro nacimiento, hemos sido un faro de excelencia en la escena culinaria de Iquique. Nuestro compromiso con la calidad, la innovación y la búsqueda constante de nuevas experiencias ha sido el cimiento que nos ha permitido sobresalir y convertirnos en uno de los mejores restaurantes de la región. Detrás del éxito de Dominga Bistró, hay un equipo de colaboradores comprometidos, cuyo talento e ingenio dan vida a nuestra visión. Gracias a su dedicación, hoy podemos ofrecerles una experiencia culinaria única, donde cada detalle es una expresión de nuestra pasión por lo que hacemos. Horario de atención Domingo a Jueves de 12:30 a 01:00 horas. Jueves y viernes de 12:30 a 02:30 horas. Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas de Crédito Legend y Black (mastercard black y visa signature) emitidas en Chile. ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
+    "truncated": false
+  },
+  {
+    "bank": "Itaú",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/entre-rieles-2/",
+    "checked": "2026-12-11",
+    "hash": "3106d2ee6ea630b5d378db4402200aa791241dcd4cecc9b20911d95c9921a7c8",
+    "name": "Entre Ríeles",
+    "record": {
+      "name": "Entre Ríeles",
+      "bank": "Itaú",
+      "category": "Gastronomía",
+      "discount": "40%",
+      "card": "Tarjetas Itaú elegibles (ver condiciones)",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "days": [
+        4
+      ],
+      "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/entre-rieles-2/",
+      "checked": "2026-12-11",
+      "source_hash": "2f8c58fb86346fc4ce708f311def6a6c3870f52ea885c82d41ba5b95431b6650",
+      "id": "itau-ficha-4104bc6bbbd0c0d28bee",
+      "row_hash": "4104bc6bbbd0c0d28beeb3f962768ca19a3ab89784c4cfb8000b9e6933ba9c4e"
+    },
+    "evidence": {
+      "caps": [],
+      "minimum_clp": [],
+      "explicit_no_cap": false,
+      "flags": [
+        "accumulated",
+        "exclusions"
+      ],
+      "status": "review_required",
+      "card_context": [
+        "met jueves gourmet beneficio 40% de descuento todos los jueves con tu tarjeta de credito legend itau condiciones: valido exclusivamente para consumo en el local",
+        " debes mencionar, al momento de pedir la cuenta, que pagaras con tu tarjeta de credito legend itau o con tu billetera digital credito legend itau",
+        "iones por personas naturales sin giro comercial que sean titulares de tarjetas de credito legend y black (mastercard black y visa signature) emitidas en chile",
+        " ( excluye tarjetas de debito condell ,tarjetas de credito gold, platinum y rappi card by itau )",
+        " maximo descuento mensual con tarjetas de credito legend y black (mastercard black y visa signature) $100",
+        " el pago con tarjetas de credito puede tener costos asociados"
+      ],
+      "percentages": [
+        40
+      ],
+      "date_ranges": [
+        [
+          "2026-12-01",
+          "2027-02-28"
+        ]
+      ],
+      "specific_dates": [],
+      "conflicting_caps": false,
+      "scope": "page_fallback"
+    },
+    "reason": "Revisión humana obligatoria",
+    "status": "review_required",
+    "excerpt": "Entre Ríeles Inicio Beneficios Entre Ríeles Entre Ríeles Jueves Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 28-02-2027 Dirección: Web: https://restaurantentrerieles.cl/ Email: Teléfono: Redes: Jueves Gourmet Jueves Gourmet Beneficio 40% de descuento todos los jueves con tu Tarjeta de Crédito Legend Itaú Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Legend Itaú o con tu billetera digital Crédito Legend Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Beneficio no disponible el 31 de diciembre de 2026. Descripción Hemos creado un espacio de mucha calidez, acogedor y con una belleza muy particular a través de una variada colección de antigüedades, lo que la convierte en un lugar mágico donde los pequeños detalles adquieren gran protagonismo. Buscamos que cada persona que visita nuestro Restaurant se sienta enteramente cómoda y acogida, compartiendo una cocina de nivel internacional que combina sabores y preparaciones lejanas, así como también incluimos platos locales, simples y familiares de nuestra tierra. horarios martes a sábado horario continuado de 13:00 hrs a 23:30 hrs domingo de 13:00 hrs a 17:00 hrs lunes cerrado Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas de Crédito Legend y Black (mastercard black y visa signature) emitidas en Chile. ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
+    "truncated": false
+  },
+  {
+    "bank": "Itaú",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/fogon-del-mar-4/",
+    "checked": "2026-12-11",
+    "hash": "8d7690ee9778c007a1f353e93e0b10c174fe078c492f90aa583429355e2067f4",
+    "name": "Fogón del Mar",
+    "record": {
+      "name": "Fogón del Mar",
+      "bank": "Itaú",
+      "category": "Gastronomía",
+      "discount": "40%",
+      "card": "Tarjetas Itaú elegibles (ver condiciones)",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "days": [
+        4
+      ],
+      "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/fogon-del-mar-4/",
+      "checked": "2026-12-11",
+      "source_hash": "62c8bcdd7e3830337e01b76794a8e6fa71854c21f36f23c8249ebdd6e1136933",
+      "id": "itau-ficha-1f5fb5e25a4f5df8b582",
+      "row_hash": "1f5fb5e25a4f5df8b582590e5d9797272a63a08881f0ead62bf0a31557a876cf"
+    },
+    "evidence": {
+      "caps": [],
+      "minimum_clp": [],
+      "explicit_no_cap": false,
+      "flags": [
+        "accumulated",
+        "exclusions"
+      ],
+      "status": "review_required",
+      "card_context": [
+        "met jueves gourmet beneficio 40% de descuento todos los jueves con tu tarjeta de credito legend itau condiciones: valido exclusivamente para consumo en el local",
+        " debes mencionar, al momento de pedir la cuenta, que pagaras con tu tarjeta de credito legend itau o con tu billetera digital credito legend itau",
+        "iones por personas naturales sin giro comercial que sean titulares de tarjetas de credito legend y black (mastercard black y visa signature) emitidas en chile",
+        " ( excluye tarjetas de debito condell ,tarjetas de credito gold, platinum y rappi card by itau )",
+        " maximo descuento mensual con tarjetas de credito legend y black (mastercard black y visa signature) $100",
+        " el pago con tarjetas de credito puede tener costos asociados"
+      ],
+      "percentages": [
+        40
+      ],
+      "date_ranges": [
+        [
+          "2026-12-01",
+          "2026-12-31"
+        ]
+      ],
+      "specific_dates": [],
+      "conflicting_caps": false,
+      "scope": "page_fallback"
+    },
+    "reason": "Revisión humana obligatoria",
+    "status": "review_required",
+    "excerpt": "Fogón del Mar Inicio Beneficios Fogón del Mar Fogón del Mar Jueves Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Dirección: Web: https://fogondelmar.cl/ Email: Teléfono: Redes: Jueves Gourmet Jueves Gourmet Beneficio 40% de descuento todos los jueves con tu Tarjeta de Crédito Legend Itaú Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Legend Itaú o con tu billetera digital Crédito Legend Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Beneficio no disponible el 31 de diciembre de 2026. Descripción Fogón del Mar llego al barrio Peñuelas para consolidarse como uno de los mejores restaurantes de la IV región. Busca ofrecer una experiencia gastronómica única para sus comensales, en donde el respeto y cuidado por los productos del mar es su mayor compromiso. Para ellos cuentan con un chef de extensa experiencia y un equipo de trabajo altamente calificado en el rubro. Es en esta búsqueda en donde nace la iniciativa de desarrollar el concepto de la alta gastronomía en la región, con productos que fueron seleccionados cuidadosamente para ofrecer preparaciones frescas y novedosas, sin ocultar nuestro amor y respeto por la cocina típica de nuestra larga costa Chilena. Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas de Crédito Legend y Black (mastercard black y visa signature) emitidas en Chile. ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
+    "truncated": false
+  },
+  {
+    "bank": "Itaú",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/la-cocina-de-javier/",
+    "checked": "2026-12-11",
+    "hash": "d67f0552833b4b3e76c8d8ce2971c6da4012d6fd4e67ea9343d7b447fbb79ceb",
+    "name": "La Cocina de Javier",
+    "record": {
+      "name": "La Cocina de Javier",
+      "bank": "Itaú",
+      "category": "Gastronomía",
+      "discount": "40%",
+      "card": "Tarjetas Itaú elegibles (ver condiciones)",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "days": [
+        4
+      ],
+      "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/la-cocina-de-javier/",
+      "checked": "2026-12-11",
+      "source_hash": "19fc1fe325c569a6b1bda3c994804ffab160a04ffc3d0511bfbbe0cf600a21c5",
+      "id": "itau-ficha-54af086f8f208ddb31f1",
+      "row_hash": "54af086f8f208ddb31f17df92cfb9237dc67d6d29792bde842e7c8c13ee1c4ef"
+    },
+    "evidence": {
+      "caps": [],
+      "minimum_clp": [],
+      "explicit_no_cap": false,
+      "flags": [
+        "accumulated",
+        "exclusions"
+      ],
+      "status": "review_required",
+      "card_context": [
+        "met jueves gourmet beneficio 40% de descuento todos los jueves con tu tarjeta de credito legend itau condiciones: valido exclusivamente para consumo en el local",
+        " debes mencionar, al momento de pedir la cuenta, que pagaras con tu tarjeta de credito legend itau o con tu billetera digital credito legend itau",
+        "iones por personas naturales sin giro comercial que sean titulares de tarjetas de credito legend y black (mastercard black y visa signature) emitidas en chile",
+        " ( excluye tarjetas de debito condell ,tarjetas de credito gold, platinum y rappi card by itau )",
+        " maximo descuento mensual con tarjetas de credito legend y black (mastercard black y visa signature) $100",
+        " el pago con tarjetas de credito puede tener costos asociados"
+      ],
+      "percentages": [
+        40
+      ],
+      "date_ranges": [
+        [
+          "2026-12-01",
+          "2026-12-31"
+        ]
+      ],
+      "specific_dates": [],
+      "conflicting_caps": false,
+      "scope": "page_fallback"
+    },
+    "reason": "Revisión humana obligatoria",
+    "status": "review_required",
+    "excerpt": "La Cocina de Javier Inicio Beneficios La Cocina de Javier La Cocina de Javier Jueves Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Dirección: Web: https://www.lacocinadejavier.cl/ Email: Teléfono: Jueves Gourmet Jueves Gourmet Beneficio 40% de descuento todos los jueves con tu Tarjeta de Crédito Legend Itaú Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Legend Itaú o con tu billetera digital Crédito Legend Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Beneficio no disponible el 31 de diciembre de 2026. Descripción Restaurante tradicional, dedicado a la gastronomía española. Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas de Crédito Legend y Black (mastercard black y visa signature) emitidas en Chile. ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
+    "truncated": false
+  },
+  {
+    "bank": "Itaú",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/la-maestranza-2/",
+    "checked": "2026-12-11",
+    "hash": "a30dfd6c49fd2d7208394b284fef42909aaf95d9313c1cb3cded60b4c94630fb",
+    "name": "La Maestranza",
+    "record": {
+      "name": "La Maestranza",
+      "bank": "Itaú",
+      "category": "Gastronomía",
+      "discount": "40%",
+      "card": "Tarjetas Itaú elegibles (ver condiciones)",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "days": [
+        4
+      ],
+      "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/la-maestranza-2/",
+      "checked": "2026-12-11",
+      "source_hash": "93974894d8c4bf5a0484f1ea680923f2a665c685eb5faee1ab0ee5748cc4f84d",
+      "id": "itau-ficha-672f8da826040f18c219",
+      "row_hash": "672f8da826040f18c21910c905e41462ff8fc5cb7cbff67430878e4f800adc74"
+    },
+    "evidence": {
+      "caps": [],
+      "minimum_clp": [],
+      "explicit_no_cap": false,
+      "flags": [
+        "accumulated",
+        "exclusions"
+      ],
+      "status": "review_required",
+      "card_context": [
+        "met jueves gourmet beneficio 40% de descuento todos los jueves con tu tarjeta de credito legend itau condiciones: valido exclusivamente para consumo en el local",
+        " debes mencionar, al momento de pedir la cuenta, que pagaras con tu tarjeta de credito legend itau o con tu billetera digital credito legend itau",
+        "e tarjetas legend, black y signature itau emitidas en chile ( excluye tarjetas de debito condell ,tarjetas de credito gold, platinum, mastercard business, visa business y rappi card by ita",
+        " el pago con tarjetas de credito puede tener costos asociados"
+      ],
+      "percentages": [
+        40
+      ],
+      "date_ranges": [
+        [
+          "2026-12-01",
+          "2026-12-31"
+        ]
+      ],
+      "specific_dates": [],
+      "conflicting_caps": false,
+      "scope": "page_fallback"
+    },
+    "reason": "Revisión humana obligatoria",
+    "status": "review_required",
+    "excerpt": "La Maestranza Inicio Beneficios La Maestranza La Maestranza Jueves Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Selecciona la sucursal: Dirección: Web: http://lamaestranzarestaurant.cl/ Email: Teléfono: Redes: Jueves Gourmet Jueves Gourmet Beneficio 40% de descuento todos los jueves con tu Tarjeta de Crédito Legend Itaú Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Legend Itaú o con tu billetera digital Crédito Legend Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Beneficio no disponible el 31 de diciembre de 2026. Descripción Restaurant Sandwich & Burger Bar. Contamos con una línea de Comida vegana. Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas Legend, Black y Signature Itaú emitidas en Chile ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum, Mastercard Business, VISA Business y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjeta Legend y Tarjeta Black $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
+    "truncated": false
+  },
+  {
+    "bank": "Itaú",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/moscowa-restobar-3/",
+    "checked": "2026-12-11",
+    "hash": "47d33c077e2c6f567222a5a825cdad8570f4cfa2be202b73a0b822c3e9b976ed",
+    "name": "Moscowa Restobar",
+    "record": {
+      "name": "Moscowa Restobar",
+      "bank": "Itaú",
+      "category": "Gastronomía",
+      "discount": "40%",
+      "card": "Tarjetas Itaú elegibles (ver condiciones)",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "days": [
+        4
+      ],
+      "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/moscowa-restobar-3/",
+      "checked": "2026-12-11",
+      "source_hash": "bd8bde7a8cb1089cb9a6c9ac0207679869a96b9e9cc15522ae0b78cae630dd60",
+      "id": "itau-ficha-c73b10a0757c8b9b6755",
+      "row_hash": "c73b10a0757c8b9b6755ad65b3723e4273e2f003d04a228906342e7a1617a78e"
+    },
+    "evidence": {
+      "caps": [],
+      "minimum_clp": [],
+      "explicit_no_cap": false,
+      "flags": [
+        "accumulated",
+        "exclusions"
+      ],
+      "status": "review_required",
+      "card_context": [
+        "met jueves gourmet beneficio 40% de descuento todos los jueves con tu tarjeta de credito legend itau condiciones: valido exclusivamente para consumo en el local",
+        " debes mencionar, al momento de pedir la cuenta, que pagaras con tu tarjeta de credito legend itau o con tu billetera digital credito legend itau",
+        "iones por personas naturales sin giro comercial que sean titulares de tarjetas de credito legend y black (mastercard black y visa signature) emitidas en chile",
+        " ( excluye tarjetas de debito condell ,tarjetas de credito gold, platinum y rappi card by itau )",
+        " maximo descuento mensual con tarjetas de credito legend y black (mastercard black y visa signature) $100",
+        " el pago con tarjetas de credito puede tener costos asociados"
+      ],
+      "percentages": [
+        40
+      ],
+      "date_ranges": [
+        [
+          "2026-12-01",
+          "2026-12-31"
+        ]
+      ],
+      "specific_dates": [],
+      "conflicting_caps": false,
+      "scope": "page_fallback"
+    },
+    "reason": "Revisión humana obligatoria",
+    "status": "review_required",
+    "excerpt": "Moscowa Restobar Inicio Beneficios Moscowa Restobar Moscowa Restobar Jueves Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Dirección: Web: https://moscowa.cl/ Email: Teléfono: Redes: Jueves Gourmet Jueves Gourmet Beneficio 40% de descuento todos los jueves con tu Tarjeta de Crédito Legend Itaú Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Legend Itaú o con tu billetera digital Crédito Legend Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Beneficio no disponible el 31 de diciembre de 2026. Descripción MOSCOWA RESTOBAR Coctelería clásica y gastronomía cosmopolita en Barrio Italia Ubicado en el corazón de Barrio Italia, Providencia, Moscowa Restobar es un espacio donde la coctelería clásica, la creatividad de autor y la gastronomía cosmopolita se encuentran para ofrecer una experiencia distintiva. Nuestra propuesta tiene como protagonista una barra especializada en grandes clásicos de la coctelería, preparaciones de autor y una cuidada selección de destilados, complementada con una carta gastronómica de inspiración internacional, diseñada para disfrutar y compartir. Con un ambiente acogedor y sofisticado, y un servicio cercano y personalizado, Moscowa invita a disfrutar de encuentros, celebraciones y experiencias que van más allá de una salida tradicional. Horarios de atención • Lunes: cerrado. • Martes a jueves: 17:00 a 01:00 hrs. • Viernes y sábado: 17:00 a 03:00 hrs. • Domingo: 17:00 a 01:00 hrs Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas de Crédito Legend y Black (mastercard black y visa signature) emitidas en Chile. ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
+    "truncated": false
+  }
+]
