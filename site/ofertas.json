@@ -95,5 +95,3248 @@
     "terms": "Compra online desde $12.000 con el botón Compraquí. Sujeto a fondos disponibles.",
     "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pizza-pizza---beneficios-bancoestado.html",
     "checked": "2026-12-10"
+  },
+  {
+    "name": "Trauko ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "15%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2
+    ],
+    "terms": "Trauko : Conoce el beneficio — Crédito y Débito Online y presencial Sin tope — Lunes y Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-y-martes-xmltlhe",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-c9b4811d43bb1450b709"
+  },
+  {
+    "name": "Paula Benitez ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "30%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Paula Benitez : Conoce el beneficio — Crédito Online y presencial Tope $ 30.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/tortas-y-barritas-para-disfrutar-en-celebraciones-o-antojos.-7wckxt4",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-c84648fa5b888f4152aa"
+  },
+  {
+    "name": "Descorcha ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Descorcha : Conoce el beneficio — Crédito Online Sin tope — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/el-brindis-perfecto-esta-en-bci.-descubre-la-mejor-seleccion-de-vinos-en-casa.-usz2tr",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-5026cc1e4c1ab8e32b18"
+  },
+  {
+    "name": "Juan Valdés ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Juan Valdés : Conoce el beneficio — Bebidas preparadas en barra Crédito Presencial Sin tope — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/40-por-ciento-de-descuento-en-bebidas-preparadas-en-barra-5h1tty",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-39a99de8b540dae6e1f1"
+  },
+  {
+    "name": "Flores ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "30%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Flores : Conoce el beneficio — Crédito y Débito Presencial Sin tope — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/revisa-el-dia-de-tu-descuento-73n82ln",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-14ebe8d5b3f3c7631721"
+  },
+  {
+    "name": "Tessa ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "15%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Tessa : Conoce el beneficio — Crédito Online y presencial Sin tope — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/transforma-tu-rutina-en-un-ritual-con-tessa-8uieuw7",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-e78d8964cddefe5180b3"
+  },
+  {
+    "name": "La Papelaria ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "La Papelaria : Conoce el beneficio — Crédito y Débito Online y presencial Sin tope — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-miercoles-r4xdtgl5",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-016ce0cdc7ec41656358"
+  },
+  {
+    "name": "Carnes Premium ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "30%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Carnes Premium : Conoce el beneficio — Crédito Online y presencial Sin tope — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-miercoles-w0ilsy",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-977c1d59dba41960a0ca"
+  },
+  {
+    "name": "Mamut ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Mamut : Conoce el beneficio — Crédito Presencial Tope $ 30.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-presencial-v5scbgu",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-12fc5d2e9c1cc08a366b"
+  },
+  {
+    "name": "Andesland ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "30%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5,
+      6
+    ],
+    "terms": "Andesland : Conoce el beneficio — Crédito Presencial Tope $ 30.000 — Viernes y sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-este-descuento-todos-los-viernes-y-sabados-en-compras-presenciales-0ms8b0e",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-2f4399c1d533f0819f22"
+  },
+  {
+    "name": "Blackdrop Coffee ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Blackdrop Coffee : Conoce el beneficio — Crédito y Débito Online y presencial Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-este-increible-beneficio-todos-los-dias-wydngj",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-4d99893419ce1f0898e3"
+  },
+  {
+    "name": "Natura ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Natura : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/regalate-un-momento-natura-4t010xl",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-df43b860708ace71aeca"
+  },
+  {
+    "name": "Figurella ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "30%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Figurella : Conoce el beneficio — Crédito y Débito Presencial Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-este-increible-descuento-todos-los-dias-0qzd63e",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-4b67387d94c077ea31d8"
+  },
+  {
+    "name": "Mizos ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "25%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Mizos : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-vgo8nm",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-a98bef14816796cae1a7"
+  },
+  {
+    "name": "Extra Life ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Extra Life : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/tu-boost-de-hidratacion-sejccg",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-aae1e4e503521ee770da"
+  },
+  {
+    "name": "Bebesit ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "10%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Bebesit : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-10-por-ciento-de-desc.-adicional-todos-los-dias-di0y1o5",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-ec080da5d0c3cdd487cd"
+  },
+  {
+    "name": "Yukids ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Yukids : Conoce el beneficio — Crédito y Débito Presencial Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/descuentos-para-disfrutar-con-los-ninos-kilz87i",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-81cd4544b3501d3baf04"
+  },
+  {
+    "name": "E Mobility ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "E Mobility : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/electromovilidad-liviana-i3iyikg",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-05a6b7a44b6a79cd8cfe"
+  },
+  {
+    "name": "Green Glass ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "15%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Green Glass : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vasos-reciclados-con-tematicas-divertidas-para-tu-hogar-o-empresas.-94cyu4p",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-fa0e8acfb60390ad4b27"
+  },
+  {
+    "name": "Karun ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Karun : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-cmj58wp",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-01ae82e5a0418badd4f7"
+  },
+  {
+    "name": "Simplit ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Simplit : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-online-lkj4xmc",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-5ce9b517ee62cba78db7"
+  },
+  {
+    "name": "Tribus Home ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Tribus Home : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-este-descuento-para-decorar-tu-hogar-3ztgo1j",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-1f1b296c38ae38d35108"
+  },
+  {
+    "name": "Tribus Rugs ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Tribus Rugs : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-este-descuento-para-decorar-tu-hogar-xgsa1fo",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-79fffb9f36ce6adb4142"
+  },
+  {
+    "name": "Zig Zag ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Zig Zag : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-x2fax8",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-4f9688c334df482ddd0c"
+  },
+  {
+    "name": "Teatro Zoco ",
+    "bank": "Bci",
+    "category": "Otros",
+    "discount": "30%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Teatro Zoco : Conoce el beneficio — En entradas Crédito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-3rmlz1",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-6de77f1e675a8e0e2e6d"
+  },
+  {
+    "name": "Danés Bar & Restaurant ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Danés Bar & Restaurant : Conoce el beneficio Las Condes — Crédito Tope $ 40.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/variedad-de-sabores-en-las-condes-jpj9xzn",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-793f12296042eec672fe"
+  },
+  {
+    "name": "Je Suis Raclette ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Je Suis Raclette : Conoce el beneficio Las Condes — Crédito y Débito Tope $ 20.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-las-condes-7ehrdgf",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-18f0dca0cdb55cb56d48"
+  },
+  {
+    "name": "Lumiére Bistró ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Lumiére Bistró : Conoce el beneficio Las Condes — Crédito y Débito Tope $ 40.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-las-condes-d6hlv4j",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-5846dd99401f49ccb6f6"
+  },
+  {
+    "name": "Pollería Loret´s ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Pollería Loret´s : Conoce el beneficio Peñalolén, La Florida, Ñuñoa — Crédito y Débito Tope $ 20.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/penalolen-la-florida-nunoa-1bucuw",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-d8a08242b3f483a53e8b"
+  },
+  {
+    "name": "The Courtner ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "The Courtner : Conoce el beneficio Las Condes — Crédito Tope $ 40.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/hotel-courtyard-by-marriott-pzs4vl",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-e0178af1d5f8b25d9be1"
+  },
+  {
+    "name": "Tigre Bravo ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Tigre Bravo : Conoce el beneficio Maipú — Crédito Tope $ 40.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/descubre-este-espacio-gastronomico-en-maipu-qjrzfu",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-c78a070cdcf0e8d2713f"
+  },
+  {
+    "name": "Misoya ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2
+    ],
+    "terms": "Misoya : Conoce el beneficio Recoleta, Las Condes, Maipu — Crédito y Débito Tope $ 20.000 — Lunes, Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-y-martes-7v57tal",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-29a213fb0dae9ed160e5"
+  },
+  {
+    "name": "Sangucherías Gorilas ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2
+    ],
+    "terms": "Sangucherías Gorilas : Conoce el beneficio Las Condes, San Miguel — Crédito y Débito Tope $ 30.000 — Lunes, Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-los-lunes-y-los-martes-ncif6oh",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-8a4a1dc1b09352f08728"
+  },
+  {
+    "name": "Falafel Republic ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "terms": "Falafel Republic : Conoce el beneficio Las Condes — Crédito y Débito Tope $ 20.000 — Lunes, Martes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/las-condes-rd1vc9g",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-e02e3e22f3102a8bd692"
+  },
+  {
+    "name": "Marliz Café Restaurant ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "terms": "Marliz Café Restaurant : Conoce el beneficio Vitacura — Crédito y Débito Tope $ 50.000 — Lunes, Martes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vitacura-tnbkz4g",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-17042adcc893a1786727"
+  },
+  {
+    "name": "Amordiscos ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "terms": "Amordiscos : Conoce el beneficio Quinta normal — Crédito y Débito Sin tope — Lunes, Martes, Miércoles, Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-a-jueves-quinta-normal-vsj7szl",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-235a7b1262b95e709331"
+  },
+  {
+    "name": "Brontos ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "terms": "Brontos : Conoce el beneficio La Reina — Crédito y Débito Tope $ 20.000 — Lunes, Martes, Miércoles, Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/la-reina-d1jsqxp",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-d7dc8b8292ff1bd267b0"
+  },
+  {
+    "name": "De Barrio ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "terms": "De Barrio : Conoce el beneficio Barrio Italia, Providencia — Crédito y Débito Tope $ 40.000 — Lunes, Martes, Miércoles, Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-barrio-italia-90b5ws9",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-a105d3c2d6e0c1d2c2ab"
+  },
+  {
+    "name": "Mountain Kaffee ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "terms": "Mountain Kaffee : Conoce el beneficio Las Condes — Crédito y Débito Sin tope — Lunes, Martes, Miércoles, Jueves, Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/las-condes-owu6rkl",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-0e8ad1b31b581ef9e7b5"
+  },
+  {
+    "name": "Sabor y Aroma ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "terms": "Sabor y Aroma : Conoce el beneficio Lo Barnechea — Crédito y Débito Tope $ 20.000 — Lunes, Martes, Miércoles Jueves, Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/de-lunes-a-viernes-en-lo-barnechea-39wtmpu",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-94ca8dbdb1f192f97475"
+  },
+  {
+    "name": "My Hero´´s Café ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "My Hero´´s Café : Conoce el beneficio Providencia — Crédito y Débito Sin tope — Lunes, Martes, Miércoles, Jueves, Viernes, Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-del-muro-de-escalada-perfecto-para-entrenar-en-un-lugar-ambientado-y-comodo.-0m3rt2",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-8c84c8dfd754ec6f1076"
+  },
+  {
+    "name": "Now Restaurant & Pub ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terms": "Now Restaurant & Pub : Conoce el beneficio Peñalolén — Crédito y Débito Tope $ 100.000 — Lunes, Martes, Miércoles, Domingo. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/domingo-a-miercoles-en-penalolen-brtydmm",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-21643f9b8acc3ae73903"
+  },
+  {
+    "name": "La Santoría ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2
+    ],
+    "terms": "La Santoría : Conoce el beneficio Providencia — Crédito y Débito Tope $ 40.000 — Lunes, Martes, Domingo. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/restaurante-de-comida-italiana-en-providencia-mzi45gr",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-7fcb0daa8b6b9684c0a8"
+  },
+  {
+    "name": "Braseritos ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      3
+    ],
+    "terms": "Braseritos : Conoce el beneficio Quinta normal, Santiago — Crédito y Débito Sin tope — Lunes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/quinta-normal-santiago-2te4q9",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-f287320fe31bbb9db537"
+  },
+  {
+    "name": "Club Gordos ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      3
+    ],
+    "terms": "Club Gordos : Conoce el beneficio Providencia — Crédito y Débito Sin tope — Lunes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/providencia-1zglu1g",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-eb0a569ac940e4bc0401"
+  },
+  {
+    "name": "Fast Not Junk ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      3
+    ],
+    "terms": "Fast Not Junk : Conoce el beneficio Las Condes, Providencia, La Florida — Crédito y Débito Sin tope — Lunes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-iu1aqqjda",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b5c78867d592107183bd"
+  },
+  {
+    "name": "GRDS ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      3
+    ],
+    "terms": "GRDS : Conoce el beneficio Las Condes, Providencia, La Florida — Crédito y Débito Sin tope — Lunes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-y-miercoles-bykiarb",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-3ac399288589f74a85d9"
+  },
+  {
+    "name": "Shawarma Club ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      3
+    ],
+    "terms": "Shawarma Club : Conoce el beneficio Quinta Normal, Santiago — Crédito y Débito Sin tope — Lunes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/santiago-quinta-normal-f59rpck",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b8d31bbc5a3866069dee"
+  },
+  {
+    "name": "China 365 ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "terms": "China 365 : Conoce el beneficio Lo Barnechea — Crédito y Débito Sin tope — Lunes, Miércoles, Jueves, Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-miercoles-jueves-y-viernes-6uyqhar",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-68de7e10a0a8bb499277"
+  },
+  {
+    "name": "Provincia ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      5
+    ],
+    "terms": "Provincia : Conoce el beneficio Las Condes — Crédito y Débito Tope $ 20.000 — Lunes, Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/las-condes-qlsd06m",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-8650d828f143821dd918"
+  },
+  {
+    "name": "Barra de Pickles ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Barra de Pickles : Conoce el beneficio Ñuñoa — Crédito Tope $ 40.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/nunoa-6ln4spe",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-a7d3a07679a0d62d81fd"
+  },
+  {
+    "name": "Calle y Barrio ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Calle y Barrio : Conoce el beneficio Providencia — Crédito y Débito Tope $ 40.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/providencia-ixvok9",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-25baa6abc38cdbe8329d"
+  },
+  {
+    "name": "Cochinita Taquería ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Cochinita Taquería : Conoce el beneficio Santiago — Crédito y Débito Tope $ 20.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-santiago-8mdr0gj",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-20da16a20b6884eb31ac"
+  },
+  {
+    "name": "Inari Sushi ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Inari Sushi : Conoce el beneficio San Miguel — Crédito y Débito Tope $ 20.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/sushi-en-san-miguel-5ncth8e",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-3ea585b154b745878c4b"
+  },
+  {
+    "name": "Kleine Kneipe ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Kleine Kneipe : Conoce el beneficio Ñuñoa — Crédito Tope $ 40.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-nunoa-qhnc7db",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-5dc536154bc49baa98a5"
+  },
+  {
+    "name": "Momiji Ramen ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Momiji Ramen : Conoce el beneficio Recoleta — Crédito Tope $ 30.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/restaurante-japones-ht9d9l",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-87e3a7c689438e0dd457"
+  },
+  {
+    "name": "Santa Hamburguesa ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Santa Hamburguesa : Conoce el beneficio Providencia — Crédito y Débito Tope $ 20.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/providencia-iqcfk7a",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-3a81392b711ab3ca0299"
+  },
+  {
+    "name": "Tropicalia Beer Garden ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Tropicalia Beer Garden : Conoce el beneficio Vitacura — Crédito Tope $ 40.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-vitacura-23qzno",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-afdfb352c1558805c885"
+  },
+  {
+    "name": "Punto País ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2,
+      3
+    ],
+    "terms": "Punto País : Conoce el beneficio Ñuñoa — Crédito y Débito Tope $ 100.000 — Martes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-de-la-mejor-comida-en-nunoa-7nhrgji",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-bbdee9ac5b4b204aa4da"
+  },
+  {
+    "name": "Terraza Ibiza ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2,
+      3
+    ],
+    "terms": "Terraza Ibiza : Conoce el beneficio Peñaflor — Crédito y Débito Tope $ 20.000 — Martes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/restobar-penaflor-iw5n97o",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-08b686a7cd53ab566b46"
+  },
+  {
+    "name": "Café Meche ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "terms": "Café Meche : Conoce el beneficio Providencia — Crédito y Débito Tope $ 20.000 — Martes, Miércoles, Jueves, Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/providencia-3qwqhe5",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-5424794b09a0a3aebc77"
+  },
+  {
+    "name": "Bar Porfirio ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Bar Porfirio : Conoce el beneficio Providencia — Crédito y Débito Tope $ 50.000 — Martes, Miércoles Jueves, Viernes, Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/de-martes-a-sabado-en-providencia-xj8u07j",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-1adfb8c04a931531fa49"
+  },
+  {
+    "name": "Expendio ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Expendio : Conoce el beneficio Providencia — Crédito y Débito Tope $ 50.000 — Martes, Miércoles, Jueves, Viernes, Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/de-martes-a-sabado-en-providencia-3o4lh9",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-aa15bbde24b202936c84"
+  },
+  {
+    "name": "Bar Italia ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Bar Italia : Conoce el beneficio Providencia — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-providencia-f03tos",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-83dca226873779da6eca"
+  },
+  {
+    "name": "Bar Keller ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Bar Keller : Conoce el beneficio Providencia — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-providencia-df4wit",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-4f54a351f51c0c49f613"
+  },
+  {
+    "name": "Casa Vitalis ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Casa Vitalis : Conoce el beneficio Vitacura — Crédito y Débito Tope $ 20.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-para-disfrutar-con-amigos-um3jwdg",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-88c98515fe95b715d7da"
+  },
+  {
+    "name": "Diksabaa Shawarmas ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Diksabaa Shawarmas : Conoce el beneficio Peñalolén — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/penalolen-gwdh35",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-8218d3050a4899ca075d"
+  },
+  {
+    "name": "El Quincho del Cacho ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "El Quincho del Cacho : Conoce el beneficio Puente Alto, Cerrillos, San Bernando — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/puente-alto-cerrillos-san-bernando-129gje",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-03ee45e1d12602e3c275"
+  },
+  {
+    "name": "El Taringa ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "El Taringa : Conoce el beneficio Vitacura — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-vitacura-u0ftfg4",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-d8cba5dca0f418da3a6c"
+  },
+  {
+    "name": "La Chimba ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "La Chimba : Conoce el beneficio Providencia — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/providencia-sk274z",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-15997e691416e36057f3"
+  },
+  {
+    "name": "Lao Lao Foods ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Lao Lao Foods : Conoce el beneficio Providencia — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/providencia-z1h4cn7",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-233d0f931604c91bfc87"
+  },
+  {
+    "name": "Restaurant Misky Mikuy ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Restaurant Misky Mikuy : Conoce el beneficio La Reina — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-la-reina-j99wmvc",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b3df32c7e6d4791ce922"
+  },
+  {
+    "name": "Tres Valles Restaurant ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Tres Valles Restaurant : Conoce el beneficio Santiago — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/santiago-icrw8ock",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-26898ff4f5f43cd3dee4"
+  },
+  {
+    "name": "Impasto Restobar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3,
+      5
+    ],
+    "terms": "Impasto Restobar : Conoce el beneficio Providencia — Crédito y Débito Tope $ 40.000 — Miércoles, Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-y-viernes-en-providencia-sl3au9a",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-dd900371e74855a29c07"
+  },
+  {
+    "name": "AC Kitchen ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "AC Kitchen : Conoce el beneficio Providencia — Crédito Tope $ 100.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/ac-kitchen-jueves-providencia-zhqw115",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-d775d6ac7c1a9a9233dc"
+  },
+  {
+    "name": "Do Sushi ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Do Sushi : Conoce el beneficio Providencia — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-providencia-2k5eu2",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-742faf8ad24db1d358d3"
+  },
+  {
+    "name": "Hijo del Inca ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Hijo del Inca : Conoce el beneficio La Reina, Providencia — Crédito y Débito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-en-la-reina-y-providencia-3dkodv",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-2b3a5990b3c8d4a26d43"
+  },
+  {
+    "name": "Mr. Sabroso ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Mr. Sabroso : Conoce el beneficio Ñuñoa — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-nunoa-r6r4nlq",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-3bf884d78587e1241af9"
+  },
+  {
+    "name": "Restobar Bravos ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Restobar Bravos : Conoce el beneficio Peñalolén — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-penalolen-gsmt1rc",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-cd3f770fd7e4bab54de3"
+  },
+  {
+    "name": "Siete Negronis ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Siete Negronis : Conoce el beneficio Providencia — Crédito y Débito Sin tope — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/50-bertsbars-1e75t1w",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-4b4b98e02c21f9394572"
+  },
+  {
+    "name": "Cívico ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Cívico : Conoce el beneficio Santiago, Las Condes — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/santiago-las-condes-eo22z88",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b5ea6442885d2b412b7e"
+  },
+  {
+    "name": "Gueros ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Gueros : Conoce el beneficio Providencia, Ñuñoa — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/autentica-cocina-mexicana-para-disfrutar-30hr9m",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-09b30748d5aaa3eff11e"
+  },
+  {
+    "name": "Kechua ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Kechua : Conoce el beneficio Vitacura, Ñuñoa, Providencia — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-en-vitacura-providencia-y-nunoa-c6wq4pq",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-eaf447910c0aea683581"
+  },
+  {
+    "name": "La Parrilla del Guatón Jerez ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "La Parrilla del Guatón Jerez : Conoce el beneficio Vitacura, Lo Barnechea — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-vitacura-23kmx4v",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-409cadd2d4af513dbfee"
+  },
+  {
+    "name": "Quñi Chile ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Quñi Chile : Conoce el beneficio Santiago — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-santiago-cwcnpu3",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-f1a7f75446fd82d45e5d"
+  },
+  {
+    "name": "Rishtedar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Rishtedar : Conoce el beneficio Providencia, Vitacura, La Reina, Lo Barnechea — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-de-comida-india-3s1zpfb",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-ba65b1900680fb52cc79"
+  },
+  {
+    "name": "Wayna ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Wayna : Conoce el beneficio La Florida — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-en-la-florida-l2k95mc",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-0deaa35af0e52ff03313"
+  },
+  {
+    "name": "OIA ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5,
+      6
+    ],
+    "terms": "OIA : Conoce el beneficio Vitacura — Crédito y Débito Tope $ 20.000 — Viernes, Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-de-este-descuento-de-jueves-a-sabado-en-vitacura-ji2i3m",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-4d34add71b1efcb1d542"
+  },
+  {
+    "name": "Ciro's Bar Isidora ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "Ciro's Bar Isidora : Conoce el beneficio Las Condes — Crédito Tope $ 40.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-los-sabados-de-comida-chilena-y-de-ultramar-h4nl2xg",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-710333ebebd6d249a2f8"
+  },
+  {
+    "name": "El Club del Ramen ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "El Club del Ramen : Conoce el beneficio Huechuraba — Crédito Tope $ 40.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/huechuraba-dl8za7bh",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-e7a46cdb03f668ccdd53"
+  },
+  {
+    "name": "Espacio Camposano ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "Espacio Camposano : Conoce el beneficio Buin — Crédito Tope $ 20.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/sabados-en-buin-lu9mrjq",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-1902cfeca1cbef89dbd2"
+  },
+  {
+    "name": "Ruca Bar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "Ruca Bar : Conoce el beneficio Providencia — Crédito Tope $ 40.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/sabado-providencia-22p0esh",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-577e0c7b57f67b399a87"
+  },
+  {
+    "name": "Rugendas Restaurant ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "Rugendas Restaurant : Conoce el beneficio Las Condes — Crédito Tope $ 40.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/las-condes-u9mi7db",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-6d8f10ae5f621562e748"
+  },
+  {
+    "name": "The Bistró ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "The Bistró : Conoce el beneficio Las Condes — Crédito Tope $ 40.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/de-12.30-a-23.00-horas-af8r6rh",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-510a48fb8592ab15d96f"
+  },
+  {
+    "name": "Al Pesto Restaurante ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0
+    ],
+    "terms": "Al Pesto Restaurante : Conoce el beneficio Chicureo — Crédito Tope $ 40.000 — Domingo. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/domingo-chicureo-vzvaurd",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b147e304f16de87c3ba3"
+  },
+  {
+    "name": "Eskenazo ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0
+    ],
+    "terms": "Eskenazo : Conoce el beneficio Pirque — Crédito Tope $ 40.000 — Domingo. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/domingo-en-pirque-8bjvmpsj",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-8a6873aae70967d9a956"
+  },
+  {
+    "name": "Antonella Bar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "terms": "Antonella Bar : Conoce el beneficio Vitacura — Crédito y Débito Sin tope — Domingo, Lunes, Martes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/las-condes-y-vitacura-mnqaxi",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-e547ced343f32296503d"
+  },
+  {
+    "name": "Bar La Trova ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Bar La Trova : Conoce el beneficio Santiago — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-santiago-sdgph5",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-cfbbc2b594e2a97769ba"
+  },
+  {
+    "name": "Cava & Barrica ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Cava & Barrica : Conoce el beneficio Santiago — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-santiago-op2bys",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-624ad71a6421707bf959"
+  },
+  {
+    "name": "El Café Rosa ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "El Café Rosa : Conoce el beneficio Vitacura, Peñalolén, Colina, Providencia — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-todas-sus-sucursales-02bwzhl",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-2bac46037c22b722f925"
+  },
+  {
+    "name": "Roof Burger ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Roof Burger : Conoce el beneficio Vitacura, Peñalolén, Chicureo — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-todas-las-sucursales-yuz5i3h",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-2aedabe0e1d7422a2ca6"
+  },
+  {
+    "name": "Trattoria al Dente ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Trattoria al Dente : Conoce el beneficio Santiago — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-santiago-3dm1o9m",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-8b02e3e6b99db45f580f"
+  },
+  {
+    "name": "Kiara Nikkei ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Kiara Nikkei : Conoce el beneficio Lo Barnechea — Crédito Tope $ 100.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-lo-barnechea-snwcoa",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-1cb2417afc9015c51c74"
+  },
+  {
+    "name": "Casaluz ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Casaluz : Conoce el beneficio Providencia — Crédito Tope $ 100.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-providencia-oc7zhdk",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-6af838a52c31efd8a316"
+  },
+  {
+    "name": "La Vinoteca ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "La Vinoteca : Conoce el beneficio Vitacura, Providencia, Lo Barnechea — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vitacura-providencia-lo-barnechea-vina-del-mar-ketyfc",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-34807f5c7f7a74446a94"
+  },
+  {
+    "name": "Ari Nikkei ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Ari Nikkei : Conoce el beneficio Las Condes, Lo Barnechea — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/las-condes-y-lo-barnechea-j55gpam",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-8f061917e6ecd8014ffb"
+  },
+  {
+    "name": "Latin Hotel Marriott ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Latin Hotel Marriott : Conoce el beneficio Las Condes — Crédito Tope $ 100.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/las-condes-desde-las-18.00-hrs-44nbkxb",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-11a6ac6874aee83358d7"
+  },
+  {
+    "name": "Akún Bar Marriott ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Akún Bar Marriott : Conoce el beneficio Las Condes — Crédito Tope $ 100.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/akun-bar-las-condes-desde-las-16.00-hrs-xcn7fog",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-3d9732aa00846be72a68"
+  },
+  {
+    "name": "Cuerovaca ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Cuerovaca : Conoce el beneficio Vitacura — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-vitacura-vcbh2s",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-d2a8f7b895f4bc98d9fb"
+  },
+  {
+    "name": "Kató Tasty Caos ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Kató Tasty Caos : Conoce el beneficio Las Condes — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/isidora-goyenechea-hsofw38",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-508ee1f36ac1cf8440b8"
+  },
+  {
+    "name": "Piegari ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Piegari : Conoce el beneficio Vitacura — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-vitacura-ijlz0yf",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-a9687b87235b7b930a22"
+  },
+  {
+    "name": "Cafe Med Marriot ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "Cafe Med Marriot : Conoce el beneficio Las Condes — Crédito Tope $ 100.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/cafe-med-las-condes-desde-las-12.00-a-las-16.00-hrs-y6co8b1c",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-c7cf34208e6be4f5975f"
+  },
+  {
+    "name": "La Cocina de Javier ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "La Cocina de Javier : Conoce el beneficio Vitacura — Crédito Tope $ 100.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/sabado-vitacura-u1rume9",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-9e5946692c0ed94314e4"
+  },
+  {
+    "name": "Restaurante República de Arica ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      4
+    ],
+    "terms": "Restaurante República de Arica : Conoce el beneficio Arica — Crédito y Débito Tope $ 40.000 — Lunes, Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-y-jueves-arica-xqpmh7",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-f416fba58d7f3d16d2fc"
+  },
+  {
+    "name": "Amalfi Trattoria Bar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Amalfi Trattoria Bar : Conoce el beneficio Arica — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-arica-gzp7w89",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-36f0a6fda9f51a01a278"
+  },
+  {
+    "name": "Hey, Latte ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Hey, Latte : Conoce el beneficio Arica — Crédito y Débito Tope $ 20.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-arica-v4vdzc",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-44965aecb70f5667a812"
+  },
+  {
+    "name": "Coya ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Coya : Conoce el beneficio Arica — Crédito y Débito Tope $ 20.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-el-corazon-de-la-ciudad.-uw74jal",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-fab411d38ba5c94ef133"
+  },
+  {
+    "name": "Tenedor Libre Las Brasas ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Tenedor Libre Las Brasas : Conoce el beneficio Iquique — Crédito y Débito Tope $ 20.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/tenedor-libre-en-iquique-h330ijz",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-f0a2a514160f096c6940"
+  },
+  {
+    "name": "La Isla Restobar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "La Isla Restobar : Conoce el beneficio Iquique — Crédito y Débito Tope $ 20.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-los-miercoles-en-iquique-otlqgo",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-241254aaba04c9eb99cb"
+  },
+  {
+    "name": "Restaurante La Fuente Peruana ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Restaurante La Fuente Peruana : Conoce el beneficio Iquique — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-iquique-b36sbqnh",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-a28de04477e10706665d"
+  },
+  {
+    "name": "Bajo Tijuana ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Bajo Tijuana : Conoce el beneficio Antofagasta — Crédito y Débito Tope $ 20.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-antofagasta-20cn01w",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-5e8b08c7e52df0d508d7"
+  },
+  {
+    "name": "Puerto Caliche ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Puerto Caliche : Conoce el beneficio Antofagasta — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-antofagasta-ibrpoyf",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-ca8b7c20d0bfd82917a1"
+  },
+  {
+    "name": "Enkai Asian Food ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4,
+      6
+    ],
+    "terms": "Enkai Asian Food : Conoce el beneficio Antofagasta — Crédito y Débito Tope $ 20.000 — Jueves, Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-los-jueves-y-sabados-en-antofagasta-pcm133",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-046583529d751d288db1"
+  },
+  {
+    "name": "Hotel Antofagasta ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Hotel Antofagasta : Conoce el beneficio Antofagasta — Crédito y Débito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-antofagasta-omoc6ja",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-4fa85a9d4513cc5953b6"
+  },
+  {
+    "name": "Casa Bau Restaurant ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Casa Bau Restaurant : Conoce el beneficio Calama — Crédito Tope $ 40.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-calama-ysu614m",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-10c88169f4c17bb961d4"
+  },
+  {
+    "name": "Blind Bar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2,
+      3
+    ],
+    "terms": "Blind Bar : Conoce el beneficio Calama — Crédito y Débito Tope $ 20.000 — Martes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-los-martes-y-miercoles-en-calama-vtspos",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-a99f0ee701665de1c353"
+  },
+  {
+    "name": "Hikari Sushi ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Hikari Sushi : Conoce el beneficio Calama — Crédito y Débito Tope $ 20.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/sushi-en-calama-ifw5jau",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-343c48eb93d2bf819114"
+  },
+  {
+    "name": "Los Hornitos del Molle Restaurante ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "terms": "Los Hornitos del Molle Restaurante : Conoce el beneficio El Molle — Crédito y Débito Sin tope — Lunes, Martes, Miércoles, Jueves, Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-de-este-beneficio-de-lunes-a-viernes-en-el-molle-b0syh4h",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-08ab73ab66a061608300"
+  },
+  {
+    "name": "Jeró Bistró ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Jeró Bistró : Conoce el beneficio Maitencillo — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-maitencillo-9dxtd9c",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-0b0c3b0eb32cd1f76d7f"
+  },
+  {
+    "name": "OMediterraneo ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "terms": "OMediterraneo : Conoce el beneficio Quillota — Crédito y Débito Tope $ 20.000 — Lunes, Martes, Miércoles, Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/quillota-5oaw3er",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-eff9cc523b74d518524d"
+  },
+  {
+    "name": "Koala Sushi ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "terms": "Koala Sushi : Conoce el beneficio Valparaíso, Viña del Mar — Crédito y Débito Tope $ 20.000 — Lunes, Martes, Miércoles, Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/valparaiso-y-vina-del-mar-6q2uu9",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-2c2e2c29b96372a0fbf6"
+  },
+  {
+    "name": "Fud Market ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      3
+    ],
+    "terms": "Fud Market : Conoce el beneficio Viña del Mar — Crédito y Débito Sin tope — Lunes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-srnyze",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-81ca6ef0f518f8783fff"
+  },
+  {
+    "name": "María Clarita ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      3
+    ],
+    "terms": "María Clarita : Conoce el beneficio Viña del Mar — Crédito y Débito Sin tope — Lunes, Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/taqueria-y-tequileria-ow0yjup",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b44f81baef8b73fb2e31"
+  },
+  {
+    "name": "La Cuina Restaurant ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2,
+      4
+    ],
+    "terms": "La Cuina Restaurant : Conoce el beneficio San Antonio — Crédito y Débito Tope $ 80.000 — Martes, Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/san-antonio-auo47g",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-a74547871ab7294736a8"
+  },
+  {
+    "name": "MaliZioso ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "MaliZioso : Conoce el beneficio Valparaíso — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-valparaiso-vnibje",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b7752c4fc37eb832572f"
+  },
+  {
+    "name": "Don Emelio ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Don Emelio : Conoce el beneficio Viña del Mar — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-w0st57g",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-e2c32180a243514d6d5b"
+  },
+  {
+    "name": "Angélica ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Angélica : Conoce el beneficio Viña del Mar — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-3j7rrng",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-2dec47fe16e0279f4496"
+  },
+  {
+    "name": "Burgery ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Burgery : Conoce el beneficio Viña del Mar — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-5fgqx8",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-84a29bff76fa258da4d9"
+  },
+  {
+    "name": "Idílico ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Idílico : Conoce el beneficio Viña del Mar — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-kaqd4nk",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-678cf211da5337c82ee8"
+  },
+  {
+    "name": "La Schopería 4 1/2 ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "La Schopería 4 1/2 : Conoce el beneficio Viña del Mar — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-jmku55e",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-3b1bde68406c0406bc69"
+  },
+  {
+    "name": "Central55 ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Central55 : Conoce el beneficio Viña del Mar, Reñaca — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-y-renaca-8azbafa",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-26cd5cc5ecabc29c7fb6"
+  },
+  {
+    "name": "La Mulata ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "La Mulata : Conoce el beneficio Iquique — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/la-mejor-cocina-fusion-peruana-en-iquique-z9gzp3u",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-342d5e97d525dc4b930d"
+  },
+  {
+    "name": "Piso 28 ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "Piso 28 : Conoce el beneficio Antofagasta — Crédito Tope $ 100.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/sabado-antofagasta-1axii1pa",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-5f7f6060a6627142d321"
+  },
+  {
+    "name": "La Caperucita y el Lobo ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "La Caperucita y el Lobo : Conoce el beneficio Valparaíso — Crédito Tope $ 100.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-en-valparaiso-5bgw6ke",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-df59479e9df6c4ba8663"
+  },
+  {
+    "name": "Bocas del Mar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Bocas del Mar : Conoce el beneficio Pichilemu — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/para-disfrutar-tu-escapada-en-pichilemu-5fhzh1",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-7313818f058a486f6a8d"
+  },
+  {
+    "name": "La Loba ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0
+    ],
+    "terms": "La Loba : Conoce el beneficio Pichilemu — Crédito Tope $ 40.000 — Domingo. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/domingo-pichilemu-uk3k0k",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-7e938b5ab96c40ab4afe"
+  },
+  {
+    "name": "Ventura Restaurant ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      5
+    ],
+    "terms": "Ventura Restaurant : Conoce el beneficio Talca — Crédito y Débito Tope $ 20.000 — Lunes, Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-de-este-beneficio-los-lunes-y-viernes-en-talca-amk2hfi",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-e7e5039b73fe865b8f8c"
+  },
+  {
+    "name": "La Redonda Pizzería ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "La Redonda Pizzería : Conoce el beneficio Talca — Crédito y Débito Tope $ 20.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/pizzeria-argentina-en-talca-ia5vjr",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-d50bbc6a86bc1d1bf195"
+  },
+  {
+    "name": "La Hacienda Talca ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "La Hacienda Talca : Conoce el beneficio Talca — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-los-miercoles-en-talca-6li5yjd",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-d7b600795a47d2557db1"
+  },
+  {
+    "name": "Lo de Julio ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Lo de Julio : Conoce el beneficio Talca — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-talca-dalioau",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-450484139836c8a5f3b8"
+  },
+  {
+    "name": "Fuegos de Raidho ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Fuegos de Raidho : Conoce el beneficio Talca — Crédito y Débito Tope $ 20.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/para-disfrutar-en-talca-c6wca5",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-86352149fcc45bdb79e2"
+  },
+  {
+    "name": "Gaetano ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Gaetano : Conoce el beneficio Talca — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-los-jueves-en-talca-2ubk0e",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-bf5f88f55d028ae54d0a"
+  },
+  {
+    "name": "Hestia ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Hestia : Conoce el beneficio Talca — Crédito y Débito Tope $ 20.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-tu-beneficio-en-talca-9xk7dq9",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-009d6452446e734219d7"
+  },
+  {
+    "name": "La Fábrica ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "La Fábrica : Conoce el beneficio Talca — Crédito y Débito Sin tope — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-en-talca-o3dmydo",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-bab6c5e70c947a5148b2"
+  },
+  {
+    "name": "Raidho ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Raidho : Conoce el beneficio Talca — Crédito y Débito Tope $ 20.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-en-talca-7tglzx",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b8c57a3ade4e0da0f877"
+  },
+  {
+    "name": "Antu ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Antu : Conoce el beneficio Curicó — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-curico-l2t4739",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-705931b62b1df9cf9e77"
+  },
+  {
+    "name": "Qnto ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Qnto : Conoce el beneficio Concepción — Crédito y Débito Tope $ 20.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-concepcion-rs1qwfe",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-2922c047cee26c11260e"
+  },
+  {
+    "name": "Bandura Restobar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Bandura Restobar : Conoce el beneficio Concepción — Crédito y Débito Tope $ 30.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/concepcion-52ybqx7",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-31c9e9454882c356f785"
+  },
+  {
+    "name": "Lebol ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Lebol : Conoce el beneficio Concepción — Crédito y Débito Tope $ 20.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-concepcion-10k1w7",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-6935e07b5bfb0b74b95b"
+  },
+  {
+    "name": "Augusta Bar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "Augusta Bar : Conoce el beneficio Concepción — Crédito Tope $ 40.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-concepcion-o5p6bib",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b22cebcfb0c0374fafc2"
+  },
+  {
+    "name": "Fusión Restobar By Queens ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "Fusión Restobar By Queens : Conoce el beneficio Concepción — Crédito Tope $ 40.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/sabado-concepcion-y20qvz9",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-e6238a12246c96db0a0d"
+  },
+  {
+    "name": "Anna Bistró ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Anna Bistró : Conoce el beneficio Los Ángeles — Crédito Tope $ 40.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-los-angeles-1eyh54o",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-cc1d97c90e44be5736ea"
+  },
+  {
+    "name": "Puente del Inca ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Puente del Inca : Conoce el beneficio Los Ángeles — Crédito y Débito Tope $ 20.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/los-angeles-4vs8kx",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-391ec49e4e0f0914d3d5"
+  },
+  {
+    "name": "Martina Lounge Bar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Martina Lounge Bar : Conoce el beneficio Temuco — Crédito Tope $ 40.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-temuco-htkws0m",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-2764669676a9328177f1"
+  },
+  {
+    "name": "Reqle Café Bar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Reqle Café Bar : Conoce el beneficio Temuco — Crédito y Débito Tope $ 20.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-en-temuco-y4sm2sr",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-6128f2d65ffa8f1a8447"
+  },
+  {
+    "name": "Las Tranqueras ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Las Tranqueras : Conoce el beneficio Temuco — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/carnes-para-disfrutar-en-temuco-ue5qshp",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-379282304b69a7f72b25"
+  },
+  {
+    "name": "DC Araucanía ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "DC Araucanía : Conoce el beneficio Temuco — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-araucania-56yqn62w",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-057f963e138cf1d1afd0"
+  },
+  {
+    "name": "Allegro Café & Gelato ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "terms": "Allegro Café & Gelato : Conoce el beneficio Temuco — Crédito y Débito Tope $ 20.000 — Todos los días. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-todos-los-dias-en-temuco-e3hr37l",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-271d511ae48ded6adf4d"
+  },
+  {
+    "name": "Dominga Bistró Valdivia ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Dominga Bistró Valdivia : Conoce el beneficio Valdivia — Crédito Tope $ 40.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/valdivia-73pse8t",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-bf0cfa81f7d72fce1a93"
+  },
+  {
+    "name": "Rogusta ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Rogusta : Conoce el beneficio Valdivia — Crédito y Débito Sin tope — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-en-valdivia-hymt2ry",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b9c3592e3ca2e7f12118"
+  },
+  {
+    "name": "Dejavu Cocina y Bar ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Dejavu Cocina y Bar : Conoce el beneficio Valdivia — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-valdivia-0l8f1i3",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-59552cb3678c51be9451"
+  },
+  {
+    "name": "Fogón Greed ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "Fogón Greed : Conoce el beneficio Osorno — Crédito Tope $ 40.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/fogon-greed-sabado-osorno-ut03zu",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-2fae95f0bb0bf1b5a258"
+  },
+  {
+    "name": "Cascadas Hotel ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito y débito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Cascadas Hotel : Conoce el beneficio Llanquihue — Crédito y Débito Tope $ 30.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-llanquihue-leho6ec",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-067efb6a69fe44ee773f"
+  },
+  {
+    "name": "Claro Restaurante ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Claro Restaurante : Conoce el beneficio Coyhaique — Crédito Tope $ 40.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-coyhaique-u7y1gi9",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-5e522b1796fa87d475d6"
+  },
+  {
+    "name": "La Hacienda de Machalí ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "La Hacienda de Machalí : Conoce el beneficio Machalí — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-los-viernes-6h3hbyw",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-0ada55eab085c9449073"
+  },
+  {
+    "name": "La Foresta Coffee ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "La Foresta Coffee : Conoce el beneficio Providencia — Crédito Tope $ 40.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-de-brunch-en-providencia-a583dj9",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-edd246908845271f593f"
+  },
+  {
+    "name": "Living Café ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      1
+    ],
+    "terms": "Living Café : Conoce el beneficio Las Condes — Crédito Tope $ 40.000 — Lunes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-de-brunch-en-las-condes-18toyi8",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-593ca8ec8d10b4d3fbdc"
+  },
+  {
+    "name": "Casa Mo ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Casa Mo : Conoce el beneficio Vitacura — Crédito Tope $ 40.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-de-brunch-en-viitacura-99tjb2x",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-9b9194a2422e6d9ae000"
+  },
+  {
+    "name": "Tencha Matcheria ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "terms": "Tencha Matcheria : Conoce el beneficio Ñuñoa — Crédito Tope $ 40.000 — Martes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-de-brunch-en-providencia-ui97vf",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-00e111fe19a6fbfb5669"
+  },
+  {
+    "name": "Libertario Coffee ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Libertario Coffee : Conoce el beneficio Vitacura — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-de-brunch-en-vitacura-0abaw2",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-f03edce22e33ff016dcc"
+  },
+  {
+    "name": "Batard ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      3
+    ],
+    "terms": "Batard : Conoce el beneficio Providencia — Crédito Tope $ 40.000 — Miércoles. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-de-brunch-en-providencia-zf1059k",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-78d85e31de4b5c4bf9ac"
+  },
+  {
+    "name": "Viasanto ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Viasanto : Conoce el beneficio Las Condes — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-de-brunch-en-las-condes-3r6ng8",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-ecf1e41d3adf0d4220b3"
+  },
+  {
+    "name": "Norai ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      4
+    ],
+    "terms": "Norai : Conoce el beneficio Providencia — Crédito Tope $ 40.000 — Jueves. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-de-brunch-en-providencia-pf00hpm",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-af9b4b126dd282000b09"
+  },
+  {
+    "name": "Nana's Fruit ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Nana's Fruit : Conoce el beneficio Providencia — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-de-brunch-en-las-condes-phvpjnk",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-8aee35c8e6eb2d83c1a7"
+  },
+  {
+    "name": "Pascucci ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      5
+    ],
+    "terms": "Pascucci : Conoce el beneficio Las Condes — Crédito Tope $ 40.000 — Viernes. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-de-brunch-en-providencia-aeo26rc",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-337ff8018a356407c6d9"
+  },
+  {
+    "name": "Portokali ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      6
+    ],
+    "terms": "Portokali : Conoce el beneficio Vitacura — Crédito Tope $ 40.000 — Sábado. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/sabado-de-brunch-en-vitacura-mt0792i",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-c356073cb054042f8389"
+  },
+  {
+    "name": "Bassotto Café ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0
+    ],
+    "terms": "Bassotto Café : Conoce el beneficio Las Condes — Crédito Tope $ 40.000 — Domingo. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/domingo-de-brunch-en-las-condes-zhh46xm",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-b5981b71bac5b21c1303"
+  },
+  {
+    "name": "The Tearapy House ",
+    "bank": "Bci",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0
+    ],
+    "terms": "The Tearapy House : Conoce el beneficio Vitacura — Crédito Tope $ 40.000 — Domingo. Consulta las condiciones oficiales.",
+    "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/domingo-de-brunch-en-vitacura-naji9p",
+    "checked": "2026-12-11",
+    "id": "bci-tabla-ff673047cb776771d2f2"
   }
 ]

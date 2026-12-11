@@ -46,7 +46,7 @@
       "planned_details": 19,
       "new_budget": 18,
       "table_candidates": 238,
-      "table_approved": 0,
+      "table_approved": 188,
       "monitor": {
         "status": "operativo",
         "http_ok": 20,
@@ -98,8 +98,8 @@
       "errors": [],
       "planned_details": 18,
       "new_budget": 18,
-      "detail_candidates": 6,
-      "detail_incomplete": 12,
+      "detail_candidates": 7,
+      "detail_incomplete": 11,
       "detail_approved": 0,
       "monitor": {
         "status": "operativo",
@@ -167,8 +167,8 @@
       }
     }
   },
-  "pending": 298,
-  "published": 6,
+  "pending": 116,
+  "published": 194,
   "collector_version": "4.4",
-  "retained_pending": 2
+  "retained_pending": 8
 }
