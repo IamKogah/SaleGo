@@ -10,74 +10,165 @@
         "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/Unimarc---bancoestado--bieeeneficios-que-te-vienen-bien.html: Contenido insuficiente o dinámico",
         "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/uber-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html: Contenido insuficiente o dinámico",
         "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pizza-pizza---beneficios-bancoestado.html: Contenido insuficiente o dinámico"
-      ]
+      ],
+      "planned_details": 5,
+      "new_budget": 18,
+      "monitor": {
+        "status": "error",
+        "http_ok": 6,
+        "browser_attempts": 0,
+        "browser_ok": 0,
+        "browser_errors": [],
+        "browser_enabled": false
+      }
     },
     "Santander": {
       "discovered": 0,
       "checked_ok": 0,
       "errors": [
         "Portal: HTTP Error 403: Forbidden"
-      ]
+      ],
+      "planned_details": 0,
+      "new_budget": 18,
+      "monitor": {
+        "status": "acceso_restringido",
+        "http_ok": 0,
+        "browser_attempts": 0,
+        "browser_ok": 0,
+        "browser_errors": [],
+        "browser_enabled": false
+      }
     },
     "Bci": {
       "discovered": 214,
-      "checked_ok": 13,
+      "checked_ok": 19,
       "errors": [],
+      "planned_details": 19,
+      "new_budget": 18,
       "table_candidates": 238,
-      "table_approved": 0
+      "table_approved": 0,
+      "monitor": {
+        "status": "operativo",
+        "http_ok": 20,
+        "browser_attempts": 0,
+        "browser_ok": 0,
+        "browser_errors": [],
+        "browser_enabled": false
+      }
     },
     "Banco de Chile": {
       "discovered": 3,
       "checked_ok": 3,
       "errors": [],
+      "planned_details": 3,
+      "new_budget": 6,
       "detail_candidates": 0,
       "detail_incomplete": 3,
-      "detail_approved": 0
+      "detail_approved": 0,
+      "monitor": {
+        "status": "sin_fichas",
+        "http_ok": 4,
+        "browser_attempts": 0,
+        "browser_ok": 0,
+        "browser_errors": [],
+        "browser_enabled": false
+      }
     },
     "Banco Falabella": {
       "discovered": 2,
       "checked_ok": 2,
       "errors": [],
+      "planned_details": 2,
+      "new_budget": 6,
       "detail_candidates": 0,
       "detail_incomplete": 2,
-      "detail_approved": 0
+      "detail_approved": 0,
+      "monitor": {
+        "status": "sin_fichas",
+        "http_ok": 3,
+        "browser_attempts": 0,
+        "browser_ok": 0,
+        "browser_errors": [],
+        "browser_enabled": false
+      }
     },
     "Itaú": {
       "discovered": 102,
-      "checked_ok": 6,
+      "checked_ok": 18,
       "errors": [],
-      "detail_candidates": 2,
-      "detail_incomplete": 4,
-      "detail_approved": 0
+      "planned_details": 18,
+      "new_budget": 18,
+      "detail_candidates": 6,
+      "detail_incomplete": 12,
+      "detail_approved": 0,
+      "monitor": {
+        "status": "operativo",
+        "http_ok": 19,
+        "browser_attempts": 0,
+        "browser_ok": 0,
+        "browser_errors": [],
+        "browser_enabled": false
+      }
     },
     "Tenpo": {
       "discovered": 18,
-      "checked_ok": 6,
+      "checked_ok": 12,
       "errors": [],
-      "detail_candidates": 0,
-      "detail_incomplete": 6,
-      "detail_approved": 0
+      "planned_details": 12,
+      "new_budget": 12,
+      "detail_candidates": 1,
+      "detail_incomplete": 11,
+      "detail_approved": 0,
+      "monitor": {
+        "status": "operativo",
+        "http_ok": 13,
+        "browser_attempts": 0,
+        "browser_ok": 0,
+        "browser_errors": [],
+        "browser_enabled": false
+      }
     },
     "MACHBANK": {
-      "discovered": 1,
-      "checked_ok": 0,
+      "discovered": 4,
+      "checked_ok": 3,
       "errors": [
-        "Portal: Respuesta demasiado grande",
-        "https://www.machbank.cl/beneficios/detalle/20-descuento-app-mcdonald: Respuesta demasiado grande"
+        "https://www.machbank.cl/beneficios/detalle/20-descuento-en-salcobrand: HTTP Error 404: Not Found"
       ],
+      "planned_details": 4,
+      "new_budget": 10,
       "detail_candidates": 0,
-      "detail_incomplete": 0,
-      "detail_approved": 0
+      "detail_incomplete": 3,
+      "detail_approved": 0,
+      "monitor": {
+        "status": "parcial",
+        "http_ok": 4,
+        "browser_attempts": 0,
+        "browser_ok": 0,
+        "browser_errors": [],
+        "browser_enabled": false
+      }
     },
     "Scotiabank": {
       "discovered": 1,
       "checked_ok": 1,
       "errors": [],
+      "planned_details": 1,
+      "new_budget": 6,
       "detail_candidates": 0,
       "detail_incomplete": 1,
-      "detail_approved": 0
+      "detail_approved": 0,
+      "monitor": {
+        "status": "sin_fichas",
+        "http_ok": 2,
+        "browser_attempts": 0,
+        "browser_ok": 0,
+        "browser_errors": [],
+        "browser_enabled": false
+      }
     }
   },
-  "pending": 269,
-  "published": 6
+  "pending": 298,
+  "published": 6,
+  "collector_version": "4.4",
+  "retained_pending": 2
 }
