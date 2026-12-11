@@ -1,0 +1,50 @@
+name: SaleGo - Auditoría Deep Extraction 4.6
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Fichas por banco (1-12)
+        default: '6'
+        type: choice
+        options: ['3','6','12']
+      browser:
+        description: Activar navegador solo con autorización configurada
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: salego-audit46
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s collector46 -v
+      - name: Install optional browser
+        if: inputs.browser && vars.SALEGO_BROWSER_AUTHORIZATION != ''
+        run: |
+          pip install 'playwright==1.51.0'
+          python -m playwright install --with-deps chromium
+      - name: Audit
+        env:
+          SALEGO_BROWSER_AUTHORIZATION: ${{ inputs.browser && vars.SALEGO_BROWSER_AUTHORIZATION || '' }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          if test -f collector46/progreso.json; then
+            python collector46/deep.py --limit "$LIMIT" --previous collector46/progreso.json
+          else
+            python collector46/deep.py --limit "$LIMIT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SaleGo46-auditoria
+          path: audit46/*
+          if-no-files-found: warn
+          retention-days: 7
