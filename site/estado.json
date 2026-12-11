@@ -43,15 +43,15 @@
       "detail_approved": 0
     },
     "Itaú": {
-      "discovered": 100,
+      "discovered": 102,
       "checked_ok": 6,
       "errors": [],
-      "detail_candidates": 1,
-      "detail_incomplete": 5,
+      "detail_candidates": 2,
+      "detail_incomplete": 4,
       "detail_approved": 0
     },
     "Tenpo": {
-      "discovered": 15,
+      "discovered": 18,
       "checked_ok": 6,
       "errors": [],
       "detail_candidates": 0,
