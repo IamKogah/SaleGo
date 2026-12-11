@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """SaleGo: public-link discovery + conservative reviewed publication. Stdlib only."""
-import argparse, datetime as dt, hashlib, json, re, sqlite3, time, urllib.request, urllib.parse, urllib.robotparser
+import argparse, datetime as dt, hashlib, json, re, sqlite3, time, urllib.request, urllib.parse, urllib.robotparser, urllib.error
 from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
+import multibanco as multi
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'data'; SITE=ROOT/'site'
 UA='SaleGoBot/1.0'; MAX_BYTES=3_000_000
 SOURCES={
  'BancoEstado':('https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html','nwm.bancoestado.cl'),
  'Santander':('https://banco.santander.cl/beneficios','banco.santander.cl'),
  'Bci':('https://www.bci.cl/beneficios/beneficios-del-mes','www.bci.cl')}
+SOURCES.update(multi.SOURCES)
 class HTML(HTMLParser):
- def __init__(self): super().__init__(convert_charrefs=True); self.links=[]; self.parts=[]; self.skip=0; self.tables=[]; self.table=None; self.row=None; self.cell=None; self.anchor=None
+ def __init__(self): super().__init__(convert_charrefs=True); self.links=[]; self.parts=[]; self.skip=0; self.tables=[]; self.table=None; self.row=None; self.cell=None; self.anchor=None; self.headings=[]; self.heading=None
  def handle_starttag(self,tag,attrs):
   if tag in ('script','style','noscript'): self.skip+=1
+  if tag in ('h1','h2','h3') and not self.skip:self.heading=(tag,[])
   if tag=='table': self.table=[]
   if tag=='tr' and self.table is not None: self.row=[]
   if tag in ('td','th') and self.row is not None: self.cell={'text':[], 'links':[], 'alt':[], 'header':tag=='th'}
@@ -26,6 +29,7 @@ class HTML(HTMLParser):
      self.anchor=[href,[]]; self.cell['links'].append(self.anchor)
  def handle_endtag(self,tag):
   if tag in ('script','style','noscript'):self.skip=max(0,self.skip-1)
+  if self.heading and tag==self.heading[0]:self.headings.append(self.heading);self.heading=None
   if tag=='a': self.anchor=None
   if tag in ('td','th') and self.cell is not None:
    self.row.append(self.cell); self.cell=None; self.anchor=None
@@ -36,6 +40,7 @@ class HTML(HTMLParser):
  def handle_data(self,data):
   if not self.skip:
    self.parts.append(data)
+   if self.heading is not None:self.heading[1].append(data)
    if self.cell is not None: self.cell['text'].append(data)
    if self.anchor is not None: self.anchor[1].append(data)
  def content(self):return ' '.join(' '.join(self.parts).split())
@@ -58,6 +63,7 @@ def fetch(url,host):
  if not robots[host].can_fetch(UA,url):raise PermissionError('robots.txt no autoriza consulta')
  h=HTML();h.feed(raw(url,host));return h
 def discover(bank,base,links):
+ if bank in multi.SOURCES:return multi.links(bank,base,links)
  host=SOURCES[bank][1]; out=set()
  for href in links:
   u=urllib.parse.urljoin(base,href);p=urllib.parse.urlsplit(u);u=urllib.parse.urlunsplit((p.scheme,p.netloc,p.path,'',''))
@@ -118,18 +124,24 @@ def connect(path):
  db.executescript('''CREATE TABLE IF NOT EXISTS pages(url TEXT PRIMARY KEY,bank TEXT NOT NULL,hash TEXT,checked TEXT,error TEXT); CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY,day TEXT,report TEXT); CREATE TABLE IF NOT EXISTS offers(id TEXT PRIMARY KEY,url TEXT,record TEXT,review_hash TEXT);''');return db
 def write(path,obj):path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def sync(db,approved,day,fetcher=fetch,limit=12):
- report={'date':day,'sources':{},'pending':0,'published':0}; pending=[]; published=[]; table_rows=[]
+ report={'date':day,'sources':{},'pending':0,'published':0}; pending=[]; published=[]; table_rows=[]; detail_rows=[]
  row_approved={o.get('row_hash'):o for o in approved if o.get('row_hash')}; approved=[o for o in approved if not o.get('row_hash')]
  for bank,(base,host) in SOURCES.items():
-  existing=[o['url'] for o in approved if o['bank']==bank]; links=[]; errors=[]
+  existing=[o['url'] for o in approved if o['bank']==bank]; links=[]; errors=[]; extracted=0; incomplete=0; blocked=False
+  if bank in multi.SOURCES:existing += [o['url'] for o in row_approved.values() if o.get('bank')==bank and multi.detail(bank,o['url']) and o.get('end','')>=day]
   try:
    portal=fetcher(base,host);links=discover(bank,base,portal.links)
    if bank=='Bci':table_rows=bci_rows(portal,day)
-  except Exception as e:errors.append('Portal: '+str(e))
+  except Exception as e:
+   errors.append('Portal: '+str(e))
+   blocked=isinstance(e,PermissionError) or (isinstance(e,urllib.error.HTTPError) and e.code in (401,403,429))
+  # Known detail seeds are used only through the same robots/HTTP checks.
+  if bank in multi.SOURCES and not links and not blocked:links=multi.links(bank,base,[])
+  if blocked:existing=[];links=[]
   # Rotate unreviewed links by oldest check, with reviewed offers checked first.
   def priority(u):
    r=db.execute('SELECT checked FROM pages WHERE url=?',(u,)).fetchone();return (r[0] if r else '',u)
-  urls=list(dict.fromkeys(existing+sorted(links,key=priority)[:limit]))
+  urls=list(dict.fromkeys(existing+sorted(links,key=priority)[:min(limit,6) if bank in multi.SOURCES else limit]))
   good=0
   for u in urls:
    try:
@@ -137,15 +149,24 @@ def sync(db,approved,day,fetcher=fetch,limit=12):
     if len(text)<200:raise ValueError('Contenido insuficiente o dinámico')
     sha=digest(text);db.execute('INSERT OR REPLACE INTO pages VALUES(?,?,?,?,NULL)',(u,bank,sha,day));good+=1
     matches=[o for o in approved if o['url']==u and o.get('review_hash')==sha]
-    if not matches:pending.append({'bank':bank,'url':u,'hash':sha,'date':day,'preview':text[:350]})
+    if bank in multi.SOURCES:
+     rec,reason=multi.extract(bank,u,h,day)
+     if rec:detail_rows.append(rec);extracted+=1
+     else:
+      incomplete+=1
+      if not matches:pending.append({'bank':bank,'url':u,'hash':sha,'date':day,'preview':text[:350],'reason':reason})
+    elif not matches:pending.append({'bank':bank,'url':u,'hash':sha,'date':day,'preview':text[:350]})
    except Exception as e:
     errors.append(u+': '+str(e));db.execute('INSERT INTO pages(url,bank,checked,error) VALUES(?,?,?,?) ON CONFLICT(url) DO UPDATE SET checked=excluded.checked,error=excluded.error',(u,bank,day,str(e)))
+    if isinstance(e,PermissionError) or (isinstance(e,urllib.error.HTTPError) and e.code in (401,403,429)):break
   report['sources'][bank]={'discovered':len(links),'checked_ok':good,'errors':errors}
+  if bank in multi.SOURCES:report['sources'][bank].update(detail_candidates=extracted,detail_incomplete=incomplete,detail_approved=0)
  db.execute('DELETE FROM offers')
  for original in approved:
   o=dict(original);review=o.pop('review_hash',None);r=db.execute('SELECT * FROM pages WHERE url=?',(o['url'],)).fetchone()
   db.execute('INSERT INTO offers VALUES(?,?,?,?)',(o['id'],o['url'],json.dumps(o,ensure_ascii=False),review))
   if o['end']<day:continue
+  if o['bank'] in multi.SOURCES:continue # New banks use explicit structured approval only.
   if review:
    if not r or r['error'] or r['hash']!=review or r['checked']!=day:continue
    o['checked']=day
@@ -160,6 +181,14 @@ def sync(db,approved,day,fetcher=fetch,limit=12):
    clean=dict(record);clean.pop('row_hash');published.append(clean)
    db.execute('INSERT OR REPLACE INTO offers VALUES(?,?,?,?)',(clean['id'],clean['url'],json.dumps(clean,ensure_ascii=False),key))
   else:pending.append({'bank':'Bci','url':record['url'],'date':day,'hash':key,'type':'bci_table','record':record})
+ # Same review gate as Bci: publish only a freshly read, unchanged record.
+ for record in {r['row_hash']:r for r in detail_rows}.values():
+  key=record['row_hash']; bank=record['bank']
+  if key in row_approved:
+   clean=dict(record);clean.pop('row_hash');published.append(clean)
+   db.execute('INSERT OR REPLACE INTO offers VALUES(?,?,?,?)',(clean['id'],clean['url'],json.dumps(clean,ensure_ascii=False),key))
+   report['sources'][bank]['detail_approved']+=1
+  else:pending.append({'bank':bank,'url':record['url'],'date':day,'hash':key,'type':'bank_detail','record':record})
  report['sources']['Bci']['table_candidates']=len(table_rows)
  report['sources']['Bci']['table_approved']=sum(r['row_hash'] in row_approved for r in table_rows)
  report['pending']=len(pending);report['published']=len(published);db.execute('INSERT INTO runs(day,report) VALUES(?,?)',(day,json.dumps(report,ensure_ascii=False)));db.commit();return published,pending,report
