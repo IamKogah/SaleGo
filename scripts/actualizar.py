@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import multibanco as multi
+import smart
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'data'; SITE=ROOT/'site'
 UA='SaleGoBot/1.0'; MAX_BYTES=3_000_000
 SOURCES={
@@ -52,10 +53,11 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 opener=urllib.request.build_opener(NoRedirect()); robots={}; last={}
 def raw(url,host):
  if not allowed(url,host):raise ValueError('Dominio no autorizado')
- wait=2-(time.monotonic()-last.get(host,0));time.sleep(max(0,wait));last[host]=time.monotonic()
+ wait=max(2,(robots[host].crawl_delay(UA) or 0) if host in robots else 2)-(time.monotonic()-last.get(host,0));time.sleep(max(0,wait));last[host]=time.monotonic()
  with opener.open(urllib.request.Request(url,headers={'User-Agent':UA,'Accept':'text/html,text/plain'}),timeout=20) as r:
-  b=r.read(MAX_BYTES+1)
-  if len(b)>MAX_BYTES:raise ValueError('Respuesta demasiado grande')
+  cap=12_000_000 if host=='www.machbank.cl' else MAX_BYTES
+  b=r.read(cap+1)
+  if len(b)>cap:raise ValueError('Respuesta demasiado grande')
   return b.decode(r.headers.get_content_charset() or 'utf-8',errors='replace')
 def fetch(url,host):
  if host not in robots:
@@ -124,7 +126,7 @@ def connect(path):
  db.executescript('''CREATE TABLE IF NOT EXISTS pages(url TEXT PRIMARY KEY,bank TEXT NOT NULL,hash TEXT,checked TEXT,error TEXT); CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY,day TEXT,report TEXT); CREATE TABLE IF NOT EXISTS offers(id TEXT PRIMARY KEY,url TEXT,record TEXT,review_hash TEXT);''');return db
 def write(path,obj):path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def sync(db,approved,day,fetcher=fetch,limit=12):
- report={'date':day,'sources':{},'pending':0,'published':0}; pending=[]; published=[]; table_rows=[]; detail_rows=[]
+ report={'date':day,'sources':{},'pending':0,'published':0,'collector_version':'4.4'}; pending=[]; published=[]; table_rows=[]; detail_rows=[]; checked_urls=set(); smart.queue_init(db); all_approved=list(approved)
  row_approved={o.get('row_hash'):o for o in approved if o.get('row_hash')}; approved=[o for o in approved if not o.get('row_hash')]
  for bank,(base,host) in SOURCES.items():
   existing=[o['url'] for o in approved if o['bank']==bank]; links=[]; errors=[]; extracted=0; incomplete=0; blocked=False
@@ -139,27 +141,29 @@ def sync(db,approved,day,fetcher=fetch,limit=12):
   if bank in multi.SOURCES and not links and not blocked:links=multi.links(bank,base,[])
   if blocked:existing=[];links=[]
   # Rotate unreviewed links by oldest check, with reviewed offers checked first.
-  def priority(u):
-   r=db.execute('SELECT checked FROM pages WHERE url=?',(u,)).fetchone();return (r[0] if r else '',u)
-  urls=list(dict.fromkeys(existing+sorted(links,key=priority)[:min(limit,6) if bank in multi.SOURCES else limit]))
+  # New links first, then rotate least recently attempted (including failures).
+  cap=min(limit,smart.LIMITS.get(bank,6)) if bank in multi.SOURCES else limit
+  queue=[u for u in links if u not in existing]
+  urls=list(dict.fromkeys(existing+sorted(queue,key=lambda u:smart.priority(db,u))[:cap]))
   good=0
   for u in urls:
+   smart.mark_attempt(db,u,bank)
    try:
     h=fetcher(u,host); text=h.content()
     if len(text)<200:raise ValueError('Contenido insuficiente o dinámico')
-    sha=digest(text);db.execute('INSERT OR REPLACE INTO pages VALUES(?,?,?,?,NULL)',(u,bank,sha,day));good+=1
+    checked_urls.add(u);sha=digest(text);db.execute('INSERT OR REPLACE INTO pages VALUES(?,?,?,?,NULL)',(u,bank,sha,day));good+=1
     matches=[o for o in approved if o['url']==u and o.get('review_hash')==sha]
     if bank in multi.SOURCES:
      rec,reason=multi.extract(bank,u,h,day)
-     if rec:detail_rows.append(rec);extracted+=1
+     if rec and smart.valid_record(rec,bank,day,multi.detail):detail_rows.append(rec);extracted+=1
      else:
       incomplete+=1
-      if not matches:pending.append({'bank':bank,'url':u,'hash':sha,'date':day,'preview':text[:350],'reason':reason})
+      if not matches:pending.append({'bank':bank,'url':u,'hash':sha,'date':day,'preview':text[:350],'reason':reason or 'Ficha no supera validación adicional'})
     elif not matches:pending.append({'bank':bank,'url':u,'hash':sha,'date':day,'preview':text[:350]})
    except Exception as e:
     errors.append(u+': '+str(e));db.execute('INSERT INTO pages(url,bank,checked,error) VALUES(?,?,?,?) ON CONFLICT(url) DO UPDATE SET checked=excluded.checked,error=excluded.error',(u,bank,day,str(e)))
     if isinstance(e,PermissionError) or (isinstance(e,urllib.error.HTTPError) and e.code in (401,403,429)):break
-  report['sources'][bank]={'discovered':len(links),'checked_ok':good,'errors':errors}
+  report['sources'][bank]={'discovered':len(links),'checked_ok':good,'errors':errors,'planned_details':len(urls),'new_budget':cap}
   if bank in multi.SOURCES:report['sources'][bank].update(detail_candidates=extracted,detail_incomplete=incomplete,detail_approved=0)
  db.execute('DELETE FROM offers')
  for original in approved:
@@ -191,6 +195,12 @@ def sync(db,approved,day,fetcher=fetch,limit=12):
   else:pending.append({'bank':bank,'url':record['url'],'date':day,'hash':key,'type':'bank_detail','record':record})
  report['sources']['Bci']['table_candidates']=len(table_rows)
  report['sources']['Bci']['table_approved']=sum(r['row_hash'] in row_approved for r in table_rows)
+ pending,retained=smart.retain_pending(db,pending,checked_urls,all_approved,day)
+ report['retained_pending']=retained
+ for bank,(_,host) in SOURCES.items():
+  stats=getattr(fetcher,'stats',{}).get(host,{})
+  extra=dict(http_ok=stats.get('http_ok',0),browser_attempts=stats.get('browser_attempts',0),browser_ok=stats.get('browser_ok',0),browser_errors=stats.get('browser_errors',[]),browser_enabled=host in getattr(fetcher,'auth',{}))
+  report['sources'][bank]['monitor']=smart.health(report['sources'][bank],bank,extra)
  report['pending']=len(pending);report['published']=len(published);db.execute('INSERT INTO runs(day,report) VALUES(?,?)',(day,json.dumps(report,ensure_ascii=False)));db.commit();return published,pending,report
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=12);args=p.parse_args();day=dt.datetime.now(ZoneInfo('America/Santiago')).date().isoformat();approved=json.loads((DATA/'aprobadas.json').read_text());db=connect(DATA/'radar.sqlite3');offers,pending,report=sync(db,approved,day,limit=max(0,min(30,args.limit)));write(SITE/'ofertas.json',offers);write(DATA/'pendientes.json',pending);write(SITE/'estado.json',report);print(json.dumps(report,ensure_ascii=False,indent=2))
+ p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=18);args=p.parse_args();day=dt.datetime.now(ZoneInfo('America/Santiago')).date().isoformat();approved=json.loads((DATA/'aprobadas.json').read_text());db=connect(DATA/'radar.sqlite3');import sys; fetcher=smart.SmartFetcher(sys.modules[__name__]); smart.queue_init(db); smart.seed_pending(db,DATA/'pendientes.json',day); offers,pending,report=sync(db,approved,day,fetcher=fetcher,limit=max(0,min(30,args.limit)));write(SITE/'ofertas.json',offers);write(DATA/'pendientes.json',pending);write(SITE/'estado.json',report);print(json.dumps(report,ensure_ascii=False,indent=2));db.close()
