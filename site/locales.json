@@ -1,0 +1,54 @@
+[
+  {
+    "id": "bci-tabla-ba65b1900680fb52cc79",
+    "name": "Rishtedar",
+    "commune": "Providencia",
+    "address": "Av. Holanda 160, Providencia, Chile",
+    "lat": -33.42064,
+    "lon": -70.60354,
+    "source": "https://rishtedar.cl/locales/providencia",
+    "geo": "https://www.openstreetmap.org/node/2507226984",
+    "region": "Metropolitana",
+    "checked": "2026-12-11",
+    "benefitSource": "https://www.bci.cl/beneficios/beneficios-del-mes"
+  },
+  {
+    "id": "bci-tabla-ba65b1900680fb52cc79",
+    "name": "Rishtedar",
+    "commune": "La Reina",
+    "address": "Príncipe de Gales 6500, La Reina, Chile",
+    "lat": -33.4385,
+    "lon": -70.5646,
+    "source": "https://rishtedar.cl/locales/la-reina",
+    "geo": "https://www.dirijasehistorial.com/CL/pr%C3%ADncipe-de-gales-6500-santiago-la-reina-regi%C3%B3n-metropolitana-chile",
+    "region": "Metropolitana",
+    "checked": "2026-12-11",
+    "benefitSource": "https://www.bci.cl/beneficios/beneficios-del-mes"
+  },
+  {
+    "id": "bci-tabla-793f12296042eec672fe",
+    "name": "Danés Bar & Restaurant",
+    "commune": "Las Condes",
+    "address": "Av. Cristóbal Colón 4455, Las Condes, Chile",
+    "lat": -33.42349,
+    "lon": -70.57809,
+    "source": "https://www.danes.cl/",
+    "geo": "https://www.openstreetmap.org/node/3254440493",
+    "region": "Metropolitana",
+    "checked": "2026-12-11",
+    "benefitSource": "https://www.bci.cl/beneficios/beneficios-del-mes"
+  },
+  {
+    "id": "bci-tabla-3d9732aa00846be72a68",
+    "name": "Akún Bar Marriott",
+    "commune": "Las Condes",
+    "address": "Av. Presidente Kennedy 5741, Las Condes, Chile (Hotel Marriott)",
+    "lat": -33.39978,
+    "lon": -70.57461,
+    "source": "https://www.marriott.com/es/hotels/scldt-santiago-marriott-hotel/overview/",
+    "geo": "https://www.openstreetmap.org/node/14131443791",
+    "region": "Metropolitana",
+    "checked": "2026-12-11",
+    "benefitSource": "https://www.bci.cl/beneficios/beneficios-del-mes"
+  }
+]
