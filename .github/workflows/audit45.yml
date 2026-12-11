@@ -1,0 +1,26 @@
+name: SaleGo 5.6 - Auditoría Multibanco 4.5
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: salego-audit45
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s collector45 -v
+      - run: python collector45/audit.py --limit 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SaleGo45-auditoria
+          path: audit45/*.json
+          if-no-files-found: warn
+          retention-days: 7
