@@ -1,0 +1,344 @@
+[
+  {
+    "id": "tenpo59-pronto-copec",
+    "name": "Pronto Copec",
+    "bank": "Tenpo",
+    "category": "Gastronomía",
+    "discount": "$2.000 precio fijo",
+    "card": "Débito o crédito Tenpo Mastercard",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Completo palta al precio anunciado; paga mediante App Copec con tarjeta Tenpo Mastercard. No es un descuento en pesos sobre la boleta. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/pronto-copec-diciembre-2026",
+    "kind59": "fixed_price",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "price59": 2000,
+    "item59": "Completo palta",
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "days": [
+      3
+    ]
+  },
+  {
+    "id": "tenpo59-sbarro",
+    "name": "Sbarro",
+    "bank": "Tenpo",
+    "category": "Gastronomía",
+    "discount": "$4.500 precio fijo",
+    "card": "Débito o crédito Tenpo Mastercard",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Dos porciones de pizza y bebida de 300 ml al precio anunciado; paga mediante App Copec con tarjeta Tenpo Mastercard. No es un descuento en pesos sobre la boleta. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/sbarro-diciembre-2026",
+    "kind59": "fixed_price",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "price59": 4500,
+    "item59": "Dos porciones de pizza y bebida de 300 ml",
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "days": [
+      5
+    ]
+  },
+  {
+    "id": "tenpo59-juan-valdes",
+    "name": "Juan Valdés",
+    "bank": "Tenpo",
+    "category": "Gastronomía",
+    "discount": "$3.000 precio fijo",
+    "card": "Débito o crédito Tenpo Mastercard",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Bebidas preparadas al precio anunciado; paga mediante App Copec con tarjeta Tenpo Mastercard. No es un descuento en pesos sobre la boleta. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/juan-valdes-diciembre-2026",
+    "kind59": "fixed_price",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "price59": 3000,
+    "item59": "Bebidas preparadas",
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "days": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "tenpo59-bar-sociedad",
+    "name": "Bar Sociedad",
+    "bank": "Tenpo",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Tenpo (confirma elegibilidad)",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Miércoles. No acumulable; excluye propina. Tope no informado en la ficha. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/bar-sociedad-diciembre-2026",
+    "kind59": "percent",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "channels": [
+      "presencial"
+    ],
+    "days": [
+      3
+    ]
+  },
+  {
+    "id": "tenpo59-ruca-bar",
+    "name": "Ruca Bar",
+    "bank": "Tenpo",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Tenpo Mastercard (confirma tipo)",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Solicita descuento al pagar presencialmente con Tenpo Mastercard; excluye propina y acumulación. Tope $100.000 por titular, período no informado. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/ruca-bar-diciembre-2026",
+    "kind59": "percent",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "tenpo59-sokobox",
+    "name": "Sokobox",
+    "bank": "Tenpo",
+    "category": "Belleza",
+    "discount": "20%",
+    "card": "Tarjetas Tenpo (confirma elegibilidad)",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Compra online. Excluye kits, miniaturas y promociones especiales. Cupón: primeros seis dígitos de tu tarjeta Tenpo, solo en el comercio; no acumulable. Tope no informado. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/sokobox-diciembre-2026",
+    "kind59": "coupon",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "coupon_hint59": "Usa los primeros seis dígitos solo en la página oficial del comercio. SaleGo no los solicita, copia ni guarda.",
+    "channels": [
+      "online"
+    ],
+    "day_unknown59": true
+  },
+  {
+    "id": "tenpo59-we-are-four",
+    "name": "We Are Four",
+    "bank": "Tenpo",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Tenpo (confirma elegibilidad)",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Café en grano online con los seis primeros dígitos de la tarjeta como cupón; bebidas preparadas en cafeterías con tarjeta Tenpo. Excluye propina y acumulación. Tope no informado. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/we-are-four-diciembre-2026",
+    "kind59": "coupon",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "coupon_hint59": "En compras online, utiliza los seis primeros dígitos únicamente en el comercio; nunca en SaleGo.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "tenpo59-extralife",
+    "name": "Extra Life",
+    "bank": "Tenpo",
+    "category": "Compras",
+    "discount": "20%",
+    "card": "Tarjetas Tenpo (confirma elegibilidad)",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Compra en Extra-life.cl con los primeros dígitos de la tarjeta Tenpo como cupón. La ficha no precisa cuántos dígitos ni tope; consulta instrucciones oficiales. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/extralife-diciembre-2026",
+    "kind59": "coupon",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "coupon_hint59": "Consulta la cantidad de dígitos en el comercio oficial. SaleGo no solicita datos de tarjeta.",
+    "channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "tenpo59-temu-nuevo",
+    "name": "Temu",
+    "bank": "Tenpo",
+    "category": "Compras",
+    "discount": "50%",
+    "card": "Confirma medio de pago en bases Temu/Tenpo",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Usuario nuevo de la app Temu. Compra mínima $18.000. tope $18.000. Canje dentro de las 24 horas posteriores a activar el cupón al descargar la app. Confirma requisitos de pago en las bases. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/temu-diciembre-2026",
+    "kind59": "coupon",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "nuevo",
+    "coupon59": "Tenpo2026",
+    "minimum_clp": 18000,
+    "cap_clp": 18000,
+    "channels": [
+      "online"
+    ],
+    "day_unknown59": true
+  },
+  {
+    "id": "tenpo59-temu-antiguo",
+    "name": "Temu",
+    "bank": "Tenpo",
+    "category": "Compras",
+    "discount": "10%",
+    "card": "Confirma medio de pago en bases Temu/Tenpo",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Usuario antiguo de la app Temu. Compra mínima $9.000. tope $9.000. Canje dentro de las 24 horas posteriores a activar el cupón al descargar la app. Confirma requisitos de pago en las bases. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/temu-diciembre-2026",
+    "kind59": "coupon",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "antiguo",
+    "coupon59": "Tenpo2026",
+    "minimum_clp": 9000,
+    "cap_clp": 9000,
+    "channels": [
+      "online"
+    ],
+    "day_unknown59": true
+  },
+  {
+    "id": "tenpo59-tienda-colo-colo",
+    "name": "Tienda Colo-Colo",
+    "bank": "Tenpo",
+    "category": "Deportes",
+    "discount": "Hasta 20% en Tenpesos",
+    "card": "Tarjetas Tenpo (confirma elegibilidad)",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Devolución posterior de hasta 20% en Tenpesos; compra mínima $20.000, tope 5.000 Tenpesos. Primera compra del mes según directorio oficial; sujeto a stock. No reduce el precio al pagar. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/tienda-colo-colo-diciembre-2026",
+    "kind59": "cashback",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "minimum_clp": 20000,
+    "reward_cap59": 5000,
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "tenpo59-comunidad-feliz",
+    "name": "Comunidad Feliz",
+    "bank": "Tenpo",
+    "category": "Hogar",
+    "discount": "Hasta 4% en Tenpesos",
+    "card": "Tarjetas Tenpo (confirma elegibilidad)",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Solo clientes nuevos de la app Comunidad Feliz; paga gastos comunes con Tenpo. Hasta 10.000 Tenpesos de devolución, sujeto a stock. No es descuento inmediato. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/comunidad-feliz-diciembre-2026",
+    "kind59": "cashback",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "reward_cap59": 10000,
+    "channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "tenpo59-jumbo-prime",
+    "name": "Jumbo Prime",
+    "bank": "Tenpo",
+    "category": "Supermercado",
+    "discount": "50%",
+    "card": "Débito o crédito Tenpo Mastercard",
+    "start": "2026-12-11",
+    "end": "2026-12-31",
+    "checked": "2026-12-11",
+    "terms": "Descuento anunciado en seis meses de membresía Jumbo Prime; promoción hasta el 31/12 o agotar existencias. No corresponde a descuento sobre compras del supermercado. Verifica las bases completas, cupos y elegibilidad en Tenpo antes de pagar. La fecha inicial de SaleGo es la de verificación, no la fecha de lanzamiento.",
+    "url": "https://www.tenpo.cl/beneficios/jumbo-prime-diciembre-2026",
+    "kind59": "percent",
+    "reviewed_58": true,
+    "reviewed59": true,
+    "variant59": "",
+    "day_unknown59": true
+  }
+]
