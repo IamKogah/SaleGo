@@ -1,0 +1,53 @@
+name: SaleGo - Automatización y Calidad 5.9
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Fichas por banco
+        default: '3'
+        type: choice
+        options: ['3', '6']
+permissions:
+  contents: read
+concurrency:
+  group: salego-audit59
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas locales
+        run: |
+          python -m unittest discover -s collector47 -v
+          python -m unittest discover -s collector59 -v
+      - name: Recuperar progreso
+        uses: actions/cache/restore@v4
+        with:
+          path: .salego59-state
+          key: salego59-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            salego59-state-v1-
+      - name: Auditoría de calidad
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: python collector59/run.py --limit "$LIMIT"
+      - name: Guardar progreso
+        uses: actions/cache/save@v4
+        with:
+          path: .salego59-state
+          key: salego59-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SaleGo59-auditoria
+          path: audit59/*
+          if-no-files-found: warn
+          retention-days: 30
