@@ -1,0 +1,84 @@
+name: SaleGo - Calidad y renovación 5.9 definitiva
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Fichas por banco (3 o 6)
+        default: '3'
+        type: choice
+        options: ['3', '6']
+  schedule:
+    - cron: '37 15 * * 1,4'
+permissions:
+  contents: read
+concurrency:
+  group: salego59final-history
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas
+        run: |
+          python -m unittest discover -s collector47 -v
+          python -m unittest discover -s collector59final -v
+      - name: Recuperar historial de rama independiente
+        run: |
+          mkdir -p .salego59final-state
+          if git ls-remote --exit-code --heads origin salego59-history > /tmp/salego59-ref; then
+            git fetch --no-tags origin refs/heads/salego59-history
+            git show FETCH_HEAD:state.json > .salego59final-state/state.json
+            python -m json.tool .salego59final-state/state.json > /dev/null
+          else
+            result=$?
+            test "$result" = 2
+          fi
+      - name: Auditoría y propuestas
+        env:
+          LIMIT: ${{ inputs.limit || '3' }}
+        run: python collector59final/run.py --limit "$LIMIT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SaleGo59-definitivo-auditoria
+          path: audit59final/*
+          if-no-files-found: error
+          retention-days: 30
+  persist:
+    needs: audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: SaleGo59-definitivo-auditoria
+          path: /tmp/salego59-result
+      - name: Guardar únicamente historial de auditoría
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -c 'import json; from pathlib import Path; p=Path("/tmp/salego59-result"); r=json.loads((p/"informe.json").read_text()); s=json.loads((p/"state.json").read_text()); assert r["production_untouched"] is True and r["published"] == 0 and isinstance(s["history"],dict)'
+          git config user.name 'SaleGo audit bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin salego59-history > /tmp/salego59-ref; then
+            git fetch --no-tags origin refs/heads/salego59-history
+            git switch -C salego59-history FETCH_HEAD
+            test "$(git ls-tree --name-only HEAD)" = state.json
+          else
+            result=$?
+            test "$result" = 2
+            git switch --orphan salego59-history
+          fi
+          cp /tmp/salego59-result/state.json state.json
+          git add -- state.json
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git diff --cached --name-only)" = state.json
+          git commit -m "SaleGo audit history ${GITHUB_RUN_ID}"
+          git push origin HEAD:refs/heads/salego59-history
