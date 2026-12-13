@@ -63,7 +63,8 @@ jobs:
           SALEGO_RULES: ./firestore.candidate.fixture.rules
           SALEGO_TEST_SENDER_UID: sender-fixture
           SALEGO_EXPECT_ATOMIC_GUARD: '1'
-              - name: Auditoria de dependencias
+
+      - name: Auditoria de dependencias
         working-directory: security68
         run: |
           npm audit --json > npm-audit68.json || true
@@ -77,4 +78,3 @@ jobs:
             security68/npm-audit68.json
             security68/package-lock.json
           retention-days: 7
-
