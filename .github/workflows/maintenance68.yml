@@ -19,12 +19,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [baseline, refresh, limited-overrides]
+        variant: [baseline, fresh-lock, glob-clean-resolution]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: 0896af0b49a5944b33ca674f24f4e91dd9706b67
+          ref: d9807acec023d2a3e9cdb6ffded45ed6ff2de8b1
 
       - uses: actions/setup-node@v4
         with:
@@ -57,17 +57,22 @@ jobs:
       - name: Regresion Smart Push
         run: python -m unittest discover -s push62 -v
 
-      - name: Refresh compatible transitive dependencies
-        if: matrix.variant == 'refresh'
+      - name: Inspect available upstream package versions
+        if: matrix.variant != 'baseline'
         working-directory: security68
         run: |
-          npm update --package-lock-only --ignore-scripts --engine-strict
-          git diff --stat -- package.json package-lock.json
-      - name: Evaluate limited overrides without invalid glob replacements
-        if: matrix.variant == 'limited-overrides'
+          for package in firebase-tools archiver archiver-utils exegesis rimraf google-gax zip-stream glob minimatch; do
+            echo "Registry metadata: $package"
+            npm view "$package" version engines dependencies --json
+          done
+      - name: Rebuild lockfile in disposable CI checkout
+        if: matrix.variant != 'baseline'
         working-directory: security68
         run: |
-          node --input-type=commonjs -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json"));Object.assign(p.overrides,{"@google-cloud/pubsub":{"@opentelemetry/core":"2.8.0"},"gaxios":{"uuid":"11.1.1"}});fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
+          if [ "${{ matrix.variant }}" = "glob-clean-resolution" ]; then
+            node --input-type=commonjs -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json"));Object.assign(p.overrides,{"archiver-utils":{"glob":"14.0.9"},"exegesis":{"glob":"14.0.9"},"rimraf":{"glob":"14.0.9"}});fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
+          fi
+          rm package-lock.json
           npm install --package-lock-only --ignore-scripts --engine-strict
           git diff --stat -- package.json package-lock.json
       - name: Instalar dependencias verificadas
@@ -78,7 +83,8 @@ jobs:
           npm ls --all > /tmp/salego68-tree.txt
           npm ls glob minimatch uuid @opentelemetry/core gaxios
           npm ls firebase firebase-tools @firebase/rules-unit-testing
-          git diff -- package.json package-lock.json
+          git diff --stat -- package.json package-lock.json
+          if [ "$(git diff --numstat -- package.json package-lock.json | awk '{n+=$1+$2} END{print n+0}')" -le 300 ]; then git diff -- package.json package-lock.json; fi
 
       - name: Auditoria de dependencias
         working-directory: security68
@@ -95,6 +101,58 @@ jobs:
             security68/package.json
             security68/package-lock.json
           retention-days: 7
+
+      - name: Local dependency behavior checks
+        working-directory: security68
+        run: |
+          node --input-type=commonjs <<'JS'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const os = require('node:os');
+          const path = require('node:path');
+          const {createRequire} = require('node:module');
+          const {once} = require('node:events');
+          const {PassThrough} = require('node:stream');
+          (async () => {
+            const dir=fs.mkdtempSync(path.join(os.tmpdir(),'salego-deps-'));
+            try {
+              fs.writeFileSync(path.join(dir,'fixture.txt'),'salego');
+              fs.writeFileSync(path.join(dir,'skip.txt'),'excluded');
+              for (const name of ['archiver-utils','exegesis','rimraf']) {
+                const local=createRequire(require.resolve(name));
+                const glob=local('glob');
+                assert.equal(typeof glob.glob,'function',name+' glob API');
+                assert.deepEqual((await glob.glob('*.txt',{cwd:dir,ignore:'skip.txt'})).sort(),['fixture.txt']);
+                require(name);
+              }
+              const archiver=require('archiver');
+              const zip=archiver('zip');
+              const stream=new PassThrough();
+              const chunks=[];
+              stream.on('data',c=>chunks.push(c));
+              const finished=once(stream,'end');
+              zip.on('error',err=>stream.destroy(err));
+              zip.pipe(stream);
+              zip.append('salego',{name:'fixture.txt'});
+              await zip.finalize();
+              await finished;
+              assert.equal(Buffer.concat(chunks).subarray(0,4).toString('hex'),'504b0304');
+              const {rimraf}=require('rimraf');
+              const nested=path.join(dir,'temporary');
+              fs.mkdirSync(nested);
+              fs.writeFileSync(path.join(nested,'file'),'x');
+              await rimraf(nested);
+              assert.equal(fs.existsSync(nested),false);
+              const {PubSub}=require('@google-cloud/pubsub');
+              assert.equal(typeof PubSub,'function');
+              const telemetry=createRequire(require.resolve('@google-cloud/pubsub'))('@opentelemetry/core');
+              assert.equal(typeof telemetry.W3CBaggagePropagator,'function');
+              const uuid=createRequire(require.resolve('gaxios'))('uuid');
+              assert.equal(uuid.validate(uuid.v4()),true);
+              console.log('Local dependency behavior checks passed (no credentials or network calls)');
+            } finally {fs.rmSync(dir,{recursive:true,force:true});}
+          })().catch(err=>{console.error(err);process.exitCode=1;});
+          JS
 
       - name: Firebase reglas actuales
         working-directory: security68
