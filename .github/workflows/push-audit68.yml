@@ -27,6 +27,11 @@ jobs:
           "$RUNNER_TEMP/push-runtime/bin/python" -m pip check
           mkdir -p push-audit68
           "$RUNNER_TEMP/push-runtime/bin/python" -m pip freeze > push-audit68/resolved.txt
+      - name: Smart Push regression without credentials
+        run: |
+          "$RUNNER_TEMP/push-runtime/bin/python" -m unittest discover -s push62 -v
+          "$RUNNER_TEMP/push-runtime/bin/python" -c "import pywebpush, inspect; assert 'requests_session' in inspect.signature(pywebpush.webpush).parameters"
+          MODE=dry "$RUNNER_TEMP/push-runtime/bin/python" push62/send.py
       - name: Run isolated vulnerability audit
         run: |
           python -m venv "$RUNNER_TEMP/audit-tool"
@@ -37,6 +42,7 @@ jobs:
           result=$?
           set -e
           python -c "import json; r=json.load(open('push-audit68/audit.json')); assert isinstance(r.get('dependencies'),list) and r['dependencies']; print('Audited packages:',len(r['dependencies'])); print('Reported vulnerabilities:',sum(len(d.get('vulns',[])) for d in r['dependencies'])); print('Skipped packages:',sum('skip_reason' in d for d in r['dependencies'])); assert not any('skip_reason' in d for d in r['dependencies'])"
+          python -c "import json; r=json.load(open('push-audit68/audit.json')); [print(d['name'],d['version'],v['id'],'aliases:',','.join(v.get('aliases',[])),'fixes:',','.join(v.get('fix_versions',[]))) for d in r['dependencies'] for v in d.get('vulns',[])]"
           exit "$result"
       - name: Save audit evidence
         if: always()
