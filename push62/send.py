@@ -33,7 +33,7 @@ def str_list(x,n):return isinstance(x,list) and len(x)<=n and all(isinstance(v,s
 def valid_device(d,now):
     try:
         p=d['prefs'];age=now-dt.datetime.fromisoformat(d['updatedAt'].replace('Z','+00:00'))
-        return 0<=age.total_seconds()<=30*86400 and endpoint_ok(d['endpoint']) and b64(d['p256dh'],65) and b64(d['auth'],16) and all(type(p[k]) is bool for k in ('new','expiry','favorites','today','only')) and p['days'] in (1,3,7,14) and 0<=hhmm(p['start'])<1440 and 0<=hhmm(p['end'])<1440 and str_list(d['banks'],30) and str_list(d['cards'],100) and str_list(d['favorites'],500) and isinstance(d['uid'],str)
+        return 0<=age.total_seconds()<=30*86400 and endpoint_ok(d['endpoint']) and b64(d['p256dh'],65) and b64(d['auth'],16) and all(type(p[k]) is bool for k in ('new','expiry','favorites','today','only')) and p['days'] in (1,3,7,14) and 0<=hhmm(p['start'])<1440 and 0<=hhmm(p['end'])<1440 and str_list(d['banks'],30) and str_list(d['cards'],100) and str_list(d['favorites'],500) and str_list(d.get('interests',[]),30) and isinstance(d['uid'],str)
     except (KeyError,TypeError,ValueError,AttributeError):return False
 def date(s):return dt.date.fromisoformat(s)
 def applies(o,day):
@@ -77,7 +77,7 @@ def first_seen(catalog,previous,day):
     iso=day.isoformat();old=previous or {};return {o['id']:old.get(o['id'],iso if previous is not None else 'baseline') for o in catalog}
 def plan(catalog,d,seen,prior,now):
     if quiet(d['prefs'],now):return {},[]
-    day=now.date();iso=day.isoformat();p=d['prefs'];counts={k:0 for k in ('new','expiry','favorites','today')}; events=[];old=set(prior)
+    day=now.date();iso=day.isoformat();p=d['prefs'];counts={k:0 for k in ('new','expiry','favorites','today')}; events=[];old=set(prior); interests={norm(x) for x in d.get('interests',[])}; matched=set()
     for o in catalog:
         if not eligible(o,d) or not upcoming(o,day):continue
         tags=[]; oid=o['id'];first=seen.get(oid,'baseline')
@@ -86,11 +86,15 @@ def plan(catalog,d,seen,prior,now):
         if p['favorites'] and oid in d['favorites'] and (applies(o,day) or 0<=(date(o['end'])-day).days<=p['days']):tags.append(('favorites','fav:'+oid+':'+iso))
         if p['today'] and applies(o,day):tags.append(('today','today:'+oid+':'+iso))
         for kind,event in tags:
-            if event not in old:counts[kind]+=1;events.append(event)
+            if event not in old:
+                counts[kind]+=1;events.append(event)
+                if norm(o.get('category','')) in interests:matched.add(oid)
+    if matched:counts['interest']=len(matched)
     return {k:v for k,v in counts.items() if v},events
 def digest(counts):
-    names={'new':'nuevos','expiry':'por vencer','favorites':'favoritos','today':'para hoy'}
-    return 'Beneficios: '+', '.join(f'{n} {names[k]}' for k,n in counts.items())+'. Revisa vigencia y condiciones en SaleGo.'
+    names={'new':'nuevos','expiry':'por vencer','favorites':'favoritos','today':'para hoy','interest':'de tus intereses'}
+    ordered=[k for k in ('interest','new','expiry','favorites','today') if k in counts]
+    return 'Beneficios: '+', '.join(f'{counts[k]} {names[k]}' for k in ordered)+'. Revisa vigencia y condiciones en SaleGo.'
 # Firestore REST value conversion; JSON strings used for sender state.
 def val(v):
     if isinstance(v,bool):return {'booleanValue':v}
