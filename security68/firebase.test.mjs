@@ -127,6 +127,7 @@ test('Push cierre y alta simultáneos: caracterización base / protección candi
    const html=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');
    const source=html.match(/async function cleanupClosedAccount68\(uid\)\{[^\n]+\}/)?.[0];
    assert.ok(source,'Missing browser cleanup helper');
+   await env.withSecurityRulesDisabled(async ctx=>setDoc(doc(ctx.firestore(),'salegoPlans65',AD),plan(AD)));
    const account60={auth:{currentUser:{uid:AD}}};
    const cleanup=runInNewContext(source+'; cleanupClosedAccount68',{account60,db61:async()=>db(AD),cloud61:{sdk:{writeBatch,doc}}});
    await assert.rejects(cleanup(A));
@@ -137,6 +138,7 @@ test('Push cierre y alta simultáneos: caracterización base / protección candi
    await env.withSecurityRulesDisabled(async ctx=>{
      const d=ctx.firestore();
      assert.equal((await getDoc(doc(d,'salegoAdmins64',AD))).exists(),!privacy68);
+     assert.equal((await getDoc(doc(d,'salegoPlans65',AD))).exists(),!privacy68);
      assert.equal((await getDoc(doc(d,'salegoPlans65',A))).exists(),true);
      assert.equal((await getDoc(doc(d,'salegoPlans65',B))).exists(),true);
    });
