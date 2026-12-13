@@ -91,6 +91,25 @@ def plan(catalog,d,seen,prior,now):
                 if norm(o.get('category','')) in interests:matched.add(oid)
     if matched:counts['interest']=len(matched)
     return {k:v for k,v in counts.items() if v},events
+# Retain only the deduplication window. Expiry alerts may refer to future dates.
+# This minimizes active device state; it does not enumerate or erase orphan documents.
+STATE_HISTORY_DAYS=30
+def prune_events68(events,day):
+    if not isinstance(events,list):return []
+    oldest=day-dt.timedelta(days=STATE_HISTORY_DAYS)
+    kept=[]
+    for event in events:
+        if not isinstance(event,str):continue
+        try:
+            kind,_,tail=event.partition(':')
+            offer,stamp=tail.rsplit(':',1)
+            when=date(stamp)
+        except (ValueError,TypeError):continue
+        if not offer or kind not in ('new','expiry','fav','today'):continue
+        latest=day+dt.timedelta(days=14) if kind=='expiry' else day
+        if oldest<=when<=latest:kept.append(event)
+    return list(dict.fromkeys(kept))[-1500:]
+
 def digest(counts):
     names={'new':'nuevos','expiry':'por vencer','favorites':'favoritos','today':'para hoy','interest':'de tus intereses'}
     ordered=[k for k in ('interest','new','expiry','favorites','today') if k in counts]
@@ -223,13 +242,19 @@ def main():
         if state.get(kind)==iso:note('reserva diaria de prueba existente' if mode=='test' else 'reserva diaria existente');skipped+=1;continue
         if mode=='test':body='Notificación de prueba. SaleGo Smart Push está conectado.';events=[]
         else:
-            counts,events=plan(catalog,d,seen,state.get('events',[]),now)
-            if not counts:note('sin beneficios elegibles');skipped+=1;continue
+            prior=prune_events68(state.get('events',[]),day)
+            counts,events=plan(catalog,d,seen,prior,now)
+            if not counts:
+                if version and state.get('events',[])!=prior and f.device(key)==d:
+                    state['events']=prior;f.put(statekey,state,version)
+                note('sin beneficios elegibles');skipped+=1;continue
             body=digest(counts)
         # Re-read permission/preferences immediately before reservation, to avoid stale opt-ins.
         latest=f.device(key)
         if latest!=d:note('suscripción cambió antes de reservar');skipped+=1;continue
-        state[kind]=iso;state['events']=list(dict.fromkeys(state.get('events',[])+events))[-1500:];f.put(statekey,state,version)
+        state[kind]=iso
+        if mode=='send':state['events']=prune_events68(prior+events,day)
+        f.put(statekey,state,version)
         # Recheck consent again; a concurrent revocation can still race with delivery.
         latest=f.device(key);current=dt.datetime.now(ZONE);ttl=delivery_ttl(d['prefs'],current)
         if latest!=d or current.date()!=day or ttl<=0:note('suscripción cambió, fecha o silencio después de reservar');skipped+=1;continue
