@@ -120,3 +120,31 @@ test('Push cierre y alta simultáneos: caracterización base / protección candi
    await cleanup68(()=>del(A,'salegoAdmins64',A));
    await assertFails(del(A,'salegoSync',A));
  });
+
+ // Exercise the actual browser helper against the isolated Firestore emulator.
+ test('Privacy: browser cleanup helper batches own plan and role, retries safely',async()=>{
+   const {runInNewContext}=await import('node:vm');
+   const html=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');
+   const source=html.match(/async function cleanupClosedAccount68\(uid\)\{[^\n]+\}/)?.[0];
+   assert.ok(source,'Missing browser cleanup helper');
+   const account60={auth:{currentUser:{uid:AD}}};
+   const cleanup=runInNewContext(source+'; cleanupClosedAccount68',{account60,db61:async()=>db(AD),cloud61:{sdk:{writeBatch,doc}}});
+   await assert.rejects(cleanup(A));
+   await assertFails(cleanup(AD));
+   await assertSucceeds(set(AD,'salegoSync',AD,closed()));
+   await cleanup68(()=>cleanup(AD));
+   await cleanup68(()=>cleanup(AD));
+   await env.withSecurityRulesDisabled(async ctx=>{
+     const d=ctx.firestore();
+     assert.equal((await getDoc(doc(d,'salegoAdmins64',AD))).exists(),!privacy68);
+     assert.equal((await getDoc(doc(d,'salegoPlans65',A))).exists(),true);
+     assert.equal((await getDoc(doc(d,'salegoPlans65',B))).exists(),true);
+   });
+ });
+ test('Privacy: browser cleanup precedes Auth deletion',()=>{
+   const html=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');
+   const flow=html.match(/else if\(k==='delete'&&u\)\{[^\n]+/)[0];
+   const steps=['await closeCloudAccount61(uid)','await cleanupClosedAccount68(uid)','accountClearLocal60(uid,true)','await s.deleteUser(u)'];
+   const positions=steps.map(x=>flow.indexOf(x));
+   assert.ok(positions.every((x,i)=>x>=0&&(i===0||x>positions[i-1])));
+ });
