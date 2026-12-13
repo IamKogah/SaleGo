@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [baseline, nonbreaking-audit-fix, scoped-overrides]
+        variant: [baseline, nonbreaking-audit-fix, scoped-overrides, combined]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,19 +61,26 @@ jobs:
         working-directory: security68
         run: |
           npm audit fix --package-lock-only --ignore-scripts --engine-strict || true
-          git diff --stat -- package.json package-lock.json
+          git diff -- package.json package-lock.json
       - name: Try narrowly scoped overrides (experimental only)
-        if: matrix.variant == 'scoped-overrides'
+        if: matrix.variant == 'scoped-overrides' || matrix.variant == 'combined'
         working-directory: security68
         run: |
           node --input-type=commonjs -e 'const fs=require("fs"); const p=JSON.parse(fs.readFileSync("package.json")); Object.assign(p.overrides,{"@google-cloud/pubsub":{"@opentelemetry/core":"2.8.0"},"archiver-utils":{"glob":"14.0.9"},"exegesis":{"glob":"14.0.9"},"rimraf":{"glob":"14.0.9"},"gaxios":{"uuid":"11.1.1"}}); fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
           npm install --package-lock-only --ignore-scripts --engine-strict
           git diff --stat -- package.json package-lock.json
+      - name: Complete combined remediation
+        if: matrix.variant == 'combined'
+        working-directory: security68
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts --engine-strict || true
+          npm ls --package-lock-only glob minimatch uuid @opentelemetry/core gaxios || true
       - name: Instalar dependencias verificadas
         working-directory: security68
         run: |
           npm ci --engine-strict
           npm ls tar
+          npm ls glob minimatch uuid @opentelemetry/core gaxios || true
           npm ls firebase firebase-tools @firebase/rules-unit-testing
 
       - name: Auditoria de dependencias
