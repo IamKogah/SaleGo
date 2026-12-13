@@ -1,0 +1,26 @@
+name: SaleGo 6.7.2 - Verificación bancaria
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: audit672
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas
+        run: python -m unittest discover -s scripts -p 'test_verification672.py' -v
+      - name: Consultar fuentes oficiales
+        run: python scripts/verification672.py audit --output "$RUNNER_TEMP/verification672.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verification672
+          path: ${{ runner.temp }}/verification672.json
+          retention-days: 7
