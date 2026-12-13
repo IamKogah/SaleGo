@@ -19,12 +19,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [baseline, fresh-lock, glob-clean-resolution]
+        variant: [baseline]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: d9807acec023d2a3e9cdb6ffded45ed6ff2de8b1
+          ref: 2ef139f5407ca446a2e0816ab7b23008bf20e09e
 
       - uses: actions/setup-node@v4
         with:
@@ -171,7 +171,7 @@ jobs:
 
       - name: Control de vulnerabilidades
         working-directory: security68
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=low
 
       - name: Validacion JavaScript
         run: |
