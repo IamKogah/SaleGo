@@ -136,14 +136,43 @@ class Fire:
         if r.status_code==404:return None
         if r.status_code!=200:raise RuntimeError('Consulta de suscripción rechazada')
         return {k:unval(v) for k,v in r.json()['fields'].items()}
-def send(d,payload,private,subject):
+# Keep legacy top-level fields even for Apple, so older installed workers can display them.
+PUSH_TARGET='https://iamkogah.github.io/SaleGo/?push=1'
+MAX_TTL=600
+
+def push_payload(d,body,tag):
+    payload={'body':body[:180],'tag':tag[:80]}
+    if (urlsplit(d['endpoint']).hostname or '').endswith('.push.apple.com'):
+        payload.update({'web_push':8030,'notification':{
+            'title':'SaleGo','body':payload['body'],'tag':payload['tag'],
+            'navigate':PUSH_TARGET,'lang':'es-CL','silent':False}})
+    return payload
+
+def delivery_ttl(p,now):
+    # Limit queued delivery to the next quiet boundary, including DST transitions.
+    # Round down and leave a small margin for transport setup.
+    if quiet(p,now):return 0
+    utc=now.astimezone(dt.timezone.utc)
+    for seconds in range(1,MAX_TTL+1):
+        future=(utc+dt.timedelta(seconds=seconds)).astimezone(ZONE)
+        if quiet(p,future) or future.date()!=now.date():return max(0,seconds-16)
+    return MAX_TTL-15
+
+def send(d,payload,private,subject,ttl):
     from pywebpush import webpush,WebPushException
-    if not endpoint_ok(d['endpoint']):return False
+    if not endpoint_ok(d['endpoint']) or not 0<ttl<=MAX_TTL:return False
     session=NoRedirect();session.trust_env=False
     try:
-        r=webpush(subscription_info={'endpoint':d['endpoint'],'keys':{'p256dh':d['p256dh'],'auth':d['auth']}},data=json.dumps(payload,ensure_ascii=False),vapid_private_key=private,vapid_claims={'sub':subject},ttl=120,timeout=15,requests_session=session)
+        r=webpush(subscription_info={'endpoint':d['endpoint'],'keys':{'p256dh':d['p256dh'],'auth':d['auth']}},data=json.dumps(payload,ensure_ascii=False),vapid_private_key=private,vapid_claims={'sub':subject},ttl=ttl,timeout=15,requests_session=session,headers={'Urgency':'normal'})
+        print(f'Respuesta HTTP del servicio: {r.status_code}')
         return 200<=r.status_code<300
-    except (WebPushException, ValueError, requests.RequestException):return False
+    except WebPushException as exc:
+        status=getattr(getattr(exc,'response',None),'status_code',None)
+        print(f'Rechazo HTTP del servicio: {status}' if isinstance(status,int) else 'Error del servicio push sin estado HTTP')
+        return False
+    except (ValueError, requests.RequestException) as exc:
+        print('Error de transporte o configuración: '+type(exc).__name__)
+        return False
     finally:session.close()
 def check_keys(private,public):
     from cryptography.hazmat.primitives import serialization
@@ -195,8 +224,11 @@ def main():
         if latest!=d:note('suscripción cambió antes de reservar');skipped+=1;continue
         state[kind]=iso;state['events']=list(dict.fromkeys(state.get('events',[])+events))[-1500:];f.put(statekey,state,version)
         # Recheck consent again; a concurrent revocation can still race with delivery.
-        if f.device(key)!=d or quiet(d['prefs'],dt.datetime.now(ZONE)+dt.timedelta(minutes=2)):note('suscripción cambió o silencio después de reservar');skipped+=1;continue
-        if send(d,{'body':body,'tag':'salego-'+mode+'-'+iso},private,subject):note('aceptado por servicio push');done+=1
+        latest=f.device(key);current=dt.datetime.now(ZONE);ttl=delivery_ttl(d['prefs'],current)
+        if latest!=d or current.date()!=day or ttl<=0:note('suscripción cambió, fecha o silencio después de reservar');skipped+=1;continue
+        payload=push_payload(d,body,'salego-'+mode+'-'+iso)
+        note(('formato declarativo + respaldo tradicional' if 'web_push' in payload else 'formato tradicional')+f'; TTL={ttl}s')
+        if send(d,payload,private,subject,ttl):note('aceptado por servicio push (no confirma recepción)');done+=1
         else:note('servicio push rechazó o falló');failed+=1
     print(f'Suscripciones consultadas: {len(devices)}. Aceptadas: {done}. Omitidas: {skipped}. Fallidas: {failed}.')
     if failed:raise RuntimeError('Uno o más servicios push rechazaron el envío')
