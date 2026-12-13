@@ -46,8 +46,11 @@ jobs:
       - name: Actualizar dependencias de prueba
         working-directory: security68
         run: |
-          npm install --save-dev --save-exact --package-lock-only firebase@13.5.0 firebase-tools@15.39.0 @firebase/rules-unit-testing@latest
+          npm install --save-dev --save-exact --package-lock-only firebase@13.5.0 firebase-tools@15.39.0 @firebase/rules-unit-testing@6.0.0
+          npm pkg set 'overrides.tar=^8.0.2'
+          npm install --package-lock-only --ignore-scripts
           npm ci
+          npm ls tar
 
       - name: Auditoria de dependencias
         working-directory: security68
