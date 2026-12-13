@@ -1,8 +1,18 @@
-const CACHE='radar-v6.6';
+const CACHE='radar-v6.7';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('radar-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{let u=new URL(e.request.url);if(u.pathname.endsWith('/firebase-config.json')||u.pathname.endsWith('/push-config.json'))return;if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;e.respondWith((async()=>{let cache=await caches.open(CACHE);try{let r=await fetch(e.request);if(r.ok)await cache.put(e.request,r.clone()).catch(()=>{});return r}catch{let old=await cache.match(e.request,{ignoreSearch:true});if(!old&&e.request.mode==='navigate')old=await cache.match('./index.html');if(!old)return Response.error();let headers=new Headers(old.headers);headers.set('X-SaleGo-Cache','offline');return new Response(await old.blob(),{status:old.status,statusText:old.statusText,headers})}})())});
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url), scope=new URL(self.registration.scope);
+  if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
+  const relative=u.pathname.slice(scope.pathname.length);
+  const allowed=['','index.html','manifest.webmanifest','icon-192.png','icon-512.png','ofertas.json','estado.json','locales.json','itau_expansion.json','itau_precision.json','tenpo_59.json'];
+  if(!allowed.includes(relative))return;
+  const key=new URL(relative||'index.html',scope).href;
+  e.respondWith((async()=>{const cache=await caches.open(CACHE);try{
+    const r=await fetch(e.request);if(r.ok && !r.redirected)await cache.put(key,r.clone()).catch(()=>{});return r;
+  }catch{let old=await cache.match(key);if(!old&&e.request.mode==='navigate')old=await cache.match('./index.html');if(!old)return Response.error();const headers=new Headers(old.headers);headers.set('X-SaleGo-Cache','offline');return new Response(await old.blob(),{status:old.status,statusText:old.statusText,headers})}})());
+});
 // Only fixed same-origin navigation and generic, bounded notification content.
 // Modern WebKit displays immutable declarative messages itself. Older browsers
 // dispatch a regular push event; handle both JSON shapes without trusting URLs.
