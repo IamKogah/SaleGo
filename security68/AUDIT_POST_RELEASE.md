@@ -1,0 +1,21 @@
+# SaleGo 6.8 — Auditoría pospublicación (2026-12-13)
+
+## Evidencia y alcance
+- Lanzamiento fusionado mediante [PR #1](https://github.com/IamKogah/SaleGo/pull/1); [despliegue](https://github.com/IamKogah/SaleGo/actions/runs/49170738782) exitoso.
+- [305 pruebas automatizadas](https://github.com/IamKogah/SaleGo/actions/runs/49168826364): 8 monitor, 5 integración, 96 regresión de catálogo, 22 Smart Push, 87 emulador base y 87 candidato. [Validación visual](https://github.com/IamKogah/SaleGo/actions/runs/49168826281) en Chromium móvil y escritorio; no sustituye pruebas de entrega real, otros navegadores ni service worker offline.
+- Reglas de producción publicadas según confirmación del propietario. Capturas privadas muestran cuenta de prueba ausente de Authentication, marcador cerrado sin values y ausencia visible del UID cerrado en dispositivos, planes y roles. El rol y plan existentes se conservaron. No se documentan identidades, credenciales ni endpoints. La ausencia de un plan/rol no demuestra que hubiese uno asignado antes del cierre.
+- Plan Spark visible en consola. No se ha modificado el plan ni se han borrado documentos manualmente.
+
+## Dependencias
+Informe npm de la ejecución 49168826364 (artefacto auditoria-security68): 0 críticas, 0 altas, 14 moderadas; 718 dependencias de desarrollo y 1 entrada prod según metadata de npm. Las 14 entradas afectadas derivan de seis avisos:
+- OpenTelemetry Core: GHSA-8988-4f7v-96qf.
+- Glob: GHSA-3g3m-2fjr-6pw4 y GHSA-c6wh-w8c3-cv3g.
+- Minimatch: GHSA-g3hv-75wg-m249 y GHSA-c859-jr93-m5j4.
+- UUID: GHSA-w5hq-g745-h8pq.
+La mayoría de las propuestas de npm implican cambiar firebase-tools 15.39.0 a 14.23.0 (cambio mayor). No usar npm audit fix --force. Probar cualquier actualización de lockfile en rama aislada, con npm ci --engine-strict, auditoría y suite completa antes de decidir. El informe solo cubre security68, no el SDK del navegador, Python de producción ni el resto de la cadena de suministro. No se declara ausencia general de vulnerabilidades.
+
+## Smart Push
+En las capturas del propietario: dos documentos de suscripción, dos documentos de estado d_ y un catalog. Ambos estados muestran events vacío, testDay del día de revisión y una clave vacía con fecha. El código publicado (blob 72914d3ceba1a3729966e8170f689b4a9b859cd5) usa day o testDay; no se ha identificado el origen de la clave vacía. No convertirla a day ni suprimirla automáticamente; podría afectar la deduplicación. No borrar catalog ni estados activos. La coincidencia en cantidades no prueba correspondencia. Comparar localmente SHA-256 del endpoint exacto con los IDs d_, registrar solo recuentos y revisar cualquier huérfano antes de una eliminación autorizada. No se ha accedido directamente a Firestore ni verificado esa correspondencia. Ver PRIVACY_RETENTION.md.
+
+## Decisión y siguientes controles
+Mantener 6.8 estable. No cambiar permisos, secretos, reglas ni código de producción durante esta revisión. Pendientes: conciliación de estado/suscripciones, origen de la clave vacía, mitigación de dependencias de pruebas, auditoría separada de dependencias de producción y comprobación de retención histórica a largo plazo. Evitar publicar identificadores o capturas sensibles. Este documento es evidencia de alcance limitado, no certificación de seguridad integral.
