@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - maintenance/6.8-audit
+    paths:
+      - '.github/workflows/maintenance68.yml'
+      - 'security68/package*.json'
 
 permissions:
   contents: read
@@ -16,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [baseline, compatible-update]
+        variant: [baseline, nonbreaking-audit-fix, scoped-overrides]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,13 +56,19 @@ jobs:
       - name: Regresion Smart Push
         run: python -m unittest discover -s push62 -v
 
-      - name: Probar actualización compatible (solo entorno de CI)
-        if: matrix.variant == 'compatible-update'
+      - name: Try npm non-breaking remediation
+        if: matrix.variant == 'nonbreaking-audit-fix'
         working-directory: security68
         run: |
-          npm install --save-dev --save-exact --package-lock-only --ignore-scripts --engine-strict firebase@13 firebase-tools@15 @firebase/rules-unit-testing@6
-          git diff -- package.json package-lock.json
-          node -e "const p=require('./package.json'); for(const [k,v] of Object.entries({'firebase':13,'firebase-tools':15,'@firebase/rules-unit-testing':6})) if(!p.devDependencies[k].startsWith(v+'.')) process.exit(1)"
+          npm audit fix --package-lock-only --ignore-scripts --engine-strict || true
+          git diff --stat -- package.json package-lock.json
+      - name: Try narrowly scoped overrides (experimental only)
+        if: matrix.variant == 'scoped-overrides'
+        working-directory: security68
+        run: |
+          node --input-type=commonjs -e 'const fs=require("fs"); const p=JSON.parse(fs.readFileSync("package.json")); Object.assign(p.overrides,{"@google-cloud/pubsub":{"@opentelemetry/core":"2.8.0"},"archiver-utils":{"glob":"14.0.9"},"exegesis":{"glob":"14.0.9"},"rimraf":{"glob":"14.0.9"},"gaxios":{"uuid":"11.1.1"}}); fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
+          npm install --package-lock-only --ignore-scripts --engine-strict
+          git diff --stat -- package.json package-lock.json
       - name: Instalar dependencias verificadas
         working-directory: security68
         run: |
@@ -71,7 +80,7 @@ jobs:
         working-directory: security68
         run: |
           npm audit --json > npm-audit68.json || true
-          node -e "const r=require('./npm-audit68.json'); if(r.error || !r.metadata) process.exit(1)"
+          node -e "const r=require('./npm-audit68.json'); if(r.error || !r.metadata) process.exit(1); console.log(JSON.stringify(r.metadata.vulnerabilities)); for(const [k,v] of Object.entries(r.vulnerabilities||{})) console.log(k,v.severity,v.range)"
 
       - name: Guardar informe de seguridad
         uses: actions/upload-artifact@v4
