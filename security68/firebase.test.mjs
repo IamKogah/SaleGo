@@ -61,3 +61,62 @@ allow('Campañas admin elimina',()=>del(AD,'salegoCampaigns65','test'));
 
 // La versión base caracteriza el comportamiento actual; la candidata exige denegación.
 test('Push cierre y alta simultáneos: caracterización base / protección candidata',async()=>{const d=db(A),b=writeBatch(d);b.set(doc(d,'salegoSync',A),closed());b.set(doc(d,'salegoPush62',A+'_'+'b'.repeat(32)),device(A));if(process.env.SALEGO_EXPECT_ATOMIC_GUARD==='1')await assertFails(b.commit());else await assertSucceeds(b.commit());});
+
+ // Privacy 6.8: characterize the unchanged baseline and require the candidate guard.
+ const privacy68=process.env.SALEGO_EXPECT_ATOMIC_GUARD==='1';
+ const guarded68=fn=>privacy68?assertFails(fn()):assertSucceeds(fn());
+ const cleanup68=fn=>privacy68?assertSucceeds(fn()):assertFails(fn());
+ test('Privacy: closed owner no longer reads own plan or campaigns',async()=>{
+   await assertSucceeds(set(A,'salegoSync',A,closed()));
+   await guarded68(()=>get(A,'salegoPlans65',A));
+   await guarded68(()=>get(A,'salegoCampaigns65','test'));
+   await guarded68(()=>getDocs(query(collection(db(A),'salegoCampaigns65'),limit(30))));
+ });
+ test('Privacy: closed admin cannot read role or administer',async()=>{
+   await assertSucceeds(set(AD,'salegoSync',AD,closed()));
+   await guarded68(()=>get(AD,'salegoAdmins64',AD));
+   await guarded68(()=>get(AD,'salegoReviews64',rev));
+   await guarded68(()=>getDocs(query(collection(db(AD),'salegoReviews64'),limit(500))));
+   await guarded68(()=>set(AD,'salegoReviews64',rev,review(AD)));
+   await guarded68(()=>set(AD,'salegoPlans65',B,plan(AD)));
+   await guarded68(()=>set(AD,'salegoCampaigns65','new',campaign()));
+   await guarded68(()=>del(AD,'salegoCampaigns65','test'));
+ });
+ test('Privacy: cannot reactivate Plus for a closed target',async()=>{
+   await assertSucceeds(set(A,'salegoSync',A,closed()));
+   await guarded68(()=>set(AD,'salegoPlans65',A,plan(AD)));
+ });
+ test('Privacy: owner can clean own plan only after closure',async()=>{
+   await assertFails(del(A,'salegoPlans65',A));
+   await assertSucceeds(set(A,'salegoSync',A,closed()));
+   await cleanup68(()=>del(A,'salegoPlans65',A));
+   await assertFails(del(A,'salegoPlans65',B));
+   await assertFails(del(AD,'salegoPlans65',A));
+   await assertFails(del(sender,'salegoPlans65',B));
+ });
+ test('Privacy: closed admin can remove own role only',async()=>{
+   await assertFails(del(AD,'salegoAdmins64',AD));
+   await assertSucceeds(set(AD,'salegoSync',AD,closed()));
+   await cleanup68(()=>del(AD,'salegoAdmins64',AD));
+   await assertFails(del(A,'salegoAdmins64',AD));
+   await assertFails(set(AD,'salegoAdmins64',AD,{enabled:true}));
+ });
+ test('Privacy: atomic admin closure and write',async()=>{
+   const d=db(AD),b=writeBatch(d);
+   b.set(doc(d,'salegoSync',AD),closed());
+   b.set(doc(d,'salegoReviews64',rev),review(AD));
+   await guarded68(()=>b.commit());
+ });
+ test('Privacy: atomic admin closure and own Plus activation',async()=>{
+   const d=db(AD),b=writeBatch(d);
+   b.set(doc(d,'salegoSync',AD),closed());
+   b.set(doc(d,'salegoPlans65',AD),plan(AD));
+   await guarded68(()=>b.commit());
+ });
+ test('Privacy: cleanup retries are allowed for closed owner only',async()=>{
+   await assertSucceeds(set(A,'salegoSync',A,closed()));
+   await cleanup68(()=>del(A,'salegoPlans65',A));
+   await cleanup68(()=>del(A,'salegoPlans65',A));
+   await cleanup68(()=>del(A,'salegoAdmins64',A));
+   await assertFails(del(A,'salegoSync',A));
+ });
