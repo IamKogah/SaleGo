@@ -10,6 +10,10 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        firebase: ['13.4.0', '13.5.0']
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -19,14 +23,27 @@ jobs:
           mkdir browser-audit
           cd browser-audit
           npm init -y
-          npm install --package-lock-only --ignore-scripts --save-exact firebase@13.4.0 leaflet@1.9.4
+          npm install --package-lock-only --ignore-scripts --save-exact firebase@${{ matrix.firebase }} leaflet@1.9.4
           npm audit --omit=dev --json > audit.json || true
           node -e 'const r=require("./audit.json");if(r.error||!r.metadata)process.exit(1);console.log(JSON.stringify(r.metadata.vulnerabilities));for(const [k,v] of Object.entries(r.vulnerabilities||{})) console.log(k,v.severity,JSON.stringify(v.via));'
+      - name: Inspect browser CDN modules without Firebase credentials
+        run: |
+          python <<'PY'
+          import urllib.request, re, hashlib
+          version = '${{ matrix.firebase }}'
+          base = 'https://www.gstatic.com/firebasejs/' + version + '/'
+          for module in ('firebase-app.js','firebase-auth.js','firebase-firestore.js'):
+              with urllib.request.urlopen(base + module, timeout=30) as r:
+                  body = r.read()
+              assert len(body) > 1000, module
+              print(module, 'SHA256', hashlib.sha256(body).hexdigest(), 'bytes',len(body))
+              print('Direct grpc-js text references:',body.count(b'@grpc/grpc-js'))
+          PY
       - name: Save audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-sdk-audit68
+          name: browser-sdk-audit68-${{ matrix.firebase }}
           path: browser-audit/
           retention-days: 7
       - name: Vulnerability gate
