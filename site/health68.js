@@ -1,0 +1,19 @@
+/* SaleGo 6.8: only fixed labels, no identifiers, no I/O. */
+(function (root) {
+ 'use strict';
+ function snapshot(s={}) {
+  const unknown='Sin verificar', no='No aplica', check='Requiere revisión';
+  return [
+   ['Conectividad',s.online===false?'Sin conexión':s.online===true?'Red disponible (señal local)':unknown],
+   ['Autenticación',s.authStatus==='error'?check:s.authStatus==='ready'?(s.signed?'Sesión activa':'Invitado'):unknown],
+   ['Cloud Sync',!s.signed||!s.syncEnabled?no:s.syncConflict?'Conflicto pendiente':s.online===false?'Cambios locales':s.syncBusy?'En curso':s.syncLast?'Confirmación histórica; estado actual sin verificar':unknown],
+   ['Smart Push',!s.signed?no:!s.pushSupported?'No compatible':!s.pushConfigured?unknown:s.pushActive?(s.pushPermission==='granted'?'Registro local; entrega sin verificar':check):'Desactivado localmente'],
+   ['Smart Admin',!s.signed?no:s.adminAllowed?'Autorización consultada anteriormente; vigencia sin verificar':unknown],
+   ['SaleGo Plus',!s.signed?no:s.planChecked?'Plan consultado anteriormente; vigencia sin verificar':unknown],
+   ['Smart Collector Precision',s.collectorMode==='live'?'Catálogo recibido; precisión sin verificar':s.collectorMode==='cached'?'Copia local':s.collectorMode==='error'?check:unknown],
+   ['Almacenamiento local',s.local==='ok'?'Lectura de metadatos sin error':s.local==='degraded'?check:unknown]
+  ];
+ }
+ const api=Object.freeze({snapshot});root.SaleGoHealth68=api;
+ if(typeof module==='object'&&module.exports)module.exports=api;
+})(globalThis);
