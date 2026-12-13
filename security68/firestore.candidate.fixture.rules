@@ -1,0 +1,119 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function sized(v, max) { return v is string && v.size() <= max; }
+    function allowedValues(v) {
+      return v is map && v.keys().hasAll(['fav','mine','cards61','ledger-v2','only','dark-v2','alerts-prefs-v1','alerts-read-v1'])
+        && v.keys().hasOnly(['fav','mine','cards61','ledger-v2','only','dark-v2','alerts-prefs-v1','alerts-read-v1','personal63'])
+        && (!('personal63' in v) || sized(v.personal63,8000))
+        && sized(v.fav,110000) && sized(v.mine,5000) && sized(v.cards61,10000)
+        && sized(v['ledger-v2'],250000) && sized(v.only,8) && sized(v['dark-v2'],8)
+        && sized(v['alerts-prefs-v1'],3000) && sized(v['alerts-read-v1'],110000);
+    }
+    function validDoc(d) {
+      return d.schema == 1 && d.updatedAt == request.time && (
+        (d.closed == true && d.keys().hasOnly(['schema','closed','updatedAt']) && d.keys().hasAll(['schema','closed','updatedAt'])) ||
+        (d.closed == false && d.keys().hasOnly(['schema','closed','updatedAt','values']) && d.keys().hasAll(['schema','closed','updatedAt','values']) && allowedValues(d.values))
+      );
+    }
+    match /salegoSync/{uid} {
+      allow get: if owner(uid) && !sender62();
+      allow list: if false;
+      allow create: if owner(uid) && !sender62() && validDoc(request.resource.data);
+      allow update: if owner(uid) && !sender62() && resource.data.closed == false && validDoc(request.resource.data) && (request.resource.data.closed == true || !('personal63' in resource.data.values) || 'personal63' in request.resource.data.values);
+      allow delete: if false;
+    }
+    // Identidad ficticia, exclusivamente para emulador.
+    function sender62() { return request.auth != null && request.auth.uid == 'sender-fixture'; }
+    function pushOwner62(uid) { return owner(uid) && !sender62(); }
+    function openAccountNow68(uid) { return !exists(/databases/$(database)/documents/salegoSync/$(uid)) || get(/databases/$(database)/documents/salegoSync/$(uid)).data.closed == false; }
+    function openAccount62(uid) { return openAccountNow68(uid) && (!existsAfter(/databases/$(database)/documents/salegoSync/$(uid)) || getAfter(/databases/$(database)/documents/salegoSync/$(uid)).data.closed == false); }
+    function closedOwner68(uid) { return owner(uid) && !sender62() && exists(/databases/$(database)/documents/salegoSync/$(uid)) && get(/databases/$(database)/documents/salegoSync/$(uid)).data.closed == true; }
+    function validPrefs62(p) {
+      return p is map && p.keys().hasAll(['new','expiry','favorites','today','only','days','start','end']) && p.keys().hasOnly(['new','expiry','favorites','today','only','days','start','end'])
+        && p['new'] is bool && p.expiry is bool && p.favorites is bool && p.today is bool && p.only is bool && p.days in [1,3,7,14]
+        && p.start is string && p.end is string && p.start.matches('([01][0-9]|2[0-3]):[0-5][0-9]') && p.end.matches('([01][0-9]|2[0-3]):[0-5][0-9]');
+    }
+    function validPush62(d,id) {
+      return d.keys().hasAll(['uid','endpoint','p256dh','auth','prefs','banks','cards','favorites','updatedAt']) && d.keys().hasOnly(['uid','endpoint','p256dh','auth','prefs','banks','cards','favorites','updatedAt','interests'])
+        && (!('interests' in d) || (d.interests is list && d.interests.size() <= 30))
+        && pushOwner62(d.uid) && request.auth.token.email_verified == true && openAccount62(d.uid)
+        && id.matches(d.uid + '_[a-f0-9]{32}') && d.updatedAt == request.time
+        && sized(d.endpoint,2048) && d.endpoint.matches('https://[^/]+/.*')
+        && sized(d.p256dh,100) && sized(d.auth,40) && validPrefs62(d.prefs)
+        && d.banks is list && d.banks.size() <= 30 && d.cards is list && d.cards.size() <= 100 && d.favorites is list && d.favorites.size() <= 500;
+    }
+    match /salegoPush62/{device} {
+      allow get: if sender62() || (request.auth != null && !sender62() && device.matches(request.auth.uid + '_[a-f0-9]{32}'));
+      allow list: if sender62() || pushOwner62(resource.data.uid);
+      allow create: if validPush62(request.resource.data,device);
+      allow update: if pushOwner62(resource.data.uid) && request.resource.data.uid == resource.data.uid && validPush62(request.resource.data,device);
+      allow delete: if request.auth != null && !sender62() && device.matches(request.auth.uid + '_[a-f0-9]{32}');
+    }
+    match /salegoPushState62/{key} {
+      allow get: if sender62();
+      allow create, update: if sender62() && request.resource.data.keys().hasOnly(['json']) && sized(request.resource.data.json,900000);
+      allow list, delete: if false;
+    }    // Smart Admin 6.4 — insertar antes del match final /{document=**}.
+    function admin64() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && !sender62() && openAccountNow68(request.auth.uid)
+        && exists(/databases/$(database)/documents/salegoAdmins64/$(request.auth.uid))
+        && get(/databases/$(database)/documents/salegoAdmins64/$(request.auth.uid)).data.enabled == true;
+    }
+    function adminWrite68() { return admin64() && openAccount62(request.auth.uid); }
+    match /salegoAdmins64/{uid} {
+      allow get: if owner(uid) && !sender62() && openAccountNow68(uid);
+      allow list, create, update: if false;
+      allow delete: if closedOwner68(uid);
+    }
+    match /salegoReviews64/{id} {
+      allow get: if admin64();
+      allow list: if admin64() && request.query.limit <= 500;
+      function validReview64() { return adminWrite68() && id.matches('[a-f0-9]{64}')
+        && request.resource.data.keys().hasAll(['offerId','status','note','updatedBy','updatedAt'])
+        && request.resource.data.keys().hasOnly(['offerId','status','note','updatedBy','updatedAt'])
+        && sized(request.resource.data.offerId,250)
+        && request.resource.data.status in ['review','checked','exclude']
+        && sized(request.resource.data.note,500)
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time; }
+      allow create: if validReview64();
+      allow update: if validReview64() && resource.data.offerId == request.resource.data.offerId;
+      allow delete: if false;
+    }    // Smart Monetization 6.5: insertar ANTES del match final /{document=**}.
+    match /salegoPlans65/{uid} {
+      allow get: if (owner(uid) && !sender62() && openAccountNow68(uid)) || admin64();
+      allow list: if admin64() && request.query.limit <= 500;
+      function validPlan65() {
+        let d = request.resource.data;
+        return adminWrite68() && uid.matches('[a-zA-Z0-9_-]{1,128}') && openAccount62(uid)
+          && d.keys().hasAll(['plan','until','updatedBy','updatedAt','source'])
+          && d.keys().hasOnly(['plan','until','updatedBy','updatedAt','source'])
+          && d.plan in ['free','plus'] && d.source == 'pilot'
+          && d.until is timestamp && d.until <= request.time + duration.value(31,'d')
+          && (d.plan == 'free' || d.until > request.time)
+          && d.updatedBy == request.auth.uid && d.updatedAt == request.time;
+      }
+      allow create, update: if validPlan65();
+      allow delete: if closedOwner68(uid);
+    }
+    match /salegoCampaigns65/{id} {
+      allow get: if request.auth != null && !sender62() && openAccountNow68(request.auth.uid);
+      allow list: if request.auth != null && !sender62() && openAccountNow68(request.auth.uid) && request.query.limit <= 30;
+      function validCampaign65() {
+        let d = request.resource.data;
+        return adminWrite68() && id.matches('[a-zA-Z0-9_-]{1,60}')
+          && d.keys().hasAll(['kind','title','text','url','updatedAt'])
+          && d.keys().hasOnly(['kind','title','text','url','updatedAt'])
+          && d.kind in ['sponsor','affiliate'] && sized(d.title,100) && sized(d.text,250)
+          && sized(d.url,1000) && d.url.matches('https://[^/ @]+[.][^/ @]+(/.*)?')
+          && d.updatedAt == request.time;
+      }
+      allow create, update: if validCampaign65();
+      allow delete: if adminWrite68();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

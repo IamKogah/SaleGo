@@ -1,0 +1,103 @@
+name: SaleGo 6.8 - Smart Visual Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/6.8-smart-security-validation
+
+permissions:
+  contents: read
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Preparar navegador
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Validar SaleGo en navegador
+        run: |
+          mkdir -p visual68
+          python -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/salego.log 2>&1 &
+          sleep 2
+          python <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+
+              for name, width, height in [
+                  ("desktop", 1440, 1000),
+                  ("mobile", 390, 844)
+              ]:
+                  context = browser.new_context(
+                      viewport={"width": width, "height": height},
+                      service_workers="block",
+                      is_mobile=name == "mobile",
+                      has_touch=name == "mobile"
+                  )
+
+                  def network(route):
+                      if route.request.url.startswith("http://127.0.0.1:8765/"):
+                          route.continue_()
+                      else:
+                          route.abort()
+
+                  context.route("**/*", network)
+                  page = context.new_page()
+                  errors = []
+                  page.on("pageerror", lambda e: errors.append(str(e)))
+                  page.goto("http://127.0.0.1:8765/")
+                  page.wait_for_function(
+                      "typeof go === 'function' && !!window.SaleGoHealth68"
+                  )
+
+                  for screen in [
+                      "home", "calendar", "favorites",
+                      "cards", "savings", "assistant",
+                      "compare", "brands", "alerts",
+                      "settings", "account"
+                  ]:
+                      page.evaluate("(screen) => go(screen)", screen)
+                      expect(page.locator("#view")).to_have_attribute(
+                          "data-screen", screen
+                      )
+                      expect(page.locator("#pageTitle")).to_be_visible()
+
+                      if screen == "account":
+                          expect(page.get_by_role(
+                              "heading", name="Smart Health Monitor"
+                          )).to_be_visible()
+
+                      page.screenshot(
+                          path=f"visual68/{name}-{screen}.png",
+                          full_page=True
+                      )
+
+                  assert not errors, errors
+                  context.close()
+                  print(f"{name}: validacion correcta")
+
+              browser.close()
+          PY
+
+      - name: Guardar capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaleGo-6.8-Visual
+          path: visual68/
+          retention-days: 7

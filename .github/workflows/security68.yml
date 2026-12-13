@@ -1,0 +1,110 @@
+name: SaleGo 6.8 - Smart Security Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/6.8-smart-security-validation
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Integracion SaleGo 6.8
+        run: python security68/apply.py --write
+
+      - name: Smart Health Monitor
+        run: node --test security68/health.test.cjs
+
+      - name: Pruebas de integracion
+        run: python -m unittest discover -s security68 -v
+
+      - name: Regresion SaleGo
+        run: python -m unittest discover -s scripts -v
+
+      - name: Dependencias Smart Push
+        run: python -m pip install -r push62/requirements.txt
+
+      - name: Regresion Smart Push
+        run: python -m unittest discover -s push62 -v
+
+      - name: Instalar dependencias verificadas
+        working-directory: security68
+        run: |
+          npm ci --engine-strict
+          npm ls tar
+
+      - name: Auditoria de dependencias
+        working-directory: security68
+        run: |
+          npm audit --json > npm-audit68.json || true
+          node -e "const r=require('./npm-audit68.json'); if(r.error || !r.metadata) process.exit(1)"
+
+      - name: Guardar informe de seguridad
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-security68
+          path: |
+            security68/npm-audit68.json
+            security68/package.json
+            security68/package-lock.json
+          retention-days: 7
+
+      - name: Firebase reglas actuales
+        working-directory: security68
+        run: npm run test:firebase
+        env:
+          SALEGO_RULES: ./firestore.fixture.rules
+          SALEGO_TEST_SENDER_UID: sender-fixture
+
+      - name: Firebase reglas candidatas
+        working-directory: security68
+        run: npm run test:firebase
+        env:
+          SALEGO_RULES: ./firestore.candidate.fixture.rules
+          SALEGO_TEST_SENDER_UID: sender-fixture
+          SALEGO_EXPECT_ATOMIC_GUARD: '1'
+
+      - name: Control de vulnerabilidades
+        working-directory: security68
+        run: npm audit --audit-level=high
+
+      - name: Validacion JavaScript
+        run: |
+          node --check site/health68.js
+          node --check site/sw.js
+          python -c "from pathlib import Path; s=Path('site/index.html').read_text(); Path('/tmp/salego68.js').write_text(s.split('<script>')[1].split('</script>')[0])"
+          node --check /tmp/salego68.js
+          git diff --check
+
+      - name: Generar SaleGo 6.8
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaleGo-6.8-Integrado
+          path: |
+            site/index.html
+            site/sw.js
+            site/health68.js
+          if-no-files-found: error
+          retention-days: 7
