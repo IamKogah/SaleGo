@@ -1,0 +1,26 @@
+name: SaleGo 6.7.1 - Auditoría multibanco
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: audit671
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas
+        run: python -m unittest discover -s scripts -p 'test_multibanco671.py' -v
+      - name: Consultar fuentes oficiales
+        run: python scripts/multibanco671.py audit --output "$RUNNER_TEMP/multibanco671.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multibanco671
+          path: ${{ runner.temp }}/multibanco671.json
+          retention-days: 7
