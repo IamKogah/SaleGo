@@ -12,7 +12,7 @@ permissions:
 jobs:
   validation:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,11 +43,27 @@ jobs:
       - name: Regresion SaleGo
         run: python -m unittest discover -s scripts -v
 
-      - name: Dependencias de prueba
+      - name: Actualizar dependencias de prueba
         working-directory: security68
         run: |
-          npm install --package-lock-only
+          npm install --save-dev --save-exact --package-lock-only firebase@13.5.0 firebase-tools@15.39.0 @firebase/rules-unit-testing@latest
           npm ci
+
+      - name: Auditoria de dependencias
+        working-directory: security68
+        run: |
+          npm audit --json > npm-audit68.json || true
+          node -e "const r=require('./npm-audit68.json'); if(r.error || !r.metadata) process.exit(1)"
+
+      - name: Guardar informe de seguridad
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-security68
+          path: |
+            security68/npm-audit68.json
+            security68/package.json
+            security68/package-lock.json
+          retention-days: 7
 
       - name: Firebase reglas actuales
         working-directory: security68
@@ -64,17 +80,6 @@ jobs:
           SALEGO_TEST_SENDER_UID: sender-fixture
           SALEGO_EXPECT_ATOMIC_GUARD: '1'
 
-      - name: Auditoria de dependencias
+      - name: Control de vulnerabilidades
         working-directory: security68
-        run: |
-          npm audit --json > npm-audit68.json || true
-          node -e "const r=require('./npm-audit68.json'); if(r.error || !r.metadata) process.exit(1)"
-
-      - name: Guardar informe de seguridad
-        uses: actions/upload-artifact@v4
-        with:
-          name: auditoria-security68
-          path: |
-            security68/npm-audit68.json
-            security68/package-lock.json
-          retention-days: 7
+        run: npm audit --audit-level=high
