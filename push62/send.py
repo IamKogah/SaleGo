@@ -170,24 +170,34 @@ def main():
         prev,version=f.get('catalog');seen=first_seen(catalog,prev,day);f.put('catalog',seen,version)
     else:seen={}
     done=skipped=failed=0; endpoints=set()
-    for key,d in devices:
+    for i,(key,d) in enumerate(devices,1):
+        # Only a fixed provider label, never a URL or identifier.
+        endpoint=d.get('endpoint')
+        try: host=urlsplit(endpoint).hostname or ''
+        except (ValueError,TypeError,AttributeError): host=''
+        provider='Apple' if host.endswith('.push.apple.com') else 'Google' if host=='fcm.googleapis.com' else 'Otro'
+        def note(reason): print(f'Dispositivo {i} ({provider}): {reason}')
         now=dt.datetime.now(ZONE)
-        if now.date()!=day or not valid_device(d,now) or quiet(d['prefs'],now) or quiet(d['prefs'],now+dt.timedelta(minutes=2)) or d['endpoint'] in endpoints:skipped+=1;continue
+        if now.date()!=day: note('cambio de fecha');skipped+=1;continue
+        if not valid_device(d,now):
+            note('suscripción inválida: endpoint no permitido' if not endpoint_ok(endpoint) else 'suscripción inválida: datos o vigencia');skipped+=1;continue
+        if quiet(d['prefs'],now) or quiet(d['prefs'],now+dt.timedelta(minutes=2)):note('horario de silencio');skipped+=1;continue
+        if d['endpoint'] in endpoints:note('endpoint duplicado');skipped+=1;continue
         endpoints.add(d['endpoint']);statekey='d_'+hashlib.sha256(d['endpoint'].encode()).hexdigest();state,version=f.get(statekey);state=state or {};kind='testDay' if mode=='test' else 'day'
-        if state.get(kind)==iso:skipped+=1;continue
+        if state.get(kind)==iso:note('reserva diaria de prueba existente' if mode=='test' else 'reserva diaria existente');skipped+=1;continue
         if mode=='test':body='Notificación de prueba. SaleGo Smart Push está conectado.';events=[]
         else:
             counts,events=plan(catalog,d,seen,state.get('events',[]),now)
-            if not counts:skipped+=1;continue
+            if not counts:note('sin beneficios elegibles');skipped+=1;continue
             body=digest(counts)
         # Re-read permission/preferences immediately before reservation, to avoid stale opt-ins.
         latest=f.device(key)
-        if latest!=d:skipped+=1;continue
+        if latest!=d:note('suscripción cambió antes de reservar');skipped+=1;continue
         state[kind]=iso;state['events']=list(dict.fromkeys(state.get('events',[])+events))[-1500:];f.put(statekey,state,version)
         # Recheck consent again; a concurrent revocation can still race with delivery.
-        if f.device(key)!=d or quiet(d['prefs'],dt.datetime.now(ZONE)+dt.timedelta(minutes=2)):skipped+=1;continue
-        if send(d,{'body':body,'tag':'salego-'+mode+'-'+iso},private,subject):done+=1
-        else:failed+=1
+        if f.device(key)!=d or quiet(d['prefs'],dt.datetime.now(ZONE)+dt.timedelta(minutes=2)):note('suscripción cambió o silencio después de reservar');skipped+=1;continue
+        if send(d,{'body':body,'tag':'salego-'+mode+'-'+iso},private,subject):note('aceptado por servicio push');done+=1
+        else:note('servicio push rechazó o falló');failed+=1
     print(f'Suscripciones consultadas: {len(devices)}. Aceptadas: {done}. Omitidas: {skipped}. Fallidas: {failed}.')
     if failed:raise RuntimeError('Uno o más servicios push rechazaron el envío')
 if __name__=='__main__':
