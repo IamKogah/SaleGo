@@ -1,0 +1,1912 @@
+{
+  "records": [
+    {
+      "bank": "MACHBANK",
+      "url": "https://www.machbank.cl/beneficios/detalle/30-descuento-starbucks-lunes-bebidas-preparadas",
+      "row": 36,
+      "reason": "requiere fuente oficial",
+      "status": "consulta no completada",
+      "error": "SourceError",
+      "http": null,
+      "origin": "informe671"
+    },
+    {
+      "bank": "MACHBANK",
+      "url": "https://www.machbank.cl/beneficios/detalle/40-descuento-app-mcdonald",
+      "row": 37,
+      "reason": "requiere fuente oficial",
+      "status": "consulta no completada",
+      "error": "SourceError",
+      "http": null,
+      "origin": "informe671"
+    },
+    {
+      "bank": "MACHBANK",
+      "url": "https://www.machbank.cl/beneficios/detalle/20-descuento-app-mcdonald",
+      "row": 38,
+      "reason": "requiere fuente oficial",
+      "status": "consulta no completada",
+      "error": "SourceError",
+      "http": null,
+      "origin": "informe671"
+    },
+    {
+      "bank": "MACHBANK",
+      "url": "https://www.machbank.cl/beneficios",
+      "row": 181,
+      "reason": "portal para descubrimiento manual",
+      "status": "consulta no completada",
+      "error": "SourceError",
+      "http": null,
+      "origin": "informe671"
+    },
+    {
+      "bank": "BancoEstado",
+      "url": "https://investor.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios.html",
+      "row": 183,
+      "reason": "portal para descubrimiento manual",
+      "status": "consulta no completada",
+      "error": "HTTPError",
+      "http": 403,
+      "origin": "informe671"
+    },
+    {
+      "bank": "Santander",
+      "url": "https://banco.santander.cl/beneficios",
+      "row": 182,
+      "reason": "portal para descubrimiento manual",
+      "status": "consulta no completada",
+      "error": "HTTPError",
+      "http": 403,
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/autentica-cocina-mexicana-para-disfrutar-30hr9m",
+      "row": 148,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/cafe-med-las-condes-desde-las-12.00-a-las-16.00-hrs-y6co8b1c",
+      "row": 149,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/carnes-para-disfrutar-en-temuco-ue5qshp",
+      "row": 150,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/concepcion-52ybqx7",
+      "row": 151,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/de-12.30-a-23.00-horas-af8r6rh",
+      "row": 152,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/de-lunes-a-viernes-en-lo-barnechea-39wtmpu",
+      "row": 153,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/de-martes-a-sabado-en-providencia-3o4lh9",
+      "row": 154,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/de-martes-a-sabado-en-providencia-xj8u07j",
+      "row": 155,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/descubre-este-espacio-gastronomico-en-maipu-qjrzfu",
+      "row": 156,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/descuentos-para-disfrutar-con-los-ninos-kilz87i",
+      "row": 157,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-10-por-ciento-de-desc.-adicional-todos-los-dias-di0y1o5",
+      "row": 158,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-de-este-beneficio-de-lunes-a-viernes-en-el-molle-b0syh4h",
+      "row": 159,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "BancoEstado",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html",
+      "status": "consulta no completada",
+      "error": "SourceError",
+      "http": null,
+      "origin": "fuente adicional"
+    },
+    {
+      "bank": "BancoEstado",
+      "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/ansaldo---bancoestado--bieeeneficios-que-te-vienen-bien.html",
+      "status": "consulta no completada",
+      "error": "SourceError",
+      "http": null,
+      "origin": "fuente adicional"
+    },
+    {
+      "bank": "Santander",
+      "url": "https://banco.santander.cl/beneficios?slug=mindset",
+      "status": "consulta no completada",
+      "error": "HTTPError",
+      "http": 403,
+      "origin": "fuente adicional"
+    },
+    {
+      "bank": "Banco de Chile",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-base",
+      "row": 20,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Banco de Chile",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mamut",
+      "row": 21,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Banco de Chile",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/origami",
+      "row": 22,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Banco de Chile",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+      "row": 179,
+      "reason": "portal para descubrimiento manual",
+      "status": "contenido insuficiente",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/detalle/club-de-restaurantes",
+      "row": 23,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/detalle/navidad-sodimac",
+      "row": 24,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos",
+      "row": 180,
+      "reason": "portal para descubrimiento manual",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/antojos",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/belleza",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/cuotas-sin-interes",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/educacion",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/elite",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/entretencion",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/fcom",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/fpuntos",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/hogar",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/mascotas",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/mercado",
+      "status": "consulta no completada",
+      "error": "HTTPError",
+      "http": 404,
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/otros",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/regiones",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/restaurantes",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/salud",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/servicios",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/tiendas",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/todos",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/transporte",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/viajes",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/ruca-bar-diciembre-2026",
+      "row": 25,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/sbarro-diciembre-2026",
+      "row": 26,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/sokobox-diciembre-2026",
+      "row": 27,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/streat-burger-diciembre-2026",
+      "row": 28,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/tienda-colo-colo-diciembre-2026",
+      "row": 29,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/we-are-four-diciembre-2026",
+      "row": 30,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/3-6-y-10-csi-en-todo-navidad-diciembre-2026",
+      "row": 31,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/3-csi-en-todo-diciembre-2026",
+      "row": 32,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/apps-de-bencina-diciembre-2026",
+      "row": 33,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/comunidad-feliz-diciembre-2026",
+      "row": 34,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/despegar-diciembre-2026",
+      "row": 35,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/bar-sociedad-diciembre-2026",
+      "row": 108,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/expendio-diciembre-2026",
+      "row": 171,
+      "reason": "Mes de aplicación contradictorio",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/extralife-diciembre-2026",
+      "row": 172,
+      "reason": "Vigencia completa no explícita o contradictoria",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/juan-valdes-diciembre-2026",
+      "row": 173,
+      "reason": "Porcentaje ausente o ambiguo",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/jumbo-prime-diciembre-2026",
+      "row": 174,
+      "reason": "Días de aplicación no explícitos",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/neat-pagos-diciembre-2026",
+      "row": 175,
+      "reason": "Porcentaje ausente o ambiguo",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/pronto-copec-diciembre-2026",
+      "row": 176,
+      "reason": "Porcentaje ausente o ambiguo",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios",
+      "row": 178,
+      "reason": "portal para descubrimiento manual",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/3-6-y-10-csi-en-todo-navidad-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/3-csi-en-todo-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/apps-de-bencina-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/comunidad-feliz-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/despegar-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/extralife-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/juan-valdes-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/neat-pagos-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/pronto-copec-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/sbarro-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/streat-burger-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/tienda-colo-colo-diciembre-2026",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/piso-28/",
+      "row": 90,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/lunes-gourmet/carnal/",
+      "row": 91,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/lunes-gourmet/jazz-restaurant-2/",
+      "row": 92,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/lunes-gourmet/la-fabbrica/",
+      "row": 93,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/lunes-gourmet/uncle-fletch-2/",
+      "row": 94,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/martes-gourmet/3820-records-bar-2/",
+      "row": 95,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/martes-gourmet/alma-restaurant-4/",
+      "row": 96,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/martes-gourmet/bar-la-santoria-2/",
+      "row": 97,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/martes-gourmet/matureo-2/",
+      "row": 98,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/martes-gourmet/ottos/",
+      "row": 99,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/martes-gourmet/tanaka/",
+      "row": 100,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/mascotas/laika/",
+      "row": 101,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/miercoles-gourmet/capogrossi/",
+      "row": 102,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/miercoles-gourmet/dekulto/",
+      "row": 103,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/miercoles-gourmet/la-campina-cocina-francesa/",
+      "row": 104,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/miercoles-gourmet/martina-lounge-bar-3/",
+      "row": 105,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/miercoles-gourmet/pizzeria-popular-3/",
+      "row": 106,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/miercoles-gourmet/shi-nua/",
+      "row": 107,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/hogar/casa-bosch/",
+      "row": 109,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/hogar/wanting-chile/",
+      "row": 110,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/anna-bistro-2/",
+      "row": 111,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/dominga-bistro-iquique-2/",
+      "row": 112,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/entre-rieles-2/",
+      "row": 113,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/fogon-del-mar-4/",
+      "row": 114,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/la-cocina-de-javier/",
+      "row": 115,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/la-maestranza-2/",
+      "row": 116,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/jueves-gourmet/moscowa-restobar-3/",
+      "row": 117,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/snow-force/",
+      "row": 118,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/terra-force/",
+      "row": 119,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/top-spin/",
+      "row": 120,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/ultimate-clothing/",
+      "row": 121,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/ultimate-fitness/",
+      "row": 122,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/vaca-rayada-libreria-infantil/",
+      "row": 123,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/vina-santa-berta/",
+      "row": 124,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/waterdrop/",
+      "row": 125,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/first-care/",
+      "row": 126,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/la-majestuosa-chacurteria/",
+      "row": 127,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/made-in-marruecos/",
+      "row": 128,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/madison/",
+      "row": 129,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/pet-family/",
+      "row": 130,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/tiempo-libre/parque-inspira-renaca/",
+      "row": 131,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/tiempo-libre/teatro-mori/",
+      "row": 132,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/viernes-gourmet/miscelaneo-restobar-2/",
+      "row": 133,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/aqua-force/",
+      "row": 134,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/around/",
+      "row": 135,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/arrow/",
+      "row": 136,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/asics-chile/",
+      "row": 137,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/caracol-natural/",
+      "row": 138,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/cava-morande-3/",
+      "row": 139,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/miercoles-gourmet/the-crust-3/",
+      "row": 140,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/restaurantes/burger-king-2/",
+      "row": 141,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/restaurantes/doga-nikkei-2/",
+      "row": 142,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/restaurantes/happy-point/",
+      "row": 143,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/restaurantes/maske-sandwich/",
+      "row": 144,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/sabado-gourmet/vinoteca/",
+      "row": 145,
+      "reason": "captura antigua",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/a-las-rocas/",
+      "row": 160,
+      "reason": "Días de aplicación no explícitos",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/atakama-outdoor/",
+      "row": 161,
+      "reason": "Porcentaje ausente o ambiguo",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/by-turquia/",
+      "row": 162,
+      "reason": "Días de aplicación no explícitos",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/campers/",
+      "row": 163,
+      "reason": "Porcentaje ausente o ambiguo",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/caramel/",
+      "row": 164,
+      "reason": "Días de aplicación no explícitos",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/chilelentes/",
+      "row": 165,
+      "reason": "Días de aplicación no explícitos",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/dactic/",
+      "row": 166,
+      "reason": "Días de aplicación no explícitos",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/e-mobility/",
+      "row": 167,
+      "reason": "Porcentaje ausente o ambiguo",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/ecodrive/",
+      "row": 168,
+      "reason": "Días de aplicación no explícitos",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/floreria-queen/",
+      "row": 169,
+      "reason": "Días de aplicación no explícitos",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/garrido-joyeros/",
+      "row": 170,
+      "reason": "Días de aplicación no explícitos",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/",
+      "row": 177,
+      "reason": "portal para descubrimiento manual",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-black",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-legend",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/de-compras",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/dia-de-los-enamorados",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/hogar-2",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/ruta-gourmet",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/salud-y-belleza",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/sustentable",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/tiempo-libre",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/verano",
+      "status": "contenido para revisión",
+      "origin": "enlace671"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/todeportes/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/unno-underwea/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/vina-undurraga-4/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/de-compras/zig-zag/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/educacion/instituto-chileno-norteamericano-de-cultura/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/educacion/instituto-chileno-suizo-de-idiomas-y-cultura/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/educacion/open-english/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/educacion/wall-street-english/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/hogar/anwo/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/hogar/bezen/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Itaú",
+      "url": "https://itaubeneficios.cl/hogar/casa-check/",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Scotiabank",
+      "url": "https://www.scotiabankchile.cl/wealth-management/beneficios/mishka",
+      "row": 39,
+      "reason": "requiere fuente oficial",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/multiplica-x5-tu-cashback-en-pedidosya-market-ksgbwla",
+      "row": 1,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-antofagasta-omoc6ja",
+      "row": 2,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-araucania-56yqn62w",
+      "row": 3,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-concepcion-10k1w7",
+      "row": 4,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-de-brunch-en-las-condes-phvpjnk",
+      "row": 5,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-de-brunch-en-providencia-aeo26rc",
+      "row": 6,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-de-comida-india-3s1zpfb",
+      "row": 7,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-en-la-florida-l2k95mc",
+      "row": 8,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-en-valparaiso-5bgw6ke",
+      "row": 9,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-en-vitacura-providencia-y-nunoa-c6wq4pq",
+      "row": 10,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-presencial-v5scbgu",
+      "row": 11,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-santiago-cwcnpu3",
+      "row": 12,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-vitacura-23kmx4v",
+      "row": 13,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-vitacura-ijlz0yf",
+      "row": 14,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-vitacura-vcbh2s",
+      "row": 15,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-3j7rrng",
+      "row": 16,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-5fgqx8",
+      "row": 17,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-iu1aqqjda",
+      "row": 18,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-jmku55e",
+      "row": 19,
+      "reason": "texto genérico / navegación",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/descuento-exclusivo-gdtkqfj",
+      "row": 40,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-lunes-en-combo-chicken-share-alitas-us5tjzf",
+      "row": 41,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-presencial-ustisqr",
+      "row": 42,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-online-gapgbdrc",
+      "row": 43,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-martes-miercoles-9gvh0q8",
+      "row": 44,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-martes-en-tu-app-de-mcdonalds-nf4vg4m",
+      "row": 45,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/descuento-exclusivo-gdtkqfj",
+      "row": 46,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/martes-hwpe6qv",
+      "row": 47,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-miercoles-en-combo-boconator-doble-zqw9icg",
+      "row": 48,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-miercoles-en-combo-wok-1-pollo-tereyaki-kr43pym",
+      "row": 49,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/estilo-y-calidad-para-destacar-en-cada-uno-de-tus-pasos.-ra07th",
+      "row": 50,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/estilo-y-calidad-para-destacar-en-cada-uno-de-tus-pasos.-ra07th",
+      "row": 51,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-presencial-63x5yr",
+      "row": 52,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/moda-que-rompe-con-todas-las-reglas-xee1b0k",
+      "row": 53,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/moda-que-rompe-con-todas-las-reglas-xee1b0k",
+      "row": 54,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+      "row": 55,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/hasta-30-por-ciento-de-desc.-los-viernes-en-tours-y-vinos-dxxj3gq",
+      "row": 56,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/hasta-30-por-ciento-de-desc.-los-viernes-en-tours-y-vinos-dxxj3gq",
+      "row": 57,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/bienestar-y-cuidado-personal-para-ti-y-tu-familia.-todo-lo-que-necesitas-en-un-lugar.-sard7kh",
+      "row": 58,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/un-anio-gratis-de-pedidosya-plus-99gys0m",
+      "row": 59,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/cilindros-de-gas-natural-para-la-calefaccion-y-funcionamiento-de-tu-hogar.-6m2vanv",
+      "row": 60,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-cqhi2qe",
+      "row": 61,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+      "row": 62,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-online-presencial-u5npjq",
+      "row": 63,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/combo-bci-f5wy5m",
+      "row": 64,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/combo-bci-f5wy5m",
+      "row": 65,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/un-espacio-para-el-arte-y-el-buen-cafe.-el-panorama-cultural-que-buscabas.-9vwp3jj",
+      "row": 66,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-las-condes-0e21ts",
+      "row": 67,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+      "row": 68,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/miercoles-las-condes-0e21ts",
+      "row": 69,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+      "row": 70,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+      "row": 71,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+      "row": 72,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+      "row": 73,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-los-lunes-y-los-martes-ncif6oh",
+      "row": 74,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/providencia-1zglu1g",
+      "row": 75,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vina-del-mar-iu1aqqjda",
+      "row": 76,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-y-miercoles-bykiarb",
+      "row": 77,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-todas-sus-sucursales-02bwzhl",
+      "row": 78,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-todas-las-sucursales-yuz5i3h",
+      "row": 79,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vitacura-providencia-lo-barnechea-vina-del-mar-ketyfc",
+      "row": 80,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-y-miercoles-bykiarb",
+      "row": 81,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+      "row": 82,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/providencia-1zglu1g",
+      "row": 83,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/fogon-greed-sabado-osorno-ut03zu",
+      "row": 84,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+      "row": 85,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-todas-sus-sucursales-02bwzhl",
+      "row": 86,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-todas-las-sucursales-yuz5i3h",
+      "row": 87,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+      "row": 88,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/combo-bci-f5wy5m",
+      "row": 89,
+      "reason": "ficha estructurada pendiente de revalidar",
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-los-miercoles-en-talca-6li5yjd",
+      "row": 146,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-todos-los-dias-en-temuco-e3hr37l",
+      "row": 147,
+      "reason": null,
+      "status": "contenido para revisión",
+      "origin": "informe671"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/electromovilidad-liviana-i3iyikg",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-barrio-italia-90b5ws9",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-concepcion-o5p6bib",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/en-el-corazon-de-la-ciudad.-uw74jal",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/hotel-courtyard-by-marriott-pzs4vl",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/huechuraba-dl8za7bh",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/isidora-goyenechea-hsofw38",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-antofagasta-20cn01w",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-antofagasta-ibrpoyf",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-curico-l2t4739",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-de-brunch-en-las-condes-3r6ng8",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-de-brunch-en-providencia-pf00hpm",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    },
+    {
+      "bank": "Bci",
+      "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/jueves-en-la-reina-y-providencia-3dkodv",
+      "status": "contenido para revisión",
+      "origin": "pendientes actuales"
+    }
+  ],
+  "discovered_candidates": [],
+  "source_sha256": "6aa111ba29804feadf983aa22447775cf13c757fe608cd951e04abb0dbcf9a6a",
+  "original_candidates": 43,
+  "original_unique_urls": 220
+}
