@@ -19,11 +19,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [baseline, nonbreaking-audit-fix, scoped-overrides, combined]
+        variant: [baseline, refresh, limited-overrides]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: 0896af0b49a5944b33ca674f24f4e91dd9706b67
 
       - uses: actions/setup-node@v4
         with:
@@ -56,32 +57,28 @@ jobs:
       - name: Regresion Smart Push
         run: python -m unittest discover -s push62 -v
 
-      - name: Try npm non-breaking remediation
-        if: matrix.variant == 'nonbreaking-audit-fix'
+      - name: Refresh compatible transitive dependencies
+        if: matrix.variant == 'refresh'
         working-directory: security68
         run: |
-          npm audit fix --package-lock-only --ignore-scripts --engine-strict || true
-          git diff -- package.json package-lock.json
-      - name: Try narrowly scoped overrides (experimental only)
-        if: matrix.variant == 'scoped-overrides' || matrix.variant == 'combined'
+          npm update --package-lock-only --ignore-scripts --engine-strict
+          git diff --stat -- package.json package-lock.json
+      - name: Evaluate limited overrides without invalid glob replacements
+        if: matrix.variant == 'limited-overrides'
         working-directory: security68
         run: |
-          node --input-type=commonjs -e 'const fs=require("fs"); const p=JSON.parse(fs.readFileSync("package.json")); Object.assign(p.overrides,{"@google-cloud/pubsub":{"@opentelemetry/core":"2.8.0"},"archiver-utils":{"glob":"14.0.9"},"exegesis":{"glob":"14.0.9"},"rimraf":{"glob":"14.0.9"},"gaxios":{"uuid":"11.1.1"}}); fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
+          node --input-type=commonjs -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json"));Object.assign(p.overrides,{"@google-cloud/pubsub":{"@opentelemetry/core":"2.8.0"},"gaxios":{"uuid":"11.1.1"}});fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
           npm install --package-lock-only --ignore-scripts --engine-strict
           git diff --stat -- package.json package-lock.json
-      - name: Complete combined remediation
-        if: matrix.variant == 'combined'
-        working-directory: security68
-        run: |
-          npm audit fix --package-lock-only --ignore-scripts --engine-strict || true
-          npm ls --package-lock-only glob minimatch uuid @opentelemetry/core gaxios || true
       - name: Instalar dependencias verificadas
         working-directory: security68
         run: |
           npm ci --engine-strict
           npm ls tar
-          npm ls glob minimatch uuid @opentelemetry/core gaxios || true
+          npm ls --all > /tmp/salego68-tree.txt
+          npm ls glob minimatch uuid @opentelemetry/core gaxios
           npm ls firebase firebase-tools @firebase/rules-unit-testing
+          git diff -- package.json package-lock.json
 
       - name: Auditoria de dependencias
         working-directory: security68
