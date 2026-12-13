@@ -20,7 +20,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - uses: actions/setup-python@v5
         with:
@@ -31,7 +31,7 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Integracion temporal
+      - name: Integracion SaleGo 6.8
         run: python security68/apply.py --write
 
       - name: Smart Health Monitor
@@ -43,13 +43,16 @@ jobs:
       - name: Regresion SaleGo
         run: python -m unittest discover -s scripts -v
 
-      - name: Actualizar dependencias de prueba
+      - name: Dependencias Smart Push
+        run: python -m pip install -r push62/requirements.txt
+
+      - name: Regresion Smart Push
+        run: python -m unittest discover -s push62 -v
+
+      - name: Instalar dependencias verificadas
         working-directory: security68
         run: |
-          npm install --save-dev --save-exact --package-lock-only firebase@13.5.0 firebase-tools@15.39.0 @firebase/rules-unit-testing@6.0.0
-          npm pkg set 'overrides.tar=^8.0.2'
-          npm install --package-lock-only --ignore-scripts
-          npm ci
+          npm ci --engine-strict
           npm ls tar
 
       - name: Auditoria de dependencias
@@ -86,3 +89,22 @@ jobs:
       - name: Control de vulnerabilidades
         working-directory: security68
         run: npm audit --audit-level=high
+
+      - name: Validacion JavaScript
+        run: |
+          node --check site/health68.js
+          node --check site/sw.js
+          python -c "from pathlib import Path; s=Path('site/index.html').read_text(); Path('/tmp/salego68.js').write_text(s.split('<script>')[1].split('</script>')[0])"
+          node --check /tmp/salego68.js
+          git diff --check
+
+      - name: Generar SaleGo 6.8
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaleGo-6.8-Integrado
+          path: |
+            site/index.html
+            site/sw.js
+            site/health68.js
+          if-no-files-found: error
+          retention-days: 7
