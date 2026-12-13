@@ -3533,5 +3533,381 @@
     ],
     "reviewed672": true,
     "review_note": "Revisión manual de página oficial, beneficio y restricciones, 2026-12-13. Sin tope monetario explícito cuando no se indica; no implica sin tope."
+  },
+  {
+    "id": "itau673-snow-force",
+    "name": "Snow Force",
+    "bank": "Itaú",
+    "category": "Deportes",
+    "discount": "20%",
+    "card": "Crédito Itaú",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/snow-force/",
+    "terms": "Todos los días. Tope $100.000 por descuento; periodicidad de renovación no indicada. En la web usa como cupón los primeros seis dígitos de la tarjeta únicamente en el comercio. En tienda indica pago con Itaú. Personas naturales sin giro comercial. Excluye débito, crédito Condell, Amex, Mastercard Business, Visa Business y RappiCard. Excluye Cyber y despacho.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope.",
+    "cap_clp": 100000
+  },
+  {
+    "id": "itau673-terra-force",
+    "name": "Terra Force",
+    "bank": "Itaú",
+    "category": "Deportes",
+    "discount": "15%",
+    "card": "Crédito Itaú",
+    "start": "2026-09-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/terra-force/",
+    "terms": "Todos los días. Tope $100.000 por descuento; periodicidad de renovación no indicada. En la web usa como cupón los primeros seis dígitos de la tarjeta únicamente en el comercio. En tienda indica pago con Itaú. Personas naturales sin giro comercial. Excluye débito, crédito Condell, Amex, Mastercard Business, Visa Business y RappiCard. Excluye Cyber y despacho.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope.",
+    "cap_clp": 100000
+  },
+  {
+    "id": "itau673-top-spin",
+    "name": "Top Spin",
+    "bank": "Itaú",
+    "category": "Deportes",
+    "discount": "15%",
+    "card": "Crédito Itaú",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/top-spin/",
+    "terms": "Todos los días. Tope $100.000 por descuento; periodicidad de renovación no indicada. En la web usa como cupón los primeros seis dígitos de la tarjeta únicamente en el comercio. Personas naturales sin giro comercial. Excluye débito, crédito Condell, Amex, Mastercard Business, Visa Business y RappiCard. Excluye Cyber y despacho.",
+    "channels": [
+      "online"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope.",
+    "cap_clp": 100000
+  },
+  {
+    "id": "itau673-ultimate-clothing",
+    "name": "Ultimate Clothing",
+    "bank": "Itaú",
+    "category": "Moda",
+    "discount": "20%",
+    "card": "Crédito Itaú",
+    "start": "2026-09-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/ultimate-clothing/",
+    "terms": "Todos los días. Tope $100.000 por descuento; periodicidad de renovación no indicada. En la web usa como cupón los primeros seis dígitos de la tarjeta únicamente en el comercio. En tienda indica pago con Itaú. Personas naturales sin giro comercial. Excluye débito, crédito Condell, Amex, Mastercard Business, Visa Business y RappiCard. Excluye Cyber y despacho.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope.",
+    "cap_clp": 100000
+  },
+  {
+    "id": "itau673-ultimate-fitness",
+    "name": "Ultimate Fitness",
+    "bank": "Itaú",
+    "category": "Deportes",
+    "discount": "15%",
+    "card": "Crédito Itaú",
+    "start": "2026-09-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/ultimate-fitness/",
+    "terms": "Todos los días. Tope $100.000 por descuento; periodicidad de renovación no indicada. En la web usa como cupón los primeros seis dígitos de la tarjeta únicamente en el comercio. En tienda indica pago con Itaú. Personas naturales sin giro comercial. Excluye débito, crédito Condell, Amex, Mastercard Business, Visa Business y RappiCard. Excluye Cyber y despacho.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope.",
+    "cap_clp": 100000
+  },
+  {
+    "id": "itau673-first-care",
+    "name": "First Care",
+    "bank": "Itaú",
+    "category": "Salud",
+    "discount": "15%",
+    "card": "Crédito Itaú",
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/first-care/",
+    "terms": "Todos los días. Tope $100.000 por descuento; periodicidad de renovación no indicada. En la web usa como cupón los primeros seis dígitos de la tarjeta únicamente en el comercio. En tienda indica pago con Itaú. Personas naturales sin giro comercial. Excluye débito, crédito Condell, Amex, Mastercard Business, Visa Business y RappiCard. Excluye Cyber y despacho.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope.",
+    "cap_clp": 100000
+  },
+  {
+    "id": "itau673-aqua-force",
+    "name": "Aqua Force",
+    "bank": "Itaú",
+    "category": "Deportes",
+    "discount": "15%",
+    "card": "Crédito Legend, Black, Signature, Platinum, Blue o Gold Itaú",
+    "start": "2026-11-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/aqua-force/",
+    "terms": "Todos los días. Tope $100.000 por descuento; periodicidad de renovación no indicada. Cupón de los primeros seis dígitos de la tarjeta en el comercio online; en tienda indica pago con Itaú. Personas naturales sin giro comercial. Excluye débito, crédito Condell, Amex, Mastercard Business, Visa Business y RappiCard. Excluye Cyber y despacho.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope.",
+    "cap_clp": 100000
+  },
+  {
+    "id": "itau673-around",
+    "name": "Around",
+    "bank": "Itaú",
+    "category": "Moda",
+    "discount": "20%",
+    "card": "Crédito Legend, Black, Signature, Platinum, Blue o Gold Itaú",
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/around/",
+    "terms": "Todos los días. Tope $100.000 por descuento; periodicidad de renovación no indicada. Cupón de los primeros seis dígitos de la tarjeta en el comercio online; en tienda indica pago con Itaú. Personas naturales sin giro comercial. Excluye débito, crédito Condell, Amex, Mastercard Business, Visa Business y RappiCard. Excluye Cyber y despacho.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope.",
+    "cap_clp": 100000
+  },
+  {
+    "id": "itau673-asics-chile",
+    "name": "ASICS",
+    "bank": "Itaú",
+    "category": "Deportes",
+    "discount": "15%",
+    "card": "Crédito Legend, Black, Signature, Platinum, Blue o Gold Itaú",
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/asics-chile/",
+    "terms": "Miércoles a viernes. Cupón ITAU15 online; en tienda presenta tarjeta elegible. Excluye Metaspeed, lanzamientos, colaboraciones, Expo Maratón, otros cupones/promociones y despacho. Personas naturales sin giro comercial. Excluye débito, crédito Condell, Amex, Mastercard Business, Visa Business y RappiCard.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope."
+  },
+  {
+    "id": "itau673-garrido-joyeros",
+    "name": "Garrido Joyeros",
+    "bank": "Itaú",
+    "category": "Moda",
+    "discount": "25%",
+    "card": "Crédito Legend, Black, Signature, Platinum, Blue, Gold o débito Itaú",
+    "start": "2025-02-01",
+    "end": "2026-12-31",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/garrido-joyeros/",
+    "terms": "Solo tienda física en Pueblo del Inglés, Vitacura; indica pago Itaú. Horario informado lunes a viernes 10–19 y sábado 10–14. No acumulable. Personas naturales sin giro comercial; excluye Condell, Amex, Mastercard Business, Visa Business y RappiCard.",
+    "channels": [
+      "presencial"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope."
+  },
+  {
+    "id": "itau673-todeportes",
+    "name": "TDEPORTES",
+    "bank": "Itaú",
+    "category": "Deportes",
+    "discount": "20%",
+    "card": "Crédito Itaú",
+    "start": "2026-11-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/todeportes/",
+    "terms": "En tdeportes.com/es usa los primeros seis dígitos de la tarjeta como cupón; en Av. Providencia 1641 presenta tarjeta. No acumulable; despacho no incluido según condiciones. Personas naturales sin giro comercial. Excluye débito, crédito Condell, Amex, Mastercard Business, Visa Business y RappiCard.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope."
+  },
+  {
+    "id": "itau673-unno-underwea",
+    "name": "UNNO Underwear",
+    "bank": "Itaú",
+    "category": "Moda",
+    "discount": "40%",
+    "card": "Crédito Legend, Black, Signature, Platinum, Blue, Gold o débito Itaú",
+    "start": "2026-10-29",
+    "end": "2027-08-01",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/unno-underwea/",
+    "terms": "Colección UNNO en su web; cupón ITAU12. Acumulable con descuentos vigentes de la web. Personas naturales sin giro comercial; excluye Condell, Amex, Mastercard Business, Visa Business y RappiCard.",
+    "channels": [
+      "online"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope."
+  },
+  {
+    "id": "itau673-bezen",
+    "name": "BËZEN",
+    "bank": "Itaú",
+    "category": "Hogar",
+    "discount": "30%",
+    "card": "Crédito Legend, Black, Signature, Platinum, Blue, Gold o débito Itaú",
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/hogar/bezen/",
+    "terms": "En bezen.cl aplica cupón de los primeros seis dígitos de la tarjeta. No acumulable con promociones/descuentos. Personas naturales sin giro comercial; excluye Condell, Amex, Mastercard Business, Visa Business y RappiCard.",
+    "channels": [
+      "online"
+    ],
+    "reviewed672": true,
+    "reviewed673": true,
+    "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope."
   }
 ]
