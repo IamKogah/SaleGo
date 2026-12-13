@@ -110,35 +110,38 @@ def unval(v):
     if 'arrayValue'in v:return [unval(x) for x in v['arrayValue'].get('values',[])]
     if 'mapValue'in v:return {k:unval(x) for k,x in v['mapValue'].get('fields',{}).items()}
     return None
+class SafeDiagnostic(RuntimeError):
+    pass
+
 class Fire:
     def __init__(self,api,email,password,expected_uid):
         self.s=NoRedirect();self.s.trust_env=False
         r=self.s.post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword',params={'key':api},json={'email':email,'password':password,'returnSecureToken':True})
-        if r.status_code!=200:raise RuntimeError('Autenticación del emisor rechazada')
+        if r.status_code!=200:raise SafeDiagnostic('Autenticación del emisor rechazada (HTTP %d)' % r.status_code)
         j=r.json()
-        if j.get('localId')!=expected_uid:raise RuntimeError('UID de emisor no coincide')
+        if j.get('localId')!=expected_uid:raise SafeDiagnostic('UID de emisor no coincide')
         self.s.headers.update({'Authorization':'Bearer '+j['idToken']});self.base=f'https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/(default)/documents'
     def get(self,key):
         r=self.s.get(self.base+'/salegoPushState62/'+quote(key,safe=''))
         if r.status_code==404:return None,None
-        if r.status_code!=200:raise RuntimeError('Lectura de estado rechazada')
+        if r.status_code!=200:raise SafeDiagnostic('Lectura de estado rechazada (HTTP %d)' % r.status_code)
         j=r.json();return json.loads(j['fields']['json']['stringValue']),j['updateTime']
     def put(self,key,data,version):
         params={'currentDocument.updateTime':version} if version else {'currentDocument.exists':'false'}
         r=self.s.patch(self.base+'/salegoPushState62/'+quote(key,safe=''),params=params,json={'fields':{'json':val(json.dumps(data,separators=(',',':'),ensure_ascii=False))}})
-        if r.status_code!=200:raise RuntimeError('Escritura de estado rechazada o conflicto')
+        if r.status_code!=200:raise SafeDiagnostic('Escritura de estado rechazada o conflicto (HTTP %d)' % r.status_code)
     def devices(self,target=None):
         q={'from':[{'collectionId':'salegoPush62'}],'limit':MAX_DEVICES+1}
         if target:q['where']={'fieldFilter':{'field':{'fieldPath':'uid'},'op':'EQUAL','value':val(target)}}
         r=self.s.post(self.base+':runQuery',json={'structuredQuery':q})
-        if r.status_code!=200:raise RuntimeError('Consulta de suscripciones rechazada')
+        if r.status_code!=200:raise SafeDiagnostic('Consulta de suscripciones rechazada (HTTP %d)' % r.status_code)
         result=[(x['document']['name'].split('/')[-1],{k:unval(v) for k,v in x['document'].get('fields',{}).items()}) for x in r.json() if 'document'in x]
-        if len(result)>MAX_DEVICES:raise RuntimeError('Límite piloto superado; no se envió nada')
+        if len(result)>MAX_DEVICES:raise SafeDiagnostic('Límite piloto superado; no se envió nada')
         return result
     def device(self,key):
         r=self.s.get(self.base+'/salegoPush62/'+quote(key,safe=''))
         if r.status_code==404:return None
-        if r.status_code!=200:raise RuntimeError('Consulta de suscripción rechazada')
+        if r.status_code!=200:raise SafeDiagnostic('Consulta de suscripción rechazada (HTTP %d)' % r.status_code)
         return {k:unval(v) for k,v in r.json()['fields'].items()}
 # Keep legacy top-level fields even for Apple, so older installed workers can display them.
 PUSH_TARGET='https://iamkogah.github.io/SaleGo/?push=1'
@@ -238,6 +241,8 @@ def main():
     if failed:raise RuntimeError('Uno o más servicios push rechazaron el envío')
 if __name__=='__main__':
     try:main()
+    except SafeDiagnostic as e:
+        print('Diagnóstico seguro: '+str(e),file=sys.stderr);sys.exit(1)
     except Exception as e:
         # Never print exception strings that might include endpoints, ID tokens or API keys.
         print('Ejecución detenida: '+type(e).__name__+'. Revisa configuración, permisos y cuotas. No se muestran datos privados.',file=sys.stderr);sys.exit(1)
