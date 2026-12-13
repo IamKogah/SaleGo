@@ -9,6 +9,7 @@ for attempt in 1 2 3; do
   git reset --hard origin/main
   python -m unittest discover -s scripts -v
   python scripts/actualizar.py
+  python scripts/multibanco671.py merge
   git add data/radar.sqlite3 data/pendientes.json site/ofertas.json site/estado.json
   if ! git diff --cached --quiet; then
     git commit -m 'Actualización diaria SaleGo'
