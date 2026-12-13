@@ -1,0 +1,65 @@
+name: SaleGo 6.8 - Smart Security Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/6.8-smart-security-validation
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Integracion temporal
+        run: python security68/apply.py --write
+
+      - name: Smart Health Monitor
+        run: node --test security68/health.test.cjs
+
+      - name: Pruebas de integracion
+        run: python -m unittest discover -s security68 -v
+
+      - name: Regresion SaleGo
+        run: python -m unittest discover -s scripts -v
+
+      - name: Dependencias de prueba
+        working-directory: security68
+        run: |
+          npm install --package-lock-only
+          npm ci
+
+      - name: Firebase reglas actuales
+        working-directory: security68
+        run: npm run test:firebase
+        env:
+          SALEGO_RULES: ./firestore.fixture.rules
+          SALEGO_TEST_SENDER_UID: sender-fixture
+
+      - name: Firebase reglas candidatas
+        working-directory: security68
+        run: npm run test:firebase
+        env:
+          SALEGO_RULES: ./firestore.candidate.fixture.rules
+          SALEGO_TEST_SENDER_UID: sender-fixture
+          SALEGO_EXPECT_ATOMIC_GUARD: '1'
