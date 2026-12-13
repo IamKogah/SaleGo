@@ -1,0 +1,197 @@
+[
+  {
+    "id": "mach671-mcd-credito",
+    "name": "McDonald's",
+    "bank": "MACHBANK",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito MACHBANK",
+    "start": "2026-02-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "checked": "2026-12-13",
+    "url": "https://www.machbank.cl/beneficios/detalle/40-descuento-app-mcdonald",
+    "terms": "Martes en la app, tarjeta enrolada, compra mínima $12.000; sin tope. Solo personas naturales, no acumulable. Incluye retiro y otras modalidades; McDelivery excluye determinados locales. Consulta la lista oficial antes de comprar. Para evitar la discrepancia entre el mínimo y las instrucciones de la app, compra por sobre $12.000.",
+    "channels": [
+      "online"
+    ],
+    "reviewed671": true,
+    "reviewed672": true,
+    "review_note": "Revalidación manual de página oficial 2026-12-13."
+  },
+  {
+    "id": "mach671-mcd-debito",
+    "name": "McDonald's",
+    "bank": "MACHBANK",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Débito o prepago MACHBANK",
+    "start": "2026-02-01",
+    "end": "2026-12-31",
+    "days": [
+      2
+    ],
+    "checked": "2026-12-13",
+    "url": "https://www.machbank.cl/beneficios/detalle/20-descuento-app-mcdonald",
+    "terms": "Martes en la app, tarjeta enrolada, compra mínima $12.000; sin tope. Solo personas naturales, no acumulable. Incluye retiro y otras modalidades; McDelivery excluye determinados locales. Consulta la lista oficial antes de comprar. Para evitar la discrepancia entre el mínimo y las instrucciones de la app, compra por sobre $12.000.",
+    "channels": [
+      "online"
+    ],
+    "reviewed671": true,
+    "reviewed672": true,
+    "review_note": "Revalidación manual de página oficial 2026-12-13."
+  },
+  {
+    "id": "itau672-casa-bosch",
+    "name": "Casa Bosch",
+    "bank": "Itaú",
+    "category": "Hogar",
+    "discount": "30%",
+    "card": "Crédito Legend y Black Itaú",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      2,
+      4
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/hogar/casa-bosch/",
+    "terms": "Línea blanca mayor y menor en Alonso de Córdova 4213, Vitacura. Indicar medio de pago. Tarjetas emitidas en Chile, personas naturales sin giro comercial; excluye débito, Condell, Blue, Gold, Platinum, Mastercard Business, Visa Business y RappiCard. Sin repuestos ni accesorios, no acumulable ni en Cyber, Black Friday u otras campañas; hasta agotar stock. No se indica tope monetario.",
+    "channels": [
+      "presencial"
+    ],
+    "reviewed672": true,
+    "review_note": "Revisión manual de página oficial, beneficio y restricciones, 2026-12-13. Sin tope monetario explícito cuando no se indica; no implica sin tope."
+  },
+  {
+    "id": "itau672-waterdrop",
+    "name": "Waterdrop",
+    "bank": "Itaú",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito Itaú",
+    "start": "2026-09-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/waterdrop/",
+    "terms": "En cl.waterdrop.com, usar los primeros seis dígitos de la tarjeta como cupón en el comercio. Compra superior a $25.000, un uso por cliente en toda la campaña. Personas naturales sin giro comercial; excluye Condell, Amex, Mastercard Business, Visa Business y RappiCard by Itaú. Excluye débito, ventas corporativas y mayoristas; no acumulable con códigos ni campañas, sujeto a stock. No se indica tope monetario.",
+    "channels": [
+      "online"
+    ],
+    "reviewed672": true,
+    "review_note": "Revisión manual de página oficial, beneficio y restricciones, 2026-12-13. Sin tope monetario explícito cuando no se indica; no implica sin tope."
+  },
+  {
+    "id": "itau672-dactic",
+    "name": "Dactic",
+    "bank": "Itaú",
+    "category": "Otros",
+    "discount": "15%",
+    "card": "Crédito o débito Itaú",
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/dactic/",
+    "terms": "En dactic.cl, cupón ITAU-DACTIC. Personas naturales sin giro comercial; excluye Condell, Amex, Mastercard Business, Visa Business y RappiCard by Itaú. Productos con stock a precio lista, no acumulable ni válido durante Cyber, Black Friday o similares; no aplica al despacho. La fuente no limita días dentro de la vigencia ni indica tope monetario.",
+    "channels": [
+      "online"
+    ],
+    "reviewed672": true,
+    "review_note": "Revisión manual de página oficial, beneficio y restricciones, 2026-12-13. Sin tope monetario explícito cuando no se indica; no implica sin tope."
+  },
+  {
+    "id": "itau672-teatro-mori",
+    "name": "Teatro Mori",
+    "bank": "Itaú",
+    "category": "Otros",
+    "discount": "30%",
+    "card": "Crédito Legend, Black, Signature, Platinum, Blue o Gold Itaú",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/tiempo-libre/teatro-mori/",
+    "terms": "En teatromori.com o boletería, hasta cuatro entradas por tarjeta. Personas naturales sin giro comercial; excluye Condell, Amex, Mastercard Business, Visa Business y RappiCard by Itaú. Excluye débito, festivales Santiago a Mil, Famfest, Santiago OFF y arriendo de salas.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "review_note": "Revisión manual de página oficial, beneficio y restricciones, 2026-12-13. Sin tope monetario explícito cuando no se indica; no implica sin tope."
+  },
+  {
+    "id": "itau672-pet-family",
+    "name": "Pet Family",
+    "bank": "Itaú",
+    "category": "Otros",
+    "discount": "20%",
+    "card": "Crédito Legend, Black, Signature, Platinum, Blue, Gold o débito Itaú",
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://itaubeneficios.cl/de-compras/pet-family/",
+    "terms": "En petfamilyweb.com con cupón PETFAMILYITAU. Personas naturales sin giro comercial; excluye Condell, Amex, Mastercard Business, Visa Business y RappiCard by Itaú. No acumulable con otras promociones. No se indica tope monetario.",
+    "channels": [
+      "online"
+    ],
+    "reviewed672": true,
+    "review_note": "Revisión manual de página oficial, beneficio y restricciones, 2026-12-13. Sin tope monetario explícito cuando no se indica; no implica sin tope."
+  },
+  {
+    "id": "estado672-ansaldo",
+    "name": "Ansaldo",
+    "bank": "BancoEstado",
+    "category": "Otros",
+    "discount": "40%",
+    "card": "Crédito o débito BancoEstado o BE Pay",
+    "start": "2026-12-03",
+    "end": "2026-12-31",
+    "days": [
+      0,
+      4,
+      5,
+      6
+    ],
+    "checked": "2026-12-13",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/ansaldo---bancoestado--bieeeneficios-que-te-vienen-bien.html",
+    "terms": "Tope $40.000 por compra; hasta completar 100.000 transacciones o fin de vigencia. Personas naturales; no acumulable ni sobre precios rebajados. En tienda mencionar promoción y pagar con tarjeta BancoEstado o BE Pay; en ansaldo.cl y buildabear.cl usar los seis primeros números como cupón y pagar con tarjeta BancoEstado. Verificar disponibilidad.",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed672": true,
+    "review_note": "Revisión manual de página oficial, beneficio y restricciones, 2026-12-13. Sin tope monetario explícito cuando no se indica; no implica sin tope."
+  }
+]
