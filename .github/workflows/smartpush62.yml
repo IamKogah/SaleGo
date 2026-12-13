@@ -1,0 +1,50 @@
+name: SaleGo - Smart Push 6.2
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Simular, probar solo mi cuenta o enviar resúmenes
+        type: choice
+        options: [dry, test, send]
+        default: dry
+  schedule:
+    - cron: '37 11,14,17,20,23 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: salego-smartpush62
+  cancel-in-progress: false
+jobs:
+  push:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.SALEGO_PUSH_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencias
+        run: |
+          python -m pip install -r push62/requirements.txt
+          python -c "import pywebpush; import inspect; assert 'requests_session' in inspect.signature(pywebpush.webpush).parameters"
+      - name: Pruebas de lógica
+        run: python -m unittest discover -s push62 -v
+      - name: Comprobar catálogo
+        run: python push62/send.py
+        env:
+          MODE: dry
+      - name: Enviar notificaciones
+        if: github.event_name == 'schedule' || inputs.mode != 'dry'
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'send' || inputs.mode }}
+          PUSH_ENABLED: ${{ vars.SALEGO_PUSH_ENABLED }}
+          TEST_UID: ${{ vars.SALEGO_PUSH_TEST_UID }}
+          SENDER_UID: ${{ vars.SALEGO_PUSH_SENDER_UID }}
+          SENDER_EMAIL: ${{ secrets.SALEGO_PUSH_SENDER_EMAIL }}
+          SENDER_PASSWORD: ${{ secrets.SALEGO_PUSH_SENDER_PASSWORD }}
+          VAPID_PRIVATE: ${{ secrets.SALEGO_PUSH_VAPID_PRIVATE }}
+          VAPID_SUBJECT: ${{ secrets.SALEGO_PUSH_VAPID_SUBJECT }}
+        run: python push62/send.py
