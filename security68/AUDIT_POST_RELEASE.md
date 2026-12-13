@@ -19,3 +19,8 @@ En las capturas del propietario: dos documentos de suscripción, dos documentos 
 
 ## Decisión y siguientes controles
 Mantener 6.8 estable. No cambiar permisos, secretos, reglas ni código de producción durante esta revisión. Pendientes: conciliación de estado/suscripciones, origen de la clave vacía, mitigación de dependencias de pruebas, auditoría separada de dependencias de producción y comprobación de retención histórica a largo plazo. Evitar publicar identificadores o capturas sensibles. Este documento es evidencia de alcance limitado, no certificación de seguridad integral.
+
+## Experimento de dependencias (2026-12-13)
+[Run 49173663623](https://github.com/IamKogah/SaleGo/actions/runs/49173663623): 305/305 en cada variante, 14 moderadas, 0 altas/críticas en ambas. La actualización dentro de los mayores existentes conserva firebase 13.5.0, firebase-tools 15.39.0 y rules-unit-testing 6.0.0. No se acepta el cambio: no mejora el riesgo. Se mantiene el lockfile validado. No forzar downgrade ni suprimir avisos. El emulador advierte que la futura versión mayor 16 requerirá Java 25; evaluar por separado antes de migrar.
+
+El propietario indicó que completó el verificador local de conciliación; se interpreta como coincidencia 2/2, no se ha recibido el resultado numérico visible ni comprobado directamente. No se autoriza borrar registros. El origen de la clave vacía sigue sin demostrarse; no cambiar deduplicación en producción por hipótesis.
