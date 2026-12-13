@@ -1,0 +1,114 @@
+name: SaleGo 6.8 - Firebase Browser SDK Validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/6.8-browser-sdk]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install verified tools
+        run: |
+          npm ci --prefix security68 --engine-strict
+          npm ls --prefix security68 --all >/tmp/dependency-tree.txt
+          npm audit --prefix security68 --audit-level=low
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser CDN SDK against dedicated emulators
+        working-directory: security68
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cp firestore.candidate.fixture.rules "$work/firestore.rules"
+          cat > "$work/firebase.json" <<'JSON'
+          {"firestore":{"rules":"firestore.rules"},"emulators":{"firestore":{"host":"127.0.0.1","port":18080},"auth":{"host":"127.0.0.1","port":19099},"ui":{"enabled":false},"singleProjectMode":true}}
+          JSON
+          cat > "$work/test.py" <<'PY'
+          from playwright.sync_api import sync_playwright
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from threading import Thread
+          from functools import partial
+          from pathlib import Path
+          import re
+          source = Path('../site/index.html').read_text()
+          versions = set(re.findall(r'https://www.gstatic.com/firebasejs/([^/]+)/', source))
+          assert versions == {'13.5.0'}, versions
+          server = ThreadingHTTPServer(('127.0.0.1', 8765), partial(SimpleHTTPRequestHandler, directory='../site'))
+          Thread(target=server.serve_forever, daemon=True).start()
+          try:
+              with sync_playwright() as p:
+                  browser = p.chromium.launch()
+                  ctx = browser.new_context(service_workers='block')
+                  ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(('http://127.0.0.1:', 'https://www.gstatic.com/firebasejs/13.5.0/')) else r.abort())
+                  page = ctx.new_page()
+                  page.goto('http://127.0.0.1:8765/health68.js')
+                  result = page.evaluate("""async () => {
+                    const base='https://www.gstatic.com/firebasejs/13.5.0/';
+                    const [app,auth,db]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(x=>import(base+x)));
+                    const cfg={apiKey:'fake-api-key',projectId:'demo-salego-68',appId:'1:123:web:fixture'};
+                    const a=app.initializeApp(cfg,'fixture-a'), b=app.initializeApp(cfg,'fixture-b');
+                    const aa=auth.initializeAuth(a,{persistence:auth.browserSessionPersistence}), ab=auth.initializeAuth(b,{persistence:auth.browserSessionPersistence});
+                    auth.connectAuthEmulator(aa,'http://127.0.0.1:19099',{disableWarnings:true});
+                    auth.connectAuthEmulator(ab,'http://127.0.0.1:19099',{disableWarnings:true});
+                    const da=db.getFirestore(a), dB=db.getFirestore(b);
+                    db.connectFirestoreEmulator(da,'127.0.0.1',18080);
+                    db.connectFirestoreEmulator(dB,'127.0.0.1',18080);
+                    const u=(await auth.createUserWithEmailAndPassword(aa,'fixture-a@example.invalid','Synthetic-pass-123')).user;
+                    await auth.createUserWithEmailAndPassword(ab,'fixture-b@example.invalid','Synthetic-pass-123');
+                    const ref=db.doc(da,'salegoSync',u.uid);
+                    const values=Object.fromEntries(['fav','mine','cards61','ledger-v2','only','dark-v2','alerts-prefs-v1','alerts-read-v1','personal63'].map(k=>[k,'null']));
+                    await db.setDoc(ref,{schema:1,closed:false,values,updatedAt:db.serverTimestamp()});
+                    if ((await db.getDocFromServer(ref)).data().closed!==false) throw Error('owner read');
+                    let denied=false;
+                    try {await db.getDocFromServer(db.doc(dB,'salegoSync',u.uid))} catch(e){denied=e.code==='permission-denied'}
+                    if(!denied)throw Error('cross-user access');
+                    await auth.signOut(aa);
+                    await auth.signInWithEmailAndPassword(aa,'fixture-a@example.invalid','Synthetic-pass-123');
+                    await db.setDoc(ref,{schema:1,closed:true,updatedAt:db.serverTimestamp()});
+                    const closed=(await db.getDocFromServer(ref)).data();
+                    if(!closed.closed||'values' in closed)throw Error('close account');
+                    denied=false;
+                    try{await db.setDoc(ref,{schema:1,closed:false,values,updatedAt:db.serverTimestamp()})}catch(e){denied=e.code==='permission-denied'}
+                    if(!denied)throw Error('reopen denied');
+                    await auth.deleteUser(aa.currentUser);
+                    await auth.signOut(ab);
+                    await app.deleteApp(a);await app.deleteApp(b);
+                    return 'Browser SDK: auth, sync, isolation, close and delete passed';
+                  }""")
+                  print(result)
+                  ctx.close()
+                  browser.close()
+          finally:
+              server.shutdown()
+          PY
+          env -u FIREBASE_TOKEN -u GOOGLE_APPLICATION_CREDENTIALS -u FIREBASE_CONFIG -u GOOGLE_CLOUD_PROJECT -u GCLOUD_PROJECT CI=true node node_modules/firebase-tools/lib/bin/firebase.js emulators:exec --project demo-salego-68 --config "$work/firebase.json" --only firestore,auth "python '$work/test.py'"
+      - name: Existing emulator suites
+        working-directory: security68
+        run: |
+          SALEGO_RULES=./firestore.fixture.rules SALEGO_TEST_SENDER_UID=sender-fixture npm run test:firebase
+          SALEGO_RULES=./firestore.candidate.fixture.rules SALEGO_TEST_SENDER_UID=sender-fixture SALEGO_EXPECT_ATOMIC_GUARD=1 npm run test:firebase
+      - name: Existing regression
+        run: |
+          node --test security68/health.test.cjs
+          python -m unittest discover -s security68 -v
+          python -m unittest discover -s scripts -v
+          python -m pip install -r push62/requirements.txt
+          python -m unittest discover -s push62 -v
+          git diff --check
