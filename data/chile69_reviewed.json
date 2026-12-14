@@ -1738,5 +1738,87 @@
       "2026-12-20",
       "2026-12-21"
     ]
+  },
+  {
+    "bank": "Banco de Chile",
+    "category": "Delivery",
+    "discount": "30% adicional",
+    "card": "Crédito o débito Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "channels": [
+      "online"
+    ],
+    "reviewed672": true,
+    "reviewed69": true,
+    "discount_kind": "additional_percent",
+    "rate_percent": 30,
+    "cap_period": "purchase",
+    "usage_limit": 1,
+    "id": "chile69-rappi-dto-mcdonalds",
+    "name": "McDonald’s por Rappi",
+    "delivery_app": "Rappi",
+    "days": [
+      5
+    ],
+    "dates": [
+      "2026-12-18"
+    ],
+    "cap_clp": 9000,
+    "minimum_clp": 7000,
+    "usage_period": "weekly",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rappi-dto-mcdonalds",
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "terms": "30% adicional en McDonald’s mediante Rappi los viernes. Pedido mínimo $7.000, tope $9.000 y una compra semanal por cliente. Hasta agotar fondo de $12.000.000. No incluye envío. Enrola y paga con tu tarjeta de crédito o débito del Chile o Edwards en Rappi; confirma el cupón vigente y el mínimo aplicable antes de pagar.",
+    "review_note": "14-12-2026: campaña Big 5, bases de Rappi McDonald’s y ficha Rappi abiertas con vigencia diciembre. No sumar porcentajes; cálculo sobre subtotal elegible ya rebajado, sin envío. Ventana de siete días. El simulador usa el mínimo sobre el subtotal rebajado como criterio conservador; confirma la base contractual en la app."
+  },
+  {
+    "bank": "Banco de Chile",
+    "category": "Delivery",
+    "discount": "30% adicional",
+    "card": "Crédito o débito Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "channels": [
+      "online"
+    ],
+    "reviewed672": true,
+    "reviewed69": true,
+    "discount_kind": "additional_percent",
+    "rate_percent": 30,
+    "cap_period": "purchase",
+    "usage_limit": 1,
+    "id": "chile69-pedidosya",
+    "name": "PedidosYa Market",
+    "delivery_app": "PedidosYa",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "cap_clp": 5000,
+    "minimum_clp": 0,
+    "usage_period": "monthly",
+    "coupon": "BCHPEYA1226",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pedidosya",
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pedidosya",
+    "terms": "30% adicional en PedidosYa Market todos los días, sin mínimo, máximo $5.000 y un uso mensual por usuario. Cupón BCHPEYA1226. Tarjeta crédito o débito del Chile o Edwards enrolada, pago en la aplicación; no aplica mediante botón Webpay. Comprueba disponibilidad del cupón y qué cargos quedan fuera en la app.",
+    "review_note": "14-12-2026: anuncio indexado hoy y bases de ficha oficial abierta (vigencia hasta 31-12). Ventana de siete días; no aplicar a restaurantes ni a gastos no confirmados como elegibles."
   }
 ]

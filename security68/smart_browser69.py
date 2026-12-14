@@ -18,7 +18,7 @@ def main():
   reviewed=read(ROOT/'data/precision673_reviewed.json')+read(ROOT/'data/chile69_reviewed.json')
   other=read(site/'itau_expansion.json')+read(site/'tenpo_59.json')
   catalog,decisions=merge(read(site/'ofertas.json'),other,reviewed,dt.date(2026,12,14))
-  assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==58
+  assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==60
   write(site/'ofertas.json',catalog)
   server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(site)))
   Thread(target=server.serve_forever,daemon=True).start()
@@ -49,6 +49,18 @@ def main():
     page.locator('#sm69Query').fill('La Fête')
     page.locator('#sm69Form button[type=submit]').click()
     assert 'Coincide con tarjeta declarada' in page.locator('#sm69Results').inner_text()
+    page.locator('#sm69Query').fill('PedidosYa Market')
+    page.locator('#sm69Form button[type=submit]').click()
+    assert '30% adicional' in page.locator('#sm69Results').inner_text()
+    page.locator('[data-sm69-sim="chile69-pedidosya"]').click()
+    assert page.locator('#delivery69Offer').input_value()=='chile69-pedidosya'
+    page.locator('#delivery69Subtotal').fill('20000')
+    page.locator('#delivery69Fees').fill('2000')
+    page.locator('#delivery69Confirm').check()
+    page.locator('#delivery69Form button[type=submit]').click()
+    assert '5.000' in page.locator('#delivery69Result').inner_text()
+    assert '17.000' in page.locator('#delivery69Result').inner_text()
+    page.evaluate("go('home')")
     page.locator('#sm69Query').fill('Kibido')
     page.locator('#sm69Day').fill('2026-12-16')
     page.locator('#sm69Form button[type=submit]').click()
