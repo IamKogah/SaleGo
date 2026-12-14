@@ -11,6 +11,7 @@ on:
       - 'security68/smart-cards69.test.cjs'
       - 'security68/smart-match69.test.cjs'
       - 'security68/smart-delivery69.test.cjs'
+      - 'security68/smart-pharmacy69.test.cjs'
       - 'security68/smart_browser69.py'
   workflow_dispatch:
 permissions:
@@ -30,7 +31,7 @@ jobs:
         with:
           node-version: '24'
       - name: Smart Discounts y regresión de ahorro
-        run: node --test security68/smart-discounts69.test.cjs security68/smart-cards69.test.cjs security68/smart-match69.test.cjs security68/smart-delivery69.test.cjs security68/economy.test.cjs security68/pwa-reliability.test.cjs security68/personal-recovery.test.cjs
+        run: node --test security68/smart-discounts69.test.cjs security68/smart-cards69.test.cjs security68/smart-match69.test.cjs security68/smart-delivery69.test.cjs security68/smart-pharmacy69.test.cjs security68/economy.test.cjs security68/pwa-reliability.test.cjs security68/personal-recovery.test.cjs
       - name: Pruebas de recolector y regresión
         run: python -m unittest discover -s scripts -v
       - name: Fusión temporal y control de integridad
