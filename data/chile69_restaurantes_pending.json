@@ -115,5 +115,21 @@
     "observed": "2026-12-14",
     "reason": "Anuncio septiembre presencial y términos online hasta diciembre; discrepancia.",
     "decision": "NO PUBLICAR"
+  },
+  {
+    "name": "Tomali's Food",
+    "bank": "Banco de Chile",
+    "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "observed": "2026-12-14",
+    "reason": "Listado anuncia descuento, pero no fue posible recuperar ficha individual con condiciones completas.",
+    "decision": "NO PUBLICAR"
+  },
+  {
+    "name": "Casa Vitalis",
+    "bank": "Banco de Chile",
+    "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "observed": "2026-12-14",
+    "reason": "Listado anuncia descuento, pero no fue posible recuperar ficha individual con condiciones completas.",
+    "decision": "NO PUBLICAR"
   }
 ]

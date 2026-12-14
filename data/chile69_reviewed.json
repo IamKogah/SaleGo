@@ -1980,7 +1980,7 @@
     "reviewed672": true,
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
-    "review_note": "14-12-2026: listado Sabores indexado hace 3 días confirma porcentaje y días; términos individuales indexados hace 3 meses confirman vigencia hasta 31-12-2026, tarjetas, canal y no acumulación. No se certifica contenido dinámico en vivo. Ventana de siete días.",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días confirma porcentaje y días; ficha individual consultada hoy confirma vigencia hasta 2026-12-31, tarjetas, presencial y no acumulación. No se garantiza disponibilidad en tiempo real. Ventana de revisión de siete días.",
     "dates": [
       "2026-12-14",
       "2026-12-15",
@@ -2013,7 +2013,7 @@
     "reviewed672": true,
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
-    "review_note": "14-12-2026: listado Sabores indexado hace 3 días confirma porcentaje y días; términos individuales indexados hace 3 meses confirman vigencia hasta 31-12-2026, tarjetas, canal y no acumulación. No se certifica contenido dinámico en vivo. Ventana de siete días.",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días confirma porcentaje y días; ficha individual consultada hoy confirma vigencia hasta 2026-12-31, tarjetas, presencial y no acumulación. No se garantiza disponibilidad en tiempo real. Ventana de revisión de siete días.",
     "dates": [
       "2026-12-15"
     ]
@@ -2035,13 +2035,158 @@
       "presencial"
     ],
     "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-calesa-valdivia",
-    "terms": "Solicita descuento en compra presencial en Avenida Pedro Montt 2501, Valdivia, con tarjeta del Chile o Edwards. No acumulable. Tope no indicado: confirma condiciones antes de pagar.",
+    "terms": "Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable. Tope no indicado en la fuente consultada; confirma restricciones antes de pagar.",
     "reviewed672": true,
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
-    "review_note": "14-12-2026: listado indexado hace 3 días y ficha indexada hace 2 días confirman 20% miércoles presencial; términos abiertos hoy confirman vigencia hasta 01-12-2027, tarjetas y canal. Ventana de siete días; no se garantiza continuidad futura.",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días confirma porcentaje y días; ficha individual consultada hoy confirma vigencia hasta 2027-12-01, tarjetas, presencial y no acumulación. No se garantiza disponibilidad en tiempo real. Ventana de revisión de siete días.",
     "dates": [
       "2026-12-16"
+    ]
+  },
+  {
+    "id": "chile69-don-teo-machali",
+    "name": "Don Teo – Machalí",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-01-01",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-machali",
+    "terms": "Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope no indicado en la fuente consultada; confirma restricciones antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días confirma 20% y días; ficha individual consultada hoy, captura hoy, confirma vigencia hasta 2027-01-01, tarjetas, canal presencial y no acumulación. No garantiza disponibilidad en tiempo real. Ventana de revisión de siete días.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17"
+    ]
+  },
+  {
+    "id": "chile69-rogusta",
+    "name": "Rogusta",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rogusta",
+    "terms": "Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope no indicado en la fuente consultada; confirma restricciones antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días confirma 20% y días; ficha individual consultada hoy, captura hoy, confirma vigencia hasta 2027-03-31, tarjetas, canal presencial y no acumulación. No garantiza disponibilidad en tiempo real. Ventana de revisión de siete días.",
+    "dates": [
+      "2026-12-15"
+    ]
+  },
+  {
+    "id": "chile69-casa-peru",
+    "name": "Casa Perú",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/casa-peru",
+    "terms": "Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope no indicado en la fuente consultada; confirma restricciones antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días confirma 20% y días; ficha individual consultada hoy, captura hoy, confirma vigencia hasta 2026-12-31, tarjetas, canal presencial y no acumulación. No garantiza disponibilidad en tiempo real. Ventana de revisión de siete días.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-agape",
+    "name": "Ágape",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/agape",
+    "terms": "Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope no indicado en la fuente consultada; confirma restricciones antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días confirma 20% y días; ficha individual consultada hoy, captura hace seis días, confirma vigencia hasta 2027-03-31, tarjetas, canal presencial y no acumulación. No garantiza disponibilidad en tiempo real. Ventana de revisión de siete días.",
+    "dates": [
+      "2026-12-17"
+    ]
+  },
+  {
+    "id": "chile69-chile-lindo",
+    "name": "Chile Lindo",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chile-lindo",
+    "terms": "Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope no indicado en la fuente consultada; confirma restricciones antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días confirma 20% y días; ficha individual consultada hoy, captura hace cinco días, confirma vigencia hasta 2027-03-31, tarjetas, canal presencial y no acumulación. No garantiza disponibilidad en tiempo real. Ventana de revisión de siete días.",
+    "dates": [
+      "2026-12-15"
     ]
   }
 ]

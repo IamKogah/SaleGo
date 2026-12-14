@@ -18,7 +18,7 @@ def main():
   reviewed=read(ROOT/'data/precision673_reviewed.json')+read(ROOT/'data/chile69_reviewed.json')
   other=read(site/'itau_expansion.json')+read(site/'tenpo_59.json')
   catalog,decisions=merge(read(site/'ofertas.json'),other,reviewed,dt.date(2026,12,14))
-  assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==67
+  assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==72
   write(site/'ofertas.json',catalog)
   server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(site)))
   Thread(target=server.serve_forever,daemon=True).start()
@@ -116,6 +116,14 @@ def main():
     page.locator('#sm69Day').fill('2026-12-16')
     page.locator('#sm69Form button[type=submit]').click()
     assert 'La Calesa Valdivia' in page.locator('#sm69Results').inner_text()
+    page.locator('#sm69Query').fill('Don Teo')
+    page.locator('#sm69Day').fill('2026-12-16')
+    page.locator('#sm69Form button[type=submit]').click()
+    assert 'Machalí' in page.locator('#sm69Results').inner_text()
+    page.locator('#sm69Day').fill('2026-12-15')
+    page.locator('#sm69Form button[type=submit]').click()
+    assert 'Sin coincidencias' in page.locator('#sm69Results').inner_text()
+    page.locator('#sm69Day').fill('2026-12-16')
     page.locator('#sm69Query').fill('Kibido')
     page.locator('#sm69Day').fill('2026-12-16')
     page.locator('#sm69Form button[type=submit]').click()
