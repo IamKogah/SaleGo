@@ -1,0 +1,632 @@
+[
+  {
+    "id": "chile69-dunkin-dto",
+    "name": "Dunkin’",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      3
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dunkin-dto",
+    "terms": "Solicita rebaja en caja o usa los primeros seis dígitos de la tarjeta en web/app. Excluye cajas de 24, merchandising y café en grano. No acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-la-fete",
+    "name": "La Fête Chocolat",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-fete",
+    "terms": "Primeros seis dígitos de tarjeta en web o tienda. Tope $20.000 por compra; solo boleta. Excluye despacho, Clínica Las Condes, Puerto Natales y gift cards; no acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. ",
+    "cap_clp": 20000,
+    "cap_period": "compra"
+  },
+  {
+    "id": "chile69-wendy-dto",
+    "name": "Wendy’s",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wendy-dto",
+    "terms": "Descarga el cupón en el banco o App Mi Banco; preséntalo al pagar en local. Excluye módulos de autoatención. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-oakberry",
+    "name": "Oakberry",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/oakberry",
+    "terms": "No acumulable. Solicita el descuento al pagar en local. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. Días y porcentaje comprobados para diciembre de 2026; requiere revalidación antes de enero.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-21",
+      "2026-12-28"
+    ]
+  },
+  {
+    "id": "chile69-dominos-pizza",
+    "name": "Domino’s Pizza",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dominos-pizza",
+    "terms": "Solicita rebaja al pagar en local o por teléfono; en web/app usa primeros seis dígitos de la tarjeta. No acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-marley-coffee",
+    "name": "Marley Coffee",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "35%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-29",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marley-coffee",
+    "terms": "Pide descuento al pagar en local o web. No acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-juan-maestro",
+    "name": "Juan Maestro",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/juan-maestro",
+    "terms": "Verificado para tótems del local. Consulta la ficha para compras en app; se limita a tótem por inconsistencias en las fichas. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-doggis",
+    "name": "Doggis",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/doggis",
+    "terms": "En tótem del local o app Doggis con los primeros seis dígitos de la tarjeta. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-tommy-beans",
+    "name": "Tommy Beans",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tommy-beans",
+    "terms": "Verificado para tótems del local. Consulta la ficha para compras en app; se limita a tótem por inconsistencias en las fichas. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-carls-jr",
+    "name": "Carl’s Jr.",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/carls-jr",
+    "terms": "No acumulable. Solicita el descuento al pagar en local. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. Días y porcentaje comprobados para diciembre de 2026; requiere revalidación antes de enero.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-23",
+      "2026-12-30"
+    ]
+  },
+  {
+    "id": "chile69-lovdo",
+    "name": "Lovdo",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lovdo",
+    "terms": "Compra mediante la app; utiliza los primeros seis dígitos de la tarjeta. No acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-coppelia",
+    "name": "Coppelia",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-02-28",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/coppelia",
+    "terms": "No acumulable. Solicita el descuento al pagar en local. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. Días y porcentaje comprobados para diciembre de 2026; requiere revalidación antes de enero.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-23",
+      "2026-12-30"
+    ]
+  },
+  {
+    "id": "chile69-kfc",
+    "name": "KFC",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kfc",
+    "terms": "Descarga el cupón en el banco o App Mi Banco; preséntalo al pagar en local. Excluye módulos de autoatención. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-greenlab",
+    "name": "Green Lab",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-05-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/greenlab",
+    "terms": "No acumulable. Solicita el descuento al pagar en local. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. Días y porcentaje comprobados para diciembre de 2026; requiere revalidación antes de enero.",
+    "dates": [
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-31"
+    ]
+  },
+  {
+    "id": "chile69-gorilas",
+    "name": "Gorilas",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-09-30",
+    "checked": "2026-12-14",
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/gorilas",
+    "terms": "No acumulable. Solicita el descuento al pagar en local. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. Días y porcentaje comprobados para diciembre de 2026; requiere revalidación antes de enero.",
+    "dates": [
+      "2026-12-17",
+      "2026-12-24",
+      "2026-12-31"
+    ]
+  },
+  {
+    "id": "chile69-starbucks",
+    "name": "Starbucks",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/starbucks",
+    "terms": "En tiendas de Chile; no aplica a extras de bebidas ni en aeropuerto. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-china-wok",
+    "name": "China Wok",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/china-wok",
+    "terms": "Descarga el cupón en el banco o App Mi Banco; preséntalo al pagar en local. Excluye módulos de autoatención. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-barrio-chicken",
+    "name": "Barrio Chick’en",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      5
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/barrio-chicken",
+    "terms": "En tótem o app, usa los primeros seis dígitos de la tarjeta. No acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-piwen",
+    "name": "Piwén",
+    "bank": "Banco de Chile",
+    "category": "Supermercado",
+    "discount": "25%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-05-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen",
+    "terms": "Solicita la rebaja en tienda o web; consulta mecanismo de cupón en ficha oficial. No acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-dr-pet",
+    "name": "Dr. Pet",
+    "bank": "Banco de Chile",
+    "category": "Mascotas",
+    "discount": "25%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-02-09",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dr-pet",
+    "terms": "Compra presencial; consulta productos y servicios adheridos en la ficha. No acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-flixbus",
+    "name": "FlixBus",
+    "bank": "Banco de Chile",
+    "category": "Viajes",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/flixbus",
+    "terms": "Solicita código del banco para compras en canales adheridos. Excluye asiento, equipaje y tarifa de servicio; no acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-yokono-sushi",
+    "name": "Yokono Sushi",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "35%",
+    "card": "Tarjetas Banco de Chile, Edwards o CrediChile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "channels": [
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/yokono-sushi",
+    "terms": "Compra en yokono.cl con cupón; retiro o reparto directo, sin plataformas externas. Excluye propina y cigarrillos; no acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-lee",
+    "name": "Lee",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lee",
+    "terms": "Solicita rebaja en tienda o web. No acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-wrangler",
+    "name": "Wrangler",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wrangler",
+    "terms": "Solicita rebaja en tienda o web. No acumulable. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-la-calesa-valdivia",
+    "name": "La Calesa Valdivia",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-12-01",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-calesa-valdivia",
+    "terms": "No acumulable. Solicita el descuento al pagar en local. Verifica productos/locales adheridos en la fuente antes de pagar. Si no se indica tope, no significa que sea ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  }
+]
