@@ -49,7 +49,7 @@ jobs:
           reviewed=read(ROOT/'data/precision673_reviewed.json')+read(ROOT/'data/chile69_reviewed.json')
           day=dt.date(2026,12,14)
           rows,decisions=merge(read(site/'ofertas.json'),others,reviewed,day)
-          assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==32, decisions
+          assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==39, decisions
           write(site/'ofertas.json',rows)
           report=inspect({name:read(site/name) for name in FILES},day)
           assert not report['errors'],report
