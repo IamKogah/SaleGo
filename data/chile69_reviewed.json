@@ -628,5 +628,368 @@
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
     "review_note": "Ficha oficial y listado/campaña oficial contrastados el 14-12-2026. Fecha inicial representa inicio de ventana de publicación verificada, no inicio contractual. Revalidación máxima de 7 días. "
+  },
+  {
+    "id": "chile69-columbia",
+    "name": "Columbia",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/columbia",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-under-armour-20",
+    "name": "Under Armour",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/under-armour-20",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-rockford",
+    "name": "Rockford",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rockford",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-hush-puppies-20",
+    "name": "Hush Puppies",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hush-puppies-20",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-merrell",
+    "name": "Merrell",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/merrell",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-bsoul-20",
+    "name": "BSoul",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/bsoul-20",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-azaleia",
+    "name": "Azaleia",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/azaleia",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-cat-20",
+    "name": "CAT",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cat-20",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-el-volcan",
+    "name": "El Volcán",
+    "bank": "Banco de Chile",
+    "category": "Hogar",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-06-30",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-volcan",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio. Disponible en tienda y web según la ficha.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-io",
+    "name": "iO",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Crédito o débito Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/io",
+    "terms": "Paga con tarjeta elegible en tienda o web. La ficha consultada no especifica tope ni mecanismo en línea; verifica antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-glam-co-20dto",
+    "name": "Glam & Co",
+    "bank": "Banco de Chile",
+    "category": "Belleza",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/glam-co-20dto",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-majestic",
+    "name": "Majestic",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/majestic",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio. Esta ficha corresponde al beneficio general de 25%, no a la promoción Visa de 40%.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-bravo-cabrera",
+    "name": "Bravo Cabrera",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/bravo-cabrera",
+    "terms": "Pide la rebaja al pagar con la tarjeta. No acumulable con otras promociones. La ficha no especifica tope; consulta en el comercio.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia."
+  },
+  {
+    "id": "chile69-transvip",
+    "name": "Transvip",
+    "bank": "Banco de Chile",
+    "category": "Viajes",
+    "discount": "15%",
+    "card": "Tarjetas del Chile habilitadas para generar código",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/transvip",
+    "terms": "Hasta cuatro códigos mensuales; rebaja máxima $3.000 por viaje. Aplica a traslados de aeropuerto, taxi urbano y encomiendas en web o app. Descarga el código y reserva un tramo por separado (Solo Ida); código y reserva hasta 31-12-2026, aunque la fecha de viaje sea posterior.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+    "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia.",
+    "cap_clp": 3000,
+    "cap_period": "viaje"
   }
 ]
