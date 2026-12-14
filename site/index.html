@@ -466,7 +466,7 @@ async function catalogRefresh68(){
  const complete=[base,itau,tenpo].every(r=>r&&!r.offline);
  const cached=load('central-v5',null),hasCached=!!(cached&&valid(cached.offers)&&cached.offers.length);
  if(!complete&&hasCached){offers=cached.offers;centralDate=cached.date||'';syncMode='cached';syncInfo='Copia guardada: la descarga completa no está disponible. Puede estar desactualizada.';render();return}
- if(!base){syncMode='error';syncInfo=freshness();render();return}
+ if(!base){if(offers.length&&valid(offers)){syncMode='cached';syncInfo='Se conserva el catálogo disponible; no se pudo completar la descarga.'}else{syncMode='error';syncInfo=freshness()}render();return}
  let a=mergePrecision(base.rows,itau?.rows||[]);const itauCount=a.length-base.rows.length;a=mergeTenpo59(a,tenpo?.rows||[]);
  if(!valid(a)||!a.length){syncMode='error';syncInfo=freshness();render();return}
  offers=a;centralDate=a.map(o=>o.checked).sort().at(-1)||'';syncMode=complete?'live':'cached';
@@ -478,6 +478,6 @@ async function catalogRefresh68(){
  try{const z=await fetch('./estado.json',{cache:'no-store',signal:controller.signal});if(z.ok&&z.headers.get('X-SaleGo-Cache')!=='offline'){const st=await z.json();if(stored===null&&offers===a){syncInfo+=' Última ejecución informada: '+(st.date||'no disponible')+'. Pendientes: '+(st.pending??'—')+'. Fuentes con errores: '+Object.values(st.sources||{}).filter(x=>x.errors?.length).length+'.';render()}}}catch{}finally{clearTimeout(timer)}
 }
 function refresh(){if(location.protocol==='file:'||stored!==null)return Promise.resolve();if(catalogFlight68)return catalogFlight68;catalogFlight68=catalogRefresh68().catch(()=>{if(stored!==null)return;syncMode='error';syncInfo=freshness();render()}).finally(()=>{catalogFlight68=null});return catalogFlight68}
-window.addEventListener('online',()=>{if(stored===null&&syncMode!=='live')refresh()});
+window.addEventListener('online',()=>{if(stored!==null||syncMode==='live')return;const pending=catalogFlight68;if(pending)pending.then(()=>{if(stored===null&&syncMode!=='live')refresh()});else refresh()});
 refresh();if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
