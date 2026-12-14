@@ -41,6 +41,9 @@ def validate(o):
  if s>e:raise ValueError('vigencia invertida')
  return s,e,c
 
+def disjoint_channel_variant(a,b):
+ return (a.get('bank')==b.get('bank')=='Banco de Chile' and a.get('reviewed69') is True and b.get('reviewed69') is True and merchant(a)==merchant(b) and not set(a['channels']) & set(b['channels']) and not set(a['days']) & set(b['days']))
+
 def merge(base,others,reviewed,today):
  if not isinstance(base,list) or not base or not isinstance(others,list) or not isinstance(reviewed,list):raise ValueError('catálogo inválido')
  dates={}; ids=set()
@@ -52,14 +55,14 @@ def merge(base,others,reviewed,today):
  # Reserved IDs removed even when expired; retired old MACH IDs remain managed.
  managed=ids|{'mach671-mcd-credito','mach671-mcd-debito'}
  existing=[o for o in base if o.get('id') not in managed]; outside=existing+others
- outside_ids={o.get('id') for o in outside}; outside_urls={key(o) for o in outside if safe(o.get('bank'),o.get('url'))}; outside_names={merchant(o) for o in outside if o.get('name')}; added=[]; decisions=[]; seen_f=set();seen_u=set()
+ outside_ids={o.get('id') for o in outside}; outside_urls={key(o) for o in outside if safe(o.get('bank'),o.get('url'))}; outside_names={merchant(o) for o in outside if o.get('name')}; added=[]; decisions=[]; seen_f=set();seen_u=set();seen_rows={}
  for o in reviewed:
   s,e,c=dates[o['id']]; k=key(o); f=fingerprint(o); reason='incorporado'
   if not s<=today<=e:reason='fuera de vigencia'
   elif not 0<=(today-c).days<=7:reason='revisión manual vencida o futura'
   elif o['id'] in outside_ids or k in outside_urls or merchant(o) in outside_names:reason='posible duplicado/variante externa; revisar'
-  elif f in seen_f or k in seen_u:reason='duplicado en suplemento; revisar'
-  if reason=='incorporado':added.append(o);seen_f.add(f);seen_u.add(k)
+  elif f in seen_f or (k in seen_u and not all(disjoint_channel_variant(o,p) for p in seen_rows[k])):reason='duplicado en suplemento; revisar'
+  if reason=='incorporado':added.append(o);seen_f.add(f);seen_u.add(k);seen_rows.setdefault(k,[]).append(o)
   decisions.append({'id':o['id'],'bank':o['bank'],'name':o['name'],'decision':reason})
  return existing+added,decisions
 
