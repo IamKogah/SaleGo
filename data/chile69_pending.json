@@ -181,6 +181,96 @@
       "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ari-nikkei-20",
       "reason": "Falta día.",
       "checked": "2026-12-14"
+    },
+    {
+      "name": "Forus Travel Infinite",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-infinite",
+      "reason": "40% exclusivo plan, tope $35.000, cupón; requiere modelar variantes por plan y comprobar días sin duplicar 20% general.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Forus Travel Black",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black",
+      "reason": "Encabezado 30% Black, términos visibles mencionan Infinite; discrepancia.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Forus Plan Océano",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/forus-40-dto",
+      "reason": "40% exclusivo plan con cupón, tope $35.000; términos y encabezado tienen fechas distintas. Requiere modelar variantes.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Transvip traslado gratis",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/traslado-gratis-al-aeropuerto-con-tu-tarjeta-de-credito-del-chile",
+      "reason": "Beneficio condicionado a compra de viaje y tarjeta específica, no descuento porcentual general; modelar monto y cupos.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Rappi McDonald's",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+      "reason": "30% adicional viernes; mínimo $7.000, tope $9.000, fondos limitados. Requiere tipo adicional y ficha específica.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Lucano Rent a Car",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lucano-rent-a-car",
+      "reason": "Ficha confirma vigencia y canal online; porcentaje y días en campaña de septiembre; revalidar ambos en fuente actual.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Estacionamiento Autopark",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/estacionamiento-autopark",
+      "reason": "Ficha vigente, porcentaje y días en campaña de septiembre; falta fuente actual.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Rent a Car Mackenna",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-mackenna",
+      "reason": "Ficha vigente hasta febrero 2027; porcentaje y días en campaña de septiembre; falta fuente actual.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Estacionamiento Aeropuerto",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/estacionamiento-aeropuerto",
+      "reason": "Ficha vigente; porcentaje y días en campaña de septiembre; verificar operador y distinguir de McParking.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Rosselot Rent a Car",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rosselot-rent-a-car",
+      "reason": "Hasta 30% en listado de septiembre, falta confirmar variantes y condiciones.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Avis Rent a Car",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/avis-rent-a-car",
+      "reason": "30% sobre tiempo y kilometraje en reservas nacionales prepagadas; sin fecha final explícita en ficha.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Lounge",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lounge",
+      "reason": "20% adicional sobre precio vigente, domingos; requiere tipo de descuento adicional y vigencia explícita.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Ocarrol Rent a Car",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ocarrol-rent-a-car",
+      "reason": "Ficha consultada venció el 31-10-2026; no publicar.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Rent a Car S-Sur",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-s-sur",
+      "reason": "Ficha consultada venció el 30-09-2026; no publicar.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "INTRIGMA",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/intrigma-dto",
+      "reason": "Ficha consultada venció el 30-11-2026; no publicar.",
+      "checked": "2026-12-14"
     }
   ]
 }

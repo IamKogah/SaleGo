@@ -1397,5 +1397,202 @@
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/beneficios-eshopex",
     "review_note": "Ficha oficial consultada el 14-12-2026; incluye un bloque ajeno de Bci, se utilizó únicamente la condición explícita Banco de Chile. Inicio de ventana revisada, no fecha contractual."
+  },
+  {
+    "id": "chile69-skechers",
+    "name": "Skechers",
+    "bank": "Banco de Chile",
+    "category": "Moda",
+    "discount": "40%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/skechers",
+    "terms": "Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Edwards. No acumulable. La ficha oficial consultada no muestra tope ni detalle de productos; verificar antes de comprar. No tratar la falta de tope visible como descuento ilimitado.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+    "review_note": "Consulta 14-12-2026. Inicio de ventana revisada, no inicio contractual. Revisión máxima 7 días. Fuente secundaria reciente informa tope $100.000; no se pudo corroborar ese tope en la ficha oficial, queda pendiente.",
+    "review_evidence": [
+      "https://www.optiwallet.cl/descuentos/tiendas/martes"
+    ]
+  },
+  {
+    "id": "chile69-asics",
+    "name": "ASICS",
+    "bank": "Banco de Chile",
+    "category": "Deportes",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      2
+    ],
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/asics",
+    "terms": "Solicita el beneficio en tienda o en asics.cl, pagando con tarjeta del Chile o Edwards. No acumulable. Consulta código y exclusiones en la ficha antes de pagar; la ficha oficial Edwards excluye Metaspeed, lanzamientos, colaboraciones especiales y outlet.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+    "review_note": "Consulta 14-12-2026. Inicio de ventana revisada, no inicio contractual. Revisión máxima 7 días. El listado del Chile confirma lunes y martes; el portal Edwards también muestra esos días y las exclusiones. No se amplía a miércoles.",
+    "review_evidence": [
+      "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/asics"
+    ]
+  },
+  {
+    "id": "chile69-bioparque-buinzoo",
+    "name": "Bioparque Buin Zoo",
+    "bank": "Banco de Chile",
+    "category": "Panoramas",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/bioparque-buinzoo",
+    "terms": "Descuento en entradas, máximo 20 entradas por código y cuatro descargas diarias por cliente. Paga con tarjeta del Chile o Edwards; no acumulable. Consulta el cupón y las condiciones en la ficha oficial.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/panoramas",
+    "review_note": "Consulta 14-12-2026. Inicio de ventana revisada, no inicio contractual. Revisión máxima 7 días. Porcentaje, días y canal en el listado; vigencia y límites en la ficha individual."
+  },
+  {
+    "id": "chile69-mcparking",
+    "name": "McParking",
+    "bank": "Banco de Chile",
+    "category": "Viajes",
+    "discount": "40%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mcparking",
+    "terms": "Reserva y solicita el descuento online antes de pagar con tarjeta del Chile o Edwards. No acumulable. Verifica el código y las condiciones de reserva en mcparking.cl.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/fiestaspatrias",
+    "review_note": "Consulta 14-12-2026. Inicio de ventana revisada, no inicio contractual. Revisión máxima 7 días. Listado de septiembre utilizado solo como referencia histórica; el comercio confirma hoy 40% todos los días y la ficha bancaria vigente confirma canal, tarjetas y fecha.",
+    "review_evidence": [
+      "https://www.mcparking.cl/estacionamiento-aeropuerto-descuento"
+    ]
+  },
+  {
+    "id": "chile69-haka-honu",
+    "name": "Haka Honu",
+    "bank": "Banco de Chile",
+    "category": "Moda",
+    "discount": "30%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-05-30",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/haka-honu",
+    "terms": "Solicita el descuento en tienda pagando con tarjeta del Chile o Edwards. No acumulable. Consulta productos, locales adheridos y topes antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+    "review_note": "Consulta 14-12-2026. Inicio de ventana revisada, no inicio contractual. Revisión máxima 7 días. Porcentaje y día en listado de diciembre; vigencia en ficha individual. No extrapolar automáticamente a enero sin revisión.",
+    "dates": [
+      "2026-12-15",
+      "2026-12-22",
+      "2026-12-29"
+    ]
+  },
+  {
+    "id": "chile69-lippi",
+    "name": "Lippi",
+    "bank": "Banco de Chile",
+    "category": "Moda",
+    "discount": "30%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-05-30",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lippi",
+    "terms": "Solicita el descuento en tienda pagando con tarjeta del Chile o Edwards. No acumulable. Consulta productos, locales adheridos y topes antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+    "review_note": "Consulta 14-12-2026. Inicio de ventana revisada, no inicio contractual. Revisión máxima 7 días. Porcentaje y día en listado de diciembre; vigencia en ficha individual. No extrapolar automáticamente a enero sin revisión.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-23",
+      "2026-12-30"
+    ]
+  },
+  {
+    "id": "chile69-shoexpress",
+    "name": "Shoexpress",
+    "bank": "Banco de Chile",
+    "category": "Moda",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/shoexpress",
+    "terms": "Solicita el descuento presencial pagando con tarjeta del Chile o Edwards. No acumulable. Beneficio general del listado; no confundir con el cupón de planes especiales. Consulta productos, locales y topes.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black",
+    "review_note": "Consulta 14-12-2026. Inicio de ventana revisada, no inicio contractual. Revisión máxima 7 días. 20% y días en listado oficial; fecha, canal y tarjetas confirmados en ficha individual."
   }
 ]
