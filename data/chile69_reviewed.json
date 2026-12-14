@@ -991,5 +991,231 @@
     "review_note": "Contraste del listado oficial con condiciones de ficha oficial indexada consultada el 14-12-2026. Inicio de ventana de publicación, no fecha contractual. Revisión máxima de 7 días. La indexación de algunas fichas es anterior a diciembre; volver a verificar cambios antes de ampliar vigencia.",
     "cap_clp": 3000,
     "cap_period": "viaje"
+  },
+  {
+    "id": "chile69-sicily-40visa",
+    "name": "Sicily",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sicily-40visa",
+    "terms": "Solicita el descuento antes de pagar. No acumulable. Tope $50.000 por mesa. Alonso de Córdova 4226, Vitacura.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sicily-40visa",
+    "review_note": "Ficha oficial indexada de diciembre consultada el 14-12-2026; porcentaje, días, tarjeta, tope y canal visibles. Inicio de ventana de publicación verificada, no contractual. Revalidar en máximo 7 días; revisar términos completos y locales antes de publicar."
+  },
+  {
+    "id": "chile69-expendio-dcto-visa",
+    "name": "Expendio",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      2,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/expendio-dcto-visa",
+    "terms": "Solicita el descuento antes de pagar. No acumulable. Tope $50.000 por mesa. Manuel Montt 727, Providencia.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/expendio-dcto-visa",
+    "review_note": "Ficha oficial indexada de diciembre consultada el 14-12-2026; porcentaje, días, tarjeta, tope y canal visibles. Inicio de ventana de publicación verificada, no contractual. Revalidar en máximo 7 días; revisar términos completos y locales antes de publicar."
+  },
+  {
+    "id": "chile69-chili-40visa",
+    "name": "Chili’s",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chili-40visa",
+    "terms": "Solicita el descuento antes de pagar. No acumulable. Tope $50.000 por mesa. Solo sucursales participantes indicadas en la ficha.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chili-40visa",
+    "review_note": "Ficha oficial indexada de diciembre consultada el 14-12-2026; porcentaje, días, tarjeta, tope y canal visibles. Inicio de ventana de publicación verificada, no contractual. Revalidar en máximo 7 días; revisar términos completos y locales antes de publicar."
+  },
+  {
+    "id": "chile69-doga-sushi-visa",
+    "name": "Doga Sushi",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/doga-sushi-visa",
+    "terms": "Solicita el descuento antes de pagar. No acumulable. Tope $50.000 (unidad no especificada en ficha visible). Av. Vitacura 2908, Las Condes.",
+    "cap_clp": 50000,
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/doga-sushi-visa",
+    "review_note": "Ficha oficial indexada de diciembre consultada el 14-12-2026; porcentaje, días, tarjeta, tope y canal visibles. Inicio de ventana de publicación verificada, no contractual. Revalidar en máximo 7 días; revisar términos completos y locales antes de publicar."
+  },
+  {
+    "id": "chile69-pf-changs-40visa",
+    "name": "P.F. Chang’s",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pf-changs-40visa",
+    "terms": "Solicita el descuento antes de pagar. No acumulable. Tope $50.000 por mesa. Locales Parque Arauco, Isidora Goyenechea y Alto Las Condes indicados en la ficha.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pf-changs-40visa",
+    "review_note": "Ficha oficial indexada de diciembre consultada el 14-12-2026; porcentaje, días, tarjeta, tope y canal visibles. Inicio de ventana de publicación verificada, no contractual. Revalidar en máximo 7 días; revisar términos completos y locales antes de publicar."
+  },
+  {
+    "id": "chile69-la-barra-andalue-visa",
+    "name": "La Barra Andalué",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-barra-andalue-visa",
+    "terms": "Solicita el descuento antes de pagar. No acumulable. Tope $50.000 (unidad no especificada en ficha visible). Andalué 2295, San Pedro de la Paz.",
+    "cap_clp": 50000,
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-barra-andalue-visa",
+    "review_note": "Ficha oficial indexada de diciembre consultada el 14-12-2026; porcentaje, días, tarjeta, tope y canal visibles. Inicio de ventana de publicación verificada, no contractual. Revalidar en máximo 7 días; revisar términos completos y locales antes de publicar."
+  },
+  {
+    "id": "chile69-kechua-40visa-vitacura",
+    "name": "Kechua Vitacura",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kechua-40visa-vitacura",
+    "terms": "Solicita el descuento antes de pagar. No acumulable. Tope $50.000 por mesa. BordeRío, Av. San Josemaría Escrivá de Balaguer 6400, Vitacura.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kechua-40visa-vitacura",
+    "review_note": "Ficha oficial indexada de diciembre consultada el 14-12-2026; porcentaje, días, tarjeta, tope y canal visibles. Inicio de ventana de publicación verificada, no contractual. Revalidar en máximo 7 días; revisar términos completos y locales antes de publicar."
+  },
+  {
+    "id": "chile69-cioccolata-exclusivo-centro-40visa",
+    "name": "Cioccolata – Centro Iquique",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cioccolata-exclusivo-centro-40visa",
+    "terms": "Solicita el descuento antes de pagar. No acumulable. Tope $50.000 por mesa. Solo local Aníbal Pinto 487, Iquique. Excluye menús de almuerzo, tortas y pasteles enteros.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cioccolata-exclusivo-centro-40visa",
+    "review_note": "Ficha oficial indexada de diciembre consultada el 14-12-2026; porcentaje, días, tarjeta, tope y canal visibles. Inicio de ventana de publicación verificada, no contractual. Revalidar en máximo 7 días; revisar términos completos y locales antes de publicar."
+  },
+  {
+    "id": "chile69-pristino-50visa",
+    "name": "Pristino",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "50%",
+    "card": "Crédito o débito Visa Infinite Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pristino-50visa",
+    "terms": "Solicita el descuento antes de pagar. No acumulable. Tope $65.000 por mesa. El Coihue 3807. Confirmar horarios en feriados.",
+    "cap_clp": 65000,
+    "cap_scope": "mesa",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pristino-50visa",
+    "review_note": "Ficha oficial indexada de diciembre consultada el 14-12-2026; porcentaje, días, tarjeta, tope y canal visibles. Inicio de ventana de publicación verificada, no contractual. Revalidar en máximo 7 días; revisar términos completos y locales antes de publicar."
   }
 ]

@@ -7,6 +7,8 @@ from pathlib import Path
 from multibanco671 import HOSTS, PORTALS, UA, safe, read, write, day_now, Text, NoRedirect, ROOT, load_existing
 
 ALTERNATIVES=[('BancoEstado','https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html'),('Santander','https://banco.santander.cl/beneficios?slug=mindset')]
+# Public listing sources for evidence only; never approve from a listing alone.
+ALTERNATIVES += [('Banco de Chile', u) for u in ["https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios","https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto","https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares","https://sitiospublicos.bancochile.cl/personas/beneficios/panoramas"]]
 TRACK={'utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'}
 PRIORITY={b:i for i,b in enumerate(('MACHBANK','BancoEstado','Santander','Banco de Chile','Banco Falabella','Tenpo','Itaú','Scotiabank','Bci'))}
 

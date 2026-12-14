@@ -1,0 +1,36 @@
+{
+  "checked": "2026-12-14",
+  "policy": "No publicar ni fusionar estos registros; falta confirmación oficial directa de días y/o condiciones. Las referencias externas son pistas, no aprobación.",
+  "candidates": [
+    {
+      "name": "La Sociedad",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-sociedad-50visa",
+      "discount": "50%",
+      "card": "Visa Infinite Banco de Chile/Edwards",
+      "end": "2026-12-31",
+      "cap_clp": 65000,
+      "day_hint": "jueves",
+      "day_source": "https://infobydata.com/es/finanzas/descuentos-banco-de-chile-el-banco-con-mas-beneficios-y-como-aprovecharlos",
+      "reason": "La ficha oficial muestra vigencia, tarjeta y tope, pero no el día en el HTML leído."
+    },
+    {
+      "name": "Al Pesto",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/al-pesto-visa",
+      "discount": "40%",
+      "card": "Visa Banco de Chile/Edwards",
+      "end": "2026-12-31",
+      "day_hint": "jueves y sábado",
+      "day_source": "https://www.portalbeneficios.cl/beneficio/banco-de-chile/al-pesto/al-pesto-visa",
+      "reason": "La ficha oficial muestra vigencia y tarjeta, pero no días ni tope en HTML leído."
+    },
+    {
+      "name": "Dagán",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dagan-50visa",
+      "discount": "50%",
+      "card": "Visa Infinite Banco de Chile/Edwards",
+      "end": "2026-12-31",
+      "cap_clp": 65000,
+      "reason": "Confirmar día directamente en fuente oficial."
+    }
+  ]
+}
