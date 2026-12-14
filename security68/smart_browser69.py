@@ -18,7 +18,7 @@ def main():
   reviewed=read(ROOT/'data/precision673_reviewed.json')+read(ROOT/'data/chile69_reviewed.json')
   other=read(site/'itau_expansion.json')+read(site/'tenpo_59.json')
   catalog,decisions=merge(read(site/'ofertas.json'),other,reviewed,dt.date(2026,12,14))
-  assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==80
+  assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==82
   write(site/'ofertas.json',catalog)
   server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(site)))
   Thread(target=server.serve_forever,daemon=True).start()
@@ -144,6 +144,15 @@ def main():
     assert page.locator('#sd69minimum').input_value()==''
     assert not page.locator('#sd69confirm').is_checked()
     page.evaluate("go('home')")
+    page.locator('#sm69Day').fill('2026-12-16')
+    page.locator('#sm69Query').fill('La Cevichería')
+    page.locator('#sm69Day').fill('2026-12-16')
+    page.locator('#sm69Form button[type=submit]').click()
+    assert 'Sin coincidencias' in page.locator('#sm69Results').inner_text()
+    page.locator('#sm69Day').fill('2026-12-17')
+    page.locator('#sm69Form button[type=submit]').click()
+    assert 'La Cevichería' in page.locator('#sm69Results').inner_text()
+    assert '15%' in page.locator('#sm69Results').inner_text()
     page.locator('#sm69Day').fill('2026-12-16')
     page.locator('#sm69Query').fill('Kibido')
     page.locator('#sm69Day').fill('2026-12-16')

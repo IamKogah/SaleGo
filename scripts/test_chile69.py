@@ -8,9 +8,9 @@ class Chile69Tests(unittest.TestCase):
   self.rows=read(ROOT/'data/chile69_reviewed.json')
   self.base=[dict(id='base',name='Original',bank='Bci',url='https://www.bci.cl/old')]
  def test_reviewed_lot(self):
-  self.assertEqual(len(self.rows),80)
-  self.assertEqual(len({r['id'] for r in self.rows}),80)
-  self.assertEqual(len({r['url'] for r in self.rows}),80)
+  self.assertEqual(len(self.rows),82)
+  self.assertEqual(len({r['id'] for r in self.rows}),82)
+  self.assertEqual(len({r['url'] for r in self.rows}),82)
   for row in self.rows:
    validate(row)
    self.assertEqual(row['bank'],'Banco de Chile')
