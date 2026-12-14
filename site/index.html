@@ -137,7 +137,7 @@ function matchCard69(offer,profile){
  const rule=Object.hasOwn(rules,offer.card)?rules[offer.card]:null;
  if(!rule)return 'unknown';
  const result=rows.map(c=>{
-  if(!rule.types.includes(c.type)||rule.network&&c.network&&rule.network!==c.network||rule.tier&&c.tier&&c.tier!=='Otra'&&rule.tier!==c.tier)return 'mismatch';
+  if(!rule.types.includes(c.type)||rule.network&&c.network&&c.network!=='Otra'&&rule.network!==c.network||rule.tier&&c.tier&&c.tier!=='Otra'&&rule.tier!==c.tier)return 'mismatch';
   if(rule.network&&(!c.network||c.network==='Otra')||rule.tier&&(!c.tier||c.tier==='Otra'))return 'unknown';
   return 'match';
  });
