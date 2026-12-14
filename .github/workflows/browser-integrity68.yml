@@ -1,0 +1,157 @@
+name: SaleGo 6.8 - Browser Integrity Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - fix/6.8-browser-integrity-v2
+
+permissions:
+  contents: read
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Preparar navegador
+        run: |
+          python -m pip install playwright
+          timeout 480 python -m playwright install --with-deps chromium
+
+      - name: Validar SaleGo en navegador
+        run: |
+          mkdir -p visual68
+          python -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/salego.log 2>&1 &
+          sleep 2
+          python <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+
+              for name, width, height in [
+                  ("desktop", 1440, 1000),
+                  ("mobile", 390, 844)
+              ]:
+                  context = browser.new_context(
+                      viewport={"width": width, "height": height},
+                      service_workers="block",
+                      is_mobile=name == "mobile",
+                      has_touch=name == "mobile"
+                  )
+
+                  def network(route):
+                      if route.request.url.startswith("http://127.0.0.1:8765/"):
+                          route.continue_()
+                      else:
+                          route.abort()
+
+                  context.route("**/*", network)
+                  page = context.new_page()
+                  errors = []
+                  page.on("pageerror", lambda e: errors.append(str(e)))
+                  page.goto("http://127.0.0.1:8765/")
+                  page.wait_for_function(
+                      "typeof go === 'function' && !!window.SaleGoHealth68"
+                  )
+
+                  # Verify DOM popup treats untrusted strings as text.
+                  assert page.evaluate("""() => {
+                    const payload='<img src=x onerror=alert(1)>';
+                    const node=nearPopup68({name:payload,discount:payload,id:'fixture'}, {address:payload});
+                    return node.querySelectorAll('img,script').length===0 &&
+                      node.querySelector('b').textContent===payload+' · '+payload &&
+                      node.querySelector('p').textContent===payload &&
+                      node.querySelector('button').dataset.detail==='fixture';
+                  }""")
+                  # Inspect the actual dynamic CDN requests without contacting third parties.
+                  sri = page.evaluate("""async () => {
+                    nearLeaflet().catch(()=>{});
+                    const css=document.querySelector('link[href*="leaflet@1.9.4"]');
+                    const js=document.querySelector('script[src*="leaflet@1.9.4"]');
+                    return [css.integrity,js.integrity,css.crossOrigin,js.crossOrigin];
+                  }""")
+                  assert sri == ['sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=', 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=', 'anonymous', 'anonymous'], sri
+
+                  for screen in [
+                      "home", "calendar", "favorites",
+                      "cards", "savings", "assistant",
+                      "compare", "brands", "alerts",
+                      "settings", "account"
+                  ]:
+                      page.evaluate("(screen) => go(screen)", screen)
+                      expect(page.locator("#view")).to_have_attribute(
+                          "data-screen", screen
+                      )
+                      expect(page.locator("#pageTitle")).to_be_visible()
+
+                      if screen == "account":
+                          expect(page.get_by_role(
+                              "heading", name="Smart Health Monitor"
+                          )).to_be_visible()
+
+                      page.screenshot(
+                          path=f"visual68/{name}-{screen}.png",
+                          full_page=True
+                      )
+
+                  # Real Leaflet load with SRI; allow only pinned CDN assets and local files.
+                  context.unroute("**/*", network)
+                  context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(("http://127.0.0.1:8765/", "https://unpkg.com/leaflet@1.9.4/dist/")) else r.abort())
+                  live = context.new_page()
+                  live.goto("http://127.0.0.1:8765/")
+                  live.wait_for_function("typeof nearLeaflet === 'function'")
+                  assert live.evaluate("""async () => {
+                    const L=await nearLeaflet();
+                    const container=document.createElement('div');
+                    container.style.cssText='width:320px;height:240px';
+                    document.body.append(container);
+                    const map=L.map(container).setView([-33.44,-70.62],11);
+                    const payload='<img src=x onerror=alert(1)>';
+                    const pin=document.createElement('span'); pin.textContent=payload;
+                    const marker=L.marker([-33.44,-70.62],{icon:L.divIcon({className:'near-pin',html:pin})}).addTo(map);
+                    marker.bindPopup(nearPopup68({name:payload,discount:'10%',id:'fixture'},{address:payload})).openPopup();
+                    const ok=!!container.querySelector('.leaflet-popup') && container.querySelectorAll('.leaflet-popup img,.near-pin img').length===0 && container.querySelector('.near-pin').textContent===payload && container.querySelector('.leaflet-popup button').dataset.detail==='fixture';
+                    map.remove();container.remove();return ok;
+                  }""")
+                  live.close()
+                  assert not errors, errors
+                  context.close()
+                  print(f"{name}: validacion correcta")
+
+              browser.close()
+          PY
+
+      - name: Verify published CDN bytes
+        run: |
+          python <<'PY'
+          import urllib.request, hashlib, base64
+          assets = {
+            'leaflet.css':'p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=',
+            'leaflet.js':'20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='
+          }
+          for name, expected in assets.items():
+              url='https://unpkg.com/leaflet@1.9.4/dist/'+name
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  body=response.read()
+              assert base64.b64encode(hashlib.sha256(body).digest()).decode()==expected, name
+              print(name, 'SHA-256 verified')
+          PY
+
+      - name: Guardar capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaleGo-6.8-Visual
+          path: visual68/
+          retention-days: 7
