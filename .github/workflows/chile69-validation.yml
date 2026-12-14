@@ -55,3 +55,9 @@ jobs:
           assert not report['errors'],report
           print(report)
           PY
+      - name: Instalar navegador de prueba móvil
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps webkit
+      - name: Interfaz móvil WebKit aislada
+        run: python security68/smart_browser69.py
