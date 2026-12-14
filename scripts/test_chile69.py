@@ -20,6 +20,14 @@ class Chile69Tests(unittest.TestCase):
     day=dt.date.fromisoformat(stamp)
     self.assertLessEqual(day,dt.date(2026,12,31))
     self.assertIn((day.weekday()+1)%7,row['days'])
+ def test_disjoint_channel_variants(self):
+  a=dict(self.rows[0],days=[2],channels=['presencial'],dates=[])
+  b=dict(a,id='chile69-variant-test',days=[6],channels=['online'],discount='20%')
+  actual,_=merge(self.base,[],[a,b],DAY)
+  self.assertEqual(actual,self.base+[a,b])
+  for patch in [dict(days=[2]),dict(channels=['presencial']),dict(name='Different merchant')]:
+   actual,_=merge(self.base,[],[a,dict(b,**patch)],DAY)
+   self.assertEqual(actual,self.base+[a])
  def test_delivery_schema(self):
   rows=[o for o in self.rows if o.get('discount_kind')=='additional_percent']
   self.assertEqual(len(rows),2)
