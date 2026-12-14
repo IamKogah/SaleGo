@@ -29,7 +29,7 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_chile69_audit.py' -v
       - name: Auditoría de fuentes públicas
         env:
-          AUDIT_OFFSET: ${{ github.event_name == 'workflow_dispatch' && inputs.offset || '6' }}
+          AUDIT_OFFSET: ${{ github.event_name == 'workflow_dispatch' && inputs.offset || '24' }}
         run: python scripts/chile69_audit.py --limit 24 --offset "$AUDIT_OFFSET" --output "$RUNNER_TEMP/chile69-audit.json"
       - uses: actions/upload-artifact@v4
         with:

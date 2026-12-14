@@ -208,9 +208,26 @@
     },
     {
       "name": "Rappi McDonald's",
-      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
-      "reason": "30% adicional viernes; mínimo $7.000, tope $9.000, fondos limitados. Requiere tipo adicional y ficha específica.",
-      "checked": "2026-12-14"
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rappi-dto-mcdonalds",
+      "reason": "Condiciones corroboradas en ficha y campaña. Mantener fuera del catálogo hasta que el cálculo y visualización distingan descuentos adicionales, sin sumar porcentajes.",
+      "checked": "2026-12-14",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+      "evidence": {
+        "kind": "additional_percent",
+        "percent": 30,
+        "days": [
+          5
+        ],
+        "valid_until": "2026-12-31",
+        "minimum_clp": 7000,
+        "cap_clp": 9000,
+        "fund_clp": 12000000,
+        "limit_per_customer": "una compra semanal",
+        "card": "Crédito o débito Banco de Chile o Edwards enrolada en Rappi",
+        "channel": "app Rappi",
+        "excludes": "envío",
+        "availability": "hasta agotar fondo"
+      }
     },
     {
       "name": "Lucano Rent a Car",
@@ -445,6 +462,31 @@
       "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-pesca",
       "reason": "Ficha indica vigencia hasta 31-12-2026, presencial; falta porcentaje y días.",
       "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-pesca",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Mamut",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mamut",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+      "reason": "Contradicción oficial: campaña indica martes (40% app / 30% local), bases al pie indican miércoles. Ficha confirma vigencia hasta 31-12-2026, tarjetas y canales, pero no día ni porcentajes.",
+      "evidence": {
+        "advertised_days": [
+          2
+        ],
+        "terms_days": [
+          3
+        ],
+        "app_percent": 40,
+        "store_percent": 30,
+        "valid_until": "2026-12-31"
+      },
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Cafetería Le Grand de La Fête",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cafeteria-le-grand-de-la-fete",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+      "reason": "Campaña anuncia 20% lunes; ficha contiene términos de canje de Dólares-Premio y gift cards. No se confirma que las condiciones correspondan al descuento anunciado.",
       "checked": "2026-12-14"
     }
   ]

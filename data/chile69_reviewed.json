@@ -1594,5 +1594,55 @@
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black",
     "review_note": "Consulta 14-12-2026. Inicio de ventana revisada, no inicio contractual. Revisión máxima 7 días. 20% y días en listado oficial; fecha, canal y tarjetas confirmados en ficha individual."
+  },
+  {
+    "id": "chile69-acuario-vivamar",
+    "name": "Acuario Vivamar",
+    "bank": "Banco de Chile",
+    "category": "Panoramas",
+    "discount": "25%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2028-02-28",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31"
+    ],
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/acuario-vivamar",
+    "terms": "Solicita el descuento en el establecimiento o al comprar online en vivamar.cl, pagando con tarjeta elegible. No acumulable con otras promociones. La ficha no indica tope ni exclusiones detalladas; revisar antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/panoramas",
+    "review_note": "Listado oficial de Panoramas anuncia 25% todos los días, presencial y online; ficha oficial consultada el 14-12-2026 confirma vigencia hasta 28-02-2028, tarjetas, canales y no acumulación. El anuncio indexado tiene tres semanas; limitar fechas a diciembre de 2026 y revisión máxima de 7 días, sin extrapolar condiciones hasta 2028."
   }
 ]
