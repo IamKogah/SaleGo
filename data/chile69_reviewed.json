@@ -1952,5 +1952,70 @@
       "2026-12-20",
       "2026-12-21"
     ]
+  },
+  {
+    "id": "chile69-majestic",
+    "name": "Majestic",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/majestic",
+    "terms": "Solicita la rebaja al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope y exclusiones específicas no confirmados. Esta ficha corresponde al 25% general; no confundir con la campaña de 40% anunciada separadamente.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado oficial indexado hace tres días confirma porcentaje y días; términos individuales abiertos hoy confirman vigencia hasta 31-12-2026, tarjetas, canal presencial y no acumulación. Fechas limitadas a siete días; tope desconocido no implica ilimitado.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-bravo-cabrera",
+    "name": "Bravo Cabrera",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/bravo-cabrera",
+    "terms": "Solicita la rebaja al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope y exclusiones específicas no confirmados. ",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado oficial indexado hace tres días confirma porcentaje y días; términos individuales abiertos hoy confirman vigencia hasta 31-12-2026, tarjetas, canal presencial y no acumulación. Fechas limitadas a siete días; tope desconocido no implica ilimitado.",
+    "dates": [
+      "2026-12-15"
+    ]
   }
 ]
