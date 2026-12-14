@@ -3918,11 +3918,11 @@
       "presencial"
     ],
     "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dominos-pizza",
-    "terms": "Solicita la rebaja en local o por teléfono; en web/app usa los seis primeros dígitos de la tarjeta como código. No acumulable.",
+    "terms": "40% los martes en local, teléfono, app o dominospizza.cl. Solicita descuento al pagar; online usa los seis primeros dígitos como código en el comercio. No acumulable con otros descuentos, combos ni códigos; excluye despacho. SaleGo no solicita datos de tarjeta.",
     "reviewed672": true,
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
-    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "review_note": "14-12-2026: anuncio Big 5 y condiciones de ficha Domino’s indexados hoy, martes hasta 31-12-2026. Ventana de siete días sin ampliar; tope no confirmado.",
     "dates": [
       "2026-12-15"
     ]
@@ -4299,14 +4299,16 @@
       "presencial"
     ],
     "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cioccolata-exclusivo-centro-40visa",
-    "terms": "Solo local Centro de Iquique. Consumo presencial; solicita el descuento al pagar. No acumulable y no válido con factura. Confirma productos excluidos y tope antes de pagar.",
+    "terms": "40% martes de diciembre, consumo presencial solo en Aníbal Pinto 487, Iquique. Visa del Chile; no acumulable, no válido con factura. Excluye menú de almuerzo, tortas y pasteles enteros. Tope $50.000 por mesa.",
     "reviewed672": true,
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cioccolata-exclusivo-centro-40visa",
-    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "review_note": "14-12-2026: detalle indexado la última semana confirma 40% martes, tope y exclusiones; bases abiertas hoy confirman vigencia 01–31 diciembre y Visa. No trasladar tope por mesa a compra individual. Sin ampliar fechas.",
     "dates": [
       "2026-12-15"
-    ]
+    ],
+    "cap_clp": 50000,
+    "cap_scope": "mesa"
   },
   {
     "id": "chile69-pristino-50visa",
@@ -4686,7 +4688,7 @@
     "reviewed672": true,
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
-    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "review_note": "14-12-2026: listado indexado hace dos semanas muestra 30% martes presencial; bases de ficha abiertas hoy confirman vigencia 30-05-2027, tarjeta y canal. Sin ampliar fechas.",
     "dates": [
       "2026-12-15"
     ]
@@ -4764,8 +4766,8 @@
     "terms": "Solicita el descuento en tienda física al pagar con tarjeta del Chile o Edwards. No acumulable. Confirma productos, servicios adheridos y tope antes de pagar.",
     "reviewed672": true,
     "reviewed69": true,
-    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dr-pet",
-    "review_note": "14-12-2026: ficha individual abierta y contrastada con listado oficial del banco (categorías/panoramas). Porcentaje y días del anuncio indexado, vigencia y canal de condiciones de ficha. Ventana máxima de siete días. Tope desconocido no implica ilimitado; no asimilar tope por viaje a compra.",
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado indexado hace dos semanas muestra 25% martes presencial; términos indexados hace tres meses indican vigencia 09-02-2027, tarjetas Chile/Edwards y canal. No se certifica contenido en vivo; sin ampliar fechas.",
     "dates": [
       "2026-12-15"
     ]
@@ -5007,7 +5009,7 @@
     "reviewed672": true,
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
-    "review_note": "14-12-2026: porcentaje, días y canal contrastados con campaña Big 5 y vigencia/tarjetas/canal en ficha individual oficial. Algunas fichas indexadas hace tres meses; no extrapolar ni asumir tope ilimitado. Ventana de siete días. No se utiliza el descuento exclusivo por plan Travel Black.",
+    "review_note": "14-12-2026: campaña Big 5 indexada hoy muestra 35% martes presencial y online; términos indexados hace tres meses indican hasta 29-12-2026, tarjetas del Chile/Edwards y no acumulación. No se certifica contenido en vivo; sin ampliar fechas.",
     "dates": [
       "2026-12-15"
     ]
