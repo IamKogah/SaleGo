@@ -1,0 +1,108 @@
+[
+  {
+    "name": "Cruz Verde",
+    "url": "https://www.cruzverde.cl/descuentos-banco-chile/",
+    "source": "https://masfoco.cruzverde.cl/front/com/comunicados/ver/12055",
+    "secondary_source": "https://sitiospublicos.bancochile.cl/personas/planes/detalle/plan-travel-platinum",
+    "evidence": {
+      "kind": "target_total_percent",
+      "target_percent": 25,
+      "days": [
+        1
+      ],
+      "channel": "presencial",
+      "campaign_start": "2026-12-02",
+      "campaign_end": "2026-12-31",
+      "eligibility": "Club Cruz Verde, productos asociados y tarjeta crédito o débito Banco de Chile",
+      "excludes": "convenios"
+    },
+    "reason": "La rebaja del banco complementa el descuento previo hasta completar el porcentaje total. No es un descuento adicional fijo. Confirmar catálogo, tope y base contractual antes de publicar.",
+    "bank": "Banco de Chile",
+    "observed": "2026-12-14",
+    "decision": "NO PUBLICAR"
+  },
+  {
+    "name": "Farmex",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmex-dto",
+    "evidence": {
+      "end": "2027-02-28",
+      "channels": [
+        "online",
+        "presencial"
+      ]
+    },
+    "reason": "Porcentaje y días no visibles en la ficha oficial.",
+    "bank": "Banco de Chile",
+    "observed": "2026-12-14",
+    "decision": "NO PUBLICAR"
+  },
+  {
+    "name": "Farmacias La Botika",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-la-botika",
+    "evidence": {
+      "end": "2027-01-31",
+      "channels": [
+        "presencial"
+      ]
+    },
+    "reason": "Porcentaje y días no visibles en la ficha oficial.",
+    "bank": "Banco de Chile",
+    "observed": "2026-12-14",
+    "decision": "NO PUBLICAR"
+  },
+  {
+    "name": "Farmacias Knop",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-knop",
+    "reason": "Hasta 20% según fuente secundaria; falta contraste de porcentajes por producto y días con términos oficiales.",
+    "bank": "Banco de Chile",
+    "observed": "2026-12-14",
+    "decision": "NO PUBLICAR"
+  },
+  {
+    "name": "BUKA",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/buka",
+    "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/fiestaspatrias",
+    "evidence": {
+      "end": "2026-12-31",
+      "channels": [
+        "online"
+      ]
+    },
+    "reason": "El 30% se encontró en campaña de septiembre, no confirmado para diciembre.",
+    "bank": "Banco de Chile",
+    "observed": "2026-12-14",
+    "decision": "NO PUBLICAR"
+  },
+  {
+    "name": "Canasta Raíces Sanas",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/canasta-raices-sanas",
+    "reason": "Vigencia indexada contradictoria (2026 frente a 2027) y faltan porcentaje y días.",
+    "bank": "Banco de Chile",
+    "observed": "2026-12-14",
+    "decision": "NO PUBLICAR"
+  },
+  {
+    "name": "miCoca-Cola.cl",
+    "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+    "reason": "Listado anuncia 30% y despacho gratis; falta ficha individual de vigencia y restricciones.",
+    "bank": "Banco de Chile",
+    "observed": "2026-12-14",
+    "decision": "NO PUBLICAR"
+  },
+  {
+    "name": "Justo",
+    "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+    "reason": "Hasta 30%; faltan variantes y límites.",
+    "bank": "Banco de Chile",
+    "observed": "2026-12-14",
+    "decision": "NO PUBLICAR"
+  },
+  {
+    "name": "PriceSmart",
+    "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+    "reason": "Anuncio de club de membresía sin descuento cuantificado.",
+    "bank": "Banco de Chile",
+    "observed": "2026-12-14",
+    "decision": "NO PUBLICAR"
+  }
+]
