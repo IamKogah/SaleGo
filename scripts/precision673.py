@@ -24,6 +24,8 @@ def validate(o):
  if not all(isinstance(o.get(k),str) and o[k].strip() for k in ('id','name','category','card','discount','terms','review_note')):raise ValueError('ficha incompleta')
  if not (o['id'].startswith(('itau673-','itau672-','estado672-','mach671-','chile69-'))):raise ValueError('ID fuera del suplemento')
  if o['id'].startswith('chile69-') and (o.get('bank')!='Banco de Chile' or o.get('reviewed69') is not True or not safe('Banco de Chile',o.get('review_source'))):raise ValueError('revisión Banco de Chile inválida')
+ # Restricted banking plans remain unpublished until client eligibility is implemented.
+ if any(k in o for k in ('required_plan','banking_plan','plan_required')):raise ValueError('plan bancario requiere validación de elegibilidad antes de publicar')
  if o.get('discount_kind')=='additional_percent':
   rate=o.get('rate_percent')
   if not o['id'].startswith('chile69-') or o.get('delivery_app') not in ('Rappi','PedidosYa') or type(rate) is not int or not 1<=rate<=100 or o['discount']!=f'{rate}% adicional':raise ValueError('descuento adicional inválido')
