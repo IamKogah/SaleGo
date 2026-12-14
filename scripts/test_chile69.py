@@ -8,9 +8,9 @@ class Chile69Tests(unittest.TestCase):
   self.rows=read(ROOT/'data/chile69_reviewed.json')
   self.base=[dict(id='base',name='Original',bank='Bci',url='https://www.bci.cl/old')]
  def test_reviewed_lot(self):
-  self.assertEqual(len(self.rows),58)
-  self.assertEqual(len({r['id'] for r in self.rows}),58)
-  self.assertEqual(len({r['url'] for r in self.rows}),58)
+  self.assertEqual(len(self.rows),60)
+  self.assertEqual(len({r['id'] for r in self.rows}),60)
+  self.assertEqual(len({r['url'] for r in self.rows}),60)
   for row in self.rows:
    validate(row)
    self.assertEqual(row['bank'],'Banco de Chile')
@@ -20,6 +20,13 @@ class Chile69Tests(unittest.TestCase):
     day=dt.date.fromisoformat(stamp)
     self.assertLessEqual(day,dt.date(2026,12,31))
     self.assertIn((day.weekday()+1)%7,row['days'])
+ def test_delivery_schema(self):
+  rows=[o for o in self.rows if o.get('discount_kind')=='additional_percent']
+  self.assertEqual(len(rows),2)
+  for row in rows:
+   validate(row)
+   for patch in [dict(rate_percent=31),dict(cap_clp=None),dict(minimum_clp=-1),dict(usage_limit=0),dict(usage_period='daily'),dict(channels=['presencial']),dict(coupon='<script>'),dict(discount='30%')]:
+    with self.assertRaises(ValueError):validate(dict(row,**patch))
  def test_merge_and_idempotence(self):
   actual,decisions=merge(self.base,[],self.rows,DAY)
   self.assertEqual(actual,self.base+self.rows)

@@ -102,7 +102,7 @@ def run(reviewed,today,fetch,limit=MAX_LIMIT,offset=None,max_seconds=660):
                 cache[u]={'status':'consulta no completada','error':type(exc).__name__,'http':getattr(exc,'code',None)}
         r.update(cache[u])
         if 'percent_hints' in r:
-            r['expected_percent_seen']=r['discount'].replace(' ','') in {p.replace(' ','') for p in r['percent_hints']}
+            r['expected_percent_seen']=r['discount'].split()[0].replace(' ','') in {p.replace(' ','') for p in r['percent_hints']}
     priorities=dict(collections.Counter(r['priority'] for r in rows))
     statuses=dict(collections.Counter(r['status'] for r in rows))
     return {'date':today.isoformat(),'total':len(rows),'eligible':len(eligible),'planned':len(planned),
