@@ -269,5 +269,257 @@
     "dates": [
       "2026-12-18"
     ]
+  },
+  {
+    "id": "chile69-sicily-40visa",
+    "name": "Sicily",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sicily-40visa",
+    "terms": "Consumo presencial. Solicita el descuento al pagar; no acumulable y no válido con factura. Tope $50.000 por mesa. Local en Alonso de Córdova 4226, Vitacura.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sicily-40visa",
+    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa",
+    "dates": [
+      "2026-12-16"
+    ]
+  },
+  {
+    "id": "chile69-expendio-dcto-visa",
+    "name": "Expendio",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      2,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/expendio-dcto-visa",
+    "terms": "Consumo presencial. Solicita el descuento al pagar; no acumulable y no válido con factura. Tope $50.000 por mesa. Local en Manuel Montt 727, Providencia.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/expendio-dcto-visa",
+    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa",
+    "dates": [
+      "2026-12-15",
+      "2026-12-18",
+      "2026-12-19"
+    ]
+  },
+  {
+    "id": "chile69-chili-40visa",
+    "name": "Chili’s",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chili-40visa",
+    "terms": "Consumo presencial; solicita el descuento al pagar. No acumulable y no válido con factura. Verifica locales adheridos y tope en la ficha oficial.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chili-40visa",
+    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-doga-sushi-visa",
+    "name": "Doga Sushi",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/doga-sushi-visa",
+    "terms": "Consumo presencial; solicita el descuento al pagar. No acumulable y no válido con factura. Tope $50.000; la unidad del tope no está especificada en la ficha consultada. Av. Vitacura 2908.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/doga-sushi-visa",
+    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "cap_clp": 50000,
+    "cap_scope": "no confirmado",
+    "dates": [
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-pf-changs-40visa",
+    "name": "P.F. Chang’s",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pf-changs-40visa",
+    "terms": "Consumo presencial; solicita el descuento al pagar. No acumulable y no válido con factura. Tope $50.000 por mesa. Parque Arauco, Isidora Goyenechea 2940 y Alto Las Condes.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pf-changs-40visa",
+    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa",
+    "dates": [
+      "2026-12-16"
+    ]
+  },
+  {
+    "id": "chile69-la-barra-andalue-visa",
+    "name": "La Barra Andalué",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-barra-andalue-visa",
+    "terms": "Consumo presencial; solicita el descuento al pagar. No acumulable y no válido con factura. Verifica el tope y el local participante en la ficha oficial.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-barra-andalue-visa",
+    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-16",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-kechua-40visa-vitacura",
+    "name": "Kechua Vitacura",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kechua-40visa-vitacura",
+    "terms": "Consumo presencial en Kechua Vitacura; solicita el descuento al pagar. No acumulable y no válido con factura. Verifica dirección y tope en la ficha oficial.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kechua-40visa-vitacura",
+    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "dates": [
+      "2026-12-16"
+    ]
+  },
+  {
+    "id": "chile69-cioccolata-exclusivo-centro-40visa",
+    "name": "Cioccolata – Centro Iquique",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cioccolata-exclusivo-centro-40visa",
+    "terms": "Solo local Centro de Iquique. Consumo presencial; solicita el descuento al pagar. No acumulable y no válido con factura. Confirma productos excluidos y tope antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cioccolata-exclusivo-centro-40visa",
+    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "dates": [
+      "2026-12-15"
+    ]
+  },
+  {
+    "id": "chile69-pristino-50visa",
+    "name": "Pristino",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "50%",
+    "card": "Crédito o débito Visa Infinite Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pristino-50visa",
+    "terms": "Exclusivo Visa Infinite de crédito o débito del Chile o Edwards. Solicita el descuento al pagar en el restaurante. Tope $65.000 por mesa; excluye propina, happy hour, menús y cigarrillos. No acumulable. El Coihue 3807.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pristino-50visa",
+    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "cap_clp": 65000,
+    "cap_scope": "mesa",
+    "dates": [
+      "2026-12-18"
+    ]
   }
 ]
