@@ -32,6 +32,12 @@ class Chile69Tests(unittest.TestCase):
   for patch in [dict(days=[2]),dict(channels=['presencial']),dict(name='Different merchant')]:
    actual,_=merge(self.base,[],[a,dict(b,**patch)],DAY)
    self.assertEqual(actual,self.base+[a])
+ def test_variable_percent_schema(self):
+  row=dict(self.rows[0],discount_kind='variable_percent',discount='Hasta 30%',rate_min_percent=15,rate_max_percent=30,rate_conditions='Synthetic test: rate depends on product')
+  for k in ('rate_percent','delivery_app','cap_clp','minimum_clp','usage_limit','coupon'):row.pop(k,None)
+  validate(row)
+  for patch in [dict(rate_min_percent=0),dict(rate_max_percent=101),dict(rate_min_percent=30),dict(rate_min_percent=True),dict(discount='30%'),dict(rate_conditions=''),dict(rate_percent=30)]:
+   with self.assertRaises(ValueError):validate(dict(row,**patch))
  def test_delivery_schema(self):
   rows=[o for o in self.rows if o.get('discount_kind')=='additional_percent']
   self.assertEqual(len(rows),2)
