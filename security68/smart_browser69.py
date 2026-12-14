@@ -18,7 +18,7 @@ def main():
   reviewed=read(ROOT/'data/precision673_reviewed.json')+read(ROOT/'data/chile69_reviewed.json')
   other=read(site/'itau_expansion.json')+read(site/'tenpo_59.json')
   catalog,decisions=merge(read(site/'ofertas.json'),other,reviewed,dt.date(2026,12,14))
-  assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==82
+  assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==84
   write(site/'ofertas.json',catalog)
   server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(site)))
   Thread(target=server.serve_forever,daemon=True).start()
