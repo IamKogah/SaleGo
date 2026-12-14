@@ -452,6 +452,32 @@ function healthPanel68(){
 function accountPage60(){return accountBase65()+(account60.user?account65():'')+healthPanel68()}
 function adminPage64(){return adminBase65()+adminPanel65()}
 render();if(new URLSearchParams(location.search).get("push")==="1")go("alerts");nearLoad();accountInit60();function mergePrecision(base,extra){let ids=new Set(base.map(o=>o.id)),urls=new Set(base.map(o=>o.url.replace(/\/$/,''))),keys=new Set(base.map(o=>norm(o.bank)+'|'+norm(o.name)+'|'+norm(o.discount)));return [...base,...extra.filter(o=>{let u=o.url.replace(/\/$/,''),k=norm(o.bank)+'|'+norm(o.name)+'|'+norm(o.discount);if(!o.reviewed_precision||o.bank!=='Itaú'||o.end<today()||ids.has(o.id)||urls.has(u)||keys.has(k))return false;ids.add(o.id);urls.add(u);keys.add(k);return true})];}
-async function refresh(){if(location.protocol==='file:'||stored!==null)return;try{let r=await fetch('./ofertas.json',{cache:'no-store'});if(!r.ok)throw Error('Catálogo no disponible');let a=await r.json();if(!valid(a))throw Error('Formato de catálogo inválido');if(stored!==null)return;let extra=[],extraStatus='';try{let sr=await fetch('./itau_expansion.json',{cache:'no-store'});if(!sr.ok)throw Error('Suplemento no disponible');let x=await sr.json();if(!valid(x))throw Error('Suplemento inválido');extra=x;extraStatus=sr.headers.get('X-SaleGo-Cache')==='offline'?' (copia sin conexión)':'';}catch{extraStatus=' (suplemento no disponible)';}if(stored!==null)return;let baseCount=a.length;a=mergePrecision(a,extra);let itauCount=a.length-baseCount;try{let tr=await fetch('./tenpo_59.json',{cache:'no-store'});if(!tr.ok)throw Error('Tenpo no disponible');let tx=await tr.json();if(!valid(tx))throw Error('Tenpo inválido');a=mergeTenpo59(a,tx);if(tr.headers.get('X-SaleGo-Cache')==='offline')extraStatus+=' (Tenpo sin conexión)';}catch{extraStatus+=' (Tenpo no disponible)';}if(stored!==null)return;offers=a;syncMode=r.headers.get('X-SaleGo-Cache')==='offline'?'cached':'live';centralDate=a.map(o=>o.checked).sort().at(-1)||'';syncInfo=(syncMode==='cached'?'Copia sin conexión: ':'Catálogo central recibido: ')+a.length+' beneficios ('+baseCount+' central + '+itauCount+' revisión Itaú + '+(a.length-baseCount-itauCount)+' Tenpo)'+extraStatus+'.';if(syncMode==='live'){save('central-v5',{offers:a,date:centralDate});alertRememberCatalog(a);}try{let z=await fetch('./estado.json',{cache:'no-store'});if(z.ok){let st=await z.json();centralDate=st.date||centralDate;syncInfo+=' Última ejecución informada: '+centralDate+'. Pendientes: '+st.pending+'. Fuentes con errores: '+Object.values(st.sources||{}).filter(x=>x.errors?.length).length+'.';}}catch{}render()}catch{let cached=load('central-v5',null);if(stored!==null)return;if(cached&&valid(cached.offers)){offers=cached.offers;centralDate=cached.date||'';syncMode='cached'}else{syncMode='error'}syncInfo=freshness();render()}}
+// Offline Recovery 6.8: only a complete, freshly validated catalog becomes the new snapshot.
+let catalogFlight68=null;
+async function catalogFetch68(url,requireRows=false){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('Catálogo no disponible');const rows=await r.json();if(!valid(rows)||(requireRows&&!rows.length))throw Error('Catálogo inválido');return {rows,offline:r.headers.get('X-SaleGo-Cache')==='offline'}}
+ finally{clearTimeout(timer)}
+}
+async function catalogRefresh68(){
+ const results=await Promise.allSettled([catalogFetch68('./ofertas.json',true),catalogFetch68('./itau_expansion.json'),catalogFetch68('./tenpo_59.json')]);
+ if(stored!==null)return;
+ const [base,itau,tenpo]=results.map(r=>r.status==='fulfilled'?r.value:null);
+ const complete=[base,itau,tenpo].every(r=>r&&!r.offline);
+ const cached=load('central-v5',null),hasCached=!!(cached&&valid(cached.offers)&&cached.offers.length);
+ if(!complete&&hasCached){offers=cached.offers;centralDate=cached.date||'';syncMode='cached';syncInfo='Copia guardada: la descarga completa no está disponible. Puede estar desactualizada.';render();return}
+ if(!base){if(offers.length&&valid(offers)){syncMode='cached';syncInfo='Se conserva el catálogo disponible; no se pudo completar la descarga.'}else{syncMode='error';syncInfo=freshness()}render();return}
+ let a=mergePrecision(base.rows,itau?.rows||[]);const itauCount=a.length-base.rows.length;a=mergeTenpo59(a,tenpo?.rows||[]);
+ if(!valid(a)||!a.length){syncMode='error';syncInfo=freshness();render();return}
+ offers=a;centralDate=a.map(o=>o.checked).sort().at(-1)||'';syncMode=complete?'live':'cached';
+ syncInfo=(complete?'Catálogo central recibido: ':'Copia parcial o sin conexión: ')+a.length+' beneficios ('+base.rows.length+' central + '+itauCount+' revisión Itaú + '+(a.length-base.rows.length-itauCount)+' Tenpo).';
+ if(complete){if(!save('central-v5',{offers:a,date:centralDate,complete:true}))syncInfo+=' No se pudo guardar una copia para uso sin conexión.';alertRememberCatalog(a)}
+ render();
+ if(!complete)return;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ try{const z=await fetch('./estado.json',{cache:'no-store',signal:controller.signal});if(z.ok&&z.headers.get('X-SaleGo-Cache')!=='offline'){const st=await z.json();if(stored===null&&offers===a){syncInfo+=' Última ejecución informada: '+(st.date||'no disponible')+'. Pendientes: '+(st.pending??'—')+'. Fuentes con errores: '+Object.values(st.sources||{}).filter(x=>x.errors?.length).length+'.';render()}}}catch{}finally{clearTimeout(timer)}
+}
+function refresh(){if(location.protocol==='file:'||stored!==null)return Promise.resolve();if(catalogFlight68)return catalogFlight68;catalogFlight68=catalogRefresh68().catch(()=>{if(stored!==null)return;syncMode='error';syncInfo=freshness();render()}).finally(()=>{catalogFlight68=null});return catalogFlight68}
+window.addEventListener('online',()=>{if(stored!==null||syncMode==='live')return;const pending=catalogFlight68;if(pending)pending.then(()=>{if(stored===null&&syncMode!=='live')refresh()});else refresh()});
 refresh();if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
