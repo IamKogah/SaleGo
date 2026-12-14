@@ -459,12 +459,21 @@ function home(){return homeBase65().replace('<!--commercial66-->',()=>offers65()
 // Smart Health Monitor 6.8: no network requests, no stored report.
 function healthPanel68(){
  const h=globalThis.SaleGoHealth68;
- if(!h)return '<section class="panel"><h3>Smart Health Monitor</h3><p>Diagnóstico no disponible.</p></section>';
- let syncMeta=null,local='unknown';try{if(account60.user){syncMeta=readMeta61(account60.user.uid);local='ok'}}catch{local='degraded'}
- let localPush=account60.user?pushLocal62(account60.user.uid):null;
- let snapshot=h.snapshot({online:navigator.onLine,authStatus:account60.status,signed:!!account60.user,syncEnabled:cloud61.enabled,syncBusy:cloud61.busy,syncConflict:!!cloud61.conflicts,syncLast:syncMeta?.last,pushActive:!!localPush?.active,pushConfigured:!!push62.cfg,pushSupported:pushSupported62(),pushPermission:typeof Notification==='undefined'?'unknown':Notification.permission,adminAllowed:admin64.allowed,planChecked:mon65.checked,collectorMode:syncMode,local});
- return '<section class="panel"><h3>Smart Health Monitor</h3><p class="small muted">Señales locales; no certifican permisos ni entrega de avisos.</p>'+snapshot.map(([label,status])=>'<p>'+E(label)+' · '+E(status)+'</p>').join('')+'</section>';
+ if(!h)return '<section id="healthPanel68" class="panel"><h3>Smart Health Monitor</h3><p>Diagnóstico no disponible.</p></section>';
+ const uid=account60.user?.uid||'',current=uid?accountScope60===uid&&account60.auth?.currentUser?.uid===uid:accountScope60==='';
+ let local='unknown',syncPending='unknown',syncLast=false;
+ if(current)try{
+   const data=readLocal61(uid);
+   if(uid){const meta=readMeta61(uid);syncLast=!!meta.last;if(meta.enabled&&cloud61.uid===uid)syncPending=equal61(data,meta.base)?'clean':'pending'}
+   local='ok';
+ }catch{local='degraded'}
+ let localPush=uid&&current?pushLocal62(uid):null;
+ let catalogAge='unknown';try{if(validDate(centralDate)){const days=(date(today())-date(centralDate))/86400000;catalogAge=days<0?'future':days>7?'old':'recent'}}catch{}
+ let worker='unknown';try{worker=!('serviceWorker'in navigator)?'unsupported':navigator.serviceWorker.controller?'controlled':'uncontrolled'}catch{}
+ const snapshot=h.snapshot({online:navigator.onLine,authStatus:account60.status,signed:!!uid&&current,syncEnabled:current&&cloud61.enabled,syncBusy:cloud61.busy,syncConflict:!!cloud61.conflicts,syncLast,syncPending,pushActive:!!localPush?.active,pushConfigured:!!push62.cfg,pushSupported:pushSupported62(),pushPermission:typeof Notification==='undefined'?'unknown':Notification.permission,adminAllowed:admin64.allowed,planChecked:mon65.checked,collectorMode:syncMode,catalogAge,worker,local});
+ return '<section id="healthPanel68" class="panel"><h3>Smart Health Monitor</h3><p class="small muted">Señales locales; no certifican permisos, vigencia de promociones ni entrega de avisos. No se realizan consultas adicionales a Firebase.</p><div aria-live="polite">'+snapshot.map(([label,status])=>'<p>'+E(label)+' · '+E(status)+'</p>').join('')+'</div><button class="btn" data-health68="refresh">Actualizar diagnóstico</button></section>';
 }
+document.addEventListener('click',e=>{if(!e.target.closest('[data-health68="refresh"]'))return;const panel=$('healthPanel68');if(panel){panel.outerHTML=healthPanel68();$('healthPanel68')?.querySelector('[data-health68="refresh"]')?.focus()}});
 function accountPage60(){return accountBase65()+(account60.user?account65():'')+healthPanel68()}
 function adminPage64(){return adminBase65()+adminPanel65()}
 render();if(new URLSearchParams(location.search).get("push")==="1")go("alerts");nearLoad();accountInit60();function mergePrecision(base,extra){let ids=new Set(base.map(o=>o.id)),urls=new Set(base.map(o=>o.url.replace(/\/$/,''))),keys=new Set(base.map(o=>norm(o.bank)+'|'+norm(o.name)+'|'+norm(o.discount)));return [...base,...extra.filter(o=>{let u=o.url.replace(/\/$/,''),k=norm(o.bank)+'|'+norm(o.name)+'|'+norm(o.discount);if(!o.reviewed_precision||o.bank!=='Itaú'||o.end<today()||ids.has(o.id)||urls.has(u)||keys.has(k))return false;ids.add(o.id);urls.add(u);keys.add(k);return true})];}
