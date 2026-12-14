@@ -1,0 +1,273 @@
+[
+  {
+    "id": "chile69-dunkin-dto",
+    "name": "Dunkin’",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      3
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dunkin-dto",
+    "terms": "En caja o web/app solicita el beneficio con el código correspondiente a los seis primeros dígitos de la tarjeta. Excluye cajas de 24 donas, merchandising y café en grano envasado. No acumulable.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-16",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-la-fete",
+    "name": "La Fête Chocolat",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-fete",
+    "terms": "En tienda o web, usa el mecanismo de los seis primeros dígitos de la tarjeta. Tope $20.000 por compra. Solo compras con boleta; excluye despacho, Clínica Las Condes, Puerto Natales y códigos de gift cards. No acumulable.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "cap_clp": 20000,
+    "cap_period": "purchase",
+    "dates": [
+      "2026-12-14",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-wendy-dto",
+    "name": "Wendy’s",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wendy-dto",
+    "terms": "Descarga el cupón en el banco o App Mi Banco y preséntalo en el local antes de pagar. No aplica en módulos de autoatención.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-dominos-pizza",
+    "name": "Domino’s Pizza",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dominos-pizza",
+    "terms": "Solicita la rebaja en local o por teléfono; en web/app usa los seis primeros dígitos de la tarjeta como código. No acumulable.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "dates": [
+      "2026-12-15"
+    ]
+  },
+  {
+    "id": "chile69-juan-maestro",
+    "name": "Juan Maestro",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/juan-maestro",
+    "terms": "Válido en tótem de autoatención del local. La ficha y la campaña difieren en el nombre de la app; no se incorpora el canal online hasta aclararlo.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "dates": [
+      "2026-12-16"
+    ]
+  },
+  {
+    "id": "chile69-doggis",
+    "name": "Doggis",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/doggis",
+    "terms": "Compra en tótem de autoatención o app Doggis con el código de los seis primeros dígitos de la tarjeta.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "dates": [
+      "2026-12-16"
+    ]
+  },
+  {
+    "id": "chile69-tommy-beans",
+    "name": "Tommy Beans",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tommy-beans",
+    "terms": "Válido en tótem de autoatención del local. La ficha y la campaña difieren en el nombre de la app; no se incorpora el canal online hasta aclararlo.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "dates": [
+      "2026-12-16"
+    ]
+  },
+  {
+    "id": "chile69-kfc",
+    "name": "KFC",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kfc",
+    "terms": "Descarga el cupón en el banco o App Mi Banco y preséntalo en el local. No aplica en módulos de autoatención.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "dates": [
+      "2026-12-17"
+    ]
+  },
+  {
+    "id": "chile69-starbucks",
+    "name": "Starbucks",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/starbucks",
+    "terms": "En tiendas de Chile, salvo aeropuerto. No aplica a extras agregados a bebidas.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "dates": [
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-china-wok",
+    "name": "China Wok",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/china-wok",
+    "terms": "Descarga el cupón en el banco o App Mi Banco y preséntalo en el local. No aplica en módulos de autoatención.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+    "dates": [
+      "2026-12-18"
+    ]
+  }
+]
