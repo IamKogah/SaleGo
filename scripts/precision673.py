@@ -30,6 +30,13 @@ def validate(o):
   if o.get('channels')!=['online'] or o.get('cap_period')!='purchase' or type(o.get('cap_clp')) is not int or not 0<o['cap_clp']<=1000000000 or type(o.get('minimum_clp')) is not int or not 0<=o['minimum_clp']<=1000000000:raise ValueError('límites delivery inválidos')
   if o.get('usage_period') not in ('weekly','monthly') or type(o.get('usage_limit')) is not int or o['usage_limit']!=1:raise ValueError('límite de uso inválido')
   if 'coupon' in o and (not isinstance(o['coupon'],str) or not re.fullmatch(r'[A-Z0-9_-]{1,40}',o['coupon'])):raise ValueError('cupón inválido')
+ elif o.get('discount_kind')=='delivery_percent':
+  rate=o.get('rate_percent')
+  if not o['id'].startswith('chile69-') or o.get('delivery_app')!='Justo' or type(rate) is not int or not 1<=rate<=100 or o['discount']!=f'{rate}%':raise ValueError('descuento Justo inválido')
+  if o.get('channels')!=['online'] or o.get('cap_period')!='purchase' or type(o.get('cap_clp')) is not int or not 0<o['cap_clp']<=1000000000:raise ValueError('tope Justo inválido')
+  if o.get('usage_period')!='monthly' or type(o.get('usage_limit')) is not int or o['usage_limit']!=2:raise ValueError('frecuencia Justo inválida')
+  if 'minimum_clp' in o and (type(o['minimum_clp']) is not int or not 0<=o['minimum_clp']<=1000000000):raise ValueError('mínimo Justo inválido')
+  if 'coupon' in o and (not isinstance(o['coupon'],str) or not re.fullmatch(r'[A-Z0-9_-]{1,40}',o['coupon'])):raise ValueError('cupón inválido')
  elif o.get('discount_kind')=='retail_additional_percent':
   rate=o.get('rate_percent')
   if not o['id'].startswith('chile69-') or type(rate) is not int or not 1<=rate<=100 or o['discount']!=f'{rate}% adicional':raise ValueError('descuento adicional comercio inválido')
