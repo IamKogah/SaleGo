@@ -38,6 +38,11 @@ class Chile69Tests(unittest.TestCase):
   validate(row)
   for patch in [dict(rate_min_percent=0),dict(rate_max_percent=101),dict(rate_min_percent=30),dict(rate_min_percent=True),dict(discount='30%'),dict(rate_conditions=''),dict(rate_percent=30)]:
    with self.assertRaises(ValueError):validate(dict(row,**patch))
+ def test_justo_direct_delivery_schema(self):
+  row=dict(self.rows[0],discount_kind='delivery_percent',discount='30%',rate_percent=30,delivery_app='Justo',channels=['online'],cap_period='purchase',cap_clp=8000,usage_period='monthly',usage_limit=2)
+  validate(row)
+  for patch in [dict(delivery_app='Rappi'),dict(usage_limit=1),dict(usage_limit=True),dict(usage_period='weekly'),dict(cap_clp=0),dict(cap_period='monthly'),dict(minimum_clp=-1),dict(channels=['presencial']),dict(discount='30% adicional'),dict(coupon='<script>')]:
+   with self.assertRaises(ValueError):validate(dict(row,**patch))
  def test_delivery_schema(self):
   rows=[o for o in self.rows if o.get('discount_kind')=='additional_percent']
   self.assertEqual(len(rows),2)
