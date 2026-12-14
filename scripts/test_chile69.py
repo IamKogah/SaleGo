@@ -1,6 +1,6 @@
 import datetime as dt
 import unittest
-from precision673 import ROOT, merge, read, validate, chile_detail_links
+from precision673 import ROOT, merge, read, validate, chile_detail_links, disjoint_channel_variant, key
 
 DAY=dt.date(2026,12,14)
 class Chile69Tests(unittest.TestCase):
@@ -10,7 +10,11 @@ class Chile69Tests(unittest.TestCase):
  def test_reviewed_lot(self):
   self.assertEqual(len(self.rows),85)
   self.assertEqual(len({r['id'] for r in self.rows}),85)
-  self.assertEqual(len({r['url'] for r in self.rows}),85)
+  groups={}
+  for row in self.rows:
+   group=groups.setdefault(key(row),[])
+   self.assertTrue(all(disjoint_channel_variant(row,prior) for prior in group))
+   group.append(row)
   for row in self.rows:
    validate(row)
    self.assertEqual(row['bank'],'Banco de Chile')
