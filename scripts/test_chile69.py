@@ -1,6 +1,6 @@
 import datetime as dt
 import unittest
-from precision673 import ROOT, merge, read, validate, chile_detail_links, disjoint_channel_variant, key
+from precision673 import ROOT, merge, read, validate, chile_detail_links, disjoint_channel_variant, restricted_campaign_variant, key
 
 DAY=dt.date(2026,12,14)
 class Chile69Tests(unittest.TestCase):
@@ -32,6 +32,13 @@ class Chile69Tests(unittest.TestCase):
   for patch in [dict(days=[2]),dict(channels=['presencial']),dict(name='Different merchant')]:
    actual,_=merge(self.base,[],[a,dict(b,**patch)],DAY)
    self.assertEqual(actual,self.base+[a])
+ def test_restricted_campaign_identity(self):
+  a=dict(self.rows[0],required_plan='oceano',campaign_id='oceano-test')
+  b=dict(a,id='synthetic-other',name='Synthetic other merchant')
+  self.assertTrue(restricted_campaign_variant(a,b))
+  for patch in [dict(id=a['id']),dict(name=a['name']),dict(required_plan='other'),dict(campaign_id='different'),dict(reviewed69=False),dict(bank='Bci'),dict(url='https://example.com/')]:
+   self.assertFalse(restricted_campaign_variant(a,dict(b,**patch)))
+  with self.assertRaisesRegex(ValueError,'plan bancario'):merge(self.base,[],[a,b],DAY)
  def test_restricted_plan_not_published(self):
   for field in ('required_plan','banking_plan','plan_required'):
    for value in ('Plan Océano','',None,False):
