@@ -1,0 +1,38 @@
+name: SaleGo 6.9 - Auditoría Chile
+on:
+  pull_request:
+    paths:
+      - 'scripts/chile69_audit.py'
+      - 'scripts/test_chile69_audit.py'
+      - 'data/chile69_pending.json'
+      - '.github/workflows/chile69-audit.yml'
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: 'Posición inicial de la cola de fichas (se ajusta al tamaño de la cola)'
+        type: number
+        default: 0
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas de seguridad y límites
+        run: python -m unittest discover -s scripts -p 'test_chile69_audit.py' -v
+      - name: Auditoría de fuentes públicas
+        env:
+          AUDIT_OFFSET: ${{ github.event_name == 'workflow_dispatch' && inputs.offset || '24' }}
+        run: python scripts/chile69_audit.py --limit 24 --offset "$AUDIT_OFFSET" --output "$RUNNER_TEMP/chile69-audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chile69-audit
+          path: ${{ runner.temp }}/chile69-audit.json
+          retention-days: 7

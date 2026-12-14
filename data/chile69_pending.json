@@ -1,0 +1,493 @@
+{
+  "checked": "2026-12-14",
+  "policy": "No publicar ni fusionar estos registros; falta confirmación oficial directa de días y/o condiciones. Las referencias externas son pistas, no aprobación.",
+  "candidates": [
+    {
+      "name": "La Sociedad",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-sociedad-50visa",
+      "discount": "50%",
+      "card": "Visa Infinite Banco de Chile/Edwards",
+      "end": "2026-12-31",
+      "cap_clp": 65000,
+      "day_hint": "jueves",
+      "day_source": "https://infobydata.com/es/finanzas/descuentos-banco-de-chile-el-banco-con-mas-beneficios-y-como-aprovecharlos",
+      "reason": "La ficha oficial muestra vigencia, tarjeta y tope, pero no el día en el HTML leído."
+    },
+    {
+      "name": "Al Pesto",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/al-pesto-visa",
+      "discount": "40%",
+      "card": "Visa Banco de Chile/Edwards",
+      "end": "2026-12-31",
+      "day_hint": "jueves y sábado",
+      "day_source": "https://www.portalbeneficios.cl/beneficio/banco-de-chile/al-pesto/al-pesto-visa",
+      "reason": "La ficha oficial muestra vigencia y tarjeta, pero no días ni tope en HTML leído."
+    },
+    {
+      "name": "Dagán",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dagan-50visa",
+      "discount": "50%",
+      "card": "Visa Infinite Banco de Chile/Edwards",
+      "end": "2026-12-31",
+      "cap_clp": 65000,
+      "reason": "Confirmar día directamente en fuente oficial."
+    },
+    {
+      "name": "Majka Bistro",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/majka-bistro-visa",
+      "reason": "Página principal anuncia diciembre; ficha indexada termina en septiembre.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Local Burger",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/local-burger-visa",
+      "reason": "Página principal anuncia diciembre; ficha indexada termina en septiembre.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Madero Lounge",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/madero-lounge",
+      "reason": "Vigencia y tope conocidos; falta porcentaje/día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Ultimate Clothing",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ultimate-clothing",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Danubio Azul",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/danubio-azul",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Inferno Burger",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/inferno-burger",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Ciudad Vieja",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ciudad-vieja",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Sherpa Grill & Bar",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sherpa-grill-and-bar",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Green Poke",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/green-poke",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Tendencias Gourmet",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tendencias-gourmet",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Fondo de Cultura Económica",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fondo-de-cultura-economica",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "BurgerBeef",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/burgerbeef",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "New City",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/new-city-dto",
+      "reason": "Falta día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "La Pizarra",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-pizarra",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Green Glass",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/green-glass",
+      "reason": "Falta porcentaje, día y canal.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "El Wagon",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-wagon",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Marathon",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marathon-20-dto",
+      "reason": "Falta día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Oasi di Bellezza",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/oasi-di-bellezza",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Selvado",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/selvado",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Zona Verde",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/zona-verde",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Ducha Segura",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ducha-segura",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Trauko",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/trauko",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Burton",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/burton",
+      "reason": "Listado presencial y ficha online discrepan.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Revesderecho",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/revesderecho",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Ari Nikkei",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ari-nikkei-20",
+      "reason": "Falta día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Forus Travel Infinite",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-infinite",
+      "reason": "40% exclusivo plan, tope $35.000, cupón; requiere modelar variantes por plan y comprobar días sin duplicar 20% general.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Forus Travel Black",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black",
+      "reason": "Encabezado 30% Black, términos visibles mencionan Infinite; discrepancia.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Forus Plan Océano",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/forus-40-dto",
+      "reason": "40% exclusivo plan con cupón, tope $35.000; términos y encabezado tienen fechas distintas. Requiere modelar variantes.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Transvip traslado gratis",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/traslado-gratis-al-aeropuerto-con-tu-tarjeta-de-credito-del-chile",
+      "reason": "Beneficio condicionado a compra de viaje y tarjeta específica, no descuento porcentual general; modelar monto y cupos.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Rappi McDonald's",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rappi-dto-mcdonalds",
+      "reason": "Condiciones corroboradas en ficha y campaña. Mantener fuera del catálogo hasta que el cálculo y visualización distingan descuentos adicionales, sin sumar porcentajes.",
+      "checked": "2026-12-14",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+      "evidence": {
+        "kind": "additional_percent",
+        "percent": 30,
+        "days": [
+          5
+        ],
+        "valid_until": "2026-12-31",
+        "minimum_clp": 7000,
+        "cap_clp": 9000,
+        "fund_clp": 12000000,
+        "limit_per_customer": "una compra semanal",
+        "card": "Crédito o débito Banco de Chile o Edwards enrolada en Rappi",
+        "channel": "app Rappi",
+        "excludes": "envío",
+        "availability": "hasta agotar fondo"
+      }
+    },
+    {
+      "name": "Lucano Rent a Car",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lucano-rent-a-car",
+      "reason": "Ficha confirma vigencia y canal online; porcentaje y días en campaña de septiembre; revalidar ambos en fuente actual.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Estacionamiento Autopark",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/estacionamiento-autopark",
+      "reason": "Ficha vigente, porcentaje y días en campaña de septiembre; falta fuente actual.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Rent a Car Mackenna",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-mackenna",
+      "reason": "Ficha vigente hasta febrero 2027; porcentaje y días en campaña de septiembre; falta fuente actual.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Estacionamiento Aeropuerto",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/estacionamiento-aeropuerto",
+      "reason": "Ficha vigente; porcentaje y días en campaña de septiembre; verificar operador y distinguir de McParking.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Rosselot Rent a Car",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rosselot-rent-a-car",
+      "reason": "Hasta 30% en listado de septiembre, falta confirmar variantes y condiciones.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Avis Rent a Car",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/avis-rent-a-car",
+      "reason": "30% sobre tiempo y kilometraje en reservas nacionales prepagadas; sin fecha final explícita en ficha.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Lounge",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lounge",
+      "reason": "20% adicional sobre precio vigente, domingos; requiere tipo de descuento adicional y vigencia explícita.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Ocarrol Rent a Car",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ocarrol-rent-a-car",
+      "reason": "Ficha consultada venció el 31-10-2026; no publicar.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Rent a Car S-Sur",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-s-sur",
+      "reason": "Ficha consultada venció el 30-09-2026; no publicar.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "INTRIGMA",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/intrigma-dto",
+      "reason": "Ficha consultada venció el 30-11-2026; no publicar.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Restaurante Aquí Jaime",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-aqui-jaime",
+      "reason": "Listado anuncia 20% lunes a jueves; ficha indexada hasta 31-10-2026; no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "La Cevichería",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-cevicheria",
+      "reason": "Listado anuncia 15% jueves; ficha indexada hasta 30-11-2026; no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Pangoa",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pangoa",
+      "reason": "Listado anuncia 20% lunes a miércoles; ficha indexada hasta 30-09-2026; no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Turin Ristorante",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/turin-ristorante",
+      "reason": "Listado anuncia 20% martes; ficha indexada hasta 30-09-2026; no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "La Quinta Pata al Gato",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-quinta-pata-al-gato",
+      "reason": "Listado anuncia 20% todos los días; ficha indexada hasta 30-09-2026; no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Don Teo – Las Condes",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-las-condes",
+      "reason": "Ficha visible confirma 20% lunes y martes presencial; fecha final no visible.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "QB Restaurant Bar",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/qb-restaurant-bar",
+      "reason": "Ficha confirma vencimiento 31-12-2026, tarjetas y exclusiones; porcentaje/días no visibles en lectura actual.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/qb-restaurant-bar",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "ICA Restaurante",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ica-restaurente-40visa",
+      "reason": "Ficha oficial indexada hasta 30-09-2026; referencias de terceros indican diciembre, falta confirmación oficial.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ica-restaurente-40visa",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Natura",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-dto",
+      "reason": "Ficha titulada 20%, vigencia hasta 31-08-2027; días no visibles.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-dto",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Palikos",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/palikos",
+      "reason": "Ficha confirma vigencia 31-12-2026 y canal online, porcentaje y días no visibles.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/palikos",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Minata Clean Beauty",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/minata-clean-beauty",
+      "reason": "Ficha muestra mecanismo de cupón y exclusión de despacho, falta porcentaje/días/vigencia.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/minata-clean-beauty",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Wayna Cevichería",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wayna-cevicheria-by-kechua-40visa",
+      "reason": "Ficha indexada hasta 30-09-2026, no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wayna-cevicheria-by-kechua-40visa",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Farmex",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmex-dto",
+      "reason": "Ficha oficial vigente hasta 28-02-2027; confirma tarjetas y canal, pero no porcentaje ni días. Terceros anuncian hasta 15%; no publicar como porcentaje fijo.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmex-dto",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Farmacias Knop",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-knop",
+      "reason": "Ficha vigente hasta 31-08-2027, presencial, no acumulable. Falta porcentaje, días y condiciones precisas por productos en fuente bancaria.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-knop",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Cruz Verde",
+      "url": "https://www.cruzverde.cl/descuentos-banco-chile/",
+      "reason": "Comunicado del comercio del 02 al 31-12-2026: 25% total lunes en productos seleccionados del club, y descuentos variables por categoría. El 25% completa otras rebajas, no es descuento adicional. Revisar bases y modelado antes de publicar.",
+      "source": "https://masfoco.cruzverde.cl/front/com/comunicados/ver/12055",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "MDF",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mdf",
+      "reason": "Ficha indexada indica vigencia hasta 31-08-2027; falta confirmar porcentaje y días actuales.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mdf",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Clínica Agua",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-agua",
+      "reason": "Ficha indexada indica vigencia hasta 31-08-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-agua",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Clínica CRL",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-crl",
+      "reason": "Ficha indexada indica vigencia hasta 28-02-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-crl",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Clínica Dental Cumbre",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-dental-cumbre",
+      "reason": "Ficha indexada indica vigencia hasta 31-07-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-dental-cumbre",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Sunrise Studio",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sunrise-studio",
+      "reason": "Ficha indexada indica vigencia hasta 30-06-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sunrise-studio",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Guess",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/guess",
+      "reason": "Ficha indexada indica vigencia hasta 30-04-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/guess",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Vita Óptica",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/vita-optica",
+      "reason": "Ficha indexada indica vigencia hasta 30-06-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/vita-optica",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "CLICKEPP",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clickepp",
+      "reason": "Ficha indexada indica vigencia hasta 31-03-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clickepp",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Verde Sazón",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/verde-sazon",
+      "reason": "Ficha indica vigencia hasta 31-12-2026, presencial; falta porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/verde-sazon",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "La Pesca de los Mekis",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-pesca",
+      "reason": "Ficha indica vigencia hasta 31-12-2026, presencial; falta porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-pesca",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Mamut",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mamut",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+      "reason": "Contradicción oficial: campaña indica martes (40% app / 30% local), bases al pie indican miércoles. Ficha confirma vigencia hasta 31-12-2026, tarjetas y canales, pero no día ni porcentajes.",
+      "evidence": {
+        "advertised_days": [
+          2
+        ],
+        "terms_days": [
+          3
+        ],
+        "app_percent": 40,
+        "store_percent": 30,
+        "valid_until": "2026-12-31"
+      },
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Cafetería Le Grand de La Fête",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cafeteria-le-grand-de-la-fete",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+      "reason": "Campaña anuncia 20% lunes; ficha contiene términos de canje de Dólares-Premio y gift cards. No se confirma que las condiciones correspondan al descuento anunciado.",
+      "checked": "2026-12-14"
+    }
+  ]
+}
