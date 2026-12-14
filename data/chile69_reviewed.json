@@ -347,15 +347,17 @@
       "presencial"
     ],
     "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chili-40visa",
-    "terms": "Consumo presencial; solicita el descuento al pagar. No acumulable y no válido con factura. Verifica locales adheridos y tope en la ficha oficial.",
+    "terms": "40% los lunes de diciembre, consumo presencial. Solicita la rebaja al pagar con Visa crédito o débito del Chile. No acumulable. Tope $50.000 por mesa; verifica sucursales adheridas.",
     "reviewed672": true,
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chili-40visa",
-    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "review_note": "14-12-2026: ficha oficial indexada hace uno o dos días confirma descuento, días, tarjeta Visa crédito/débito, consumo presencial y tope $50.000. Unidad por mesa explícita. Se conserva ventana de fechas original; no se asume tope por compra individual.",
     "dates": [
       "2026-12-14",
       "2026-12-21"
-    ]
+    ],
+    "cap_scope": "mesa",
+    "cap_clp": 50000
   },
   {
     "id": "chile69-doga-sushi-visa",
@@ -431,16 +433,18 @@
       "presencial"
     ],
     "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-barra-andalue-visa",
-    "terms": "Consumo presencial; solicita el descuento al pagar. No acumulable y no válido con factura. Verifica el tope y el local participante en la ficha oficial.",
+    "terms": "40% los lunes y miércoles de diciembre, consumo presencial. Solicita la rebaja al pagar con Visa crédito o débito del Chile. No acumulable. Tope $50.000; la ficha no especifica la unidad. Confirma condiciones antes de pagar.",
     "reviewed672": true,
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-barra-andalue-visa",
-    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "review_note": "14-12-2026: ficha oficial indexada hace uno o dos días confirma descuento, días, tarjeta Visa crédito/débito, consumo presencial y tope $50.000. Unidad del tope no especificada. Se conserva ventana de fechas original; no se asume tope por compra individual.",
     "dates": [
       "2026-12-14",
       "2026-12-16",
       "2026-12-21"
-    ]
+    ],
+    "cap_scope": "no confirmado",
+    "cap_clp": 50000
   },
   {
     "id": "chile69-kechua-40visa-vitacura",
@@ -459,14 +463,16 @@
       "presencial"
     ],
     "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kechua-40visa-vitacura",
-    "terms": "Consumo presencial en Kechua Vitacura; solicita el descuento al pagar. No acumulable y no válido con factura. Verifica dirección y tope en la ficha oficial.",
+    "terms": "40% los miércoles de diciembre, consumo presencial en Kechua Vitacura (BordeRío). Solicita la rebaja al pagar con Visa crédito o débito del Chile. No acumulable. Tope $50.000 por mesa.",
     "reviewed672": true,
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kechua-40visa-vitacura",
-    "review_note": "14-12-2026: términos de diciembre y anuncio indexado de la ficha oficial contrastados. Ventana verificada de 7 días. Tope por mesa o unidad no confirmada no equivale a tope por compra individual. Confirmar condiciones y sucursal antes de pagar.",
+    "review_note": "14-12-2026: ficha oficial indexada hace uno o dos días confirma descuento, días, tarjeta Visa crédito/débito, consumo presencial y tope $50.000. Unidad por mesa explícita. Se conserva ventana de fechas original; no se asume tope por compra individual.",
     "dates": [
       "2026-12-16"
-    ]
+    ],
+    "cap_scope": "mesa",
+    "cap_clp": 50000
   },
   {
     "id": "chile69-cioccolata-exclusivo-centro-40visa",
