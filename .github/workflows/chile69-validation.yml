@@ -1,0 +1,47 @@
+name: SaleGo 6.9 - Banco de Chile
+on:
+  pull_request:
+    paths:
+      - 'data/chile69_reviewed.json'
+      - 'scripts/precision673.py'
+      - 'scripts/test_chile69.py'
+      - '.github/workflows/chile69-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas de recolector y regresión
+        run: python -m unittest discover -s scripts -v
+      - name: Fusión temporal y control de integridad
+        run: |
+          set -eu
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          cp -R site "$tmp/site"
+          PYTHONPATH=scripts python - "$tmp/site" <<'PY'
+          import datetime as dt
+          import sys
+          from pathlib import Path
+          from precision673 import ROOT, merge, read, write
+          from integrity68 import FILES, inspect
+          site=Path(sys.argv[1])
+          others=read(site/'itau_expansion.json')+read(site/'tenpo_59.json')
+          reviewed=read(ROOT/'data/precision673_reviewed.json')+read(ROOT/'data/chile69_reviewed.json')
+          day=dt.date(2026,12,14)
+          rows,decisions=merge(read(site/'ofertas.json'),others,reviewed,day)
+          assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==25, decisions
+          write(site/'ofertas.json',rows)
+          report=inspect({name:read(site/name) for name in FILES},day)
+          assert not report['errors'],report
+          print(report)
+          PY
