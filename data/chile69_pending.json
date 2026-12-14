@@ -271,6 +271,90 @@
       "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/intrigma-dto",
       "reason": "Ficha consultada venció el 30-11-2026; no publicar.",
       "checked": "2026-12-14"
+    },
+    {
+      "name": "Restaurante Aquí Jaime",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-aqui-jaime",
+      "reason": "Listado anuncia 20% lunes a jueves; ficha indexada hasta 31-10-2026; no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "La Cevichería",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-cevicheria",
+      "reason": "Listado anuncia 15% jueves; ficha indexada hasta 30-11-2026; no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Pangoa",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pangoa",
+      "reason": "Listado anuncia 20% lunes a miércoles; ficha indexada hasta 30-09-2026; no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Turin Ristorante",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/turin-ristorante",
+      "reason": "Listado anuncia 20% martes; ficha indexada hasta 30-09-2026; no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "La Quinta Pata al Gato",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-quinta-pata-al-gato",
+      "reason": "Listado anuncia 20% todos los días; ficha indexada hasta 30-09-2026; no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Don Teo – Las Condes",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-las-condes",
+      "reason": "Ficha visible confirma 20% lunes y martes presencial; fecha final no visible.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "QB Restaurant Bar",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/qb-restaurant-bar",
+      "reason": "Ficha confirma vencimiento 31-12-2026, tarjetas y exclusiones; porcentaje/días no visibles en lectura actual.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/qb-restaurant-bar",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "ICA Restaurante",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ica-restaurente-40visa",
+      "reason": "Ficha oficial indexada hasta 30-09-2026; referencias de terceros indican diciembre, falta confirmación oficial.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ica-restaurente-40visa",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Natura",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-dto",
+      "reason": "Ficha titulada 20%, vigencia hasta 31-08-2027; días no visibles.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-dto",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Palikos",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/palikos",
+      "reason": "Ficha confirma vigencia 31-12-2026 y canal online, porcentaje y días no visibles.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/palikos",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Minata Clean Beauty",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/minata-clean-beauty",
+      "reason": "Ficha muestra mecanismo de cupón y exclusión de despacho, falta porcentaje/días/vigencia.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/minata-clean-beauty",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Wayna Cevichería",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wayna-cevicheria-by-kechua-40visa",
+      "reason": "Ficha indexada hasta 30-09-2026, no publicar.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wayna-cevicheria-by-kechua-40visa",
+      "checked": "2026-12-14"
     }
   ]
 }

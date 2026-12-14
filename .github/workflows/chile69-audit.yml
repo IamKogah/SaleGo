@@ -1,0 +1,31 @@
+name: SaleGo 6.9 - Auditoría Chile
+on:
+  pull_request:
+    paths:
+      - 'scripts/chile69_audit.py'
+      - 'scripts/test_chile69_audit.py'
+      - 'data/chile69_pending.json'
+      - '.github/workflows/chile69-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas de seguridad y límites
+        run: python -m unittest discover -s scripts -p 'test_chile69_audit.py' -v
+      - name: Auditoría de fuentes públicas
+        run: python scripts/chile69_audit.py --limit 12 --output "$RUNNER_TEMP/chile69-audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chile69-audit
+          path: ${{ runner.temp }}/chile69-audit.json
+          retention-days: 7
