@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Simular, probar solo mi cuenta o enviar resúmenes
+        description: Simular, inspeccionar estado de prueba, probar mi cuenta o enviar resúmenes
         type: choice
-        options: [dry, test, send]
+        options: [dry, inspect, test, send]
         default: dry
   schedule:
     - cron: '37 11,14,17,20,23 * * *'
@@ -36,8 +36,17 @@ jobs:
         run: python push62/send.py
         env:
           MODE: dry
+      - name: Diagnostico de solo lectura
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'inspect'
+        env:
+          MODE: inspect
+          TEST_UID: ${{ vars.SALEGO_PUSH_TEST_UID }}
+          SENDER_UID: ${{ vars.SALEGO_PUSH_SENDER_UID }}
+          SENDER_EMAIL: ${{ secrets.SALEGO_PUSH_SENDER_EMAIL }}
+          SENDER_PASSWORD: ${{ secrets.SALEGO_PUSH_SENDER_PASSWORD }}
+        run: python push62/send.py
       - name: Enviar notificaciones
-        if: github.event_name == 'schedule' || inputs.mode != 'dry'
+        if: github.event_name == 'schedule' || inputs.mode == 'test' || inputs.mode == 'send'
         env:
           MODE: ${{ github.event_name == 'schedule' && 'send' || inputs.mode }}
           PUSH_ENABLED: ${{ vars.SALEGO_PUSH_ENABLED }}

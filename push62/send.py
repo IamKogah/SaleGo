@@ -207,19 +207,44 @@ def check_keys(private,public):
     if not isinstance(key,ec.EllipticCurvePrivateKey) or not isinstance(key.curve,ec.SECP256R1):raise ValueError('Clave inválida')
     raw=key.public_key().public_bytes(serialization.Encoding.X962,serialization.PublicFormat.UncompressedPoint)
     if base64.urlsafe_b64encode(raw).decode().rstrip('=')!=public:raise ValueError('Claves VAPID no coinciden')
+def inspect_state68(f,devices,day):
+    # Read only: no catalog state, no reservation, no endpoint or UID in output.
+    result=dict(subscriptions=len(devices),unique=0,invalid=0,missing=0,malformed=0,empty_key=0,empty_today=0,day_today=0,test_today=0)
+    endpoints=set()
+    for _,d in devices:
+        endpoint=d.get('endpoint')
+        if not endpoint_ok(endpoint):
+            result['invalid']+=1;continue
+        if endpoint in endpoints:continue
+        endpoints.add(endpoint);result['unique']+=1
+        state,version=f.get('d_'+hashlib.sha256(endpoint.encode()).hexdigest())
+        if version is None:
+            result['missing']+=1;continue
+        if not isinstance(state,dict):
+            result['malformed']+=1;continue
+        if '' in state:result['empty_key']+=1
+        if state.get('')==day:result['empty_today']+=1
+        if state.get('day')==day:result['day_today']+=1
+        if state.get('testDay')==day:result['test_today']+=1
+    return result
+
 def main():
     mode=os.environ.get('MODE','dry');now=dt.datetime.now(ZONE);day=now.date();iso=day.isoformat()
-    if mode not in ('dry','test','send'):raise ValueError('modo inválido')
+    if mode not in ('dry','test','send','inspect'):raise ValueError('modo inválido')
     catalog=load_catalog(day)
     if mode=='dry':print(f'Catálogo vigente: {len(catalog)} registros; simulación sin credenciales ni envíos.');return
     if mode=='send' and os.environ.get('PUSH_ENABLED')!='true':print('Envío general desactivado.');return
-    target=os.environ.get('TEST_UID') if mode=='test' else None
-    if mode=='test' and not target:raise ValueError('Configura UID de prueba')
-    private=os.environ['VAPID_PRIVATE'];subject=os.environ['VAPID_SUBJECT'];cfg=json.loads((ROOT/'site/push-config.json').read_text());check_keys(private,cfg['publicKey'])
-    if not re.fullmatch(r'mailto:[^\s@]+@[^\s@]+\.[^\s@]+',subject):raise ValueError('Contacto VAPID inválido')
+    target=os.environ.get('TEST_UID') if mode in ('test','inspect') else None
+    if mode in ('test','inspect') and not target:raise ValueError('Configura UID de prueba')
+    if mode!='inspect':
+        private=os.environ['VAPID_PRIVATE'];subject=os.environ['VAPID_SUBJECT'];cfg=json.loads((ROOT/'site/push-config.json').read_text());check_keys(private,cfg['publicKey'])
+        if not re.fullmatch(r'mailto:[^\s@]+@[^\s@]+\.[^\s@]+',subject):raise ValueError('Contacto VAPID inválido')
     web=json.loads((ROOT/'site/firebase-config.json').read_text());
     if web['projectId']!=PROJECT:raise ValueError('Proyecto incorrecto')
     f=Fire(web['apiKey'],os.environ['SENDER_EMAIL'],os.environ['SENDER_PASSWORD'],os.environ['SENDER_UID']);devices=f.devices(target)
+    if mode=='inspect':
+        if any(d.get('uid')!=target for _,d in devices):raise SafeDiagnostic('Consulta de prueba fuera del alcance autorizado')
+        print('Diagnóstico agregado de solo lectura: '+json.dumps(inspect_state68(f,devices,iso),sort_keys=True));return
     # Never change the catalog baseline for a test run.
     if mode=='send':
         prev,version=f.get('catalog');seen=first_seen(catalog,prev,day);f.put('catalog',seen,version)
