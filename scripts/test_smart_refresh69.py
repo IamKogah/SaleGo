@@ -42,6 +42,16 @@ class SmartRefreshTests(unittest.TestCase):
         self.assertEqual(a['attempted'],24)
         seen=lambda r:{x['id'] for x in r['records'] if x['status']!='sin consultar'}
         self.assertEqual(len(seen(a)|seen(b)|seen(c)),52)
+    def test_automatic_prioritizes_urgent(self):
+        rows=[offer(i) for i in range(30)]+[offer(31,dates=['2026-12-15']),offer(32,dates=['2026-12-14'])]
+        result=run(rows,DAY,good,2)
+        attempted={r['id'] for r in result['records'] if r['status']!='sin consultar'}
+        self.assertEqual(attempted,{'chile69-test-31','chile69-test-32'})
+        self.assertEqual(result['selection'],'prioridad y rotación por grupo')
+    def test_overdue_before_programmed(self):
+        rows=[offer(i) for i in range(30)]+[offer(31,dates=['2026-12-14'])]
+        result=run(rows,DAY+dt.timedelta(days=1),good,1)
+        self.assertEqual([r['id'] for r in result['records'] if r['status']!='sin consultar'],['chile69-test-31'])
     def test_zero_budget(self):
         self.assertEqual(run([offer()],DAY,good,0)['attempted'],0)
         self.assertEqual(run([offer()],DAY,good,max_seconds=0)['attempted'],0)
