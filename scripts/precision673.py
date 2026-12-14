@@ -19,7 +19,8 @@ def fingerprint(o):return merchant(o),norm(o.get('card')),norm(o.get('discount')
 def validate(o):
  if o.get('reviewed672') is not True or not safe(o.get('bank'),o.get('url')):raise ValueError('fuente o aprobación inválida')
  if not all(isinstance(o.get(k),str) and o[k].strip() for k in ('id','name','category','card','discount','terms','review_note')):raise ValueError('ficha incompleta')
- if not (o['id'].startswith(('itau673-','itau672-','estado672-','mach671-'))):raise ValueError('ID fuera del suplemento')
+ if not (o['id'].startswith(('itau673-','itau672-','estado672-','mach671-','chile69-'))):raise ValueError('ID fuera del suplemento')
+ if o['id'].startswith('chile69-') and (o.get('bank')!='Banco de Chile' or o.get('reviewed69') is not True or not safe('Banco de Chile',o.get('review_source'))):raise ValueError('revisión Banco de Chile inválida')
  if not re.fullmatch(r'(?:[1-9][0-9]?|100)%',o['discount']):raise ValueError('tipo de descuento no compatible')
  if not isinstance(o.get('days'),list) or not o['days'] or any(type(d)!=int or not 0<=d<=6 for d in o['days']):raise ValueError('días inválidos')
  if not isinstance(o.get('channels'),list) or not o['channels'] or not set(o['channels'])<={'online','presencial'}:raise ValueError('canales inválidos')
@@ -201,7 +202,7 @@ def audit(seed,existing,fetch,limit=250,reviewed=(),live=()):
  return dict(original_records=len(seed['records']),original_candidates=seed.get('original_candidates',len(seed['discovered_candidates'])),total=len(records),unique_urls=len(counts),consulted=len(cache),approved=0,hash_groups=hash_flags(out),records=out)
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('mode',choices=['merge','audit']);p.add_argument('--output');p.add_argument('--limit',type=int,default=250);a=p.parse_args();reviewed=read(ROOT/'data/precision673_reviewed.json')
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=['merge','audit']);p.add_argument('--output');p.add_argument('--limit',type=int,default=250);a=p.parse_args();reviewed=read(ROOT/'data/precision673_reviewed.json')+read(ROOT/'data/chile69_reviewed.json')
  if a.mode=='merge':
   base=ROOT/'site/ofertas.json';others=[]
   for f in ('itau_expansion.json','tenpo_59.json'):
