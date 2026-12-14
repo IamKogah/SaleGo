@@ -2188,5 +2188,158 @@
     "dates": [
       "2026-12-15"
     ]
+  },
+  {
+    "id": "chile69-don-teo-las-condes",
+    "name": "Don Teo – Las Condes",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-01-01",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-las-condes",
+    "terms": "Solicita descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable. Tope no indicado: confirma condiciones antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días indica 20% y días; ficha oficial abierta en esta revisión (captura hoy) indica vigencia hasta 2027-01-01, tarjetas y no acumulación. Bases confirman canal presencial, tope no indicado. Ventana de siete días.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-pangoa",
+    "name": "Pangoa",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pangoa",
+    "terms": "Solicita descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable. Tope no indicado: confirma condiciones antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días indica 20% y días; ficha oficial abierta en esta revisión (captura hace cuatro días) indica vigencia hasta 2027-03-31, tarjetas y no acumulación. Bases confirman canal presencial, tope no indicado. Ventana de siete días.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-turin-ristorante",
+    "name": "Turin Ristorante",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/turin-ristorante",
+    "terms": "Solicita descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable. Tope no indicado: confirma condiciones antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días indica 20% y días; ficha oficial abierta en esta revisión (captura hace cinco días) indica vigencia hasta 2027-03-31, tarjetas y no acumulación. Bases confirman canal presencial, tope no indicado. Ventana de siete días.",
+    "dates": [
+      "2026-12-15"
+    ]
+  },
+  {
+    "id": "chile69-la-quinta-pata-al-gato",
+    "name": "La Quinta Pata al Gato",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-quinta-pata-al-gato",
+    "terms": "Solicita descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable. Tope no indicado: confirma condiciones antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días indica 20% y días; ficha oficial abierta en esta revisión (captura última semana) indica vigencia hasta 2027-03-31, tarjetas y no acumulación. Bases confirman canal presencial, tope no indicado. Ventana de siete días.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-mulata",
+    "name": "Mulata",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mulata",
+    "terms": "Tarjetas de crédito o débito Visa Banco de Chile o Banco Edwards. Tope $50.000 por mesa. Excluye propinas, happy hours, menús y cigarrillos. No acumulable.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado Sabores indexado hace tres días indica 20% y días; ficha oficial abierta en esta revisión (captura hace cinco días) indica vigencia hasta 2027-03-31, tarjetas y no acumulación. Bases indican tope $50.000 por mesa y exclusiones; canal presencial inferido de condiciones por mesa. Ventana de siete días.",
+    "dates": [
+      "2026-12-15"
+    ],
+    "cap_clp": 50000,
+    "cap_scope": "mesa"
   }
 ]

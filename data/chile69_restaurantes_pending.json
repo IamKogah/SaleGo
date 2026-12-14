@@ -83,22 +83,6 @@
     "decision": "NO PUBLICAR"
   },
   {
-    "name": "Mulata",
-    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mulata",
-    "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
-    "evidence": {
-      "listing_percent": 20,
-      "listing_days": [
-        2
-      ],
-      "detail_end": "2026-09-30"
-    },
-    "reason": "La ficha indexada corresponde a septiembre.",
-    "bank": "Banco de Chile",
-    "observed": "2026-12-14",
-    "decision": "NO PUBLICAR"
-  },
-  {
     "name": "Geomar",
     "bank": "Banco de Chile",
     "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/geomar",
