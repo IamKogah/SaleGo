@@ -18,7 +18,7 @@ def main():
   reviewed=read(ROOT/'data/precision673_reviewed.json')+read(ROOT/'data/chile69_reviewed.json')
   other=read(site/'itau_expansion.json')+read(site/'tenpo_59.json')
   catalog,decisions=merge(read(site/'ofertas.json'),other,reviewed,dt.date(2026,12,14))
-  assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==77
+  assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==80
   write(site/'ofertas.json',catalog)
   server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(site)))
   Thread(target=server.serve_forever,daemon=True).start()
@@ -116,7 +116,7 @@ def main():
     page.locator('#sm69Day').fill('2026-12-16')
     page.locator('#sm69Form button[type=submit]').click()
     assert 'La Calesa Valdivia' in page.locator('#sm69Results').inner_text()
-    page.locator('#sm69Query').fill('Don Teo')
+    page.locator('#sm69Query').fill('Machalí')
     page.locator('#sm69Day').fill('2026-12-16')
     page.locator('#sm69Form button[type=submit]').click()
     assert 'Machalí' in page.locator('#sm69Results').inner_text()
@@ -129,6 +129,21 @@ def main():
     page.locator('#sm69Form button[type=submit]').click()
     assert 'Mulata' in page.locator('#sm69Results').inner_text()
     assert 'por mesa' in page.locator('#sm69Results').inner_text()
+    page.locator('#sm69Query').fill('Las Condes')
+    page.locator('#sm69Form button[type=submit]').click()
+    assert 'Don Teo' in page.locator('#sm69Results').inner_text()
+    page.locator('#sm69Query').fill('Adidas')
+    page.locator('#sm69Day').fill('2026-12-16')
+    page.locator('#sm69Channel').select_option('online')
+    page.locator('#sm69Form button[type=submit]').click()
+    assert '30% adicional' in page.locator('#sm69Results').inner_text()
+    page.locator('[data-sm69-sim="chile69-adidas-dto"]').click()
+    assert page.locator('#sd69kind').input_value()=='additional'
+    assert page.locator('#sd69rate').input_value()=='30'
+    assert page.locator('#sd69capMode').input_value()=='unknown'
+    assert page.locator('#sd69minimum').input_value()==''
+    assert not page.locator('#sd69confirm').is_checked()
+    page.evaluate("go('home')")
     page.locator('#sm69Day').fill('2026-12-16')
     page.locator('#sm69Query').fill('Kibido')
     page.locator('#sm69Day').fill('2026-12-16')

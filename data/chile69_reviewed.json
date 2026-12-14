@@ -2341,5 +2341,95 @@
     ],
     "cap_clp": 50000,
     "cap_scope": "mesa"
+  },
+  {
+    "id": "chile69-adidas-dto",
+    "name": "Adidas",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "30% adicional",
+    "discount_kind": "retail_additional_percent",
+    "rate_percent": 30,
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/adidas-dto",
+    "terms": "Productos seleccionados de adidas.cl/alianza. Descarga el código en el banco o App Mi Banco e ingrésalo al pagar. Máximo dos descargas diarias por cliente; no equivale a dos compras. Excluye despacho y eventos masivos como Cyber y Black Friday. Paga con tarjeta del Chile o Edwards. Tope y mínimo no confirmados: consulta condiciones antes de simular.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/adidas-dto",
+    "review_note": "14-12-2026: Anuncio de ficha indexado hoy: 30% adicional miércoles a viernes. Bases abiertas hoy: vigencia 31-12-2026, canal y cupones. Sin atribuir tope ilimitado ni mínimo cero. Ventana de revisión de siete días.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-marathon-zapatillas-20dto",
+    "name": "Marathon — zapatillas",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20% adicional",
+    "discount_kind": "retail_additional_percent",
+    "rate_percent": 20,
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-24",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marathon-zapatillas-20dto",
+    "terms": "Categoría zapatillas. Paga con tarjeta del Chile o Edwards, solicita descuento en tienda o en compra online según condiciones del comercio. No acumulable con otras promociones. Tope y mínimo no confirmados: consulta condiciones antes de simular.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: Listado oficial indexado hace dos semanas anuncia 20% adicional miércoles en zapatillas. Bases abiertas hoy indican vigencia 24-12-2026; sustituyen captura antigua de octubre-noviembre. Sin atribuir tope ilimitado ni mínimo cero. Ventana de revisión de siete días.",
+    "dates": [
+      "2026-12-16"
+    ]
+  },
+  {
+    "id": "chile69-lounge",
+    "name": "Lounge",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20% adicional",
+    "discount_kind": "retail_additional_percent",
+    "rate_percent": 20,
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-07-31",
+    "checked": "2026-12-14",
+    "days": [
+      0
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lounge",
+    "terms": "20% sobre precio vigente elegible. En web usa el código indicado por el banco directamente en lounge.cl; en tienda paga con tarjeta del Chile o Edwards. Excluye despacho, corners y eventos Lounge Days, Cyber Day, Cyber Monday, Black Friday y Xmas Day. No acumulable con 2x1, 3x2, descuentos de segunda unidad u otros cupones. Tope y mínimo no confirmados: consulta condiciones antes de simular.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lounge",
+    "review_note": "14-12-2026: Anuncio de ficha indexado hace dos días: adicional 20% domingo, canales y restricciones. Bases abiertas hoy: vigencia 31-07-2027. Sin atribuir tope ilimitado ni mínimo cero. Ventana de revisión de siete días.",
+    "dates": [
+      "2026-12-20"
+    ]
   }
 ]
