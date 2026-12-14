@@ -76,10 +76,21 @@ def run(reviewed,today,fetch,limit=MAX_LIMIT,offset=None,max_seconds=660):
     rows=queue(reviewed,today)
     eligible=sorted([r for r in rows if r['priority'] in ('revisión vencida','urgente','programada')],
                     key=lambda r:(r['days_left'],r['id']))
-    # Rotación diaria sobre el grupo elegible. No garantiza cobertura si la cola cambia.
+    # Automatic runs prioritize imminent deadlines; manual offsets remain useful for auditing any block.
     n=max(0,min(MAX_LIMIT,int(limit)))
-    shift=((today.toordinal()*n) if offset is None else max(0,int(offset)))%len(eligible) if eligible else 0
-    planned=(eligible[shift:]+eligible[:shift])[:n]
+    shift=max(0,int(offset))%len(eligible) if eligible and offset is not None else 0
+    if offset is not None:
+        planned=(eligible[shift:]+eligible[:shift])[:n]
+    else:
+        planned=[]
+        # Rotate only within the same urgency band; do not skip urgent rows for later ones.
+        for band in ('revisión vencida','urgente','programada'):
+            group=[r for r in eligible if r['priority']==band]
+            remaining=n-len(planned)
+            if not group or remaining<=0:
+                continue
+            start=(today.toordinal()*max(1,remaining))%len(group)
+            planned.extend((group[start:]+group[:start])[:remaining])
     deadline=time.monotonic()+max(0,max_seconds)
     cache={}
     for r in planned:
@@ -108,7 +119,7 @@ def run(reviewed,today,fetch,limit=MAX_LIMIT,offset=None,max_seconds=660):
     priorities=dict(collections.Counter(r['priority'] for r in rows))
     statuses=dict(collections.Counter(r['status'] for r in rows))
     return {'date':today.isoformat(),'total':len(rows),'eligible':len(eligible),'planned':len(planned),
-            'attempted':sum(r['status']!='sin consultar' for r in rows),'offset':shift,
+            'attempted':sum(r['status']!='sin consultar' for r in rows),'offset':shift,'selection':'prioridad y rotación por grupo' if offset is None else 'offset manual',
             'priorities':priorities,'statuses':statuses,'renewed':0,'published':0,'records':rows,
             'dynamic':fetch.diagnostics() if hasattr(fetch,'diagnostics') else {}}
 

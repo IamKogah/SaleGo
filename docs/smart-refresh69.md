@@ -11,3 +11,9 @@ El trabajo de revisión manual continúa siendo necesario. Si vence la ventana y
 ## Smart Collector Dynamic
 
 La consulta HTTP continúa como primera opción. Cuando devuelve plantillas incompletas, el navegador reutiliza el recolector existente, solo con autorización real documentada en SALEGO_BROWSER_AUTHORIZATION y rutas públicas concretas. Sin autorización no se activa; máximo cuatro renders por ejecución, sin cookies de sesión, acceso a terceros, POST, captcha ni evasión de bloqueos. Se respeta robots.txt y se detiene el host ante 401/403/429 o verificación humana. El resultado sigue siendo evidencia, no aprobación. No se modifica la variable de autorización ni se afirma que el banco haya autorizado esta modalidad.
+
+## Priorización de renovación (14-12-2026)
+
+Las ejecuciones automáticas seleccionan primero revisiones vencidas, luego urgentes (hasta dos días) y después programadas, rotando dentro de cada grupo. El offset manual permite examinar otros bloques. Una acumulación de fichas urgentes puede demorar las programadas; no se garantiza la cobertura total si la cola cambia o las fuentes fallan.
+
+Se contrastaron cinco fichas sin ampliar la ventana de fechas: Domino’s, Cioccolata Centro, Marley Coffee, Haka Honu y Dr. Pet. El listado y las fichas son fuentes públicas indexadas, algunas con antigüedad de semanas o meses; no equivalen a una consulta dinámica en vivo. Se precisaron exclusiones de Domino’s y tope por mesa de Cioccolata. Las demás fichas requieren revisión individual.
