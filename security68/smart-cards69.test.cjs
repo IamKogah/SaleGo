@@ -27,3 +27,22 @@ test('profile account isolation and deletion hooks; no new cloud or push key',()
 test('local filter and detail integration',()=>{assert.ok(html.includes('&&cardVisible69(o)'));assert.ok(html.includes('+smartCardsPanel69()'));assert.ok(html.includes('${cardNote69(o)}'));assert.ok(html.includes("matchCard69(o,p)!=='mismatch'"))});
 
 test('other network not inferred as mismatch',()=>assert.equal(match(offer(visa),profile({...card,network:'Otra',tier:''})),'unknown'));
+
+test('banking plan eligibility fails closed and is account-local',()=>{
+ const ctx={mine:new Set(['Banco de Chile']),load:()=> 'oceano'};
+ vm.createContext(ctx);
+ for(const name of ['bankingPlan692','planEligible692']){
+  const line=html.split('function '+name+'(')[1].split('\n')[0];
+  vm.runInContext('function '+name+'('+line,ctx);
+ }
+ const o={bank:'Banco de Chile',required_plan:'oceano'};
+ assert.equal(ctx.planEligible692(o),true);
+ assert.equal(ctx.planEligible692({...o,bank:'Bci'}),false);
+ assert.equal(ctx.planEligible692({...o,banking_plan:'oceano'}),false);
+ assert.equal(ctx.planEligible692({...o,required_plan:null}),false);
+ ctx.load=()=> 'unknown';assert.equal(ctx.planEligible692(o),false);
+ ctx.load=()=> 'oceano';ctx.mine.clear();assert.equal(ctx.planEligible692(o),false);
+ assert.equal(ctx.planEligible692({bank:'Bci'}),true);
+ for(const marker of ['privateKeys60=new Set(','const accountLocalKeys60='])assert.ok(html.split(marker)[1].split('\n')[0].includes("'banking-plan692'"));
+ for(const marker of ['const syncKeys61=','function pushPayload62('])assert.ok(!html.split(marker)[1].split('\n')[0].includes('banking-plan692'));
+});
