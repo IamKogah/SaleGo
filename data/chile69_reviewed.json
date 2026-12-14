@@ -1512,5 +1512,231 @@
       "2026-12-17",
       "2026-12-18"
     ]
+  },
+  {
+    "id": "chile69-efident",
+    "name": "EFIDENT — acciones clínicas dentales",
+    "bank": "Banco de Chile",
+    "category": "Salud",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/efident",
+    "terms": "Solo acciones clínicas dentales; excluye costos de laboratorio, insumos y sedación. Solicita el descuento antes de pagar. No acumulable. Tope no confirmado; verifica condiciones y disponibilidad en la fuente.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/efident",
+    "review_note": "14-12-2026: Anuncio oficial indexado el último mes y condiciones de vigencia recuperadas la última semana. Anuncio y bases de la misma ficha contrastados mediante índice público; no se certifica contenido en vivo. Ventana limitada a siete días.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-clinica-kiprosport",
+    "name": "Clínica Kiprosport — masoterapia",
+    "bank": "Banco de Chile",
+    "category": "Salud",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-kiprosport",
+    "terms": "Solo masoterapia con reserva previa por WhatsApp. No acumulable. Otros servicios tienen porcentajes y requisitos diferentes; no se incluyen aquí. Tope no confirmado; verifica condiciones y disponibilidad en la fuente.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-kiprosport",
+    "review_note": "14-12-2026: Anuncio oficial indexado el último mes; términos recuperados la última semana. Anuncio y bases de la misma ficha contrastados mediante índice público; no se certifica contenido en vivo. Ventana limitada a siete días.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-circus-barber-shop",
+    "name": "Circus Barber Shop",
+    "bank": "Banco de Chile",
+    "category": "Belleza y bienestar",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/circus-barber-shop",
+    "terms": "Servicios y productos en locales participantes. Solicita descuento al pagar con tarjeta elegible. No acumulable. Tope no confirmado; verifica condiciones y disponibilidad en la fuente.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/circus-barber-shop",
+    "review_note": "14-12-2026: Anuncio oficial indexado hace dos meses; términos recuperados hace cuatro días. Anuncio y bases de la misma ficha contrastados mediante índice público; no se certifica contenido en vivo. Ventana limitada a siete días.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-clinica-kibido",
+    "name": "Clínica Kibido — ortodoncia",
+    "bank": "Banco de Chile",
+    "category": "Salud",
+    "discount": "30%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-06-30",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-kibido",
+    "terms": "Solo arancel clínico de ortodoncia: estudio inicial, instalación de aparatos, controles mensuales y contención. No se aplica a toda consulta o tratamiento. No acumulable. Tope no confirmado; verifica condiciones y disponibilidad en la fuente.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-kibido",
+    "review_note": "14-12-2026: Anuncio oficial indexado el último mes; condiciones recuperadas hace seis días. Anuncio y bases de la misma ficha contrastados mediante índice público; no se certifica contenido en vivo. Ventana limitada a siete días.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-tus-odontopediatras",
+    "name": "Tus Odontopediatras — flúor",
+    "bank": "Banco de Chile",
+    "category": "Salud",
+    "discount": "50%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tus-odontopediatras",
+    "terms": "Solo aplicación de flúor; los demás tratamientos tienen descuentos diferentes. Solicita descuento al pagar. No acumulable. Tope no confirmado; verifica condiciones y disponibilidad en la fuente.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tus-odontopediatras",
+    "review_note": "14-12-2026: Anuncio oficial indexado hace dos meses; condiciones recuperadas la última semana. Anuncio y bases de la misma ficha contrastados mediante índice público; no se certifica contenido en vivo. Ventana limitada a siete días.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-the-home-studio",
+    "name": "The Home Studio — asesoría online",
+    "bank": "Banco de Chile",
+    "category": "Hogar",
+    "discount": "50%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-05-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/the-home-studio",
+    "terms": "Solo asesorías online de diseño de interiores. En thehome.cl usa el mecanismo de descuento de la ficha oficial; SaleGo no solicita datos de tarjeta. Otros servicios tienen condiciones distintas. No acumulable. Tope no confirmado; verifica condiciones y disponibilidad en la fuente.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/the-home-studio",
+    "review_note": "14-12-2026: Anuncio oficial indexado hace dos meses; términos recuperados hoy. Anuncio y bases de la misma ficha contrastados mediante índice público; no se certifica contenido en vivo. Ventana limitada a siete días.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ]
   }
 ]
