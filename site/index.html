@@ -733,6 +733,11 @@ document.addEventListener('click',e=>{
  if(!o||!o.reviewed69)return;
  const selectedDay=$('sm69Day')?.value||today();
  if(o.discount_kind==='additional_percent'){go('savings');if($('delivery69Offer')){$('delivery69Offer').value=o.id;$('delivery69Day').value=selectedDay;deliveryTerms69();$('delivery69Panel').scrollIntoView({block:'start'});}return;}
+ if(o.discount_kind==='retail_additional_percent'){
+  go('savings');$('sd69kind').value='additional';$('sd69rate').value=o.rate_percent;
+  $('sd69result').textContent='Simulación de '+o.name+': verifica mínimo, tope, productos, cupón y condiciones en la fuente. No sumes porcentajes.';
+  $('smartDiscount69Form').scrollIntoView({block:'start'});return;
+ }
  go('savings');$('sd69rate').value=percent(o)??'';
  if(o.cap_period==='purchase'&&Number.isSafeInteger(o.cap_clp)&&o.cap_clp>=0){$('sd69capMode').value='confirmed';$('sd69cap').value=o.cap_clp}
  $('sd69result').textContent='Simulación de '+o.name+': confirma base, mínimo, cupos, tarjeta y demás condiciones en la fuente oficial.';

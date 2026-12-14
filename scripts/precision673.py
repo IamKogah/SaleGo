@@ -30,6 +30,10 @@ def validate(o):
   if o.get('channels')!=['online'] or o.get('cap_period')!='purchase' or type(o.get('cap_clp')) is not int or not 0<o['cap_clp']<=1000000000 or type(o.get('minimum_clp')) is not int or not 0<=o['minimum_clp']<=1000000000:raise ValueError('límites delivery inválidos')
   if o.get('usage_period') not in ('weekly','monthly') or type(o.get('usage_limit')) is not int or o['usage_limit']!=1:raise ValueError('límite de uso inválido')
   if 'coupon' in o and (not isinstance(o['coupon'],str) or not re.fullmatch(r'[A-Z0-9_-]{1,40}',o['coupon'])):raise ValueError('cupón inválido')
+ elif o.get('discount_kind')=='retail_additional_percent':
+  rate=o.get('rate_percent')
+  if not o['id'].startswith('chile69-') or type(rate) is not int or not 1<=rate<=100 or o['discount']!=f'{rate}% adicional':raise ValueError('descuento adicional comercio inválido')
+  if any(k in o for k in ('delivery_app','cap_clp','cap_period','cap_scope','minimum_clp','usage_period','usage_limit','coupon')):raise ValueError('no se admiten límites no confirmados en descuento adicional comercio')
  elif 'discount_kind' in o or not re.fullmatch(r'(?:[1-9][0-9]?|100)%',o['discount']):raise ValueError('tipo de descuento no compatible')
  if not isinstance(o.get('days'),list) or not o['days'] or any(type(d)!=int or not 0<=d<=6 for d in o['days']):raise ValueError('días inválidos')
  if not isinstance(o.get('channels'),list) or not o['channels'] or not set(o['channels'])<={'online','presencial'}:raise ValueError('canales inválidos')
