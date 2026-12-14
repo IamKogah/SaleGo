@@ -30,16 +30,31 @@ def validate(o):
   if o.get('channels')!=['online'] or o.get('cap_period')!='purchase' or type(o.get('cap_clp')) is not int or not 0<o['cap_clp']<=1000000000 or type(o.get('minimum_clp')) is not int or not 0<=o['minimum_clp']<=1000000000:raise ValueError('límites delivery inválidos')
   if o.get('usage_period') not in ('weekly','monthly') or type(o.get('usage_limit')) is not int or o['usage_limit']!=1:raise ValueError('límite de uso inválido')
   if 'coupon' in o and (not isinstance(o['coupon'],str) or not re.fullmatch(r'[A-Z0-9_-]{1,40}',o['coupon'])):raise ValueError('cupón inválido')
+ elif o.get('discount_kind')=='delivery_percent':
+  rate=o.get('rate_percent')
+  if not o['id'].startswith('chile69-') or o.get('delivery_app')!='Justo' or type(rate) is not int or not 1<=rate<=100 or o['discount']!=f'{rate}%':raise ValueError('descuento Justo inválido')
+  if o.get('channels')!=['online'] or o.get('cap_period')!='purchase' or type(o.get('cap_clp')) is not int or not 0<o['cap_clp']<=1000000000:raise ValueError('tope Justo inválido')
+  if o.get('usage_period')!='monthly' or type(o.get('usage_limit')) is not int or o['usage_limit']!=2:raise ValueError('frecuencia Justo inválida')
+  if 'minimum_clp' in o and (type(o['minimum_clp']) is not int or not 0<=o['minimum_clp']<=1000000000):raise ValueError('mínimo Justo inválido')
+  if 'coupon' in o and (not isinstance(o['coupon'],str) or not re.fullmatch(r'[A-Z0-9_-]{1,40}',o['coupon'])):raise ValueError('cupón inválido')
  elif o.get('discount_kind')=='retail_additional_percent':
   rate=o.get('rate_percent')
   if not o['id'].startswith('chile69-') or type(rate) is not int or not 1<=rate<=100 or o['discount']!=f'{rate}% adicional':raise ValueError('descuento adicional comercio inválido')
   if any(k in o for k in ('delivery_app','cap_clp','cap_period','cap_scope','minimum_clp','usage_period','usage_limit','coupon')):raise ValueError('no se admiten límites no confirmados en descuento adicional comercio')
+ elif o.get('discount_kind')=='variable_percent':
+  low,high=o.get('rate_min_percent'),o.get('rate_max_percent')
+  if not o['id'].startswith('chile69-') or type(low) is not int or type(high) is not int or not 1<=low<high<=100 or o['discount']!=f'Hasta {high}%':raise ValueError('rango de descuento inválido')
+  if not isinstance(o.get('rate_conditions'),str) or not o['rate_conditions'].strip():raise ValueError('condiciones del rango ausentes')
+  if any(k in o for k in ('rate_percent','delivery_app','cap_clp','minimum_clp','usage_limit','coupon')):raise ValueError('campos incompatibles con rango')
  elif 'discount_kind' in o or not re.fullmatch(r'(?:[1-9][0-9]?|100)%',o['discount']):raise ValueError('tipo de descuento no compatible')
  if not isinstance(o.get('days'),list) or not o['days'] or any(type(d)!=int or not 0<=d<=6 for d in o['days']):raise ValueError('días inválidos')
  if not isinstance(o.get('channels'),list) or not o['channels'] or not set(o['channels'])<={'online','presencial'}:raise ValueError('canales inválidos')
  s,e,c=(dt.date.fromisoformat(o[k]) for k in ('start','end','checked'))
  if s>e:raise ValueError('vigencia invertida')
  return s,e,c
+
+def disjoint_channel_variant(a,b):
+ return (a.get('bank')==b.get('bank')=='Banco de Chile' and a.get('reviewed69') is True and b.get('reviewed69') is True and merchant(a)==merchant(b) and not set(a['channels']) & set(b['channels']) and not set(a['days']) & set(b['days']))
 
 def merge(base,others,reviewed,today):
  if not isinstance(base,list) or not base or not isinstance(others,list) or not isinstance(reviewed,list):raise ValueError('catálogo inválido')
@@ -52,14 +67,14 @@ def merge(base,others,reviewed,today):
  # Reserved IDs removed even when expired; retired old MACH IDs remain managed.
  managed=ids|{'mach671-mcd-credito','mach671-mcd-debito'}
  existing=[o for o in base if o.get('id') not in managed]; outside=existing+others
- outside_ids={o.get('id') for o in outside}; outside_urls={key(o) for o in outside if safe(o.get('bank'),o.get('url'))}; outside_names={merchant(o) for o in outside if o.get('name')}; added=[]; decisions=[]; seen_f=set();seen_u=set()
+ outside_ids={o.get('id') for o in outside}; outside_urls={key(o) for o in outside if safe(o.get('bank'),o.get('url'))}; outside_names={merchant(o) for o in outside if o.get('name')}; added=[]; decisions=[]; seen_f=set();seen_u=set();seen_rows={}
  for o in reviewed:
   s,e,c=dates[o['id']]; k=key(o); f=fingerprint(o); reason='incorporado'
   if not s<=today<=e:reason='fuera de vigencia'
   elif not 0<=(today-c).days<=7:reason='revisión manual vencida o futura'
   elif o['id'] in outside_ids or k in outside_urls or merchant(o) in outside_names:reason='posible duplicado/variante externa; revisar'
-  elif f in seen_f or k in seen_u:reason='duplicado en suplemento; revisar'
-  if reason=='incorporado':added.append(o);seen_f.add(f);seen_u.add(k)
+  elif f in seen_f or (k in seen_u and not all(disjoint_channel_variant(o,p) for p in seen_rows[k])):reason='duplicado en suplemento; revisar'
+  if reason=='incorporado':added.append(o);seen_f.add(f);seen_u.add(k);seen_rows.setdefault(k,[]).append(o)
   decisions.append({'id':o['id'],'bank':o['bank'],'name':o['name'],'decision':reason})
  return existing+added,decisions
 

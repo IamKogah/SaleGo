@@ -16,4 +16,9 @@ test('PedidosYa cap and no minimum',()=>{assert.equal(run({delivery_app:'Pedidos
 test('no confirmed use or eligibility',()=>assert.ok(run({},{confirm:false}).reason));
 test('date, review and days enforced',()=>{for(let d of ['2026-12-17','2026-12-25','2026-12-13','bad'])assert.ok(run({}, {},d).reason);assert.ok(run({checked:'2026-12-01'}).reason)});
 test('reject invalid limits and inputs',()=>{for(let patch of [{cap_clp:null},{rate_percent:31},{usage_limit:0},{minimum_clp:-1},{discount:'30%'}])assert.ok(run(patch).reason);for(let x of [{subtotal:'1e6'},{fees:'-1'},{subtotal:''}])assert.ok(run({},x).reason)});
-test('not in old direct percent ranking, dedicated routing',()=>{assert.ok(html.includes("o.discount_kind==='additional_percent'){go('savings')"));assert.ok(html.includes('deliveryPanel69()+'));assert.ok(html.includes('const percent=o=>o.reviewed59?null:'))});
+test('not in old direct percent ranking, dedicated routing',()=>{assert.ok(html.includes("['additional_percent','delivery_percent'].includes(o.discount_kind)){go('savings')"));assert.ok(html.includes('deliveryPanel69()+'));assert.ok(html.includes('const percent=o=>o.reviewed59?null:'))});
+
+const justo={discount_kind:'delivery_percent',delivery_app:'Justo',discount:'30%',cap_clp:8000,minimum_clp:0,usage_limit:2,usage_period:'monthly'};
+test('Justo cap and fees',()=>{const r=run(justo,{subtotal:'40000'});assert.equal(r.saving,8000);assert.equal(r.final,34000)});
+test('Justo requires confirmed remaining use and correct frequency',()=>{assert.ok(run(justo,{confirm:false}).reason);assert.ok(run({...justo,usage_limit:1}).reason);assert.ok(run({...justo,usage_period:'weekly'}).reason)});
+test('Justo unknown minimum blocks estimate',()=>assert.ok(run({...justo,minimum_clp:undefined}).reason));
