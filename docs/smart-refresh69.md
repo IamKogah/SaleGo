@@ -7,3 +7,7 @@ Cada ejecución consulta un máximo de 24 fichas, con rotación por fecha y opci
 El JSON y el resumen de GitHub Actions no son una aprobación comercial. Incluyen señales textuales, huellas y extractos limitados, no certifican condiciones. Revisar manualmente y actualizar checked/dates únicamente mediante cambios explícitos y nueva validación. No modificar producción, Firebase, Smart Push ni los catálogos desde este flujo.
 
 El trabajo de revisión manual continúa siendo necesario. Si vence la ventana y no existe revisión nueva, se conserva la política de retiro seguro del publicador.
+
+## Smart Collector Dynamic
+
+La consulta HTTP continúa como primera opción. Cuando devuelve plantillas incompletas, el navegador reutiliza el recolector existente, solo con autorización real documentada en SALEGO_BROWSER_AUTHORIZATION y rutas públicas concretas. Sin autorización no se activa; máximo cuatro renders por ejecución, sin cookies de sesión, acceso a terceros, POST, captcha ni evasión de bloqueos. Se respeta robots.txt y se detiene el host ante 401/403/429 o verificación humana. El resultado sigue siendo evidencia, no aprobación. No se modifica la variable de autorización ni se afirma que el banco haya autorizado esta modalidad.
