@@ -31,6 +31,156 @@
       "end": "2026-12-31",
       "cap_clp": 65000,
       "reason": "Confirmar día directamente en fuente oficial."
+    },
+    {
+      "name": "Majka Bistro",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/majka-bistro-visa",
+      "reason": "Página principal anuncia diciembre; ficha indexada termina en septiembre.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Local Burger",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/local-burger-visa",
+      "reason": "Página principal anuncia diciembre; ficha indexada termina en septiembre.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Madero Lounge",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/madero-lounge",
+      "reason": "Vigencia y tope conocidos; falta porcentaje/día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Ultimate Clothing",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ultimate-clothing",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Danubio Azul",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/danubio-azul",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Inferno Burger",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/inferno-burger",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Ciudad Vieja",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ciudad-vieja",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Sherpa Grill & Bar",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sherpa-grill-and-bar",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Green Poke",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/green-poke",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Tendencias Gourmet",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tendencias-gourmet",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Fondo de Cultura Económica",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fondo-de-cultura-economica",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "BurgerBeef",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/burgerbeef",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "New City",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/new-city-dto",
+      "reason": "Falta día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "La Pizarra",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-pizarra",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Green Glass",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/green-glass",
+      "reason": "Falta porcentaje, día y canal.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "El Wagon",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-wagon",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Marathon",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marathon-20-dto",
+      "reason": "Falta día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Oasi di Bellezza",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/oasi-di-bellezza",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Selvado",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/selvado",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Zona Verde",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/zona-verde",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Ducha Segura",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ducha-segura",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Trauko",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/trauko",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Burton",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/burton",
+      "reason": "Listado presencial y ficha online discrepan.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Revesderecho",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/revesderecho",
+      "reason": "Falta porcentaje y día.",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Ari Nikkei",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ari-nikkei-20",
+      "reason": "Falta día.",
+      "checked": "2026-12-14"
     }
   ]
 }

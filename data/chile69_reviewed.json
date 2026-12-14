@@ -1217,5 +1217,185 @@
     "reviewed69": true,
     "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pristino-50visa",
     "review_note": "Ficha oficial indexada de diciembre consultada el 14-12-2026; porcentaje, días, tarjeta, tope y canal visibles. Inicio de ventana de publicación verificada, no contractual. Revalidar en máximo 7 días; revisar términos completos y locales antes de publicar."
+  },
+  {
+    "id": "chile69-mountain-hardwear",
+    "name": "Mountain Hardwear",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mountain-hardwear",
+    "terms": "Solicita la rebaja al pagar en tienda. No acumulable. La ficha individual no informa tope. No confundir con el descuento superior sujeto a un plan específico y cupón.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black",
+    "review_note": "El listado oficial indica 20% de miércoles a viernes presencial; la ficha individual confirma tarjetas, canal y vigencia. Revisadas fuentes indexadas el 14-12-2026; verificar página actual antes de publicación. Inicio de ventana verificada, no fecha contractual."
+  },
+  {
+    "id": "chile69-hush-puppies-kids-20",
+    "name": "Hush Puppies Kids",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hush-puppies-kids-20",
+    "terms": "Solicita la rebaja al pagar en tienda. No acumulable. La ficha individual no informa tope. No confundir con el descuento superior sujeto a un plan específico y cupón.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black",
+    "review_note": "El listado oficial indica 20% de miércoles a viernes presencial; la ficha individual confirma tarjetas, canal y vigencia. Revisadas fuentes indexadas el 14-12-2026; verificar página actual antes de publicación. Inicio de ventana verificada, no fecha contractual."
+  },
+  {
+    "id": "chile69-7veinte-20",
+    "name": "7Veinte",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/7veinte-20",
+    "terms": "Solicita la rebaja al pagar en tienda. No acumulable. La ficha individual no informa tope. No confundir con el descuento superior sujeto a un plan específico y cupón.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black",
+    "review_note": "El listado oficial indica 20% de miércoles a viernes presencial; la ficha individual confirma tarjetas, canal y vigencia. Revisadas fuentes indexadas el 14-12-2026; verificar página actual antes de publicación. Inicio de ventana verificada, no fecha contractual."
+  },
+  {
+    "id": "chile69-funsport",
+    "name": "Funsport",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/funsport",
+    "terms": "Solicita la rebaja al pagar en tienda. No acumulable. La ficha individual no informa tope. No confundir con el descuento superior sujeto a un plan específico y cupón.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black",
+    "review_note": "El listado oficial indica 20% de miércoles a viernes presencial; la ficha individual confirma tarjetas, canal y vigencia. Revisadas fuentes indexadas el 14-12-2026; verificar página actual antes de publicación. Inicio de ventana verificada, no fecha contractual."
+  },
+  {
+    "id": "chile69-dhouse",
+    "name": "DHouse",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dhouse",
+    "terms": "Solicita la rebaja al pagar en tienda. No acumulable. La ficha individual no informa tope. No confundir con el descuento superior sujeto a un plan específico y cupón.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black",
+    "review_note": "El listado oficial indica 20% de miércoles a viernes presencial; la ficha individual confirma tarjetas, canal y vigencia. Revisadas fuentes indexadas el 14-12-2026; verificar página actual antes de publicación. Inicio de ventana verificada, no fecha contractual."
+  },
+  {
+    "id": "chile69-crocs-dto-presencial",
+    "name": "Crocs",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/crocs-dto-presencial",
+    "terms": "Solicita la rebaja al pagar en tienda. No acumulable. La ficha individual no informa tope. No confundir con el descuento superior sujeto a un plan específico y cupón.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black",
+    "review_note": "El listado oficial indica 20% de miércoles a viernes presencial; la ficha individual confirma tarjetas, canal y vigencia. Revisadas fuentes indexadas el 14-12-2026; verificar página actual antes de publicación. Inicio de ventana verificada, no fecha contractual."
+  },
+  {
+    "id": "chile69-beneficios-eshopex",
+    "name": "eShopex",
+    "bank": "Banco de Chile",
+    "category": "Servicios",
+    "discount": "20%",
+    "card": "Crédito Banco de Chile",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/beneficios-eshopex",
+    "terms": "Solo flete aéreo internacional desde casilla Miami para compras en comercios distintos de eBay y Amazon. Excluye impuestos, tasas y manejo aduanero; no acumulable con tarifas especiales ni otras ofertas. La página señala descuento permanente dentro de la vigencia indicada, sin restricción semanal; atención presencial según horario de sucursal.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/beneficios-eshopex",
+    "review_note": "Ficha oficial consultada el 14-12-2026; incluye un bloque ajeno de Bci, se utilizó únicamente la condición explícita Banco de Chile. Inicio de ventana revisada, no fecha contractual."
   }
 ]

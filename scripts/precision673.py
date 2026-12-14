@@ -9,6 +9,7 @@ from multibanco671 import HOSTS, PORTALS, UA, safe, read, write, day_now, Text, 
 ALTERNATIVES=[('BancoEstado','https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html'),('Santander','https://banco.santander.cl/beneficios?slug=mindset')]
 # Public listing sources for evidence only; never approve from a listing alone.
 ALTERNATIVES += [('Banco de Chile', u) for u in ["https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios","https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto","https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares","https://sitiospublicos.bancochile.cl/personas/beneficios/panoramas"]]
+ALTERNATIVES += [('Banco de Chile', u) for u in ["https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-black","https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/forus-travel-infinite","https://sitiospublicos.bancochile.cl/personas"]]
 TRACK={'utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'}
 PRIORITY={b:i for i,b in enumerate(('MACHBANK','BancoEstado','Santander','Banco de Chile','Banco Falabella','Tenpo','Itaú','Scotiabank','Bci'))}
 
@@ -181,6 +182,23 @@ def hints(bank,text,structured):
  dates=list(dict.fromkeys(re.findall(r'\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}\b|\b\d{1,2}\s+de\s+(?:'+'|'.join(MONTHS)+r')\s+(?:de\s+)?20\d{2}\b',lower)))[:30]
  return {'benefit_types':benefit_types(t) if bank=='Tenpo' else [],'flags':flags,'date_hints':dates,'terms_excerpts':excerpts,'structured_hints':structured,'percent_hints':list(dict.fromkeys(re.findall(r'\b\d{1,3}\s*%',t)))[:30]}
 
+def chile_detail_links(source,links,limit=100):
+ # Public same-bank detail paths only; strip tracking and fragments, skip plan variants.
+ if not safe('Banco de Chile',source):return []
+ out=[]; seen=set()
+ for raw in links[:2000]:
+  if not isinstance(raw,str) or not raw.strip():continue
+  try:
+   u=urljoin(source,raw);p=urlsplit(u)
+   if not safe('Banco de Chile',u) or not re.fullmatch(r'/personas/beneficios/detalle/[a-zA-Z0-9-]+/?',p.path):continue
+   if any(k.lower() not in TRACK for k,_ in parse_qsl(p.query,keep_blank_values=True)):continue
+   u=urlkey(u)
+  except (ValueError,TypeError):continue
+  if u in seen:continue
+  if len(out)>=max(0,min(limit,100)):break
+  seen.add(u);out.append(u)
+ return out
+
 def audit(seed,existing,fetch,limit=250,reviewed=(),live=()):
  records=[dict(r,origin=r.get('origin','informe672')) for r in seed['records']]+[dict(r,origin='enlace672') for r in seed['discovered_candidates']]
  known_seed={key(r) for r in records if safe(r.get('bank'),r.get('url'))}
@@ -188,7 +206,7 @@ def audit(seed,existing,fetch,limit=250,reviewed=(),live=()):
   if safe(r.get('bank'),r.get('url')) and key(r) not in known_seed:records.append(dict(bank=r['bank'],url=r['url'],origin='pendientes actuales'));known_seed.add(key(r))
  for b,u in ALTERNATIVES+[(r['bank'],r['url']) for r in reviewed]:
   if (b,urlkey(u)) not in known_seed:records.append(dict(bank=b,url=u,origin='fuente adicional'));known_seed.add((b,urlkey(u)))
- counts=collections.Counter(key(r) for r in records if safe(r.get('bank'),r.get('url')));known={key(r) for r in existing if safe(r.get('bank'),r.get('url'))};review_keys={key(r) for r in reviewed}; cache={};out=[]; deadline=time.monotonic()+2100
+ counts=collections.Counter(key(r) for r in records if safe(r.get('bank'),r.get('url')));known={key(r) for r in existing if safe(r.get('bank'),r.get('url'))};review_keys={key(r) for r in reviewed}; cache={};out=[];discovered={}; deadline=time.monotonic()+2100
  # Recover prior failures/untouched sources first; then bank priority; all occurrences preserved.
  for r in sorted(records,key=lambda r:(0 if r.get('status') in ('consulta no completada','pendiente de turno') else 1,PRIORITY.get(r.get('bank'),99))):
   b,u=r.get('bank'),r.get('url'); row={k:r[k] for k in ('bank','url','origin','row','reason','status','error','http') if k in r};row['previous_status']=row.pop('status',None);row['previous_error']=row.pop('error',None);row['previous_http']=row.pop('http',None);row['decision']='REVISIÓN HUMANA; NO PUBLICAR AUTOMÁTICAMENTE'
@@ -197,11 +215,15 @@ def audit(seed,existing,fetch,limit=250,reviewed=(),live=()):
   if k not in cache and len(cache)<limit and time.monotonic()<deadline:
    try:
     final,text,links,structured,meta=fetch(b,u);ev=hints(b,text,structured)
+    if b=='Banco de Chile' and (b,u) in ALTERNATIVES:
+     for link in chile_detail_links(final,links):
+      if ('Banco de Chile',urlkey(link)) not in known_seed and ('Banco de Chile',urlkey(link)) not in known and len(discovered)<100:
+       discovered.setdefault(link,dict(bank=b,url=link,source=u,status='pendiente de revisión',decision='NO PUBLICAR'))
     cache[k]=dict(status='contenido para revisión' if len(text)>=200 else 'contenido insuficiente',final_url=final,sha256=hashlib.sha256(text.encode()).hexdigest(),text_excerpt=text[:1500],meta=meta,**ev)
    except Exception as e:
     msg=str(e)[:200] if isinstance(e,(SourceError,PermissionError)) else type(e).__name__;cache[k]=dict(status='consulta no completada',error=type(e).__name__,detail=msg,http=getattr(e,'code',None))
   row.update(cache.get(k,{'status':'pendiente de turno'}));out.append(row)
- return dict(original_records=len(seed['records']),original_candidates=seed.get('original_candidates',len(seed['discovered_candidates'])),total=len(records),unique_urls=len(counts),consulted=len(cache),approved=0,hash_groups=hash_flags(out),records=out)
+ return dict(original_records=len(seed['records']),original_candidates=seed.get('original_candidates',len(seed['discovered_candidates'])),total=len(records),unique_urls=len(counts),consulted=len(cache),approved=0,discovered_chile69=list(discovered.values()),hash_groups=hash_flags(out),records=out)
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('mode',choices=['merge','audit']);p.add_argument('--output');p.add_argument('--limit',type=int,default=250);a=p.parse_args();reviewed=read(ROOT/'data/precision673_reviewed.json')+read(ROOT/'data/chile69_reviewed.json')

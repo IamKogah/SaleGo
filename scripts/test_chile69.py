@@ -1,6 +1,6 @@
 import datetime as dt
 import unittest
-from precision673 import ROOT, merge, read, validate
+from precision673 import ROOT, merge, read, validate, chile_detail_links
 
 DAY=dt.date(2026,12,14)
 class Chile69Tests(unittest.TestCase):
@@ -8,9 +8,9 @@ class Chile69Tests(unittest.TestCase):
   self.rows=read(ROOT/'data/chile69_reviewed.json')
   self.base=[dict(id='base',name='Original',bank='Bci',url='https://www.bci.cl/old')]
  def test_reviewed_lot(self):
-  self.assertEqual(len(self.rows),48)
-  self.assertEqual(len({r['id'] for r in self.rows}),48)
-  self.assertEqual(len({r['url'] for r in self.rows}),48)
+  self.assertEqual(len(self.rows),55)
+  self.assertEqual(len({r['id'] for r in self.rows}),55)
+  self.assertEqual(len({r['url'] for r in self.rows}),55)
   for row in self.rows:
    validate(row)
    self.assertEqual(row['bank'],'Banco de Chile')
@@ -42,5 +42,13 @@ class Chile69Tests(unittest.TestCase):
   old=read(ROOT/'data/precision673_reviewed.json')
   actual,_=merge(self.base,[],old+self.rows,DAY)
   self.assertEqual(len(actual),1+len(old)+len(self.rows))
+
+ def test_discovery_links_are_safe_bounded_and_unique(self):
+  base='https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto'
+  path='/personas/beneficios/detalle/'
+  links=[path+'uno',path+'uno?utm_source=x',path+'dos#fragment','https://evil.test'+path+'tres','https://sitiospublicos.bancochile.cl/personas/beneficios/otro',path+'cuatro?plan=privado',path+'cinco']
+  result=chile_detail_links(base,links,2)
+  self.assertEqual(result,[base.split('/personas/')[0]+path+'uno',base.split('/personas/')[0]+path+'dos'])
+  self.assertEqual(chile_detail_links('https://evil.test/',links),[])
 
 if __name__=='__main__':unittest.main()
