@@ -32,6 +32,12 @@ class Chile69Tests(unittest.TestCase):
   for patch in [dict(days=[2]),dict(channels=['presencial']),dict(name='Different merchant')]:
    actual,_=merge(self.base,[],[a,dict(b,**patch)],DAY)
    self.assertEqual(actual,self.base+[a])
+ def test_restricted_plan_not_published(self):
+  for field in ('required_plan','banking_plan','plan_required'):
+   for value in ('Plan Océano','',None,False):
+    row=dict(self.rows[0],**{field:value})
+    with self.assertRaisesRegex(ValueError,'plan bancario'):validate(row)
+    with self.assertRaisesRegex(ValueError,'plan bancario'):merge(self.base,[],[row],DAY)
  def test_variable_percent_schema(self):
   row=dict(self.rows[0],discount_kind='variable_percent',discount='Hasta 30%',rate_min_percent=15,rate_max_percent=30,rate_conditions='Synthetic test: rate depends on product')
   for k in ('rate_percent','delivery_app','cap_clp','minimum_clp','usage_limit','coupon'):row.pop(k,None)
