@@ -98,8 +98,8 @@
       "errors": [],
       "planned_details": 18,
       "new_budget": 18,
-      "detail_candidates": 6,
-      "detail_incomplete": 12,
+      "detail_candidates": 7,
+      "detail_incomplete": 11,
       "detail_approved": 0,
       "monitor": {
         "status": "operativo",
@@ -167,8 +167,8 @@
       }
     }
   },
-  "pending": 157,
+  "pending": 156,
   "published": 188,
   "collector_version": "4.4",
-  "retained_pending": 49
+  "retained_pending": 48
 }
