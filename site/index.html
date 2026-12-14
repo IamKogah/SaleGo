@@ -221,9 +221,10 @@ function deliveryEstimate69(o,x,day,current){
  const no=reason=>({reason});
  const valid=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
  const money=s=>typeof s==='string'&&/^\d{1,10}$/.test(s)&&Number.isSafeInteger(Number(s))&&Number(s)<=1e9?Number(s):null;
- if(!o||o.bank!=='Banco de Chile'||o.reviewed69!==true||o.discount_kind!=='additional_percent'||!['Rappi','PedidosYa'].includes(o.delivery_app))return no('Selecciona un beneficio delivery revisado.');
+ if(!o||o.bank!=='Banco de Chile'||o.reviewed69!==true||!((o.discount_kind==='additional_percent'&&['Rappi','PedidosYa'].includes(o.delivery_app))||(o.discount_kind==='delivery_percent'&&o.delivery_app==='Justo')))return no('Selecciona un beneficio delivery revisado.');
  if(!valid(day)||!valid(current)||!valid(o.checked)||!valid(o.start)||!valid(o.end)||day<current||o.checked>current||day<o.start||day>o.end||Date.parse(day)-Date.parse(o.checked)>7*86400000||!Array.isArray(o.dates)||!o.dates.includes(day)||!o.days?.includes(new Date(day).getUTCDay())||o.excluded_dates?.includes(day))return no('Fecha fuera de la ventana verificada.');
- if(!Number.isInteger(o.rate_percent)||o.rate_percent<1||o.rate_percent>100||o.discount!==o.rate_percent+'% adicional'||o.cap_period!=='purchase'||!Number.isSafeInteger(o.cap_clp)||o.cap_clp<=0||!Number.isSafeInteger(o.minimum_clp)||o.minimum_clp<0||o.usage_limit!==1||!['weekly','monthly'].includes(o.usage_period))return no('Condiciones incompletas.');
+ const direct=o.discount_kind==='delivery_percent';
+ if(!Number.isInteger(o.rate_percent)||o.rate_percent<1||o.rate_percent>100||o.discount!==o.rate_percent+(direct?'%':'% adicional')||o.cap_period!=='purchase'||!Number.isSafeInteger(o.cap_clp)||o.cap_clp<=0||!Number.isSafeInteger(o.minimum_clp)||o.minimum_clp<0||(direct?(o.usage_limit!==2||o.usage_period!=='monthly'):(o.usage_limit!==1||!['weekly','monthly'].includes(o.usage_period))))return no('Condiciones incompletas.');
  if(!x||x.confirm!==true)return no('Confirma tarjeta enrolada, cupón vigente, uso disponible, fondo y condiciones en la app.');
  const subtotal=money(x.subtotal),fees=money(x.fees);
  if(subtotal===null||subtotal<=0||fees===null)return no('Ingresa subtotal elegible rebajado y cargos excluidos.');
@@ -233,8 +234,8 @@ function deliveryEstimate69(o,x,day,current){
 }
 // END SMART DELIVERY 69
 function deliveryPanel69(){
- const rows=offers.filter(o=>o.discount_kind==='additional_percent'&&o.reviewed69===true&&o.end>=today());
- return `<section class="panel" style="margin-top:16px" id="delivery69Panel"><div class="overline">SMART DELIVERY · 6.9</div><h2>Descuentos adicionales en delivery</h2><p class="small muted">Simula sobre el subtotal elegible después de rebajas previas. No se guardan datos ni se aplican cupones desde SaleGo. Confirma tarjeta, restricciones y saldo de usos directamente en la app del comercio.</p>${rows.length?`<form id="delivery69Form" class="formgrid"><label>Beneficio<select class="field" id="delivery69Offer">${rows.map(o=>`<option value="${E(o.id)}">${E(o.name)} · ${E(o.discount)}</option>`).join('')}</select></label><p class="note" id="delivery69Terms"></p><label>Fecha de compra<input id="delivery69Day" class="field" type="date" min="${today()}" value="${today()}" required></label><label>Subtotal elegible después de rebajas ($)<input id="delivery69Subtotal" class="field" type="number" min="1" max="1000000000" step="1" required></label><label>Despacho y otros cargos excluidos ($)<input id="delivery69Fees" class="field" type="number" min="0" max="1000000000" step="1" value="0" required></label><label class="check"><input id="delivery69Confirm" type="checkbox"> Confirmé tarjeta enrolada, cupón, uso disponible, cupos, mínimo y subtotal elegible en la app.</label><button type="submit" class="btn primary">Simular delivery</button></form><p id="delivery69Result" class="note" role="status" aria-live="polite">Completa las condiciones.</p>`:'<p class="note">Sin beneficios delivery dentro de la vigencia registrada.</p>'}</section>`;
+ const rows=offers.filter(o=>['additional_percent','delivery_percent'].includes(o.discount_kind)&&o.reviewed69===true&&o.end>=today());
+ return `<section class="panel" style="margin-top:16px" id="delivery69Panel"><div class="overline">SMART DELIVERY · 6.9</div><h2>Descuentos en delivery</h2><p class="small muted">Simula sobre el subtotal elegible después de rebajas previas. No se guardan datos ni se aplican cupones desde SaleGo. Confirma tarjeta, restricciones y saldo de usos directamente en la app del comercio.</p>${rows.length?`<form id="delivery69Form" class="formgrid"><label>Beneficio<select class="field" id="delivery69Offer">${rows.map(o=>`<option value="${E(o.id)}">${E(o.name)} · ${E(o.discount)}</option>`).join('')}</select></label><p class="note" id="delivery69Terms"></p><label>Fecha de compra<input id="delivery69Day" class="field" type="date" min="${today()}" value="${today()}" required></label><label>Subtotal elegible según bases ($)<input id="delivery69Subtotal" class="field" type="number" min="1" max="1000000000" step="1" required></label><label>Despacho y otros cargos excluidos ($)<input id="delivery69Fees" class="field" type="number" min="0" max="1000000000" step="1" value="0" required></label><label class="check"><input id="delivery69Confirm" type="checkbox"> Confirmé tarjeta enrolada, cupón, uso disponible, cupos, mínimo y subtotal elegible en la app.</label><button type="submit" class="btn primary">Simular delivery</button></form><p id="delivery69Result" class="note" role="status" aria-live="polite">Completa las condiciones.</p>`:'<p class="note">Sin beneficios delivery dentro de la vigencia registrada.</p>'}</section>`;
 }
 function deliveryTerms69(){
  const field=$('delivery69Offer');if(!field)return;
@@ -254,7 +255,7 @@ document.addEventListener('submit',e=>{
  e.preventDefault();
  const o=offers.find(o=>o.id===$('delivery69Offer').value);
  const r=deliveryEstimate69(o,{subtotal:$('delivery69Subtotal').value,fees:$('delivery69Fees').value,confirm:$('delivery69Confirm').checked},$('delivery69Day').value,today());
- $('delivery69Result').textContent=r.reason||('Ahorro adicional: '+clp(r.saving)+' · Pago estimado con cargos: '+clp(r.final));
+ $('delivery69Result').textContent=r.reason||('Ahorro estimado: '+clp(r.saving)+' · Pago estimado con cargos: '+clp(r.final));
 });
 // BEGIN SMART PHARMACY 69
 function pharmacyEstimate69(x){
@@ -732,7 +733,10 @@ document.addEventListener('click',e=>{
  const o=offers.find(x=>x.id===b.dataset.sm69Sim);
  if(!o||!o.reviewed69)return;
  const selectedDay=$('sm69Day')?.value||today();
- if(o.discount_kind==='additional_percent'){go('savings');if($('delivery69Offer')){$('delivery69Offer').value=o.id;$('delivery69Day').value=selectedDay;deliveryTerms69();$('delivery69Panel').scrollIntoView({block:'start'});}return;}
+ if(['additional_percent','delivery_percent'].includes(o.discount_kind)){go('savings');if($('delivery69Offer')){$('delivery69Offer').value=o.id;$('delivery69Day').value=selectedDay;deliveryTerms69();$('delivery69Panel').scrollIntoView({block:'start'});}return;}
+ if(o.discount_kind==='variable_percent'){
+  go('savings');$('sd69rate').value='';$('sd69result').textContent='Descuento variable: '+o.rate_conditions+'. Confirma el porcentaje exacto y el tope antes de simular.';return;
+ }
  if(o.discount_kind==='retail_additional_percent'){
   go('savings');$('sd69kind').value='additional';$('sd69rate').value=o.rate_percent;
   $('sd69result').textContent='Simulación de '+o.name+': verifica mínimo, tope, productos, cupón y condiciones en la fuente. No sumes porcentajes.';
