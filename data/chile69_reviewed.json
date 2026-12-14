@@ -521,5 +521,386 @@
     "dates": [
       "2026-12-18"
     ]
+  },
+  {
+    "id": "chile69-lee",
+    "name": "Lee",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lee",
+    "terms": "Solicita el descuento al pagar en tienda o por internet con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-wrangler",
+    "name": "Wrangler",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+    "start": "2026-12-14",
+    "end": "2027-03-31",
+    "checked": "2026-12-14",
+    "days": [
+      1
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wrangler",
+    "terms": "Solicita el descuento al pagar en tienda o por internet con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-columbia",
+    "name": "Columbia",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/columbia",
+    "terms": "Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-under-armour-20",
+    "name": "Under Armour",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/under-armour-20",
+    "terms": "Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-rockford",
+    "name": "Rockford",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rockford",
+    "terms": "Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-hush-puppies-20",
+    "name": "Hush Puppies",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hush-puppies-20",
+    "terms": "Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-merrell",
+    "name": "Merrell",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/merrell",
+    "terms": "Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-bsoul-20",
+    "name": "BSoul",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/bsoul-20",
+    "terms": "Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-azaleia",
+    "name": "Azaleia",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/azaleia",
+    "terms": "Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-cat-20",
+    "name": "CAT",
+    "bank": "Banco de Chile",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cat-20",
+    "terms": "Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "chile69-asics",
+    "name": "ASICS",
+    "bank": "Banco de Chile",
+    "category": "Deportes",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2026-12-31",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      2
+    ],
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/asics",
+    "terms": "Solicita el descuento al pagar en tienda o por internet con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "review_evidence": [
+      "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/asics"
+    ],
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "chile69-haka-honu",
+    "name": "Haka Honu",
+    "bank": "Banco de Chile",
+    "category": "Moda",
+    "discount": "30%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-05-30",
+    "checked": "2026-12-14",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/haka-honu",
+    "terms": "Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-15"
+    ]
+  },
+  {
+    "id": "chile69-lippi",
+    "name": "Lippi",
+    "bank": "Banco de Chile",
+    "category": "Moda",
+    "discount": "30%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-05-30",
+    "checked": "2026-12-14",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lippi",
+    "terms": "Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
+    "review_note": "14-12-2026: listado general indexado (hace dos semanas) confirma porcentaje, días y canal; ficha individual recuperada hoy confirma vigencia, tarjetas, canal y no acumulación. Ventana de siete días; no se presupone tope ilimitado. No se aplican porcentajes de planes Travel.",
+    "dates": [
+      "2026-12-16"
+    ]
   }
 ]
