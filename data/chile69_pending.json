@@ -355,6 +355,97 @@
       "reason": "Ficha indexada hasta 30-09-2026, no publicar.",
       "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wayna-cevicheria-by-kechua-40visa",
       "checked": "2026-12-14"
+    },
+    {
+      "name": "Farmex",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmex-dto",
+      "reason": "Ficha oficial vigente hasta 28-02-2027; confirma tarjetas y canal, pero no porcentaje ni días. Terceros anuncian hasta 15%; no publicar como porcentaje fijo.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmex-dto",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Farmacias Knop",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-knop",
+      "reason": "Ficha vigente hasta 31-08-2027, presencial, no acumulable. Falta porcentaje, días y condiciones precisas por productos en fuente bancaria.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-knop",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Cruz Verde",
+      "url": "https://www.cruzverde.cl/descuentos-banco-chile/",
+      "reason": "Comunicado del comercio del 02 al 31-12-2026: 25% total lunes en productos seleccionados del club, y descuentos variables por categoría. El 25% completa otras rebajas, no es descuento adicional. Revisar bases y modelado antes de publicar.",
+      "source": "https://masfoco.cruzverde.cl/front/com/comunicados/ver/12055",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "MDF",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mdf",
+      "reason": "Ficha indexada indica vigencia hasta 31-08-2027; falta confirmar porcentaje y días actuales.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mdf",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Clínica Agua",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-agua",
+      "reason": "Ficha indexada indica vigencia hasta 31-08-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-agua",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Clínica CRL",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-crl",
+      "reason": "Ficha indexada indica vigencia hasta 28-02-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-crl",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Clínica Dental Cumbre",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-dental-cumbre",
+      "reason": "Ficha indexada indica vigencia hasta 31-07-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-dental-cumbre",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Sunrise Studio",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sunrise-studio",
+      "reason": "Ficha indexada indica vigencia hasta 30-06-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sunrise-studio",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Guess",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/guess",
+      "reason": "Ficha indexada indica vigencia hasta 30-04-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/guess",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Vita Óptica",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/vita-optica",
+      "reason": "Ficha indexada indica vigencia hasta 30-06-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/vita-optica",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "CLICKEPP",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clickepp",
+      "reason": "Ficha indexada indica vigencia hasta 31-03-2027; falta confirmar porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clickepp",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Verde Sazón",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/verde-sazon",
+      "reason": "Ficha indica vigencia hasta 31-12-2026, presencial; falta porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/verde-sazon",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "La Pesca de los Mekis",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-pesca",
+      "reason": "Ficha indica vigencia hasta 31-12-2026, presencial; falta porcentaje y días.",
+      "source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-pesca",
+      "checked": "2026-12-14"
     }
   ]
 }

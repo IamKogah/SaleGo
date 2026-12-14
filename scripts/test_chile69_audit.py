@@ -24,3 +24,16 @@ class ChileAuditTests(unittest.TestCase):
   self.assertTrue(all(x['status']=='no consultado' for x in r['records']))
  def test_zero_budget(self):
   self.assertEqual(run(lambda *args:None,[],[],0)['attempted'],0)
+
+ def test_rotation_excludes_reviewed_and_wraps(self):
+  urls=[BASE+'detalle/'+x for x in ('one','two','three','four')]
+  calls=[]
+  def fetch(bank,u):
+   calls.append(u)
+   return u,'Texto público',[],[],[]
+  pending=[{'url':u} for u in urls]
+  result=run(fetch,pending,[{'url':urls[1]}],8,2)
+  self.assertEqual(result['pending_input'],3)
+  self.assertEqual(result['offset'],2)
+  self.assertEqual(calls[-2:],[urls[3],urls[0]])
+  self.assertEqual(result['approved'],0)

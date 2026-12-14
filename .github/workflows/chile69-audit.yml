@@ -7,6 +7,11 @@ on:
       - 'data/chile69_pending.json'
       - '.github/workflows/chile69-audit.yml'
   workflow_dispatch:
+    inputs:
+      offset:
+        description: 'Posición inicial de la cola de fichas (se ajusta al tamaño de la cola)'
+        type: number
+        default: 0
 permissions:
   contents: read
 jobs:
@@ -23,7 +28,9 @@ jobs:
       - name: Pruebas de seguridad y límites
         run: python -m unittest discover -s scripts -p 'test_chile69_audit.py' -v
       - name: Auditoría de fuentes públicas
-        run: python scripts/chile69_audit.py --limit 12 --output "$RUNNER_TEMP/chile69-audit.json"
+        env:
+          AUDIT_OFFSET: ${{ github.event_name == 'workflow_dispatch' && inputs.offset || '6' }}
+        run: python scripts/chile69_audit.py --limit 24 --offset "$AUDIT_OFFSET" --output "$RUNNER_TEMP/chile69-audit.json"
       - uses: actions/upload-artifact@v4
         with:
           name: chile69-audit

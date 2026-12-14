@@ -25,11 +25,13 @@ def detail(url):
   return links[0] if links else None
  except (ValueError,TypeError):return None
 
-def run(fetch,pending,reviewed,limit=12):
+def run(fetch,pending,reviewed,limit=12,offset=0):
  limit=max(0,min(24,limit))
  known={detail(r.get('url')) for r in reviewed}
  queued={detail(r.get('url')):r.get('name','') for r in pending if detail(r.get('url'))}
- queue=list(queued)
+ queue=[u for u in queued if u not in known]
+ offset=max(0,offset)%len(queue) if queue else 0
+ queue=queue[offset:]+queue[:offset]
  discovered={}
  rows=[]
  for u in LISTINGS[:limit]:
@@ -61,7 +63,7 @@ def run(fetch,pending,reviewed,limit=12):
   except Exception as e:row.update(status='no consultado',error=type(e).__name__,http=getattr(e,'code',None))
   rows.append(row)
  return {'date':day_now().isoformat(),'approved':0,'published':0,
-         'attempted':len(rows),'pending_input':len(queue),
+         'attempted':len(rows),'pending_input':len(queue),'offset':offset,
          'discovered':[{'url':u,'source':v,'decision':'NO PUBLICAR'} for u,v in discovered.items()],
          'records':rows}
 
@@ -69,12 +71,14 @@ def main():
  p=argparse.ArgumentParser()
  p.add_argument('--output',type=Path,required=True)
  p.add_argument('--limit',type=int,default=12)
+ p.add_argument('--offset',type=int,default=0)
  args=p.parse_args()
  pending=json.loads((ROOT/'data/chile69_pending.json').read_text())['candidates']
  reviewed=json.loads((ROOT/'data/chile69_reviewed.json').read_text())
- result=run(Fetcher(),pending,reviewed,args.limit)
+ result=run(Fetcher(),pending,reviewed,args.limit,args.offset)
  args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print(json.dumps({k:v for k,v in result.items() if k not in ('records','discovered')},ensure_ascii=False))
  print('Enlaces nuevos:',len(result['discovered']))
+ for item in result['discovered']:print('Candidato público:',item['url'])
  print('Consultas con contenido:',sum(r['status'] in ('ok','requiere revisión') for r in result['records']))
 if __name__=='__main__':main()
