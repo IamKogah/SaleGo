@@ -78,6 +78,9 @@ class SmartFetcher:
                     try:
                         # Same rate limit as HTTP. Never follow redirects or retry forbidden responses.
                         delay=max(2,robots.crawl_delay(self.core.UA) or 0)
+                        rr=robots.request_rate(self.core.UA)
+                        if rr and rr.requests:delay=max(delay,rr.seconds/rr.requests)
+                        if delay>30:flags['denied']=True;route.abort();return
                         time.sleep(max(0,delay-(time.monotonic()-self.core.last.get(host,0))));self.core.last[host]=time.monotonic()
                         res=transport(route) if transport else route.fetch(max_redirects=0,timeout=8000)
                         if transport is not None and res is None:return # fixture already fulfilled locally

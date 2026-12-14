@@ -10,6 +10,8 @@ from pathlib import Path
 
 from precision673 import ROOT, Fetcher, chile_detail_links, hints, read, write, validate, day_now, urlkey
 
+from smart_dynamic69 import DynamicFetcher
+
 BANK='Banco de Chile'
 MAX_AGE=7
 MAX_LIMIT=24
@@ -107,7 +109,8 @@ def run(reviewed,today,fetch,limit=MAX_LIMIT,offset=None,max_seconds=660):
     statuses=dict(collections.Counter(r['status'] for r in rows))
     return {'date':today.isoformat(),'total':len(rows),'eligible':len(eligible),'planned':len(planned),
             'attempted':sum(r['status']!='sin consultar' for r in rows),'offset':shift,
-            'priorities':priorities,'statuses':statuses,'renewed':0,'published':0,'records':rows}
+            'priorities':priorities,'statuses':statuses,'renewed':0,'published':0,'records':rows,
+            'dynamic':fetch.diagnostics() if hasattr(fetch,'diagnostics') else {}}
 
 def summary(report):
     lines=['## Smart Refresh 6.9 — '+report['date'],'',
@@ -117,6 +120,9 @@ def summary(report):
     lines.extend('- '+k+': '+str(v) for k,v in sorted(report['priorities'].items()))
     lines.extend(['','### Evidencia',''])
     lines.extend('- '+k+': '+str(v) for k,v in sorted(report['statuses'].items()))
+    if report.get('dynamic'):
+        lines.extend(['','### Recolector dinámico',''])
+        lines.extend('- '+k+': '+str(v) for k,v in sorted(report['dynamic'].items()))
     lines.extend(['','### Próximas acciones','',
         'Revisar manualmente porcentaje, días, canal, tarjetas, vigencia, límites y restricciones contra las fuentes originales. Una respuesta HTTP o la presencia del porcentaje no demuestra elegibilidad. No modificar checked ni dates sin aprobación.'])
     return '\n'.join(lines)+'\n'
@@ -127,7 +133,7 @@ def main():
     p.add_argument('--limit',type=int,default=MAX_LIMIT)
     p.add_argument('--offset',type=int,default=None)
     a=p.parse_args()
-    report=run(read(ROOT/'data/chile69_reviewed.json'),day_now(),Fetcher(),a.limit,a.offset)
+    report=run(read(ROOT/'data/chile69_reviewed.json'),day_now(),DynamicFetcher(),a.limit,a.offset)
     write(a.output,report)
     md=summary(report)
     print(md)

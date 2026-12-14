@@ -4,11 +4,16 @@ on:
     paths:
       - 'scripts/smart_refresh69.py'
       - 'scripts/test_smart_refresh69.py'
+      - 'scripts/smart_dynamic69.py'
+      - 'scripts/test_smart_dynamic69.py'
+      - 'scripts/smart.py'
       - '.github/workflows/smart-refresh69.yml'
   push:
     branches: [main]
     paths:
       - 'scripts/smart_refresh69.py'
+      - 'scripts/smart_dynamic69.py'
+      - 'scripts/smart.py'
       - '.github/workflows/smart-refresh69.yml'
   schedule:
     - cron: '25 12 * * *'
@@ -35,10 +40,19 @@ jobs:
         with:
           python-version: '3.12'
       - name: Pruebas de Smart Refresh
-        run: python -m unittest discover -s scripts -p test_smart_refresh69.py -v
+        run: |
+          python -m unittest discover -s scripts -p test_smart_refresh69.py -v
+          python -m unittest discover -s scripts -p test_smart_dynamic69.py -v
+          python -m unittest discover -s scripts -p test_smart.py -v
+      - name: Instalar navegador para fuentes autorizadas
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.SALEGO_BROWSER_AUTHORIZATION != ''
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
       - name: Evidencia de renovación sin publicar
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
+          SALEGO_BROWSER_AUTHORIZATION: ${{ vars.SALEGO_BROWSER_AUTHORIZATION }}
           REFRESH_OFFSET: ${{ inputs.offset }}
         run: |
           set -eu
