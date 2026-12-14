@@ -6363,5 +6363,34 @@
       "2026-12-20",
       "2026-12-21"
     ]
+  },
+  {
+    "id": "chile69-tomalis-food",
+    "name": "Tomali’s Food",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas Banco de Chile o Banco Edwards",
+    "start": "2026-12-14",
+    "end": "2027-11-20",
+    "checked": "2026-12-14",
+    "days": [
+      1,
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tomali-s-food",
+    "terms": "Solicita el descuento al pagar presencialmente con tarjeta del Chile o Edwards. No acumulable. Tope y mínimo no informados; confirma antes de pagar.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+    "review_note": "14-12-2026: listado oficial confirma 20% lunes y martes; ficha individual consultada hoy confirma vigencia, tarjetas y canal. Tope no informado.",
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-21"
+    ]
   }
 ]
