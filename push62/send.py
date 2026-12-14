@@ -236,13 +236,15 @@ def main():
     if mode=='send' and os.environ.get('PUSH_ENABLED')!='true':print('Envío general desactivado.');return
     target=os.environ.get('TEST_UID') if mode in ('test','inspect') else None
     if mode in ('test','inspect') and not target:raise ValueError('Configura UID de prueba')
+    if mode!='inspect':
+        private=os.environ['VAPID_PRIVATE'];subject=os.environ['VAPID_SUBJECT'];cfg=json.loads((ROOT/'site/push-config.json').read_text());check_keys(private,cfg['publicKey'])
+        if not re.fullmatch(r'mailto:[^\s@]+@[^\s@]+\.[^\s@]+',subject):raise ValueError('Contacto VAPID inválido')
     web=json.loads((ROOT/'site/firebase-config.json').read_text());
     if web['projectId']!=PROJECT:raise ValueError('Proyecto incorrecto')
     f=Fire(web['apiKey'],os.environ['SENDER_EMAIL'],os.environ['SENDER_PASSWORD'],os.environ['SENDER_UID']);devices=f.devices(target)
     if mode=='inspect':
+        if any(d.get('uid')!=target for _,d in devices):raise SafeDiagnostic('Consulta de prueba fuera del alcance autorizado')
         print('Diagnóstico agregado de solo lectura: '+json.dumps(inspect_state68(f,devices,iso),sort_keys=True));return
-    private=os.environ['VAPID_PRIVATE'];subject=os.environ['VAPID_SUBJECT'];cfg=json.loads((ROOT/'site/push-config.json').read_text());check_keys(private,cfg['publicKey'])
-    if not re.fullmatch(r'mailto:[^\s@]+@[^\s@]+\.[^\s@]+',subject):raise ValueError('Contacto VAPID inválido')
     # Never change the catalog baseline for a test run.
     if mode=='send':
         prev,version=f.get('catalog');seen=first_seen(catalog,prev,day);f.put('catalog',seen,version)
