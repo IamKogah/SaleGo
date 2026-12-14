@@ -372,7 +372,7 @@ document.addEventListener('click',async e=>{let b=e.target.closest('[data-cloud6
 // Economy 6.8: throttle idle remote checks, not local edits or explicit sync.
 const CLOUD_IDLE_CHECK68=300000,CLOUD_FOCUS_CHECK68=60000;
 function idleCheck68(delay,minAge){const c=cloud61;if(!c.uid||!c.enabled||c.busy||c.conflicts||c.timer!==null||navigator.onLine===false||!current61(c.uid,c.generation)||document.visibilityState!=='visible'||Date.now()-c.lastTry<minAge)return;schedule61(delay)}
-window.addEventListener('online',()=>schedule61(150));window.addEventListener('offline',()=>{if(cloud61.enabled){cloud61.message='Sin conexión; cambios pendientes en este navegador.';drawCloud61()}});window.addEventListener('focus',()=>idleCheck68(150,CLOUD_FOCUS_CHECK68));document.addEventListener('visibilitychange',()=>idleCheck68(150,CLOUD_FOCUS_CHECK68));setInterval(()=>idleCheck68(0,CLOUD_IDLE_CHECK68),CLOUD_IDLE_CHECK68);
+window.addEventListener('online',()=>schedule61(150));window.addEventListener('offline',()=>{if(cloud61.enabled){cloud61.message='Sin conexión; cambios pendientes en este navegador.';drawCloud61()}});window.addEventListener('focus',()=>idleCheck68(150,CLOUD_FOCUS_CHECK68));document.addEventListener('visibilitychange',()=>idleCheck68(150,CLOUD_FOCUS_CHECK68));setInterval(()=>idleCheck68(0,CLOUD_IDLE_CHECK68),30000);
 
 window.addEventListener('storage',e=>{const uid=cloud61.uid;if(!uid)return;if(e.key===metaKey61(uid)){try{cloud61.enabled=readMeta61(uid).enabled;if(!cloud61.enabled){clearTimeout(cloud61.timer);cloud61.timer=null;cloud61.conflicts=null;}drawCloud61()}catch{}}else if(syncKeys61.some(k=>e.key===accountKey60(k,uid))){refreshLocal61();schedule61()}});
 
