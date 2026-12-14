@@ -1,0 +1,57 @@
+name: SaleGo 6.9 - Smart Refresh
+on:
+  pull_request:
+    paths:
+      - 'scripts/smart_refresh69.py'
+      - 'scripts/test_smart_refresh69.py'
+      - '.github/workflows/smart-refresh69.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/smart_refresh69.py'
+      - '.github/workflows/smart-refresh69.yml'
+  schedule:
+    - cron: '25 12 * * *'
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: 'Inicio manual de bloque; vacío = rotación diaria'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: smart-refresh69-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas de Smart Refresh
+        run: python -m unittest discover -s scripts -p test_smart_refresh69.py -v
+      - name: Evidencia de renovación sin publicar
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          REFRESH_OFFSET: ${{ inputs.offset }}
+        run: |
+          set -eu
+          args=()
+          if [[ -n "$REFRESH_OFFSET" ]]; then
+            [[ "$REFRESH_OFFSET" =~ ^[0-9]{1,6}$ ]] || exit 2
+            args+=(--offset "$REFRESH_OFFSET")
+          fi
+          python scripts/smart_refresh69.py --output "$RUNNER_TEMP/smart-refresh69.json" --limit 24 "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: smart-refresh69
+          path: ${{ runner.temp }}/smart-refresh69.json
+          retention-days: 14
+          if-no-files-found: warn
