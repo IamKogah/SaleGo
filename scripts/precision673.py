@@ -55,6 +55,10 @@ def validate(o):
  if s>e:raise ValueError('vigencia invertida')
  return s,e,c
 
+def restricted_campaign_variant(a,b):
+ # Structural comparison only; publication remains blocked by validate().
+ return (a.get('bank')==b.get('bank')=='Banco de Chile' and a.get('reviewed69') is True and b.get('reviewed69') is True and a.get('required_plan')==b.get('required_plan')=='oceano' and isinstance(a.get('campaign_id'),str) and bool(re.fullmatch(r'[a-z0-9-]{3,80}',a['campaign_id'])) and a['campaign_id']==b.get('campaign_id') and key(a)==key(b) and merchant(a)!=merchant(b) and a.get('id')!=b.get('id'))
+
 def disjoint_channel_variant(a,b):
  return (a.get('bank')==b.get('bank')=='Banco de Chile' and a.get('reviewed69') is True and b.get('reviewed69') is True and merchant(a)==merchant(b) and not set(a['channels']) & set(b['channels']) and not set(a['days']) & set(b['days']))
 
