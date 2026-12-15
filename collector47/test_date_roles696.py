@@ -14,5 +14,15 @@ class DateRolesTests(unittest.TestCase):
         self.assertEqual(extract_roles(text)[0]['context'],text)
         self.assertEqual(extract_roles('Sin fecha'),[])
 
+    def test_bank_source_adapted_cases(self):
+        # Bci: https://www.bci.cl/personas/paga-con-qr
+        rows = extract_roles('Compras hasta 31 de diciembre de 2026; Cashback desde 11 de enero de 2027')
+        self.assertEqual([r['role_hint'] for r in rows], ['purchase','cashback'])
+        # Scotia: https://www.scotiabankchile.cl/planes-cuenta-corriente
+        rows = extract_roles('Compras entre 01 de diciembre 2026 y 15 de enero de 2027 con plan contratado durante diciembre')
+        self.assertEqual([r['literal'] for r in rows], ['01 de diciembre 2026','15 de enero de 2027'])
+        self.assertTrue(all(r['role_hint'] is None for r in rows))
+        self.assertTrue(all(r['status']=='review_required' for r in rows))
+
 if __name__ == '__main__':
     unittest.main()
