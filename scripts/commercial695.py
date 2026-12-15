@@ -3,6 +3,9 @@ import argparse
 import json
 import re
 from collections import Counter
+from urllib.parse import urlsplit
+from integrity68 import norm
+from precision673 import HOSTS
 
 from cross693 import audit
 from integrity68 import FILES, date, inspect, read, urlkey
@@ -13,8 +16,23 @@ HOLDS = ROOT/'data/quarantine695.json'
 RESEARCH = ROOT/'docs/control-center/RESEARCH.json'
 
 
+# Additional issuer domains for evidence only. Never expand catalog permissions.
+ISSUERS = {
+    'Banco de Chile': {'sitiospublicos.bancoedwards.cl'},
+    'MACHBANK': {'bases.somosmach.com'},
+    'Cencosud Scotiabank': {'www.tarjetacencosud.cl'},
+    'Scotiabank': {'appservtrx.scotiabank.cl'},
+}
+
+
+def bank_source(row):
+    hosts = HOSTS.get(row['bank'], set()) | ISSUERS.get(row['bank'], set())
+    return next((s for s in row['sources'] if urlsplit(urlkey(s['url'])).hostname in hosts), None)
+
+
 def research_summary(data, today):
     counts = Counter()
+    seen = set()
     for r in data['records']:
         if not set(data['record_fields']) <= r.keys() or r['status'] not in data['allowed_status']:
             raise ValueError('Registro de investigación inválido')
@@ -24,6 +42,15 @@ def research_summary(data, today):
             raise ValueError('Falta evidencia fechada')
         if r['start'] and r['end'] and date(r['start']) > date(r['end']):
             raise ValueError('Vigencia invertida')
+        issuer = bank_source(r)
+        if r['status'] == 'verified' and not issuer:
+            raise ValueError('Falta evidencia bancaria')
+        key = (norm(r['bank']), norm(r['merchant']), r['start'], r['end'],
+               tuple(sorted(r['days'] or [])), tuple(sorted(r['channels'] or [])),
+               norm(r['cards'] or ''), norm(r['required_plan'] or ''))
+        if key in seen:
+            raise ValueError('Campaña y variante duplicadas')
+        seen.add(key)
         for source in r['sources']:
             urlkey(source['url'])
             if date(source['checked']) > today or not source['evidence'].strip():

@@ -56,11 +56,16 @@ class CommercialTests(unittest.TestCase):
         # Staging puede estar vacío. Usar datos locales sin importar investigación.
         row = self.temu[0]
         record = dict.fromkeys(data['record_fields'])
-        record.update(status='verified', checked=DAY.isoformat(), conflicts=[],
+        record.update(bank='Tenpo', merchant='Temu', status='verified', checked=DAY.isoformat(), conflicts=[],
                       discount=row['discount'], end=row['end'],
                       sources=[dict(url=URL, checked=DAY.isoformat(), evidence=row['terms'])])
         sample = dict(data, records=[record])
         self.assertEqual(sum(research_summary(sample,DAY).values()),1)
+        with self.assertRaisesRegex(ValueError, 'duplicadas'):
+            research_summary(dict(data, records=[record, dict(record)]), DAY)
+        merchant = dict(record['sources'][0], url='https://www.temu.com/')
+        with self.assertRaisesRegex(ValueError, 'bancaria'):
+            research_summary(dict(data, records=[dict(record, sources=[merchant])]), DAY)
         sample['records'][0]['conflicts']=['Días incompatibles']
         with self.assertRaises(ValueError):
             research_summary(sample,DAY)
