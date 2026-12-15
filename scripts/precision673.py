@@ -24,6 +24,8 @@ def validate(o):
  if not all(isinstance(o.get(k),str) and o[k].strip() for k in ('id','name','category','card','discount','terms','review_note')):raise ValueError('ficha incompleta')
  if not (o['id'].startswith(('itau673-','itau672-','estado672-','mach671-','chile69-'))):raise ValueError('ID fuera del suplemento')
  if o['id'].startswith('chile69-') and (o.get('bank')!='Banco de Chile' or o.get('reviewed69') is not True or not safe('Banco de Chile',o.get('review_source'))):raise ValueError('revisión Banco de Chile inválida')
+ # Restricted banking plans remain unpublished until client eligibility is implemented.
+ if any(k in o for k in ('required_plan','banking_plan','plan_required')):raise ValueError('plan bancario requiere validación de elegibilidad antes de publicar')
  if o.get('discount_kind')=='additional_percent':
   rate=o.get('rate_percent')
   if not o['id'].startswith('chile69-') or o.get('delivery_app') not in ('Rappi','PedidosYa') or type(rate) is not int or not 1<=rate<=100 or o['discount']!=f'{rate}% adicional':raise ValueError('descuento adicional inválido')
@@ -52,6 +54,20 @@ def validate(o):
  s,e,c=(dt.date.fromisoformat(o[k]) for k in ('start','end','checked'))
  if s>e:raise ValueError('vigencia invertida')
  return s,e,c
+
+def validate_restricted_campaign(o):
+ # Staging schema only: never bypass the publication guard in validate().
+ if o.get('bank')!='Banco de Chile' or o.get('reviewed69') is not True or o.get('required_plan')!='oceano':raise ValueError('plan bancario inválido')
+ if not isinstance(o.get('campaign_id'),str) or not re.fullmatch(r'[a-z0-9-]{3,80}',o['campaign_id']):raise ValueError('campaña inválida')
+ if o.get('code_required') is not True or o.get('cap_period')!='code' or type(o.get('cap_clp')) is not int or o['cap_clp']<=0:raise ValueError('código o tope inválido')
+ if o.get('stackable') is not False or o.get('channels')!=['presencial']:raise ValueError('condiciones de campaña inválidas')
+ if 'usage_limit' in o or 'coupon' in o:raise ValueError('no asumir cupos ni almacenar códigos')
+ if not safe(o.get('bank'),o.get('url')):raise ValueError('fuente inválida')
+ return True
+
+def restricted_campaign_variant(a,b):
+ # Structural comparison only; publication remains blocked by validate().
+ return (a.get('bank')==b.get('bank')=='Banco de Chile' and a.get('reviewed69') is True and b.get('reviewed69') is True and a.get('required_plan')==b.get('required_plan')=='oceano' and isinstance(a.get('campaign_id'),str) and bool(re.fullmatch(r'[a-z0-9-]{3,80}',a['campaign_id'])) and a['campaign_id']==b.get('campaign_id') and key(a)==key(b) and merchant(a)!=merchant(b) and a.get('id')!=b.get('id'))
 
 def disjoint_channel_variant(a,b):
  return (a.get('bank')==b.get('bank')=='Banco de Chile' and a.get('reviewed69') is True and b.get('reviewed69') is True and merchant(a)==merchant(b) and not set(a['channels']) & set(b['channels']) and not set(a['days']) & set(b['days']))

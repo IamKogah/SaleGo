@@ -7,6 +7,7 @@ on:
       - 'scripts/test_chile69.py'
       - '.github/workflows/chile69-validation.yml'
       - 'site/index.html'
+      - 'push62/**'
       - 'security68/smart-discounts69.test.cjs'
       - 'security68/smart-cards69.test.cjs'
       - 'security68/smart-match69.test.cjs'
@@ -35,6 +36,10 @@ jobs:
         run: node --test security68/smart-discounts69.test.cjs security68/smart-cards69.test.cjs security68/smart-match69.test.cjs security68/smart-delivery69.test.cjs security68/smart-pharmacy69.test.cjs security68/smart-market69.test.cjs security68/economy.test.cjs security68/pwa-reliability.test.cjs security68/personal-recovery.test.cjs
       - name: Pruebas de recolector y regresión
         run: python -m unittest discover -s scripts -v
+      - name: Pruebas Smart Push sin envío real
+        run: |
+          python -m pip install requests
+          python -m unittest discover -s push62 -p 'test_personal63.py' -v
       - name: Fusión temporal y control de integridad
         run: |
           set -eu

@@ -67,6 +67,8 @@ def load_catalog(today,root=ROOT):
     if len(rows)>5000:raise ValueError('límite piloto de catálogo')
     return rows
 def eligible(o,d):
+    # Plan preference is local-only; never send restricted offers through Smart Push.
+    if any(k in o for k in ('required_plan','banking_plan','plan_required')):return False
     p=d['prefs'];bank=o['bank']; selected=[norm(x.split('|',1)[1]) for x in d['cards'] if x.startswith(bank+'|')]
     if p['only'] and bank not in d['banks']:return False
     if p['only'] and selected:
