@@ -57,6 +57,11 @@ def extract(bank,u,page,day):
     for m in re.finditer(r'(?:tope(?:\s+de\s+descuento)?|descuento\s+maximo|monto\s+maximo\s+de\s+descuento)\s*(?:es\s+)?(?:de\s+)?(?:hasta\s+)?[:]?\s*'+money,folded):
         v=int(m[1].replace('.','')); c=folded[max(0,m.start()-35):m.end()+80]
         if v and not any(x['clp']==v for x in ev['caps']):ev['caps'].append({'clp':v,'context':c})
+    # Monthly cap with intervening card conditions: preserve evidence, not a universal cap.
+    for m in re.finditer(r'\bmaximo descuento mensual\b[^;.!?\$]{0,220}'+money,folded):
+        v=int(m[1].replace('.',''))
+        if v and not any(x['clp']==v for x in ev['caps']):
+            ev['caps'].append({'clp':v,'context':m[0],'period_hint':'monthly'})
     ev['card_context']=[m[0] for m in re.finditer(r'[^.!?;]{0,70}\b(?:tarjetas? de (?:credito|debito|prepago)|tarjetas? itau|cmr|visa|mastercard)\b[^.!?;]{0,100}',folded)][:12]
     ev['percentages']=sorted({int(x) for x in re.findall(r'(?<!\d)(\d{1,3})\s*%',folded) if 0<int(x)<=100})
     ev['date_ranges']=sorted(multi.date_ranges(text));ev['specific_dates']=multi.explicit_dates(text)
@@ -69,6 +74,8 @@ def extract(bank,u,page,day):
         headings=scoped.headings
         def content(self):return text
     record,reason=multi.extract(bank,u,View(),day)
+    if re.search(r'\b(?:pagina no encontrada|la pagina que buscas no esta disponible)\b',folded):
+        record=None;reason='Página no disponible (respuesta HTML)'
     # Unresolved template variables must not be treated as real conditions.
     if re.search(r'\$\{[^}]+\}|\{\{[^}]+\}\}',text):record=None;reason='Plantilla dinámica sin resolver'
     fingerprint=hashlib.sha256(text.encode()).hexdigest()
