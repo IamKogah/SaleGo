@@ -29,7 +29,8 @@ jobs:
       - run: python -m unittest discover -s collector47 -p test_date_roles696.py
       - run: python -m unittest discover -s collector47 -p test_deep.py
   live-pilot:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/campaign-lifecycle-design' && github.event.head_commit.message == 'pilot: run date evidence live audit once'
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/campaign-lifecycle-design' && github.event.head_commit.message == 'pilot: run date evidence live audit once'
     needs: unit
     runs-on: ubuntu-latest
     timeout-minutes: 8
