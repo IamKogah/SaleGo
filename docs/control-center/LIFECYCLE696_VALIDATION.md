@@ -15,3 +15,10 @@
 - Review branch against current main and rerun CI before any merge.
 
 No production deployment, Firebase change, real push send or automatic commercial approval. Additional budget $0. Release not yet authorized.
+
+## Follow-up validation
+- Commit `f9bc2b29af6a8ab12a447cefa15b9b4f007b81c8`: Lifecycle run 49521741597 and general run 49521741455 succeeded.
+- Map, comparator and assistant now exclude the documented dispute; visible app checks Santiago date every 30 seconds and on resume.
+- Synthetic purchase-window tests confirm later redemption, travel and cashback dates do not extend start/end.
+- Collector `deep.py` extracts date_ranges and specific_dates without reliably assigning commercial roles. Do not infer purchase windows from these outputs. Real-source role extraction remains a separate review gate; retain ambiguous candidates in staging.
+- Real iPhone validation remains pending. No release or production changes.
