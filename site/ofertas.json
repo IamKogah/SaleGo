@@ -6942,5 +6942,818 @@
     "clp_per_litre": 100,
     "usage_limit": 1,
     "usage_period": "saturday"
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      1
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-185",
+    "name": "Chicken Factory",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en pedidos.chickenfactory.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      2
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-186",
+    "name": "Noah Sushi",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en noahsushi.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      3
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-187",
+    "name": "Sushi Ryge",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en ryge.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      4
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-188",
+    "name": "Street Wrap",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en streetwrap.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      5
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-189",
+    "name": "Local Burger",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en localburger.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-190",
+    "name": "Pizzería Capri",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en pizzeriacapri.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      0
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-191",
+    "name": "Vegan Brothers",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en veganbrother.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      1
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-192",
+    "name": "Hojaldes",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en hojaldes.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      2
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-193",
+    "name": "Dulcería Frutillar",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en dulceriafrutillar.cl, delivery o retiro; no equivale a pagar en local. Aplica solo a productos de su marca. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      3
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-194",
+    "name": "Castaño",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en pedidos.castano.cl, delivery o retiro; no equivale a pagar en local. Aplica solo a productos de su marca. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      4
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-195",
+    "name": "Cory",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en cory.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      5
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-196",
+    "name": "El Taller",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en eltallerchile.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-197",
+    "name": "Dulces Issa",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en delivery.dulcesissa.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40%",
+    "days": [
+      0
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-198",
+    "name": "Dulce Barquillo",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Scotiabank Chile; excluye Empresas, Corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, BEX, Universal y Cencosud Scotiabank.",
+    "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "legal_url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+    "coupon_scope": "titular mensual",
+    "terms": "Usar el mecanismo de cupón de tarjeta en el sitio del comercio, sin recopilar ni almacenar dígitos ni códigos personales. Tope $20.000 por tienda y cliente titular; un uso de cupón mensual por cliente titular según bases. Comprar en dulcebarquillo.cl, delivery o retiro; no equivale a pagar en local. Aplica a la carta online según bases. Sin acumulación, fin anticipado si se agota el fondo de $2.000.000 por tienda. Límite por tienda y titular; mantener cupón mensual sin asumir uno autónomo por comercio."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "30%",
+    "days": [
+      1
+    ],
+    "end": "2026-12-28",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 24000,
+    "minimum_clp": null,
+    "id": "multi696-199",
+    "name": "Farmacias del Dr. Simi — lunes BancoEstado",
+    "category": "Farmacias",
+    "card": "Crédito o débito BancoEstado, o Rutpay.",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-del-dr--simi---bancoestado--bieeeneficios-que-te-viene.html",
+    "start": "2026-12-14",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Pedir el descuento al pagar. Tope $24.000 por transacción; se calcula sobre hasta $80.000 de la compra con IVA. Descuento directo. Solo compras presenciales de personas naturales en sucursales y franquicias los lunes 14, 21 y 28/12, o hasta 600.000 transacciones. $80.000 no es mínimo: el descuento se limita al primer tramo. No web ni acumulación. Sin renovación de enero confirmada."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "40% en medicamentos y vitaminas seleccionados",
+    "days": [
+      3
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 25000,
+    "minimum_clp": null,
+    "id": "multi696-200",
+    "name": "Cruz Verde — miércoles Rutpay BancoEstado",
+    "category": "Farmacias",
+    "card": "Pago exclusivamente por Rutpay; no habilitar tarjeta directa.",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-cruz-verde-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Club Cruz Verde; personas naturales consumidoras finales. Identificarse en caja y pagar por Rutpay sin recopilar RUT ni datos de tarjeta. Tope $25.000 por transacción. Descuento directo. Miércoles 2, 9, 16, 23 y 30/12, hasta agotar fondo. Excluye Isla de Pascua y Cerro Sombrero. Productos elegibles definidos por farmacia, no acumula; aplica normativa de dispensación. Las bases especifican Rutpay frente a la mención más amplia del resumen."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "20% en la boleta elegible",
+    "days": [
+      2
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 20000,
+    "minimum_clp": null,
+    "id": "multi696-201",
+    "name": "Farmacias Knop — martes Rutpay BancoEstado",
+    "category": "Farmacias",
+    "card": "Pago exclusivamente por Rutpay en el alcance verificado.",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-knop-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Club de Beneficios Farmacias Knop (o registro al comprar). Identificarse en caja y pagar con Rutpay; no registrar RUT. Tope $20.000 por transacción. Descuento directo. Solo martes de diciembre en locales adheridos o hasta agotar fondo. Excluye recetarios magistrales de fitocanabinoides y Epiless. No acumulable. La mención publicitaria a tarjetas no cambia el legal Rutpay."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "30% en productos seleccionados",
+    "days": [
+      4,
+      5
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 25000,
+    "minimum_clp": null,
+    "id": "multi696-202",
+    "name": "Farmacias Ahumada — 30% con tarjetas BancoEstado",
+    "category": "Farmacias",
+    "card": "Tarjetas de débito o crédito BancoEstado; variante separada de Rutpay.",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-ahumada---bancoestado--bieeeneficios-que-te-vienen-bie.html",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "dates": [
+      "2026-12-04",
+      "2026-12-11",
+      "2026-12-18",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-31"
+    ],
+    "terms": "Informar y pagar con tarjeta bancaria en caja. Tope $25.000 por transacción. Descuento directo; solo 04, 11, 18, 24, 25 y 31/12, o agotar 1.000 unidades por producto. Jueves solo el 24 y 31. Medicamentos, vitaminas, dermocosmética y mundo bebé seleccionados; no web ni acumulación. No habilitar todos los jueves ni equiparar ambos métodos de pago."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "40% en categorías que varían por fecha",
+    "days": [
+      3,
+      4,
+      5
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 25000,
+    "minimum_clp": null,
+    "id": "multi696-203",
+    "name": "Farmacias Ahumada — 40% con Rutpay BancoEstado",
+    "category": "Farmacias",
+    "card": "Rutpay; no tarjeta directa en esta variante.",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-ahumada---bancoestado--bieeeneficios-que-te-vienen-bie.html",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "dates": [
+      "2026-12-02",
+      "2026-12-04",
+      "2026-12-09",
+      "2026-12-11",
+      "2026-12-16",
+      "2026-12-18",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-30",
+      "2026-12-31"
+    ],
+    "terms": "Pagar presencialmente con Rutpay. Tope $25.000 por cliente y día de campaña. Descuento directo con regla por fecha/producto. 02, 09, 16, 23 y 30/12: solo dermocosmética seleccionada. 04, 11, 18, 24, 25 y 31/12: medicamentos y vitaminas, dermocosmética y mundo bebé según legal. Hasta 1.000 unidades por producto; no acumulable. No presentar calendario semanal genérico ni usar el tope de la variante 30% con tarjeta."
+  },
+  {
+    "bank": "Santander",
+    "discount": "40%",
+    "days": [
+      2
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "id": "multi696-204",
+    "name": "Dominó — Club Dominó app",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Santander.",
+    "url": "https://banco.santander.cl/beneficios/promociones/domino-2",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-22"
+    ],
+    "terms": "Usar el flujo de la promoción correspondiente; SaleGo no guarda datos de tarjeta. Sin tope según ficha. Descuento directo de diciembre; separar día y canal. Martes en Club Dominó app; código según mecanismo de tarjeta del emisor, sin registrar dígitos. Excluye aeropuerto. Sin tope según ficha. No acumulable."
+  },
+  {
+    "bank": "Santander",
+    "discount": "20%",
+    "days": [
+      2
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "id": "multi696-205",
+    "name": "Dominó — en local",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Santander.",
+    "url": "https://banco.santander.cl/beneficios/promociones/domino-2",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-22"
+    ],
+    "terms": "Usar el flujo de la promoción correspondiente; SaleGo no guarda datos de tarjeta. Sin tope según ficha. Descuento directo de diciembre; separar día y canal. Pedir al pagar el martes en tiendas participantes. Excluye aeropuerto. No acumulable. Sin tope según ficha."
+  },
+  {
+    "bank": "Santander",
+    "discount": "40%",
+    "days": [
+      1
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "id": "multi696-206",
+    "name": "Work/Café — lunes en locales",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Santander.",
+    "url": "https://banco.santander.cl/beneficios?slug=work-cafe-5",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-21"
+    ],
+    "terms": "Usar el flujo de la promoción correspondiente; SaleGo no guarda datos de tarjeta. Sin tope según ficha. Descuento directo de diciembre; separar día y canal. Pedir al pagar en Work/Café. Sin tope según ficha. Lunes 09:00–14:00 o 15:30–17:00 según horario publicado. No atribuir este 40% al canal web solo por la mención general de ambos canales."
+  },
+  {
+    "bank": "Santander",
+    "discount": "30%",
+    "days": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "id": "multi696-207",
+    "name": "Work/Café — martes a viernes",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Santander.",
+    "url": "https://banco.santander.cl/beneficios?slug=work-cafe-5",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-22"
+    ],
+    "terms": "Usar el flujo de la promoción correspondiente; SaleGo no guarda datos de tarjeta. Sin tope según ficha. Descuento directo de diciembre; separar día y canal. En locales participantes y workcafe.cl según ficha. Sin tope según ficha. Horario presencial de martes a jueves 09:00–14:00 y 15:30–17:00; viernes 09:00–14:00."
+  },
+  {
+    "bank": "Santander",
+    "discount": "40%",
+    "days": [
+      0
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "minimum_clp": null,
+    "id": "multi696-208",
+    "name": "Pizzería Popular",
+    "category": "Gastronomía",
+    "card": "Crédito Santander.",
+    "url": "https://banco.santander.cl/beneficios/promociones/pizzeria-popular",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-20"
+    ],
+    "terms": "Pedir o activar según canal en la ficha del banco. Tope $40.000 con período no informado. Descuento directo de diciembre. Alonso de Córdova 4236, Vitacura. No acumulable. Período del tope no informado, no automatizar reinicio."
+  },
+  {
+    "bank": "Santander",
+    "discount": "40%",
+    "days": [
+      3
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "minimum_clp": null,
+    "id": "multi696-209",
+    "name": "Ambbar Gastrobar",
+    "category": "Gastronomía",
+    "card": "Crédito Santander.",
+    "url": "https://banco.santander.cl/beneficios/promociones/ambbar-gastrobar",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-16"
+    ],
+    "terms": "Pedir o activar según canal en la ficha del banco. Tope $40.000 con período no informado. Descuento directo de diciembre. Av. República de Croacia 642. No acumulable. Período del tope no informado, no automatizar reinicio."
+  },
+  {
+    "bank": "Santander",
+    "discount": "20%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "id": "multi696-210",
+    "name": "Wild Food",
+    "category": "Gastronomía",
+    "card": "Crédito o débito Santander.",
+    "url": "https://banco.santander.cl/beneficios/promociones/wild-food",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "terms": "Pedir o activar según canal en la ficha del banco. Tope no informado. Descuento directo de diciembre. Canal propio thewildfoods.com y tiendas. Excluye whey protein. No acumulable. Usar en web el mecanismo de cupón del banco sin recopilar datos."
+  },
+  {
+    "bank": "Banco Falabella",
+    "discount": "25% en medicamentos elegibles",
+    "days": [
+      0,
+      1,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "id": "multi696-212",
+    "name": "Farmacias Ahumada — medicamentos CMR y débito",
+    "category": "Farmacias",
+    "card": "Crédito CMR Mastercard o débito Banco Falabella elegible. Solo tarjeta física en caja.",
+    "url": "https://www.bancofalabella.cl/descuentos/detalle/farmacias-ahumada-medicamentos",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "terms": "Solicitar en caja. sin tope monetario según bases; elegibilidad por producto. Descuento directo fin 31/12/2026 según legal. No recupera copagos ni aplica a medicamentos con precio desde $90.000. Excluye fórmulas infantiles y categorías reproductivas, oncológicas, antineoplásicas, inmunológicas/biológicas, antieméticos ligados a radio/quimioterapia, hierro, trasplantes y catastróficos detallados en la fuente. No acumulable ni acumula Ahumada Contigo; sujeto a stock y dispensación legal. No renovación de enero verificada. Solo se incluye pago presencial. Excluye wallet y teléfono."
+  },
+  {
+    "bank": "Banco Falabella",
+    "discount": "40% en rolls y hosomakis",
+    "days": [
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "id": "multi696-213",
+    "name": "Sakura — crédito CMR, sábados",
+    "category": "Gastronomía",
+    "card": "Crédito CMR Mastercard únicamente.",
+    "url": "https://www.bancofalabella.cl/descuentos/detalle/sakura",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Solicitar al pagar o seguir checkout oficial. sin tope monetario en el alcance CMR. Descuento directo. Solo productos señalados y boleta. Excluye combos/Bento, propinas, menú, happy hour, despacho, eventos y reservas o compras anticipadas. Mínimo $12.000 en productos solo para despacho; no aplicarlo a tienda. Solo tienda y web. Sin débito ni teléfono."
+  },
+  {
+    "bank": "MACHBANK",
+    "discount": "20% en primera unidad elegible",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "id": "multi696-214",
+    "name": "Salcobrand — primera unidad MiSalcobrand MACHBANK",
+    "category": "Farmacias",
+    "card": "Tarjetas MACHBANK sin billetera digital.",
+    "url": "https://bases.somosmach.com/hc/es/articles/51063926904973-Legales-Campa%C3%B1as-y-promociones-Vigentes-Diciembre-2026",
+    "start": "2026-03-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Registro MiSalcobrand y uso de App Salcobrand. Obtener código en la app Salcobrand; no recopilar códigos personales. Tope no informado. Descuento directo recurrente dentro de su edición, no permanente. Solo primera unidad de productos seleccionados del programa. Sin web, teléfono, apps de compra ni factura; no acumulable con ofertas, seguros complementarios o convenios excluidos. Sigue reglas de dispensación. No se confirmó enero."
+  },
+  {
+    "bank": "Itaú",
+    "discount": "25%",
+    "days": [
+      0
+    ],
+    "end": "2026-12-27",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": null,
+    "minimum_clp": 15000,
+    "id": "multi696-221",
+    "name": "Papa Johns — domingos Itaú Mastercard",
+    "category": "Gastronomía",
+    "card": "Mastercard elegible emitida por Itaú según folleto del banco.",
+    "url": "https://itaubeneficios.cl/wp-content/uploads/2026/12/Beneficios_Mastercard_Cliente_Dic2026_900KB.pdf#page=6",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-20"
+    ],
+    "terms": "Usar el mecanismo de cupón de tarjeta en app/web de Papa Johns, sin recopilar dígitos. Tope no informado. Domingos en app y web. Compra mínima $15.000. Excluye despacho y propina. No acumulable. Sujeto a stock y condiciones Mastercard."
   }
 ]

@@ -23,6 +23,7 @@ RESEARCH_HOSTS = {
     'www.mallsport.cl','jetsmart.com',
     'www.nike.cl','fabrics.cl','cl.puma.com','prowashgo.com','centrodeayuda.unimarc.cl',
     'www.tarjetacencosud.cl','www.arinikkei.cl','www.flixbus.cl','www.buinzoo.cl',
+    'www.mastercard.com','ayuda.machbank.cl','www.latamairlines.com',
     'cdn.aglty.io','bases.somosmach.com','dunkin.cl'
 } | set().union(*HOSTS.values())
 

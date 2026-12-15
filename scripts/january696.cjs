@@ -70,7 +70,7 @@ function report(){
  }
  lines.push('',...require('./recovery696.cjs').calendar(offers),'',...require('./recovery696.cjs')(offers,research));
  lines.push('','## Investigación de Dot','',
- 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 9455f12. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
+ 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 937e92f. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
  '| Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |',
  '|---|---:|---:|---:|---:|---:|---:|');
  for(const bank of banks){
@@ -101,7 +101,12 @@ function report(){
   'Refugia Chiloé permanece en investigación. Wellness Relax exige tres noches como mínimo, reserva por el portal del banco y crédito Legend o Black (Mastercard Black o Visa Signature) emitido en Chile. Full Experience ofrece 20% y Half Board 15%. No acumulable. Exclusiones del 18/12/2026 al 11/01/2027 y del 04 al 08/02/2027, inclusive. No hay días de compra confirmados. No se habilitan alertas ni cálculos.','',
   'En los cinco restaurantes del Sprint 04, Itaú requiere consumo presencial, confirmación de condiciones y saldo mensual por titular. Se excluyen propinas y acumulación. Fuente Peruana admite crédito Blue, Gold o Platinum y débito, con exclusión de Condell, Business y Rappi Card. Otto de los lunes admite crédito Legend o Black y un tope de $20.000. La promoción de los martes termina en diciembre. Los otros cuatro restaurantes incorporados tienen un tope de $100.000 por titular y mes. No se suman saldos entre comercios.','',
   ...require('./rewards696.cjs').report(research),
-  ...require('./conditions696.cjs').report(research),
+  '## Sprint 08 · Diciembre sin renovación','',
+  '30 variantes de compra directa. Nueve tienen inicio comercial desconocido. La verificación del 15/12 solo respalda la ventana operativa hasta el 22/12. Revalidar antes de ofrecer días posteriores. La fecha final contractual no amplía la frescura. No hay cálculo automático ni envío push para estas fichas.','',
+  '| Banco | Ficha y fuente | Canal | Fin anunciado |','|---|---|---|---|',
+  ...offers.filter(o=>o.manual696).map(o=>table([o.bank,'['+o.name+']('+o.url+')',o.channels.join(', '),o.end])),'',
+  'Ahumada Falabella se limita a caja por ambigüedad de pago web. Sakura solo admite crédito CMR, sin teléfono. Se separan los calendarios de Ahumada BancoEstado. El cupón mensual de Scotiabank no se multiplica por tienda.','',
+  ...require('./conditions696.cjs').report(research,offers),
   '## Banco de Chile · decisiones por variante','',
  'Las 77 evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva separadas las variantes de Temu en Tenpo. La Sociedad se mantiene en diciembre. Green Lab y ProwashGo acreditan continuidad en las transcripciones bancarias de Dot. Se conserva el inicio comercial desconocido, se usa la verificación como límite operativo inferior y se exigen días explícitos dentro de siete días. Los topes no informados permanecen desconocidos.', '',
  '102 revisadas, 2 en cuarentena y 100 en catálogo. Las 100 tienen un día aplicable entre el 15 y el 22 de diciembre. El día 15 aplican 45. Se incorporan nueve restaurantes de reglas simples, La Barquera y Marliz con tope por mesa, S-Sur, Hertz y la reserva Experiencia Domo. No se cuentan como altas las renovaciones ni los registros de investigación. La Calesa y Tomali’s conservan su calendario de diciembre y requieren revisión dentro de siete días de la compra. iO conserva su ID y su fin se actualiza al 31/12/2027 tras comprobar las dos fuentes bancarias.','',

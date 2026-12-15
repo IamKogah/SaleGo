@@ -9,20 +9,20 @@ Activas y futuras se refieren a la ventana de compra al corte. Renovación cuent
 | Banco | Fichas | Activas | Futuras | Renovación | Sin fechas | Vencidas al 1/1 | Aplicables en enero |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Banco de Chile | 100 | 100 | 0 | 56 | 44 | 56 | 0 |
-| Banco Falabella | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| BancoEstado | 1 | 1 | 0 | 1 | 0 | 1 | 0 |
+| Banco Falabella | 2 | 2 | 0 | 2 | 0 | 2 | 0 |
+| BancoEstado | 6 | 6 | 0 | 6 | 0 | 6 | 0 |
 | BancoEstado / MACHBANK | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Bci | 188 | 188 | 0 | 188 | 0 | 188 | 0 |
 | Bci / MACHBANK | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cencosud Scotiabank | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Itaú | 78 | 78 | 0 | 44 | 0 | 44 | 34 |
+| Itaú | 79 | 79 | 0 | 45 | 0 | 45 | 34 |
 | Itaú / Mastercard | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| MACHBANK | 3 | 3 | 0 | 3 | 0 | 3 | 0 |
-| Santander | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Scotiabank | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| MACHBANK | 4 | 4 | 0 | 4 | 0 | 4 | 0 |
+| Santander | 7 | 7 | 0 | 7 | 0 | 7 | 0 |
+| Scotiabank | 14 | 14 | 0 | 14 | 0 | 14 | 0 |
 | Tenpo | 14 | 14 | 0 | 14 | 0 | 14 | 0 |
 
-De las 384 fichas, 306 vencen antes del 1 de enero, 44 no tienen fechas aplicables en enero y 34 sí las tienen. Las 44 sin fechas son las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.
+De las 414 fichas, 336 vencen antes del 1 de enero, 44 no tienen fechas aplicables en enero y 34 sí las tienen. Las 44 sin fechas son las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.
 
 ### Fechas habilitadas por el catálogo actual
 
@@ -166,23 +166,23 @@ Las 25 fichas con días teóricos se ordenan por la primera fecha de revisión p
 
 ## Investigación de Dot
 
-Fuente [RESEARCH.json](RESEARCH.json), PR #44 9455f12. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
+Fuente [RESEARCH.json](RESEARCH.json), PR #44 937e92f. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
 
 | Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |
 |---|---:|---:|---:|---:|---:|---:|
 | Banco de Chile | 77 | 0 | 0 | 54 | 4 | 2 |
-| Banco Falabella | 15 | 0 | 0 | 2 | 7 | 0 |
-| BancoEstado | 4 | 0 | 0 | 0 | 1 | 0 |
+| Banco Falabella | 18 | 0 | 0 | 2 | 8 | 0 |
+| BancoEstado | 10 | 0 | 0 | 0 | 2 | 0 |
 | BancoEstado / MACHBANK | 1 | 0 | 0 | 0 | 1 | 0 |
 | Bci | 2 | 0 | 0 | 0 | 0 | 0 |
 | Bci / MACHBANK | 1 | 0 | 0 | 0 | 1 | 0 |
 | Cencosud Scotiabank | 3 | 0 | 0 | 0 | 1 | 0 |
-| Itaú | 39 | 38 | 0 | 1 | 0 | 0 |
-| Itaú / Mastercard | 1 | 0 | 0 | 0 | 1 | 0 |
-| MACHBANK | 5 | 0 | 0 | 0 | 0 | 0 |
-| Santander | 19 | 4 | 0 | 0 | 9 | 0 |
-| Scotiabank | 14 | 2 | 1 | 0 | 6 | 0 |
-| Tenpo | 4 | 0 | 0 | 0 | 1 | 0 |
+| Itaú | 40 | 38 | 0 | 1 | 0 | 0 |
+| Itaú / Mastercard | 3 | 0 | 0 | 0 | 3 | 0 |
+| MACHBANK | 7 | 0 | 0 | 0 | 0 | 0 |
+| Santander | 28 | 4 | 0 | 0 | 10 | 0 |
+| Scotiabank | 28 | 2 | 1 | 0 | 6 | 0 |
+| Tenpo | 6 | 0 | 0 | 0 | 3 | 0 |
 
 ### Vigencias documentadas que cruzan enero
 
@@ -289,6 +289,45 @@ La obtención del código y el período de canje siguen sin confirmar. El fin de
 
 [Spotify y Uber One — cashback Premium MACHBANK](https://bases.somosmach.com/hc/es/articles/49330038106765-Beneficios-y-condiciones-de-mi-plan-MACH-Premium) requiere Premium y suscripciones mensuales. El abono posterior depende de la contabilización. Sin alta ni activación del plan.
 
+## Sprint 08 · Diciembre sin renovación
+
+30 variantes de compra directa. Nueve tienen inicio comercial desconocido. La verificación del 15/12 solo respalda la ventana operativa hasta el 22/12. Revalidar antes de ofrecer días posteriores. La fecha final contractual no amplía la frescura. No hay cálculo automático ni envío push para estas fichas.
+
+| Banco | Ficha y fuente | Canal | Fin anunciado |
+|---|---|---|---|
+| Scotiabank | [Chicken Factory](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Noah Sushi](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Sushi Ryge](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Street Wrap](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Local Burger](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Pizzería Capri](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Vegan Brothers](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Hojaldes](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Dulcería Frutillar](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Castaño](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Cory](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [El Taller](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Dulces Issa](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| Scotiabank | [Dulce Barquillo](https://www.scotiabankchile.cl/planes-cuenta-corriente/plan-scotiazero-alumnos-fen) | online | 2026-12-31 |
+| BancoEstado | [Farmacias del Dr. Simi — lunes BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-del-dr--simi---bancoestado--bieeeneficios-que-te-viene.html) | presencial | 2026-12-28 |
+| BancoEstado | [Cruz Verde — miércoles Rutpay BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-cruz-verde-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html) | presencial | 2026-12-31 |
+| BancoEstado | [Farmacias Knop — martes Rutpay BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-knop-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html) | presencial | 2026-12-31 |
+| BancoEstado | [Farmacias Ahumada — 30% con tarjetas BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-ahumada---bancoestado--bieeeneficios-que-te-vienen-bie.html) | presencial | 2026-12-31 |
+| BancoEstado | [Farmacias Ahumada — 40% con Rutpay BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-ahumada---bancoestado--bieeeneficios-que-te-vienen-bie.html) | presencial | 2026-12-31 |
+| Santander | [Dominó — Club Dominó app](https://banco.santander.cl/beneficios/promociones/domino-2) | online | 2026-12-31 |
+| Santander | [Dominó — en local](https://banco.santander.cl/beneficios/promociones/domino-2) | presencial | 2026-12-31 |
+| Santander | [Work/Café — lunes en locales](https://banco.santander.cl/beneficios?slug=work-cafe-5) | presencial | 2026-12-31 |
+| Santander | [Work/Café — martes a viernes](https://banco.santander.cl/beneficios?slug=work-cafe-5) | presencial, online | 2026-12-31 |
+| Santander | [Pizzería Popular](https://banco.santander.cl/beneficios/promociones/pizzeria-popular) | presencial | 2026-12-31 |
+| Santander | [Ambbar Gastrobar](https://banco.santander.cl/beneficios/promociones/ambbar-gastrobar) | presencial | 2026-12-31 |
+| Santander | [Wild Food](https://banco.santander.cl/beneficios/promociones/wild-food) | presencial, online | 2026-12-31 |
+| Banco Falabella | [Farmacias Ahumada — medicamentos CMR y débito](https://www.bancofalabella.cl/descuentos/detalle/farmacias-ahumada-medicamentos) | presencial | 2026-12-31 |
+| Banco Falabella | [Sakura — crédito CMR, sábados](https://www.bancofalabella.cl/descuentos/detalle/sakura) | online, presencial | 2026-12-31 |
+| MACHBANK | [Salcobrand — primera unidad MiSalcobrand MACHBANK](https://bases.somosmach.com/hc/es/articles/51063926904973-Legales-Campa%C3%B1as-y-promociones-Vigentes-Diciembre-2026) | presencial | 2026-12-31 |
+| Itaú | [Papa Johns — domingos Itaú Mastercard](https://itaubeneficios.cl/wp-content/uploads/2026/12/Beneficios_Mastercard_Cliente_Dic2026_900KB.pdf#page=6) | online | 2026-12-27 |
+
+Ahumada Falabella se limita a caja por ambigüedad de pago web. Sakura solo admite crédito CMR, sin teléfono. Se separan los calendarios de Ahumada BancoEstado. El cupón mensual de Scotiabank no se multiplica por tienda.
+
 ## Smart Conditions · revisión multibanco
 
 Estas fichas siguen fuera del catálogo, el comparador y las alertas. La fecha de abono, estadía, inscripción o canje no amplía la compra. Las campañas que terminan en diciembre se mantienen sin renovación.
@@ -321,6 +360,7 @@ Estas fichas siguen fuera del catálogo, el comparador y las alertas. La fecha d
 | Banco Falabella · [De Barrio](https://www.bancofalabella.cl/descuentos/detalle/de-barrio) | 2026-12-31 | Sin inicio confirmado. Distinguir CMR 40% y débito 30%. |
 | Scotiabank · [Cruz Verde — jueves Scotiabank](https://www.scotiabankchile.cl/refiere-y-gana) | 2026-12-31 | Verificar afiliación, productos y cantidades elegibles. |
 | Scotiabank · [Seguro de Viaje Scotia Travel — contratación web](https://www.scotiabankchile.cl/seguros/seguro-de-viaje-scotia-travel) | 2026-12-31 | Verificar elegibilidad y contratación del seguro antes de ofrecerlo. |
+| Santander · [Equipaje de bodega LATAM Pass — WorldMember Santander](https://banco.santander.cl/personas/tarjetas-de-credito/worldmember-limited-santander-latam-pass) | 2026-12-31 | Beneficio de viaje condicionado a tarjeta y elegibilidad del vuelo, sin días de compra. |
 
 ### Condiciones especiales que siguen en revisión
 

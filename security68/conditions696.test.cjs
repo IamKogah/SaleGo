@@ -51,8 +51,8 @@ test('unknown caps and shared limits do not produce an automatic estimate',()=>{
 test('review-only campaigns cannot leak into staging',()=>{
  const banks=offers.reduce((c,o)=>{c[o.bank]=(c[o.bank]||0)+1;return c},{});
  assert.equal(banks['Banco de Chile'],100);
- assert.equal(banks['Itaú'],78);
- assert.ok(!offers.some(o=>holds[o.id]||['Santander','Banco Falabella','Scotiabank'].includes(o.bank)));
+ assert.equal(banks['Itaú'],79);
+ assert.ok(!offers.some(o=>holds[o.id]||!o.manual696&&['Santander','Banco Falabella','Scotiabank'].includes(o.bank)));
  assert.ok(!offers.some(o=>/survip|transprint|melt pizzas/i.test(o.name)));
  const conflicted=research.filter(o=>o.restrictions.includes('AMEX For Foodies')||o.merchant.startsWith('Melt Pizzas'));
  assert.ok(conflicted.length>=7);

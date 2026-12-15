@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 from integrity68 import FILES, read
 from temu695 import variants
+from activation696 import distinct
 from precision673 import (ROOT, day_now, fingerprint, key, catalog_source, validate,
                           validate_restricted_campaign, restricted_campaign_variant,
                           disjoint_channel_variant)
@@ -65,7 +66,7 @@ def audit(rows, campaigns, sources, today):
                 if (row.get("days") and previous.get("days") and row.get("channels")
                         and previous.get("channels") and disjoint_channel_variant(row, previous)):
                     continue
-                if variants(row, previous) or restricted_campaign_variant(row, previous):
+                if distinct(row, previous) or variants(row, previous) or restricted_campaign_variant(row, previous):
                     continue
                 for item in (result, results[-1]):
                     if "posible duplicado" not in item["issues"]:

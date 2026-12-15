@@ -51,6 +51,7 @@ function reviewQueue(offers,day=today()){
    a.due.localeCompare(b.due)||a.end.localeCompare(b.end)||a.id.localeCompare(b.id));
 }
 function block(o){
+ if(o.manual696)return 'Confirma productos, medio de pago y condiciones del banco. Sin cálculo automático.';
  if(rewardKind(o)!=='direct')return 'Recompensa fuera del cálculo directo';
  if(o.conflict===true||['pending','contradictory'].includes(o.status))return 'Condiciones en revisión';
  if(o.rates||o.discount_kind==='variable_percent')return 'Confirma producto, canal y porcentaje exacto';
@@ -70,6 +71,7 @@ function classify(o,day){
  if(o?.windows&&(!o.windows.purchase||o.windows.purchase.start!==o.start||o.windows.purchase.end!==o.end))return 'quarantine';
  if(!valid(day)||!o||!valid(o.start)||!valid(o.end)||o.start>o.end||o.conflict===true||o.status==='contradictory'||o.status==='pending')return 'quarantine';
  if(day>o.end)return 'expired';
+ if(o.manual696&&(!valid(o.checked)||day<o.checked||Date.parse(day)-Date.parse(o.checked)>7*86400000))return 'quarantine';
  if(o.commercial_start===null&&(!valid(o.checked)||o.start!==o.checked||!Array.isArray(o.dates)||
     !o.dates.length||Date.parse(day)-Date.parse(o.checked)>7*86400000))return 'quarantine';
  if(day<o.start)return 'future';

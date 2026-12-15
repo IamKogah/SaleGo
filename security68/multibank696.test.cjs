@@ -3,7 +3,7 @@ const {offers,research,html,ctx}=require('../scripts/january696.cjs');
 const l=require('../site/lifecycle696.js');
 const {rewards}=require('../scripts/rewards696.cjs');
 test('separate code, redemption and use without cash equivalence',()=>{
- assert.equal(research.length,185);
+ assert.equal(research.length,224);
  const rows=rewards(research);
  assert.equal(rows.length,10);
  const points=rows.filter(o=>o.reward_kind==='points');
@@ -23,8 +23,8 @@ test('separate code, redemption and use without cash equivalence',()=>{
 test('review queue is private, ordered and read only',()=>{
  const day='2026-12-15',before=JSON.stringify(offers);
  const q=l.reviewQueue(offers,day);
- assert.equal(q.length,384);
- assert.equal(new Set(q.map(o=>o.id)).size,384);
+ assert.equal(q.length,414);
+ assert.equal(new Set(q.map(o=>o.id)).size,414);
  for(let i=1;i<q.length;i++){
   const a=q[i-1],b=q[i];
   if(a.bank===b.bank)assert.ok(a.priority<b.priority||a.priority===b.priority&&a.due<=b.due);

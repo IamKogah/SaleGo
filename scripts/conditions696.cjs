@@ -27,6 +27,7 @@ function conditions(research){
 }
 
 const decisions={
+ 'Equipaje de bodega LATAM Pass — WorldMember Santander':'Beneficio de viaje condicionado a tarjeta y elegibilidad del vuelo, sin días de compra.',
  ...Object.fromEntries(['Seguro Catastrófico de Salud','Seguro Oncológico','Seguro Accidentes con Urgencias Médicas','Seguro de Viaje Scotia Travel — contratación web'].map(name=>[name,'Verificar elegibilidad y contratación del seguro antes de ofrecerlo.'])),
  'Streat Burger':'Sin inicio confirmado. Controlar dos cupones semanales por persona.',
  'Piegari':'Sin inicio ni periodicidad del tope confirmados.',
@@ -48,12 +49,12 @@ const decisions={
  'Whoosh — Región Metropolitana':'Falta comprobar región y viajes consumidos.',
  'Papa Johns — martes Falabella':'Solo web. Sin inicio documentado ni renovación.'
 };
-function report(research){
+function report(research,offers=[]){
  const reviews=conditions(research);
  const lines=['## Smart Conditions · revisión multibanco','',
   'Estas fichas siguen fuera del catálogo, el comparador y las alertas. La fecha de abono, estadía, inscripción o canje no amplía la compra. Las campañas que terminan en diciembre se mantienen sin renovación.','',
   '| Banco y fuente | Fin documentado | Condiciones por comprobar |','|---|---|---|'];
- const candidates=research.filter(r=>['Santander','Scotiabank','Banco Falabella'].includes(r.bank)&&r.status==='verified');
+ const candidates=research.filter(r=>['Santander','Scotiabank','Banco Falabella'].includes(r.bank)&&r.status==='verified'&&!offers.some(o=>o.manual696&&o.bank===r.bank&&o.name===r.merchant));
  for(const o of candidates.sort((a,b)=>b.end.localeCompare(a.end))){
   const rule=reviews.find(r=>r.bank===o.bank&&r.merchant===o.merchant);
   const reason=rule?[...lifecycle.eventLabels(rule),rule.note].join(' · '):decisions[o.merchant];

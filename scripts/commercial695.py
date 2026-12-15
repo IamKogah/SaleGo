@@ -8,6 +8,7 @@ from integrity68 import norm
 from precision673 import HOSTS, validate
 
 from cross693 import audit
+from activation696 import APPROVED, validate_activation
 from integrity68 import FILES, date, inspect, read, urlkey
 from precision673 import ROOT, day_now, write
 from temu695 import URL, confirmed
@@ -97,6 +98,9 @@ def review(catalogs, holds, sources, today):
     for row in rows:
         if row.get('reward_kind','direct')!='direct':
             raise ValueError('Recompensa sin autorización de compra directa')
+        if row['id'] in APPROVED or row.get('manual696') or row['id'].startswith('multi696-'):
+            validate_activation(row,research,today)
+            continue
         if row['id'] in direct:
             matches = [r for r in research if r['bank']==row['bank'] and r['merchant']==row['name']
                        and r['status']=='verified' and not r['conflicts'] and not r['required_plan']
