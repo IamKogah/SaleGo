@@ -5,7 +5,7 @@ import unicodedata
 ROLES = {
     'purchase': r'\b(?:compras?|comprar|pagos?|consumos?)\b',
     'enrollment': r'\b(?:inscripcion|inscribirse|registro|registrarse|activacion)\b',
-    'exclusion': r'\b(?:excluid[oa]s?|exclusiones|no aplica)\b',
+    'exclusion': r'\b(?:excluid[oa]s?|exclusiones|no aplica|no disponible|no valido)\b',
     'contracting': r'\b(?:contratacion|contratar|contratad[oa]s?)\b',
     'redemption': r'\b(?:canje|canjear|redencion)\b',
     'cashback': r'\b(?:cashback|abono|devolucion|reembolso)\b',
