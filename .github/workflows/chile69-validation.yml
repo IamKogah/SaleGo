@@ -20,6 +20,7 @@ on:
       - 'security68/smart-pharmacy69.test.cjs'
       - 'security68/smart-market69.test.cjs'
       - 'security68/smart_browser69.py'
+      - 'security68/launch693.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -78,3 +79,5 @@ jobs:
           python -m playwright install --with-deps webkit
       - name: Interfaz móvil WebKit aislada
         run: python security68/smart_browser69.py
+      - name: Primera visita como invitado en WebKit
+        run: python security68/launch693.py --webkit
