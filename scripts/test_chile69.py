@@ -2,14 +2,14 @@ import datetime as dt
 import unittest
 from precision673 import ROOT, merge, read, validate, chile_detail_links, disjoint_channel_variant, restricted_campaign_variant, validate_restricted_campaign, key
 
-DAY=dt.date(2026,12,14)
+DAY=dt.date(2026,12,15)
 class Chile69Tests(unittest.TestCase):
  def setUp(self):
   self.rows=read(ROOT/'data/chile69_reviewed.json')
   self.base=[dict(id='base',name='Original',bank='Bci',url='https://www.bci.cl/old')]
  def test_reviewed_lot(self):
-  self.assertEqual(len(self.rows),85)
-  self.assertEqual(len({r['id'] for r in self.rows}),85)
+  self.assertEqual(len(self.rows),86)
+  self.assertEqual(len({r['id'] for r in self.rows}),86)
   groups={}
   for row in self.rows:
    group=groups.setdefault(key(row),[])
@@ -18,7 +18,7 @@ class Chile69Tests(unittest.TestCase):
   for row in self.rows:
    validate(row)
    self.assertEqual(row['bank'],'Banco de Chile')
-   self.assertEqual(row['checked'],DAY.isoformat())
+   self.assertEqual(row['checked'], '2026-12-15' if row['id']=='chile69-la-sociedad-50visa' else '2026-12-14')
    self.assertTrue(row['days'])
    for stamp in row.get('dates',[]):
     day=dt.date.fromisoformat(stamp)

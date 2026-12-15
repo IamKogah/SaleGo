@@ -6322,5 +6322,33 @@
       "2026-12-15",
       "2026-12-21"
     ]
+  },
+  {
+    "id": "chile69-la-sociedad-50visa",
+    "name": "La Sociedad",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "50%",
+    "card": "Crédito o débito Visa Infinite de Banco de Chile o Edwards",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-sociedad-50visa",
+    "terms": "Solicita el descuento al pagar con Visa Infinite de crédito o débito del Banco de Chile o Edwards. Tope $65.000 por mesa. Solo jueves de diciembre de 2026, consumo presencial. Excluye propinas, happy hour, menús y cigarrillos; no acumulable. Sugerencia de reservar. Sin renovación de enero documentada.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=7",
+    "review_note": "15-12-2026: ficha y registro oficial la-sociedad-50visa documentados en RESEARCH.json. Solo se habilita el jueves dentro de la ventana revisada de siete días.",
+    "cap_clp": 65000,
+    "cap_scope": "mesa",
+    "dates": [
+      "2026-12-17"
+    ]
   }
 ]

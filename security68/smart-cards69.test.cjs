@@ -46,3 +46,12 @@ test('banking plan eligibility fails closed and is account-local',()=>{
  for(const marker of ['privateKeys60=new Set(','const accountLocalKeys60='])assert.ok(html.split(marker)[1].split('\n')[0].includes("'banking-plan692'"));
  for(const marker of ['const syncKeys61=','function pushPayload62('])assert.ok(!html.split(marker)[1].split('\n')[0].includes('banking-plan692'));
 });
+test('La Sociedad requires Visa Infinite for credit and debit',()=>{
+ const row=require('../site/ofertas.json').find(o=>o.id==='chile69-la-sociedad-50visa');
+ assert.equal(row.cap_scope,'mesa');
+ assert.equal(row.cap_clp,65000);
+ for(const type of ['Crédito','Débito']){
+  assert.equal(match(row,profile({...card,type})),'match');
+  assert.equal(match(row,profile({...card,type,tier:'Gold'})),'mismatch');
+ }
+});

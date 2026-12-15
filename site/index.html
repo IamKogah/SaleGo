@@ -164,6 +164,7 @@ function matchCard69(offer,profile){
  'Crédito o débito Banco de Chile o Banco Edwards':{types:['Crédito','Débito']},
  'Crédito Banco de Chile':{types:['Crédito']},
  'Crédito o débito Visa Banco de Chile':{types:['Crédito','Débito'],network:'Visa'},
+ 'Crédito o débito Visa Infinite de Banco de Chile o Edwards':{types:['Crédito','Débito'],network:'Visa',tier:'Infinite'},
  'Crédito o débito Visa Infinite Banco de Chile':{types:['Crédito','Débito'],network:'Visa',tier:'Infinite'}
  };
  const rule=Object.hasOwn(rules,offer.card)?rules[offer.card]:null;

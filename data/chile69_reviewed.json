@@ -2495,5 +2495,33 @@
 {"id":"chile69-majka-bistro-visa","name":"Majka Bistro","bank":"Banco de Chile","category":"Gastronomía","discount":"40%","card":"Tarjetas Visa Banco de Chile (incluye Banco Edwards)","start":"2026-12-14","end":"2026-12-31","checked":"2026-12-14","days":[3,6],"channels":["presencial"],"url":"https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/majka-bistro-visa","terms":"Solicita el descuento al pagar en el restaurante con tarjeta Visa del Chile o Edwards. No acumulable; excluye compras con factura. Tope no informado: confirma antes de pagar.","reviewed672":true,"reviewed69":true,"review_source":"https://sitiospublicos.bancochile.cl/personas","review_note":"Ficha individual consultada el 14-12-2026 confirma vigencia diciembre, tarjeta, canal y exclusiones. Días según anuncio registrado previamente. Ventana de siete días; no asumir tope ilimitado.","dates":["2026-12-16","2026-12-19"]},
 {"id":"chile69-local-burger-visa","name":"Local Burger","bank":"Banco de Chile","category":"Gastronomía","discount":"40%","card":"Tarjetas Visa Banco de Chile (incluye Banco Edwards)","start":"2026-12-14","end":"2026-12-31","checked":"2026-12-14","days":[0,1,6],"channels":["presencial"],"url":"https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/local-burger-visa","terms":"Solicita el descuento al pagar en el restaurante con tarjeta Visa del Chile o Edwards. No acumulable; excluye compras con factura. Tope no informado: confirma antes de pagar.","reviewed672":true,"reviewed69":true,"review_source":"https://sitiospublicos.bancochile.cl/personas","review_note":"Ficha individual consultada el 14-12-2026 confirma vigencia diciembre, tarjeta, canal y exclusiones. Días según anuncio registrado previamente. Ventana de siete días; no asumir tope ilimitado.","dates":["2026-12-14","2026-12-19","2026-12-20","2026-12-21"]}
  ,
-{"id":"chile69-tomalis-food","name":"Tomali’s Food","bank":"Banco de Chile","category":"Gastronomía","discount":"20%","card":"Tarjetas Banco de Chile o Banco Edwards","start":"2026-12-14","end":"2027-11-20","checked":"2026-12-14","days":[1,2],"channels":["presencial"],"url":"https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tomali-s-food","terms":"Solicita el descuento al pagar presencialmente con tarjeta del Chile o Edwards. No acumulable. Tope y mínimo no informados; confirma antes de pagar.","reviewed672":true,"reviewed69":true,"review_source":"https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares","review_note":"14-12-2026: listado oficial confirma 20% lunes y martes; ficha individual consultada hoy confirma vigencia, tarjetas y canal. Tope no informado.","dates":["2026-12-14","2026-12-15","2026-12-21"]}
+{"id":"chile69-tomalis-food","name":"Tomali’s Food","bank":"Banco de Chile","category":"Gastronomía","discount":"20%","card":"Tarjetas Banco de Chile o Banco Edwards","start":"2026-12-14","end":"2027-11-20","checked":"2026-12-14","days":[1,2],"channels":["presencial"],"url":"https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tomali-s-food","terms":"Solicita el descuento al pagar presencialmente con tarjeta del Chile o Edwards. No acumulable. Tope y mínimo no informados; confirma antes de pagar.","reviewed672":true,"reviewed69":true,"review_source":"https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares","review_note":"14-12-2026: listado oficial confirma 20% lunes y martes; ficha individual consultada hoy confirma vigencia, tarjetas y canal. Tope no informado.","dates":["2026-12-14","2026-12-15","2026-12-21"]},
+  {
+    "id": "chile69-la-sociedad-50visa",
+    "name": "La Sociedad",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "50%",
+    "card": "Crédito o débito Visa Infinite de Banco de Chile o Edwards",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-sociedad-50visa",
+    "terms": "Solicita el descuento al pagar con Visa Infinite de crédito o débito del Banco de Chile o Edwards. Tope $65.000 por mesa. Solo jueves de diciembre de 2026, consumo presencial. Excluye propinas, happy hour, menús y cigarrillos; no acumulable. Sugerencia de reservar. Sin renovación de enero documentada.",
+    "reviewed672": true,
+    "reviewed69": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=7",
+    "review_note": "15-12-2026: ficha y registro oficial la-sociedad-50visa documentados en RESEARCH.json. Solo se habilita el jueves dentro de la ventana revisada de siete días.",
+    "cap_clp": 65000,
+    "cap_scope": "mesa",
+    "dates": [
+      "2026-12-17"
+    ]
+  }
 ]
