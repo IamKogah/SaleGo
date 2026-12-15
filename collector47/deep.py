@@ -4,7 +4,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import actualizar as core
 import multibanco as multi
-import smart, evidence
+import smart, evidence, date_roles696
 BANKS=('Itaú','Tenpo','BancoEstado','Banco de Chile','Banco Falabella')
 EXTRA={'Itaú':['https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/ruta-gourmet/']}
 BaseHTML=core.HTML
@@ -48,6 +48,7 @@ def extract(bank,u,page,day):
     ev['card_context']=[m[0] for m in re.finditer(r'[^.!?;]{0,70}\b(?:tarjetas? de (?:credito|debito|prepago)|tarjetas? itau|cmr|visa|mastercard)\b[^.!?;]{0,100}',folded)][:12]
     ev['percentages']=sorted({int(x) for x in re.findall(r'(?<!\d)(\d{1,3})\s*%',folded) if 0<int(x)<=100})
     ev['date_ranges']=sorted(multi.date_ranges(text));ev['specific_dates']=multi.explicit_dates(text)
+    ev['date_role_hints']=date_roles696.extract_roles(text)
     ev['conflicting_caps']=len({x['clp'] for x in ev['caps']})>1 or bool(ev['caps'] and ev['explicit_no_cap'])
     ev['scope']='semantic_region' if scoped is not page else 'page_fallback'
     class View:
