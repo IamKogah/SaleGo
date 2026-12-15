@@ -14,14 +14,14 @@ Activas y futuras se refieren a la ventana de compra al corte. Renovación cuent
 | Bci | 188 | 188 | 0 | 188 | 0 | 188 | 0 |
 | Bci / MACHBANK | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cencosud Scotiabank | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Itaú | 59 | 59 | 0 | 44 | 0 | 44 | 15 |
+| Itaú | 73 | 73 | 0 | 44 | 0 | 44 | 29 |
 | Itaú / Mastercard | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | MACHBANK | 2 | 2 | 0 | 2 | 0 | 2 | 0 |
 | Santander | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Scotiabank | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Tenpo | 13 | 13 | 0 | 13 | 0 | 13 | 0 |
 
-De las 363 fichas, 304 vencen antes del 1 de enero, 44 no tienen fechas aplicables en enero y 15 sí las tienen. Las 44 sin fechas son las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.
+De las 377 fichas, 304 vencen antes del 1 de enero, 44 no tienen fechas aplicables en enero y 29 sí las tienen. Las 44 sin fechas son las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.
 
 ### Fechas habilitadas por el catálogo actual
 
@@ -42,6 +42,20 @@ Proyección sujeta a revisión de fuentes y a las condiciones de cada ficha. No 
 - Itaú · [Viceverza](https://itaubeneficios.cl/martes-gourmet/viceverza-2/) · 5, 12, 19, 26 · fin 2027-02-28
 - Itaú · [Nikkei 419](https://itaubeneficios.cl/miercoles-gourmet/nikkei-419-2/) · 6, 13, 20, 27 · fin 2027-02-28
 - Itaú · [Cantina Montt](https://itaubeneficios.cl/jueves-gourmet/cantina-montt-2/) · 7, 14, 21, 28 · fin 2027-01-31
+- Itaú · [Tololo Beef](https://itaubeneficios.cl/lunes-gourmet/tololo-beef/) · 4, 11, 18, 25 · fin 2027-04-01
+- Itaú · [Cantina Varas](https://itaubeneficios.cl/lunes-gourmet/cantina-varas/) · 4, 11, 18, 25 · fin 2027-01-31
+- Itaú · [Cocina Frau Holle](https://itaubeneficios.cl/miercoles-gourmet/cocina-frau-holle-2/) · 6, 13, 20, 27 · fin 2027-02-28
+- Itaú · [Fina Estampa](https://itaubeneficios.cl/martes-gourmet/fina-estampa/) · 5, 12, 19, 26 · fin 2027-02-28
+- Itaú · [La Crepería](https://itaubeneficios.cl/restaurantes/la-creperia/) · 5, 12, 19, 26 · fin 2027-01-31
+- Itaú · [Rhenania](https://itaubeneficios.cl/restaurantes/rhenania/) · 1, 8, 15, 22, 29 · fin 2027-01-31
+- Itaú · [Trattoria Di Torlaschi](https://itaubeneficios.cl/jueves-gourmet/trattoria-di-torlaschi-2/) · 7, 14, 21, 28 · fin 2027-01-31
+- Itaú · [Chocolates Nougat](https://itaubeneficios.cl/restaurantes/chocolates-nougat/) · 4, 11, 18, 25 · fin 2027-01-31
+- Itaú · [Coya](https://itaubeneficios.cl/jueves-gourmet/coya/) · 7, 14, 21, 28 · fin 2027-02-28
+- Itaú · [Sushi & Burger Home Reñaca](https://itaubeneficios.cl/miercoles-gourmet/sushi-burger-home-renaca/) · 6, 13, 20, 27 · fin 2027-02-28
+- Itaú · [Durán Bar de Carnes](https://itaubeneficios.cl/miercoles-gourmet/duran-bar-de-carnes-3/) · 6, 13, 20, 27 · fin 2027-01-31
+- Itaú · [Sir Fausto](https://itaubeneficios.cl/de-compras/sir-fausto/) · 6, 13, 20, 27 · fin 2027-02-28
+- Itaú · [Puppies and Kittens](https://itaubeneficios.cl/de-compras/puppies-and-kittens/) · 2, 9, 16, 23, 30 · fin 2027-02-28
+- Itaú · [Wanting Chile](https://itaubeneficios.cl/hogar/wanting-chile/) · 6, 7, 13, 14, 20, 21, 27, 28 · fin 2027-02-28
 
 ### Simulación de enero día por día
 
@@ -49,36 +63,36 @@ Todas las promociones aplicables son de Itaú. Se cuentan fichas por fecha antes
 
 | Día | Disponibles | Comercios |
 |---|---:|---|
-| 2027-01-01 | 2 | UNNO Underwear, Ágape Restobar |
-| 2027-01-02 | 1 | UNNO Underwear |
+| 2027-01-01 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
+| 2027-01-02 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-03 | 1 | UNNO Underwear |
-| 2027-01-04 | 5 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes |
-| 2027-01-05 | 6 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza |
-| 2027-01-06 | 3 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419 |
-| 2027-01-07 | 7 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt |
-| 2027-01-08 | 2 | UNNO Underwear, Ágape Restobar |
-| 2027-01-09 | 1 | UNNO Underwear |
+| 2027-01-04 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
+| 2027-01-05 | 8 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería |
+| 2027-01-06 | 8 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile |
+| 2027-01-07 | 10 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile |
+| 2027-01-08 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
+| 2027-01-09 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-10 | 1 | UNNO Underwear |
-| 2027-01-11 | 5 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes |
-| 2027-01-12 | 6 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza |
-| 2027-01-13 | 3 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419 |
-| 2027-01-14 | 7 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt |
-| 2027-01-15 | 2 | UNNO Underwear, Ágape Restobar |
-| 2027-01-16 | 1 | UNNO Underwear |
+| 2027-01-11 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
+| 2027-01-12 | 8 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería |
+| 2027-01-13 | 8 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile |
+| 2027-01-14 | 10 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile |
+| 2027-01-15 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
+| 2027-01-16 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-17 | 1 | UNNO Underwear |
-| 2027-01-18 | 5 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes |
-| 2027-01-19 | 6 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza |
-| 2027-01-20 | 3 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419 |
-| 2027-01-21 | 7 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt |
-| 2027-01-22 | 2 | UNNO Underwear, Ágape Restobar |
-| 2027-01-23 | 1 | UNNO Underwear |
+| 2027-01-18 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
+| 2027-01-19 | 8 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería |
+| 2027-01-20 | 8 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile |
+| 2027-01-21 | 10 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile |
+| 2027-01-22 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
+| 2027-01-23 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-24 | 1 | UNNO Underwear |
-| 2027-01-25 | 5 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes |
-| 2027-01-26 | 6 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza |
-| 2027-01-27 | 3 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419 |
-| 2027-01-28 | 7 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt |
-| 2027-01-29 | 2 | UNNO Underwear, Ágape Restobar |
-| 2027-01-30 | 1 | UNNO Underwear |
+| 2027-01-25 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
+| 2027-01-26 | 8 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería |
+| 2027-01-27 | 8 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile |
+| 2027-01-28 | 10 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile |
+| 2027-01-29 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
+| 2027-01-30 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-31 | 1 | UNNO Underwear |
 
 ## Revisión de las 27 fichas originales de Banco de Chile
@@ -117,24 +131,24 @@ Las 25 fichas con días teóricos se ordenan por la primera fecha de revisión p
 
 ## Investigación de Dot
 
-Fuente [RESEARCH.json](RESEARCH.json), PR #44 37dd3fd. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Activas y futuras requieren rango de compra verificado que cruza enero. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
+Fuente [RESEARCH.json](RESEARCH.json), PR #44 a38a118. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
 
 | Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |
 |---|---:|---:|---:|---:|---:|---:|
 | Banco de Chile | 77 | 0 | 0 | 54 | 4 | 2 |
-| Banco Falabella | 7 | 0 | 0 | 1 | 3 | 0 |
-| BancoEstado | 2 | 0 | 0 | 0 | 1 | 0 |
-| Bci | 1 | 0 | 0 | 0 | 0 | 0 |
+| Banco Falabella | 8 | 0 | 0 | 1 | 3 | 0 |
+| BancoEstado | 3 | 0 | 0 | 0 | 1 | 0 |
+| Bci | 2 | 0 | 0 | 0 | 0 | 0 |
 | Bci / MACHBANK | 1 | 0 | 0 | 0 | 1 | 0 |
 | Cencosud Scotiabank | 3 | 0 | 0 | 0 | 1 | 0 |
-| Itaú | 12 | 12 | 0 | 0 | 0 | 0 |
+| Itaú | 32 | 32 | 0 | 0 | 0 | 0 |
 | Itaú / Mastercard | 1 | 0 | 0 | 0 | 1 | 0 |
 | MACHBANK | 3 | 0 | 0 | 0 | 0 | 0 |
-| Santander | 9 | 1 | 0 | 0 | 8 | 0 |
-| Scotiabank | 5 | 2 | 1 | 0 | 0 | 0 |
+| Santander | 11 | 1 | 0 | 0 | 8 | 0 |
+| Scotiabank | 6 | 2 | 1 | 0 | 0 | 0 |
 | Tenpo | 2 | 0 | 0 | 0 | 0 | 0 |
 
-### Ventanas de compra documentadas que cruzan enero
+### Vigencias documentadas que cruzan enero
 
 - Scotiabank · Jumbo · 2027-01-01 a 2027-01-31 · futura · solo investigación
 - Itaú · Happy Point · 2026-11-01 a 2027-01-31 · activa · ya incluida, se conserva solo crédito
@@ -152,6 +166,53 @@ Fuente [RESEARCH.json](RESEARCH.json), PR #44 37dd3fd. Cada variante cuenta una 
 - Itaú · Viceverza · 2026-12-01 a 2027-02-28 · activa · en catálogo
 - Itaú · Nikkei 419 · 2026-12-01 a 2027-02-28 · activa · en catálogo
 - Itaú · Cantina Montt · 2026-12-01 a 2027-01-31 · activa · en catálogo
+- Itaú · Tololo Beef · 2026-12-01 a 2027-04-01 · activa · en catálogo
+- Itaú · Cantina Varas · 2026-12-01 a 2027-01-31 · activa · en catálogo
+- Itaú · Fogón Austral · 2026-12-01 a 2027-02-28 · activa · solo investigación
+- Itaú · Cocina Frau Holle · 2026-12-01 a 2027-02-28 · activa · en catálogo
+- Itaú · Fina Estampa · 2026-12-01 a 2027-02-28 · activa · en catálogo
+- Itaú · La Crepería · 2026-12-01 a 2027-01-31 · activa · en catálogo
+- Itaú · Rhenania · 2026-12-01 a 2027-01-31 · activa · en catálogo
+- Itaú · Trattoria Di Torlaschi · 2026-12-01 a 2027-01-31 · activa · en catálogo
+- Itaú · Chocolates Nougat · 2026-12-01 a 2027-01-31 · activa · en catálogo
+- Itaú · Coya · 2026-12-01 a 2027-02-28 · activa · en catálogo
+- Itaú · Sushi & Burger Home Reñaca · 2026-12-01 a 2027-02-28 · activa · en catálogo
+- Itaú · Durán Bar de Carnes · 2026-12-01 a 2027-01-31 · activa · en catálogo
+- Itaú · Animal Cocktail Lab · 2026-12-01 a 2027-02-28 · activa · solo investigación
+- Itaú · Refugio El Molle — Hotel Boutique · 2026-06-01 a 2027-01-15 · activa · solo investigación
+- Itaú · E-Mobility · 2026-10-01 a 2027-09-30 · activa · solo investigación
+- Itaú · Casa Check — inspección de vivienda · 2026-10-01 a 2027-09-30 · activa · solo investigación
+- Itaú · Sir Fausto · 2026-12-01 a 2027-02-28 · activa · en catálogo
+- Itaú · Puppies and Kittens · 2026-10-01 a 2027-02-28 · activa · en catálogo
+- Itaú · SkinFit — Experiencia Signature · 2026-11-01 a 2027-03-31 · activa · solo investigación
+- Itaú · Wanting Chile · 2026-12-01 a 2027-02-28 · activa · en catálogo
+
+### Itaú · Sprint 06
+
+Se revisaron 15 propuestas normales y cinco especiales. Se incorporaron 13 normales y una especial. Se conservó una sola ficha para cada campaña con varias tarjetas y un tope común. Los 11 restaurantes exigen consumo en el local, aviso al pedir la cuenta y saldo mensual confirmado por titular. Se excluyen la propina y la acumulación.
+
+| Comercio y fuente | Tarjeta | Decisión y condiciones |
+|---|---|---|
+| [Tololo Beef](https://itaubeneficios.cl/lunes-gourmet/tololo-beef/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Legend. No incluye Black. No supongas un saldo independiente para Tololo Beach. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Cantina Varas](https://itaubeneficios.cl/lunes-gourmet/cantina-varas/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Mastercard Black o Visa Signature. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Fogón Austral](https://itaubeneficios.cl/restaurantes/fogon-austral-3/) | Crédito o débito Itaú emitidos en Chile, titular persona natural sin giro comercial. | En revisión. Faltan los días especiales excluidos. Tampoco cubre menú de almuerzo ni happy hour. |
+| [Cocina Frau Holle](https://itaubeneficios.cl/miercoles-gourmet/cocina-frau-holle-2/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo variante Black. No sumes porcentajes ni topes de otras variantes. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Fina Estampa](https://itaubeneficios.cl/martes-gourmet/fina-estampa/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Legend. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [La Crepería](https://itaubeneficios.cl/restaurantes/la-creperia/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo crédito Legend en Los Mirlos 220, local 3, Reñaca. Excluye débito y Business. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Rhenania](https://itaubeneficios.cl/restaurantes/rhenania/) | Crédito Itaú Legend, Mastercard Business, Visa Business o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo carta del restaurante. Confirma apertura en festivos. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $20.000 por titular. Confirma el saldo disponible. |
+| [Trattoria Di Torlaschi](https://itaubeneficios.cl/jueves-gourmet/trattoria-di-torlaschi-2/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Hotel Di Torlaschi, Valdivia. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Chocolates Nougat](https://itaubeneficios.cl/restaurantes/chocolates-nougat/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Mastercard Black o Visa Signature. No se incluye Legend. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $20.000 por titular. Confirma el saldo disponible. |
+| [Coya](https://itaubeneficios.cl/jueves-gourmet/coya/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Arica. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Sushi & Burger Home Reñaca](https://itaubeneficios.cl/miercoles-gourmet/sushi-burger-home-renaca/) | Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · No incluye el delivery del martes. No sumes topes por tarjeta. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Durán Bar de Carnes](https://itaubeneficios.cl/miercoles-gourmet/duran-bar-de-carnes-3/) | Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · San Pedro de la Paz. No sumes topes por tarjeta. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Animal Cocktail Lab](https://itaubeneficios.cl/restaurantes/animal-cocktail-lab/) | Crédito o débito Itaú emitidos en Chile, titular persona natural sin giro comercial. | En revisión. Faltan las fechas especiales excluidas. La billetera digital solo corresponde a crédito. Débito requiere tarjeta física. |
+| [Refugio El Molle — Hotel Boutique](https://itaubeneficios.cl/viajes/refugio-el-molle/) | Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial. | En revisión. Domingo a jueves corresponde a estadía. Requiere anticipo del 50%, tarjeta física y distinción entre tarifa base y saldo. |
+| [E-Mobility](https://itaubeneficios.cl/de-compras/e-mobility/) | Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial. | En revisión. Separar 25% para accesorios y seguridad de 20% para las categorías de vehículos indicadas. Sin día de compra específico. |
+| [Casa Check — inspección de vivienda](https://itaubeneficios.cl/hogar/casa-check/) | Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial. | En revisión. El 30% se aplica sobre el neto. La tarifa mínima de 1,6 UF más IVA requiere separar impuestos y cargos. |
+| [Sir Fausto](https://itaubeneficios.cl/de-compras/sir-fausto/) | Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 30% · Usa el mecanismo de cupón de la ficha oficial. Excluye tónicos de barba y anticaída y los packs que los incluyen. No admite Condell, Blue, Gold, Platinum, Business ni Rappi. Tope $15.000 sin periodicidad confirmada. Consulta el saldo con Itaú. |
+| [Puppies and Kittens](https://itaubeneficios.cl/de-compras/puppies-and-kittens/) | Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile. | Alta. 30% · Solicita en caja solo en Vitacura, Plaza Egaña o Las Condes. No incluye servicios ni compra web. No acumulable. Tope de $13.000 por transacción. |
+| [SkinFit — Experiencia Signature](https://itaubeneficios.cl/belleza-y-salud/skinfit/) | Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, persona natural sin giro comercial. | En revisión. El miércoles corresponde a atención. Falta la periodicidad de los $40.000 y hay discrepancia sobre Gift Cards. |
+| [Wanting Chile](https://itaubeneficios.cl/hogar/wanting-chile/) | Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial. | Alta. 25% · Solo crédito elegible en Los Plátanos 2738, Macul. No incluye débito, Condell, Amex, Business ni Rappi. No acumulable. Tope no informado. Confirma antes de pagar. |
 
 ### Condiciones multibanco
 

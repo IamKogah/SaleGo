@@ -70,7 +70,7 @@ function report(){
  }
  lines.push('',...require('./recovery696.cjs')(offers,research));
  lines.push('','## Investigación de Dot','',
- 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 37dd3fd. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Activas y futuras requieren rango de compra verificado que cruza enero. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
+ 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 a38a118. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
  '| Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |',
  '|---|---:|---:|---:|---:|---:|---:|');
  for(const bank of banks){
@@ -78,9 +78,25 @@ function report(){
   lines.push(table([bank,rows.length,count(rows,o=>covers(o)&&o.start<=cutoff),count(rows,o=>covers(o)&&o.start>cutoff),
    count(rows,o=>!o.start&&o.end>=first),count(rows,o=>['pending','contradictory'].includes(o.status)),count(rows,expired)]));
  }
- lines.push('','### Ventanas de compra documentadas que cruzan enero','');
+ lines.push('','### Vigencias documentadas que cruzan enero','');
  for(const o of research.filter(covers))
   lines.push('- '+o.bank+' · '+o.merchant+' · '+o.start+' a '+o.end+' · '+(o.start>cutoff?'futura':'activa')+(o.merchant==='Happy Point'?' · ya incluida, se conserva solo crédito':offers.some(x=>x.url===o.sources[0].url&&x.bank===o.bank)?' · en catálogo':' · solo investigación'));
+ lines.push('','### Itaú · Sprint 06','',
+  'Se revisaron 15 propuestas normales y cinco especiales. Se incorporaron 13 normales y una especial. Se conservó una sola ficha para cada campaña con varias tarjetas y un tope común. Los 11 restaurantes exigen consumo en el local, aviso al pedir la cuenta y saldo mensual confirmado por titular. Se excluyen la propina y la acumulación.','',
+  '| Comercio y fuente | Tarjeta | Decisión y condiciones |','|---|---|---|');
+ const pending=new Map([
+  ['Fogón Austral','Faltan los días especiales excluidos. Tampoco cubre menú de almuerzo ni happy hour.'],
+  ['Animal Cocktail Lab','Faltan las fechas especiales excluidas. La billetera digital solo corresponde a crédito. Débito requiere tarjeta física.'],
+  ['Refugio El Molle — Hotel Boutique','Domingo a jueves corresponde a estadía. Requiere anticipo del 50%, tarjeta física y distinción entre tarifa base y saldo.'],
+  ['E-Mobility','Separar 25% para accesorios y seguridad de 20% para las categorías de vehículos indicadas. Sin día de compra específico.'],
+  ['Casa Check — inspección de vivienda','El 30% se aplica sobre el neto. La tarifa mínima de 1,6 UF más IVA requiere separar impuestos y cargos.'],
+  ['SkinFit — Experiencia Signature','El miércoles corresponde a atención. Falta la periodicidad de los $40.000 y hay discrepancia sobre Gift Cards.']
+ ]);
+ for(const r of research.filter(x=>x.bank==='Itaú'&&x.restrictions.startsWith('Sprint 04'))){
+  const row=offers.find(o=>o.bank===r.bank&&o.url===r.sources[0].url);
+  const decision=row?'Alta. '+row.discount+' · '+row.terms:'En revisión. '+pending.get(r.merchant);
+  lines.push(table(['['+r.merchant+']('+r.sources[0].url+')',r.cards,decision]));
+ }
  lines.push('','### Condiciones multibanco','',
   'Sprint 05 añade Viña Santa Cruz solo para tours y experiencias seleccionados, de martes a jueves, con reserva cuando corresponda. El tope desconocido bloquea el cálculo. Ágape Restobar exige Legend. Viceverza, Nikkei 419 y Cantina Montt exigen Mastercard Black o Visa Signature. Los cuatro restaurantes tienen tope mensual de $100.000 por titular, sin propinas ni acumulación. Cantina Montt excluye el 31/12/2026.','',
   'Refugia Chiloé permanece en investigación. Wellness Relax exige tres noches como mínimo, reserva por el portal del banco y crédito Legend o Black (Mastercard Black o Visa Signature) emitido en Chile. Full Experience ofrece 20% y Half Board 15%. No acumulable. Exclusiones del 18/12/2026 al 11/01/2027 y del 04 al 08/02/2027, inclusive. No hay días de compra confirmados. No se habilitan alertas ni cálculos.','',
