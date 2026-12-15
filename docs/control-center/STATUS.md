@@ -44,3 +44,6 @@ Por actualización: fecha, versión, commit/PR, tareas terminadas, pruebas y res
 - **Límites**. No se han recibido informes reales. Los eventos se acumulan localmente. El panel necesita una importación por corte. Los archivos son seudónimos y no deben subirse al repositorio. La retención solo incluye ventanas de observación completas.
 - **Próximo corte**. Recibir la muestra voluntaria por canal privado, excluir pruebas, informar cobertura y registrar únicamente cifras agregadas. Sin bloqueos para el piloto manual. Una recogida central automática requeriría decidir y autorizar el canal de recepción.
 - **Despliegue verificado**. [Pages 49500097922](https://github.com/IamKogah/SaleGo/actions/runs/49500097922) aprobado, actualización `1f0d649`. HTML y JS públicos idénticos a la entrega. En Chromium aislado se comprobó el estado desactivado, la restricción a pruebas de WebDriver, el registro de interés simulado y el borrado. Sin sesión de administrador de producción. [PR #50](https://github.com/IamKogah/SaleGo/pull/50), documentación `1473448` y verificación.
+
+## 2026-12-15 · Bank First Verification
+Política solicitada por el fundador; propuesta en rama bank-first-695. Pendiente integración y CI. No implica nuevas promociones verificadas ni despliegue.
