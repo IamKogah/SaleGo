@@ -34,3 +34,16 @@ class DeepTests(unittest.TestCase):
   hints=x['evidence']['date_role_hints']
   self.assertEqual([(h['literal'],h['role_hint']) for h in hints],[('31 de diciembre de 2026','purchase'),('11 de enero de 2027','cashback')])
   self.assertTrue(all(h['status']=='review_required' for h in hints))
+
+ def test_live_pilot_itau_restrictions(self):
+  p=self.page('<h1>Dominga Bistró Iquique</h1><p>40% de descuento todos los jueves.</p><p>Beneficio no disponible el 31 de diciembre de 2026.</p><p>Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular.</p>')
+  x=deep.extract('Itaú','https://itaubeneficios.cl/jueves-gourmet/dominga-bistro-iquique-2/',p,'2026-12-15')
+  self.assertTrue(any(c['clp']==100000 and c.get('period_hint')=='monthly' for c in x['evidence']['caps']))
+  self.assertTrue(any(h['literal']=='31 de diciembre de 2026' and h['role_hint']=='exclusion' for h in x['evidence']['date_role_hints']))
+  self.assertEqual(x['status'],'review_required')
+ def test_live_pilot_soft_not_found(self):
+  p=self.page('<h1>La página que buscas no está disponible.</h1><p>Comprueba la ruta ingresada.</p>')
+  x=deep.extract('BancoEstado','https://nwm.bancoestado.cl/test',p,'2026-12-15')
+  self.assertIsNone(x['record'])
+  self.assertEqual(x['reason'],'Página no disponible (respuesta HTML)')
+  self.assertEqual(x['status'],'review_required')
