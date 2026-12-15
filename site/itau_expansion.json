@@ -1171,5 +1171,164 @@
     ],
     "reviewed_precision": true,
     "reviewed_58": true
+  },
+  {
+    "name": "Viña Santa Cruz — tours y experiencias",
+    "bank": "Itaú",
+    "category": "Turismo",
+    "discount": "20%",
+    "card": "Crédito Itaú Legend, Black (Mastercard Black o Visa Signature) o Blue emitido en Chile; titular persona natural sin giro comercial.",
+    "start": "2026-07-01",
+    "end": "2027-05-23",
+    "days": [
+      2,
+      3,
+      4
+    ],
+    "terms": "Solo tours y experiencias seleccionados; no eventos privados, programas especiales, actividades corporativas ni productos externos. Sujeto a reserva/disponibilidad. No acumulable. Pagar con tarjeta elegible; reserva previa donde corresponda. Tope no informado. Confirma productos y disponibilidad con el establecimiento.",
+    "url": "https://itaubeneficios.cl/viajes/vina-santa-cruz/",
+    "checked": "2026-12-15",
+    "id": "itau696-vina-santa-cruz",
+    "card_products": [
+      "Legend",
+      "Black",
+      "Signature",
+      "Blue"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true
+  },
+  {
+    "name": "Ágape Restobar",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      5
+    ],
+    "terms": "Consumo presencial, excluye propinas; no acumulable. Avisar al pedir la cuenta y pagar con crédito elegible. Tope mensual de $100.000 por titular. Confirma saldo y si se comparte con otras promociones.",
+    "url": "https://itaubeneficios.cl/viernes-gourmet/agape-restobar-legend/",
+    "checked": "2026-12-15",
+    "id": "itau696-agape-restobar-legend",
+    "card_products": [
+      "Legend"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_scope": "holder",
+    "cap_period": "monthly"
+  },
+  {
+    "name": "Viceverza",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      2
+    ],
+    "terms": "Consumo presencial, excluye propinas; no acumulable. Avisar al pedir la cuenta y pagar con crédito elegible. Tope mensual de $100.000 por titular. Confirma saldo y si se comparte con otras promociones.",
+    "url": "https://itaubeneficios.cl/martes-gourmet/viceverza-2/",
+    "checked": "2026-12-15",
+    "id": "itau696-viceverza-2",
+    "card_products": [
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_scope": "holder",
+    "cap_period": "monthly"
+  },
+  {
+    "name": "Nikkei 419",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      3
+    ],
+    "terms": "Consumo presencial, excluye propinas; no acumulable. Avisar al pedir la cuenta y pagar con crédito elegible. Tope mensual de $100.000 por titular. Confirma saldo y si se comparte con otras promociones.",
+    "url": "https://itaubeneficios.cl/miercoles-gourmet/nikkei-419-2/",
+    "checked": "2026-12-15",
+    "id": "itau696-nikkei-419-2",
+    "card_products": [
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_scope": "holder",
+    "cap_period": "monthly"
+  },
+  {
+    "name": "Cantina Montt",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro.",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      4
+    ],
+    "terms": "Consumo presencial, excluye propinas; no acumulable. Excluye expresamente el 31/12/2026. Avisar al pedir la cuenta y pagar con crédito elegible. Tope mensual de $100.000 por titular. Confirma saldo y si se comparte con otras promociones.",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/cantina-montt-2/",
+    "checked": "2026-12-15",
+    "id": "itau696-cantina-montt-2",
+    "card_products": [
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_scope": "holder",
+    "cap_period": "monthly",
+    "excluded_dates": [
+      "2026-12-31"
+    ]
   }
 ]
