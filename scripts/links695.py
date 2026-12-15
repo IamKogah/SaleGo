@@ -12,6 +12,7 @@ from commercial695 import FILES, HOLDS, RESEARCH, ROOT, day_now, read, urlkey
 from precision673 import HOSTS, NoRedirect, UA, safe
 
 RESEARCH_HOSTS = {
+    'www.americanexpress.com',
     'municipal.cl','www.meltpizzas.com',
     'www.elclubsanmiguel.com','www.transvip.cl','gamamobility.cl','sushithai.cl',
     'sitiospublicos.bancoedwards.cl','www.candelabistro.cl','www.autentikofrenchtakos.cl',
