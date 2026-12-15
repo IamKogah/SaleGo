@@ -53,6 +53,7 @@ function report(){
   const days=Array.from({length:31},(_,i)=>i+1).filter(i=>ctx.applies(o,'2027-01-'+String(i).padStart(2,'0')));
   lines.push('- '+o.bank+' · ['+o.name+']('+o.url+') · '+(days.length===31?'todos los días':days.join(', '))+' · fin '+o.end);
  }
+ lines.push('',...require('./recovery696.cjs')(offers));
  lines.push('','## Investigación de Dot','',
  'Fuente [RESEARCH.json](RESEARCH.json), PR #44 e99370d. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Activas y futuras requieren rango de compra verificado que cruza enero. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
  '| Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |',

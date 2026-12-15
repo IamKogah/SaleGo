@@ -33,6 +33,40 @@ Proyección sujeta a revisión de fuentes y a las condiciones de cada ficha. No 
 - Itaú · [Laika Mascotas](https://itaubeneficios.cl/mascotas/laika/) · 7, 14, 21, 28 · fin 2027-02-28
 - Itaú · [Piso 28](https://itaubeneficios.cl/jueves-gourmet/piso-28/) · 7, 14, 21, 28 · fin 2027-01-31
 
+## Revisión de las 27 fichas originales de Banco de Chile
+
+Todas tienen fechas explícitas de diciembre. El primer día compatible con la pauta semanal solo sirve para planificar la revisión bancaria. Para habilitarlo se necesita confirmar la vigencia, el canal, las restricciones y la fecha dentro de los siete días anteriores. Ambas sucursales de Don Teo terminan el 1 de enero sin un día compatible.
+
+| Ficha oficial | Última fecha habilitada | Fin | Primer día a contrastar | Revisar desde |
+|---|---|---|---|---|
+| [Lee](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lee) | 2026-12-21 | 2027-03-31 | 2027-01-04 | 2026-12-28 |
+| [Wrangler](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wrangler) | 2026-12-21 | 2027-03-31 | 2027-01-04 | 2026-12-28 |
+| [Haka Honu](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/haka-honu) | 2026-12-15 | 2027-05-30 | 2027-01-05 | 2026-12-29 |
+| [Lippi](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lippi) | 2026-12-16 | 2027-05-30 | 2027-01-06 | 2026-12-30 |
+| [Piwén](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen) | 2026-12-16 | 2027-05-31 | 2027-01-06 | 2026-12-30 |
+| [Dr. Pet](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dr-pet) | 2026-12-15 | 2027-02-09 | 2027-01-05 | 2026-12-29 |
+| [El Volcán](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-volcan) | 2026-12-16 | 2027-06-30 | 2027-01-06 | 2026-12-30 |
+| [Acuario Vivamar](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/acuario-vivamar) | 2026-12-21 | 2028-02-28 | 2027-01-01 | 2026-12-25 |
+| [Oakberry](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/oakberry) | 2026-12-21 | 2027-03-31 | 2027-01-04 | 2026-12-28 |
+| [Coppelia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/coppelia) | 2026-12-16 | 2027-02-28 | 2027-01-06 | 2026-12-30 |
+| [Gorilas](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/gorilas) | 2026-12-17 | 2027-09-30 | 2027-01-07 | 2026-12-31 |
+| [Clínica Kibido — ortodoncia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-kibido) | 2026-12-21 | 2027-06-30 | 2027-01-01 | 2026-12-25 |
+| [The Home Studio — asesoría online](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/the-home-studio) | 2026-12-21 | 2027-05-31 | 2027-01-01 | 2026-12-25 |
+| [La Calesa Valdivia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-calesa-valdivia) | 2026-12-16 | 2027-12-01 | 2027-01-06 | 2026-12-30 |
+| [Don Teo – Machalí](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-machali) | 2026-12-17 | 2027-01-01 | Sin coincidencia | — |
+| [Rogusta](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rogusta) | 2026-12-15 | 2027-03-31 | 2027-01-05 | 2026-12-29 |
+| [Ágape](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/agape) | 2026-12-17 | 2027-03-31 | 2027-01-07 | 2026-12-31 |
+| [Chile Lindo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chile-lindo) | 2026-12-15 | 2027-03-31 | 2027-01-05 | 2026-12-29 |
+| [Don Teo – Las Condes](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-las-condes) | 2026-12-21 | 2027-01-01 | Sin coincidencia | — |
+| [Pangoa](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pangoa) | 2026-12-21 | 2027-03-31 | 2027-01-04 | 2026-12-28 |
+| [Turin Ristorante](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/turin-ristorante) | 2026-12-15 | 2027-03-31 | 2027-01-05 | 2026-12-29 |
+| [La Quinta Pata al Gato](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-quinta-pata-al-gato) | 2026-12-21 | 2027-03-31 | 2027-01-01 | 2026-12-25 |
+| [Mulata](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mulata) | 2026-12-15 | 2027-03-31 | 2027-01-05 | 2026-12-29 |
+| [Lounge](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lounge) | 2026-12-20 | 2027-07-31 | 2027-01-03 | 2026-12-27 |
+| [Restaurante Aquí Jaime](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-aqui-jaime) | 2026-12-21 | 2027-04-30 | 2027-01-04 | 2026-12-28 |
+| [La Cevichería](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-cevicheria) | 2026-12-17 | 2027-05-31 | 2027-01-07 | 2026-12-31 |
+| [Tomali’s Food](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tomali-s-food) | 2026-12-21 | 2027-11-20 | 2027-01-04 | 2026-12-28 |
+
 ## Investigación de Dot
 
 Fuente [RESEARCH.json](RESEARCH.json), PR #44 e99370d. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Activas y futuras requieren rango de compra verificado que cruza enero. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
