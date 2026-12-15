@@ -44,3 +44,11 @@ Por actualización: fecha, versión, commit/PR, tareas terminadas, pruebas y res
 - **Límites**. No se han recibido informes reales. Los eventos se acumulan localmente. El panel necesita una importación por corte. Los archivos son seudónimos y no deben subirse al repositorio. La retención solo incluye ventanas de observación completas.
 - **Próximo corte**. Recibir la muestra voluntaria por canal privado, excluir pruebas, informar cobertura y registrar únicamente cifras agregadas. Sin bloqueos para el piloto manual. Una recogida central automática requeriría decidir y autorizar el canal de recepción.
 - **Despliegue verificado**. [Pages 49500097922](https://github.com/IamKogah/SaleGo/actions/runs/49500097922) aprobado, actualización `1f0d649`. HTML y JS públicos idénticos a la entrega. En Chromium aislado se comprobó el estado desactivado, la restricción a pruebas de WebDriver, el registro de interés simulado y el borrado. Sin sesión de administrador de producción. [PR #50](https://github.com/IamKogah/SaleGo/pull/50), documentación `1473448` y verificación.
+
+## 2026-12-15 · SaleGo 6.9.6 · Integridad comercial en integration-696-staging
+
+- Se aplicó c62743a del PR #55 sobre 1a13ff3 sin conflictos en c8532a9. Se adaptó la prueba para investigación vacía. El PR sigue abierto porque su historial incluye #44. Se excluyeron #44, #53 y #54.
+- Temu conserva dos variantes separadas. Dunkin y Buin Zoo quedan fuera del catálogo y se filtran en copias locales hasta resolver las discrepancias de vigencia y canal.
+- Pasaron las 5 pruebas de test_commercial695.py. commercial695.py contó 336 fichas, 0 duplicados, 0 vencidas y 0 con más de 7 días. Las 336 carecen de evidencia comercial independiente en el registro local. Queda pendiente su contraste.
+- Se reutilizó la [regresión de GitHub Actions](https://github.com/IamKogah/SaleGo/actions/runs/49580188617) aprobada para 4bc7267 del PR, incluidos offline, fusión temporal y WebKit. El catálogo y la interfaz coinciden. La ejecución no cubre el commit selectivo exacto.
+- Sin cambios en Firebase ni despliegue a producción.
