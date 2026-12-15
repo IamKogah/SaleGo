@@ -1506,18 +1506,23 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar.",
-      "restrictions": "AMEX For Foodies: martes, cobertura de enero desde diciembre. Porcentaje, tarjetas y fechas documentadas; no automatizar el tope hasta resolver sus términos. Excluye propina; el local puede exceptuar fechas comerciales o feriados.",
+      "restrictions": "AMEX For Foodies: martes, cobertura de enero desde diciembre. Porcentaje, tarjetas y fechas documentadas; no automatizar el tope hasta resolver sus términos. Excluye propina; el local puede exceptuar fechas comerciales o feriados. Sprint 04: la red American Express coincide con las bases específicas del emisor en usar la cuenta, no un tope acumulable por tarjeta. No se pudo establecer cómo se reinicia el límite mensual/diario, ni asignarlo por local. No calcular el beneficio hasta resolver.",
       "sources": [
         {
           "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
           "checked": "2026-12-15",
           "evidence": "Campaña RM: 50% martes en Cnit, fin 28/02/2027. Dos redacciones del tope de $50.000 en la misma ficha."
+        },
+        {
+          "url": "https://www.americanexpress.com/es-cl/network/beneficios/restaurantes.htm",
+          "checked": "2026-12-15",
+          "evidence": "La red oficial confirma $50.000 y wording diario por cuenta y mes, permite más de una tarjeta elegible sin justificar topes independientes, no permite dividir el total para ampliar el beneficio."
         }
       ],
       "checked": "2026-12-15",
       "status": "pending",
       "conflicts": [
-        "Resumen del banco: tope diario por tarjeta. Bases: $50.000 diarios por cuenta y por mes. Falta confirmar cómo se agrega el tope."
+        "Resumen Santander: diario por tarjeta. Bases Santander y American Express: diario por cuenta y por mes. No publicar un tope por tarjeta ni interpretar reinicio mensual o diario sin aclaración."
       ]
     },
     {
@@ -1979,17 +1984,24 @@
         "online"
       ],
       "code_required": "Códigos públicos BCIMACHC/BCIMACHD según medio, sin guardar datos de tarjeta.",
-      "restrictions": "Vencimiento definitivo de compra de esta edición en diciembre; vuelo puede ocurrir hasta el 20/06/2027. Compra miércoles con al menos 14 días de anticipación. Salidas 23/12 al 03/01 y 29–31/01 hasta 10%, no aplicar titulares máx. 20–30%. Hasta 100 asientos por ruta al mes. No cuenta como compra válida en enero.",
+      "restrictions": "Sprint 04: ambas fuentes conservan compras de miércoles hasta el 31/12, no en enero. Diferencia para la variante MACHBANK débito/prepago/botón: el emisor excluye ciertas salidas (23/12–03/01 y 25/01–14/02, entre otras), mientras la aerolínea describe hasta 10% en parte de esas fechas. No garantizar descuento, ni afirmar que la norma de MACHBANK determina la variante crédito Bci. Mantener reserva de publicación para variantes afectadas.",
       "sources": [
         {
           "url": "https://jetsmart.com/cl/es/sites/alianza-bci-machbank-lider/descuento-miercoles",
           "checked": "2026-12-15",
           "evidence": "Bases del operador: ventana de compra distinta de la ventana de vuelo, cupo y fechas con límite especial."
+        },
+        {
+          "url": "https://bases.somosmach.com/hc/es/articles/51063926904973-Legales-Campa%C3%B1as-y-promociones-Vigentes-Diciembre-2026",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas MACHBANK: hasta 20% débito, prepago o botón; BCIMACHD; compra miércoles hasta 31/12 y bloques de vuelos excluidos."
         }
       ],
       "checked": "2026-12-15",
-      "status": "verified",
-      "conflicts": []
+      "status": "contradictory",
+      "conflicts": [
+        "Para la variante MACHBANK, la aerolínea anuncia hasta 10% en algunas fechas peak que las bases de MACHBANK excluyen. El cierre de compra de diciembre no se disputa."
+      ]
     },
     {
       "merchant": "CinePlanet — entradas 2D",
@@ -2940,18 +2952,23 @@
         "presencial"
       ],
       "code_required": "Solicitar antes de pagar presencialmente.",
-      "restrictions": "AMEX For Foodies, vigente desde diciembre y cubre enero. Local: Alonso de Córdova 2767, Vitacura. No incluye propina, vinos en botella, tienda, tabaco, cuentas divididas, pedidos para llevar o por apps. No acumulable; confirmar feriados o fechas especiales. El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante.",
+      "restrictions": "AMEX For Foodies, vigente desde diciembre y cubre enero. Local: Alonso de Córdova 2767, Vitacura. No incluye propina, vinos en botella, tienda, tabaco, cuentas divididas, pedidos para llevar o por apps. No acumulable; confirmar feriados o fechas especiales. El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante. Sprint 04: la red American Express coincide con las bases específicas del emisor en usar la cuenta, no un tope acumulable por tarjeta. No se pudo establecer cómo se reinicia el límite mensual/diario, ni asignarlo por local. No calcular el beneficio hasta resolver.",
       "sources": [
         {
           "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
           "checked": "2026-12-15",
           "evidence": "Calendario oficial para La Mesa, Alonso de Córdova 2767, Vitacura, más bases AMEX con condiciones y vigencia regional."
+        },
+        {
+          "url": "https://www.americanexpress.com/es-cl/network/beneficios/restaurantes.htm",
+          "checked": "2026-12-15",
+          "evidence": "La red oficial confirma $50.000 y wording diario por cuenta y mes, permite más de una tarjeta elegible sin justificar topes independientes, no permite dividir el total para ampliar el beneficio."
         }
       ],
       "checked": "2026-12-15",
       "status": "pending",
       "conflicts": [
-        "El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante."
+        "Resumen Santander: diario por tarjeta. Bases Santander y American Express: diario por cuenta y por mes. No publicar un tope por tarjeta ni interpretar reinicio mensual o diario sin aclaración."
       ]
     },
     {
@@ -2973,18 +2990,23 @@
         "presencial"
       ],
       "code_required": "Solicitar antes de pagar presencialmente.",
-      "restrictions": "AMEX For Foodies, vigente desde diciembre y cubre enero. Local: Nueva Costanera 3950, Vitacura. No incluye propina, vinos en botella, tienda, tabaco, cuentas divididas, pedidos para llevar o por apps. No acumulable; confirmar feriados o fechas especiales. El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante.",
+      "restrictions": "AMEX For Foodies, vigente desde diciembre y cubre enero. Local: Nueva Costanera 3950, Vitacura. No incluye propina, vinos en botella, tienda, tabaco, cuentas divididas, pedidos para llevar o por apps. No acumulable; confirmar feriados o fechas especiales. El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante. Sprint 04: la red American Express coincide con las bases específicas del emisor en usar la cuenta, no un tope acumulable por tarjeta. No se pudo establecer cómo se reinicia el límite mensual/diario, ni asignarlo por local. No calcular el beneficio hasta resolver.",
       "sources": [
         {
           "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
           "checked": "2026-12-15",
           "evidence": "Calendario oficial para Ronda, Nueva Costanera 3950, Vitacura, más bases AMEX con condiciones y vigencia regional."
+        },
+        {
+          "url": "https://www.americanexpress.com/es-cl/network/beneficios/restaurantes.htm",
+          "checked": "2026-12-15",
+          "evidence": "La red oficial confirma $50.000 y wording diario por cuenta y mes, permite más de una tarjeta elegible sin justificar topes independientes, no permite dividir el total para ampliar el beneficio."
         }
       ],
       "checked": "2026-12-15",
       "status": "pending",
       "conflicts": [
-        "El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante."
+        "Resumen Santander: diario por tarjeta. Bases Santander y American Express: diario por cuenta y por mes. No publicar un tope por tarjeta ni interpretar reinicio mensual o diario sin aclaración."
       ]
     },
     {
@@ -3006,18 +3028,23 @@
         "presencial"
       ],
       "code_required": "Solicitar antes de pagar presencialmente.",
-      "restrictions": "AMEX For Foodies, vigente desde diciembre y cubre enero. Local: Alonso de Córdova 4226, Vitacura. No incluye propina, vinos en botella, tienda, tabaco, cuentas divididas, pedidos para llevar o por apps. No acumulable; confirmar feriados o fechas especiales. El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante.",
+      "restrictions": "AMEX For Foodies, vigente desde diciembre y cubre enero. Local: Alonso de Córdova 4226, Vitacura. No incluye propina, vinos en botella, tienda, tabaco, cuentas divididas, pedidos para llevar o por apps. No acumulable; confirmar feriados o fechas especiales. El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante. Sprint 04: la red American Express coincide con las bases específicas del emisor en usar la cuenta, no un tope acumulable por tarjeta. No se pudo establecer cómo se reinicia el límite mensual/diario, ni asignarlo por local. No calcular el beneficio hasta resolver.",
       "sources": [
         {
           "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
           "checked": "2026-12-15",
           "evidence": "Calendario oficial para Sicily, Alonso de Córdova 4226, Vitacura, más bases AMEX con condiciones y vigencia regional."
+        },
+        {
+          "url": "https://www.americanexpress.com/es-cl/network/beneficios/restaurantes.htm",
+          "checked": "2026-12-15",
+          "evidence": "La red oficial confirma $50.000 y wording diario por cuenta y mes, permite más de una tarjeta elegible sin justificar topes independientes, no permite dividir el total para ampliar el beneficio."
         }
       ],
       "checked": "2026-12-15",
       "status": "pending",
       "conflicts": [
-        "El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante."
+        "Resumen Santander: diario por tarjeta. Bases Santander y American Express: diario por cuenta y por mes. No publicar un tope por tarjeta ni interpretar reinicio mensual o diario sin aclaración."
       ]
     },
     {
@@ -3039,18 +3066,23 @@
         "presencial"
       ],
       "code_required": "Solicitar antes de pagar presencialmente.",
-      "restrictions": "AMEX For Foodies, vigente desde diciembre y cubre enero. Local: Av. del Mar 995, Maitencillo. No incluye propina, vinos en botella, tienda, tabaco, cuentas divididas, pedidos para llevar o por apps. No acumulable; confirmar feriados o fechas especiales. El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante.",
+      "restrictions": "AMEX For Foodies, vigente desde diciembre y cubre enero. Local: Av. del Mar 995, Maitencillo. No incluye propina, vinos en botella, tienda, tabaco, cuentas divididas, pedidos para llevar o por apps. No acumulable; confirmar feriados o fechas especiales. El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante. Sprint 04: la red American Express coincide con las bases específicas del emisor en usar la cuenta, no un tope acumulable por tarjeta. No se pudo establecer cómo se reinicia el límite mensual/diario, ni asignarlo por local. No calcular el beneficio hasta resolver.",
       "sources": [
         {
           "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
           "checked": "2026-12-15",
           "evidence": "Calendario oficial para Jeró Bistro de Mar, Av. del Mar 995, Maitencillo, más bases AMEX con condiciones y vigencia regional."
+        },
+        {
+          "url": "https://www.americanexpress.com/es-cl/network/beneficios/restaurantes.htm",
+          "checked": "2026-12-15",
+          "evidence": "La red oficial confirma $50.000 y wording diario por cuenta y mes, permite más de una tarjeta elegible sin justificar topes independientes, no permite dividir el total para ampliar el beneficio."
         }
       ],
       "checked": "2026-12-15",
       "status": "pending",
       "conflicts": [
-        "El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante."
+        "Resumen Santander: diario por tarjeta. Bases Santander y American Express: diario por cuenta y por mes. No publicar un tope por tarjeta ni interpretar reinicio mensual o diario sin aclaración."
       ]
     },
     {
@@ -3072,18 +3104,23 @@
         "presencial"
       ],
       "code_required": "Solicitar antes de pagar presencialmente.",
-      "restrictions": "AMEX For Foodies, vigente desde diciembre y cubre enero. Local: Av. Borgoño 22900, Concón. No incluye propina, vinos en botella, tienda, tabaco, cuentas divididas, pedidos para llevar o por apps. No acumulable; confirmar feriados o fechas especiales. El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante.",
+      "restrictions": "AMEX For Foodies, vigente desde diciembre y cubre enero. Local: Av. Borgoño 22900, Concón. No incluye propina, vinos en botella, tienda, tabaco, cuentas divididas, pedidos para llevar o por apps. No acumulable; confirmar feriados o fechas especiales. El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante. Sprint 04: la red American Express coincide con las bases específicas del emisor en usar la cuenta, no un tope acumulable por tarjeta. No se pudo establecer cómo se reinicia el límite mensual/diario, ni asignarlo por local. No calcular el beneficio hasta resolver.",
       "sources": [
         {
           "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
           "checked": "2026-12-15",
           "evidence": "Calendario oficial para Winecaina, Av. Borgoño 22900, Concón, más bases AMEX con condiciones y vigencia regional."
+        },
+        {
+          "url": "https://www.americanexpress.com/es-cl/network/beneficios/restaurantes.htm",
+          "checked": "2026-12-15",
+          "evidence": "La red oficial confirma $50.000 y wording diario por cuenta y mes, permite más de una tarjeta elegible sin justificar topes independientes, no permite dividir el total para ampliar el beneficio."
         }
       ],
       "checked": "2026-12-15",
       "status": "pending",
       "conflicts": [
-        "El resumen describe un tope diario por tarjeta; el legal añade por cuenta y por mes. No automatizar ni asignar un nuevo tope a cada restaurante."
+        "Resumen Santander: diario por tarjeta. Bases Santander y American Express: diario por cuenta y por mes. No publicar un tope por tarjeta ni interpretar reinicio mensual o diario sin aclaración."
       ]
     },
     {
@@ -4583,31 +4620,861 @@
       "cards": "Tarjeta Cencosud Scotiabank emitida por CAT Administradora de Tarjetas S.A.",
       "required_plan": null,
       "cap_clp": 40000,
-      "cap_period": "por cliente en bases del emisor; no informa reinicio",
+      "cap_period": null,
       "minimum_clp": null,
       "channels": [
         "online",
         "presencial"
       ],
       "code_required": "Anunciar en caja o usar el mecanismo del emisor en Melt App o meltpizzas.com sin almacenar datos de tarjeta.",
-      "restrictions": "Vencimiento conservador del emisor. Excluye promociones, bebidas, Holy Cheese, productos en oferta, combos y lanzamientos según la fuente aplicable. No cubre despacho ni propina (emisor); mínimo del canal, no informado en cifra. No confundir con acuerdo Santander del martes. No usar en enero hasta conciliar vigencias.",
+      "restrictions": "Sprint 04: persiste discrepancia comercial en fechas y unidad del tope. Mantener fin conservador en diciembre y no automatizar ni publicar enero. Compra en tienda/web según tarjeta. El mínimo y despacho se consultan por canal; no copiar condiciones de la variante Santander.",
       "sources": [
         {
           "url": "https://www.tarjetacencosud.cl/publico/beneficios/landing/melt-pizzas",
           "checked": "2026-12-15",
-          "evidence": "Bases específicas del emisor: miércoles de diciembre 2026, 35% y tope $40.000 por cliente."
+          "evidence": "La ficha del emisor cita $40.000 por compra en el bloque de activación y $40.000 por cliente en las condiciones de los miércoles de diciembre."
         },
         {
           "url": "https://www.meltpizzas.com/bases-legales",
           "checked": "2026-12-15",
-          "evidence": "La sección de la misma alianza anuncia vigencia al 27/01/2027 a las 23:59; plazo distinto del emisor."
+          "evidence": "La sección específica Cencosud dice hasta 27/01/2027 23:59 y máximo $40.000; no resuelve el período."
         }
       ],
       "checked": "2026-12-15",
       "status": "contradictory",
       "conflicts": [
-        "Banco: miércoles de diciembre de 2026. Comercio: miércoles hasta 27/01/2027. Sin renovación inequívoca."
+        "Emisor: miércoles de diciembre. Comercio: hasta el 27/01/2027 23:59.",
+        "El emisor anuncia $40.000 por compra, pero sus condiciones fijan $40.000 por cliente. No interpretar la unidad ni el reinicio."
       ]
+    },
+    {
+      "merchant": "Tololo Beef",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        1
+      ],
+      "start": "2026-12-01",
+      "end": "2027-04-01",
+      "cards": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. La otra ficha Black se contradice con sus propias exclusiones. No incluir Black ni suponer un tope separado para Tololo Beach.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beef/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-04-01, tasa 40%, días 1 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cantina Varas",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        1
+      ],
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "cards": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. No extender a otros productos mencionados en bases generales para esta ficha.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/lunes-gourmet/cantina-varas/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-01-31, tasa 40%, días 1 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Fogón Austral",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "25%",
+      "days": [
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito o débito Itaú emitidos en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. Excluye menú de almuerzo, happy hour y días especiales indicados por el banco.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/restaurantes/fogon-austral-3/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-02-28, tasa 25%, días 4 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cocina Frau Holle",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        3
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. Mantener el alcance de la ficha Black. No sumar tasas ni topes de otras variantes.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/miercoles-gourmet/cocina-frau-holle-2/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-02-28, tasa 40%, días 3 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Fina Estampa",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        2
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. Alcance de la variante Legend.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/martes-gourmet/fina-estampa/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-02-28, tasa 40%, días 2 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "La Crepería",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        2
+      ],
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "cards": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. Solo crédito Legend en la intersección inequívoca: el bloque comercial es más estrecho que el legal general. No ampliar a débito o Business a partir de este registro. Los Mirlos 220, local 3, Reñaca.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/restaurantes/la-creperia/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-01-31, tasa 40%, días 2 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Rhenania",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        5
+      ],
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "cards": "Crédito Itaú Legend, Mastercard Business, Visa Business o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 20000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. Aplicable a la carta del restaurante. No asumir apertura en festivos.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/restaurantes/rhenania/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-01-31, tasa 40%, días 5 (domingo=0), tope mensual $20000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Trattoria Di Torlaschi",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "cards": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. Hotel Di Torlaschi, Valdivia; el 31/12/2026 está excluido.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/jueves-gourmet/trattoria-di-torlaschi-2/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-01-31, tasa 40%, días 4 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Chocolates Nougat",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        1
+      ],
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "cards": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 20000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. Se usa Black, la intersección entre presentación, canje y legal; no automatizar una variante Legend con esta evidencia.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/restaurantes/chocolates-nougat/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-01-31, tasa 40%, días 1 (domingo=0), tope mensual $20000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Coya",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. Arica. No disponible el 31/12/2026; no mezclar con otras fichas de tarjeta.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/jueves-gourmet/coya/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-02-28, tasa 40%, días 4 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Sushi & Burger Home Reñaca",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        3
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. No confundir con variante de delivery del martes. Una fila por campaña y tope, no uno por tarjeta.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/miercoles-gourmet/sushi-burger-home-renaca/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-02-28, tasa 40%, días 3 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        },
+        {
+          "url": "https://itaubeneficios.cl/miercoles-gourmet/burger-home-renaca/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica Legend para la misma ventana, día, tasa y tope."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Durán Bar de Carnes",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        3
+      ],
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "cards": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. San Pedro de la Paz. Una fila por campaña, no un tope adicional por cada tarjeta.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/miercoles-gourmet/duran-bar-de-carnes-3/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-01-31, tasa 40%, días 3 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        },
+        {
+          "url": "https://itaubeneficios.cl/miercoles-gourmet/duran-bar-de-carnes/",
+          "checked": "2026-12-15",
+          "evidence": "Variante Legend con mismas condiciones comerciales."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Animal Cocktail Lab",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "35%",
+      "days": [
+        3,
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito o débito Itaú emitidos en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. Excluye menú de almuerzo, happy hour y fechas especiales indicadas. Billetera digital solo crédito confirmado; débito con tarjeta.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/restaurantes/animal-cocktail-lab/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: compra 01/12/2026–2027-02-28, tasa 35%, días 3, 4 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Refugio El Molle — Hotel Boutique",
+      "bank": "Itaú",
+      "category": "Turismo",
+      "discount": "25% sobre la tarifa base según condiciones del saldo",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "2026-06-01",
+      "end": "2027-01-15",
+      "cards": "Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Reservar por el canal oficial, prepagar 50% y presentar tarjeta física al ingreso.",
+      "restrictions": "Sprint 04 · prioridad alta, requiere modelar anticipo y fecha de estadía aparte de compra. Domingo a jueves, mayores de 14, desayuno y spa incluidos en tarifa; excluye programas con comidas, festivos y fines de semana largos. La ficha indica 25% sobre tarifa base y aplicación al saldo pendiente: no simular un 25% sobre el total automáticamente. No acumulable y sujeto a disponibilidad. El patrón domingo a jueves corresponde a la estadía elegible, no al momento de reservar.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/viajes/refugio-el-molle/",
+          "checked": "2026-12-15",
+          "evidence": "Bases: hasta 15/01, domingo–jueves, anticipo 50%, tarjeta física y aplicación al saldo."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "E-Mobility",
+      "bank": "Itaú",
+      "category": "Movilidad",
+      "discount": "25% accesorios y seguridad / 20% bicicletas ADO, scooters NIU y carritos Navee",
+      "days": null,
+      "start": "2026-10-01",
+      "end": "2027-09-30",
+      "cards": "Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "En tienda, solicitar al pagar; web: seguir mecanismo de cupón oficial sin guardar datos de tarjeta.",
+      "restrictions": "Sprint 04 · alta relevancia; modelar dos grupos de productos antes de automatizar. Excluye Polisport, despacho y acumulación; según existencia. No se publica un día de semana específico. Excluye débito, Condell, Amex, Business y Rappi según ficha.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/de-compras/e-mobility/",
+          "checked": "2026-12-15",
+          "evidence": "Tasas por grupos, fin 30/09/2027, formas de pago y restricciones de producto/despacho."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Casa Check — inspección de vivienda",
+      "bank": "Itaú",
+      "category": "Hogar / Servicios",
+      "discount": "30% sobre valor neto",
+      "days": null,
+      "start": "2026-10-01",
+      "end": "2027-09-30",
+      "cards": "Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Aceptar cotización oficial por sitio e informar tarjeta elegible.",
+      "restrictions": "Sprint 04 · prioridad media, requiere modelar UF e IVA sin convertir a precio fijo. Para planes IP Esencial, Clásica o Premium. Tarifa mínima del servicio de 1,6 UF más IVA según ficha; no es mínimo fijo en CLP. Puede haber cargo fuera del área urbana de Santiago y disponibilidad variable en regiones. No acumulable. No usar horarios de oficina como días promocionales.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/hogar/casa-check/",
+          "checked": "2026-12-15",
+          "evidence": "Bases de 30% neto, productos, tarifa mínima UF+IVA, cotización y fin 30/09/2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Sir Fausto",
+      "bank": "Itaú",
+      "category": "Cuidado personal",
+      "discount": "30%",
+      "days": [
+        3
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 15000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Mecanismo de cupón indicado en la ficha; no recopilar datos de tarjeta.",
+      "restrictions": "Sprint 04 · prioridad media, cap informado sin periodicidad: no automatizar reinicio. Excluye tónicos de barba/anticaída y packs que los incluyen. No Condell, Blue, Gold, Platinum, Business ni Rappi.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/de-compras/sir-fausto/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: 30% miércoles online, tope $15.000, tarjetas y exclusiones."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Puppies and Kittens",
+      "bank": "Itaú",
+      "category": "Mascotas",
+      "discount": "30%",
+      "days": [
+        6
+      ],
+      "start": "2026-10-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile.",
+      "required_plan": null,
+      "cap_clp": 13000,
+      "cap_period": "por transacción",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar en caja.",
+      "restrictions": "Sprint 04 · prioridad media, lista para revisión técnica. Solo tiendas Vitacura, Plaza Egaña y Las Condes. No extrapolar a servicios ni a compra web; no acumulable según bases.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/de-compras/puppies-and-kittens/",
+          "checked": "2026-12-15",
+          "evidence": "30% sábado presencial, tres locales, ventana y tope por transacción."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "SkinFit — Experiencia Signature",
+      "bank": "Itaú",
+      "category": "Belleza",
+      "discount": "40% en el facial Experiencia Signature",
+      "days": [
+        3
+      ],
+      "start": "2026-11-01",
+      "end": "2027-03-31",
+      "cards": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 40000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Reservar directo y solicitar al pagar.",
+      "restrictions": "Sprint 04 · prioridad media, validar periodo del tope y mantener solo el servicio facial. Se puede reservar en otros días, la atención con descuento es el miércoles. Excluye productos, membresías y eventos promocionales. La ficha anuncia y excluye Gift Cards en lugares diferentes: no incluirlas.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/belleza-y-salud/skinfit/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: 40% facial miércoles, vigencia, tarjeta y tope. No inferir Gift Cards ni periodo del tope."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Wanting Chile",
+      "bank": "Itaú",
+      "category": "Hogar",
+      "discount": "25%",
+      "days": [
+        3,
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Pagar con crédito elegible en la tienda.",
+      "restrictions": "Sprint 04 · prioridad media, lista para validar solo crédito. Tienda Los Plátanos 2738, Macul. No acumulable; débito está en el legal general pero no en el mecanismo de canje, no extender. Excluye Condell, Amex, Business y Rappi.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/hogar/wanting-chile/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha: 25% miércoles y jueves en compra presencial; crédito inequívoco, débito no confirmado en canje."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cosecha del Mar",
+      "bank": "Santander",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        5
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Crédito WorldMember Limited Santander LATAM Pass, tarjeta física.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "mensual según ficha, no ampliar ámbito sin bases",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Pedir descuento al pagar con tarjeta física elegible.",
+      "restrictions": "Solo presencial en locales indicados por emisor: La Dehesa 2035, Lo Barnechea y Decher 161, Puerto Varas. No acumulable. Edición de diciembre; no se confirmó renovación de enero.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/beneficios?slug=cosecha-del-mar-5",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual indexada: viernes, 40%, tarjeta física elegible, tope mensual y término 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cotelé Parrilladas",
+      "bank": "Santander",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Crédito Santander.",
+      "required_plan": null,
+      "cap_clp": 40000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar en local.",
+      "restrictions": "Juan Soler Manfredini 1661, Puerto Montt. No acumulable. Periodicidad del tope no informada; no inferir por visita ni por mes. Edición diciembre, no enero.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/beneficios/promociones/cotele-parrilladas",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial específica: 40% miércoles, crédito, canal, dirección, tope $40.000 y 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "PedidosYa — diciembre Scotia",
+      "bank": "Scotiabank",
+      "category": "Delivery / Compras cotidianas",
+      "discount": "30% de descuento directo",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "cards": "Crédito titular Scotiabank Chile elegible; no débito, empresas, corporativas, Business, Enjoy, Movistar, Forum, Congelada, Crédito Express, Bex, Universal ni Cencosud.",
+      "required_plan": null,
+      "cap_clp": 4000,
+      "cap_period": "por cliente titular por compra; 2 usos por cliente al mes",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público SCOTIADIC26 al pagar.",
+      "restrictions": "Todas las categorías en PedidosYa. Compra válida hasta 31/12 o agotar fondo de $10.000.000. No acumulable. Descuento en caja de la app, no devolución ni nueva compra de enero.",
+      "sources": [
+        {
+          "url": "https://www.scotiabankchile.cl/ruta-internacional",
+          "checked": "2026-12-15",
+          "evidence": "Bases de emisión chilena, numeral 3: tasa, cupón, fondo y topes de compra/mes. Los otros numerales son para emisores extranjeros."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Papa Johns — martes Falabella",
+      "bank": "Banco Falabella",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "CMR Falabella Mastercard o débito Banco Falabella.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": "sin tope monetario, expresamente en ficha",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Seguir el mecanismo de cupón oficial en papajohns.cl sin recopilar datos de tarjeta.",
+      "restrictions": "Solo web, no acumulable. La edición de diciembre no permite anunciar enero ni asumir renovaciones.",
+      "sources": [
+        {
+          "url": "https://www.bancofalabella.cl/descuentos/detalle/papa-johns",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica y bloque legal coinciden en martes web hasta 31/12/2026, tarjetas y tasa sin tope."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "JetSMART — BancoEstado compra 14–18/12",
+      "bank": "BancoEstado",
+      "category": "Transporte / Turismo",
+      "discount": "50% en tarifa base; algunas salidas peak hasta 10%",
+      "days": null,
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "cards": "Débito o crédito BancoEstado elegible.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": "hasta 100 asientos por ruta y fondo promocional",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BEDIC26 antes de cotizar en JetSMART.com.",
+      "restrictions": "Compra 14/12 desde las 10:00 a 18/12 a las 23:59 (Chile) o agotar fondos. Rutas nacionales e internacionales desde Chile, excluye Flash, clase V, impuestos, tasas y extras. Para salidas 23/12–15/01 el descuento puede limitarse a 10%; no es vigencia de compra ni garantía de asientos. Distinta de la alianza de equipaje y de JetSMART Bci/MACHBANK.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/jetsmart---bancoestado--bieneeeneficios-que-te-vienen-bien.html",
+          "checked": "2026-12-15",
+          "evidence": "Bases oficiales: compra de diciembre con horas, código, límites de cupo y fechas peak separadas."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Jumbo.cl — cashback x4 diciembre",
+      "bank": "Bci",
+      "category": "Supermercados",
+      "discount": "4× la tasa base de cashback de la tarjeta",
+      "days": [
+        1
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "cards": "Crédito Bci elegible para cashback base; excluye AAdvantage.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": "sin tope promocional según el catálogo del mes",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Pagar online con crédito elegible; no se anuncia cupón.",
+      "restrictions": "Diciembre, lunes, compra en Jumbo.cl. No es descuento inmediato, no confundir x4 con 4% para todas las tarjetas ni con Scotiabank. La web comercial describe una campaña mensual, pero las fuentes específicas solo acreditan diciembre en este corte; no renovar enero sin sus bases.",
+      "sources": [
+        {
+          "url": "https://www.bci.cl/beneficios/beneficios-del-mes",
+          "checked": "2026-12-15",
+          "evidence": "Tabla del mes: x4 los lunes en Jumbo.cl, online crédito excluye AAdvantage, sin tope, hasta 31/12."
+        },
+        {
+          "url": "https://www.bci.cl/personas/tarjetas/cashback-bci",
+          "checked": "2026-12-15",
+          "evidence": "Emisor explica multiplicador: tasa base 1% da 4%; 0,5% da 2%; un ejemplo no es tasa universal."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
     }
   ],
   "record_fields": [
