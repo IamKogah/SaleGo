@@ -15,9 +15,9 @@ function fixture(offers=rows){
  const state={period:'month',q:'',bank:'',category:'',sort:'next',minRate:'',channel:'',cardType:'',kind59:'',only:false,limit:24,page:'home'};
  let nextCalls=0,searchCalls=0,featuredCalls=0;
  const nodes={count:{},results:{},moreResults:{},featured:{}};
- const ctx={offers,state,fav:new Set(offers.slice(0,5).map(o=>o.id)),mine:new Set(['Bci','Itaú']),$:k=>nodes[k],E:String,I:()=>'',rowOffers:r=>r.map(x=>x.o.id).join(','),featured:()=>{featuredCalls++;return [1]}};
+ const ctx={load:(_,fallback)=>fallback,offers,state,fav:new Set(offers.slice(0,5).map(o=>o.id)),mine:new Set(['Bci','Itaú']),$:k=>nodes[k],E:String,I:()=>'',rowOffers:r=>r.map(x=>x.o.id).join(','),featured:()=>{featuredCalls++;return [1]}};
  vm.createContext(ctx);
- vm.runInContext([line('const date=s=>'),"const today=()=> '2026-12-14';",line('const applies='),line('function next('),line('function periodRange('),line('function eligible('),line('const norm='),line('const synonyms='),line('const searchable='),line('function searchScore('),line('function channel('),line('const percent='),original,source.slice(start,end),line('function updateResults(')].join('\n'),ctx);
+ vm.runInContext([line('const date=s=>'),"const today=()=> '2026-12-14';",line('const applies='),line('function next('),line('function periodRange('),line('function planEligible692('),source.split('// BEGIN SMART CARDS 69')[1].split('// END SMART CARDS 69')[0],line('function cardsProfile69('),line('function cardVisible69('),line('function eligible('),line('const norm='),line('const synonyms='),line('const searchable='),line('function searchScore('),line('function channel('),line('const percent='),original,source.slice(start,end),line('function updateResults(')].join('\n'),ctx);
  const run=x=>vm.runInContext(x,ctx);
  const next=ctx.next,score=ctx.searchScore;ctx.next=(...a)=>{nextCalls++;return next(...a)};ctx.searchScore=(...a)=>{searchCalls++;return score(...a)};
  return {ctx,state,nodes,run,counts:()=>({next:nextCalls,search:searchCalls,featured:featuredCalls}),reset:()=>{nextCalls=searchCalls=featuredCalls=0}};

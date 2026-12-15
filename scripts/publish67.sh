@@ -11,6 +11,7 @@ for attempt in 1 2 3; do
   python scripts/actualizar.py
   python scripts/precision673.py merge
   python scripts/integrity68.py
+  python scripts/cross693.py > "$RUNNER_TEMP/cross693.json"
   git add data/radar.sqlite3 data/pendientes.json site/ofertas.json site/estado.json
   if ! git diff --cached --quiet; then
     git commit -m 'Actualización diaria SaleGo'
