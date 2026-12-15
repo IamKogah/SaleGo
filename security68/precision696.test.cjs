@@ -45,13 +45,18 @@ test('credit products, debit eligibility and separate Otto campaigns',()=>{
 
 test('ongoing offers never turn missing dates or caps into unlimited benefits',()=>{
  const rows=offers.filter(o=>o.commercial_start===null);
- assert.equal(rows.length,2);
+ assert.equal(rows.length,17);
  for(const o of rows){
   assert.ok(ctx.applies(o,o.dates[0]));
   assert.equal(ctx.applies(o,'2026-12-14'),false);
   assert.equal(ctx.applies({...o,dates:undefined},o.dates[0]),false);
   assert.equal(ctx.applies({...o,dates:['2027-01-08']},'2027-01-08'),false);
+  if(o.cap_clp){
+   assert.equal(o.cap_scope,'mesa');
+   assert.equal(o.cap_clp,50000);
+   continue;
+  }
   assert.equal(o.cap_clp,undefined);
-  assert.match(o.terms,/Tope y mínimo no informados/);
+  assert.match(o.terms,/Tope( y mínimo)? no informado/);
  }
 });

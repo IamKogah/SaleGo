@@ -80,9 +80,14 @@ class CommercialTests(unittest.TestCase):
 
     def test_verified_continuity_is_bounded(self):
         rows = [o for o in self.rows[FILES[0]] if o.get('commercial_start', True) is None]
-        self.assertEqual({o['name'] for o in rows}, {'Green Lab', 'ProwashGo'})
+        self.assertEqual(len(rows),17)
+        self.assertTrue({'Green Lab','ProwashGo','iO','Experiencia Domo'} <= {o['name'] for o in rows})
         for row in rows:
             data = {FILES[0]:[row], FILES[1]:[], FILES[2]:[]}
+            if row.get('cap_clp'):
+                self.assertEqual((row['cap_clp'],row['cap_scope']), (50000,'mesa'))
+                with self.assertRaises(ValueError):
+                    review({**data,FILES[0]:[dict(row,cap_scope='purchase')]}, {}, {}, DAY)
             review(data, {}, {}, DAY+dt.timedelta(days=7))
             with self.assertRaises(ValueError):
                 review(data, {}, {}, DAY+dt.timedelta(days=8))

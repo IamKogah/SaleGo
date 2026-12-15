@@ -5661,12 +5661,23 @@
     "id": "chile69-io",
     "name": "iO",
     "bank": "Banco de Chile",
-    "category": "Moda",
+    "category": "Vestuario",
     "discount": "20%",
-    "card": "Crédito o débito Banco de Chile o Banco Edwards",
-    "start": "2026-12-14",
-    "end": "2026-12-31",
-    "checked": "2026-12-14",
+    "card": "Crédito y débito Banco de Chile y Banco Edwards",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-12-31",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
     "days": [
       0,
       1,
@@ -5677,25 +5688,15 @@
       6
     ],
     "channels": [
-      "online",
-      "presencial"
+      "presencial",
+      "online"
     ],
     "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/io",
-    "terms": "Paga con crédito o débito del Chile o Edwards. El listado anuncia ambos canales; confirma mecanismo web y productos elegibles. La ficha actual indica fin 31-12-2027, pero se mantiene límite conservador de diciembre 2026 por discrepancias con revisiones anteriores. Tope no confirmado: consulta condiciones antes de comprar.",
-    "reviewed672": true,
+    "terms": "No acumulable. Confirma los productos elegibles. Online: IOBCH según datos públicos del emisor; presencial: solicitar al pagar. Tope no informado. Confirma las condiciones antes de pagar.",
     "reviewed69": true,
-    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/categoria?search=restaurantes",
-    "review_note": "14-12-2026: listado oficial indexado hace dos semanas confirma porcentaje, días y canales. Ficha individual abierta hoy confirma vigencia y condiciones de pago. Se limita a fechas de los próximos siete días. No se certifica disponibilidad en tiempo real.",
-    "dates": [
-      "2026-12-14",
-      "2026-12-15",
-      "2026-12-16",
-      "2026-12-17",
-      "2026-12-18",
-      "2026-12-19",
-      "2026-12-20",
-      "2026-12-21"
-    ]
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=9",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
   },
   {
     "id": "chile69-majestic",
@@ -6421,5 +6422,471 @@
     "reviewed672": true,
     "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
     "review_note": "Continuidad documentada en RESEARCH.json. Inicio comercial desconocido. La ventana operativa solo incluye días revisados hasta siete días después de la verificación."
+  },
+  {
+    "id": "chile69-fuente-las-pircas",
+    "name": "Fuente Las Pircas",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-04-30",
+    "dates": [
+      "2026-12-15",
+      "2026-12-17",
+      "2026-12-20",
+      "2026-12-22"
+    ],
+    "days": [
+      0,
+      2,
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fuente-las-pircas",
+    "terms": "Peñalolén: Av. Las Perdices 2990, local 4. No acumulable. Solicitar al pagar presencialmente. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=2",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-lebol-restobar",
+    "name": "Lebol Restobar",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-03-31",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lebol-restobar",
+    "terms": "Concepción: Ramón Carrasco 99, local 19. No acumulable. Solicitar al pagar presencialmente. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=2",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-adelma-restaurant",
+    "name": "Adelma Restaurant",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-04-30",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/adelma-restaurant",
+    "terms": "San Antonio: Veintiuno de Mayo 274. No acumulable. Solicitar al pagar presencialmente. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=3",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-alma-chilanga",
+    "name": "Alma Chilanga",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-05-31",
+    "dates": [
+      "2026-12-16",
+      "2026-12-17"
+    ],
+    "days": [
+      3,
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/alma-chilanga",
+    "terms": "Las Condes: Avenida Las Condes 9111. No acumulable. Solicitar al pagar presencialmente. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=3",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-restaurante-hotel-cabana-del-lago",
+    "name": "Restaurante Hotel Cabaña del Lago",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-06-30",
+    "dates": [
+      "2026-12-15",
+      "2026-12-22"
+    ],
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-hotel-cabana-del-lago",
+    "terms": "Restaurante del hotel en Klenner 195, Puerto Varas. No cubre alojamiento. No acumulable. Solicitar al pagar presencialmente. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=3",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-otra-cozza",
+    "name": "Otra Cozza",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-08-14",
+    "dates": [
+      "2026-12-21"
+    ],
+    "days": [
+      1
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/otra-cozza",
+    "terms": "Sucursales listadas en Viña del Mar y Olmué. Excluye menú y happy hour. No acumulable. Solicitar al pagar presencialmente. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-basildon-listening-restobar",
+    "name": "Basildon Listening Restobar",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-03-31",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/basildon-listening-restobar",
+    "terms": "Orompello 68, Concepción. Excluye menú, happy hour, bebidas y productos con alcohol. No acumulable. Solicitar al pagar presencialmente. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-la-olla",
+    "name": "La Olla — Puerto Varas",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-12-31",
+    "dates": [
+      "2026-12-15",
+      "2026-12-22"
+    ],
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-olla",
+    "terms": "Ruta 225 Los Castaños S/N, lote 1. Excluye menú y happy hour. No acumulable. Solicitar al pagar presencialmente. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-marcopolo",
+    "name": "Marcopolo — Valparaíso",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-03-31",
+    "dates": [
+      "2026-12-16"
+    ],
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marcopolo",
+    "terms": "Av. Pedro Montt 2199. Excluye menú y happy hour. No acumulable. Solicitar al pagar presencialmente. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-la-barquera",
+    "name": "La Barquera — Antofagasta",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-06-30",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-22"
+    ],
+    "days": [
+      2,
+      3,
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-barquera",
+    "terms": "Enjoy Antofagasta, Av. Angamos 1605. Tope $50.000 por mesa. No acumulable. Solicitar al pagar presencialmente.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa"
+  },
+  {
+    "id": "chile69-marliz",
+    "name": "Marliz Café Restaurant",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-03-31",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marliz",
+    "terms": "Av. Vitacura 9307. Tope $50.000 por mesa. No acumulable. Solicitar al pagar presencialmente.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días.",
+    "cap_clp": 50000,
+    "cap_scope": "mesa"
+  },
+  {
+    "id": "chile69-rent-a-car-s-sur",
+    "name": "Rent a Car S-Sur",
+    "bank": "Banco de Chile",
+    "category": "Turismo",
+    "discount": "25%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-09-30",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-s-sur",
+    "terms": "Arriendos diarios con tarifa full en sucursales indicadas. No extrapolar a otras tarifas ni asegurar que incluya extras. No acumulable. Solicitar al pagar presencialmente. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-hertz-cl",
+    "name": "Hertz Chile — arriendos nacionales",
+    "bank": "Banco de Chile",
+    "category": "Turismo",
+    "discount": "25%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según las bases; no ampliar el alcance sin validar el producto.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-04-20",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hertz-cl",
+    "terms": "Solo reservas nacionales. No inferir base con extras incluidos. No acumulable. Solicitar el descuento presencial o usar cupón público BANCOCHILE25 en Hertz.cl. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=8",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
+  },
+  {
+    "id": "chile69-experiencia-domo",
+    "name": "Experiencia Domo",
+    "bank": "Banco de Chile",
+    "category": "Entretenimiento",
+    "discount": "10%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según ficha.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-06-30",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/experiencia-domo",
+    "terms": "Solo celebraciones de eventos en Reñaca. No acumulable. Solicitar al pagar. Tope no informado. Confirma las condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+    "review_note": "Ficha y directorio bancario contrastados en RESEARCH.json (37dd3fd). Inicio comercial desconocido. Solo días revisados dentro de siete días."
   }
 ]

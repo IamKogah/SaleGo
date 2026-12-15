@@ -70,7 +70,24 @@ def review(catalogs, holds, sources, today):
         urlkey(entry['source'])
     rows = [o for name in FILES for o in catalogs[name]]
     # Only explicitly reviewed ongoing campaigns. A missing start alone proves nothing.
-    ongoing = {'chile69-greenlab', 'chile69-prowashgo'}
+    ongoing = {
+        'chile69-io',
+        'chile69-fuente-las-pircas',
+        'chile69-lebol-restobar',
+        'chile69-adelma-restaurant',
+        'chile69-alma-chilanga',
+        'chile69-restaurante-hotel-cabana-del-lago',
+        'chile69-otra-cozza',
+        'chile69-basildon-listening-restobar',
+        'chile69-la-olla',
+        'chile69-marcopolo',
+        'chile69-la-barquera',
+        'chile69-marliz',
+        'chile69-rent-a-car-s-sur',
+        'chile69-hertz-cl',
+        'chile69-experiencia-domo',
+        'chile69-greenlab', 'chile69-prowashgo',
+    }
     research = read(RESEARCH)['records']
     for row in rows:
         if row['id'] not in ongoing and row.get('commercial_start', True) is not None:
@@ -85,6 +102,10 @@ def review(catalogs, holds, sources, today):
                 or len(evidence)!=1 or evidence[0]['cards']!=row['card']
                 or evidence[0]['required_plan'] or not bank_source(evidence[0])
                 or row['review_source']==row['url']
+                or (evidence[0]['cap_period']=='por mesa' and row.get('cap_scope')!='mesa')
+                or (row['id']=='chile69-io' and not any(
+                    s['url']=='https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/io'
+                    and s['checked']==row['checked'] for s in evidence[0]['sources']))
                 or any(evidence[0][key]!=row.get(key) for key in
                        ('checked','end','days','discount','channels','cap_clp','minimum_clp'))
                 or not 0 <= (today-date(row['checked'])).days <= 7):
