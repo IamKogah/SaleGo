@@ -25,7 +25,7 @@
         "online"
       ],
       "code_required": "No se anuncia cupón; se aplica al pagar con tarjeta elegible.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo en productos seleccionados en nike.cl/bancodechile; excluye despacho, no acumulable. La ficha no identifica periodicidad del tope. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma 30% en la selección online; no confirma tope, días ni fecha final.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo en productos seleccionados en nike.cl/bancodechile; excluye despacho, no acumulable. La ficha no identifica periodicidad del tope. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma 30% en la selección online; no confirma tope, días ni fecha final. Bank First: elegible comercialmente. Reserva técnica: validar que el estimador aplique el tope $60.000 sin asumir su periodicidad.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/nike",
@@ -61,7 +61,7 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar; no se anuncia código.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo ropa de cama y baño. Solicita la rebaja al pagar en tienda con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma la variante online del 20%, no el 40% en tienda. No compartir condiciones entre variantes.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo ropa de cama y baño. Solicita la rebaja al pagar en tienda con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma la variante online del 20%, no el 40% en tienda. No compartir condiciones entre variantes. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fabrics",
@@ -97,7 +97,7 @@
         "online"
       ],
       "code_required": "Prefijo indicado por el banco, sin guardar dígitos.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo ropa de cama y baño en fabrics.cl. Usa como cupón los primeros seis dígitos de tu tarjeta en el pago; SaleGo no recopila esos dígitos. No cubre despacho ni se acumula con otros cupones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma el 20% adicional online en cama y baño; día, tarjeta y vencimiento solo en el banco.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo ropa de cama y baño en fabrics.cl. Usa como cupón los primeros seis dígitos de tu tarjeta en el pago; SaleGo no recopila esos dígitos. No cubre despacho ni se acumula con otros cupones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma el 20% adicional online en cama y baño; día, tarjeta y vencimiento solo en el banco. Bank First: elegible comercialmente. Reserva técnica: representar la variante online por separado, sin mezclarla con la presencial de los martes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fabrics",
@@ -135,7 +135,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Teatinos 446, Santiago Centro. Solicita al pagar. Excluye menús y happy hour. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Teatinos 446, Santiago Centro. Solicita al pagar. Excluye menús y happy hour. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sabores-del-aji-seco",
@@ -167,7 +167,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Iquique. Solicita el descuento al pagar con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Iquique. Solicita el descuento al pagar con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-misti",
@@ -201,7 +201,7 @@
         "online"
       ],
       "code_required": "Cupón público DOSUSHIBCH en dosushi.cl.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Sucursal indicada en Av. Suecia 155, Providencia. Para compras en dosushi.cl, la ficha indica el cupón público DOSUSHIBCH. No acumulable con menú, ofertas ni promociones. Tope y mínimo no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma el canal de pedidos; no se hallaron las bases específicas.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Sucursal indicada en Av. Suecia 155, Providencia. Para compras en dosushi.cl, la ficha indica el cupón público DOSUSHIBCH. No acumulable con menú, ofertas ni promociones. Tope y mínimo no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma el canal de pedidos; no se hallaron las bases específicas. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/do-sushi",
@@ -239,7 +239,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. No aplica en happy hour, promoción del día, feriados ni fechas especiales. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Identifica el comercio de Barrio Italia; no ratifica la alianza.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. No aplica en happy hour, promoción del día, feriados ni fechas especiales. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Identifica el comercio de Barrio Italia; no ratifica la alianza. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/autentiko-french-takos",
@@ -275,7 +275,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el descuento general en el restaurante. No incluye el abono adicional de Plan Océano. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Sitio del comercio; no ratifica el 20% general ni las variantes con abono por plan.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el descuento general en el restaurante. No incluye el abono adicional de Plan Océano. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Sitio del comercio; no ratifica el 20% general ni las variantes con abono por plan. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushi-thai",
@@ -312,7 +312,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el 20% general, sin abonos de planes. Excluye menú y otras ofertas. Paseo de los Valles, Ciudad de los Valles. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el 20% general, sin abonos de planes. Excluye menú y otras ofertas. Paseo de los Valles, Ciudad de los Valles. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/trattoria-santtino",
@@ -344,7 +344,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solicita al pagar. Excluye menú y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solicita al pagar. Excluye menú y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hacienda-el-llano",
@@ -375,7 +375,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el descuento general. Excluye el abono de Plan Océano, menús y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Identifica el comercio; muestra una promoción propia de primer delivery, distinta del convenio presencial. No combinar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el descuento general. Excluye el abono de Plan Océano, menús y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Identifica el comercio; muestra una promoción propia de primer delivery, distinta del convenio presencial. No combinar. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/candela-bistro",
@@ -413,7 +413,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solicita al pagar. Excluye menú y happy hour. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: El restaurante identifica el local y reservas; no ratifica las condiciones bancarias.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solicita al pagar. Excluye menú y happy hour. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: El restaurante identifica el local y reservas; no ratifica las condiciones bancarias. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/club-de-san-miguel",
@@ -449,7 +449,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el descuento general. Excluye el abono de Plan Océano, menús y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma Eduardo de La Barra 435, La Serena; no ratifica tasa ni día.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el descuento general. Excluye el abono de Plan Océano, menús y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma Eduardo de La Barra 435, La Serena; no ratifica tasa ni día. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/terrazza",
@@ -485,7 +485,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Sucursales indicadas por el banco en Osorno. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Sucursales indicadas por el banco en Osorno. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/loston-burger",
@@ -522,7 +522,7 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo en Mall Sport. Solicita el descuento al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: El centro comercial oficial confirma el local; no ratifica condiciones de la alianza.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo en Mall Sport. Solicita el descuento al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: El centro comercial oficial confirma el local; no ratifica condiciones de la alianza. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/taringuita-mall-sport",
@@ -564,7 +564,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o donsushito.cl/pedir. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos; no ratifica tasa, código, tope ni fechas.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o donsushito.cl/pedir. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos; no ratifica tasa, código, tope ni fechas. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-sushito-justo",
@@ -606,7 +606,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o tataki.cl. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos. Sus ofertas propias no ratifican ni se suman al beneficio bancario.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o tataki.cl. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos. Sus ofertas propias no ratifican ni se suman al beneficio bancario. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tataki-justo",
@@ -1417,6 +1417,41 @@
           "url": "https://banco.santander.cl/beneficios/promociones/cnit",
           "checked": "2026-12-15",
           "evidence": "Bases: 50% martes, hasta 28/02, tope $50.000 con American Express Santander."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Origami",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile, Banco Edwards o CrediChile",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar; la ficha no indica cupón.",
+      "restrictions": "Nueva candidata de reserva (Bank First), Quilpué, Aníbal Pinto 684. Lunes a viernes. No acumulable; excluye propinas, cigarrillos, menús, happy hour, despacho y eventos. Inicio comercial, tope y mínimo no informados: no asumir cero ni sin tope. Se acepta la ficha oficial con condiciones específicas; falta validación técnica. No renovar a enero.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/origami",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual y términos oficiales del banco: 20% lun–vie, hasta 31/12/2026, solicitud al pagar, emisores admitidos y exclusiones."
         }
       ],
       "checked": "2026-12-15",
