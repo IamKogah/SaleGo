@@ -1,7 +1,7 @@
 {
   "chile69-dunkin-dto": {
     "checked": "2026-12-15",
-    "reason": "Fin de campaña incompatible. El comercio indica 2025, la ficha bancaria registrada indica 2026 y la consulta al banco redirige a sí misma.",
+    "reason": "El listado comercial y el banco identifican la edición 2026, pero el legal del comercio sigue siendo de 2025. Falta validar el flujo de canje antes de retirar la cuarentena.",
     "source": "https://dunkin.cl/promociones-dunkin/descuento-banco-chile/"
   },
   "chile69-bioparque-buinzoo": {

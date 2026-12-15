@@ -61,12 +61,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar; no se anuncia código.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo ropa de cama y baño. Solicita la rebaja al pagar en tienda con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma la variante online del 20%, no el 40% en tienda. No compartir condiciones entre variantes. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. 40% martes en tienda y 20% adicional sábado online se mantienen como variantes separadas; no combinar. Nueva evidencia comercial; no es alta en producción ni renovación. Solo ropa de cama y baño. Solicita la rebaja al pagar en tienda con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma la variante online del 20%, no el 40% en tienda. No compartir condiciones entre variantes. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fabrics",
           "checked": "2026-12-15",
-          "evidence": "Ficha oficial: 40%; término 2027-12-31. Solo ropa de cama y baño. Solicita la rebaja al pagar en tienda con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 40%, martes, fin 2027-12-31; no informa inicio original. 40% martes en tienda y 20% adicional sábado online se mantienen como variantes separadas; no combinar."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://fabrics.cl/collections/banco-de-chile",
@@ -97,12 +102,17 @@
         "online"
       ],
       "code_required": "Prefijo indicado por el banco, sin guardar dígitos.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo ropa de cama y baño en fabrics.cl. Usa como cupón los primeros seis dígitos de tu tarjeta en el pago; SaleGo no recopila esos dígitos. No cubre despacho ni se acumula con otros cupones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma el 20% adicional online en cama y baño; día, tarjeta y vencimiento solo en el banco. Bank First: elegible comercialmente. Reserva técnica: representar la variante online por separado, sin mezclarla con la presencial de los martes.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. 40% martes en tienda y 20% adicional sábado online se mantienen como variantes separadas; no combinar. Nueva evidencia comercial; no es alta en producción ni renovación. Solo ropa de cama y baño en fabrics.cl. Usa como cupón los primeros seis dígitos de tu tarjeta en el pago; SaleGo no recopila esos dígitos. No cubre despacho ni se acumula con otros cupones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma el 20% adicional online en cama y baño; día, tarjeta y vencimiento solo en el banco. Bank First: elegible comercialmente. Reserva técnica: representar la variante online por separado, sin mezclarla con la presencial de los martes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fabrics",
           "checked": "2026-12-15",
-          "evidence": "Ficha oficial: 20% adicional; término 2027-12-31. Solo ropa de cama y baño en fabrics.cl. Usa como cupón los primeros seis dígitos de tu tarjeta en el pago; SaleGo no recopila esos dígitos. No cubre despacho ni se acumula con otros cupones. Tope y compra mínima no informados."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20% adicional, sábado, fin 2027-12-31; no informa inicio original. 40% martes en tienda y 20% adicional sábado online se mantienen como variantes separadas; no combinar."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://fabrics.cl/collections/banco-de-chile",
@@ -485,12 +495,17 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Sucursales indicadas por el banco en Osorno. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Nueva evidencia comercial; no es alta en producción ni renovación. Sucursales indicadas por el banco en Osorno. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: ficha bancaria revisada; no se halló una publicación del comercio que ratifique la promoción. No equiparar con contraste completo. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/loston-burger",
           "checked": "2026-12-15",
-          "evidence": "Ficha oficial: 20%; término 2027-01-31. Sucursales indicadas por el banco en Osorno. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20%, miércoles, fin 2027-01-31; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         }
       ],
       "checked": "2026-12-15",
@@ -522,12 +537,17 @@
         "presencial"
       ],
       "code_required": "No anunciado; solicita al pagar.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo en Mall Sport. Solicita el descuento al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: El centro comercial oficial confirma el local; no ratifica condiciones de la alianza. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Nueva evidencia comercial; no es alta en producción ni renovación. Solo en Mall Sport. Solicita el descuento al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: El centro comercial oficial confirma el local; no ratifica condiciones de la alianza. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/taringuita-mall-sport",
           "checked": "2026-12-15",
-          "evidence": "Ficha oficial: 20%; término 2027-03-31. Solo en Mall Sport. Solicita el descuento al pagar. No acumulable con otras promociones. Tope y compra mínima no informados."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20%, todos los días, fin 2027-03-31; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://www.mallsport.cl/taringuita/",
@@ -564,12 +584,17 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o donsushito.cl/pedir. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos; no ratifica tasa, código, tope ni fechas. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Conservar tope $8.000 y revisar límites compartidos del cupón Justo. Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o donsushito.cl/pedir. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos; no ratifica tasa, código, tope ni fechas. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-sushito-justo",
           "checked": "2026-12-15",
-          "evidence": "Ficha oficial: 30%; término 2027-06-30. Solo App Justo o donsushito.cl/pedir. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 30%, todos los días, fin 2027-06-30; no informa inicio original. Conservar tope $8.000 y revisar límites compartidos del cupón Justo."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://www.donsushito.cl/pedir",
@@ -606,12 +631,17 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26.",
-      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o tataki.cl. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos. Sus ofertas propias no ratifican ni se suman al beneficio bancario. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Conservar tope $8.000 y revisar límites compartidos del cupón Justo. Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o tataki.cl. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos. Sus ofertas propias no ratifican ni se suman al beneficio bancario. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tataki-justo",
           "checked": "2026-12-15",
-          "evidence": "Ficha oficial: 30%; término 2027-06-30. Solo App Justo o tataki.cl. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 30%, todos los días, fin 2027-06-30; no informa inicio original. Conservar tope $8.000 y revisar límites compartidos del cupón Justo."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://www.tataki.cl/pedir",
@@ -685,12 +715,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar.",
-      "restrictions": "Continuidad en enero confirmada; no nueva edición. Presencial en locales adheridos. No acumulable con promociones, menú ni happy hour. La copia de noviembre quedó superada por las fichas actuales.",
+      "restrictions": "Sprint 03 · GRUPO B histórico, YA INCORPORADA en staging de Codex (Sprint 04); revalidar para enero, no contar como alta restante; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Continuidad en enero confirmada; no nueva edición. Presencial en locales adheridos. No acumulable con promociones, menú ni happy hour. La copia de noviembre quedó superada por las fichas actuales.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/greenlab",
           "checked": "2026-12-15",
-          "evidence": "Ficha actual del emisor: 31/05/2027, tarjetas, presencial y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20%, domingo, jueves, viernes, sábado, fin 2027-05-31; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/greenlab",
@@ -770,12 +805,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar.",
-      "restrictions": "Presencial todos los días. Arriendo de pádel y futbolito en un solo pago: 08:00 a 17:00 (25%) y 17:00 a 23:00 (20%). Modelar las franjas por separado y confirmar límite exacto de 17:00 antes de automatizarlo. Academia aparte. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Separar tramos horarios y academia. Presencial todos los días. Arriendo de pádel y futbolito en un solo pago: 08:00 a 17:00 (25%) y 17:00 a 23:00 (20%). Modelar las franjas por separado y confirmar límite exacto de 17:00 antes de automatizarlo. Academia aparte. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/club-deportivo-alto-los-pinos",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 30/06/2027, tarjetas, presencial y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 25% canchas horario bajo / 20% horario alto; academia pádel 20% niños / 15% adultos, todos los días, fin 2027-06-30; no informa inicio original. Separar tramos horarios y academia."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=2",
@@ -811,12 +851,17 @@
         "online"
       ],
       "code_required": "Cupón público BCHGO en App ProwashGo.",
-      "restrictions": "Lunes a sábado en la app, según cobertura de comunas. No acumulable. Continuidad hasta el 28/02/2027, no renovación.",
+      "restrictions": "Sprint 03 · GRUPO B histórico, YA INCORPORADA en staging de Codex (Sprint 04); revalidar para enero, no contar como alta restante; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Lunes a sábado en la app, según cobertura de comunas. No acumulable. Continuidad hasta el 28/02/2027, no renovación.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/prowashgo",
           "checked": "2026-12-15",
-          "evidence": "Condiciones de vigencia y pago en app con crédito o débito."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20%, lunes, martes, miércoles, jueves, viernes, sábado, fin 2027-02-28; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
@@ -1072,7 +1117,7 @@
         "online"
       ],
       "code_required": "Descargar cupón en el banco o App Mi Banco. Hasta 20 entradas por código y 4 descargas diarias por cliente.",
-      "restrictions": "Revisión de ficha existente; no es alta ni renovación. Entradas individuales, no packs ni promociones. Se recomienda compra web con fecha seleccionada. No anunciar venta presencial: la ficha bancaria la menciona, pero el operador anuncia venta web. Codex: revisar la ficha existente antes de cambiar los canales. January Readiness: Pendiente de renovación. Fecha límite 31/12; mantener conflicto del canal presencial separado.",
+      "restrictions": "Sprint 03: verificación acotada a compra web de entradas pagadas individuales, no packs; ninguna venta presencial pagada confirmada. La boletería gestiona entradas gratuitas; no es un canal para este descuento. Mantener cuarentena técnica hasta que Codex valide el recorte de canal. Venta con beneficio hasta 31/12 de esta edición; días de compra online no son días de visita. El parque cierra lunes y fechas especiales; validar disponibilidad en calendario del parque. No extender enero.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/bioparque-buinzoo",
@@ -1080,9 +1125,19 @@
           "evidence": "Fuente oficial: 20%; término 2026-12-31. Coinciden en el canal web; el parque no publica esta tasa en su página de precios. Canje presencial: contradictorio."
         },
         {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/bioparque-buinzoo",
+          "checked": "2026-12-15",
+          "evidence": "La edición del banco vence 31/12/2026; confirma hasta 20 entradas por código y 4 descargas diarias. Menciona también presencial, no corroborado por el recinto."
+        },
+        {
           "url": "https://www.buinzoo.cl/planifica-tu-visita/horarios-y-valores/",
           "checked": "2026-12-15",
-          "evidence": "Coinciden en el canal web; el parque no publica esta tasa en su página de precios. Canje presencial: contradictorio."
+          "evidence": "Compra web para entradas pagadas, boletería para gratuitas; publica días y restricciones de apertura."
+        },
+        {
+          "url": "https://www.buinzoo.cl/planifica-tu-visita/preguntas-frecuentes/",
+          "checked": "2026-12-15",
+          "evidence": "Parque aclara que no se venden entradas en el recinto y pide seleccionar horario de visita al comprar."
         }
       ],
       "checked": "2026-12-15",
@@ -1253,7 +1308,7 @@
         3
       ],
       "start": null,
-      "end": null,
+      "end": "2026-12-31",
       "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
       "required_plan": null,
       "cap_clp": null,
@@ -1264,7 +1319,7 @@
         "online"
       ],
       "code_required": "Prefijo según el banco; no recopilar dígitos.",
-      "restrictions": "Se encontró la ficha bancaria específica de la edición 2026. El legal de 2025 del comercio es anterior, no evidencia de una campaña actual contradictoria. Mantener la exclusión técnica de publicación hasta confirmar la ruta de canje en los canales, sin contarla como alta ni publicación de enero. Excluye caja de 24, merchandising y café de grano envasado.",
+      "restrictions": "Sprint 03: corroboración documental de diciembre. La página de promociones del comercio fechada diciembre 2026 confirma 30% lunes y miércoles; el detalle 2025 es de otra edición. La ficha bancaria específica fija canal y 31/12. Excluye cajas de 24, merchandising y café de grano envasado; no acumulable. No se probó canje real: mantener bloqueo técnico hasta revisión de Codex. No contabilizar para enero.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dunkin-dto",
@@ -1272,9 +1327,9 @@
           "evidence": "Bases específicas: edición hasta 31/12/2026, crédito/débito según flujo de pago, no acumulación."
         },
         {
-          "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=6",
+          "url": "https://dunkin.cl/promociones/",
           "checked": "2026-12-15",
-          "evidence": "Registro dunkin-dto: 30% lunes y miércoles, validación presencial y en el sitio o app con mecanismo de tarjeta."
+          "evidence": "Promociones de diciembre 2026: identifica Banco de Chile, 30% y lunes y miércoles."
         },
         {
           "url": "https://dunkin.cl/promociones-dunkin/descuento-banco-chile/",
@@ -1284,9 +1339,7 @@
       ],
       "checked": "2026-12-15",
       "status": "pending",
-      "conflicts": [
-        "El texto del comercio es de otra edición. Falta comprobar operatividad actual antes de levantar la exclusión técnica."
-      ]
+      "conflicts": []
     },
     {
       "merchant": "Temu — usuario nuevo",
@@ -1521,12 +1574,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar.",
-      "restrictions": "Continuidad comercial confirmada para miércoles, no nueva oferta. La ficha publicada contiene fechas explícitas solo de diciembre: Codex debe contrastar y habilitar enero si corresponde, sin cambiar el fin comercial. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-la-calesa-valdivia; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 6, 13, 20, 27. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Continuidad comercial confirmada para miércoles, no nueva oferta. La ficha publicada contiene fechas explícitas solo de diciembre: Codex debe contrastar y habilitar enero si corresponde, sin cambiar el fin comercial. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-calesa-valdivia",
           "checked": "2026-12-15",
-          "evidence": "Ficha oficial: canal presencial, tarjetas y fin 01/12/2027."
+          "evidence": "Ficha oficial individual: fin 2027-12-01; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para La Calesa Valdivia: 20%, miércoles. "
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
@@ -1558,12 +1616,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar.",
-      "restrictions": "Continuidad comercial confirmada para lunes y martes, sin sustraer propinas no especificadas. No acumulable. Revisión de fila existente con fechas de diciembre: revisar fechas explícitas de enero en Codex.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-tomalis-food; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 4, 5, 11, 12, 18, 19, 25, 26. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Continuidad comercial confirmada para lunes y martes, sin sustraer propinas no especificadas. No acumulable. Revisión de fila existente con fechas de diciembre: revisar fechas explícitas de enero en Codex.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tomali-s-food",
           "checked": "2026-12-15",
-          "evidence": "Ficha oficial confirma presencial, tarjetas y 20/11/2027."
+          "evidence": "Ficha oficial individual: fin 2027-11-20; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Tomali’s Food: 20%, lunes, martes. "
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
@@ -2173,8 +2236,18 @@
         "online"
       ],
       "code_required": "Presencial: solicitar al pagar. Online: seguir las instrucciones de código en el sitio oficial del comercio. SaleGo no recopila ni guarda datos de tarjeta.",
-      "restrictions": "January Readiness: continuidad comercial de la oferta para crédito, no nueva campaña ni renovación documentada. Descuento sobre tarifa base, no sobre el total. Excluye coberturas obligatorias CDW y DAT, TAG, cargo de aeropuerto y extras. No acumulable. No inferir alcance de débito.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Solo crédito en alcance de canje confirmado; no aplicar a extras. January Readiness: continuidad comercial de la oferta para crédito, no nueva campaña ni renovación documentada. Descuento sobre tarifa base, no sobre el total. Excluye coberturas obligatorias CDW y DAT, TAG, cargo de aeropuerto y extras. No acumulable. No inferir alcance de débito.",
       "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/gama-rent-a-car",
+          "checked": "2026-12-15",
+          "evidence": "Ficha bancaria visible al 2026-12-15: 35% sobre la tarifa base de tiempo y kilometraje, todos los días, fin 2027-11-30; no informa inicio original. Solo crédito en alcance de canje confirmado; no aplicar a extras."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
+        },
         {
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/gama-rent-a-car",
           "checked": "2026-12-15",
@@ -2211,12 +2284,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Peñalolén: Av. Las Perdices 2990, local 4. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Peñalolén: Av. Las Perdices 2990, local 4. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fuente-las-pircas",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-04-30, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 30%, domingo, martes, jueves, fin 2027-04-30; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=2",
@@ -2253,12 +2331,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Concepción: Ramón Carrasco 99, local 19. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Concepción: Ramón Carrasco 99, local 19. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lebol-restobar",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-03-31, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20%, todos los días, fin 2027-03-31; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=2",
@@ -2291,12 +2374,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. San Antonio: Veintiuno de Mayo 274. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. San Antonio: Veintiuno de Mayo 274. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/adelma-restaurant",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-04-30, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20%, lunes, martes, miércoles, fin 2027-04-30; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=3",
@@ -2328,12 +2416,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Las Condes: Avenida Las Condes 9111. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Las Condes: Avenida Las Condes 9111. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/alma-chilanga",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-05-31, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20%, miércoles, jueves, fin 2027-05-31; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=3",
@@ -2364,12 +2457,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Restaurante del hotel en Klenner 195, Puerto Varas. No anunciar como descuento de alojamiento. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Restaurante del hotel en Klenner 195, Puerto Varas. No anunciar como descuento de alojamiento. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-hotel-cabana-del-lago",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-06-30, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 25%, martes, fin 2027-06-30; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=3",
@@ -2402,12 +2500,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Enjoy Antofagasta, Av. Angamos 1605. Tope $50.000 por mesa. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Modelar tope por mesa. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Enjoy Antofagasta, Av. Angamos 1605. Tope $50.000 por mesa. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-barquera",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-06-30, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20%, martes, miércoles, jueves, fin 2027-06-30; no informa inicio original. Modelar tope por mesa."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
@@ -2440,12 +2543,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Av. Vitacura 9307. Tope $50.000 por mesa. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Modelar tope por mesa. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Av. Vitacura 9307. Tope $50.000 por mesa. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marliz",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-03-31, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 25%, lunes, martes, miércoles, fin 2027-03-31; no informa inicio original. Modelar tope por mesa."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
@@ -2476,12 +2584,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Sucursales listadas en Viña del Mar y Olmué. Excluye menú y happy hour. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Sucursales listadas en Viña del Mar y Olmué. Excluye menú y happy hour. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/otra-cozza",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-08-14, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20%, lunes, fin 2027-08-14; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
@@ -2515,12 +2628,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Orompello 68, Concepción. Excluye menú, happy hour, bebidas y productos con alcohol. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Orompello 68, Concepción. Excluye menú, happy hour, bebidas y productos con alcohol. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/basildon-listening-restobar",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-03-31, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 30%, lunes, martes, miércoles, jueves, fin 2027-03-31; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
@@ -2551,12 +2669,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Ruta 225 Los Castaños S/N, lote 1. Excluye menú y happy hour. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Ruta 225 Los Castaños S/N, lote 1. Excluye menú y happy hour. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-olla",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-12-31, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 20%, martes, fin 2027-12-31; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
@@ -2587,12 +2710,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Av. Pedro Montt 2199. Excluye menú y happy hour. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Av. Pedro Montt 2199. Excluye menú y happy hour. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marcopolo",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-03-31, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 30%, miércoles, fin 2027-03-31; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
@@ -2629,12 +2757,17 @@
         "online"
       ],
       "code_required": "Usar el mecanismo de cupón indicado por el banco en Survip.cl; no recopilar ni guardar datos de tarjeta.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Transfer privado en rutas habilitadas del sur. Solo online: el detalle de reserva confirma la web; el texto legal general también menciona presencial, sin mecanismo específico para este alcance. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Solo web para el código verificado, no extender a presencial. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Transfer privado en rutas habilitadas del sur. Solo online: el detalle de reserva confirma la web; el texto legal general también menciona presencial, sin mecanismo específico para este alcance. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/survip",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-07-31, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: $3.000, todos los días, fin 2027-07-31; no informa inicio original. Solo web para el código verificado, no extender a presencial."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
@@ -2671,12 +2804,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Tours y traslados privados o compartidos. El banco indica solicitar el beneficio al pagar presencialmente la segunda parte de la reserva. No asumir descuento al prepagar online. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva técnica (pago presencial parcial); inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Confirmar representación del pago de la segunda parte, en oficina. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Tours y traslados privados o compartidos. El banco indica solicitar el beneficio al pagar presencialmente la segunda parte de la reserva. No asumir descuento al prepagar online. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/transprint-patagonia",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-08-31, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 15%, todos los días, fin 2027-08-31; no informa inicio original. Confirmar representación del pago de la segunda parte, en oficina."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
@@ -2713,12 +2851,17 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencialmente.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Arriendos diarios con tarifa full en sucursales indicadas. No extrapolar a otras tarifas ni asegurar que incluya extras. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Arriendos diarios con tarifa full en sucursales indicadas. No extrapolar a otras tarifas ni asegurar que incluya extras. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-s-sur",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-09-30, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 25%, todos los días, fin 2027-09-30; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
@@ -2756,12 +2899,17 @@
         "online"
       ],
       "code_required": "Solicitar el descuento presencial o usar cupón público BANCOCHILE25 en Hertz.cl.",
-      "restrictions": "Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Solo reservas nacionales. No inferir base con extras incluidos. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Solo reservas nacionales. No inferir base con extras incluidos. No acumulable.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hertz-cl",
           "checked": "2026-12-15",
-          "evidence": "Ficha: 2027-04-20, tarjetas, alcance de canje y no acumulación."
+          "evidence": "Ficha bancaria visible al 2026-12-15: 25%, todos los días, fin 2027-04-20; no informa inicio original."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado oficial encontrado activo/listado por comercio al 2026-12-15. No es fecha de inicio, de compra probada, ni garantía de cupo."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=8",
@@ -3187,7 +3335,7 @@
         6
       ],
       "start": null,
-      "end": "2026-12-31",
+      "end": "2027-12-31",
       "cards": "Crédito y débito Banco de Chile y Banco Edwards",
       "required_plan": null,
       "cap_clp": null,
@@ -3198,17 +3346,17 @@
         "online"
       ],
       "code_required": "Online: IOBCH según datos públicos del emisor; presencial: solicitar al pagar.",
-      "restrictions": "Revisión de ficha existente. Banco de Chile muestra 2027; la última copia oficial de Edwards accesible muestra 2026 y no se logró actualizar en esta consulta. Mantener fecha conservadora, sin contar renovación material ni extender ambas tarjetas a enero hasta confirmar.",
+      "restrictions": "Sprint 03: recuperación de ficha existente, no alta. Las fichas actuales de ambos emisores coinciden en 31/12/2027 y crédito/débito. Se descarta la copia Edwards anterior de 2026. Vigencia actual documentada, inicio original no informado. 20% presencial y online, no acumulable; revalidar calendario de enero antes de cambios técnicos.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/io",
           "checked": "2026-12-15",
-          "evidence": "Ficha vigente consultada: 31/12/2027, tarjetas de crédito y débito."
+          "evidence": "Ficha actual: crédito y débito de ambos emisores y fin 31/12/2027."
         },
         {
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/io",
           "checked": "2026-12-15",
-          "evidence": "Última versión oficial Edwards accesible: 31/12/2026. No se pudo confirmar versión viva del portal en esta consulta."
+          "evidence": "La versión actual coincide con Banco de Chile y sustituye la copia anterior con 2026."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=9",
@@ -3217,9 +3365,1248 @@
         }
       ],
       "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Lee",
+      "bank": "Banco de Chile",
+      "category": "Vestuario",
+      "discount": "20%",
+      "days": [
+        1
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar en tienda o seguir el mecanismo de tarjeta de la ficha en leejeans.cl. No recopilar datos de tarjeta.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-lee; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 4, 11, 18, 25. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. La ficha específica excluye el despacho y da mecanismo de tarjeta para el cupón online. Solicita el descuento al pagar en tienda o por internet con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lee",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-03-31; condiciones de tarjeta y canal. La ficha específica excluye el despacho y da mecanismo de tarjeta para el cupón online."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Lee: 20%, lunes. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Wrangler",
+      "bank": "Banco de Chile",
+      "category": "Vestuario",
+      "discount": "20%",
+      "days": [
+        1
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar en tienda o seguir el mecanismo de tarjeta de la ficha en wrangler.cl. No recopilar datos de tarjeta.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-wrangler; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 4, 11, 18, 25. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. La ficha específica excluye el despacho y da mecanismo de tarjeta para el cupón online. Solicita el descuento al pagar en tienda o por internet con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wrangler",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-03-31; condiciones de tarjeta y canal. La ficha específica excluye el despacho y da mecanismo de tarjeta para el cupón online."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Wrangler: 20%, lunes. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Haka Honu",
+      "bank": "Banco de Chile",
+      "category": "Moda",
+      "discount": "30%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2027-05-30",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-haka-honu; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 5, 12, 19, 26. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/haka-honu",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-05-30; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Haka Honu: 30%, martes. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Lippi",
+      "bank": "Banco de Chile",
+      "category": "Moda",
+      "discount": "30%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2027-05-30",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-lippi; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 6, 13, 20, 27. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita el descuento al pagar en tienda física con tarjeta de Banco de Chile o Edwards. No se acumula con otras promociones. Tope, productos y mecanismo online (si aplica) deben confirmarse en la fuente o comercio. No confundir con descuentos especiales por plan.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lippi",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-05-30; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Lippi: 30%, miércoles. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Piwén",
+      "bank": "Banco de Chile",
+      "category": "Supermercado",
+      "discount": "25%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2027-05-31",
+      "cards": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Seguir indicaciones oficiales en caja; para web, generar el código en el canal indicado por el banco. No guardar datos ni cupones personales.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-piwen; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 6, 13, 20, 27. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. No cubre despacho. Distinguir canje en caja de cupón generado para web. Solicita el descuento al pagar en tienda o web con tarjeta del Chile o Edwards. No acumulable. Tope no indicado; confirma productos y locales adheridos.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-05-31; condiciones de tarjeta y canal. No cubre despacho. Distinguir canje en caja de cupón generado para web."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Piwén: 25%, miércoles. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Dr. Pet",
+      "bank": "Banco de Chile",
+      "category": "Mascotas",
+      "discount": "25%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2027-02-09",
+      "cards": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-dr-pet; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 5, 12, 19, 26. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita el descuento en tienda física al pagar con tarjeta del Chile o Edwards. No acumulable. Confirma productos, servicios adheridos y tope antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dr-pet",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-02-09; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Dr. Pet: 25%, martes. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "El Volcán",
+      "bank": "Banco de Chile",
+      "category": "Hogar",
+      "discount": "20%",
+      "days": [
+        0,
+        3
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": "Solicitar en caja o usar cupón público POS-VOLCANBCH en elvolcan.cl.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-el-volcan; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 3, 6, 10, 13, 17, 20, 24, 27, 31. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. La ficha actual confirma miércoles y domingo, no solo miércoles. No incluye electrodomésticos, maquinaria, parrillas ni despacho. Solicita el descuento al pagar presencialmente o en web con tarjeta del Chile o Edwards. No acumulable. Tope no indicado; confirma el mecanismo online y productos adheridos.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-volcan",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-06-30; condiciones de tarjeta y canal. La ficha actual confirma miércoles y domingo, no solo miércoles. No incluye electrodomésticos, maquinaria, parrillas ni despacho."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para El Volcán: 20%, domingo, miércoles. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Acuario Vivamar",
+      "bank": "Banco de Chile",
+      "category": "Panoramas",
+      "discount": "25%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2028-02-28",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": "Solicitar en el establecimiento o seguir la instrucción de tarjeta en la web del comercio; no guardar datos de tarjeta.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-acuario-vivamar; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. El emisor publica vigencia hasta febrero de 2028, no 2027. Disponibilidad y acceso, según el operador. Solicita el descuento al pagar en el establecimiento o en vivamar.cl con tarjeta del Chile o Edwards. No acumulable. Confirma tope y actividades incluidas.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/acuario-vivamar",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2028-02-28; condiciones de tarjeta y canal. El emisor publica vigencia hasta febrero de 2028, no 2027. Disponibilidad y acceso, según el operador."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Acuario Vivamar: 25%, todos los días. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Oakberry",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-oakberry; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 4, 11, 18, 25. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita la rebaja en tienda física al pagar con tarjeta del Chile o Edwards. No acumulable. Tope no indicado en la ficha consultada; verifica exclusiones y condiciones en la fuente.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/oakberry",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-03-31; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Oakberry: 20%, lunes. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Coppelia",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "30%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2027-02-28",
+      "cards": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-coppelia; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 6, 13, 20, 27. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita el descuento al pagar presencialmente con tarjeta del Chile o Edwards. No acumulable. Tope no indicado en la ficha consultada; verifica exclusiones y condiciones en la fuente.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/coppelia",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-02-28; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Coppelia: 30%, miércoles. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Gorilas",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        4
+      ],
+      "start": null,
+      "end": "2027-09-30",
+      "cards": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-gorilas; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 7, 14, 21, 28. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. No acumulable con menú, ofertas ni promociones. Solicita la rebaja al pagar presencialmente con tarjeta del Chile o Edwards. No acumulable. Tope no indicado en la ficha consultada; verifica exclusiones y condiciones en la fuente.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/gorilas",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-09-30; condiciones de tarjeta y canal. No acumulable con menú, ofertas ni promociones."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Gorilas: 20%, jueves. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Clínica Kibido — ortodoncia",
+      "bank": "Banco de Chile",
+      "category": "Salud",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-clinica-kibido; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. 30% solo para el arancel enumerado de ortodoncia; quedan fuera alineadores, insumos específicos, radiografías y laboratorio externo. Otras prestaciones no son 30%. Solo arancel clínico de ortodoncia: estudio inicial, instalación de aparatos, controles mensuales y contención. No se aplica a toda consulta o tratamiento. No acumulable. Tope no confirmado; verifica condiciones y disponibilidad en la fuente.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-kibido",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-06-30; condiciones de tarjeta y canal. 30% solo para el arancel enumerado de ortodoncia; quedan fuera alineadores, insumos específicos, radiografías y laboratorio externo. Otras prestaciones no son 30%."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Clínica Kibido — ortodoncia: 30%, todos los días. La edición general dice hasta; se conserva solo el servicio específico acreditado en la ficha."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "The Home Studio — asesoría online",
+      "bank": "Banco de Chile",
+      "category": "Hogar",
+      "discount": "50%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-05-31",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Usar el mecanismo de cupón indicado por el banco en thehome.cl, sin recopilar datos de tarjeta.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-the-home-studio; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. 50% solo en asesorías online de diseño de interiores; otros servicios tienen otras tasas. Solo asesorías online de diseño de interiores. En thehome.cl usa el mecanismo de descuento de la ficha oficial; SaleGo no solicita datos de tarjeta. Otros servicios tienen condiciones distintas. No acumulable. Tope no confirmado; verifica condiciones y disponibilidad en la fuente.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/the-home-studio",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-05-31; condiciones de tarjeta y canal. 50% solo en asesorías online de diseño de interiores; otros servicios tienen otras tasas."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para The Home Studio — asesoría online: 50%, todos los días. La edición general dice hasta; se conserva solo el servicio específico acreditado en la ficha."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Don Teo – Machalí",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        3,
+        4
+      ],
+      "start": null,
+      "end": "2027-01-01",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-don-teo-machali; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Sin ocurrencias de enero. Conservar fin legal; no crear fecha ficticia. Excluye menú y happy hour. El 01/01/2027 cae viernes, fuera de miércoles/jueves. Última ocurrencia teórica: 31/12, no garantiza apertura en feriado. Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope no indicado en la fuente consultada; confirma restricciones antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-machali",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-01-01; condiciones de tarjeta y canal. Excluye menú y happy hour. El 01/01/2027 cae viernes, fuera de miércoles/jueves. Última ocurrencia teórica: 31/12, no garantiza apertura en feriado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Don Teo – Machalí: 20%, miércoles, jueves. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Rogusta",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-rogusta; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 5, 12, 19, 26. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope no indicado en la fuente consultada; confirma restricciones antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rogusta",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-03-31; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Rogusta: 20%, martes. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Ágape",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        4
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-agape; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 7, 14, 21, 28. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope no indicado en la fuente consultada; confirma restricciones antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/agape",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-03-31; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Ágape: 20%, jueves. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Chile Lindo",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-chile-lindo; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 5, 12, 19, 26. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita el descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable con otras promociones. Tope no indicado en la fuente consultada; confirma restricciones antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chile-lindo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-03-31; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Chile Lindo: 20%, martes. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Don Teo – Las Condes",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1,
+        2
+      ],
+      "start": null,
+      "end": "2027-01-01",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-don-teo-las-condes; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Sin ocurrencias de enero. Conservar fin legal; no crear fecha ficticia. Excluye menú y happy hour. El 01/01/2027 cae viernes, fuera de lunes/martes. Última ocurrencia teórica: 29/12. Solicita descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable. Tope no indicado: confirma condiciones antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-las-condes",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-01-01; condiciones de tarjeta y canal. Excluye menú y happy hour. El 01/01/2027 cae viernes, fuera de lunes/martes. Última ocurrencia teórica: 29/12."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Don Teo – Las Condes: 20%, lunes, martes. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Pangoa",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1,
+        2,
+        3
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-pangoa; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 4, 5, 6, 11, 12, 13, 18, 19, 20, 25, 26, 27. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable. Tope no indicado: confirma condiciones antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pangoa",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-03-31; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Pangoa: 20%, lunes, martes, miércoles. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Turin Ristorante",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-turin-ristorante; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 5, 12, 19, 26. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable. Tope no indicado: confirma condiciones antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/turin-ristorante",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-03-31; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Turin Ristorante: 20%, martes. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "La Quinta Pata al Gato",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-la-quinta-pata-al-gato; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita descuento al pagar presencialmente con tarjeta emitida por Banco de Chile o Banco Edwards. No acumulable. Tope no indicado: confirma condiciones antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-quinta-pata-al-gato",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-03-31; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para La Quinta Pata al Gato: 20%, todos los días. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Mulata",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Crédito o débito Visa Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 50000,
+      "cap_period": "por mesa",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-mulata; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 5, 12, 19, 26. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Tope $50.000 por mesa; no incluye propinas, happy hour, menús ni cigarrillos. Solo Visa crédito o débito. Tarjetas de crédito o débito Visa Banco de Chile o Banco Edwards. Tope $50.000 por mesa. Excluye propinas, happy hours, menús y cigarrillos. No acumulable.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mulata",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-03-31; condiciones de tarjeta y canal. Tope $50.000 por mesa; no incluye propinas, happy hour, menús ni cigarrillos. Solo Visa crédito o débito."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Mulata: 20%, martes. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Lounge",
+      "bank": "Banco de Chile",
+      "category": "Vestuario",
+      "discount": "20% adicional",
+      "days": [
+        0
+      ],
+      "start": null,
+      "end": "2027-07-31",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-lounge; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 3, 10, 17, 24, 31. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. 20% adicional sobre el precio vigente, domingos. Solicita el descuento al pagar con tarjeta emitida por Banco de Chile o Banco Edwards, en tienda o en lounge.cl. No acumulable con otras promociones. Confirma mecanismo de aplicación, productos elegibles, tope, mínimo y exclusiones en la fuente.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lounge",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-07-31; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Lounge: 20% adicional, domingo. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Restaurante Aquí Jaime",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": null,
+      "end": "2027-04-30",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-restaurante-aqui-jaime; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 4, 5, 6, 7, 11, 12, 13, 14, 18, 19, 20, 21, 25, 26, 27, 28. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita el descuento al pagar presencialmente con tarjeta del Chile o Edwards. No acumulable con otras promociones. Tope, mínimo y exclusiones específicas no indicados en la captura consultada: confirma antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-aqui-jaime",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-04-30; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para Restaurante Aquí Jaime: 20%, lunes, martes, miércoles, jueves. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "La Cevichería",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "15%",
+      "days": [
+        4
+      ],
+      "start": null,
+      "end": "2027-05-31",
+      "cards": "Tarjetas Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-la-cevicheria; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 7, 14, 21, 28. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. Solicita el descuento al pagar presencialmente con tarjeta del Chile o Edwards. No acumulable con otras promociones. Tope, mínimo y exclusiones específicas no indicados en la captura consultada: confirma antes de pagar.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-cevicheria",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: fin 2027-05-31; condiciones de tarjeta y canal. Fin y ámbito coinciden con el alcance registrado."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del día para La Cevichería: 15%, jueves. "
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Experiencia Domo",
+      "bank": "Banco de Chile",
+      "category": "Entretenimiento",
+      "discount": "10%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards según ficha.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar.",
+      "restrictions": "Reserva nueva para validación. 10% diario en celebraciones de eventos; presencial en Reñaca, no acumulable. Vigencia observada el 15/12/2026 en la ficha y directorio del banco. Inicio original no publicado; no tratar la revisión como inicio.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/experiencia-domo",
+          "checked": "2026-12-15",
+          "evidence": "Detalle: 10% diario en celebraciones, solicitud al pagar, presencial, no acumulación y fin 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Resultado visible del comercio: 10% todos los días presencial."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Viña Santa Cruz — tours y experiencias",
+      "bank": "Itaú",
+      "category": "Turismo",
+      "discount": "20%",
+      "days": [
+        2,
+        3,
+        4
+      ],
+      "start": "2026-07-01",
+      "end": "2027-05-23",
+      "cards": "Crédito Itaú Legend, Black (Mastercard Black o Visa Signature) o Blue emitido en Chile; titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Pagar con tarjeta elegible; reserva previa donde corresponda.",
+      "restrictions": "Continuidad comercial hacia enero, no nueva campaña de enero. Solo tours y experiencias seleccionados; no eventos privados, programas especiales, actividades corporativas ni productos externos. Sujeto a reserva/disponibilidad. No acumulable.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/viajes/vina-santa-cruz/",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas: tasa, tarjetas, martes a jueves, canales, ventana 01/07/2026–23/05/2027 y exclusiones."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Refugia Chiloé — Wellness Relax",
+      "bank": "Itaú",
+      "category": "Turismo",
+      "discount": "20% Full Experience / 15% Half Board",
+      "days": null,
+      "start": "2026-10-28",
+      "end": "2027-05-02",
+      "cards": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Reservar en portal enlazado por banco y pagar con tarjeta elegible.",
+      "restrictions": "Alcance verificado solo para Wellness Relax, no 25% general (corresponde a otra variante de noches adicionales). Estadía mínima tres noches, sujeta a disponibilidad. Excluye 18/12/2026–11/01/2027 y 04–08/02/2027. No acumulable.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/viajes/refugia-chiloe/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha legal y subprograma Wellness Relax: porcentajes, mínimo de noches, tarjetas y fechas excluidas."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Ágape Restobar",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        5
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro; no sumar otros productos que el legal general enumera.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con crédito elegible.",
+      "restrictions": "Consumo presencial, excluye propinas; no acumulable. Continuidad de la edición de diciembre, no nueva campaña de enero.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/viernes-gourmet/agape-restobar-legend/",
+          "checked": "2026-12-15",
+          "evidence": "Beneficio oficial de Ágape Restobar: 40%, producto conservador Legend, término 2027-02-28 y tope mensual $100.000 por titular."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Viceverza",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        2
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro; no sumar otros productos que el legal general enumera.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con crédito elegible.",
+      "restrictions": "Consumo presencial, excluye propinas; no acumulable. Continuidad de la edición de diciembre, no nueva campaña de enero.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/martes-gourmet/viceverza-2/",
+          "checked": "2026-12-15",
+          "evidence": "Beneficio oficial de Viceverza: 40%, producto conservador Black (Mastercard Black o Visa Signature), término 2027-02-28 y tope mensual $100.000 por titular."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Nikkei 419",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        3
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro; no sumar otros productos que el legal general enumera.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con crédito elegible.",
+      "restrictions": "Consumo presencial, excluye propinas; no acumulable. Continuidad de la edición de diciembre, no nueva campaña de enero.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/miercoles-gourmet/nikkei-419-2/",
+          "checked": "2026-12-15",
+          "evidence": "Beneficio oficial de Nikkei 419: 40%, producto conservador Black (Mastercard Black o Visa Signature), término 2027-02-28 y tope mensual $100.000 por titular."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cantina Montt",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "cards": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro; no sumar otros productos que el legal general enumera.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con crédito elegible.",
+      "restrictions": "Consumo presencial, excluye propinas; no acumulable. Continuidad de la edición de diciembre, no nueva campaña de enero. Excluye expresamente el 31/12/2026.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/jueves-gourmet/cantina-montt-2/",
+          "checked": "2026-12-15",
+          "evidence": "Beneficio oficial de Cantina Montt: 40%, producto conservador Black (Mastercard Black o Visa Signature), término 2027-01-31 y tope mensual $100.000 por titular."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "La Novicia Rebelde — Teatro Municipal de Santiago",
+      "bank": "Santander",
+      "category": "Entretenimiento",
+      "discount": "20% en entradas",
+      "days": null,
+      "start": "2026-11-10",
+      "end": null,
+      "cards": "Tarjetas Santander aptas para el mecanismo de la ficha (crédito o débito).",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": "2 entradas por RUT según el legal; no ampliar el tope por función",
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": "Presentar tarjeta en boletería o seguir el flujo Santander del sitio oficial del teatro. No recopilar datos de tarjeta.",
+      "restrictions": "Funciones 13–17 y 21–24/01/2027. Venta anunciada desde noviembre hasta agotar stock; no hay fecha fija de fin de compra ni stock comprobado. No usar la última función como cierre de la venta ni asegurar compra durante enero. Excluye cargo de servicio y no acumulable.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/beneficios/promociones/la-novicia-rebelde-2027",
+          "checked": "2026-12-15",
+          "evidence": "Bases del banco: 20%, fecha de apertura de venta hasta agotar, alcance y límite de entradas."
+        },
+        {
+          "url": "https://municipal.cl/municipal/la-novicia-rebelde-vuelve-al-municipal-de-santiago/",
+          "checked": "2026-12-15",
+          "evidence": "Teatro confirma las fechas de funciones de enero; el calendario no confirma stock de beneficio."
+        }
+      ],
+      "checked": "2026-12-15",
       "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Melt Pizzas — miércoles Cencosud",
+      "bank": "Cencosud Scotiabank",
+      "category": "Restaurantes",
+      "discount": "35%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjeta Cencosud Scotiabank emitida por CAT Administradora de Tarjetas S.A.",
+      "required_plan": null,
+      "cap_clp": 40000,
+      "cap_period": "por cliente en bases del emisor; no informa reinicio",
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Anunciar en caja o usar el mecanismo del emisor en Melt App o meltpizzas.com sin almacenar datos de tarjeta.",
+      "restrictions": "Vencimiento conservador del emisor. Excluye promociones, bebidas, Holy Cheese, productos en oferta, combos y lanzamientos según la fuente aplicable. No cubre despacho ni propina (emisor); mínimo del canal, no informado en cifra. No confundir con acuerdo Santander del martes. No usar en enero hasta conciliar vigencias.",
+      "sources": [
+        {
+          "url": "https://www.tarjetacencosud.cl/publico/beneficios/landing/melt-pizzas",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas del emisor: miércoles de diciembre 2026, 35% y tope $40.000 por cliente."
+        },
+        {
+          "url": "https://www.meltpizzas.com/bases-legales",
+          "checked": "2026-12-15",
+          "evidence": "La sección de la misma alianza anuncia vigencia al 27/01/2027 a las 23:59; plazo distinto del emisor."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
       "conflicts": [
-        "Última versión disponible de Edwards marca 2026; ficha actual de Chile marca 2027. No se sabe si la versión Edwards sigue vigente."
+        "Banco: miércoles de diciembre de 2026. Comercio: miércoles hasta 27/01/2027. Sin renovación inequívoca."
       ]
     }
   ],
