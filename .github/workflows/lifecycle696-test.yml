@@ -28,3 +28,23 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s collector47 -p test_date_roles696.py
       - run: python -m unittest discover -s collector47 -p test_deep.py
+  live-pilot:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/campaign-lifecycle-design' && github.event.head_commit.message == 'pilot: run date evidence live audit once'
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SALEGO_BROWSER_AUTHORIZATION: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read-only bank evidence pilot
+        run: python collector47/deep.py --limit 1 --output "$RUNNER_TEMP/date-pilot"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lifecycle696-live-evidence
+          path: ${{ runner.temp }}/date-pilot/
+          retention-days: 3
+          if-no-files-found: error
