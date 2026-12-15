@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "Staging de evidencias; no es catálogo de producción",
+  "updated": "2026-12-15",
+  "owner": "Dot",
+  "records": [],
+  "record_fields": [
+    "merchant",
+    "bank",
+    "category",
+    "discount",
+    "days",
+    "start",
+    "end",
+    "cards",
+    "required_plan",
+    "cap_clp",
+    "cap_period",
+    "minimum_clp",
+    "channels",
+    "code_required",
+    "restrictions",
+    "sources",
+    "checked",
+    "status",
+    "conflicts"
+  ],
+  "allowed_status": [
+    "verified",
+    "pending",
+    "contradictory",
+    "expired"
+  ],
+  "rules": "Usar null para datos desconocidos. Cada fuente incluye URL, fecha de consulta y evidencia de condiciones. Codex valida contra esquema real y deduplica antes de importar. No almacenar códigos personales."
+}
