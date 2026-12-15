@@ -2098,6 +2098,49 @@
       "conflicts": [
         "Encabezado indica 2027; términos específicos limitan el beneficio a 31/12/2026."
       ]
+    },
+    {
+      "merchant": "Gama Mobility — Rent a Car",
+      "bank": "Banco de Chile",
+      "category": "Turismo",
+      "discount": "35% sobre la tarifa base de tiempo y kilometraje",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-11-30",
+      "cards": "Crédito emitido por Banco de Chile o Banco Edwards; no se verificó débito.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": "Presencial: solicitar al pagar. Online: seguir las instrucciones de código en el sitio oficial del comercio. SaleGo no recopila ni guarda datos de tarjeta.",
+      "restrictions": "January Readiness: continuidad comercial de la oferta para crédito, no nueva campaña ni renovación documentada. Descuento sobre tarifa base, no sobre el total. Excluye coberturas obligatorias CDW y DAT, TAG, cargo de aeropuerto y extras. No acumulable. No inferir alcance de débito.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/gama-rent-a-car",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del emisor: Banco de Chile y Banco Edwards, compra presencial y online, no acumulación y vigencia hasta 30/11/2027. El texto consultado no distingue tipo de tarjeta."
+        },
+        {
+          "url": "https://gamamobility.cl/promociones-y-alianzas/",
+          "checked": "2026-12-15",
+          "evidence": "El comercio precisa 35% diario sobre tarifa base, identifica crédito en las instrucciones y detalla exclusiones y cómo solicitar el descuento."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
     }
   ],
   "record_fields": [
