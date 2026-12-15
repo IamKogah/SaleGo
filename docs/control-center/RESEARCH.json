@@ -1039,6 +1039,111 @@
       "checked": "2026-12-15",
       "status": "pending",
       "conflicts": []
+    },
+    {
+      "merchant": "Unimarc",
+      "bank": "MACHBANK",
+      "category": "Supermercados",
+      "discount": "10% devolución",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "cards": "QR MACHBANK (no tarjeta como medio de canje)",
+      "required_plan": null,
+      "cap_clp": 10000,
+      "cap_period": "una compra por usuario durante la campaña",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No se indica cupón; pagar solo con QR MACHBANK.",
+      "restrictions": "Nueva evidencia, campaña distinta a BancoEstado y a Unimarc/PedidosYa. Una compra por usuario. Abono en cuenta de acumulación dentro de 24 horas; no es rebaja en caja. Mínimo no informado.",
+      "sources": [
+        {
+          "url": "https://bases.somosmach.com/hc/es/articles/51063926904973-Legales-Campa%C3%B1as-y-promociones-Vigentes-Diciembre-2026",
+          "checked": "2026-12-15",
+          "evidence": "Bases de diciembre: 10% de devolución en compra presencial Unimarc, tope $10.000 y QR MACHBANK."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "PedidosYa — Regalos y tiendas",
+      "bank": "MACHBANK",
+      "category": "Compras",
+      "discount": "30%",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "2026-12-21",
+      "end": "2026-12-24",
+      "cards": "Tarjetas MACHBANK enroladas en PedidosYa; excluye Líder Bci",
+      "required_plan": null,
+      "cap_clp": 5000,
+      "cap_period": "una compra por usuario durante la campaña",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público MACHNAVIDAD12.",
+      "restrictions": "Campaña anunciada, no vigente antes del 21. Una compra; categorías adheridas de regalos, florerías, tiendas y chocolaterías. No usar botón MACHBANK. Mínimo no informado.",
+      "sources": [
+        {
+          "url": "https://bases.somosmach.com/hc/es/articles/51063971022861-Legales-Promociones-PedidosYa-Diciembre-2026",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas de Navidad: 21–24/12, 30%, tope $5.000, tarjeta enrolada y cupón MACHNAVIDAD12."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Unimarc — PedidosYa",
+      "bank": "MACHBANK",
+      "category": "Supermercados",
+      "discount": "30%",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "2026-12-28",
+      "end": "2026-12-31",
+      "cards": "Botón MACHBANK en PedidosYa; excluye Líder Bci",
+      "required_plan": null,
+      "cap_clp": 3000,
+      "cap_period": "una compra por usuario durante la campaña",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "No se indica cupón para esta variante; pagar con botón MACHBANK.",
+      "restrictions": "Campaña de Año Nuevo anunciada, no vigente antes del 28. Solo supermercados Unimarc por PedidosYa, un uso por usuario. No confundir con cashback QR en tienda ni BancoEstado.",
+      "sources": [
+        {
+          "url": "https://bases.somosmach.com/hc/es/articles/51063971022861-Legales-Promociones-PedidosYa-Diciembre-2026",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas de Año Nuevo: 28–31/12, 30%, tope $3.000, botón MACHBANK."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
     }
   ],
   "record_fields": [
