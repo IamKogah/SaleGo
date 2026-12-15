@@ -6,12 +6,13 @@ from collections import Counter, defaultdict
 from urllib.parse import urlsplit
 
 from integrity68 import FILES, read
+from temu695 import variants
 from precision673 import (ROOT, day_now, fingerprint, key, safe, validate,
                           validate_restricted_campaign, restricted_campaign_variant,
                           disjoint_channel_variant)
 
 # Dominios independientes revisados por comercio, nunca derivados de la evidencia.
-DOMAINS = {"Dunkin’": "dunkin.cl"}
+DOMAINS = {"Dunkin’": "dunkin.cl", "Bioparque Buin Zoo": "www.buinzoo.cl"}
 META = {"id", "name", "bank", "category", "url", "review_source", "review_note",
         "checked", "reviewed69", "reviewed672"}
 
@@ -64,7 +65,7 @@ def audit(rows, campaigns, sources, today):
                 if (row.get("days") and previous.get("days") and row.get("channels")
                         and previous.get("channels") and disjoint_channel_variant(row, previous)):
                     continue
-                if restricted_campaign_variant(row, previous):
+                if variants(row, previous) or restricted_campaign_variant(row, previous):
                     continue
                 for item in (result, results[-1]):
                     if "posible duplicado" not in item["issues"]:

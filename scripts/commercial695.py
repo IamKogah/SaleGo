@@ -1,0 +1,93 @@
+"""Publicación conservadora. La investigación nunca se importa al catálogo."""
+import argparse
+import json
+import re
+from collections import Counter
+
+from cross693 import audit
+from integrity68 import FILES, date, inspect, read, urlkey
+from precision673 import ROOT, day_now, write
+from temu695 import URL, confirmed
+
+HOLDS = ROOT/'data/quarantine695.json'
+RESEARCH = ROOT/'docs/control-center/RESEARCH.json'
+
+
+def research_summary(data, today):
+    counts = Counter()
+    for r in data['records']:
+        if not set(data['record_fields']) <= r.keys() or r['status'] not in data['allowed_status']:
+            raise ValueError('Registro de investigación inválido')
+        if r['status'] == 'verified' and (r['conflicts'] or not r['discount'] or not r['end']):
+            raise ValueError('Conflicto o condiciones incompletas en evidencia verificada')
+        if date(r['checked']) > today or not r['sources']:
+            raise ValueError('Falta evidencia fechada')
+        if r['start'] and r['end'] and date(r['start']) > date(r['end']):
+            raise ValueError('Vigencia invertida')
+        for source in r['sources']:
+            urlkey(source['url'])
+            if date(source['checked']) > today or not source['evidence'].strip():
+                raise ValueError('Fuente sin respaldo')
+        status = 'expired' if r['end'] and date(r['end']) < today else r['status']
+        counts[status] += 1
+    return counts
+
+
+def review(catalogs, holds, sources, today):
+    structure = inspect(catalogs, today)
+    if structure['errors']:
+        raise ValueError(structure['errors'])
+    for ident, entry in holds.items():
+        if not ident or not entry['reason'].strip() or date(entry['checked']) > today:
+            raise ValueError('Cuarentena sin justificación')
+        urlkey(entry['source'])
+    rows = [o for name in FILES for o in catalogs[name]]
+    results = audit(rows, [], sources, today)
+    details = []
+    for row, item in zip(rows, results, strict=True):
+        ident = row['id']
+        age = (today - date(row['checked'])).days
+        flags = list(item['issues'])
+        if (row['url'] == URL or ident.startswith('tenpo59-temu-')) and not confirmed(row):
+            flags.append('contradicción: condiciones Temu')
+        if ident not in holds and (age < 0 or any(f.startswith('contradicción:') for f in flags)):
+            raise ValueError('Requiere cuarentena o resolución antes de publicar: '+ident)
+        details.append(dict(id=ident, age_days=age, held=ident in holds, flags=flags))
+    return dict(day=str(today), total=len(rows), banks=Counter(o['bank'] for o in rows),
+                ages=Counter(d['age_days'] for d in details),
+                stale=sum(d['age_days'] > 7 for d in details),
+                expired=sum('vencida' in d['flags'] for d in details),
+                duplicates=sum('posible duplicado' in d['flags'] for d in details),
+                matched=sum(not d['flags'] and not d['held'] for d in details),
+                withheld=[d['id'] for d in details if d['held']], details=details)
+
+
+def publishable(catalogs, holds):
+    return {name:[o for o in rows if o['id'] not in holds] for name, rows in catalogs.items()}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--apply', action='store_true')
+    args = parser.parse_args()
+    today = day_now()
+    holds = read(HOLDS)
+    html = (ROOT/'site/index.html').read_text()
+    ids = json.loads(re.search(r'const blocked695=(\[.*?\]);', html).group(1))
+    if sorted(ids) != sorted(holds):
+        raise ValueError('La protección de copias locales no coincide con la cuarentena')
+    catalogs = {f:read(ROOT/'site'/f) for f in FILES}
+    report = review(catalogs, holds, read(ROOT/'data/comercios693.json'), today)
+    report['research'] = research_summary(read(RESEARCH), today)
+    clean = publishable(catalogs, holds)
+    if inspect(clean, today)['errors']:
+        raise ValueError('Catálogo resultante inválido')
+    if args.apply:
+        for name, rows in clean.items():
+            if rows != catalogs[name]:
+                write(ROOT/'site'/name, rows)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    main()

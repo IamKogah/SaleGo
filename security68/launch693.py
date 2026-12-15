@@ -100,6 +100,10 @@ def exercise(browser, device, origin, baseline):
     page.wait_for_function("syncMode==='live'")
     assert heart.get_attribute('aria-pressed')=='true'
     page.evaluate("go('home')")
+    search.fill('Temu')
+    for variant in ('nuevo','antiguo'):
+        assert 'Usuario '+variant+' de Temu' in page.inner_text('#results')
+    search.fill('')
     page.locator('[data-action=togglefilters]').click()
     page.select_option('#bankFilter','Banco de Chile')
     assert page.evaluate("filtered().length>0 && filtered().every(r=>r.o.bank==='Banco de Chile')")
@@ -109,9 +113,10 @@ def exercise(browser, device, origin, baseline):
     assert page.input_value('#search')=='La Fête Chocolat'
     assert page.input_value('#bankFilter')=='Banco de Chile'
     assert result.is_visible()
-    page.evaluate("detail('chile69-dunkin-dto')")
-    assert 'Vigencia por confirmar' in detail.inner_text()
-    detail.locator('[data-action=close]').click()
+    for blocked in ('chile69-dunkin-dto','chile69-bioparque-buinzoo'):
+        assert not page.evaluate('id=>offers.some(o=>o.id===id)',blocked)
+        page.evaluate('id=>detail(id)',blocked)
+        assert not detail.count()
     page.evaluate("go('cards')")
     page.locator('[data-bank="Banco de Chile"]').first.click()
     assert page.evaluate("mine.has('Banco de Chile')")
