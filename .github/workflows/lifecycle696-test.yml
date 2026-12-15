@@ -1,0 +1,21 @@
+name: Lifecycle 696 tests
+on:
+  push:
+    branches: [campaign-lifecycle-design]
+  pull_request:
+    paths:
+      - 'site/lifecycle696.js'
+      - 'security68/lifecycle696.test.cjs'
+      - '.github/workflows/lifecycle696-test.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test security68/lifecycle696.test.cjs
