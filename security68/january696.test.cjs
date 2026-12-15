@@ -16,14 +16,20 @@ test('January availability excludes expired campaigns across all 31 days',()=>{
  const seen=new Set();
  for(let i=1;i<=31;i++){
   day=ctx.compare.day='2027-01-'+String(i).padStart(2,'0');
-  for(const {o} of [...ctx.filtered(),...ctx.compareRows()]){
+  // Sunday through Saturday. Only Itaú has January purchase days in this snapshot.
+  const expected=[1,5,4,1,5,1,1][new Date(day).getUTCDay()];
+  const visible=ctx.filtered(), compared=ctx.compareRows();
+  assert.equal(visible.length,expected,day);
+  assert.deepEqual(Array.from(visible,x=>x.o.id).sort(),Array.from(compared,x=>x.o.id).sort());
+  for(const {o} of visible){
+   assert.equal(o.bank,'Itaú');
    assert.ok(o.start<=day&&day<=o.end&&!holds[o.id]);
    assert.ok(!o.dates||o.dates.includes(day));
    seen.add(o.name.trim());
   }
   for(const alert of ctx.alertItems())assert.ok(offers.find(o=>o.id===alert.id).end>=day);
  }
- assert.deepEqual([...seen].sort(),['Entre Ríeles','Happy Point','Laika Mascotas','Piso 28','UNNO Underwear']);
+ assert.deepEqual([...seen].sort(),['Entre Ríeles','Fuente Peruana','Happy Point','Laika Mascotas','Mr. Wurster','Otto Cocina & Café — lunes','Piso 28','Sushisan','UNNO Underwear','ZULU bar']);
 });
 
 test('expired favorites remain visible as history, including both Temu variants',()=>{
@@ -39,7 +45,7 @@ test('expired favorites remain visible as history, including both Temu variants'
 
 test('bank evidence supports the December addition without automatic renewals',()=>{
  const rows=offers.filter(o=>o.bank==='Banco de Chile');
- assert.equal(rows.length,84);
+ assert.equal(rows.length,86);
  assert.ok(rows.every(o=>!holds[o.id]));
  const item=rows.find(o=>o.id==='chile69-la-sociedad-50visa');
  const source=research.find(o=>o.merchant===item.name&&o.bank===item.bank);

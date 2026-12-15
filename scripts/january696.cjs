@@ -26,8 +26,9 @@ function decision(o){
  if(!o.end)return 'Sin fin de compra acreditado. No usar fechas de evento o canje.';
  if(o.merchant==='La Sociedad')return 'Alta de diciembre. Visa Infinite, $65.000 por mesa. Sin renovación.';
  const match=offers.find(x=>x.bank===o.bank&&o.sources.some(s=>s.url===x.url));
+ if(match?.commercial_start===null)return 'Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta '+match.dates.at(-1)+'. Revalidar enero.';
  if(match)return 'Ficha existente. '+(match.end>=first?'Sin fechas explícitas en enero. Revalidar antes de ampliarlas.':'No renovar sin evidencia.');
- const reason=[o.start?'Revisar representación técnica':'Falta inicio documentado'];
+ const reason=[o.start?'Revisar representación técnica':'Falta inicio o confirmación expresa de campaña ya activa'];
  if(o.cap_clp==null)reason.push('tope no informado');
  if(o.cap_period)reason.push('tope '+o.cap_period);
  else if(o.cap_clp)reason.push('periodicidad del tope sin confirmar');
@@ -47,11 +48,19 @@ function report(){
   lines.push(table([bank,rows.length,count(rows,active),count(rows,future),count(rows,o=>active(o)&&o.end<first),
    count(rows,o=>o.end>=first&&o.start<=last&&!jan(o)),count(rows,o=>o.end<first),count(rows,jan)]));
  }
- lines.push('', 'De las '+offers.length+' fichas, '+count(offers,o=>o.end<first)+' vencen antes del 1 de enero, '+count(offers,o=>o.end>=first&&!jan(o))+' no tienen fechas aplicables en enero y '+count(offers,jan)+' sí las tienen. Las 27 fichas existentes de Banco de Chile sin fechas aplicables no son el mismo grupo que las 27 propuestas de Dot con fin en 2027. Solo coinciden La Calesa y Tomali’s.', '', '### Fechas habilitadas por el catálogo actual','',
+ lines.push('', 'De las '+offers.length+' fichas, '+count(offers,o=>o.end<first)+' vencen antes del 1 de enero, '+count(offers,o=>o.end>=first&&!jan(o))+' no tienen fechas aplicables en enero y '+count(offers,jan)+' sí las tienen. De las 29 sin fechas, 27 proceden del Sprint 03 y dos son altas con continuidad documentada. Solo La Calesa y Tomali’s coinciden entre las 27 originales y las 27 propuestas de Dot con fin en 2027.', '', '### Fechas habilitadas por el catálogo actual','',
  'Proyección sujeta a revisión de fuentes y a las condiciones de cada ficha. No garantiza disponibilidad en enero.','');
  for(const o of offers.filter(jan)){
   const days=Array.from({length:31},(_,i)=>i+1).filter(i=>ctx.applies(o,'2027-01-'+String(i).padStart(2,'0')));
   lines.push('- '+o.bank+' · ['+o.name+']('+o.url+') · '+(days.length===31?'todos los días':days.join(', '))+' · fin '+o.end);
+ }
+ lines.push('','### Simulación de enero día por día','',
+  'Todas las promociones aplicables son de Itaú. Se cuentan fichas por fecha antes de personalizar por tarjeta y saldo mensual.','',
+  '| Día | Disponibles | Comercios |','|---|---:|---|');
+ for(let i=1;i<=31;i++){
+  const day='2027-01-'+String(i).padStart(2,'0');
+  const names=offers.filter(o=>!holds[o.id]&&!o.day_unknown59&&ctx.applies(o,day)).map(o=>o.name.trim());
+  lines.push(table([day,names.length,names.join(', ')]));
  }
  lines.push('',...require('./recovery696.cjs')(offers));
  lines.push('','## Investigación de Dot','',
@@ -65,10 +74,19 @@ function report(){
  }
  lines.push('','### Ventanas de compra documentadas que cruzan enero','');
  for(const o of research.filter(covers))
-  lines.push('- '+o.bank+' · '+o.merchant+' · '+o.start+' a '+o.end+' · '+(o.start>cutoff?'futura':'activa')+(o.merchant==='Happy Point'?' · ya incluida, se conserva solo crédito':' · investigación'));
- lines.push('','## Banco de Chile · decisiones por variante','',
- 'Las 51 evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva separadas las variantes de Temu en Tenpo. Solo La Sociedad se incorpora al catálogo.', '',
- '86 revisadas, 2 en cuarentena, 84 en catálogo. Faltan 16 para 100. No se cuentan como altas las renovaciones ni los registros de investigación. La Calesa y Tomali’s conservan su calendario de diciembre y requieren revisión dentro de siete días de la compra. iO mantiene el límite de diciembre sin ampliar la vigencia disputada.','',
+  lines.push('- '+o.bank+' · '+o.merchant+' · '+o.start+' a '+o.end+' · '+(o.start>cutoff?'futura':'activa')+(o.merchant==='Happy Point'?' · ya incluida, se conserva solo crédito':o.bank==='Itaú'?' · incorporada en Sprint 04':' · investigación'));
+ lines.push('','### Condiciones multibanco','',
+  'Itaú requiere consumo presencial, confirmación de condiciones y saldo mensual por titular. Se excluyen propinas y acumulación. Fuente Peruana admite crédito Blue, Gold o Platinum y débito, con exclusión de Condell, Business y Rappi Card. Otto de los lunes admite crédito Legend o Black y un tope de $20.000. La promoción de los martes termina en diciembre. Los otros cuatro restaurantes incorporados tienen un tope de $100.000 por titular y mes. No se suman saldos entre comercios.','',
+  'Las siguientes campañas quedan fuera de los cálculos y las alertas. Requieren validar inscripción, contratación, emisión, devolución o producto asegurado.','');
+ for(const o of research.filter(o=>covers(o)&&o.bank!=='Itaú')){
+  const source=o.sources.find(s=>s.url.includes('scotiabank.cl'))||o.sources[0];
+  lines.push('- '+o.bank+' · ['+o.merchant+']('+source.url+') · '+o.discount+' · '+
+   [o.cards,o.required_plan,o.code_required,o.restrictions].filter(Boolean).join(' '));
+ }
+ lines.push('','Santander mantiene seis propuestas AMEX pendientes por diferencias entre los topes del resumen y las bases. VIK no tiene una ventana inequívoca de reserva. No se agregan como descuentos automáticos.','',
+  '## Banco de Chile · decisiones por variante','',
+ 'Las 51 evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva separadas las variantes de Temu en Tenpo. La Sociedad se mantiene en diciembre. Green Lab y ProwashGo acreditan continuidad en las transcripciones bancarias de Dot. Se conserva el inicio comercial desconocido, se usa la verificación como límite operativo inferior y se exigen días explícitos dentro de siete días. Los topes siguen sin confirmar.', '',
+ '88 revisadas, 2 en cuarentena, 86 en catálogo. Faltan 14 para 100. No se cuentan como altas las renovaciones ni los registros de investigación. La Calesa y Tomali’s conservan su calendario de diciembre y requieren revisión dentro de siete días de la compra. iO mantiene el límite de diciembre sin ampliar la vigencia disputada.','',
  '| Comercio | Descuento | Canal | Fin registrado | Decisión |','|---|---|---|---|---|');
  for(const o of research.filter(o=>o.bank==='Banco de Chile'))
   lines.push(table(['['+o.merchant+']('+o.sources[0].url+')',o.discount||'—',(o.channels||[]).join(', '),o.end||'—',decision(o)]));
