@@ -26,3 +26,11 @@ class DeepTests(unittest.TestCase):
   from panel import build
   with tempfile.TemporaryDirectory() as d:
    p=pathlib.Path(d)/'panel.html';build([{'excerpt':'</script><script>alert(1)</script>'}],{'sources':{}},p);self.assertNotIn('</script><script>alert(1)',p.read_text())
+
+ def test_date_roles_html_integration(self):
+  p=self.page('<nav>Compras hasta 2028-01-01</nav><main><h1>Local</h1><p>Compras hasta <strong>31 de diciembre de 2026</strong></p><p>Cashback desde 11 de enero de 2027</p><p>Otros beneficios</p><p>Canje 2028-02-01</p></main><footer>Viajes hasta 2029-01-01</footer>')
+  x=deep.extract('Itaú','https://itaubeneficios.cl/jueves-gourmet/local/',p,'2026-12-15')
+  self.assertEqual(x['status'],'review_required')
+  hints=x['evidence']['date_role_hints']
+  self.assertEqual([(h['literal'],h['role_hint']) for h in hints],[('31 de diciembre de 2026','purchase'),('11 de enero de 2027','cashback')])
+  self.assertTrue(all(h['status']=='review_required' for h in hints))
