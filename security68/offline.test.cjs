@@ -25,3 +25,33 @@ test('Failed base without saved copy preserves valid in-memory offers',async()=>
 test('Refresh is single flight and respects manual catalog imports',async()=>{let resolve;const pending=new Promise(r=>resolve=r);const x=fixture({'./ofertas.json':()=>pending});const a=x.run(),b=x.run();assert.equal(a,b);x.ctx.stored=[x.row('manual')];x.ctx.offers=x.ctx.stored;x.ctx.syncMode='manual';resolve([x.row('base')]);await a;assert.equal(x.ctx.syncMode,'manual');assert.equal(x.ctx.offers[0].id,'manual');assert.equal(x.writes.length,0);assert.equal(x.alerts.length,0)});
 test('Reconnect refreshes degraded catalog but does not refresh manual catalog',async()=>{const responses={'./tenpo_59.json':new Error('offline')};const x=fixture(responses);await x.run();assert.equal(x.ctx.syncMode,'cached');delete responses['./tenpo_59.json'];x.listeners.online();await x.run();assert.equal(x.ctx.syncMode,'live');const count=x.requests.length;x.ctx.stored=[x.row('manual')];x.listeners.online();await x.run();assert.equal(x.requests.length,count)});
 test('Supplement may legitimately be empty',async()=>{const x=fixture({'./tenpo_59.json':[],'./itau_expansion.json':[]});await x.run();assert.equal(x.ctx.syncMode,'live');assert.equal(x.ctx.offers.length,1);assert.equal(x.writes.length,1)});
+test('A saved complete snapshot is usable during a slow refresh, with no alert or write',async()=>{
+ let release;
+ const cache={complete:true,offers:[{id:'previous'}]};
+ const x=fixture({'./ofertas.json':()=>new Promise(resolve=>{release=resolve})},cache);
+ const run=x.run();
+ assert.equal(x.ctx.syncMode,'cached');
+ assert.equal(x.ctx.offers,cache.offers);
+ assert.deepEqual(x.alerts,[]);assert.deepEqual(x.writes,[]);
+ release([x.row('current')]);await run;
+ assert.equal(x.ctx.syncMode,'live');assert.equal(x.ctx.offers[0].id,'current');
+ assert.equal(x.writes.length,1);assert.equal(x.alerts.length,1);
+});
+test('Preview remains ephemeral, never replaces a manual import or emits alerts',async()=>{
+ for(const manual of [false,true]){
+  let release;
+  const x=fixture({'./tenpo_59.json':()=>new Promise(resolve=>{release=resolve})},{complete:true,offers:[null]});
+  const run=x.run();
+  await new Promise(resolve=>setImmediate(resolve));
+  const preview=[...x.timers.values()].find(t=>t.delay===350);
+  assert.ok(preview);
+  if(manual){x.ctx.stored=[x.row('manual')];x.ctx.offers=x.ctx.stored;x.ctx.syncMode='manual'}
+  preview.fn();
+  assert.equal(x.ctx.offers[0].id,manual?'manual':'base');
+  assert.equal(x.ctx.syncMode,manual?'manual':'partial');
+  assert.equal(x.writes.length+x.alerts.length,0);
+  release([x.row('late')]);await run;
+  assert.equal(x.ctx.syncMode,manual?'manual':'live');
+  assert.equal(x.writes.length,manual?0:1);
+ }
+});
