@@ -1,0 +1,149 @@
+"""Mobile first visit on localhost. No production accounts, analytics or push."""
+import argparse
+import json
+import datetime as dt
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from time import monotonic
+
+from playwright.sync_api import sync_playwright
+
+SITE = Path(__file__).resolve().parents[1] / 'site'
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        # Keep the historical search fixture available after the daily feed rotates.
+        if self.path == '/ofertas.json':
+            rows = json.loads((SITE/'ofertas.json').read_text())
+            reviewed = json.loads((SITE.parent/'data/chile69_reviewed.json').read_text())
+            ids = {row['id'] for row in rows}
+            rows.extend(row for row in reviewed if row['id'] not in ids)
+            body = json.dumps(rows, ensure_ascii=False).encode()
+            self.send_response(200)
+            self.send_header('Content-Type','application/json')
+            self.send_header('Content-Length',str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
+
+    def log_message(self, *args):
+        pass
+
+
+def exercise(browser, device, origin, baseline):
+    ctx = browser.new_context(**device, timezone_id='America/Santiago', service_workers='block')
+    page = ctx.new_page()
+    page.set_default_timeout(6000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    delayed = []
+    def route(r):
+        url = r.request.url
+        if not url.startswith(origin) or url.endswith(('firebase-config.json','push-config.json')):
+            r.abort()
+        elif url.endswith('estado.json') and not delayed:
+            delayed.append(r)
+        else:
+            r.continue_()
+    ctx.route('**/*', route)
+    page.clock.install(time=dt.datetime(2026,12,15,15,tzinfo=dt.timezone.utc))
+    start = monotonic()
+    page.goto(origin, wait_until='domcontentloaded')
+    page.wait_for_function("syncMode==='live' && offers.some(o=>o.id==='chile69-la-fete')")
+    ready = monotonic()-start
+    search = page.locator('#search')
+    y = search.bounding_box()['y']
+    search.fill('la fete')
+    deadline = monotonic()+5
+    while not delayed and monotonic()<deadline:
+        page.wait_for_timeout(25)
+    assert delayed, "No se solicitó estado.json"
+    delayed[0].continue_()
+    page.wait_for_function("syncInfo.includes('Última ejecución')")
+    focus = search.evaluate('e=>document.activeElement===e')
+    result = page.locator('#results [data-detail="chile69-la-fete"]')
+    gap = result.bounding_box()['y']-search.bounding_box()['y']
+    if not baseline:
+        search.press("Enter")
+        assert page.locator("#results").evaluate("e=>document.activeElement===e")
+    result.click()
+    detail = page.locator('#detail[open]')
+    assert '20%' in detail.inner_text() and 'Condiciones:' in detail.inner_text()
+    elapsed = monotonic()-start
+    print(f"ready={ready:.2f}s detail={elapsed:.2f}s search={y:.0f}px gap={gap:.0f}px focus={focus}", flush=True)
+    if baseline:
+        ctx.close()
+        return
+    assert focus and y < page.viewport_size['height'] and gap < page.viewport_size['height'] and elapsed < 30
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    detail.locator('[data-action=close]').click()
+    heart = page.locator('#results [data-fav="chile69-la-fete"]')
+    heart.click()
+    assert heart.get_attribute('aria-pressed')=='true'
+    page.reload()
+    page.wait_for_function("syncMode==='live'")
+    page.evaluate("go('favorites')")
+    assert heart.get_attribute('aria-pressed')=='true'
+    page.evaluate("go('home')")
+    page.locator('[data-action=togglefilters]').click()
+    page.select_option('#bankFilter','Banco de Chile')
+    assert page.evaluate("filtered().length>0 && filtered().every(r=>r.o.bank==='Banco de Chile')")
+    page.evaluate("detail('chile69-dunkin-dto')")
+    assert 'Vigencia por confirmar' in detail.inner_text()
+    detail.locator('[data-action=close]').click()
+    page.evaluate("go('cards')")
+    page.locator('[data-bank="Banco de Chile"]').first.click()
+    assert page.evaluate("mine.has('Banco de Chile')")
+    page.evaluate("go('compare')")
+    page.select_option('#compareName',label='La Fête Chocolat')
+    page.fill('#compareDay','2026-12-21')
+    page.locator('#compareForm button[type=submit]').click()
+    assert 'Smart Discounts' in page.inner_text('#compareResults')
+    page.click('#alertsBtn')
+    assert page.locator('#alertPrefBox').count()==1
+    assert page.locator('#pushForm62').count()==0
+    page.click('#accountBtn60')
+    assert page.locator('.account-guest60').is_visible()
+    page.evaluate("account60.status='ready';accountDraw60()")
+    assert page.locator('#accountPassword60').get_attribute('type')=='password'
+    page.click('[data-ac60=register]')
+    assert not page.locator('#accountForm60').evaluate('f=>f.checkValidity()')
+    page.fill("#accountName60","Demo")
+    page.fill("#accountEmail60","beta@example.invalid")
+    page.fill("#accountPassword60","synthetic-test")
+    assert not page.locator("#accountForm60").evaluate("f=>f.checkValidity()")
+    page.check("[name=consent]")
+    assert page.locator("#accountForm60").evaluate("f=>f.checkValidity()")
+    page.evaluate("async()=>{await refresh()}")
+    assert page.input_value("#accountName60")=="Demo"
+    assert not page.evaluate("JSON.stringify(localStorage).includes('synthetic-test')")
+    page.locator('.account-guest60').click()
+    assert search.is_visible() and not errors, errors
+    page.evaluate("localStorage.clear()")
+    page.route('**/ofertas.json',lambda r:r.abort(),times=1)
+    page.reload()
+    page.wait_for_function("syncMode==='error'")
+    page.click('[data-action=retryCatalog]')
+    page.wait_for_function("syncMode==='live'")
+    assert not errors, errors
+    ctx.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--baseline',action='store_true')
+    parser.add_argument('--webkit',action='store_true')
+    args = parser.parse_args()
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(SITE))) as server:
+        Thread(target=server.serve_forever,daemon=True).start()
+        with sync_playwright() as pw:
+            browser = pw.webkit.launch() if args.webkit else pw.chromium.launch(executable_path='/usr/bin/chromium')
+            for name in (['iPhone 13'] if args.webkit else ['Pixel 5','iPhone 13']):
+                print(browser.browser_type.name, name, flush=True)
+                exercise(browser,pw.devices[name],f'http://127.0.0.1:{server.server_port}/',args.baseline)
+            browser.close()
+        server.shutdown()
