@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'data/chile69_reviewed.json'
+      - 'scripts/*693.py'
+      - 'data/comercios693.json'
+      - 'site/campanas693.json'
+      - 'security68/*693.test.cjs'
+      - 'security68/ui-performance.test.cjs'
       - 'scripts/precision673.py'
       - 'scripts/test_chile69.py'
       - '.github/workflows/chile69-validation.yml'
@@ -32,6 +37,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Contraste comercial y campañas de plan
+        run: |
+          python scripts/cross693.py > "$RUNNER_TEMP/cross693.json"
+          node --test security68/campaigns693.test.cjs security68/ui-performance.test.cjs
       - name: Smart Discounts y regresión de ahorro
         run: node --test security68/smart-discounts69.test.cjs security68/smart-cards69.test.cjs security68/smart-match69.test.cjs security68/smart-delivery69.test.cjs security68/smart-pharmacy69.test.cjs security68/smart-market69.test.cjs security68/economy.test.cjs security68/pwa-reliability.test.cjs security68/personal-recovery.test.cjs
       - name: Pruebas de recolector y regresión

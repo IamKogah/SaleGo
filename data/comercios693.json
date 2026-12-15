@@ -1,0 +1,8 @@
+{
+  "chile69-dunkin-dto": {
+    "url": "https://dunkin.cl/promociones-dunkin/descuento-banco-chile/",
+    "checked": "2026-12-15",
+    "conditions": {"discount": "30%", "end": "2025-12-31"},
+    "note": "El texto para Banco de Chile y Edwards indica 27 de enero a 31 de diciembre de 2025. La sección Bci es distinta. La ficha bancaria y Big 5 redirigen en bucle. No confirma una renovación."
+  }
+}
