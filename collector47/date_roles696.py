@@ -5,12 +5,13 @@ import unicodedata
 ROLES = {
     'purchase': r'\b(?:compras?|comprar|pagos?|consumos?)\b',
     'enrollment': r'\b(?:inscripcion|inscribirse|registro|registrarse|activacion)\b',
+    'exclusion': r'\b(?:excluid[oa]s?|exclusiones|no aplica)\b',
     'contracting': r'\b(?:contratacion|contratar|contratad[oa]s?)\b',
     'redemption': r'\b(?:canje|canjear|redencion)\b',
     'cashback': r'\b(?:cashback|abono|devolucion|reembolso)\b',
     'travel': r'\b(?:viajes?|viajar|vuelos?|estadias?)\b',
 }
-DATE = re.compile(r'\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4}|\d{1,2}\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?:\s+(?:de\s+)?\d{4})?)\b', re.I)
+DATE = re.compile(r'\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}[/-]\d{1,2}[/-]\d{4}|\d{1,2}\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?:\s+(?:de\s+)?\d{4})?)\b', re.I)
 
 def extract_roles(text):
     rows = []
