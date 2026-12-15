@@ -13,3 +13,9 @@ class PersonalTests(unittest.TestCase):
  def test_invalid_interests(self):self.assertFalse(valid_device({**device(),'interests':['x']*31},NOW))
  def test_apple_payload_and_ttl(self):
   a=push_payload({**device(),'endpoint':'https://web.push.apple.com/x'},'Prueba','t');self.assertEqual(a['web_push'],8030);self.assertEqual(a['notification']['body'],'Prueba');self.assertNotIn('web_push',push_payload(device(),'Prueba','t'));self.assertGreater(delivery_ttl(device()['prefs'],NOW),0);self.assertEqual(delivery_ttl(device()['prefs'],NOW.replace(hour=23)),0)
+ def test_restricted_plan_never_pushes(self):
+  d={**device(),'interests':['Hogar']}
+  for field in ('required_plan','banking_plan','plan_required'):
+   for value in ('oceano',None,False,''):
+    o={**O,'category':'Hogar',field:value}
+    self.assertEqual(plan([o],d,{'a':D.isoformat()},[],NOW),({},[]))
