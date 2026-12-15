@@ -6,6 +6,11 @@ class DateRolesTests(unittest.TestCase):
         rows = extract_roles('Compras hasta el 31 de diciembre de 2026; Cashback el 11 de enero de 2027; Inscripción hasta 20/12/2026; Canje hasta 2027-02-28; Viajes hasta 31 de marzo de 2027')
         self.assertEqual([r['role_hint'] for r in rows], ['purchase','cashback','enrollment','redemption','travel'])
         self.assertTrue(all(r['status']=='review_required' for r in rows))
+    def test_stay_is_not_purchase_or_travel(self):
+        rows = extract_roles('Compra 15/12/2026; Estadía 10/01/2027; Viaje 20/01/2027; Inscripción 01/12/2026; Canje 21/01/2027; Abono 05/02/2027')
+        self.assertEqual([r['role_hint'] for r in rows],
+                         ['purchase', 'stay', 'travel', 'enrollment', 'redemption', 'cashback'])
+
     def test_ambiguous(self):
         rows = extract_roles('Compras y canje hasta el 31 de diciembre de 2026; Vigencia hasta 2027-01-31')
         self.assertEqual([r['role_hint'] for r in rows], [None,None])
