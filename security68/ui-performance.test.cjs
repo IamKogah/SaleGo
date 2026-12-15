@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const root=path.join(__dirname,'..'),source=fs.readFileSync(path.join(root,'site/index.html'),'utf8');
 function line(prefix){const lines=source.split('\n').filter(x=>x.startsWith(prefix));assert.equal(lines.length,1,prefix);return lines[0]}
-const start=source.indexOf('function filtered(favorites=false)'),end=source.indexOf('\n',source.indexOf('return rows.sort',start));
+const start=source.indexOf('function filtered(favorites=false,upcoming=false)'),end=source.indexOf('\n',source.indexOf('return rows.sort',start));
 assert.ok(start>=0&&end>start);
 const original="function originalFiltered(favorites=false){let [a,b]=periodRange(),q=norm(state.q);let rows=offers.map(o=>({o,n:next(o,a,b),score:searchScore(o,q)})).filter(({o,n,score})=>(favorites?fav.has(o.id):!!n)&&(!o.day_unknown59||favorites||state.period!=='today')&&eligible(o)&&(!state.bank||state.bank===o.bank)&&(!state.category||state.category===o.category)&&score&&(!state.kind59||o.kind59===state.kind59)&&(!state.minRate||(percent(o)!==null&&percent(o)>=Number(state.minRate)))&&(!state.channel||channel(o)[state.channel])&&(!state.cardType||norm(o.card).includes(state.cardType)));return rows.sort((x,y)=>state.sort==='relevance'?(y.score-x.score||x.o.name.localeCompare(y.o.name,'es')):state.sort==='name'?x.o.name.localeCompare(y.o.name,'es'):state.sort==='percent'?(percent(y.o)??-1)-(percent(x.o)??-1)||x.o.name.localeCompare(y.o.name,'es'):(q?y.score-x.score:0)||(x.n||'9999').localeCompare(y.n||'9999')||x.o.name.localeCompare(y.o.name,'es'))}";
 const base=JSON.parse(fs.readFileSync(path.join(root,'site/ofertas.json'),'utf8'));

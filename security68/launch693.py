@@ -84,14 +84,31 @@ def exercise(browser, device, origin, baseline):
     heart = page.locator('#results [data-fav="chile69-la-fete"]')
     heart.click()
     assert heart.get_attribute('aria-pressed')=='true'
-    page.reload()
-    page.wait_for_function("syncMode==='live'")
+    pending = []
+    page.route('**/ofertas.json',lambda r:pending.append(r),times=1)
+    page.reload(wait_until='domcontentloaded')
+    page.wait_for_function("syncMode==='cached' && offers.length>0")
+    assert 'Copia guardada' in page.inner_text('.fresh')
     page.evaluate("go('favorites')")
+    assert heart.get_attribute('aria-pressed')=='true'
+    page.wait_for_function("!!catalogFlight68")
+    for _ in range(50):
+        if pending:
+            break
+        page.wait_for_timeout(20)
+    pending[0].continue_()
+    page.wait_for_function("syncMode==='live'")
     assert heart.get_attribute('aria-pressed')=='true'
     page.evaluate("go('home')")
     page.locator('[data-action=togglefilters]').click()
     page.select_option('#bankFilter','Banco de Chile')
     assert page.evaluate("filtered().length>0 && filtered().every(r=>r.o.bank==='Banco de Chile')")
+    page.fill('#search','La Fête Chocolat')
+    page.click('[data-period=today]')
+    page.click('#results [data-period=all]')
+    assert page.input_value('#search')=='La Fête Chocolat'
+    assert page.input_value('#bankFilter')=='Banco de Chile'
+    assert result.is_visible()
     page.evaluate("detail('chile69-dunkin-dto')")
     assert 'Vigencia por confirmar' in detail.inner_text()
     detail.locator('[data-action=close]').click()
@@ -129,6 +146,20 @@ def exercise(browser, device, origin, baseline):
     page.wait_for_function("syncMode==='error'")
     page.click('[data-action=retryCatalog]')
     page.wait_for_function("syncMode==='live'")
+    page.evaluate("localStorage.clear()")
+    slow = []
+    page.route('**/tenpo_59.json',lambda r:slow.append(r),times=1)
+    start = monotonic()
+    page.reload(wait_until='domcontentloaded')
+    page.wait_for_function("syncMode==='partial'")
+    assert not page.evaluate("localStorage.getItem('radar-central-v5')")
+    search.fill('La Fête Chocolat')
+    result.click()
+    assert 'Condiciones:' in detail.inner_text()
+    print(f"detail before Tenpo={monotonic()-start:.2f}s",flush=True)
+    slow[0].continue_()
+    page.wait_for_function("syncMode==='live'")
+    assert detail.is_visible() and search.input_value()=='La Fête Chocolat'
     assert not errors, errors
     ctx.close()
 

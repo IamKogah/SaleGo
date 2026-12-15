@@ -21,6 +21,7 @@ on:
       - 'security68/smart-market69.test.cjs'
       - 'security68/smart_browser69.py'
       - 'security68/launch693.py'
+      - 'security68/offline.test.cjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,7 +42,7 @@ jobs:
       - name: Contraste comercial y campañas de plan
         run: |
           python scripts/cross693.py > "$RUNNER_TEMP/cross693.json"
-          node --test security68/campaigns693.test.cjs security68/ui-performance.test.cjs
+          node --test security68/offline.test.cjs security68/campaigns693.test.cjs security68/ui-performance.test.cjs
       - name: Smart Discounts y regresión de ahorro
         run: node --test security68/smart-discounts69.test.cjs security68/smart-cards69.test.cjs security68/smart-match69.test.cjs security68/smart-delivery69.test.cjs security68/smart-pharmacy69.test.cjs security68/smart-market69.test.cjs security68/economy.test.cjs security68/pwa-reliability.test.cjs security68/personal-recovery.test.cjs
       - name: Pruebas de recolector y regresión
