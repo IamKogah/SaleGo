@@ -9,7 +9,7 @@ from urllib.request import Request, build_opener
 from urllib.robotparser import RobotFileParser
 
 from commercial695 import FILES, HOLDS, RESEARCH, ROOT, day_now, read, urlkey
-from precision673 import HOSTS, NoRedirect, UA, safe
+from precision673 import HOSTS, NoRedirect, UA, catalog_source
 
 RESEARCH_HOSTS = {
     'www.red.cl','assets.santandermedia.com','lajauria.cl','www.tololo.cl',
@@ -37,7 +37,7 @@ def urls():
         targets[host].add(urldefrag(url).url)
     for name in FILES:
         for row in read(ROOT/'site'/name):
-            if not safe(row['bank'],row['url']):
+            if not catalog_source(row['bank'],row['url']):
                 raise ValueError('URL bancaria no aprobada')
             add(row['url'])
     for row in read(RESEARCH)['records']:

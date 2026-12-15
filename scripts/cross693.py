@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from integrity68 import FILES, read
 from temu695 import variants
-from precision673 import (ROOT, day_now, fingerprint, key, safe, validate,
+from precision673 import (ROOT, day_now, fingerprint, key, catalog_source, validate,
                           validate_restricted_campaign, restricted_campaign_variant,
                           disjoint_channel_variant)
 
@@ -23,7 +23,7 @@ def compare(row, evidence, today):
         flags.append("vencida")
     if not 0 <= (today - dt.date.fromisoformat(row["checked"])).days <= 7:
         flags.append("revisión bancaria fuera de plazo")
-    if not safe(row["bank"], row["url"]):
+    if not catalog_source(row["bank"], row["url"]):
         flags.append("dominio bancario sin validar")
     if evidence is None:
         return flags + ["sin evidencia comercial"]

@@ -340,5 +340,31 @@
     "reviewed59": true,
     "variant59": "",
     "day_unknown59": true
+  },
+  {
+    "id": "tenpo59-papajohns-domingos",
+    "name": "Papa Johns — domingos Tenpo",
+    "bank": "Tenpo",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Prepago Mastercard Tenpo, crédito Mastercard Tenpo o ControlTenpo Mastercard, físico o digital; persona mayor de 18.",
+    "start": "2026-12-02",
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "days": [
+      0
+    ],
+    "channels": [
+      "online"
+    ],
+    "terms": "Solo mayores de 18 años. Compra mínima $15.000 por app o web. Sigue el mecanismo de cupón oficial de Tenpo. Si se divide el pedido, solo cuenta la primera compra exitosa. Excluye anulaciones. Hasta agotar stock o el 31/12/2026 a las 23:00. No es cashback. Tope no informado.",
+    "url": "https://www.tenpo.cl/bases",
+    "reward_kind": "direct",
+    "reviewed_58": true,
+    "legal_url": "https://tenpoimagesstorage2.blob.core.windows.net/marketing/Bases_legales/2026/Noviembre/papajohns-domingos-de-diciembre.pdf",
+    "kind59": "coupon",
+    "reviewed59": true,
+    "variant59": "",
+    "minimum_clp": 15000
   }
 ]

@@ -93,7 +93,23 @@ def review(catalogs, holds, sources, today):
     # schedules a review, it cannot add purchase dates or reset the original check.
     prior = {o['id']:o for o in read(ROOT/'data/chile69_reviewed.json')
              if o.get('commercial_start', True) is None and o['checked']=='2026-12-14'}
+    direct = {'mach696-copec-credito','tenpo59-papajohns-domingos'}
     for row in rows:
+        if row.get('reward_kind','direct')!='direct':
+            raise ValueError('Recompensa sin autorización de compra directa')
+        if row['id'] in direct:
+            matches = [r for r in research if r['bank']==row['bank'] and r['merchant']==row['name']
+                       and r['status']=='verified' and not r['conflicts'] and not r['required_plan']
+                       and bank_source(r) and r['cards']==row['card']
+                       and all(r[k]==row.get(k) for k in ('checked','start','end','days','channels',
+                                                          'discount','minimum_clp','cap_clp'))
+                       and {row['url'],row.get('legal_url',row['url'])} <= {s['url'] for s in r['sources']}]
+            if len(matches)!=1 or not row.get('reviewed_58'):
+                raise ValueError('Condiciones de compra directa sin respaldo')
+            if row['bank']=='MACHBANK':
+                validate(row)
+            elif not row.get('reviewed59') or row.get('kind59')!='coupon' or not row.get('legal_url'):
+                raise ValueError('Cupón Tenpo incompleto')
         if row['id'] in prior:
             validate(row)
             matches = [r for r in research if r['merchant']==row['name'] and r['bank']==row['bank']

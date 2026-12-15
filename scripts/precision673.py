@@ -19,7 +19,20 @@ def urlkey(u):
 def key(o):return o['bank'],urlkey(o['url'])
 def merchant(o):return norm(o.get('bank')),norm(o.get('name'))
 def fingerprint(o):return merchant(o),norm(o.get('card')),norm(o.get('discount')),tuple(sorted(o.get('days') or [])),tuple(sorted(o.get('channels') or [])),o.get('start'),o.get('end')
+# Reviewed public legal document only. The network fetcher's host policy stays unchanged.
+COPEC696 = 'https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026'
+
+def catalog_source(bank,url):
+ return safe(bank,url) or (bank=='MACHBANK' and url==COPEC696)
+
 def validate(o):
+ if o.get('id')=='mach696-copec-credito' or o.get('url')==COPEC696:
+  if (o!=read(ROOT/'data/direct696.json')[0] or o.get('url')!=COPEC696
+      or o.get('bank')!='MACHBANK' or not o.get('reviewed672') or o.get('days')!=[6]
+      or o.get('discount_kind')!='per_litre' or o.get('clp_per_litre')!=100
+      or o.get('usage_limit')!=1 or o.get('usage_period')!='saturday'):
+   raise ValueError('Ficha por litro no aprobada')
+  return tuple(dt.date.fromisoformat(o[k]) for k in ('start','end','checked'))
  if o.get('reviewed672') is not True or not safe(o.get('bank'),o.get('url')):raise ValueError('fuente o aprobación inválida')
  if not all(isinstance(o.get(k),str) and o[k].strip() for k in ('id','name','category','card','discount','terms','review_note')):raise ValueError('ficha incompleta')
  if not (o['id'].startswith(('itau673-','itau672-','estado672-','mach671-','chile69-'))):raise ValueError('ID fuera del suplemento')
@@ -91,7 +104,7 @@ def merge(base,others,reviewed,today):
  # Reserved IDs removed even when expired; retired old MACH IDs remain managed.
  managed=ids|{'mach671-mcd-credito','mach671-mcd-debito'}
  existing=[o for o in base if o.get('id') not in managed]; outside=existing+others
- outside_ids={o.get('id') for o in outside}; outside_urls={key(o) for o in outside if safe(o.get('bank'),o.get('url'))}; outside_names={merchant(o) for o in outside if o.get('name')}; added=[]; decisions=[]; seen_f=set();seen_u=set();seen_rows={}
+ outside_ids={o.get('id') for o in outside}; outside_urls={key(o) for o in outside if catalog_source(o.get('bank'),o.get('url'))}; outside_names={merchant(o) for o in outside if o.get('name')}; added=[]; decisions=[]; seen_f=set();seen_u=set();seen_rows={}
  for o in reviewed:
   s,e,c=dates[o['id']]; k=key(o); f=fingerprint(o); reason='incorporado'
   if not s<=today<=e:reason='fuera de vigencia'
@@ -277,6 +290,7 @@ def audit(seed,existing,fetch,limit=250,reviewed=(),live=()):
 def main():
  p=argparse.ArgumentParser();p.add_argument('mode',choices=['merge','audit']);p.add_argument('--output');p.add_argument('--limit',type=int,default=250);a=p.parse_args();reviewed=read(ROOT/'data/precision673_reviewed.json')+read(ROOT/'data/chile69_reviewed.json')
  if a.mode=='merge':
+  reviewed+=read(ROOT/'data/direct696.json')
   base=ROOT/'site/ofertas.json';others=[]
   for f in ('itau_expansion.json','tenpo_59.json'):
    if (ROOT/'site'/f).exists():others+=read(ROOT/'site'/f)

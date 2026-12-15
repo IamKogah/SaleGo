@@ -1,0 +1,29 @@
+[
+  {
+    "id": "mach696-copec-credito",
+    "name": "Copec — sábados MACHBANK crédito",
+    "bank": "MACHBANK",
+    "category": "Combustible",
+    "discount": "$100 por litro",
+    "card": "Crédito virtual MACHBANK en App Copec, no débito ni prepago.",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "days": [
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "terms": "Paga con la tarjeta de crédito virtual en App Copec. Un uso por sábado, sin tope según bases. No incluye débito ni prepago. La rebaja depende de los litros elegibles.",
+    "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+    "reward_kind": "direct",
+    "reviewed_58": true,
+    "reviewed672": true,
+    "review_note": "Bases MACHBANK de diciembre de 2026, PR 44 de Dot 9455f12. Descuento por litro, no por boleta.",
+    "discount_kind": "per_litre",
+    "clp_per_litre": 100,
+    "usage_limit": 1,
+    "usage_period": "saturday"
+  }
+]
