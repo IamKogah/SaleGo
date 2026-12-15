@@ -1,0 +1,3 @@
+# SaleGo Control Center
+Registro compartido de coordinación, no conectado automáticamente a agentes.
+Leer ROADMAP.md, STATUS.md, RESEARCH.json y METRICS.md antes de iniciar tareas. Cada responsable actualiza su archivo mediante PR o entrega un informe para que Matías lo transfiera si no tiene acceso. Usar fechas ISO, evidencia verificable y referencias a commits. No publicar promociones desde RESEARCH.json. No modificar Firebase, producción ni gastar dinero por esta iniciativa. No almacenar datos personales ni secretos. Mantener Ink & Butter. Resolver conflictos sin sobrescribir avances ajenos.
