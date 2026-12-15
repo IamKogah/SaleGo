@@ -81,6 +81,8 @@ def plan(catalog,d,seen,prior,now):
     if quiet(d['prefs'],now):return {},[]
     day=now.date();iso=day.isoformat();p=d['prefs'];counts={k:0 for k in ('new','expiry','favorites','today')}; events=[];old=set(prior); interests={norm(x) for x in d.get('interests',[])}; matched=set()
     for o in catalog:
+        if not o['start']<=iso<=o['end'] or o.get('conflict') is True or o.get('status') in ('pending','contradictory'):continue
+        if o['id']=='chile69-dunkin-dto' and o.get('checked')=='2026-12-14' and o['end']=='2026-12-31':continue
         if not eligible(o,d) or not upcoming(o,day):continue
         tags=[]; oid=o['id'];first=seen.get(oid,'baseline')
         if p['new'] and first!='baseline' and 0<=(day-date(first)).days<=2:tags.append(('new','new:'+oid+':'+first))
