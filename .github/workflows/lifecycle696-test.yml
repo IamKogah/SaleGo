@@ -43,6 +43,17 @@ jobs:
           python-version: '3.12'
       - name: Read-only bank evidence pilot
         run: python collector47/deep.py --limit 1 --output "$RUNNER_TEMP/date-pilot"
+      - name: Summarize candidate evidence without approving offers
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          rows=json.loads((Path(os.environ['RUNNER_TEMP'])/'date-pilot'/'candidatos.json').read_text())
+          for row in rows:
+              ev=row.get('evidence',{})
+              hints=ev.get('date_role_hints',[])
+              print(json.dumps({'bank':row['bank'],'url':row['url'],'structured':row.get('record') is not None,'date_hints':len(hints),'exclusion_hints':sum(h.get('role_hint')=='exclusion' for h in hints),'monthly_cap_hints':sum(c.get('period_hint')=='monthly' for c in ev.get('caps',[])),'status':row['status']},ensure_ascii=True))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: lifecycle696-live-evidence
