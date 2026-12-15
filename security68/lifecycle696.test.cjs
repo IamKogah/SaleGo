@@ -75,3 +75,12 @@ test('service worker precaches and handles offline lifecycle script',async()=>{
  assert.equal(response.headers.get('X-SaleGo-Cache'),'offline');
  assert.equal(await response.text(),'cached engine');
 });
+
+test('purchase window remains independent of later redemption and cashback',()=>{
+ const december={start:'2026-12-01',end:'2026-12-31',redemption_end:'2027-02-28',cashback_date:'2027-01-11',travel_end:'2027-03-31'};
+ assert.equal(l.inWindow(december,'2026-12-31'),true);
+ for(const day of ['2027-01-01','2027-01-11','2027-02-28'])assert.equal(l.classify(december,day),'expired');
+ const january={start:'2027-01-01',end:'2027-01-31',enrollment_start:'2026-12-14',enrollment_end:'2026-12-20'};
+ assert.equal(l.classify(january,'2026-12-15'),'future');
+ assert.equal(l.inWindow(january,'2027-01-01'),true);
+});
