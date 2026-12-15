@@ -511,6 +511,10 @@ function storeAlertRead(){persist('alerts-read-v1',[...alertRead].slice(-5000));
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.alertAction==='readall'){for(let x of alertItems())alertRead.add(x.key);storeAlertRead();render()}if(d.alertFilter){alertFilter=d.alertFilter;render()}if(d.alertRead){alertRead.has(d.alertRead)?alertRead.delete(d.alertRead):alertRead.add(d.alertRead);storeAlertRead();render()}if(d.alertOpen){alertRead.add(d.alertOpen);storeAlertRead();render();detail(d.alertId)}});
 document.addEventListener('change',e=>{let t=e.target;if(t.dataset.alertPref&&Object.hasOwn(alertDefaults,t.dataset.alertPref)){alertPrefs[t.dataset.alertPref]=t.checked;persist('alerts-prefs-v1',alertPrefs);render()}if(t.id==='alertDays'){alertPrefs.days=Number(t.value);persist('alerts-prefs-v1',alertPrefs);render()}});
 // Refresh on returning to a tab, at most once per minute. No background polling or push.
+let lifecycleDay696=today();
+function refreshLifecycle696(){const day=today();if(day===lifecycleDay696)return;lifecycleDay696=day;render();updateAlertBadge()}
+setInterval(()=>{if(!document.hidden)refreshLifecycle696()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLifecycle696()});
 let alertRefreshAt=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-alertRefreshAt>60000){alertRefreshAt=Date.now();refresh();if(state.page==='alerts')render();else updateAlertBadge()}});
 
 // SaleGo 5.5: estimaciones conservadoras, sin servicios externos.
