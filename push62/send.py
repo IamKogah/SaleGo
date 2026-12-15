@@ -5,6 +5,7 @@ from urllib.parse import urlsplit, quote
 from zoneinfo import ZoneInfo
 import requests
 ROOT=Path(__file__).resolve().parents[1]
+HOLDS696=frozenset(json.loads((ROOT/'data/quarantine695.json').read_text()))
 ZONE=ZoneInfo('America/Santiago'); MAX_DEVICES=200
 PROJECT='salego-64b12'
 class NoRedirect(requests.Session):
@@ -81,6 +82,12 @@ def plan(catalog,d,seen,prior,now):
     if quiet(d['prefs'],now):return {},[]
     day=now.date();iso=day.isoformat();p=d['prefs'];counts={k:0 for k in ('new','expiry','favorites','today')}; events=[];old=set(prior); interests={norm(x) for x in d.get('interests',[])}; matched=set()
     for o in catalog:
+        if o['id'] in HOLDS696:continue
+        try:
+            if not date(o['start'])<=day<=date(o['end']):continue
+        except (KeyError,TypeError,ValueError):
+            continue
+        if o.get('conflict') is True or o.get('status') in ('pending','contradictory'):continue
         if not eligible(o,d) or not upcoming(o,day):continue
         tags=[]; oid=o['id'];first=seen.get(oid,'baseline')
         if p['new'] and first!='baseline' and 0<=(day-date(first)).days<=2:tags.append(('new','new:'+oid+':'+first))
