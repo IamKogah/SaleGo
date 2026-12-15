@@ -12,6 +12,10 @@ from commercial695 import FILES, HOLDS, RESEARCH, ROOT, day_now, read, urlkey
 from precision673 import HOSTS, NoRedirect, UA, safe
 
 RESEARCH_HOSTS = {
+    'appservtrx.scotiabank.cl','sushithai.cl','www.autentikofrenchtakos.cl',
+    'www.candelabistro.cl','www.donsushito.cl','www.dosushi.cl','www.elclubsanmiguel.com',
+    'www.jumbo.cl','www.mallsport.cl','www.tataki.cl','www.temu.com',
+    'www.terrazza.cl','www.transvip.cl',
     'www.nike.cl','fabrics.cl','cl.puma.com','prowashgo.com','centrodeayuda.unimarc.cl',
     'www.tarjetacencosud.cl','www.arinikkei.cl','www.flixbus.cl','www.buinzoo.cl',
     'cdn.aglty.io','bases.somosmach.com','dunkin.cl'
