@@ -38,3 +38,10 @@ No production deployment, Firebase change, real push send or automatic commercia
 - Five candidates retained for review; zero published; protected hashes unchanged. Artifact 16871573884: https://github.com/IamKogah/SaleGo/actions/runs/49527299185/artifacts/16871573884 (expires 2026-12-18).
 - This is a successful technical pilot, not a successful commercial verification of five offers. Only one structured record, not approval. Summary logs do not reveal per-candidate date hints or reasons; inspect candidates.json before further extraction changes. No claim about field-level accuracy yet.
 - Next gates: per-candidate evidence audit, separate source limitations from parser issues, real iPhone offline/resume check. Keep PR unmerged and no publication.
+
+## Second live pilot — 2026-12-15
+- Head cb038138dc7025150681b4227db6e58908ae40a8; push run 49551640732 / job 152567372004 and general regression 49551655162 succeeded.
+- Same five URLs sampled; 137 discovered, 5 checked, 1 structured, 0 published. Protected catalog unchanged according to report.
+- Itaú Dominga Bistró: 3 date hints, 1 exclusion hint, 1 monthly cap hint. Tenpo Chile Lentes: 1 date hint. BancoEstado Casaideas: 0 date hints. Banco de Chile DBS: 2 date hints. Banco Falabella club de restaurantes: 2 date hints. All five review_required. Total 8 date hints.
+- Counts demonstrate detection, not verified commercial accuracy or completeness. Structured yield remains 20%; do not treat hints as approval. Individual evidence text still needs inspection for this second run.
+- Do not keep repeating the same pilot without a new hypothesis. Coordinate dynamic templates with PR #53; prioritize source conflicts and missing terms for human review. Real iPhone validation, branch integration review and release authorization remain pending.
