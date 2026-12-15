@@ -1015,5 +1015,161 @@
     ],
     "reviewed_precision": true,
     "reviewed_58": true
+  },
+  {
+    "name": "Fuente Peruana",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito Itaú Blue, Gold o Platinum o débito Itaú",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      2
+    ],
+    "terms": "Consumo presencial. Solicita al pagar. Excluye propinas. No acumulable. Excluye Condell, Business y Rappi Card. Tope mensual de $100.000 por cliente titular. Confirma saldo disponible y si el límite se comparte con otros beneficios.",
+    "url": "https://itaubeneficios.cl/restaurantes/fuente-peruana/",
+    "checked": "2026-12-15",
+    "id": "itau696-fuente-peruana",
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [],
+    "card_types": [
+      "Crédito",
+      "Débito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "products_by_type": {
+      "Crédito": [
+        "Blue",
+        "Gold",
+        "Platinum"
+      ],
+      "Débito": []
+    }
+  },
+  {
+    "name": "ZULU bar",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "30%",
+    "card": "Crédito o débito Itaú emitidos en Chile; personas naturales sin giro comercial",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      2
+    ],
+    "terms": "Consumo presencial. Solicita al pagar. Excluye propinas. No acumulable. Tope mensual de $100.000 por cliente titular. Confirma saldo disponible y si el límite se comparte con otros beneficios.",
+    "url": "https://itaubeneficios.cl/restaurantes/zulu-bar-4/",
+    "checked": "2026-12-15",
+    "id": "itau696-zulu-bar-4",
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [],
+    "card_types": [
+      "Crédito",
+      "Débito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true
+  },
+  {
+    "name": "Sushisan",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Crédito o débito Itaú emitidos en Chile; personas naturales sin giro comercial",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      1
+    ],
+    "terms": "Consumo presencial. Solicita al pagar. Excluye propinas. No acumulable. Tope mensual de $100.000 por cliente titular. Confirma saldo disponible y si el límite se comparte con otros beneficios.",
+    "url": "https://itaubeneficios.cl/restaurantes/sushisan/",
+    "checked": "2026-12-15",
+    "id": "itau696-sushisan",
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [],
+    "card_types": [
+      "Crédito",
+      "Débito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true
+  },
+  {
+    "name": "Mr. Wurster",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Crédito o débito Itaú emitidos en Chile; personas naturales sin giro comercial",
+    "start": "2026-11-01",
+    "end": "2027-01-31",
+    "days": [
+      1,
+      2
+    ],
+    "terms": "Consumo presencial. Solicita al pagar. Excluye propinas. No acumulable. Tope mensual de $100.000 por cliente titular. Confirma saldo disponible y si el límite se comparte con otros beneficios.",
+    "url": "https://itaubeneficios.cl/restaurantes/mr-wurster/",
+    "checked": "2026-12-15",
+    "id": "itau696-mr-wurster",
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [],
+    "card_types": [
+      "Crédito",
+      "Débito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true
+  },
+  {
+    "name": "Otto Cocina & Café — lunes",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend o Black",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      1
+    ],
+    "terms": "Consumo presencial. Solicita al pagar. Excluye propinas. No acumulable. Solo se considera Legend o Black. No se incluye Business ni la campaña de martes. Tope mensual de $20.000 por cliente titular. Confirma saldo disponible y si el límite se comparte con otros beneficios.",
+    "url": "https://itaubeneficios.cl/restaurantes/otto-cafe/",
+    "checked": "2026-12-15",
+    "id": "itau696-otto-cafe",
+    "cap_clp": 20000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "card_products": [
+      "Legend",
+      "Black"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true
   }
 ]
