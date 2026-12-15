@@ -25,3 +25,28 @@ function recovery(offers,research){
 }
 module.exports=recovery;
 module.exports.schedule=schedule;
+
+// A check expires after seven days, even when the issuer lists a later end.
+function calendar(offers){
+ const rows=offers.filter(o=>o.bank==='Banco de Chile');
+ const groups=new Map();
+ for(const row of rows){
+  const due=new Date(Date.parse(row.checked)+7*86400000).toISOString().slice(0,10);
+  const action=row.end<'2027-01-01'?'Confirmar edición de diciembre. Exigir bases nuevas para enero.':'Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7.';
+  const key=due+' | '+action;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(row);
+ }
+ const lines=['## Banco de Chile · calendario de revalidación de '+rows.length+' fichas','',
+  'El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 18. El corte de frescura es el último día de la revisión vigente. Antes de esa fecha, verificar cada ficha con el emisor. Mantener las fechas explícitas y suspender la incorporación si falta respaldo. Estas fechas no programan consultas automáticas.','',
+  '| Corte | Acción | Total | Fichas |','|---|---|---:|---|'];
+ for(const [key,items] of [...groups].sort(([a],[b])=>a.localeCompare(b))){
+  const names=items.map(o=>'['+o.name+']('+o.url+')').sort((a,b)=>a.localeCompare(b,'es'));
+  for(let i=0;i<names.length;i+=5){
+   const batch=names.slice(i,i+5);
+   lines.push('| '+key+' | '+batch.length+' | '+batch.join(' · ')+' |');
+  }
+ }
+ return lines;
+}
+module.exports.calendar=calendar;

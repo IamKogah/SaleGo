@@ -68,7 +68,7 @@ function report(){
   const names=offers.filter(o=>!holds[o.id]&&!o.day_unknown59&&ctx.applies(o,day)).map(o=>o.name.trim());
   lines.push(table([day,names.length,names.join(', ')]));
  }
- lines.push('',...require('./recovery696.cjs')(offers,research));
+ lines.push('',...require('./recovery696.cjs').calendar(offers),'',...require('./recovery696.cjs')(offers,research));
  lines.push('','## Investigación de Dot','',
  'Fuente [RESEARCH.json](RESEARCH.json), PR #44 a38a118. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
  '| Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |',
@@ -101,13 +101,7 @@ function report(){
   'Sprint 05 añade Viña Santa Cruz solo para tours y experiencias seleccionados, de martes a jueves, con reserva cuando corresponda. El tope desconocido bloquea el cálculo. Ágape Restobar exige Legend. Viceverza, Nikkei 419 y Cantina Montt exigen Mastercard Black o Visa Signature. Los cuatro restaurantes tienen tope mensual de $100.000 por titular, sin propinas ni acumulación. Cantina Montt excluye el 31/12/2026.','',
   'Refugia Chiloé permanece en investigación. Wellness Relax exige tres noches como mínimo, reserva por el portal del banco y crédito Legend o Black (Mastercard Black o Visa Signature) emitido en Chile. Full Experience ofrece 20% y Half Board 15%. No acumulable. Exclusiones del 18/12/2026 al 11/01/2027 y del 04 al 08/02/2027, inclusive. No hay días de compra confirmados. No se habilitan alertas ni cálculos.','',
   'En los cinco restaurantes del Sprint 04, Itaú requiere consumo presencial, confirmación de condiciones y saldo mensual por titular. Se excluyen propinas y acumulación. Fuente Peruana admite crédito Blue, Gold o Platinum y débito, con exclusión de Condell, Business y Rappi Card. Otto de los lunes admite crédito Legend o Black y un tope de $20.000. La promoción de los martes termina en diciembre. Los otros cuatro restaurantes incorporados tienen un tope de $100.000 por titular y mes. No se suman saldos entre comercios.','',
-  'Las siguientes campañas quedan fuera de los cálculos y las alertas. Requieren validar inscripción, contratación, emisión, devolución o producto asegurado.','');
- for(const o of research.filter(o=>covers(o)&&o.bank!=='Itaú')){
-  const source=o.sources.find(s=>s.url.includes('scotiabank.cl'))||o.sources[0];
-  lines.push('- '+o.bank+' · ['+o.merchant+']('+source.url+') · '+o.discount+' · '+
-   [o.cards,o.required_plan,o.code_required,o.restrictions].filter(Boolean).join(' '));
- }
- lines.push('','Santander mantiene seis propuestas AMEX pendientes por diferencias entre los topes del resumen y las bases. VIK no tiene una ventana inequívoca de reserva. No se agregan como descuentos automáticos.','',
+  ...require('./conditions696.cjs').report(research),
   '## Banco de Chile · decisiones por variante','',
  'Las 77 evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva separadas las variantes de Temu en Tenpo. La Sociedad se mantiene en diciembre. Green Lab y ProwashGo acreditan continuidad en las transcripciones bancarias de Dot. Se conserva el inicio comercial desconocido, se usa la verificación como límite operativo inferior y se exigen días explícitos dentro de siete días. Los topes no informados permanecen desconocidos.', '',
  '102 revisadas, 2 en cuarentena y 100 en catálogo. Las 100 tienen un día aplicable entre el 15 y el 22 de diciembre. El día 15 aplican 45. Se incorporan nueve restaurantes de reglas simples, La Barquera y Marliz con tope por mesa, S-Sur, Hertz y la reserva Experiencia Domo. No se cuentan como altas las renovaciones ni los registros de investigación. La Calesa y Tomali’s conservan su calendario de diciembre y requieren revisión dentro de siete días de la compra. iO conserva su ID y su fin se actualiza al 31/12/2027 tras comprobar las dos fuentes bancarias.','',
