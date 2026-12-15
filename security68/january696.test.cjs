@@ -17,7 +17,7 @@ test('January availability excludes expired campaigns across all 31 days',()=>{
  for(let i=1;i<=31;i++){
   day=ctx.compare.day='2027-01-'+String(i).padStart(2,'0');
   // Sunday through Saturday. Only Itaú has January purchase days in this snapshot.
-  const expected=[1,5,4,1,5,1,1][new Date(day).getUTCDay()];
+  const expected=[1,5,6,3,7,2,1][new Date(day).getUTCDay()];
   const visible=ctx.filtered(), compared=ctx.compareRows();
   assert.equal(visible.length,expected,day);
   assert.deepEqual(Array.from(visible,x=>x.o.id).sort(),Array.from(compared,x=>x.o.id).sort());
@@ -27,9 +27,12 @@ test('January availability excludes expired campaigns across all 31 days',()=>{
    assert.ok(!o.dates||o.dates.includes(day));
    seen.add(o.name.trim());
   }
-  for(const alert of ctx.alertItems())assert.ok(offers.find(o=>o.id===alert.id).end>=day);
+  const alerts=ctx.alertItems();
+  for(const alert of alerts)assert.ok(offers.find(o=>o.id===alert.id).end>=day);
+  assert.deepEqual(Array.from(alerts.filter(x=>x.key.startsWith('today:')),x=>x.id).sort(),
+                   Array.from(visible,x=>x.o.id).sort());
  }
- assert.deepEqual([...seen].sort(),['Entre Ríeles','Fuente Peruana','Happy Point','Laika Mascotas','Mr. Wurster','Otto Cocina & Café — lunes','Piso 28','Sushisan','UNNO Underwear','ZULU bar']);
+ assert.deepEqual([...seen].sort(),['Entre Ríeles','Fuente Peruana','Happy Point','Laika Mascotas','Mr. Wurster','Otto Cocina & Café — lunes','Piso 28','Sushisan','UNNO Underwear','ZULU bar','Viña Santa Cruz — tours y experiencias','Ágape Restobar','Viceverza','Nikkei 419','Cantina Montt'].sort());
 });
 
 test('expired favorites remain visible as history, including both Temu variants',()=>{
@@ -38,14 +41,14 @@ test('expired favorites remain visible as history, including both Temu variants'
  assert.equal(history.length,offers.length);
  assert.equal(fav.size,offers.length);
  const past=history.filter(({o})=>o.end<day);
- assert.equal(past.length,305);
+ assert.equal(past.length,304);
  assert.ok(past.every(({o,n})=>ctx.status(o,n)==='Vencido'));
  assert.deepEqual(Array.from(past,({o})=>o.variant59).filter(Boolean).sort().filter(x=>['nuevo','antiguo'].includes(x)),['antiguo','nuevo']);
 });
 
 test('bank evidence supports the December addition without automatic renewals',()=>{
  const rows=offers.filter(o=>o.bank==='Banco de Chile');
- assert.equal(rows.length,86);
+ assert.equal(rows.length,100);
  assert.ok(rows.every(o=>!holds[o.id]));
  const item=rows.find(o=>o.id==='chile69-la-sociedad-50visa');
  const source=research.find(o=>o.merchant===item.name&&o.bank===item.bank);
@@ -57,4 +60,23 @@ test('bank evidence supports the December addition without automatic renewals',(
  assert.ok(ctx.applies(item,'2026-12-17'));
  assert.ok(!ctx.applies(item,'2026-12-24'));
  assert.ok(!ctx.applies(item,'2027-01-07'));
+});
+
+test('review queue keeps every projection outside availability',()=>{
+ const rows=require('../scripts/recovery696.cjs').schedule(offers,research);
+ assert.equal(rows.length,27);
+ assert.equal(rows.filter(r=>r.from).length,25);
+ assert.equal(rows.find(r=>r.row.name==='El Volcán').from,'2026-12-27');
+ for(const {row,days,from} of rows){
+  if(from)assert.equal(Date.parse('2027-01-'+String(days[0]).padStart(2,'0'))-Date.parse(from),7*86400000);
+  else assert.match(row.name,/Don Teo/);
+  assert.equal(ctx.next(row,'2027-01-01','2027-01-31'),null);
+ }
+ const io=offers.filter(o=>o.id==='chile69-io');
+ assert.equal(io.length,1);
+ assert.equal(io[0].end,'2027-12-31');
+ assert.equal(io[0].commercial_start,null);
+ assert.equal(ctx.next(io[0],'2027-01-01','2027-01-31'),null);
+ assert.equal(new Set(offers.map(o=>o.id)).size,offers.length);
+ assert.ok(!offers.some(o=>holds[o.id]));
 });

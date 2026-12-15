@@ -89,7 +89,21 @@ def review(catalogs, holds, sources, today):
         'chile69-greenlab', 'chile69-prowashgo',
     }
     research = read(RESEARCH)['records']
+    # Preserve the previously approved December snapshot. Updated research only
+    # schedules a review, it cannot add purchase dates or reset the original check.
+    prior = {o['id']:o for o in read(ROOT/'data/chile69_reviewed.json')
+             if o.get('commercial_start', True) is None and o['checked']=='2026-12-14'}
     for row in rows:
+        if row['id'] in prior:
+            validate(row)
+            matches = [r for r in research if r['merchant']==row['name'] and r['bank']==row['bank']
+                       and r['status']=='verified' and not r['conflicts'] and r['start'] is None
+                       and r['sources'][0]['url']==row['url'] and bank_source(r)
+                       and set(row['days']) <= set(r['days'] or [])
+                       and all(r[k]==row.get(k) for k in ('channels','discount','end','cap_clp'))]
+            if row!=prior[row['id']] or len(matches)!=1 or not 0 <= (today-date(row['checked'])).days <= 7:
+                raise ValueError('Ficha histórica fuera de revisión: '+row['id'])
+            continue
         if row['id'] not in ongoing and row.get('commercial_start', True) is not None:
             continue
         validate(row)

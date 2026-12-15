@@ -21,6 +21,12 @@ const expired=o=>o.end<cutoff;
 const covers=o=>o.status==='verified'&&o.start&&o.start<=last&&o.end>=first;
 const table=items=>'| '+items.join(' | ')+' |';
 function decision(o){
+ if(o.merchant==='Dunkin’')return 'Cuarentena. Se identificó la edición 2026, pero el legal del comercio es de 2025. Falta confirmar canje.';
+ if(o.merchant==='Bioparque Buinzoo')return 'Cuarentena. El canal de venta físico no coincide. No habilitar solo por disponibilidad web.';
+ if(o.merchant==='Survip')return 'Pendiente. Descuento fijo de $3.000 con mecanismo de cupón web y rutas restringidas. No convertir en porcentaje.';
+ if(o.merchant==='Transprint Patagonia')return 'Reserva pendiente. Solo aplica al pagar presencialmente la segunda parte de la reserva.';
+ if(o.merchant.startsWith('Don Teo'))return 'Sin días compatibles antes del vencimiento.';
+ if(o.merchant==='iO')return 'Misma ficha. Los dos emisores confirman fin en 2027. Sin fechas habilitadas en enero.';
  if(o.status==='expired')return 'Vencida. Conservar historial.';
  if(o.conflicts.length)return 'En revisión. '+o.conflicts.join(' ');
  if(!o.end)return 'Sin fin de compra acreditado. No usar fechas de evento o canje.';
@@ -28,7 +34,7 @@ function decision(o){
  const match=offers.find(x=>x.bank===o.bank&&o.sources.some(s=>s.url===x.url));
  if(match?.commercial_start===null)return 'Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta '+match.dates.at(-1)+'. Revalidar enero.';
  if(match)return 'Ficha existente. '+(match.end>=first?'Sin fechas explícitas en enero. Revalidar antes de ampliarlas.':'No renovar sin evidencia.');
- const reason=[o.start?'Revisar representación técnica':'Falta inicio o confirmación expresa de campaña ya activa'];
+ const reason=[o.start||o.restrictions.includes('Vigencia observada')?'Revisar representación técnica':'Falta inicio o confirmación expresa de campaña ya activa'];
  if(o.cap_clp==null)reason.push('tope no informado');
  if(o.cap_period)reason.push('tope '+o.cap_period);
  else if(o.cap_clp)reason.push('periodicidad del tope sin confirmar');
@@ -48,7 +54,7 @@ function report(){
   lines.push(table([bank,rows.length,count(rows,active),count(rows,future),count(rows,o=>active(o)&&o.end<first),
    count(rows,o=>o.end>=first&&o.start<=last&&!jan(o)),count(rows,o=>o.end<first),count(rows,jan)]));
  }
- lines.push('', 'De las '+offers.length+' fichas, '+count(offers,o=>o.end<first)+' vencen antes del 1 de enero, '+count(offers,o=>o.end>=first&&!jan(o))+' no tienen fechas aplicables en enero y '+count(offers,jan)+' sí las tienen. De las 29 sin fechas, 27 proceden del Sprint 03 y dos son altas con continuidad documentada. Solo La Calesa y Tomali’s coinciden entre las 27 originales y las 27 propuestas de Dot con fin en 2027.', '', '### Fechas habilitadas por el catálogo actual','',
+ lines.push('', 'De las '+offers.length+' fichas, '+count(offers,o=>o.end<first)+' vencen antes del 1 de enero, '+count(offers,o=>o.end>=first&&!jan(o))+' no tienen fechas aplicables en enero y '+count(offers,jan)+' sí las tienen. Las 44 sin fechas son las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.', '', '### Fechas habilitadas por el catálogo actual','',
  'Proyección sujeta a revisión de fuentes y a las condiciones de cada ficha. No garantiza disponibilidad en enero.','');
  for(const o of offers.filter(jan)){
   const days=Array.from({length:31},(_,i)=>i+1).filter(i=>ctx.applies(o,'2027-01-'+String(i).padStart(2,'0')));
@@ -62,9 +68,9 @@ function report(){
   const names=offers.filter(o=>!holds[o.id]&&!o.day_unknown59&&ctx.applies(o,day)).map(o=>o.name.trim());
   lines.push(table([day,names.length,names.join(', ')]));
  }
- lines.push('',...require('./recovery696.cjs')(offers));
+ lines.push('',...require('./recovery696.cjs')(offers,research));
  lines.push('','## Investigación de Dot','',
- 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 e99370d. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Activas y futuras requieren rango de compra verificado que cruza enero. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
+ 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 37dd3fd. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Activas y futuras requieren rango de compra verificado que cruza enero. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
  '| Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |',
  '|---|---:|---:|---:|---:|---:|---:|');
  for(const bank of banks){
@@ -74,9 +80,11 @@ function report(){
  }
  lines.push('','### Ventanas de compra documentadas que cruzan enero','');
  for(const o of research.filter(covers))
-  lines.push('- '+o.bank+' · '+o.merchant+' · '+o.start+' a '+o.end+' · '+(o.start>cutoff?'futura':'activa')+(o.merchant==='Happy Point'?' · ya incluida, se conserva solo crédito':o.bank==='Itaú'?' · incorporada en Sprint 04':' · investigación'));
+  lines.push('- '+o.bank+' · '+o.merchant+' · '+o.start+' a '+o.end+' · '+(o.start>cutoff?'futura':'activa')+(o.merchant==='Happy Point'?' · ya incluida, se conserva solo crédito':offers.some(x=>x.url===o.sources[0].url&&x.bank===o.bank)?' · en catálogo':' · solo investigación'));
  lines.push('','### Condiciones multibanco','',
-  'Itaú requiere consumo presencial, confirmación de condiciones y saldo mensual por titular. Se excluyen propinas y acumulación. Fuente Peruana admite crédito Blue, Gold o Platinum y débito, con exclusión de Condell, Business y Rappi Card. Otto de los lunes admite crédito Legend o Black y un tope de $20.000. La promoción de los martes termina en diciembre. Los otros cuatro restaurantes incorporados tienen un tope de $100.000 por titular y mes. No se suman saldos entre comercios.','',
+  'Sprint 05 añade Viña Santa Cruz solo para tours y experiencias seleccionados, de martes a jueves, con reserva cuando corresponda. El tope desconocido bloquea el cálculo. Ágape Restobar exige Legend. Viceverza, Nikkei 419 y Cantina Montt exigen Mastercard Black o Visa Signature. Los cuatro restaurantes tienen tope mensual de $100.000 por titular, sin propinas ni acumulación. Cantina Montt excluye el 31/12/2026.','',
+  'Refugia Chiloé permanece en investigación. Wellness Relax exige tres noches como mínimo, reserva por el portal del banco y crédito Legend o Black (Mastercard Black o Visa Signature) emitido en Chile. Full Experience ofrece 20% y Half Board 15%. No acumulable. Exclusiones del 18/12/2026 al 11/01/2027 y del 04 al 08/02/2027, inclusive. No hay días de compra confirmados. No se habilitan alertas ni cálculos.','',
+  'En los cinco restaurantes del Sprint 04, Itaú requiere consumo presencial, confirmación de condiciones y saldo mensual por titular. Se excluyen propinas y acumulación. Fuente Peruana admite crédito Blue, Gold o Platinum y débito, con exclusión de Condell, Business y Rappi Card. Otto de los lunes admite crédito Legend o Black y un tope de $20.000. La promoción de los martes termina en diciembre. Los otros cuatro restaurantes incorporados tienen un tope de $100.000 por titular y mes. No se suman saldos entre comercios.','',
   'Las siguientes campañas quedan fuera de los cálculos y las alertas. Requieren validar inscripción, contratación, emisión, devolución o producto asegurado.','');
  for(const o of research.filter(o=>covers(o)&&o.bank!=='Itaú')){
   const source=o.sources.find(s=>s.url.includes('scotiabank.cl'))||o.sources[0];
@@ -85,8 +93,8 @@ function report(){
  }
  lines.push('','Santander mantiene seis propuestas AMEX pendientes por diferencias entre los topes del resumen y las bases. VIK no tiene una ventana inequívoca de reserva. No se agregan como descuentos automáticos.','',
   '## Banco de Chile · decisiones por variante','',
- 'Las 51 evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva separadas las variantes de Temu en Tenpo. La Sociedad se mantiene en diciembre. Green Lab y ProwashGo acreditan continuidad en las transcripciones bancarias de Dot. Se conserva el inicio comercial desconocido, se usa la verificación como límite operativo inferior y se exigen días explícitos dentro de siete días. Los topes siguen sin confirmar.', '',
- '88 revisadas, 2 en cuarentena, 86 en catálogo. Faltan 14 para 100. No se cuentan como altas las renovaciones ni los registros de investigación. La Calesa y Tomali’s conservan su calendario de diciembre y requieren revisión dentro de siete días de la compra. iO mantiene el límite de diciembre sin ampliar la vigencia disputada.','',
+ 'Las 77 evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva separadas las variantes de Temu en Tenpo. La Sociedad se mantiene en diciembre. Green Lab y ProwashGo acreditan continuidad en las transcripciones bancarias de Dot. Se conserva el inicio comercial desconocido, se usa la verificación como límite operativo inferior y se exigen días explícitos dentro de siete días. Los topes no informados permanecen desconocidos.', '',
+ '102 revisadas, 2 en cuarentena y 100 en catálogo. Las 100 tienen un día aplicable entre el 15 y el 22 de diciembre. El día 15 aplican 45. Se incorporan nueve restaurantes de reglas simples, La Barquera y Marliz con tope por mesa, S-Sur, Hertz y la reserva Experiencia Domo. No se cuentan como altas las renovaciones ni los registros de investigación. La Calesa y Tomali’s conservan su calendario de diciembre y requieren revisión dentro de siete días de la compra. iO conserva su ID y su fin se actualiza al 31/12/2027 tras comprobar las dos fuentes bancarias.','',
  '| Comercio | Descuento | Canal | Fin registrado | Decisión |','|---|---|---|---|---|');
  for(const o of research.filter(o=>o.bank==='Banco de Chile'))
   lines.push(table(['['+o.merchant+']('+o.sources[0].url+')',o.discount||'—',(o.channels||[]).join(', '),o.end||'—',decision(o)]));

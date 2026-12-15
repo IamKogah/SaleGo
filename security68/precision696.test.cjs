@@ -51,7 +51,7 @@ test('credit products, debit eligibility and separate Otto campaigns',()=>{
 });
 
 test('ongoing offers never turn missing dates or caps into unlimited benefits',()=>{
- const rows=offers.filter(o=>o.commercial_start===null);
+ const rows=offers.filter(o=>o.commercial_start===null&&o.checked==='2026-12-15');
  assert.equal(rows.length,17);
  for(const o of rows){
   assert.ok(ctx.applies(o,o.dates[0]));

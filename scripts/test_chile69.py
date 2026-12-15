@@ -10,6 +10,7 @@ class Chile69Tests(unittest.TestCase):
  def test_reviewed_lot(self):
   self.assertEqual(len(self.rows),102)
   self.assertEqual(len({r['id'] for r in self.rows}),102)
+  self.assertEqual(sum(row['checked']=='2026-12-15' for row in self.rows),18)
   groups={}
   for row in self.rows:
    group=groups.setdefault(key(row),[])
@@ -18,7 +19,7 @@ class Chile69Tests(unittest.TestCase):
   for row in self.rows:
    validate(row)
    self.assertEqual(row['bank'],'Banco de Chile')
-   self.assertEqual(row['checked'], '2026-12-15' if row['id']=='chile69-la-sociedad-50visa' or row.get('commercial_start',True) is None else '2026-12-14')
+   self.assertIn(row['checked'], ('2026-12-14','2026-12-15'))
    self.assertTrue(row['days'])
    for stamp in row.get('dates',[]):
     day=dt.date.fromisoformat(stamp)

@@ -80,7 +80,7 @@ class CommercialTests(unittest.TestCase):
 
     def test_verified_continuity_is_bounded(self):
         rows = [o for o in self.rows[FILES[0]] if o.get('commercial_start', True) is None]
-        self.assertEqual(len(rows),17)
+        self.assertEqual(len(rows),44)
         self.assertTrue({'Green Lab','ProwashGo','iO','Experiencia Domo'} <= {o['name'] for o in rows})
         for row in rows:
             data = {FILES[0]:[row], FILES[1]:[], FILES[2]:[]}
@@ -88,9 +88,10 @@ class CommercialTests(unittest.TestCase):
                 self.assertEqual((row['cap_clp'],row['cap_scope']), (50000,'mesa'))
                 with self.assertRaises(ValueError):
                     review({**data,FILES[0]:[dict(row,cap_scope='purchase')]}, {}, {}, DAY)
-            review(data, {}, {}, DAY+dt.timedelta(days=7))
+            checked=dt.date.fromisoformat(row['checked'])
+            review(data, {}, {}, checked+dt.timedelta(days=7))
             with self.assertRaises(ValueError):
-                review(data, {}, {}, DAY+dt.timedelta(days=8))
+                review(data, {}, {}, checked+dt.timedelta(days=8))
             for patch in (dict(dates=[]), dict(dates=['2027-01-07']), dict(start='2026-12-01'),
                           dict(cap_clp=0), dict(commercial_start=row['checked']), dict(discount='99%')):
                 with self.assertRaises(ValueError):
