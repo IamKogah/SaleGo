@@ -47,3 +47,31 @@ test('actual application predicate with lifecycle loaded',()=>{
  ctx.offer.excluded_dates=['2026-12-31'];
  assert.equal(vm.runInContext("applies(offer,'2026-12-31')",ctx),false);
 });
+
+test('campaign control denies access and counts exclusive states',()=>{
+ const vm=require('node:vm'),fs=require('node:fs');
+ const html=fs.readFileSync(__dirname+'/../site/index.html','utf8');
+ const ctx=vm.createContext({admin64:{allowed:false}});
+ vm.runInContext(html.split('\n').find(x=>x.startsWith('function campaignControl696(')),ctx);
+ assert.equal(ctx.campaignControl696(),'');
+ ctx.admin64.allowed=true;
+ ctx.lifecycle696=l;ctx.today=()=> '2026-12-31';ctx.E=String;
+ ctx.disputed693=o=>o.conflict===true;
+ ctx.offers=[{...o,bank:'Test'},{...o,bank:'Test',start:'2027-01-01',end:'2027-01-31'},{...o,bank:'Test',conflict:true}];
+ const output=ctx.campaignControl696();
+ assert.match(output,/Vigentes 0 · Por vencer 1 · Futuras 1 · Vencidas 0 · En revisión 1/);
+});
+test('service worker precaches and handles offline lifecycle script',async()=>{
+ const vm=require('node:vm'),fs=require('node:fs');
+ const handlers={},assets=[];let cachedKey;
+ const cache={addAll:async a=>assets.push(...a),match:async k=>{cachedKey=k;return new Response('cached engine')}};
+ const ctx=vm.createContext({URL,Response,Headers,caches:{open:async()=>cache},fetch:async()=>{throw Error('offline')},self:{addEventListener:(k,f)=>handlers[k]=f,skipWaiting:async()=>{},registration:{scope:'https://example.org/SaleGo/'}}});
+ vm.runInContext(fs.readFileSync(__dirname+'/../site/sw.js','utf8'),ctx);
+ let promise;handlers.install({waitUntil:p=>promise=p});await promise;
+ assert.ok(assets.includes('./lifecycle696.js'));
+ handlers.fetch({request:{url:'https://example.org/SaleGo/lifecycle696.js',method:'GET'},respondWith:p=>promise=p});
+ const response=await promise;
+ assert.equal(cachedKey,'https://example.org/SaleGo/lifecycle696.js');
+ assert.equal(response.headers.get('X-SaleGo-Cache'),'offline');
+ assert.equal(await response.text(),'cached engine');
+});
