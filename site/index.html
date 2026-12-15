@@ -491,7 +491,7 @@ function alertRememberCatalog(rows){
 }
 function alertItems(){
  const t=today(), rows=[], byId=new Map(offers.map(o=>[o.id,o])), days=[1,3,7,14].includes(Number(alertPrefs.days))?Number(alertPrefs.days):3;
- const eligibleAlert=o=>planEligible692(o)&&(!alertPrefs.only||mine.has(o.bank));
+ const eligibleAlert=o=>planEligible692(o)&&!disputed693(o)&&(globalThis.lifecycle696?globalThis.lifecycle696.inWindow(o,t):o.start<=t&&t<=o.end)&&(!alertPrefs.only||mine.has(o.bank));
  const push=(kind,o,key,title,msg)=>rows.push({kind,id:o.id,key,title,msg,bank:o.bank,discount:o.discount,unread:!alertRead.has(key)});
  for(const o of offers){if(!eligibleAlert(o)||o.end<t||!next(o,t,o.end))continue;
    const isFav=fav.has(o.id), exp=o.end<=add(t,days);
