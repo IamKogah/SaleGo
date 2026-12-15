@@ -52,3 +52,11 @@ Por actualización: fecha, versión, commit/PR, tareas terminadas, pruebas y res
 - Pasaron las 5 pruebas de test_commercial695.py. commercial695.py contó 336 fichas, 0 duplicados, 0 vencidas y 0 con más de 7 días. Las 336 carecen de evidencia comercial independiente en el registro local. Queda pendiente su contraste.
 - Se reutilizó la [regresión de GitHub Actions](https://github.com/IamKogah/SaleGo/actions/runs/49580188617) aprobada para 4bc7267 del PR, incluidos offline, fusión temporal y WebKit. El catálogo y la interfaz coinciden. La ejecución no cubre el commit selectivo exacto.
 - Sin cambios en Firebase ni despliegue a producción.
+
+## 2026-12-15 · SaleGo 6.9.6 · Integration Sprint 02
+
+- En integration-696-staging, c6bade9 integra los cambios funcionales del PR #54 (77ae53f) sobre 1c10a9a. Se combinaron las tarjetas y el panel privado con las protecciones del #55. El comparador avanza al cambiar el día en Santiago si mostraba la fecha anterior.
+- Se conservan las 336 fichas y las variantes nuevo y antiguo de Temu. Dunkin y Buin Zoo siguen fuera del catálogo. El planificador de alertas consulta la cuarentena por ID. Las fechas extraídas son indicios para revisión.
+- Pasaron la suite local lifecycle696.test.cjs (vigencia, campañas futuras, favoritos, alertas, comparador y caché offline), 5 pruebas de roles de fecha, 9 de extracción y 14 del planificador sin envíos.
+- Se excluyeron #53 y #44. Sin cambios en Firebase, altas de promociones ni despliegue. Siguen pendientes la verificación comercial independiente y las discrepancias de Dunkin y Buin Zoo.
+- [Regresión conjunta de GitHub Actions](https://github.com/IamKogah/SaleGo/actions/runs/49583914609) aprobada sobre c6bade9, incluidos integridad comercial, caché, ahorro, Smart Push simulado y tres controles WebKit. Sin bloqueos técnicos en staging.
