@@ -31,3 +31,10 @@ No production deployment, Firebase change, real push send or automatic commercia
 - Itaú: https://itaubeneficios.cl/de-compras/sir-fausto/ — numeric end Feb 28 2027.
 - Banco de Chile: https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/relativo-justo — advertised end Jun 30 2027. No complete offer verification or new catalog entry.
 - Source excerpts reviewed, not an end-to-end collector run. Numeric hyphen and exclusion hints added; new tests pending. All hints remain review_required. No catalog or production changes.
+
+## Live pilot results — 2026-12-15
+- Tested head b0aa2cac061f4c534783277c2dbf7672e0eca879; push run 49527299185, live job 152482211173, PR regression 49527313030: success.
+- Official HTTP only, zero browser attempts, no reported fetch errors. Discovered / checked / structured: Itaú 102/1/1; Tenpo 20/1/0; BancoEstado 7/1/0; Banco de Chile 5/1/0; Banco Falabella 3/1/0. Total 137/5/1.
+- Five candidates retained for review; zero published; protected hashes unchanged. Artifact 16871573884: https://github.com/IamKogah/SaleGo/actions/runs/49527299185/artifacts/16871573884 (expires 2026-12-18).
+- This is a successful technical pilot, not a successful commercial verification of five offers. Only one structured record, not approval. Summary logs do not reveal per-candidate date hints or reasons; inspect candidates.json before further extraction changes. No claim about field-level accuracy yet.
+- Next gates: per-candidate evidence audit, separate source limitations from parser issues, real iPhone offline/resume check. Keep PR unmerged and no publication.
