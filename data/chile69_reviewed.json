@@ -2523,5 +2523,76 @@
     "dates": [
       "2026-12-17"
     ]
+  },
+  {
+    "id": "chile69-greenlab",
+    "name": "Green Lab",
+    "bank": "Banco de Chile",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards según ficha.",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-05-31",
+    "dates": [
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20"
+    ],
+    "days": [
+      0,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/greenlab",
+    "terms": "Solicita al pagar en locales adheridos. No acumulable con promociones, menú ni happy hour. Tope y mínimo no informados. Confirma condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=8",
+    "review_note": "Continuidad documentada en RESEARCH.json. Inicio comercial desconocido. La ventana operativa solo incluye días revisados hasta siete días después de la verificación."
+  },
+  {
+    "id": "chile69-prowashgo",
+    "name": "ProwashGo",
+    "bank": "Banco de Chile",
+    "category": "Automotriz",
+    "discount": "20%",
+    "card": "Crédito y débito emitidos por Banco de Chile o Banco Edwards",
+    "commercial_start": null,
+    "start": "2026-12-15",
+    "checked": "2026-12-15",
+    "end": "2027-02-28",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/prowashgo",
+    "terms": "Usa el cupón público BCHGO en la app ProwashGo, según cobertura de comunas. No acumulable. Tope y mínimo no informados. Confirma condiciones antes de pagar.",
+    "reviewed69": true,
+    "reviewed672": true,
+    "review_source": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
+    "review_note": "Continuidad documentada en RESEARCH.json. Inicio comercial desconocido. La ventana operativa solo incluye días revisados hasta siete días después de la verificación."
   }
 ]

@@ -8,8 +8,8 @@ class Chile69Tests(unittest.TestCase):
   self.rows=read(ROOT/'data/chile69_reviewed.json')
   self.base=[dict(id='base',name='Original',bank='Bci',url='https://www.bci.cl/old')]
  def test_reviewed_lot(self):
-  self.assertEqual(len(self.rows),86)
-  self.assertEqual(len({r['id'] for r in self.rows}),86)
+  self.assertEqual(len(self.rows),88)
+  self.assertEqual(len({r['id'] for r in self.rows}),88)
   groups={}
   for row in self.rows:
    group=groups.setdefault(key(row),[])
@@ -18,7 +18,7 @@ class Chile69Tests(unittest.TestCase):
   for row in self.rows:
    validate(row)
    self.assertEqual(row['bank'],'Banco de Chile')
-   self.assertEqual(row['checked'], '2026-12-15' if row['id']=='chile69-la-sociedad-50visa' else '2026-12-14')
+   self.assertEqual(row['checked'], '2026-12-15' if row['id'] in {'chile69-la-sociedad-50visa','chile69-greenlab','chile69-prowashgo'} else '2026-12-14')
    self.assertTrue(row['days'])
    for stamp in row.get('dates',[]):
     day=dt.date.fromisoformat(stamp)

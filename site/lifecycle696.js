@@ -14,6 +14,8 @@ function valid(s){
 function classify(o,day){
  if(!valid(day)||!o||!valid(o.start)||!valid(o.end)||o.start>o.end||o.conflict===true||o.status==='contradictory'||o.status==='pending')return 'quarantine';
  if(day>o.end)return 'expired';
+ if(o.commercial_start===null&&(!valid(o.checked)||o.start!==o.checked||!Array.isArray(o.dates)||
+    !o.dates.length||Date.parse(day)-Date.parse(o.checked)>7*86400000))return 'quarantine';
  if(day<o.start)return 'future';
  return (Date.parse(o.end)-Date.parse(day))/86400000<=7?'expiring':'active';
 }

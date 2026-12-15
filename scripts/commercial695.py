@@ -5,7 +5,7 @@ import re
 from collections import Counter
 from urllib.parse import urlsplit
 from integrity68 import norm
-from precision673 import HOSTS
+from precision673 import HOSTS, validate
 
 from cross693 import audit
 from integrity68 import FILES, date, inspect, read, urlkey
@@ -69,6 +69,26 @@ def review(catalogs, holds, sources, today):
             raise ValueError('Cuarentena sin justificación')
         urlkey(entry['source'])
     rows = [o for name in FILES for o in catalogs[name]]
+    # Only explicitly reviewed ongoing campaigns. A missing start alone proves nothing.
+    ongoing = {'chile69-greenlab', 'chile69-prowashgo'}
+    research = read(RESEARCH)['records']
+    for row in rows:
+        if row['id'] not in ongoing and row.get('commercial_start', True) is not None:
+            continue
+        validate(row)
+        evidence = [r for r in research if r['bank']==row['bank']
+                    and r['merchant']==row['name'] and r['status']=='verified'
+                    and r['start'] is None and not r['conflicts']
+                    and {row['url'], row['review_source']} <= {s['url'] for s in r['sources']
+                                                               if s['checked']==row['checked']}]
+        if (row['id'] not in ongoing or row.get('commercial_start', True) is not None
+                or len(evidence)!=1 or evidence[0]['cards']!=row['card']
+                or evidence[0]['required_plan'] or not bank_source(evidence[0])
+                or row['review_source']==row['url']
+                or any(evidence[0][key]!=row.get(key) for key in
+                       ('checked','end','days','discount','channels','cap_clp','minimum_clp'))
+                or not 0 <= (today-date(row['checked'])).days <= 7):
+            raise ValueError('Continuidad sin respaldo vigente: '+row['id'])
     results = audit(rows, [], sources, today)
     details = []
     for row, item in zip(rows, results, strict=True):

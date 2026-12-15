@@ -77,3 +77,16 @@ class CommercialTests(unittest.TestCase):
         self.assertEqual(classify(URL,307,None),'redirect_missing')
         self.assertEqual(classify(URL,404,None),'404')
         self.assertIn(URL,urls()['www.tenpo.cl'])
+
+    def test_verified_continuity_is_bounded(self):
+        rows = [o for o in self.rows[FILES[0]] if o.get('commercial_start', True) is None]
+        self.assertEqual({o['name'] for o in rows}, {'Green Lab', 'ProwashGo'})
+        for row in rows:
+            data = {FILES[0]:[row], FILES[1]:[], FILES[2]:[]}
+            review(data, {}, {}, DAY+dt.timedelta(days=7))
+            with self.assertRaises(ValueError):
+                review(data, {}, {}, DAY+dt.timedelta(days=8))
+            for patch in (dict(dates=[]), dict(dates=['2027-01-07']), dict(start='2026-12-01'),
+                          dict(cap_clp=0), dict(commercial_start=row['checked']), dict(discount='99%')):
+                with self.assertRaises(ValueError):
+                    review({**data,FILES[0]:[dict(row,**patch)]}, {}, {}, DAY)

@@ -53,6 +53,14 @@ def validate(o):
  if not isinstance(o.get('channels'),list) or not o['channels'] or not set(o['channels'])<={'online','presencial'}:raise ValueError('canales inválidos')
  s,e,c=(dt.date.fromisoformat(o[k]) for k in ('start','end','checked'))
  if s>e:raise ValueError('vigencia invertida')
+ # For confirmed ongoing campaigns start is only a lower bound for the client.
+ if 'commercial_start' in o and o['commercial_start'] is None:
+  if not o.get('reviewed69') or s!=c or not o.get('dates'):
+   raise ValueError('falta ventana verificada')
+  for stamp in o['dates']:
+   day=dt.date.fromisoformat(stamp)
+   if not c<=day<=min(e,c+dt.timedelta(days=7)) or (day.weekday()+1)%7 not in o['days']:
+    raise ValueError('fecha fuera de ventana verificada')
  return s,e,c
 
 def validate_restricted_campaign(o):
