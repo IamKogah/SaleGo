@@ -29,3 +29,21 @@ test('winter Santiago offset',()=>{
  assert.equal(l.today(new Date('2027-07-01T03:59:59Z')),'2027-06-30');
  assert.equal(l.today(new Date('2027-07-01T04:00:00Z')),'2027-07-01');
 });
+
+test('actual application predicate with lifecycle loaded',()=>{
+ const vm=require('node:vm'),fs=require('node:fs');
+ const html=fs.readFileSync(__dirname+'/../site/index.html','utf8');
+ assert.ok(html.includes('<script src="./lifecycle696.js"></script>'));
+ const ctx=vm.createContext({});
+ vm.runInContext(fs.readFileSync(__dirname+'/../site/lifecycle696.js','utf8'),ctx);
+ for(const start of ['const date=','const applies='])
+  vm.runInContext(html.split('\n').find(line=>line.startsWith(start)),ctx);
+ ctx.offer={start:'2026-12-01',end:'2026-12-31',days:[4]};
+ assert.equal(vm.runInContext("applies(offer,'2026-12-31')",ctx),true);
+ assert.equal(vm.runInContext("applies(offer,'2027-01-01')",ctx),false);
+ ctx.offer.conflict=true;
+ assert.equal(vm.runInContext("applies(offer,'2026-12-31')",ctx),false);
+ ctx.offer.conflict=false;
+ ctx.offer.excluded_dates=['2026-12-31'];
+ assert.equal(vm.runInContext("applies(offer,'2026-12-31')",ctx),false);
+});
