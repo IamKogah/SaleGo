@@ -1,6 +1,6 @@
 import datetime as dt
 import unittest
-from precision673 import ROOT, merge, read, validate, chile_detail_links, disjoint_channel_variant, restricted_campaign_variant, key
+from precision673 import ROOT, merge, read, validate, chile_detail_links, disjoint_channel_variant, restricted_campaign_variant, validate_restricted_campaign, key
 
 DAY=dt.date(2026,12,14)
 class Chile69Tests(unittest.TestCase):
@@ -32,6 +32,13 @@ class Chile69Tests(unittest.TestCase):
   for patch in [dict(days=[2]),dict(channels=['presencial']),dict(name='Different merchant')]:
    actual,_=merge(self.base,[],[a,dict(b,**patch)],DAY)
    self.assertEqual(actual,self.base+[a])
+ def test_restricted_campaign_schema(self):
+  row=dict(self.rows[0],required_plan='oceano',campaign_id='oceano-test',code_required=True,cap_period='code',cap_clp=35000,stackable=False,channels=['presencial'])
+  for k in ('usage_limit','coupon'):row.pop(k,None)
+  self.assertTrue(validate_restricted_campaign(row))
+  for patch in [dict(cap_clp=0),dict(cap_clp=True),dict(cap_period='purchase'),dict(code_required=False),dict(stackable=True),dict(channels=['online']),dict(usage_limit=1),dict(coupon='TEST'),dict(campaign_id='bad id'),dict(required_plan='other'),dict(url='https://example.com/')]:
+   with self.assertRaises(ValueError):validate_restricted_campaign(dict(row,**patch))
+  with self.assertRaisesRegex(ValueError,'plan bancario'):validate(row)
  def test_restricted_campaign_identity(self):
   a=dict(self.rows[0],required_plan='oceano',campaign_id='oceano-test')
   b=dict(a,id='synthetic-other',name='Synthetic other merchant')
