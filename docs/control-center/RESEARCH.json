@@ -3124,7 +3124,7 @@
       ]
     },
     {
-      "merchant": "Seguro de Viaje Larga Estadía — Vacaciones Seguras",
+      "merchant": "Seguro Vacaciones Seguras — Santander",
       "bank": "Santander",
       "category": "Turismo / Seguros",
       "discount": "40% de la prima única",
@@ -3148,12 +3148,17 @@
         "online"
       ],
       "code_required": null,
-      "restrictions": "Para contrato en Santander.cl o App Santander. Fin de compra el 03/01, no equivale a fecha de viaje ni a recomendación de contratar. No extrapolar a otras pólizas o coberturas.",
+      "restrictions": "Sprint 05: se corrige el alcance del producto. El directorio oficial identifica Vacaciones Seguras (viajes de hasta 30 días) como producto con 40% en prima única; el Seguro de Viaje Larga Estadía de hasta 365 días es un producto separado. La página promocional usa un nombre mezclado en el pie legal, por lo que no se extiende el descuento a Larga Estadía. Fin de compra 03/01/2027, no fin de viaje. No recomendación de contratar.",
       "sources": [
         {
           "url": "https://banco.santander.cl/personas/seguros/seguro-vacaciones-seguras",
           "checked": "2026-12-15",
           "evidence": "Bases de descuento: 40% de prima única, canales, persona natural y fechas de contratación."
+        },
+        {
+          "url": "https://banco.santander.cl/personas/seguros/viajes/detalles",
+          "checked": "2026-12-15",
+          "evidence": "Directorio del banco distingue productos: Vacaciones Seguras lleva el rótulo 40% de prima única, Larga Estadía no."
         }
       ],
       "checked": "2026-12-15",
@@ -5049,12 +5054,12 @@
         "presencial"
       ],
       "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
-      "restrictions": "Sprint 04 · prioridad alta, lista para revisión técnica del alcance indicado. Consumo en el local, excluye propina, no acumulable. Confirmar saldo del tope mensual; no asumir tope por visita. Excluye menú de almuerzo, happy hour y fechas especiales indicadas. Billetera digital solo crédito confirmado; débito con tarjeta.",
+      "restrictions": "Sprint 05 · aclaración de exclusiones para Codex: las bases de Animal enumeran Día de la Madre y Día del Padre (ambos fuera de esta edición 01/12/2026–28/02/2027), menú de almuerzo, happy hour y propina. No se encontró una cláusula abierta de otros días especiales en esta ficha. No acumulable. Billetera digital solo crédito confirmado; débito con tarjeta. No asumir apertura feriado ni activar fechas sin validación técnica.",
       "sources": [
         {
           "url": "https://itaubeneficios.cl/restaurantes/animal-cocktail-lab/",
           "checked": "2026-12-15",
-          "evidence": "Ficha específica: compra 01/12/2026–2027-02-28, tasa 35%, días 3, 4 (domingo=0), tope mensual $100000 por titular y consumo presencial."
+          "evidence": "Bases específicas, sección restricciones: 35% miércoles y jueves, tope $100.000 mensual, excluye menú de almuerzo, happy hour, propina, Día de la Madre y Día del Padre."
         }
       ],
       "checked": "2026-12-15",
@@ -5474,6 +5479,1188 @@
       ],
       "checked": "2026-12-15",
       "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Barros Negros Restaurant — Machalí",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Legend o Black (Mastercard Black/Visa Signature) emitido en Chile; titular persona natural sin giro.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Informar al pedir la cuenta y pagar con tarjeta elegible.",
+      "restrictions": "Sprint 05 · prioridad alta, verificar ventana operativa y saldo mensual antes de alta. Consumo en local, excluye propina, no acumulable. No disponible 31/12/2026. Una ficha por campaña, no tope extra por cada tarjeta.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/jueves-gourmet/barros-negros-restaurant/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: 40%, presencial, días 4 (0=domingo), tope mensual 100000, termina 2027-02-28."
+        },
+        {
+          "url": "https://itaubeneficios.cl/jueves-gourmet/barros-negros-restaurant-2/",
+          "checked": "2026-12-15",
+          "evidence": "Segunda ficha Itaú confirma mismo día, tasa y plazo para el alcance Black indicado."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Bohmoz & Co — Concepción",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "cards": "Crédito Itaú Black (Mastercard Black/Visa Signature) emitido en Chile; titular persona natural sin giro.",
+      "required_plan": null,
+      "cap_clp": 20000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Informar al pedir la cuenta y pagar con tarjeta elegible.",
+      "restrictions": "Sprint 05 · prioridad alta, verificar ventana operativa y saldo mensual antes de alta. Consumo en local, excluye propina, no acumulable. Serrano 76, Concepción. Se publica solo Black, común a la ficha, el canje y las bases. No extender a Legend/Business con esta evidencia.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/restaurantes/bohmoz-co/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: 40%, presencial, días 4 (0=domingo), tope mensual 20000, termina 2027-01-31."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Tololo Beach — La Serena",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        1
+      ],
+      "start": "2026-12-01",
+      "end": "2027-04-01",
+      "cards": "Crédito Itaú Legend emitido en Chile; titular persona natural sin giro.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Informar al pedir la cuenta y pagar con tarjeta elegible.",
+      "restrictions": "Sprint 05 · prioridad alta, verificar ventana operativa y saldo mensual antes de alta. Consumo en local, excluye propina, no acumulable. Local distinto de Tololo Beef, identificado por el comercio. Parte de la ficha del banco repite el texto de Beef; no sumar topes ni publicar Black: su ficha específica se contradice.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beach/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: 40%, presencial, días 1 (0=domingo), tope mensual 100000, termina 2027-04-01."
+        },
+        {
+          "url": "https://www.tololo.cl/beach/",
+          "checked": "2026-12-15",
+          "evidence": "El comercio confirma que Tololo Beach y Tololo Beef son locales separados; no fija la vigencia ni reglas del banco."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Sushi & Burger Home — Viña del Mar martes presencial",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        2
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Itaú Legend o Black (Mastercard Black/Visa Signature) emitido en Chile; titular persona natural sin giro.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Informar al pedir la cuenta y pagar con tarjeta elegible.",
+      "restrictions": "Sprint 05 · prioridad alta, verificar ventana operativa y saldo mensual antes de alta. Consumo en local, excluye propina, no acumulable. Variante de local, día y canal. No duplicar Reñaca miércoles ni delivery de diciembre. No presumir saldos de tope independientes entre locales.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/martes-gourmet/sushi-burger-home-vina-del-mar/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: 40%, presencial, días 2 (0=domingo), tope mensual 100000, termina 2027-02-28."
+        },
+        {
+          "url": "https://itaubeneficios.cl/martes-gourmet/sushi-burger-home-vina-del-mar-2/",
+          "checked": "2026-12-15",
+          "evidence": "Segunda ficha Itaú confirma mismo día, tasa y plazo para el alcance Black indicado."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Navidad Iluminada — Club Hípico",
+      "bank": "Itaú",
+      "category": "Entretenimiento",
+      "discount": "20% en entradas",
+      "days": null,
+      "start": null,
+      "end": "2027-01-03",
+      "cards": "Crédito Itaú emitido en Chile, titular persona natural sin giro. Excluye Condell, American Express, Mastercard Business y Visa Business.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Seguir instrucciones de Ticketplus desde la ficha Itaú. No recopilar datos de tarjeta.",
+      "restrictions": "Sprint 05 · alta estacional. Fin de compra 03/01/2027 según emisor; apertura de promoción no informada, no usar inicio del evento como inicio de compra. Sujeto a disponibilidad. No acumulable. No estimar rebaja sobre cargo por servicio sin bases.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/promociones-del-mes/preventa-exclusiva-de-entradas-para-navidad-iluminada-en-club-hipico/",
+          "checked": "2026-12-15",
+          "evidence": "Oferta 20% al comprar entradas por Ticketplus, fin del descuento 3 de enero y crédito elegible."
+        },
+        {
+          "url": "https://ticketplus.cl/events/navidad-iluminada-2026/slider_tp",
+          "checked": "2026-12-15",
+          "evidence": "Operador confirma programación del evento; no sustituye el fin de la compra publicado por el emisor."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "La Jauría — adiestramiento presencial Santiago",
+      "bank": "Itaú",
+      "category": "Mascotas / Servicios",
+      "discount": "30% en planes de seis meses",
+      "days": null,
+      "start": "2026-10-30",
+      "end": "2027-06-30",
+      "cards": "Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold; titular persona natural sin giro. No débito, Condell, Amex, Business ni Rappi.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Contactar por web o WhatsApp oficial e indicar el beneficio antes de pagar.",
+      "restrictions": "Sprint 05 · larga duración, solo alcance presencial Santiago/RM. Planes excepto Etología, no acumulable; recargo por traslado a más de 20 km de Suecia 2345, Providencia. Las bases describen sesiones presenciales con seguimiento online: no incorporar el anuncio de cursos nacionales remotos.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/de-compras/la-jauria/",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas: 30% sobre planes de seis meses, exclusión y alcance presencial, fin 30/06/2027."
+        },
+        {
+          "url": "https://lajauria.cl/",
+          "checked": "2026-12-15",
+          "evidence": "El prestador corrobora el servicio presencial en Santiago/RM; no se usa como fuente de fecha o tasa bancaria."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Clínica Costa Verde — estética corporal",
+      "bank": "Itaú",
+      "category": "Salud y bienestar",
+      "discount": "30% en estética corporal elegible y evaluación gratuita",
+      "days": null,
+      "start": "2026-10-01",
+      "end": "2027-01-31",
+      "cards": "Crédito o débito Itaú emitido en Chile, titular persona natural sin giro. Excluye Condell, Amex, Business y Rappi.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar antes de pagar en el local.",
+      "restrictions": "Sprint 05 · reserva ya detectada, no incorporada en Sprint 04; ficha vigente releída con inicio actual 01/10/2026. Solo procedimientos corporales enumerados, no todos los servicios. No descuento sobre descuento. Sin consejo clínico ni garantía de resultado o disponibilidad.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/belleza-y-salud/clinica-costa-verde/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha actual: 30% corporal y evaluación, pago presencial, 01/10/2026 a 31/01/2027. La versión consultada sustituye el inicio que se veía indexado en una revisión antigua."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Seguro Catastrófico de Salud",
+      "bank": "Santander",
+      "category": "Salud / Seguros",
+      "discount": "50% en las primeras dos cuotas",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-11-30",
+      "end": "2027-01-03",
+      "cards": null,
+      "required_plan": "Contratación online de la póliza específica, con requisitos de contratación del emisor y aseguradora.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Sprint 05 · verificado en contratación, no recomendación de contratar. No extender a toda la prima, cobertura, reembolsos ni otras pólizas. Precio y elegibilidad según la póliza; mantener fuera del estimador de compra general. No se requiere una tarjeta específica en la promoción consultada.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/personas/seguros/seguro-catastrofico",
+          "checked": "2026-12-15",
+          "evidence": "Oferta de contratación online 30/11/26–03/01/27, 50% en las primeras dos cuotas. Distinguir compra, coberturas y condiciones de póliza."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Seguro Oncológico",
+      "bank": "Santander",
+      "category": "Salud / Seguros",
+      "discount": "50% en la primera cuota",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-11-30",
+      "end": "2027-01-03",
+      "cards": null,
+      "required_plan": "Contratación online de la póliza específica, con requisitos de contratación del emisor y aseguradora.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Sprint 05 · verificado en contratación, no recomendación de contratar. No extender a toda la prima, cobertura, reembolsos ni otras pólizas. Precio y elegibilidad según la póliza; mantener fuera del estimador de compra general. No se requiere una tarjeta específica en la promoción consultada.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/personas/seguros/seguro-oncologico",
+          "checked": "2026-12-15",
+          "evidence": "Oferta de contratación online 30/11/26–03/01/27, 50% en la primera cuota. Distinguir compra, coberturas y condiciones de póliza."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Seguro Accidentes con Urgencias Médicas",
+      "bank": "Santander",
+      "category": "Salud / Seguros",
+      "discount": "50% en la primera cuota",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-11-30",
+      "end": "2027-01-03",
+      "cards": null,
+      "required_plan": "Contratación online de la póliza específica, con requisitos de contratación del emisor y aseguradora.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Sprint 05 · verificado en contratación, no recomendación de contratar. No extender a toda la prima, cobertura, reembolsos ni otras pólizas. Precio y elegibilidad según la póliza; mantener fuera del estimador de compra general. No se requiere una tarjeta específica en la promoción consultada.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/personas/seguros/seguro-accidentes-urgencias-medicas",
+          "checked": "2026-12-15",
+          "evidence": "Oferta de contratación online 30/11/26–03/01/27, 50% en la primera cuota. Distinguir compra, coberturas y condiciones de póliza."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Streat Burger",
+      "bank": "Santander",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Crédito Santander",
+      "required_plan": null,
+      "cap_clp": 40000,
+      "cap_period": "por pedido; máximo dos cupones por semana por persona",
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": "Pedir o activar el beneficio según la ficha oficial; no recopilar códigos personales.",
+      "restrictions": "Sprint 05 · respaldo únicamente de diciembre, no renovación. Solo Santiago y Carretera en local o por PedidosYa según ficha; excluye helados y combo full. Usar el flujo oficial del beneficio. No acumulable.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/beneficios?slug=streat-burger-2",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual: miércoles, 40%, crédito/cartilla indicada, canal y tope; compra hasta 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Piegari",
+      "bank": "Santander",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Crédito WorldMember Limited Santander LATAM Pass",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Pedir o activar el beneficio según la ficha oficial; no recopilar códigos personales.",
+      "restrictions": "Sprint 05 · respaldo únicamente de diciembre, no renovación. Nueva Costanera 4092, Vitacura. Excluye propina, menú y happy hour. Pedir al pagar. No acumulable. El período del tope no está publicado; no calcular reinicio.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/beneficios/promociones/piegari-2",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual: miércoles, 40%, crédito/cartilla indicada, canal y tope; compra hasta 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Yadō by Asia",
+      "bank": "Santander",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Crédito WorldMember Limited Santander LATAM Pass",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Pedir o activar el beneficio según la ficha oficial; no recopilar códigos personales.",
+      "restrictions": "Sprint 05 · respaldo únicamente de diciembre, no renovación. Tomás Bonilla 815, Iquique. Solicitar en checkout del local. No acumulable. El período del tope no está publicado; no calcular reinicio.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/beneficios/promociones/yado-by-asia",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual: miércoles, 40%, crédito/cartilla indicada, canal y tope; compra hasta 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Café Wake Up",
+      "bank": "Santander",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Crédito Santander",
+      "required_plan": null,
+      "cap_clp": 40000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Pedir o activar el beneficio según la ficha oficial; no recopilar códigos personales.",
+      "restrictions": "Sprint 05 · respaldo únicamente de diciembre, no renovación. Merced 490, Curicó. Solicitar al pagar. No acumulable. El período del tope no está publicado; no calcular reinicio.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/beneficios/promociones/cafe-wake-up",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual: miércoles, 40%, crédito/cartilla indicada, canal y tope; compra hasta 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cantina Varas",
+      "bank": "Banco Falabella",
+      "category": "Restaurantes",
+      "discount": "40% CMR / 30% débito Banco Falabella",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "CMR Mastercard o débito Banco Falabella.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": "sin tope según ficha",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Pedir descuento al pagar.",
+      "restrictions": "Sprint 05 · respaldo diciembre, no enero. Antonio Varas 443, Providencia. No acumulable, no aplica con factura.",
+      "sources": [
+        {
+          "url": "https://www.bancofalabella.cl/descuentos/detalle/cantina-varas",
+          "checked": "2026-12-15",
+          "evidence": "Detalle oficial: ambas tasas según tarjeta, sin tope, días del local y bases hasta el 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "De Barrio",
+      "bank": "Banco Falabella",
+      "category": "Restaurantes",
+      "discount": "40% CMR / 30% débito Banco Falabella",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "CMR Mastercard o débito Banco Falabella.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": "sin tope según ficha",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Pedir descuento al pagar.",
+      "restrictions": "Sprint 05 · respaldo diciembre, no enero. En el local adherido indicado en la ficha. No acumulable, no aplica con factura.",
+      "sources": [
+        {
+          "url": "https://www.bancofalabella.cl/descuentos/detalle/de-barrio",
+          "checked": "2026-12-15",
+          "evidence": "Detalle oficial: ambas tasas según tarjeta, sin tope, días del local y bases hasta el 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Sodimac — Oportunidades Únicas",
+      "bank": "Banco Falabella",
+      "category": "Hogar",
+      "discount": "Ofertas de productos seleccionados; tasa variable",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-09-30",
+      "cards": "CMR según la ficha específica.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": null,
+      "code_required": "Verificar producto antes de pagar con CMR.",
+      "restrictions": "Sprint 05 · programa de larga duración, prioridad media. No constituye un descuento universal ni se puede asignar un único monto, stock, canal o plazo a cada producto. Dejar fuera del cálculo/alerta hasta confirmar una oferta específica.",
+      "sources": [
+        {
+          "url": "https://www.bancofalabella.cl/descuentos/detalle/descuentos-exclusivos-sodimac",
+          "checked": "2026-12-15",
+          "evidence": "La ficha del emisor anuncia oportunidades recurrentes con CMR y un fin de programa 30/09/2027; condiciones y tasa dependen del producto."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cruz Verde — jueves Scotiabank",
+      "bank": "Scotiabank",
+      "category": "Salud / Farmacias",
+      "discount": "25% en medicamentos y vitaminas elegibles",
+      "days": [
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "cards": "Débito o crédito Scotiabank elegible; pagar la boleta completa.",
+      "required_plan": "Club Cruz Verde",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": "Informar o identificar membresía Club Cruz Verde y pagar con tarjeta elegible.",
+      "restrictions": "Sprint 05 · diciembre solamente. En local, app y web salvo Isla de Pascua y Cerro Sombrero conforme a cobertura. El banco redacta el límite como 4 unidades diarias o por boleta del mismo producto en condiciones mensuales; no automatizar periodicidad ni cantidad agregada. Excluye vacunas, categorías oncológicas, inmunológicas, reproductivas y veterinarias y productos CESFAR o similares, según bases. No es recomendación clínica ni omite requisitos de dispensación.",
+      "sources": [
+        {
+          "url": "https://www.scotiabankchile.cl/refiere-y-gana",
+          "checked": "2026-12-15",
+          "evidence": "Pie legal de diciembre: jueves, Club Cruz Verde, exclusiones, tarjeta, canales y límite por unidades."
+        },
+        {
+          "url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+          "checked": "2026-12-15",
+          "evidence": "Folleto bancario de diciembre respalda día y tasa."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Shell — cupón Fpuntos $50/litro",
+      "bank": "Banco Falabella",
+      "category": "Combustible",
+      "discount": "$50 por litro con 1.300 Fpuntos",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Saldo Fpuntos suficiente y cuenta habilitada.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Canjear en Fpuntos y seguir el flujo del voucher personal; no recolectar ni divulgar el código.",
+      "restrictions": "Sprint 05 · recompensa separada, no incorporar como descuento directo. Vencimiento de uso de cupón ya canjeado: 30/04/2027. Ventana para obtener cupón, stock y fecha de compra de enero no confirmados. Una carga por boleta, máximo 70 litros, estaciones Shell adheridas. Válido para gasolina 93/95, V-Power o diésel; no acumulable ni se reembolsa lo no usado. No convertir los puntos a CLP ni equiparar al beneficio por pagar con tarjeta.",
+      "sources": [
+        {
+          "url": "https://experiencias.fpuntos.cl/experiences/50-dcto-por-litro-de-combustible-en-la-app-shell",
+          "checked": "2026-12-15",
+          "evidence": "Portal oficial Fpuntos: costo en puntos, reglas del cupón y fecha de último uso; no acredita stock futuro."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Shell — cupón Fpuntos $100/litro",
+      "bank": "Banco Falabella",
+      "category": "Combustible",
+      "discount": "$100 por litro con 2.000 Fpuntos",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Saldo Fpuntos suficiente y cuenta habilitada.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Canjear en Fpuntos y seguir el flujo del voucher personal; no recolectar ni divulgar el código.",
+      "restrictions": "Sprint 05 · recompensa separada, no incorporar como descuento directo. Vencimiento de uso de cupón ya canjeado: 28/03/2027. Ventana para obtener cupón, stock y fecha de compra de enero no confirmados. Una carga por boleta, máximo 70 litros, estaciones adheridas. No se puede sumar como si fuese la promoción por pagar con CMR. No convertir los puntos a CLP ni equiparar al beneficio por pagar con tarjeta.",
+      "sources": [
+        {
+          "url": "https://experiencias.fpuntos.cl/experiences/100-dcto-por-litro-de-combustible-en-la-app-shell--102",
+          "checked": "2026-12-15",
+          "evidence": "Portal oficial Fpuntos: costo en puntos, reglas del cupón y fecha de último uso; no acredita stock futuro."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Turbus — cupón Fpuntos $9.000",
+      "bank": "Banco Falabella",
+      "category": "Transporte",
+      "discount": "$9.000 con 6.600 Fpuntos para compra superior a $20.000",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Saldo Fpuntos suficiente y cuenta habilitada.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Canjear en Fpuntos y seguir el flujo del voucher personal; no recolectar ni divulgar el código.",
+      "restrictions": "Sprint 05 · recompensa separada, no incorporar como descuento directo. Vencimiento de uso de cupón ya canjeado: 30/06/2027. Ventana para obtener cupón, stock y fecha de compra de enero no confirmados. Uso en Turbus.cl en servicios operados por Turbus; no Premium. Mínimo estrictamente superior a $20.000; no codificarlo como umbral inclusivo. No convertir los puntos a CLP ni equiparar al beneficio por pagar con tarjeta.",
+      "sources": [
+        {
+          "url": "https://experiencias.fpuntos.cl/experiences/cupon-de-9-000-de-dcto-por-compras-sobre-20-000-en-pasajes-turbus-cl?category_path=Viajes",
+          "checked": "2026-12-15",
+          "evidence": "Portal oficial Fpuntos: costo en puntos, reglas del cupón y fecha de último uso; no acredita stock futuro."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Gift Card multiformato Grupo Falabella — Fpuntos",
+      "bank": "Banco Falabella",
+      "category": "Supermercados / Canje",
+      "discount": "Gift card $180.000 por 180.000 Fpuntos (no es descuento directo)",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Saldo Fpuntos suficiente y cuenta habilitada.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": "Canjear en Fpuntos y seguir el flujo del voucher personal; no recolectar ni divulgar el código.",
+      "restrictions": "Sprint 05 · recompensa separada, no incorporar como descuento directo. Vencimiento de uso de cupón ya canjeado: 31/08/2027. Ventana para obtener cupón, stock y fecha de compra de enero no confirmados. Tottus solo presencial, no TottusApp; Falabella Retail en tienda o productos propios en línea y Sodimac presencial, según bases. No Viajes, call center, Sodimac.com ni factura. Canje irreversible. No convertir los puntos a CLP ni equiparar al beneficio por pagar con tarjeta.",
+      "sources": [
+        {
+          "url": "https://experiencias.fpuntos.cl/experiences/gift-card-de-180-000-multiformato?category=Gift+Card&category_path=Gift+Card",
+          "checked": "2026-12-15",
+          "evidence": "Portal oficial Fpuntos: costo en puntos, reglas del cupón y fecha de último uso; no acredita stock futuro."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cineplanet — entrada + combo ScotiaPesos",
+      "bank": "Scotiabank",
+      "category": "Entretenimiento / Canje",
+      "discount": "8.500 ScotiaPesos por 1 entrada tradicional 2D, pop mediano y bebida mediana",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Cliente elegible ScotiaRewards con los ScotiaPesos requeridos.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Obtener cupón en ScotiaRewards; no recopilar códigos privados.",
+      "restrictions": "Sprint 05 · clasificar aparte: canje de puntos, no descuento en dinero o devolución. Uso del cupón hasta 04/04/2027; no se conoce el fin de la obtención de cupones ni se garantiza cupo o stock futuro. Hasta seis códigos al mes; entrada web o boletería, confitería física. No Prime, 3D, Xtreme ni preventas.",
+      "sources": [
+        {
+          "url": "https://appservtrx.scotiabank.cl/scclubfront/categoria/miscanjes/entradascine/productos/cineplanet/?gc=12455",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial ScotiaRewards: puntos requeridos, cupo y fecha de uso del código."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Happyland — 60 minutos ScotiaPesos",
+      "bank": "Scotiabank",
+      "category": "Entretenimiento / Canje",
+      "discount": "15.000 ScotiaPesos por 60 minutos",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Cliente elegible ScotiaRewards con los ScotiaPesos requeridos.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Obtener cupón en ScotiaRewards; no recopilar códigos privados.",
+      "restrictions": "Sprint 05 · clasificar aparte: canje de puntos, no descuento en dinero o devolución. Uso del cupón hasta 28/02/2027; no se conoce el fin de la obtención de cupones ni se garantiza cupo o stock futuro. Hasta seis canjes por mes. Uso con cupón en local; excluye máquinas de garra. No se cambia, revende ni reembolsa.",
+      "sources": [
+        {
+          "url": "https://appservtrx.scotiabank.cl/scclubfront/categoria/miscanjes/entretencion/detalle/12425",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial ScotiaRewards: puntos requeridos, cupo y fecha de uso del código."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Bioparque Buin Zoo — ScotiaPesos",
+      "bank": "Scotiabank",
+      "category": "Entretenimiento / Canje",
+      "discount": "10.000 ScotiaPesos por entrada general",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Cliente elegible ScotiaRewards con los ScotiaPesos requeridos.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Obtener cupón en ScotiaRewards; no recopilar códigos privados.",
+      "restrictions": "Sprint 05 · clasificar aparte: canje de puntos, no descuento en dinero o devolución. Uso del cupón hasta 17/10/2027; no se conoce el fin de la obtención de cupones ni se garantiza cupo o stock futuro. Máximo seis por cliente al mes; reservar online antes de la visita. No vacaciones de invierno ni Día del Niño.",
+      "sources": [
+        {
+          "url": "https://appservtrx.scotiabank.cl/scclubfront/categoria/miscanjes/entretencion/detalle/12485",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial ScotiaRewards: puntos requeridos, cupo y fecha de uso del código."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Mampato — entrada adulto ScotiaPesos",
+      "bank": "Scotiabank",
+      "category": "Entretenimiento / Canje",
+      "discount": "8.000 ScotiaPesos por entrada adulto de 18 a 69 años",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Cliente elegible ScotiaRewards con los ScotiaPesos requeridos.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Obtener cupón en ScotiaRewards; no recopilar códigos privados.",
+      "restrictions": "Sprint 05 · clasificar aparte: canje de puntos, no descuento en dinero o devolución. Uso del cupón hasta 30/05/2027; no se conoce el fin de la obtención de cupones ni se garantiza cupo o stock futuro. Hasta seis por cliente; no se indica período del tope. Presentar cupón en boletería, Lo Barnechea o Las Vizcachas. Sin cambios ni devoluciones.",
+      "sources": [
+        {
+          "url": "https://appservtrx.scotiabank.cl/scclubfront/categoria/miscanjes/entretencion/detalle/12443",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial ScotiaRewards: puntos requeridos, cupo y fecha de uso del código."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Red Movilidad — Dale QR (tarifa mensual)",
+      "bank": "BancoEstado / MACHBANK",
+      "category": "Transporte",
+      "discount": "Viajes elegibles del resto del mes a $0 tras acumular $42.000 en una misma app",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Usar Pasaje QR en una app habilitada, como App BancoEstado, Rutpay o MACHBANK.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Generar y validar un QR en cada viaje, incluso al llegar al umbral.",
+      "restrictions": "Sprint 05 · prioridad alta y recurrente; incentivo público, no exclusivo de un banco ni campaña nueva de enero. Buses Red, Metro y Tren Nos–Estación Central. No se suman apps ni meses y cada persona mantiene su propio avance. $42.000 es gasto acumulado mensual, no compra mínima de un viaje. Sin fin informado; el umbral puede cambiar. No se calculan ahorros personales sin viajes reales.",
+      "sources": [
+        {
+          "url": "https://www.red.cl/daleqr/Dale-QR.html",
+          "checked": "2026-12-15",
+          "evidence": "El operador describe funcionamiento, medios habilitados, app única y validación QR aun después de alcanzar el monto."
+        },
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/campanas-bancoestado---bancoestado-personas/2022/personas-bancoestado/pasaje-qr.html",
+          "checked": "2026-12-15",
+          "evidence": "Emisor confirma $42.000 mensuales y alcance urbano en Santiago."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "WeTransport — BancoEstado",
+      "bank": "BancoEstado",
+      "category": "Transporte",
+      "discount": "30%",
+      "days": null,
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "cards": "Débito o crédito BancoEstado elegible.",
+      "required_plan": null,
+      "cap_clp": 2500,
+      "cap_period": "por viaje; máximo dos usos online al mes",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Código público ESTADOXWT30.",
+      "restrictions": "Sprint 05 · respaldo diciembre, sin renovación oficial. Canal web del operador; no inferir compra ni tramos para enero.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/wetransport---beneficios-bancoestado.html",
+          "checked": "2026-12-15",
+          "evidence": "Bases de compra 01/07/2026–31/12/2026, código público, débito/crédito, $2.500 por viaje y dos usos mensuales."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Copec — sábados MACHBANK crédito",
+      "bank": "MACHBANK",
+      "category": "Combustible",
+      "discount": "$100 por litro",
+      "days": [
+        6
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "cards": "Crédito virtual MACHBANK en App Copec, no débito ni prepago.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": "un uso por sábado; bases anuncian sin tope",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Pagar en App Copec con crédito virtual elegible.",
+      "restrictions": "Sprint 05 · respaldo diciembre. Sin renovación publicada; no reunir con otras variantes Copec/Bci, Scotia o Fpuntos.",
+      "sources": [
+        {
+          "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+          "checked": "2026-12-15",
+          "evidence": "Legal de crédito de diciembre: Copec sábado $100 por litro y un uso cada sábado."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Spotify y Uber One — cashback Premium MACHBANK",
+      "bank": "MACHBANK",
+      "category": "Suscripciones / Cashback",
+      "discount": "50% de devolución sobre mensualidades elegibles",
+      "days": null,
+      "start": "2026-10-01",
+      "end": "2026-12-31",
+      "cards": "Tarjeta de Pago MACHBANK.",
+      "required_plan": "MACH Premium activo.",
+      "cap_clp": null,
+      "cap_period": "una suscripción mensual por comercio por cliente",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Pagar suscripción mensual con tarjeta elegible en el comercio.",
+      "restrictions": "Sprint 05 · nueva comprobación legal: pago entre octubre y diciembre, no renovación general. Solo mensual; no anual/semestral. Abono en hasta 72 horas hábiles después de registrarse el pago. Separar precio del plan Premium del ahorro; no recomendar contratarlo para obtener el descuento. La página genérica no sustituye la fecha legal específica.",
+      "sources": [
+        {
+          "url": "https://bases.somosmach.com/hc/es/articles/49330038106765-Beneficios-y-condiciones-de-mi-plan-MACH-Premium",
+          "checked": "2026-12-15",
+          "evidence": "Bases vigentes para esta edición: 01/10–31/12, 50%, tope por comercio y abono hasta 72 horas hábiles."
+        },
+        {
+          "url": "https://www.machbank.cl/beneficios/detalle/descuentos-con-mach-premium",
+          "checked": "2026-12-15",
+          "evidence": "Página oficial de descubrimiento; no autoriza extender el pago a enero."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Papa Johns — domingos Tenpo",
+      "bank": "Tenpo",
+      "category": "Restaurantes",
+      "discount": "25%",
+      "days": [
+        0
+      ],
+      "start": "2026-12-02",
+      "end": "2026-12-31",
+      "cards": "Prepago Mastercard Tenpo, crédito Mastercard Tenpo o ControlTenpo Mastercard, físico o digital; persona mayor de 18.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": 15000,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Seguir el mecanismo oficial de cupón con tarjeta Tenpo en app/web de Papa Johns; no recopilar datos de tarjeta.",
+      "restrictions": "Sprint 05 · respaldo diciembre; corte 31/12 a las 23:00 o agotar stock. Solo domingos según título y bases del emisor; primera compra exitosa si se divide el pedido; no anuladas. Descuento en compra, no cashback, separado de Papa Johns–Falabella martes.",
+      "sources": [
+        {
+          "url": "https://tenpoimagesstorage2.blob.core.windows.net/marketing/Bases_legales/2026/Noviembre/papajohns-domingos-de-diciembre.pdf",
+          "checked": "2026-12-15",
+          "evidence": "Bases legales enlazadas por Tenpo: 25%, domingo en diciembre, compra mínima $15.000, tarjeta y app/web."
+        },
+        {
+          "url": "https://www.tenpo.cl/bases",
+          "checked": "2026-12-15",
+          "evidence": "Índice del emisor identifica la promoción de domingos y su condición de agotamiento."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Despegar — martes Tenpo",
+      "bank": "Tenpo",
+      "category": "Turismo",
+      "discount": "$50.000",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": "Crédito Mastercard Tenpo o ControlTenpo; titular mayor de 18.",
+      "required_plan": "Programa Tenpesos y Wallet Tenpo activos.",
+      "cap_clp": 50000,
+      "cap_period": "un descuento por dispositivo, tarjeta y usuario según PDF",
+      "minimum_clp": null,
+      "channels": null,
+      "code_required": null,
+      "restrictions": "Sprint 05 · no incorporar, no pronosticar fechas ni canje de enero. Existen menciones distintas de canal y umbral en cláusulas. Condición de primera transacción y fondos limitados; no acumular. El texto no permite automatizar día o mínimo con seguridad.",
+      "sources": [
+        {
+          "url": "https://tenpoimagesstorage2.blob.core.windows.net/marketing/Bases_legales/2026/Noviembre/despegarcom-pagando-con-tarjeta-de-credito-tenpo-diciembre-2026.pdf",
+          "checked": "2026-12-15",
+          "evidence": "PDF oficial: $50.000 para primera compra, días de semana discrepantes con fechas, umbral mínimo/sobre monto."
+        },
+        {
+          "url": "https://www.tenpo.cl/bases",
+          "checked": "2026-12-15",
+          "evidence": "Índice oficial anuncia martes de diciembre; no confirma las fechas indicadas en el PDF."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "El PDF enumera como martes los días 3, 10, 17 y 24 de diciembre de 2026, que en ese año son jueves; el índice anuncia martes.",
+        "La cláusula de elegibilidad dice mínimo $500.000 y la de beneficio dice sobre $500.000. No se aclara el caso exacto."
+      ]
+    },
+    {
+      "merchant": "Seguro de Viaje Scotia Travel — contratación web",
+      "bank": "Scotiabank",
+      "category": "Turismo / Seguros",
+      "discount": "Hasta 50% en tarifa de contratación web",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "cards": "Tarjeta de crédito o Redcompra por Webpay según legal.",
+      "required_plan": "Cumplir requisitos del seguro según póliza.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Sprint 05 · respaldo diciembre, no renovación. Descuento ya aplicado en la tarifa en sitio Scotia; no 50% fijo y no asegurar el precio de póliza ni el precio del viaje. No recomendar contratar por el descuento. Alcance de cobertura y vigencia del seguro separados de la fecha de compra.",
+      "sources": [
+        {
+          "url": "https://www.scotiabankchile.cl/seguros/seguro-de-viaje-scotia-travel",
+          "checked": "2026-12-15",
+          "evidence": "Legal de compra 01–31/12/2026, hasta 50% para contratación web con medios Webpay indicados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Examedi — Scotia Access",
+      "bank": "Scotiabank",
+      "category": "Salud",
+      "discount": "20% en laboratorio y en telemedicina según bases específicas",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": "Tarjetas Scotia elegibles según ficha; no extrapolar tipo no informado.",
+      "required_plan": "Cliente Scotia Access.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Sprint 05 · no publicar ni anunciar enero. Las bases usan 20% para telemedicina y laboratorio, fondo $5.000.000 y valor $0 del domicilio por ticket superior a $25.000 antes de descuento (no es mínimo del 20%). Exámenes elegibles, copago Fonasa según cobertura. No sustituye indicación clínica ni garantiza disponibilidad.",
+      "sources": [
+        {
+          "url": "https://www.scotiabankchile.cl/wealth-management/beneficios/examedi",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20% legal y 40% en un bloque comercial; diciembre sin año en el texto consultado, cobertura y fondo."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": [
+        "La ficha promociona 40% en telemedicina en un titular y 20% en los términos. El específico prevalece sobre el titular; resta confirmar la edición/año aplicable al diciembre del corte."
+      ]
+    },
+    {
+      "merchant": "&Beyond Vira Vira — estadías",
+      "bank": "Santander",
+      "category": "Turismo",
+      "discount": "25% anunciado para estadías elegibles",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": "Crédito WorldMember Limited Santander LATAM Pass según folleto.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": null,
+      "code_required": null,
+      "restrictions": "Sprint 05 · la evidencia oficial fija estadía hasta 31/03/2027, mínimo de dos noches y exclusión 20/12–06/01. No se verificó el plazo de compra/reserva, así que el fin comercial del campo end queda nulo y no se promete reserva en enero. No asumir stock ni cancelación flexible.",
+      "sources": [
+        {
+          "url": "https://assets.santandermedia.com/adobe/assets/urn%3Aaaid%3Aaem%3Acae2a9e8-4025-4674-8424-c1864ec173e1/original/as/Beneficios-noviembre.pdf#page=8",
+          "checked": "2026-12-15",
+          "evidence": "Folleto de beneficios distingue estadía y restricciones; no confirma ventana de compra actual de enero."
+        },
+        {
+          "url": "https://banco.santander.cl/beneficios/promociones/beyond-vira-vira",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica dinámica no permitió confirmar la versión actual de fechas de reserva."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Salcobrand — asistencia Seguro de Protección Hospitalaria",
+      "bank": "Scotiabank",
+      "category": "Salud / Farmacias",
+      "discount": "7% a 40% en productos seleccionados",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Tener el Seguro de Protección Hospitalaria activo y registrar el beneficio a partir del quinto día hábil tras la aceptación del riesgo.",
+      "cap_clp": 25000,
+      "cap_period": "mensual anunciado",
+      "minimum_clp": null,
+      "channels": null,
+      "code_required": "Registrarse en el sitio MundoScotia indicado en la ficha, no capturar datos privados.",
+      "restrictions": "Sprint 05 · beneficio recurrente ligado a póliza existente, no descuento abierto. Productos, tasa y canal deben confirmarse en el portal del asegurado; no garantizar rebaja sobre un producto concreto. Sin fecha final indicada; no confirmar compra en enero. No recomendar contratar un seguro para acceder a este beneficio.",
+      "sources": [
+        {
+          "url": "https://www.scotiabankchile.cl/seguros/seguro-proteccion-hospitalaria",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: rebajas 7–40% en Salcobrand seleccionados, hasta $25.000 al mes y registro desde quinto día hábil tras aceptación."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
       "conflicts": []
     }
   ],

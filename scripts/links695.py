@@ -12,6 +12,8 @@ from commercial695 import FILES, HOLDS, RESEARCH, ROOT, day_now, read, urlkey
 from precision673 import HOSTS, NoRedirect, UA, safe
 
 RESEARCH_HOSTS = {
+    'www.red.cl','assets.santandermedia.com','lajauria.cl','www.tololo.cl',
+    'tenpoimagesstorage2.blob.core.windows.net','experiencias.fpuntos.cl','ticketplus.cl',
     'www.americanexpress.com',
     'municipal.cl','www.meltpizzas.com',
     'www.elclubsanmiguel.com','www.transvip.cl','gamamobility.cl','sushithai.cl',

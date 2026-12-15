@@ -8,7 +8,7 @@ for(const start of ['const percent=','function hourMatches(','function reviewedE
 
 const additions=offers.filter(o=>o.id.startsWith('itau696-'));
 test('Itaú offers match the bank evidence and monthly balances are mandatory',()=>{
- assert.equal(additions.length,24);
+ assert.equal(additions.length,29);
  for(const o of additions){
   const r=research.find(x=>x.bank===o.bank&&x.sources[0].url===o.url);
   assert.equal(r.status,'verified');
@@ -41,7 +41,7 @@ test('Itaú offers match the bank evidence and monthly balances are mandatory',(
   assert.equal(o.cap_period,'monthly');
   assert.equal(o.cap_scope,'holder');
   const c={name:o.name,channel:'presencial',day:ctx.next(o,'2027-01-01','2027-01-31'),
-   card:'Crédito',product:o.products_by_type?'Blue':o.card_products[0],confirmLegend:true,monthly:'1200'};
+   card:'Crédito',payment:'physical',product:o.products_by_type?'Blue':o.card_products[0],confirmLegend:true,monthly:'1200'};
   const estimate=patch=>ctx.reviewedEstimate(o,30000,{...c,...patch}).saving;
   assert.equal(estimate({}),1200);
   for(const patch of [{monthly:''},{monthly:o.cap_clp+1},{confirmLegend:false},
@@ -131,7 +131,7 @@ test('Sprint 06 keeps product variants and monthly caps scoped to one campaign',
   assert.equal(ctx.applies(lookup(name),'2026-12-31'),false);
   assert.equal(ctx.applies(lookup(name),'2027-01-07'),true);
  }
- for(const name of ['Fogón Austral','Animal Cocktail Lab','Refugio El Molle — Hotel Boutique',
+ for(const name of ['Fogón Austral','Refugio El Molle — Hotel Boutique',
   'E-Mobility','Casa Check — inspección de vivienda','SkinFit — Experiencia Signature']){
   const r=research.find(x=>x.bank==='Itaú'&&x.merchant===name);
   assert.ok(r);

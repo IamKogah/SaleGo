@@ -1772,5 +1772,172 @@
     ],
     "reviewed_precision": true,
     "reviewed_58": true
+  },
+  {
+    "name": "Barros Negros Restaurant — Machalí",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend o Black (Mastercard Black/Visa Signature) emitido en Chile; titular persona natural sin giro.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      4
+    ],
+    "terms": "Machalí. Excluye el 31/12/2026. El tope no se multiplica por tarjeta. Avisa al pedir la cuenta. Consumo en local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma saldo disponible.",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/barros-negros-restaurant/",
+    "checked": "2026-12-15",
+    "id": "itau696-barros-negros-restaurant",
+    "card_products": [
+      "Legend",
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "excluded_dates": [
+      "2026-12-31"
+    ]
+  },
+  {
+    "name": "Bohmoz & Co — Concepción",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Black (Mastercard Black/Visa Signature) emitido en Chile; titular persona natural sin giro.",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      4
+    ],
+    "terms": "Serrano 76, Concepción. Solo Mastercard Black o Visa Signature. Avisa al pedir la cuenta. Consumo en local, sin propina. No acumulable. Tope mensual de $20.000 por titular. Confirma saldo disponible.",
+    "url": "https://itaubeneficios.cl/restaurantes/bohmoz-co/",
+    "checked": "2026-12-15",
+    "id": "itau696-bohmoz-co",
+    "card_products": [
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 20000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Tololo Beach — La Serena",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend emitido en Chile; titular persona natural sin giro.",
+    "start": "2026-12-01",
+    "end": "2027-04-01",
+    "days": [
+      1
+    ],
+    "terms": "Local Tololo Beach de La Serena. Solo Legend. No sumes topes con Tololo Beef. Avisa al pedir la cuenta. Consumo en local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma saldo disponible.",
+    "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beach/",
+    "checked": "2026-12-15",
+    "id": "itau696-tololo-beach",
+    "card_products": [
+      "Legend"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Sushi & Burger Home — Viña del Mar martes presencial",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend o Black (Mastercard Black/Visa Signature) emitido en Chile; titular persona natural sin giro.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      2
+    ],
+    "terms": "Solo local de Viña del Mar, martes. Excluye delivery. No presumas saldo independiente del local de Reñaca. Avisa al pedir la cuenta. Consumo en local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma saldo disponible.",
+    "url": "https://itaubeneficios.cl/martes-gourmet/sushi-burger-home-vina-del-mar/",
+    "checked": "2026-12-15",
+    "id": "itau696-sushi-burger-home-vina-del-mar",
+    "card_products": [
+      "Legend",
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Animal Cocktail Lab",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "35%",
+    "card": "Crédito o débito Itaú emitidos en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      3,
+      4
+    ],
+    "terms": "Excluye menú de almuerzo, happy hour, Día de la Madre y Día del Padre. Débito solo con tarjeta física. Billetera digital solo con crédito. Confirma apertura en festivos. Avisa al pedir la cuenta. Consumo en local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma saldo disponible.",
+    "url": "https://itaubeneficios.cl/restaurantes/animal-cocktail-lab/",
+    "checked": "2026-12-15",
+    "id": "itau696-animal-cocktail-lab",
+    "card_products": [],
+    "card_types": [
+      "Crédito",
+      "Débito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "payment_methods": {
+      "Crédito": [
+        "physical",
+        "wallet"
+      ],
+      "Débito": [
+        "physical"
+      ]
+    }
   }
 ]
