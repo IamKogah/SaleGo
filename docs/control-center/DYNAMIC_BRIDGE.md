@@ -18,3 +18,16 @@ Usar las 15 candidatas prioritarias del PR #44, comenzando por Fabrics presencia
 - Prueba real autorizada y limitada; registrar éxito y fallo por campo, sin afirmar verificación si falta evidencia.
 - Sin cambios Firebase, despliegue, catálogo ni envío de notificaciones. Presupuesto adicional $0.
 - Coordinar con Codex antes de tocar scripts activos; evitar duplicar el navegador existente.
+
+## HTTP pilot audit — 2026-12-15
+Run 49510779101, artifact 16863493074. All five requests succeeded; zero browser attempts, zero structured records, zero published. All five excerpts contain unresolved ${valoresPlan}. The following are announced end dates from the captured bank terms, not verified complete campaigns.
+
+| Merchant | Announced end | Channel explicitly mentioned | Missing |
+|---|---|---|---|
+| Fabrics | 2027-12-31 | In-store and online | Rate, days, start, cap |
+| Loston Burger | 2027-01-31 | In-store | Rate, days, start, cap |
+| Taringuita Mall Sport | 2027-03-31 | In-store | Rate, days, start, cap |
+| Don Sushito – Justo | 2027-06-30 | Online with coupon | Rate, days, start, cap, coupon details |
+| Tataki – Justo | 2027-06-30 | Online with coupon | Rate, days, start, cap, coupon details |
+
+All mention Banco de Chile/Edwards-issued cards and non-stacking; exact eligible products remain unconfirmed. Do not infer no cap from missing cap. These are candidates, not approved offers. Bank First permits checking public official merchant sources for missing conditions; retain unresolved conflicts. No bypass of site controls or browser rendering without documented authorization. PR #53 currently reported non-mergeable; review against main before merging. Coordinate with PR #54 date context improvements, including Spanish 'del 2027'. Artifact: https://github.com/IamKogah/SaleGo/actions/runs/49510779101/artifacts/16863493074.
