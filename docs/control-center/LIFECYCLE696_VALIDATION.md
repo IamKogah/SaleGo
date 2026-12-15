@@ -22,3 +22,12 @@ No production deployment, Firebase change, real push send or automatic commercia
 - Synthetic purchase-window tests confirm later redemption, travel and cashback dates do not extend start/end.
 - Collector `deep.py` extracts date_ranges and specific_dates without reliably assigning commercial roles. Do not infer purchase windows from these outputs. Real-source role extraction remains a separate review gate; retain ambiguous candidates in staging.
 - Real iPhone validation remains pending. No release or production changes.
+
+## Bank-first date evidence, 2026-12-15
+- Prior checkpoint `5eedb8a6c6b7afa92ac92ca08c20f02b483b2673`: runs 49523182594 and 49523182587 succeeded.
+- Bci bip QR: https://www.bci.cl/personas/paga-con-qr — campaign Dec 4–31 2026, credit from Jan 11 2027; invitation and fund restrictions.
+- Scotia: https://www.scotiabankchile.cl/planes-cuenta-corriente — fuel purchases Dec 1–Jan 15, plan contracted Dec 1–31; multiple roles in one sentence require review.
+- Itaú: https://itaubeneficios.cl/viajes/refugia-chiloe/ — numeric dates Oct 28 2026–May 2 2027, exclusions Dec 18–Jan 11 and Feb 4–8. Missing years or shorthand days must not be inferred by the extractor.
+- Itaú: https://itaubeneficios.cl/de-compras/sir-fausto/ — numeric end Feb 28 2027.
+- Banco de Chile: https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/relativo-justo — advertised end Jun 30 2027. No complete offer verification or new catalog entry.
+- Source excerpts reviewed, not an end-to-end collector run. Numeric hyphen and exclusion hints added; new tests pending. All hints remain review_required. No catalog or production changes.
