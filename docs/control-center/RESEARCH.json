@@ -2221,7 +2221,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=2",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «fuente-las-pircas»: 30%, días en ISO local 0=domingo (0, 2, 4), condiciones específicas y vigencia. Peñalolén: Av. Las Perdices 2990, local 4."
+          "evidence": "Registro público oficial «fuente-las-pircas»: 30%, días del esquema 0=domingo (0, 2, 4), condiciones específicas y vigencia. Peñalolén: Av. Las Perdices 2990, local 4."
         }
       ],
       "checked": "2026-12-15",
@@ -2263,7 +2263,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=2",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «lebol-restobar»: 20%, días en ISO local 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Concepción: Ramón Carrasco 99, local 19."
+          "evidence": "Registro público oficial «lebol-restobar»: 20%, días del esquema 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Concepción: Ramón Carrasco 99, local 19."
         }
       ],
       "checked": "2026-12-15",
@@ -2301,7 +2301,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=3",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «adelma-restaurant»: 20%, días en ISO local 0=domingo (1, 2, 3), condiciones específicas y vigencia. San Antonio: Veintiuno de Mayo 274."
+          "evidence": "Registro público oficial «adelma-restaurant»: 20%, días del esquema 0=domingo (1, 2, 3), condiciones específicas y vigencia. San Antonio: Veintiuno de Mayo 274."
         }
       ],
       "checked": "2026-12-15",
@@ -2338,7 +2338,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=3",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «alma-chilanga»: 20%, días en ISO local 0=domingo (3, 4), condiciones específicas y vigencia. Las Condes: Avenida Las Condes 9111."
+          "evidence": "Registro público oficial «alma-chilanga»: 20%, días del esquema 0=domingo (3, 4), condiciones específicas y vigencia. Las Condes: Avenida Las Condes 9111."
         }
       ],
       "checked": "2026-12-15",
@@ -2374,7 +2374,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=3",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «restaurante-hotel-cabana-del-lago»: 25%, días en ISO local 0=domingo (2), condiciones específicas y vigencia. Restaurante del hotel en Klenner 195, Puerto Varas. No anunciar como descuento de alojamiento."
+          "evidence": "Registro público oficial «restaurante-hotel-cabana-del-lago»: 25%, días del esquema 0=domingo (2), condiciones específicas y vigencia. Restaurante del hotel en Klenner 195, Puerto Varas. No anunciar como descuento de alojamiento."
         }
       ],
       "checked": "2026-12-15",
@@ -2412,7 +2412,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «la-barquera»: 20%, días en ISO local 0=domingo (2, 3, 4), condiciones específicas y vigencia. Enjoy Antofagasta, Av. Angamos 1605. Tope $50.000 por mesa."
+          "evidence": "Registro público oficial «la-barquera»: 20%, días del esquema 0=domingo (2, 3, 4), condiciones específicas y vigencia. Enjoy Antofagasta, Av. Angamos 1605. Tope $50.000 por mesa."
         }
       ],
       "checked": "2026-12-15",
@@ -2450,7 +2450,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «marliz»: 25%, días en ISO local 0=domingo (1, 2, 3), condiciones específicas y vigencia. Av. Vitacura 9307. Tope $50.000 por mesa."
+          "evidence": "Registro público oficial «marliz»: 25%, días del esquema 0=domingo (1, 2, 3), condiciones específicas y vigencia. Av. Vitacura 9307. Tope $50.000 por mesa."
         }
       ],
       "checked": "2026-12-15",
@@ -2486,7 +2486,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «otra-cozza»: 20%, días en ISO local 0=domingo (1), condiciones específicas y vigencia. Sucursales listadas en Viña del Mar y Olmué. Excluye menú y happy hour."
+          "evidence": "Registro público oficial «otra-cozza»: 20%, días del esquema 0=domingo (1), condiciones específicas y vigencia. Sucursales listadas en Viña del Mar y Olmué. Excluye menú y happy hour."
         }
       ],
       "checked": "2026-12-15",
@@ -2525,7 +2525,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «basildon-listening-restobar»: 30%, días en ISO local 0=domingo (1, 2, 3, 4), condiciones específicas y vigencia. Orompello 68, Concepción. Excluye menú, happy hour, bebidas y productos con alcohol."
+          "evidence": "Registro público oficial «basildon-listening-restobar»: 30%, días del esquema 0=domingo (1, 2, 3, 4), condiciones específicas y vigencia. Orompello 68, Concepción. Excluye menú, happy hour, bebidas y productos con alcohol."
         }
       ],
       "checked": "2026-12-15",
@@ -2561,7 +2561,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=4",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «la-olla»: 20%, días en ISO local 0=domingo (2), condiciones específicas y vigencia. Ruta 225 Los Castaños S/N, lote 1. Excluye menú y happy hour."
+          "evidence": "Registro público oficial «la-olla»: 20%, días del esquema 0=domingo (2), condiciones específicas y vigencia. Ruta 225 Los Castaños S/N, lote 1. Excluye menú y happy hour."
         }
       ],
       "checked": "2026-12-15",
@@ -2597,7 +2597,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «marcopolo»: 30%, días en ISO local 0=domingo (3), condiciones específicas y vigencia. Av. Pedro Montt 2199. Excluye menú y happy hour."
+          "evidence": "Registro público oficial «marcopolo»: 30%, días del esquema 0=domingo (3), condiciones específicas y vigencia. Av. Pedro Montt 2199. Excluye menú y happy hour."
         }
       ],
       "checked": "2026-12-15",
@@ -2639,7 +2639,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «survip»: $3.000, días en ISO local 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Transfer privado en rutas habilitadas del sur. Solo online: el detalle de reserva confirma la web; el texto legal general también menciona presencial, sin mecanismo específico para este alcance."
+          "evidence": "Registro público oficial «survip»: $3.000, días del esquema 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Transfer privado en rutas habilitadas del sur. Solo online: el detalle de reserva confirma la web; el texto legal general también menciona presencial, sin mecanismo específico para este alcance."
         }
       ],
       "checked": "2026-12-15",
@@ -2681,7 +2681,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «transprint-patagonia»: 15%, días en ISO local 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Tours y traslados privados o compartidos. El banco indica solicitar el beneficio al pagar presencialmente la segunda parte de la reserva. No asumir descuento al prepagar online."
+          "evidence": "Registro público oficial «transprint-patagonia»: 15%, días del esquema 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Tours y traslados privados o compartidos. El banco indica solicitar el beneficio al pagar presencialmente la segunda parte de la reserva. No asumir descuento al prepagar online."
         }
       ],
       "checked": "2026-12-15",
@@ -2723,7 +2723,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «rent-a-car-s-sur»: 25%, días en ISO local 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Arriendos diarios con tarifa full en sucursales indicadas. No extrapolar a otras tarifas ni asegurar que incluya extras."
+          "evidence": "Registro público oficial «rent-a-car-s-sur»: 25%, días del esquema 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Arriendos diarios con tarifa full en sucursales indicadas. No extrapolar a otras tarifas ni asegurar que incluya extras."
         }
       ],
       "checked": "2026-12-15",
@@ -2766,7 +2766,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=8",
           "checked": "2026-12-15",
-          "evidence": "Registro público oficial «hertz-cl»: 25%, días en ISO local 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Solo reservas nacionales. No inferir base con extras incluidos."
+          "evidence": "Registro público oficial «hertz-cl»: 25%, días del esquema 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Solo reservas nacionales. No inferir base con extras incluidos."
         }
       ],
       "checked": "2026-12-15",
