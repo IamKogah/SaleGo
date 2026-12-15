@@ -7,7 +7,7 @@ ROLES = {
     'enrollment': r'\b(?:inscripcion|inscribirse|registro|registrarse|activacion)\b',
     'redemption': r'\b(?:canje|canjear|redencion)\b',
     'cashback': r'\b(?:cashback|abono|devolucion|reembolso)\b',
-    'travel': r'\b(?:viaje|viajar|vuelos?|estadias?)\b',
+    'travel': r'\b(?:viajes?|viajar|vuelos?|estadias?)\b',
 }
 DATE = re.compile(r'\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4}|\d{1,2}\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?:\s+de\s+\d{4})?)\b', re.I)
 
