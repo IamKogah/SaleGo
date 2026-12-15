@@ -9232,6 +9232,749 @@
       "checked": "2026-12-15",
       "status": "verified",
       "conflicts": []
+    },
+    {
+      "merchant": "Rent a Car Mackenna",
+      "bank": "Banco de Chile",
+      "category": "Transporte",
+      "discount": "20%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-02-28",
+      "cards": "Tarjetas emitidas por Banco de Chile o Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P1 · Descuento directo al pagar presencialmente; solicitarlo antes de pagar. No acumulable. La red del comercio incluye Osorno y Puerto Montt; verificar participación de cada oficina y disponibilidad al reservar. Fecha bancaria de la promoción, no afirmar que la fecha de retiro/devolución pueda ser posterior. Sin tope ni inicio informados.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/rent-a-car-mackenna",
+          "checked": "2026-12-15",
+          "evidence": "Bases del banco confirman tarjetas, canal, solicitud y cierre."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/campanas/fiestaspatrias",
+          "checked": "2026-12-15",
+          "evidence": "El directorio del emisor confirma 20% todos los días; la vigencia procede de la ficha individual."
+        },
+        {
+          "url": "https://rentacarmackenna.cl/sucursales/",
+          "checked": "2026-12-15",
+          "evidence": "Comercio confirma presencia regional; no certifica que toda su red participe."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "AquaChile",
+      "bank": "Banco de Chile",
+      "category": "Alimentos",
+      "discount": "20%",
+      "days": [
+        4
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P1 · Directo presencial verificado; pedir descuento en caja, no acumulable. El banco también anuncia canal online, pero no se verificó allí el mecanismo de canje en fuente oficial; no habilitar canal online ni inferir tiendas/zonas adheridas a partir del directorio general. Inicio, tope y compra mínima no informados.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/aquachile",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica confirma plazo de compra, tarjetas y canales del convenio; se acredita solo parte presencial sin presumir código."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/campanas/fiestaspatrias",
+          "checked": "2026-12-15",
+          "evidence": "Directorio del emisor identifica porcentaje y jueves, sin usar el mes de la campaña como fecha de esta ficha."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Fundo Sofruco",
+      "bank": "Banco de Chile",
+      "category": "Alimentos",
+      "discount": "25%",
+      "days": [
+        4
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P1 · Directo presencial verificado; pedir descuento en caja, no acumulable. El banco también anuncia canal online, pero no se verificó allí el mecanismo de canje en fuente oficial; no habilitar canal online ni inferir tiendas/zonas adheridas a partir del directorio general. Inicio, tope y compra mínima no informados.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/fundo-sofruco",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica confirma plazo de compra, tarjetas y canales del convenio; se acredita solo parte presencial sin presumir código."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/campanas/fiestaspatrias",
+          "checked": "2026-12-15",
+          "evidence": "Directorio del emisor identifica porcentaje y jueves, sin usar el mes de la campaña como fecha de esta ficha."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "La Sureña",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": null,
+      "days": null,
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P3 · Candidato regional sin tasa ni día corroborados en emisor o comercio. Solicitar al pagar en local, no acumulable; no habilitar solo con las fechas.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-surena",
+          "checked": "2026-12-15",
+          "evidence": "Vigencia, banco y canal presencial explícitos; sin tasa ni día en el legal leído."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Puerto Colono",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": null,
+      "days": null,
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P3 · Candidato regional sin tasa ni día corroborados en emisor o comercio. Solicitar al pagar en local, no acumulable; no habilitar solo con las fechas.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/puerto-colono",
+          "checked": "2026-12-15",
+          "evidence": "Vigencia, banco y canal presencial explícitos; sin tasa ni día en el legal leído."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cambalache",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": null,
+      "days": null,
+      "start": null,
+      "end": "2027-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P3 · Candidato regional sin tasa ni día corroborados en emisor o comercio. Solicitar al pagar en local, no acumulable; no habilitar solo con las fechas.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cambalache",
+          "checked": "2026-12-15",
+          "evidence": "Vigencia, banco y canal presencial explícitos; sin tasa ni día en el legal leído."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Despacho gratis — CMR Elite",
+      "bank": "Banco Falabella",
+      "category": "Supermercados / retail",
+      "discount": "Despacho sin costo en productos seleccionados",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": "CMR Elite Mastercard",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": 19991,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "P1 · Beneficio estructural vigente anunciado, sin vencimiento absoluto publicado ni promesa 2027. Online en Falabella, Sodimac y Tottus (web/apps), artículos seleccionados; monto estrictamente superior a $19.990. Ilimitado en número según ficha, no cubre todo SKU ni todo destino. Verificar sucursal/destino y elegibilidad en checkout. No es porcentaje sobre los productos.",
+      "sources": [
+        {
+          "url": "https://www.bancofalabella.cl/tarjetas-credito-cmr/mastercard-elite",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del producto y preguntas frecuentes confirman alcance, tarjeta, monto y artículos."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Casamar Sushi — Concón",
+      "bank": "BancoEstado",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "start": "2026-09-01",
+      "end": "2026-12-31",
+      "cards": "Crédito Visa BancoEstado",
+      "required_plan": null,
+      "cap_clp": 40000,
+      "cap_period": "por transacción",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Compra directa en Blanca Estela 1927, local 3, Concón. Mostrar tarjeta y pedir descuento en caja; sin propina y no acumulable. Sujeto a presupuesto de campaña. Sin renovación de enero verificada.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html",
+          "checked": "2026-12-15",
+          "evidence": "ficha Casamar y bloque de locales; legal común indica ámbito transacción, exclusiones y presupuesto."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Lebol — Concepción",
+      "bank": "BancoEstado",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Crédito Visa BancoEstado",
+      "required_plan": null,
+      "cap_clp": 40000,
+      "cap_period": "por transacción",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Compra directa en Av. Ramón Carrasco 99, local 19, Concepción. Mostrar tarjeta y pedir descuento en caja; sin propina y no acumulable. Sujeto a presupuesto de campaña. Sin renovación de enero verificada.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html",
+          "checked": "2026-12-15",
+          "evidence": "tarjeta y ficha Lebol en bloque local; legal común indica ámbito transacción, exclusiones y presupuesto."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Don Berna Pizza — Valparaíso",
+      "bank": "BancoEstado",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "days": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-10-01",
+      "end": "2026-12-31",
+      "cards": "Crédito Visa BancoEstado",
+      "required_plan": null,
+      "cap_clp": 40000,
+      "cap_period": "por transacción",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Compra directa en Pasaje Quillota 72, Valparaíso. Mostrar tarjeta y pedir descuento en caja; sin propina y no acumulable. Sujeto a presupuesto de campaña. Sin renovación de enero verificada.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html",
+          "checked": "2026-12-15",
+          "evidence": "tarjeta y ficha que nombran Don Berna; no reutilizar la tarjeta vecina La Joyita; legal común indica ámbito transacción, exclusiones y presupuesto."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "La Tranquera — Coyhaique",
+      "bank": "BancoEstado",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "days": [
+        1,
+        3,
+        6
+      ],
+      "start": "2026-08-01",
+      "end": "2026-12-31",
+      "cards": "Crédito Visa BancoEstado",
+      "required_plan": null,
+      "cap_clp": 40000,
+      "cap_period": "por transacción",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Compra directa en General Parra 220, Coyhaique. Mostrar tarjeta y pedir descuento en caja; sin propina y no acumulable. Sujeto a presupuesto de campaña. Sin renovación de enero verificada.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html",
+          "checked": "2026-12-15",
+          "evidence": "tarjeta y ficha La Tranquera con condiciones y dirección; legal común indica ámbito transacción, exclusiones y presupuesto."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Novotel — BancoEstado Pyme y Visa",
+      "bank": "BancoEstado",
+      "category": "Turismo",
+      "discount": "10% sobre tarifa semiflexible con desayuno",
+      "days": null,
+      "start": "2026-04-01",
+      "end": null,
+      "cards": "Débito Visa BancoEstado Empresa dentro de la vitrina Pyme; no CuentaRUT ni tarjetas personales",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "P3 · Oferta condicionada a registro ALL y reserva desde landing específica; no combinar promociones. El banco y Visa informan vigencia hasta 01/04/2027, pero el motor oficial de Accor fija plazo de reserva hasta 31/12/2026 y 7 días de antelación. No validar reservas de enero ni inferir fecha máxima de estadía, tarifa extra ni cobertura por hotel.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-pequena-empresa/productos/beneficios---bancoestado-pequenas-empresas.html",
+          "checked": "2026-12-15",
+          "evidence": "Bloque de marca del emisor confirma 10%, segmento, enlace y fecha hasta abril."
+        },
+        {
+          "url": "https://www.visa.cl/es_CL/promociones/novotel/178450?cardProduct=124&paymentType=10&redemptionCountry=43",
+          "checked": "2026-12-15",
+          "evidence": "Ficha enlazada de Visa para producto empresarial; no sustituye términos del motor de reserva."
+        },
+        {
+          "url": "https://all.accor.com/a/es/offers/visa-by-viveplus.html",
+          "checked": "2026-12-15",
+          "evidence": "Condiciones de la landing oficial de Accor limitan fecha de reserva a 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "Vigencia anunciada por emisor/red hasta 01/04/2027 frente a reserva hasta 31/12/2026 según comercio oficial. Sin nueva base no habilitar 2027."
+      ]
+    },
+    {
+      "merchant": "ibis — BancoEstado Pyme y Visa",
+      "bank": "BancoEstado",
+      "category": "Turismo",
+      "discount": "10% sobre tarifa semiflexible con desayuno",
+      "days": null,
+      "start": "2026-04-01",
+      "end": null,
+      "cards": "Débito Visa BancoEstado Empresa dentro de la vitrina Pyme; no CuentaRUT ni tarjetas personales",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "P3 · Oferta condicionada a registro ALL y reserva desde landing específica; no combinar promociones. El banco y Visa informan vigencia hasta 01/04/2027, pero el motor oficial de Accor fija plazo de reserva hasta 31/12/2026 y 7 días de antelación. No validar reservas de enero ni inferir fecha máxima de estadía, tarifa extra ni cobertura por hotel.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-pequena-empresa/productos/beneficios---bancoestado-pequenas-empresas.html",
+          "checked": "2026-12-15",
+          "evidence": "Bloque de marca del emisor confirma 10%, segmento, enlace y fecha hasta abril."
+        },
+        {
+          "url": "https://www.visa.cl/es_CL/promociones/ibis/178442?cardProduct=124&paymentType=10&redemptionCountry=43",
+          "checked": "2026-12-15",
+          "evidence": "Ficha enlazada de Visa para producto empresarial; no sustituye términos del motor de reserva."
+        },
+        {
+          "url": "https://all.accor.com/a/es/offers/visa-by-viveplus.html",
+          "checked": "2026-12-15",
+          "evidence": "Condiciones de la landing oficial de Accor limitan fecha de reserva a 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "Vigencia anunciada por emisor/red hasta 01/04/2027 frente a reserva hasta 31/12/2026 según comercio oficial. Sin nueva base no habilitar 2027."
+      ]
+    },
+    {
+      "merchant": "Rindegastos — BancoEstado Pyme",
+      "bank": "BancoEstado",
+      "category": "Contratación / software",
+      "discount": "20% durante 12 meses",
+      "days": null,
+      "start": "2026-02-03",
+      "end": "2027-01-31",
+      "cards": "Débito Visa BancoEstado Empresa en la vitrina Pyme; Visa Business / Verticales elegibles",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Contratación de servicio para clientes nuevos sin negocio en curso con el proveedor, no compra cotidiana. Contactar asesor desde landing oficial; no acumulable ni transferible. 12 meses es duración del descuento desde contratación; no extender el periodo para contratar.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/inicio---bancoestado-pequena-empresa/productos/beneficios---bancoestado-pequenas-empresas.html",
+          "checked": "2026-12-15",
+          "evidence": "Emisor lo incluye en convenios de tarjeta de débito Visa Empresa con inicio y cierre."
+        },
+        {
+          "url": "https://www.visa.cl/es_CL/promociones/rindegastos/177944",
+          "checked": "2026-12-15",
+          "evidence": "Visa confirma tasa, meses, segmento, contratación y elegibilidad."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Hertz — Scotiabank",
+      "bank": "Scotiabank",
+      "category": "Transporte",
+      "discount": "25% anunciado en reservas nacionales",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": "Débito/crédito Scotiabank según última ficha específica del banco",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "P3 · Comercio mantiene página de convenio sin plazo utilizable, y la última ficha bancaria específica hallada es septiembre 2026. No verificar para enero, no activar código ni asumir sucursales.",
+      "sources": [
+        {
+          "url": "https://www.scotiarewards.cl/scclubfront/categoria/mundos/descuentos?beneficio=HERTZAON26",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas encontradas solo para septiembre; listado general no aporta renovación."
+        },
+        {
+          "url": "https://www.hertz.cl/convenio-scotiabank",
+          "checked": "2026-12-15",
+          "evidence": "Comercio anuncia 25% en reserva nacional, no publica plazo claro en texto accesible."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Vicenta — Antofagasta",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "40%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Crédito WorldMember Limited Santander",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por pedido",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Directo en el local de Antofagasta; no acumulable. No se confirmó renovación en enero. Un folleto del banco contiene 2027 en nombre de archivo pero el período del documento es junio 2026; no aplicarlo.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/beneficios/promociones/vicenta",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica: martes, WorldMember Limited, 40%, máximo por pedido y cierre diciembre."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Despegar — traslados aeropuerto Itaú Mastercard Black",
+      "bank": "Itaú",
+      "category": "Transporte",
+      "discount": "50%",
+      "days": null,
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "cards": "Crédito Itaú Mastercard Black emitida en Chile",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Compra directa de traslado sujeto a disponibilidad en Santiago, Calama, Iquique, La Serena, Concepción y Puerto Montt. Máximo 8 asientos/reserva, hasta 4.300 reservas mensuales; descontado al pagar; no acumulable. Canales oficiales web, app, tiendas y atención a distancia. Fechas son vigencia de la promoción, no acreditar viajes futuros ni renovación 2027. Limitado a un descuento por dispositivo, tarjeta y usuario; solo personas naturales. No reembolsable por uso parcial o no uso.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/wp-content/uploads/2026/12/Beneficios_Mastercard_Cliente_Dic2026_900KB.pdf",
+          "checked": "2026-12-15",
+          "evidence": "Folleto bancario en bloque Mastercard Black anuncia alianza y tasa."
+        },
+        {
+          "url": "https://www.mastercard.com/cl/es/personal/experience-mastercard/priceless/traslado-despegar.html",
+          "checked": "2026-12-15",
+          "evidence": "Red detalla tasas, fechas de reserva, ámbito, cupo y canales; no alcanza a compra 2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Viña Cremaschi Furlotti — tienda online",
+      "bank": "Banco BICE",
+      "category": "Alimentos y bebidas",
+      "discount": "40%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-11-10",
+      "cards": "Débito o crédito Visa Banco BICE elegibles; no Universal, Pago, Credivida, Business ni Empresarial",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Usar prefijo solamente en el checkout del comercio; no recopilar.",
+      "restrictions": "P1 · Exploración Banco BICE, conservar separado del catálogo y no incorporar automáticamente. Descuento directo todos los días en tienda online, viña del Maule; sujeto a stock, no acumulable, no descuentan despacho. Confirmar zona de entrega en tienda; no inferir tope.",
+      "sources": [
+        {
+          "url": "https://banco.bice.cl/personas/beneficios/vina-cremaschi-furlotti",
+          "checked": "2026-12-15",
+          "evidence": "Fecha límite y mecánica con crédito/débito y pago directo; detalle y exclusiones generales oficiales."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Concha y Toro — tickets Visa Infinite BICE",
+      "bank": "Banco BICE",
+      "category": "Turismo y entretención",
+      "discount": "30% oct–may / 20% jun–sep en entradas elegibles",
+      "days": null,
+      "start": "2026-06-01",
+      "end": "2027-12-31",
+      "cards": "Visa Infinite Banco BICE",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Prefijo únicamente en campo promocional del comercio.",
+      "restrictions": "P2 · Exploración Banco BICE, conservar separado del catálogo y no incorporar automáticamente. Descuento directo en entradas para experiencias señaladas del Centro del Vino en Pirque; máximo 2 tickets por credencial, sujeto a disponibilidad. Temporada del acceso, no usar la fecha de compra por sí sola para asignar porcentaje. No extender a Signature por lo que dice índice general; no incluir Wineshop en esta fila.",
+      "sources": [
+        {
+          "url": "https://banco.bice.cl/personas/beneficios/vina-concha-y-toro-visa",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual específica establece por temporada, listas de experiencias, límite de tickets, Visa Infinite y fin 2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Concha y Toro — Wineshop Visa Infinite BICE",
+      "bank": "Banco BICE",
+      "category": "Alimentos y bebidas",
+      "discount": "20%",
+      "days": null,
+      "start": "2026-06-01",
+      "end": "2027-12-31",
+      "cards": "Visa Infinite Banco BICE",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Exploración Banco BICE, conservar separado del catálogo y no incorporar automáticamente. Compra directa presencial exclusivamente Wineshop Centro del Vino de Pirque y solo en temporada baja (octubre–mayo). Avisar y pagar con tarjeta elegible. Promoción general hasta diciembre 2027; no habilitar meses junio–septiembre. No estimar ahorro efectivo sin tope comercial, no publicado en la ficha.",
+      "sources": [
+        {
+          "url": "https://banco.bice.cl/personas/beneficios/vina-concha-y-toro-visa",
+          "checked": "2026-12-15",
+          "evidence": "Subsección Wineshop delimita canal, meses y 20%; tope a cargo del comercio."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Tinta Club del Libro — primer mes BICE",
+      "bank": "Banco BICE",
+      "category": "Contratación / suscripción",
+      "discount": "30% en el primer mes",
+      "days": null,
+      "start": null,
+      "end": "2027-01-20",
+      "cards": "Débito o crédito Visa Banco BICE elegibles; no Universal, Pago, Credivida, Business ni Empresarial",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Ingresar prefijo solo en la web del comercio.",
+      "restrictions": "P2 · Exploración Banco BICE, conservar separado del catálogo y no incorporar automáticamente. Contratación online, no descuento permanente de cada compra ni tarifa recurrente. No acumulable; no usar la fecha de 2027 más larga del índice de tarjetas. No verificar meses sucesivos.",
+      "sources": [
+        {
+          "url": "https://banco.bice.cl/personas/beneficios/tinta-club-del-libro",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica confirma fin 20/01/2027, primer mes, tasa y canal."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Hotel Lago Grey — tarifa y cupos BICE",
+      "bank": "Banco BICE",
+      "category": "Turismo",
+      "discount": "30% primeras 10 reservas; luego $285.500 por persona/noche según ficha",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": "Débito o crédito Visa Banco BICE elegibles; no Universal, Pago, Credivida, Business ni Empresarial",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": null,
+      "code_required": null,
+      "restrictions": "P2 · Exploración Banco BICE, conservar separado del catálogo y no incorporar automáticamente. Torres del Paine, reserva por correo/teléfono, referencial $386.000 por persona/noche IVA incluido. El banco publica valores hasta 30/04/2027, no un cupo actual ni una fecha distinta para pagar/estadía. No prometer el 30% sin confirmación de cupo; tarifa especial posterior sujeta a disponibilidad. Una noche en base doble superior con comidas indicadas y navegación, sin entrada al parque ni traslados; no acumulable. Canal de reserva originado por correo o teléfono; no clasificar como checkout web/presencial.",
+      "sources": [
+        {
+          "url": "https://banco.bice.cl/personas/beneficios/hotel-lago-grey",
+          "checked": "2026-12-15",
+          "evidence": "Bases del emisor separan las primeras 10 reservas y tarifa posterior, canales y exclusiones; vigencia de valores."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
     }
   ],
   "record_fields": [
