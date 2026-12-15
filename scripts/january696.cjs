@@ -70,7 +70,7 @@ function report(){
  }
  lines.push('',...require('./recovery696.cjs').calendar(offers),'',...require('./recovery696.cjs')(offers,research));
  lines.push('','## Investigación de Dot','',
- 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 a38a118. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
+ 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 9455f12. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
  '| Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |',
  '|---|---:|---:|---:|---:|---:|---:|');
  for(const bank of banks){
@@ -86,7 +86,6 @@ function report(){
   '| Comercio y fuente | Tarjeta | Decisión y condiciones |','|---|---|---|');
  const pending=new Map([
   ['Fogón Austral','Faltan los días especiales excluidos. Tampoco cubre menú de almuerzo ni happy hour.'],
-  ['Animal Cocktail Lab','Faltan las fechas especiales excluidas. La billetera digital solo corresponde a crédito. Débito requiere tarjeta física.'],
   ['Refugio El Molle — Hotel Boutique','Domingo a jueves corresponde a estadía. Requiere anticipo del 50%, tarjeta física y distinción entre tarifa base y saldo.'],
   ['E-Mobility','Separar 25% para accesorios y seguridad de 20% para las categorías de vehículos indicadas. Sin día de compra específico.'],
   ['Casa Check — inspección de vivienda','El 30% se aplica sobre el neto. La tarifa mínima de 1,6 UF más IVA requiere separar impuestos y cargos.'],
@@ -101,6 +100,7 @@ function report(){
   'Sprint 05 añade Viña Santa Cruz solo para tours y experiencias seleccionados, de martes a jueves, con reserva cuando corresponda. El tope desconocido bloquea el cálculo. Ágape Restobar exige Legend. Viceverza, Nikkei 419 y Cantina Montt exigen Mastercard Black o Visa Signature. Los cuatro restaurantes tienen tope mensual de $100.000 por titular, sin propinas ni acumulación. Cantina Montt excluye el 31/12/2026.','',
   'Refugia Chiloé permanece en investigación. Wellness Relax exige tres noches como mínimo, reserva por el portal del banco y crédito Legend o Black (Mastercard Black o Visa Signature) emitido en Chile. Full Experience ofrece 20% y Half Board 15%. No acumulable. Exclusiones del 18/12/2026 al 11/01/2027 y del 04 al 08/02/2027, inclusive. No hay días de compra confirmados. No se habilitan alertas ni cálculos.','',
   'En los cinco restaurantes del Sprint 04, Itaú requiere consumo presencial, confirmación de condiciones y saldo mensual por titular. Se excluyen propinas y acumulación. Fuente Peruana admite crédito Blue, Gold o Platinum y débito, con exclusión de Condell, Business y Rappi Card. Otto de los lunes admite crédito Legend o Black y un tope de $20.000. La promoción de los martes termina en diciembre. Los otros cuatro restaurantes incorporados tienen un tope de $100.000 por titular y mes. No se suman saldos entre comercios.','',
+  ...require('./rewards696.cjs').report(research),
   ...require('./conditions696.cjs').report(research),
   '## Banco de Chile · decisiones por variante','',
  'Las 77 evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva separadas las variantes de Temu en Tenpo. La Sociedad se mantiene en diciembre. Green Lab y ProwashGo acreditan continuidad en las transcripciones bancarias de Dot. Se conserva el inicio comercial desconocido, se usa la verificación como límite operativo inferior y se exigen días explícitos dentro de siete días. Los topes no informados permanecen desconocidos.', '',

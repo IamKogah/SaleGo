@@ -35,7 +35,23 @@ function rateFor(o,product,channel){
  const rate=matches[0].percent;
  return Number.isFinite(rate)&&rate>0&&rate<=100?rate:null;
 }
+function rewardKind(o){
+ return o.reward_kind??(o.kind59==='cashback'?'cashback':'direct');
+}
+function reviewQueue(offers,day=today()){
+ if(!valid(day))throw Error('Fecha de revisión inválida');
+ return offers.map(o=>{
+  const checked=valid(o.checked)&&o.checked<=day;
+  const end=valid(o.end)?o.end:'';
+  const freshness=checked?new Date(Date.parse(o.checked)+7*86400000).toISOString().slice(0,10):'';
+  const due=end<freshness?end:freshness;
+  const priority=due<=day||classify(o,day)==='quarantine'?1:Date.parse(due)-Date.parse(day)<=2*86400000?2:3;
+  return {bank:o.bank,id:o.id,name:o.name,end,due,priority};
+ }).sort((a,b)=>a.bank.localeCompare(b.bank,'es')||a.priority-b.priority||
+   a.due.localeCompare(b.due)||a.end.localeCompare(b.end)||a.id.localeCompare(b.id));
+}
 function block(o){
+ if(rewardKind(o)!=='direct')return 'Recompensa fuera del cálculo directo';
  if(o.conflict===true||['pending','contradictory'].includes(o.status))return 'Condiciones en revisión';
  if(o.rates||o.discount_kind==='variable_percent')return 'Confirma producto, canal y porcentaje exacto';
  if(o.windows&&Object.keys(o.windows).some(k=>k!=='purchase'))return 'Verifica las fechas y los requisitos adicionales';
@@ -50,6 +66,7 @@ function block(o){
  return '';
 }
 function classify(o,day){
+ if(o?.reward_kind!=null&&o.reward_kind!=='direct')return 'quarantine';
  if(o?.windows&&(!o.windows.purchase||o.windows.purchase.start!==o.start||o.windows.purchase.end!==o.end))return 'quarantine';
  if(!valid(day)||!o||!valid(o.start)||!valid(o.end)||o.start>o.end||o.conflict===true||o.status==='contradictory'||o.status==='pending')return 'quarantine';
  if(day>o.end)return 'expired';
@@ -62,7 +79,7 @@ function inWindow(o,day){
  const state=classify(o,day);
  return state==='active'||state==='expiring';
 }
-const api=Object.freeze({today,valid,classify,inWindow,rateFor,capLabel,eventLabels,block});
+const api=Object.freeze({reviewQueue,rewardKind,today,valid,classify,inWindow,rateFor,capLabel,eventLabels,block});
 if(typeof module==='object'&&module.exports)module.exports=api;
 else root.lifecycle696=api;
 })(globalThis);

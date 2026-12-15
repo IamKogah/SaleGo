@@ -872,6 +872,16 @@ function healthPanel68(){
 }
 document.addEventListener('click',e=>{if(!e.target.closest('[data-health68="refresh"]'))return;const panel=$('healthPanel68');if(panel){panel.outerHTML=healthPanel68();$('healthPanel68')?.querySelector('[data-health68="refresh"]')?.focus()}});
 function accountPage60(){return accountBase65()+(account60.user?account65():'')+healthPanel68()}
+function revalidationPanel696(){
+ if(!adminOK65()||!globalThis.lifecycle696?.reviewQueue)return '';
+ const groups=new Map();
+ for(const row of lifecycle696.reviewQueue(offers,today())){
+  if(!groups.has(row.bank))groups.set(row.bank,[]);
+  groups.get(row.bank).push(row);
+ }
+ return '<section class="panel"><h2>Revalidación por banco</h2><p>P1 requiere revisión hoy o está en cuarentena. P2 vence en dos días o menos. P3 corresponde al resto de la semana. Revisar no renueva campañas.</p>'+
+ [...groups].map(([bank,rows])=>`<details><summary>${E(bank)} · ${rows.length} fichas · ${rows.filter(r=>r.priority===1).length} urgentes</summary><ol>${rows.map(r=>`<li>P${r.priority} · ${E(r.name)} · revisar ${E(r.due||'ahora')} · fin ${E(r.end||'sin confirmar')}</li>`).join('')}</ol></details>`).join('')+'</section>';
+}
 function commercialPanel695(){
  if(!adminOK65())return '';
  const day=today(),ages=offers.map(o=>(date(day)-date(o.checked))/86400000);
@@ -882,7 +892,7 @@ function commercialPanel695(){
  <p>La auditoría diaria de duplicados, contradicciones y cuarentenas se guarda en commercial695.json, dentro del informe de calidad de GitHub Actions.</p></section>`;
 }
 function campaignControl696(){if(!admin64.allowed||!globalThis.lifecycle696)return '';const t=today(),groups=new Map(),states=['active','expiring','future','expired','quarantine'];for(const o of offers){if(!groups.has(o.bank))groups.set(o.bank,Object.fromEntries(states.map(k=>[k,0])));const k=disputed693(o)?'quarantine':globalThis.lifecycle696.classify(o,t);groups.get(o.bank)[k]++}return `<section class="panel admin64"><h2>Campaign Control · 6.9.6</h2><p class="muted">Diagnóstico del catálogo cargado al ${E(t)}. No confirma renovaciones ni modifica fechas.</p><div class="adminGrid64">${states.map((k,i)=>`<div><small>${['En vigencia','Vencen en 7 días','Programadas','Vencidas','En revisión'][i]}</small><h2>${[...groups.values()].reduce((n,g)=>n+g[k],0)}</h2></div>`).join('')}</div><h3>Continuidad por banco</h3>${[...groups].sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([bank,g])=>`<p><strong>${E(bank)}</strong> · Vigentes ${g.active} · Por vencer ${g.expiring} · Futuras ${g.future} · Vencidas ${g.expired} · En revisión ${g.quarantine}</p>`).join('')}</section>`}
-function adminPage64(){return commercialPanel695()+(window.metrics694?.panel()||'')+adminBase65()+campaignControl696()+adminPanel65()}
+function adminPage64(){return commercialPanel695()+revalidationPanel696()+(window.metrics694?.panel()||'')+adminBase65()+campaignControl696()+adminPanel65()}
 render();if(new URLSearchParams(location.search).get("push")==="1")go("alerts");nearLoad();accountInit60();function mergePrecision(base,extra){let ids=new Set(base.map(o=>o.id)),urls=new Set(base.map(o=>o.url.replace(/\/$/,''))),keys=new Set(base.map(o=>norm(o.bank)+'|'+norm(o.name)+'|'+norm(o.discount)));return [...base,...extra.filter(o=>{let u=o.url.replace(/\/$/,''),k=norm(o.bank)+'|'+norm(o.name)+'|'+norm(o.discount);if(!o.reviewed_precision||o.bank!=='Itaú'||o.end<today()||ids.has(o.id)||urls.has(u)||keys.has(k))return false;ids.add(o.id);urls.add(u);keys.add(k);return true})];}
 // Offline Recovery 6.8: only a complete, freshly validated catalog becomes the new snapshot.
 let catalogFlight68=null;

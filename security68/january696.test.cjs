@@ -17,7 +17,7 @@ test('January availability excludes expired campaigns across all 31 days',()=>{
  for(let i=1;i<=31;i++){
   day=ctx.compare.day='2027-01-'+String(i).padStart(2,'0');
   // Sunday through Saturday. Only Itaú has January purchase days in this snapshot.
-  const expected=[1,8,8,8,10,3,2][new Date(day).getUTCDay()];
+  const expected=[1,9,9,9,13,3,2][new Date(day).getUTCDay()];
   const visible=ctx.filtered(), compared=ctx.compareRows();
   assert.equal(visible.length,expected,day);
   assert.deepEqual(Array.from(visible,x=>x.o.id).sort(),Array.from(compared,x=>x.o.id).sort());
@@ -35,7 +35,9 @@ test('January availability excludes expired campaigns across all 31 days',()=>{
  assert.deepEqual([...seen].sort(),['Entre Ríeles','Fuente Peruana','Happy Point','Laika Mascotas','Mr. Wurster','Otto Cocina & Café — lunes','Piso 28','Sushisan','UNNO Underwear','ZULU bar','Viña Santa Cruz — tours y experiencias','Ágape Restobar','Viceverza','Nikkei 419','Cantina Montt',
   'Tololo Beef','Cantina Varas','Cocina Frau Holle','Fina Estampa','La Crepería','Rhenania',
   'Trattoria Di Torlaschi','Chocolates Nougat','Coya','Sushi & Burger Home Reñaca',
-  'Durán Bar de Carnes','Puppies and Kittens','Wanting Chile','Sir Fausto'].sort());
+  'Durán Bar de Carnes','Puppies and Kittens','Wanting Chile','Sir Fausto',
+  'Barros Negros Restaurant — Machalí','Bohmoz & Co — Concepción','Tololo Beach — La Serena',
+  'Sushi & Burger Home — Viña del Mar martes presencial','Animal Cocktail Lab'].sort());
 });
 
 test('expired favorites remain visible as history, including both Temu variants',()=>{
@@ -44,7 +46,7 @@ test('expired favorites remain visible as history, including both Temu variants'
  assert.equal(history.length,offers.length);
  assert.equal(fav.size,offers.length);
  const past=history.filter(({o})=>o.end<day);
- assert.equal(past.length,304);
+ assert.equal(past.length,306);
  assert.ok(past.every(({o,n})=>ctx.status(o,n)==='Vencido'));
  assert.deepEqual(Array.from(past,({o})=>o.variant59).filter(Boolean).sort().filter(x=>['nuevo','antiguo'].includes(x)),['antiguo','nuevo']);
 });

@@ -27,7 +27,16 @@ function conditions(research){
 }
 
 const decisions={
- 'Seguro de Viaje Larga Estadía — Vacaciones Seguras':'Solo prima única y contratación por clientes elegibles. No corresponde a fechas de viaje.',
+ ...Object.fromEntries(['Seguro Catastrófico de Salud','Seguro Oncológico','Seguro Accidentes con Urgencias Médicas','Seguro de Viaje Scotia Travel — contratación web'].map(name=>[name,'Verificar elegibilidad y contratación del seguro antes de ofrecerlo.'])),
+ 'Streat Burger':'Sin inicio confirmado. Controlar dos cupones semanales por persona.',
+ 'Piegari':'Sin inicio ni periodicidad del tope confirmados.',
+ 'Yadō by Asia':'Sin inicio ni periodicidad del tope confirmados.',
+ 'Café Wake Up':'Sin inicio ni periodicidad del tope confirmados.',
+ 'Cantina Varas':'Sin inicio confirmado. Separar CMR 40% y débito 30% de la oferta Itaú.',
+ 'De Barrio':'Sin inicio confirmado. Distinguir CMR 40% y débito 30%.',
+ 'Sodimac — Oportunidades Únicas':'Confirmar artículos, canal y tasa por producto.',
+ 'Cruz Verde — jueves Scotiabank':'Verificar afiliación, productos y cantidades elegibles.',
+ 'Seguro Vacaciones Seguras — Santander':'Solo prima única y contratación por clientes elegibles. No corresponde a fechas de viaje.',
  'Tottus — Oportunidades Únicas':'Faltan productos, tasa por artículo y disponibilidad.',
  'Copec — App Copec':'Tarifa por litro según tarjeta. Requiere boleta y control de uso semanal.',
  'Shell — App Shell':'Tarifa por litro, límite de litros y usos, fondo sujeto a disponibilidad.',

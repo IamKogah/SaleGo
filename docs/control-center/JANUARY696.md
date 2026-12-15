@@ -11,17 +11,18 @@ Activas y futuras se refieren a la ventana de compra al corte. Renovación cuent
 | Banco de Chile | 100 | 100 | 0 | 56 | 44 | 56 | 0 |
 | Banco Falabella | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | BancoEstado | 1 | 1 | 0 | 1 | 0 | 1 | 0 |
+| BancoEstado / MACHBANK | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Bci | 188 | 188 | 0 | 188 | 0 | 188 | 0 |
 | Bci / MACHBANK | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cencosud Scotiabank | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Itaú | 73 | 73 | 0 | 44 | 0 | 44 | 29 |
+| Itaú | 78 | 78 | 0 | 44 | 0 | 44 | 34 |
 | Itaú / Mastercard | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| MACHBANK | 2 | 2 | 0 | 2 | 0 | 2 | 0 |
+| MACHBANK | 3 | 3 | 0 | 3 | 0 | 3 | 0 |
 | Santander | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Scotiabank | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Tenpo | 13 | 13 | 0 | 13 | 0 | 13 | 0 |
+| Tenpo | 14 | 14 | 0 | 14 | 0 | 14 | 0 |
 
-De las 377 fichas, 304 vencen antes del 1 de enero, 44 no tienen fechas aplicables en enero y 29 sí las tienen. Las 44 sin fechas son las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.
+De las 384 fichas, 306 vencen antes del 1 de enero, 44 no tienen fechas aplicables en enero y 34 sí las tienen. Las 44 sin fechas son las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.
 
 ### Fechas habilitadas por el catálogo actual
 
@@ -56,6 +57,11 @@ Proyección sujeta a revisión de fuentes y a las condiciones de cada ficha. No 
 - Itaú · [Sir Fausto](https://itaubeneficios.cl/de-compras/sir-fausto/) · 6, 13, 20, 27 · fin 2027-02-28
 - Itaú · [Puppies and Kittens](https://itaubeneficios.cl/de-compras/puppies-and-kittens/) · 2, 9, 16, 23, 30 · fin 2027-02-28
 - Itaú · [Wanting Chile](https://itaubeneficios.cl/hogar/wanting-chile/) · 6, 7, 13, 14, 20, 21, 27, 28 · fin 2027-02-28
+- Itaú · [Barros Negros Restaurant — Machalí](https://itaubeneficios.cl/jueves-gourmet/barros-negros-restaurant/) · 7, 14, 21, 28 · fin 2027-02-28
+- Itaú · [Bohmoz & Co — Concepción](https://itaubeneficios.cl/restaurantes/bohmoz-co/) · 7, 14, 21, 28 · fin 2027-01-31
+- Itaú · [Tololo Beach — La Serena](https://itaubeneficios.cl/lunes-gourmet/tololo-beach/) · 4, 11, 18, 25 · fin 2027-04-01
+- Itaú · [Sushi & Burger Home — Viña del Mar martes presencial](https://itaubeneficios.cl/martes-gourmet/sushi-burger-home-vina-del-mar/) · 5, 12, 19, 26 · fin 2027-02-28
+- Itaú · [Animal Cocktail Lab](https://itaubeneficios.cl/restaurantes/animal-cocktail-lab/) · 6, 7, 13, 14, 20, 21, 27, 28 · fin 2027-02-28
 
 ### Simulación de enero día por día
 
@@ -66,31 +72,31 @@ Todas las promociones aplicables son de Itaú. Se cuentan fichas por fecha antes
 | 2027-01-01 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
 | 2027-01-02 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-03 | 1 | UNNO Underwear |
-| 2027-01-04 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
-| 2027-01-05 | 8 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería |
-| 2027-01-06 | 8 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile |
-| 2027-01-07 | 10 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile |
+| 2027-01-04 | 9 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat, Tololo Beach — La Serena |
+| 2027-01-05 | 9 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería, Sushi & Burger Home — Viña del Mar martes presencial |
+| 2027-01-06 | 9 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile, Animal Cocktail Lab |
+| 2027-01-07 | 13 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile, Barros Negros Restaurant — Machalí, Bohmoz & Co — Concepción, Animal Cocktail Lab |
 | 2027-01-08 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
 | 2027-01-09 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-10 | 1 | UNNO Underwear |
-| 2027-01-11 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
-| 2027-01-12 | 8 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería |
-| 2027-01-13 | 8 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile |
-| 2027-01-14 | 10 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile |
+| 2027-01-11 | 9 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat, Tololo Beach — La Serena |
+| 2027-01-12 | 9 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería, Sushi & Burger Home — Viña del Mar martes presencial |
+| 2027-01-13 | 9 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile, Animal Cocktail Lab |
+| 2027-01-14 | 13 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile, Barros Negros Restaurant — Machalí, Bohmoz & Co — Concepción, Animal Cocktail Lab |
 | 2027-01-15 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
 | 2027-01-16 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-17 | 1 | UNNO Underwear |
-| 2027-01-18 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
-| 2027-01-19 | 8 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería |
-| 2027-01-20 | 8 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile |
-| 2027-01-21 | 10 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile |
+| 2027-01-18 | 9 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat, Tololo Beach — La Serena |
+| 2027-01-19 | 9 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería, Sushi & Burger Home — Viña del Mar martes presencial |
+| 2027-01-20 | 9 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile, Animal Cocktail Lab |
+| 2027-01-21 | 13 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile, Barros Negros Restaurant — Machalí, Bohmoz & Co — Concepción, Animal Cocktail Lab |
 | 2027-01-22 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
 | 2027-01-23 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-24 | 1 | UNNO Underwear |
-| 2027-01-25 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
-| 2027-01-26 | 8 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería |
-| 2027-01-27 | 8 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile |
-| 2027-01-28 | 10 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile |
+| 2027-01-25 | 9 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat, Tololo Beach — La Serena |
+| 2027-01-26 | 9 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería, Sushi & Burger Home — Viña del Mar martes presencial |
+| 2027-01-27 | 9 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile, Animal Cocktail Lab |
+| 2027-01-28 | 13 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile, Barros Negros Restaurant — Machalí, Bohmoz & Co — Concepción, Animal Cocktail Lab |
 | 2027-01-29 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
 | 2027-01-30 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-31 | 1 | UNNO Underwear |
@@ -160,22 +166,23 @@ Las 25 fichas con días teóricos se ordenan por la primera fecha de revisión p
 
 ## Investigación de Dot
 
-Fuente [RESEARCH.json](RESEARCH.json), PR #44 a38a118. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
+Fuente [RESEARCH.json](RESEARCH.json), PR #44 9455f12. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
 
 | Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |
 |---|---:|---:|---:|---:|---:|---:|
 | Banco de Chile | 77 | 0 | 0 | 54 | 4 | 2 |
-| Banco Falabella | 8 | 0 | 0 | 1 | 3 | 0 |
-| BancoEstado | 3 | 0 | 0 | 0 | 1 | 0 |
+| Banco Falabella | 15 | 0 | 0 | 2 | 7 | 0 |
+| BancoEstado | 4 | 0 | 0 | 0 | 1 | 0 |
+| BancoEstado / MACHBANK | 1 | 0 | 0 | 0 | 1 | 0 |
 | Bci | 2 | 0 | 0 | 0 | 0 | 0 |
 | Bci / MACHBANK | 1 | 0 | 0 | 0 | 1 | 0 |
 | Cencosud Scotiabank | 3 | 0 | 0 | 0 | 1 | 0 |
-| Itaú | 32 | 32 | 0 | 0 | 0 | 0 |
+| Itaú | 39 | 38 | 0 | 1 | 0 | 0 |
 | Itaú / Mastercard | 1 | 0 | 0 | 0 | 1 | 0 |
-| MACHBANK | 3 | 0 | 0 | 0 | 0 | 0 |
-| Santander | 11 | 1 | 0 | 0 | 8 | 0 |
-| Scotiabank | 6 | 2 | 1 | 0 | 0 | 0 |
-| Tenpo | 2 | 0 | 0 | 0 | 0 | 0 |
+| MACHBANK | 5 | 0 | 0 | 0 | 0 | 0 |
+| Santander | 19 | 4 | 0 | 0 | 9 | 0 |
+| Scotiabank | 14 | 2 | 1 | 0 | 6 | 0 |
+| Tenpo | 4 | 0 | 0 | 0 | 1 | 0 |
 
 ### Vigencias documentadas que cruzan enero
 
@@ -188,7 +195,7 @@ Fuente [RESEARCH.json](RESEARCH.json), PR #44 a38a118. Cada variante cuenta una 
 - Itaú · Otto Cocina & Café — lunes · 2026-12-01 a 2027-01-31 · activa · en catálogo
 - Scotiabank · Combustible — tarjeta asociada a plan nuevo · 2026-12-01 a 2027-01-15 · activa · solo investigación
 - Scotiabank · Primera compra en supermercados — tarjeta nueva · 2026-12-01 a 2027-01-15 · activa · solo investigación
-- Santander · Seguro de Viaje Larga Estadía — Vacaciones Seguras · 2026-11-30 a 2027-01-03 · activa · solo investigación
+- Santander · Seguro Vacaciones Seguras — Santander · 2026-11-30 a 2027-01-03 · activa · solo investigación
 - Itaú · Viña Santa Cruz — tours y experiencias · 2026-07-01 a 2027-05-23 · activa · en catálogo
 - Itaú · Refugia Chiloé — Wellness Relax · 2026-10-28 a 2027-05-02 · activa · solo investigación
 - Itaú · Ágape Restobar · 2026-12-01 a 2027-02-28 · activa · en catálogo
@@ -207,7 +214,7 @@ Fuente [RESEARCH.json](RESEARCH.json), PR #44 a38a118. Cada variante cuenta una 
 - Itaú · Coya · 2026-12-01 a 2027-02-28 · activa · en catálogo
 - Itaú · Sushi & Burger Home Reñaca · 2026-12-01 a 2027-02-28 · activa · en catálogo
 - Itaú · Durán Bar de Carnes · 2026-12-01 a 2027-01-31 · activa · en catálogo
-- Itaú · Animal Cocktail Lab · 2026-12-01 a 2027-02-28 · activa · solo investigación
+- Itaú · Animal Cocktail Lab · 2026-12-01 a 2027-02-28 · activa · en catálogo
 - Itaú · Refugio El Molle — Hotel Boutique · 2026-06-01 a 2027-01-15 · activa · solo investigación
 - Itaú · E-Mobility · 2026-10-01 a 2027-09-30 · activa · solo investigación
 - Itaú · Casa Check — inspección de vivienda · 2026-10-01 a 2027-09-30 · activa · solo investigación
@@ -215,6 +222,15 @@ Fuente [RESEARCH.json](RESEARCH.json), PR #44 a38a118. Cada variante cuenta una 
 - Itaú · Puppies and Kittens · 2026-10-01 a 2027-02-28 · activa · en catálogo
 - Itaú · SkinFit — Experiencia Signature · 2026-11-01 a 2027-03-31 · activa · solo investigación
 - Itaú · Wanting Chile · 2026-12-01 a 2027-02-28 · activa · en catálogo
+- Itaú · Barros Negros Restaurant — Machalí · 2026-12-01 a 2027-02-28 · activa · en catálogo
+- Itaú · Bohmoz & Co — Concepción · 2026-12-01 a 2027-01-31 · activa · en catálogo
+- Itaú · Tololo Beach — La Serena · 2026-12-01 a 2027-04-01 · activa · en catálogo
+- Itaú · Sushi & Burger Home — Viña del Mar martes presencial · 2026-12-01 a 2027-02-28 · activa · en catálogo
+- Itaú · La Jauría — adiestramiento presencial Santiago · 2026-10-30 a 2027-06-30 · activa · solo investigación
+- Itaú · Clínica Costa Verde — estética corporal · 2026-10-01 a 2027-01-31 · activa · solo investigación
+- Santander · Seguro Catastrófico de Salud · 2026-11-30 a 2027-01-03 · activa · solo investigación
+- Santander · Seguro Oncológico · 2026-11-30 a 2027-01-03 · activa · solo investigación
+- Santander · Seguro Accidentes con Urgencias Médicas · 2026-11-30 a 2027-01-03 · activa · solo investigación
 
 ### Itaú · Sprint 06
 
@@ -234,7 +250,6 @@ Se revisaron 15 propuestas normales y cinco especiales. Se incorporaron 13 norma
 | [Coya](https://itaubeneficios.cl/jueves-gourmet/coya/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Arica. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
 | [Sushi & Burger Home Reñaca](https://itaubeneficios.cl/miercoles-gourmet/sushi-burger-home-renaca/) | Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · No incluye el delivery del martes. No sumes topes por tarjeta. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
 | [Durán Bar de Carnes](https://itaubeneficios.cl/miercoles-gourmet/duran-bar-de-carnes-3/) | Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · San Pedro de la Paz. No sumes topes por tarjeta. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
-| [Animal Cocktail Lab](https://itaubeneficios.cl/restaurantes/animal-cocktail-lab/) | Crédito o débito Itaú emitidos en Chile, titular persona natural sin giro comercial. | En revisión. Faltan las fechas especiales excluidas. La billetera digital solo corresponde a crédito. Débito requiere tarjeta física. |
 | [Refugio El Molle — Hotel Boutique](https://itaubeneficios.cl/viajes/refugio-el-molle/) | Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial. | En revisión. Domingo a jueves corresponde a estadía. Requiere anticipo del 50%, tarjeta física y distinción entre tarifa base y saldo. |
 | [E-Mobility](https://itaubeneficios.cl/de-compras/e-mobility/) | Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial. | En revisión. Separar 25% para accesorios y seguridad de 20% para las categorías de vehículos indicadas. Sin día de compra específico. |
 | [Casa Check — inspección de vivienda](https://itaubeneficios.cl/hogar/casa-check/) | Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial. | En revisión. El 30% se aplica sobre el neto. La tarifa mínima de 1,6 UF más IVA requiere separar impuestos y cargos. |
@@ -251,6 +266,29 @@ Refugia Chiloé permanece en investigación. Wellness Relax exige tres noches co
 
 En los cinco restaurantes del Sprint 04, Itaú requiere consumo presencial, confirmación de condiciones y saldo mensual por titular. Se excluyen propinas y acumulación. Fuente Peruana admite crédito Blue, Gold o Platinum y débito, con exclusión de Condell, Business y Rappi Card. Otto de los lunes admite crédito Legend o Black y un tope de $20.000. La promoción de los martes termina en diciembre. Los otros cuatro restaurantes incorporados tienen un tope de $100.000 por titular y mes. No se suman saldos entre comercios.
 
+## Sprint 07 · Compras y recompensas
+
+Itaú suma Barros Negros, Bohmoz & Co, Tololo Beach, Sushi & Burger Home Viña y Animal Cocktail Lab. En Animal se admite billetera solo con crédito y tarjeta física con crédito o débito. Se mantienen las exclusiones especiales. Copec con MACHBANK exige crédito virtual en la app y se mide por litro. Papa Johns con Tenpo exige cupón y mínimo de $15.000, sin tope confirmado. Estas dos últimas compras quedan fuera del cálculo automático y terminan en diciembre.
+
+Sin días de compra confirmados quedan Navidad Iluminada (evento), La Jauría (servicio de adiestramiento), Clínica Costa Verde (reserva sin detalle de tratamientos) y WeTransport. Despegar tiene condiciones contradictorias. Examedi, Vira Vira y Salcobrand requieren aclarar acceso, estadía o cobertura. Ver las [fuentes por ficha](RESEARCH.json).
+
+La obtención del código y el período de canje siguen sin confirmar. El fin de uso se refiere al cupón ya obtenido. No se estima un valor en pesos ni se generan alertas de compra.
+
+| Fuente | Requisito y recompensa | Último uso |
+|---|---|---|
+| [Shell — cupón Fpuntos $50/litro](https://experiencias.fpuntos.cl/experiences/50-dcto-por-litro-de-combustible-en-la-app-shell) | $50 por litro con 1.300 Fpuntos | 2027-04-30 |
+| [Shell — cupón Fpuntos $100/litro](https://experiencias.fpuntos.cl/experiences/100-dcto-por-litro-de-combustible-en-la-app-shell--102) | $100 por litro con 2.000 Fpuntos | 2027-03-28 |
+| [Turbus — cupón Fpuntos $9.000](https://experiencias.fpuntos.cl/experiences/cupon-de-9-000-de-dcto-por-compras-sobre-20-000-en-pasajes-turbus-cl?category_path=Viajes) | $9.000 con 6.600 Fpuntos para compra superior a $20.000 | 2027-06-30 |
+| [Gift Card multiformato Grupo Falabella — Fpuntos](https://experiencias.fpuntos.cl/experiences/gift-card-de-180-000-multiformato?category=Gift+Card&category_path=Gift+Card) | Gift card $180.000 por 180.000 Fpuntos (no es descuento directo) | 2027-08-31 |
+| [Cineplanet — entrada + combo ScotiaPesos](https://appservtrx.scotiabank.cl/scclubfront/categoria/miscanjes/entradascine/productos/cineplanet/?gc=12455) | 8.500 ScotiaPesos por 1 entrada tradicional 2D, pop mediano y bebida mediana | 2027-04-04 |
+| [Happyland — 60 minutos ScotiaPesos](https://appservtrx.scotiabank.cl/scclubfront/categoria/miscanjes/entretencion/detalle/12425) | 15.000 ScotiaPesos por 60 minutos | 2027-02-28 |
+| [Bioparque Buin Zoo — ScotiaPesos](https://appservtrx.scotiabank.cl/scclubfront/categoria/miscanjes/entretencion/detalle/12485) | 10.000 ScotiaPesos por entrada general | 2027-10-17 |
+| [Mampato — entrada adulto ScotiaPesos](https://appservtrx.scotiabank.cl/scclubfront/categoria/miscanjes/entretencion/detalle/12443) | 8.000 ScotiaPesos por entrada adulto de 18 a 69 años | 2027-05-30 |
+
+[Red Movilidad — Dale QR (tarifa mensual)](https://www.red.cl/daleqr/Dale-QR.html) es un programa mensual. Umbral de $42.000 por persona y aplicación, sin sumar meses ni aplicaciones. Se debe validar cada viaje por QR. Sin fin confirmado, se excluye del calendario.
+
+[Spotify y Uber One — cashback Premium MACHBANK](https://bases.somosmach.com/hc/es/articles/49330038106765-Beneficios-y-condiciones-de-mi-plan-MACH-Premium) requiere Premium y suscripciones mensuales. El abono posterior depende de la contabilización. Sin alta ni activación del plan.
+
 ## Smart Conditions · revisión multibanco
 
 Estas fichas siguen fuera del catálogo, el comparador y las alertas. La fecha de abono, estadía, inscripción o canje no amplía la compra. Las campañas que terminan en diciembre se mantienen sin renovación.
@@ -258,10 +296,14 @@ Estas fichas siguen fuera del catálogo, el comparador y las alertas. La fecha d
 | Banco y fuente | Fin documentado | Condiciones por comprobar |
 |---|---|---|
 | Banco Falabella · [Tottus — Oportunidades Únicas](https://www.bancofalabella.cl/descuentos/detalle/descuentos-exclusivos-tottus) | 2027-12-31 | Faltan productos, tasa por artículo y disponibilidad. |
+| Banco Falabella · [Sodimac — Oportunidades Únicas](https://www.bancofalabella.cl/descuentos/detalle/descuentos-exclusivos-sodimac) | 2027-09-30 | Confirmar artículos, canal y tasa por producto. |
 | Scotiabank · [Jumbo](https://appservtrx.scotiabank.cl/scclubfront/categoria/mundos/inscripcionjumbodiciembre) | 2027-01-31 | Compra · 2027-01-01 a 2027-01-31 · Inscripción · 2026-12-14 a 2026-12-20 · Abono · hasta 30 días hábiles · Fondo de $15.000.000 y tres topes mensuales distintos según tarjeta. Confirmar inscripción y producto. |
 | Scotiabank · [Combustible — tarjeta asociada a plan nuevo](https://www.scotiabankchile.cl/planes-cuenta-corriente) | 2027-01-15 | Compra · 2026-12-01 a 2027-01-15 · Contratación · 2026-12-01 a 2026-12-31 · Abono · posterior, sin día confirmado · Requiere plan nuevo y combustible elegible. |
 | Scotiabank · [Primera compra en supermercados — tarjeta nueva](https://www.scotiabankchile.cl/tarjetas-de-credito/beneficios-con-tu-nueva-tarjeta-de-credito) | 2027-01-15 | Compra · 2026-12-01 a 2027-01-15 · Emisión · 2026-12-01 a 2026-12-31 · Abono · sin día confirmado · Solo primera compra elegible en supermercado. |
-| Santander · [Seguro de Viaje Larga Estadía — Vacaciones Seguras](https://banco.santander.cl/personas/seguros/seguro-vacaciones-seguras) | 2027-01-03 | Solo prima única y contratación por clientes elegibles. No corresponde a fechas de viaje. |
+| Santander · [Seguro Vacaciones Seguras — Santander](https://banco.santander.cl/personas/seguros/seguro-vacaciones-seguras) | 2027-01-03 | Solo prima única y contratación por clientes elegibles. No corresponde a fechas de viaje. |
+| Santander · [Seguro Catastrófico de Salud](https://banco.santander.cl/personas/seguros/seguro-catastrofico) | 2027-01-03 | Verificar elegibilidad y contratación del seguro antes de ofrecerlo. |
+| Santander · [Seguro Oncológico](https://banco.santander.cl/personas/seguros/seguro-oncologico) | 2027-01-03 | Verificar elegibilidad y contratación del seguro antes de ofrecerlo. |
+| Santander · [Seguro Accidentes con Urgencias Médicas](https://banco.santander.cl/personas/seguros/seguro-accidentes-urgencias-medicas) | 2027-01-03 | Verificar elegibilidad y contratación del seguro antes de ofrecerlo. |
 | Banco Falabella · [Shell — miércoles CMR](https://www.bancofalabella.cl/descuentos/detalle/shell) | 2026-12-31 | Exige CMR en la app, litros por carga y cupones mensuales por tarjeta. |
 | Scotiabank · [Copec — App Copec](https://www.scotiabankchile.cl/singular-by-scotiabank/beneficios/copec) | 2026-12-31 | Tarifa por litro según tarjeta. Requiere boleta y control de uso semanal. |
 | Scotiabank · [Shell — App Shell](https://www.scotiabankchile.cl/singular-by-scotiabank/beneficios/shell) | 2026-12-31 | Tarifa por litro, límite de litros y usos, fondo sujeto a disponibilidad. |
@@ -271,6 +313,14 @@ Estas fichas siguen fuera del catálogo, el comparador y las alertas. La fecha d
 | Santander · [Cotelé Parrilladas](https://banco.santander.cl/beneficios/promociones/cotele-parrilladas) | 2026-12-31 | Periodicidad del tope desconocida. |
 | Scotiabank · [PedidosYa — diciembre Scotia](https://www.scotiabankchile.cl/ruta-internacional) | 2026-12-31 | Requiere cupón, verificación de tarjeta, fondo y usos por titular y mes. |
 | Banco Falabella · [Papa Johns — martes Falabella](https://www.bancofalabella.cl/descuentos/detalle/papa-johns) | 2026-12-31 | Solo web. Sin inicio documentado ni renovación. |
+| Santander · [Streat Burger](https://banco.santander.cl/beneficios?slug=streat-burger-2) | 2026-12-31 | Sin inicio confirmado. Controlar dos cupones semanales por persona. |
+| Santander · [Piegari](https://banco.santander.cl/beneficios/promociones/piegari-2) | 2026-12-31 | Sin inicio ni periodicidad del tope confirmados. |
+| Santander · [Yadō by Asia](https://banco.santander.cl/beneficios/promociones/yado-by-asia) | 2026-12-31 | Sin inicio ni periodicidad del tope confirmados. |
+| Santander · [Café Wake Up](https://banco.santander.cl/beneficios/promociones/cafe-wake-up) | 2026-12-31 | Sin inicio ni periodicidad del tope confirmados. |
+| Banco Falabella · [Cantina Varas](https://www.bancofalabella.cl/descuentos/detalle/cantina-varas) | 2026-12-31 | Sin inicio confirmado. Separar CMR 40% y débito 30% de la oferta Itaú. |
+| Banco Falabella · [De Barrio](https://www.bancofalabella.cl/descuentos/detalle/de-barrio) | 2026-12-31 | Sin inicio confirmado. Distinguir CMR 40% y débito 30%. |
+| Scotiabank · [Cruz Verde — jueves Scotiabank](https://www.scotiabankchile.cl/refiere-y-gana) | 2026-12-31 | Verificar afiliación, productos y cantidades elegibles. |
+| Scotiabank · [Seguro de Viaje Scotia Travel — contratación web](https://www.scotiabankchile.cl/seguros/seguro-de-viaje-scotia-travel) | 2026-12-31 | Verificar elegibilidad y contratación del seguro antes de ofrecerlo. |
 
 ### Condiciones especiales que siguen en revisión
 
