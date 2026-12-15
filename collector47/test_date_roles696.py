@@ -24,5 +24,11 @@ class DateRolesTests(unittest.TestCase):
         self.assertTrue(all(r['role_hint'] is None for r in rows))
         self.assertTrue(all(r['status']=='review_required' for r in rows))
 
+    def test_itau_numeric_and_exclusions(self):
+        rows = extract_roles('Vigencia 28-10-2026 a 02-05-2027; Fechas excluidas: 18 de diciembre al 11 de enero')
+        self.assertEqual([r['literal'] for r in rows], ['28-10-2026','02-05-2027','18 de diciembre','11 de enero'])
+        self.assertEqual([r['role_hint'] for r in rows], [None,None,'exclusion','exclusion'])
+        self.assertTrue(all(r['status']=='review_required' for r in rows))
+
 if __name__ == '__main__':
     unittest.main()
