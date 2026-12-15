@@ -3,7 +3,1044 @@
   "purpose": "Staging de evidencias; no es catálogo de producción",
   "updated": "2026-12-15",
   "owner": "Dot",
-  "records": [],
+  "records": [
+    {
+      "merchant": "Nike",
+      "bank": "Banco de Chile",
+      "category": "Regalos / Vestuario",
+      "discount": "30% adicional",
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "start": null,
+      "end": "2026-12-24",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 60000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "No se anuncia cupón; se aplica al pagar con tarjeta elegible.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo en productos seleccionados en nike.cl/bancodechile; excluye despacho, no acumulable. La ficha no identifica periodicidad del tope. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/nike",
+          "checked": "2026-12-15",
+          "evidence": "Fuente oficial: 30% adicional; término 2026-12-24. Nike confirma porcentaje y selección; el banco fija días, vigencia, tope y tarjetas."
+        },
+        {
+          "url": "https://www.nike.cl/bancodechile",
+          "checked": "2026-12-15",
+          "evidence": "Nike confirma porcentaje y selección; el banco fija días, vigencia, tope y tarjetas."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Fabrics",
+      "bank": "Banco de Chile",
+      "category": "Hogar",
+      "discount": "40%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2027-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar; no se anuncia código.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo ropa de cama y baño. Solicita la rebaja al pagar en tienda con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fabrics",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 40%; término 2027-12-31. Solo ropa de cama y baño. Solicita la rebaja al pagar en tienda con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Fabrics",
+      "bank": "Banco de Chile",
+      "category": "Hogar",
+      "discount": "20% adicional",
+      "days": [
+        6
+      ],
+      "start": null,
+      "end": "2027-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Prefijo indicado por el banco, sin guardar dígitos.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo ropa de cama y baño en fabrics.cl. Usa como cupón los primeros seis dígitos de tu tarjeta en el pago; SaleGo no recopila esos dígitos. No cubre despacho ni se acumula con otros cupones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fabrics",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20% adicional; término 2027-12-31. Solo ropa de cama y baño en fabrics.cl. Usa como cupón los primeros seis dígitos de tu tarjeta en el pago; SaleGo no recopila esos dígitos. No cubre despacho ni se acumula con otros cupones. Tope y compra mínima no informados."
+        },
+        {
+          "url": "https://fabrics.cl/collections/banco-de-chile",
+          "checked": "2026-12-15",
+          "evidence": "La tienda corrobora 20% adicional online en su selección de cama y baño; el banco aporta día, medio de pago y vigencia."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Sabores del Ají Seco",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1,
+        2,
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Teatinos 446, Santiago Centro. Solicita al pagar. Excluye menús y happy hour. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sabores-del-aji-seco",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2026-12-31. Teatinos 446, Santiago Centro. Solicita al pagar. Excluye menús y happy hour. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Restaurante Misti",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1,
+        2
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Iquique. Solicita el descuento al pagar con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-misti",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2026-12-31. Iquique. Solicita el descuento al pagar con tarjeta elegible. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "DO Sushi",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1,
+        2,
+        5
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": "Cupón público DOSUSHIBCH en dosushi.cl.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Sucursal indicada en Av. Suecia 155, Providencia. Para compras en dosushi.cl, la ficha indica el cupón público DOSUSHIBCH. No acumulable con menú, ofertas ni promociones. Tope y mínimo no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/do-sushi",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2026-12-31. Sucursal indicada en Av. Suecia 155, Providencia. Para compras en dosushi.cl, la ficha indica el cupón público DOSUSHIBCH. No acumulable con menú, ofertas ni promociones. Tope y mínimo no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Autentiko French Takos",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1,
+        2,
+        3
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. No aplica en happy hour, promoción del día, feriados ni fechas especiales. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/autentiko-french-takos",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2026-12-31. No aplica en happy hour, promoción del día, feriados ni fechas especiales. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Sushi Thai",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el descuento general en el restaurante. No incluye el abono adicional de Plan Océano. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushi-thai",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2026-12-31. Solo el descuento general en el restaurante. No incluye el abono adicional de Plan Océano. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Trattoria Santtino",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        2,
+        4
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el 20% general, sin abonos de planes. Excluye menú y otras ofertas. Paseo de los Valles, Ciudad de los Valles. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/trattoria-santtino",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2026-12-31. Solo el 20% general, sin abonos de planes. Excluye menú y otras ofertas. Paseo de los Valles, Ciudad de los Valles. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Hacienda El Llano",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        2,
+        3
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solicita al pagar. Excluye menú y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hacienda-el-llano",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2026-12-31. Solicita al pagar. Excluye menú y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Candela Bistro",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el descuento general. Excluye el abono de Plan Océano, menús y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/candela-bistro",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2026-12-31. Solo el descuento general. Excluye el abono de Plan Océano, menús y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Club de San Miguel",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        1,
+        2,
+        3
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solicita al pagar. Excluye menú y happy hour. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/club-de-san-miguel",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2026-12-31. Solicita al pagar. Excluye menú y happy hour. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Terrazza",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo el descuento general. Excluye el abono de Plan Océano, menús y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/terrazza",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2026-12-31. Solo el descuento general. Excluye el abono de Plan Océano, menús y otras ofertas. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Loston Burger",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2027-01-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Sucursales indicadas por el banco en Osorno. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/loston-burger",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2027-01-31. Sucursales indicadas por el banco en Osorno. Solicita al pagar. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Taringuita Mall Sport",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "No anunciado; solicita al pagar.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo en Mall Sport. Solicita el descuento al pagar. No acumulable con otras promociones. Tope y compra mínima no informados. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/taringuita-mall-sport",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20%; término 2027-03-31. Solo en Mall Sport. Solicita el descuento al pagar. No acumulable con otras promociones. Tope y compra mínima no informados."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Don Sushito – Justo",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": "Aplicado al pedido; periodicidad del cupón mensual separada",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o donsushito.cl/pedir. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-sushito-justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 30%; término 2027-06-30. Solo App Justo o donsushito.cl/pedir. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Tataki – Justo",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": "Aplicado al pedido; periodicidad del cupón mensual separada",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o tataki.cl. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tataki-justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 30%; término 2027-06-30. Solo App Justo o tataki.cl. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Puma",
+      "bank": "Banco de Chile",
+      "category": "Vestuario",
+      "discount": "15% en rebajados / 30% en precio regular",
+      "days": [
+        1,
+        2,
+        3
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Descargado del banco, sin recopilarlo.",
+      "restrictions": "Registro de investigación; no es alta ni renovación. La ficha anuncia cupón descargado y excluye envío y Cyber. El enlace de Puma redirige a una colección sin condiciones de la alianza visibles. Confirmar ruta de canje.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/puma",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 15% en rebajados / 30% en precio regular; término 2026-12-31. La ficha anuncia cupón descargado y excluye envío y Cyber. El enlace de Puma redirige a una colección sin condiciones de la alianza visibles. Confirmar ruta de canje."
+        },
+        {
+          "url": "https://cl.puma.com/alianzas.html",
+          "checked": "2026-12-15",
+          "evidence": "Fuente complementaria; no sustituye las condiciones del banco."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": [
+        "Enlace de canje remite a colección sin términos específicos visibles; no se confirmó la mecánica de canje."
+      ]
+    },
+    {
+      "merchant": "Green Lab",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Registro de investigación; no es alta ni renovación. La copia de la ficha individual indica 30-11-2026; la campaña todavía muestra la oferta. No prorrogar sin bases actualizadas.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/greenlab",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial individual: el texto consultado declara vencimiento el 30-11-2026."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+          "checked": "2026-12-15",
+          "evidence": "Campaña oficial muestra 20% de jueves a domingo, sin resolver el vencimiento de la ficha."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "Ficha individual con término 2026-11-30 frente a presencia en listado de campaña posterior. Vencimiento vigente sin confirmar."
+      ]
+    },
+    {
+      "merchant": "Casa Vitalis",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "30%",
+      "days": [
+        2,
+        3,
+        5
+      ],
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": null,
+      "code_required": null,
+      "restrictions": "Registro de investigación; no es alta ni renovación. El listado muestra porcentaje y días, no bastan para confirmar fechas, tarjetas y condiciones.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/sabores?maincat=beneficios%2Fsabores&subcat=beneficios%2Fsabores%2Frestaurantes-y-bares",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 30%; término no confirmado. El listado muestra porcentaje y días, no bastan para confirmar fechas, tarjetas y condiciones."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Club Deportivo Alto Los Pinos",
+      "bank": "Banco de Chile",
+      "category": "Deportes",
+      "discount": "25% horario bajo / 20% horario alto en canchas",
+      "days": null,
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Registro de investigación; no es alta ni renovación. Falta confirmar los días aplicables. Canchas de pádel y futbolito en un pago.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/club-deportivo-alto-los-pinos",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 25% horario bajo / 20% horario alto en canchas; término 2027-06-30. Falta confirmar los días aplicables. Canchas de pádel y futbolito en un pago."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "ProwashGo",
+      "bank": "Banco de Chile",
+      "category": "Automotriz",
+      "discount": null,
+      "days": null,
+      "start": null,
+      "end": "2027-02-28",
+      "cards": "Crédito y débito emitidos por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Registro de investigación; no es alta ni renovación. El banco confirma vigencia y pago en App Prowash con crédito o débito. No se comprobó porcentaje ni días en fuentes oficiales.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/prowashgo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: importe no confirmado; término 2027-02-28. El banco confirma vigencia y pago en App Prowash con crédito o débito. No se comprobó porcentaje ni días en fuentes oficiales."
+        },
+        {
+          "url": "https://prowashgo.com/es/cl-landing-app-prowashgo/",
+          "checked": "2026-12-15",
+          "evidence": "Fuente complementaria; no sustituye las condiciones del banco."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "QB Restaurant Bar",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía",
+      "discount": "20% lun–vie / 30% sáb–dom",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Banco de Chile, Edwards o CrediChile",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Mantener fuera del lote: el esquema de porcentaje variable no separa el porcentaje por día para el cálculo. Condiciones: no acumulable; excluye propinas, cigarrillos, menús, happy hour, despacho y eventos. No usar un porcentaje único para todos los días en el estimador.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/qb-restaurant-bar",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 20% lun–vie / 30% sáb–dom; término 2026-12-31. Mantener fuera del lote: el esquema de porcentaje variable no separa el porcentaje por día para el cálculo. Condiciones: no acumulable; excluye propinas, cigarrillos, menús, happy hour, despacho y eventos."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Visa Days Navidad",
+      "bank": "Banco de Chile",
+      "category": "Compras",
+      "discount": "Hasta 40%",
+      "days": [
+        5,
+        6
+      ],
+      "start": "2026-12-04",
+      "end": "2026-12-05",
+      "cards": "Visa crédito o débito Banco de Chile",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Registro de investigación; no es alta ni renovación. Campaña 4–5 de diciembre en tiendas y malls adheridos con Visa elegible.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/visa-days-navidad",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: Hasta 40%; término 2026-12-05. Campaña 4–5 de diciembre en tiendas y malls adheridos con Visa elegible."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "expired",
+      "conflicts": []
+    },
+    {
+      "merchant": "Visa Doce-doce",
+      "bank": "Banco de Chile",
+      "category": "Recompensas",
+      "discount": "12 Dólares-Premio por cliente",
+      "days": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-12-10",
+      "end": "2026-12-13",
+      "cards": "Titular de crédito Banco de Chile",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": 10000,
+      "channels": null,
+      "code_required": null,
+      "restrictions": "Registro de investigación; no es alta ni renovación. Campaña 10–13 de diciembre; al menos 12 compras nacionales válidas de $10.000 cada una con crédito Banco de Chile. No es descuento directo.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/doce-doce-dolares-premio",
+          "checked": "2026-12-15",
+          "evidence": "Ficha oficial: 12 Dólares-Premio por cliente; término 2026-12-13. Campaña 10–13 de diciembre; al menos 12 compras nacionales válidas de $10.000 cada una con crédito Banco de Chile. No es descuento directo."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "expired",
+      "conflicts": []
+    },
+    {
+      "merchant": "Unimarc",
+      "bank": "BancoEstado",
+      "category": "Supermercado / Fiestas",
+      "discount": "30% sobre precio normal",
+      "days": [
+        2,
+        3,
+        4
+      ],
+      "start": "2026-12-22",
+      "end": "2026-12-31",
+      "cards": "Débito o crédito BancoEstado; Rutpay solo presencial.",
+      "required_plan": null,
+      "cap_clp": 10000,
+      "cap_period": "por socio y período",
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": "No se indica cupón. Debe identificarse como socio Club Unimarc; no guardar RUT.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. 22–24 y 29–31/12. Una compra por socio y hasta $10.000 de descuento en cada período. Selección de carnes, congelados y otros productos a precio normal. En web/app usar tarjeta BancoEstado e identificarse; no acumulable y no aplica con factura. No interpretar el intervalo como continuo: solo las seis fechas indicadas.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/Unimarc---bancoestado--bieeeneficios-que-te-vienen-bien.html",
+          "checked": "2026-12-15",
+          "evidence": "Fuente oficial: 30% sobre precio normal; término 2026-12-31. Bases específicas del banco; el centro de ayuda del comercio aporta contexto de compra, no duplica los términos de esta campaña."
+        },
+        {
+          "url": "https://centrodeayuda.unimarc.cl/hc/es-419/categories/6333810425879-Ofertas-y-promociones",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas del banco; el centro de ayuda del comercio aporta contexto de compra, no duplica los términos de esta campaña."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Ari Nikkei",
+      "bank": "Cencosud Scotiabank",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjeta Mastercard Cencosud Scotiabank",
+      "required_plan": null,
+      "cap_clp": 40000,
+      "cap_period": "por cuenta o tarjeta",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicita al pagar; no se anuncia cupón.",
+      "restrictions": "Nueva evidencia comercial; no es alta en producción ni renovación. Sábados en Las Condes y Lo Barnechea. Tope por cuenta o tarjeta. Excluye propina, happy hour, menús, cigarrillos y otras promociones. La ficha Bci de Ari Nikkei es otra alianza, no un duplicado de Cencosud Scotiabank.",
+      "sources": [
+        {
+          "url": "https://www.tarjetacencosud.cl/publico/beneficios/landing/la-ruta-del-sabor",
+          "checked": "2026-12-15",
+          "evidence": "Fuente oficial: 40%; término 2026-12-31. El restaurante confirma locales; la tarjeta publica los términos de la oferta."
+        },
+        {
+          "url": "https://www.arinikkei.cl/reservas",
+          "checked": "2026-12-15",
+          "evidence": "El restaurante confirma locales; la tarjeta publica los términos de la oferta."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "FlixBus",
+      "bank": "Banco de Chile",
+      "category": "Transporte / Verano",
+      "discount": "20%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Descargar el código en el banco; hasta 3 descargas mensuales por cliente.",
+      "restrictions": "Revisión de ficha existente; no es alta ni renovación. Web, app o puntos adheridos. Excluye asiento, maleta y tarifa de servicio; no acumulable. No equivale a un 20% sobre el total con cargos.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/flixbus",
+          "checked": "2026-12-15",
+          "evidence": "Fuente oficial: 20%; término 2026-12-31. El operador confirma canales y puntos; no publica allí esta alianza. El banco confirma descuento y cargos excluidos."
+        },
+        {
+          "url": "https://www.flixbus.cl/servicio/puntos-de-venta",
+          "checked": "2026-12-15",
+          "evidence": "El operador confirma canales y puntos; no publica allí esta alianza. El banco confirma descuento y cargos excluidos."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Bioparque Buinzoo",
+      "bank": "Banco de Chile",
+      "category": "Panoramas / Verano",
+      "discount": "20%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Descargar cupón en el banco o App Mi Banco. Hasta 20 entradas por código y 4 descargas diarias por cliente.",
+      "restrictions": "Revisión de ficha existente; no es alta ni renovación. Entradas individuales, no packs ni promociones. Se recomienda compra web con fecha seleccionada. No anunciar venta presencial: la ficha bancaria la menciona, pero el operador anuncia venta web. Codex: revisar la ficha existente antes de cambiar los canales.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/bioparque-buinzoo",
+          "checked": "2026-12-15",
+          "evidence": "Fuente oficial: 20%; término 2026-12-31. Coinciden en el canal web; el parque no publica esta tasa en su página de precios. Canje presencial: contradictorio."
+        },
+        {
+          "url": "https://www.buinzoo.cl/planifica-tu-visita/horarios-y-valores/",
+          "checked": "2026-12-15",
+          "evidence": "Coinciden en el canal web; el parque no publica esta tasa en su página de precios. Canje presencial: contradictorio."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": [
+        "El banco menciona venta presencial; el comercio anuncia venta en línea. Canal online confirmado como ruta disponible; no presentar la venta física como confirmada."
+      ]
+    },
+    {
+      "merchant": "Jumbo",
+      "bank": "Scotiabank",
+      "category": "Supermercado / Enero",
+      "discount": "20% devolución",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": "Tarjetas de crédito Scotiabank, elegibilidad exacta por confirmar",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Inscripción del 14 al 20 de diciembre.",
+      "restrictions": "Registro de investigación; no es alta ni renovación. El boletín dice compras de enero 2027; no informa días exactos, tope, mínimo ni condiciones detalladas de abono. El beneficio Jumbo Prime de Tenpo es distinto.",
+      "sources": [
+        {
+          "url": "https://cdn.aglty.io/scotiabank-chile/pdf-beneficios/beneficios-dic.pdf#page=1",
+          "checked": "2026-12-15",
+          "evidence": "Fuente oficial: 20% devolución; vigencia comercial exacta no confirmada. Solo boletín del banco."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    }
+  ],
   "record_fields": [
     "merchant",
     "bank",
