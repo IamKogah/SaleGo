@@ -17,7 +17,7 @@ test('January availability excludes expired campaigns across all 31 days',()=>{
  for(let i=1;i<=31;i++){
   day=ctx.compare.day='2027-01-'+String(i).padStart(2,'0');
   // Sunday through Saturday. Only Itaú has January purchase days in this snapshot.
-  const expected=[1,5,6,3,7,2,1][new Date(day).getUTCDay()];
+  const expected=[1,8,8,8,10,3,2][new Date(day).getUTCDay()];
   const visible=ctx.filtered(), compared=ctx.compareRows();
   assert.equal(visible.length,expected,day);
   assert.deepEqual(Array.from(visible,x=>x.o.id).sort(),Array.from(compared,x=>x.o.id).sort());
@@ -32,7 +32,10 @@ test('January availability excludes expired campaigns across all 31 days',()=>{
   assert.deepEqual(Array.from(alerts.filter(x=>x.key.startsWith('today:')),x=>x.id).sort(),
                    Array.from(visible,x=>x.o.id).sort());
  }
- assert.deepEqual([...seen].sort(),['Entre Ríeles','Fuente Peruana','Happy Point','Laika Mascotas','Mr. Wurster','Otto Cocina & Café — lunes','Piso 28','Sushisan','UNNO Underwear','ZULU bar','Viña Santa Cruz — tours y experiencias','Ágape Restobar','Viceverza','Nikkei 419','Cantina Montt'].sort());
+ assert.deepEqual([...seen].sort(),['Entre Ríeles','Fuente Peruana','Happy Point','Laika Mascotas','Mr. Wurster','Otto Cocina & Café — lunes','Piso 28','Sushisan','UNNO Underwear','ZULU bar','Viña Santa Cruz — tours y experiencias','Ágape Restobar','Viceverza','Nikkei 419','Cantina Montt',
+  'Tololo Beef','Cantina Varas','Cocina Frau Holle','Fina Estampa','La Crepería','Rhenania',
+  'Trattoria Di Torlaschi','Chocolates Nougat','Coya','Sushi & Burger Home Reñaca',
+  'Durán Bar de Carnes','Puppies and Kittens','Wanting Chile','Sir Fausto'].sort());
 });
 
 test('expired favorites remain visible as history, including both Temu variants',()=>{

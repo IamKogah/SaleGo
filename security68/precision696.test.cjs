@@ -8,7 +8,7 @@ for(const start of ['const percent=','function hourMatches(','function reviewedE
 
 const additions=offers.filter(o=>o.id.startsWith('itau696-'));
 test('Itaú offers match the bank evidence and monthly balances are mandatory',()=>{
- assert.equal(additions.length,10);
+ assert.equal(additions.length,24);
  for(const o of additions){
   const r=research.find(x=>x.bank===o.bank&&x.sources[0].url===o.url);
   assert.equal(r.status,'verified');
@@ -22,6 +22,21 @@ test('Itaú offers match the bank evidence and monthly balances are mandatory',(
     product:'Blue',channel:'online',day:'2027-01-05'}).reason,'Tope no confirmado');
    continue;
   }
+  if(r.cap_period==='por transacción'||r.cap_period===null){
+   const c={name:o.name,channel:o.channels[0],day:ctx.next(o,'2027-01-01','2027-01-31'),
+    card:'Crédito',product:'Legend',confirmLegend:true,monthly:'15000'};
+   const result=ctx.reviewedEstimate(o,100000,c);
+   if(o.name==='Puppies and Kittens'){
+    assert.equal(o.cap_period,'purchase');
+    assert.equal(result.saving,13000);
+    assert.equal(ctx.reviewedEstimate(o,100000,{...c,channel:'online'}).saving,undefined);
+   }else{
+    assert.ok(['Wanting Chile','Sir Fausto'].includes(o.name));
+    assert.equal(result.reason,o.name==='Sir Fausto'?'Período del tope desconocido':'Tope no confirmado');
+    assert.equal(result.saving,undefined);
+   }
+   continue;
+  }
   assert.match(r.cap_period,/^por (cliente )?titular y mes$/);
   assert.equal(o.cap_period,'monthly');
   assert.equal(o.cap_scope,'holder');
@@ -30,7 +45,7 @@ test('Itaú offers match the bank evidence and monthly balances are mandatory',(
   const estimate=patch=>ctx.reviewedEstimate(o,30000,{...c,...patch}).saving;
   assert.equal(estimate({}),1200);
   for(const patch of [{monthly:''},{monthly:o.cap_clp+1},{confirmLegend:false},
-    {channel:'online'},{card:'Prepago'},{day:'2027-03-01'}])assert.equal(estimate(patch),undefined);
+    {channel:'online'},{card:'Prepago'},{day:new Date(Date.parse(o.end)+86400000).toISOString().slice(0,10)}])assert.equal(estimate(patch),undefined);
  }
 });
 
@@ -88,4 +103,38 @@ test('Itaú enforces product boundaries and calendar exclusions',()=>{
  const hotel=research.find(x=>x.merchant.startsWith('Refugia Chiloé'));
  assert.equal(hotel.days,null);
  assert.ok(!offers.some(o=>o.url===hotel.sources[0].url));
+});
+
+test('Sprint 06 keeps product variants and monthly caps scoped to one campaign',()=>{
+ const lookup=name=>{
+  const matches=additions.filter(o=>o.name===name);
+  assert.equal(matches.length,1,name);
+  return matches[0];
+ };
+ for(const [name,allowed] of [
+  ['Rhenania',['Legend','Black','Signature','Mastercard Business','Visa Business']],
+  ['Tololo Beef',['Legend']],['La Crepería',['Legend']],['Fina Estampa',['Legend']],
+  ['Chocolates Nougat',['Black','Signature']],['Cantina Varas',['Black','Signature']],
+  ['Cocina Frau Holle',['Black','Signature']],['Coya',['Black','Signature']],
+  ['Trattoria Di Torlaschi',['Legend']],['Sushi & Burger Home Reñaca',['Legend','Black','Signature']],
+  ['Durán Bar de Carnes',['Legend','Black','Signature']]]){
+  const o=lookup(name);
+  assert.equal(o.cap_clp,['Rhenania','Chocolates Nougat'].includes(name)?20000:100000);
+  assert.deepEqual(o.card_types,['Crédito']);
+  const c={name,channel:'presencial',confirmLegend:true,monthly:10000,card:'Crédito',
+   day:ctx.next(o,'2027-01-01','2027-01-31')};
+  for(const product of ['','Legend','Blue','Black','Signature','Mastercard Business','Visa Business']){
+   assert.equal(ctx.reviewedEstimate(o,10000,{...c,product}).saving,allowed.includes(product)?4000:undefined,name);
+  }
+ }
+ for(const name of ['Coya','Trattoria Di Torlaschi']){
+  assert.equal(ctx.applies(lookup(name),'2026-12-31'),false);
+  assert.equal(ctx.applies(lookup(name),'2027-01-07'),true);
+ }
+ for(const name of ['Fogón Austral','Animal Cocktail Lab','Refugio El Molle — Hotel Boutique',
+  'E-Mobility','Casa Check — inspección de vivienda','SkinFit — Experiencia Signature']){
+  const r=research.find(x=>x.bank==='Itaú'&&x.merchant===name);
+  assert.ok(r);
+  assert.ok(!offers.some(o=>r.sources.some(s=>o.url===s.url)));
+ }
 });

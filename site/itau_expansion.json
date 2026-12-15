@@ -1330,5 +1330,447 @@
     "excluded_dates": [
       "2026-12-31"
     ]
+  },
+  {
+    "name": "Tololo Beef",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-04-01",
+    "days": [
+      1
+    ],
+    "terms": "Solo Legend. No incluye Black. No supongas un saldo independiente para Tololo Beach. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beef/",
+    "checked": "2026-12-15",
+    "id": "itau696-tololo-beef",
+    "card_products": [
+      "Legend"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Cantina Varas",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      1
+    ],
+    "terms": "Solo Mastercard Black o Visa Signature. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/lunes-gourmet/cantina-varas/",
+    "checked": "2026-12-15",
+    "id": "itau696-cantina-varas",
+    "card_products": [
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Cocina Frau Holle",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      3
+    ],
+    "terms": "Solo variante Black. No sumes porcentajes ni topes de otras variantes. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/miercoles-gourmet/cocina-frau-holle-2/",
+    "checked": "2026-12-15",
+    "id": "itau696-cocina-frau-holle-2",
+    "card_products": [
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Fina Estampa",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      2
+    ],
+    "terms": "Solo Legend. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/martes-gourmet/fina-estampa/",
+    "checked": "2026-12-15",
+    "id": "itau696-fina-estampa",
+    "card_products": [
+      "Legend"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "La Crepería",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      2
+    ],
+    "terms": "Solo crédito Legend en Los Mirlos 220, local 3, Reñaca. Excluye débito y Business. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/restaurantes/la-creperia/",
+    "checked": "2026-12-15",
+    "id": "itau696-la-creperia",
+    "card_products": [
+      "Legend"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Rhenania",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend, Mastercard Business, Visa Business o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      5
+    ],
+    "terms": "Solo carta del restaurante. Confirma apertura en festivos. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $20.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/restaurantes/rhenania/",
+    "checked": "2026-12-15",
+    "id": "itau696-rhenania",
+    "card_products": [
+      "Legend",
+      "Black",
+      "Signature",
+      "Mastercard Business",
+      "Visa Business"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 20000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Trattoria Di Torlaschi",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      4
+    ],
+    "terms": "Hotel Di Torlaschi, Valdivia. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/trattoria-di-torlaschi-2/",
+    "checked": "2026-12-15",
+    "id": "itau696-trattoria-di-torlaschi-2",
+    "card_products": [
+      "Legend"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "excluded_dates": [
+      "2026-12-31"
+    ]
+  },
+  {
+    "name": "Chocolates Nougat",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      1
+    ],
+    "terms": "Solo Mastercard Black o Visa Signature. No se incluye Legend. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $20.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/restaurantes/chocolates-nougat/",
+    "checked": "2026-12-15",
+    "id": "itau696-chocolates-nougat",
+    "card_products": [
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 20000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Coya",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      4
+    ],
+    "terms": "Arica. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/jueves-gourmet/coya/",
+    "checked": "2026-12-15",
+    "id": "itau696-coya",
+    "card_products": [
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder",
+    "excluded_dates": [
+      "2026-12-31"
+    ]
+  },
+  {
+    "name": "Sushi & Burger Home Reñaca",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      3
+    ],
+    "terms": "No incluye el delivery del martes. No sumes topes por tarjeta. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/miercoles-gourmet/sushi-burger-home-renaca/",
+    "checked": "2026-12-15",
+    "id": "itau696-sushi-burger-home-renaca",
+    "card_products": [
+      "Legend",
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Durán Bar de Carnes",
+    "bank": "Itaú",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "days": [
+      3
+    ],
+    "terms": "San Pedro de la Paz. No sumes topes por tarjeta. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "url": "https://itaubeneficios.cl/miercoles-gourmet/duran-bar-de-carnes-3/",
+    "checked": "2026-12-15",
+    "id": "itau696-duran-bar-de-carnes-3",
+    "card_products": [
+      "Legend",
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 100000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "name": "Sir Fausto",
+    "bank": "Itaú",
+    "category": "Cuidado personal",
+    "discount": "30%",
+    "card": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      3
+    ],
+    "terms": "Usa el mecanismo de cupón de la ficha oficial. Excluye tónicos de barba y anticaída y los packs que los incluyen. No admite Condell, Blue, Gold, Platinum, Business ni Rappi. Tope $15.000 sin periodicidad confirmada. Consulta el saldo con Itaú.",
+    "url": "https://itaubeneficios.cl/de-compras/sir-fausto/",
+    "checked": "2026-12-15",
+    "id": "itau696-sir-fausto",
+    "card_products": [
+      "Legend",
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "online"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 15000
+  },
+  {
+    "name": "Puppies and Kittens",
+    "bank": "Itaú",
+    "category": "Mascotas",
+    "discount": "30%",
+    "card": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile.",
+    "start": "2026-10-01",
+    "end": "2027-02-28",
+    "days": [
+      6
+    ],
+    "terms": "Solicita en caja solo en Vitacura, Plaza Egaña o Las Condes. No incluye servicios ni compra web. No acumulable. Tope de $13.000 por transacción.",
+    "url": "https://itaubeneficios.cl/de-compras/puppies-and-kittens/",
+    "checked": "2026-12-15",
+    "id": "itau696-puppies-and-kittens",
+    "card_products": [
+      "Legend",
+      "Black",
+      "Signature"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true,
+    "cap_clp": 13000,
+    "cap_period": "purchase"
+  },
+  {
+    "name": "Wanting Chile",
+    "bank": "Itaú",
+    "category": "Hogar",
+    "discount": "25%",
+    "card": "Crédito Itaú Legend, Black, Signature, Platinum, Blue o Gold emitido en Chile; persona natural sin giro comercial.",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "days": [
+      3,
+      4
+    ],
+    "terms": "Solo crédito elegible en Los Plátanos 2738, Macul. No incluye débito, Condell, Amex, Business ni Rappi. No acumulable. Tope no informado. Confirma antes de pagar.",
+    "url": "https://itaubeneficios.cl/hogar/wanting-chile/",
+    "checked": "2026-12-15",
+    "id": "itau696-wanting-chile",
+    "card_products": [
+      "Legend",
+      "Black",
+      "Signature",
+      "Platinum",
+      "Blue",
+      "Gold"
+    ],
+    "card_types": [
+      "Crédito"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "reviewed_precision": true,
+    "reviewed_58": true
   }
 ]
