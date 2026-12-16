@@ -1,6 +1,7 @@
 """Fail-closed publication gate for catalog structure; review-only commercial signals."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
+from temu695 import variants
 import datetime as dt
 from decimal import Decimal
 import json
@@ -41,7 +42,7 @@ def urlkey(value):
  return urlunsplit(('https',p.hostname.lower(),p.path.rstrip('/') or '/',q,''))
 
 def inspect(catalogs,today):
- errors=Counter(); warnings=Counter();ids=Counter();urls=Counter();signatures=Counter();counts={}
+ errors=Counter(); warnings=Counter();ids=Counter();urls=defaultdict(list);signatures=Counter();counts={}
  for name in FILES:
   rows=catalogs.get(name)
   if not isinstance(rows,list) or (name==FILES[0] and not rows):
@@ -52,7 +53,7 @@ def inspect(catalogs,today):
     errors['campos obligatorios inválidos']+=1;continue
    ids[o['id']]+=1
    try:
-    u=urlkey(o['url']);urls[(norm(o['bank']),u)]+=1
+    u=urlkey(o['url']);urls[(norm(o['bank']),u)].append(o)
    except ValueError:errors['URL inválida']+=1
    try:
     start,end,checked=(date(o.get(k)) for k in ('start','end','checked'))
@@ -83,7 +84,7 @@ def inspect(catalogs,today):
     if not 0<=value<=100:errors['porcentaje fijo fuera de rango']+=1
    signatures[tuple(norm(o[k]) for k in ('bank','name','card','discount'))+(str(o.get('start')),str(o.get('end')))]+=1
  errors['ID repetido entre catálogos']=sum(n-1 for n in ids.values() if n>1)
- warnings['URL compartida por variantes']=sum(1 for n in urls.values() if n>1)
+ warnings['URL compartida por variantes']=sum(1 for group in urls.values() if len(group)>1 and not (len(group)==2 and variants(*group)))
  warnings['posibles duplicados comerciales']=sum(1 for n in signatures.values() if n>1)
  return {'counts':counts,'total':sum(counts.values()),'errors':{k:v for k,v in errors.items() if v},'warnings':{k:v for k,v in warnings.items() if v}}
 

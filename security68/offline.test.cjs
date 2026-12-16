@@ -55,3 +55,13 @@ test('Preview remains ephemeral, never replaces a manual import or emits alerts'
   assert.equal(x.writes.length,manual?0:1);
  }
 });
+test('Commercial holds apply to cached, partial and refreshed public data',async()=>{
+ const blocked={id:'chile69-dunkin-dto'}, second={id:'chile69-bioparque-buinzoo'}, ok={id:'available'};
+ const x=fixture({'./ofertas.json':[blocked,ok], './tenpo_59.json':[second]}, {complete:true,offers:[blocked,second,ok]});
+ const pending=x.run();
+ assert.equal(x.ctx.offers.length,1);
+ await pending;
+ assert.ok(x.ctx.offers.every(o=>o!==blocked&&o!==second));
+ assert.ok(x.ctx.offers.includes(ok));
+ assert.equal(x.ctx.allowed695([blocked,second]).length,0);
+});

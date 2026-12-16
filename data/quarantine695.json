@@ -1,0 +1,12 @@
+{
+  "chile69-dunkin-dto": {
+    "checked": "2026-12-15",
+    "reason": "Fin de campaña incompatible. El comercio indica 2025, la ficha bancaria registrada indica 2026 y la consulta al banco redirige a sí misma.",
+    "source": "https://dunkin.cl/promociones-dunkin/descuento-banco-chile/"
+  },
+  "chile69-bioparque-buinzoo": {
+    "checked": "2026-12-15",
+    "reason": "El parque vende entradas solo por web y la ficha bancaria incluye boletería. La página del comercio no confirma el porcentaje.",
+    "source": "https://www.buinzoo.cl/planifica-tu-visita/horarios-y-valores/"
+  }
+}

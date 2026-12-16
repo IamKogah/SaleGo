@@ -84,7 +84,7 @@ function next(o,a,b){let start=a>o.start?a:o.start,end=b<o.end?b:o.end;if(start>
 let accountScope60='';const privateKeys60=new Set(['smart-cards69','banking-plan692','beta694','fav','mine','ledger-v2','only','alerts-prefs-v1','alerts-read-v1','alerts-snapshot-v1','alerts-new-v1','brand-visits-v1','cards61','dark-v2','personal63']);function accountKey60(k,uid=accountScope60){return 'radar-'+(uid&&privateKeys60.has(k)?'user60-'+encodeURIComponent(uid)+'-':'')+k}function load(k,d){try{return JSON.parse(localStorage.getItem(accountKey60(k)))??d}catch{return d}}function save(k,v){try{localStorage.setItem(accountKey60(k),JSON.stringify(v));return true}catch{return false}}
 function validDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(date(s))&&iso(date(s))===s}
 function valid(a){return Array.isArray(a)&&new Set(a.map(o=>o?.id)).size===a.length&&a.every(o=>o&&!['required_plan','banking_plan','plan_required'].some(k=>Object.prototype.hasOwnProperty.call(o,k))&&['id','name','bank','category','discount','card','terms','url'].every(k=>typeof o[k]==='string'&&o[k].trim())&&/^https:\/\//i.test(o.url)&&validDate(o.start)&&validDate(o.end)&&validDate(o.checked)&&o.start<=o.end&&(!o.days||Array.isArray(o.days)&&o.days.every(d=>Number.isInteger(d)&&d>=0&&d<=6))&&(!o.dates||Array.isArray(o.dates)&&o.dates.every(validDate))&&(!o.excluded_dates||Array.isArray(o.excluded_dates)&&o.excluded_dates.every(validDate)))}
-let stored=load('catalog',null),offers=valid(stored)?stored:(location.protocol==='file:'?seed:[]),fav=new Set(load('fav',[])),mine=new Set(load('mine',[])),ledger=load('ledger-v2',[]);if(!Array.isArray(ledger))ledger=[];
+let stored=load('catalog',null),offers=valid(stored)?allowed695(stored):(location.protocol==='file:'?seed:[]),fav=new Set(load('fav',[])),mine=new Set(load('mine',[])),ledger=load('ledger-v2',[]);if(!Array.isArray(ledger))ledger=[];
 let state={page:'home',period:'month',q:'',bank:'',category:'',sort:'next',minRate:'',channel:'',cardType:'',kind59:'',limit:24,mobileFilters:false,only:!!load('only',false),selected:today(),month:first(today()),calcId:'',amount:20000,rate:0,cap:'',fixed:0};
 const nav=[['home','Inicio','home'],['calendar','Calendario','calendar'],['favorites','Favoritos','heart'],['cards','Mis bancos','card'],['savings','Mi ahorro','wallet'],['assistant','Asistente','search'],['nearby','Cerca de ti','pin'],['compare','Comparador','card'],['brands','Comercios','shop'],['alerts','Alertas','bell'],['settings','Ajustes','settings'],['account','Mi cuenta','user60']];
 const banks=['BancoEstado','Santander','Bci','Banco de Chile','Itaú','Banco Falabella','Scotiabank','Banco BICE','Banco Security','Banco Internacional','Tenpo','MACHBANK'];
@@ -121,7 +121,7 @@ const percent=o=>o.reviewed59?null:['delivery_percent','variable_percent'].inclu
 // Discrepancia documentada en data/comercios693.json. Solo afecta a esta revisión.
 function disputed693(o){return o.id==='chile69-dunkin-dto'&&o.checked==='2026-12-14'&&o.end==='2026-12-31'}
 function status(o,n){let t=today();if(disputed693(o)&&o.end>=t)return 'Vigencia por confirmar';if(o.reviewed59&&o.day_unknown59&&o.end>=t)return 'Vigencia anunciada · confirma día';if(o.hours?.length&&applies(o,state.page==='calendar'?state.selected:t))return 'Horario limitado · '+o.hours.map(w=>w.start+'–'+w.end).join(', ');if(state.page==='calendar'&&n===state.selected&&n!==t)return n<t?'Histórico · '+fmt(n):'Programado · '+fmt(n);return o.end<t?'Vencido':applies(o,t)?'Según calendario: hoy':n?`Próx. ${fmt(n)}`:'Sin fecha próxima'}
-function offerCard(o,n){let p=photoFor(o);return `<article class="offer">${artwork(o)}<div class="offerbody"><div class="offer-meta"><span class="tag ${o.end<today()?'neutral':''}">${E(status(o,n))}</span><span>${E(o.category)}${o.reviewed59?' · '+E(kindLabel59(o)):''}</span></div><div class="offer-title"><div class="merchant">${E(o.name.trim())}<button class="linkbtn brand-link" data-brand-open="${E(brandKey(o))}">Ver comercio</button></div><div class="deal ${o.reviewed59?'special59':''}">${E(o.kind59==='fixed_price'?clp(o.price59):o.discount)}</div></div><div class="bankname">${bankMark(o.bank)} ${E(o.bank)}</div><div class="offer-card">${I('card')}${E(o.card)}</div><div class="offer-bottom"><span class="small muted">Hasta ${E(fmt(o.end))}</span><button class="linkbtn" data-detail="${E(o.id)}" aria-label="Ver beneficio de ${E(o.name)} con ${E(o.bank)}">Ver beneficio ${I('arrow')}</button></div>${p?`<a class="credit" href="${E(p.page)}" target="_blank" rel="noopener noreferrer">Foto: ${E(p.author)} · ${E(p.license)}</a>`:''}</div></article>`}
+function offerCard(o,n){let p=photoFor(o);return `<article class="offer">${artwork(o)}<div class="offerbody"><div class="offer-meta"><span class="tag ${o.end<today()?'neutral':''}">${E(status(o,n))}</span><span>${E(o.category)}${o.reviewed59?' · '+E(kindLabel59(o)):''}</span></div><div class="offer-title"><div class="merchant">${E(o.name.trim())}<button class="linkbtn brand-link" data-brand-open="${E(brandKey(o))}">Ver comercio</button></div>${o.bank==='Tenpo'&&o.name==='Temu'&&o.variant59?`<span class="tag">Usuario ${E(o.variant59)} de Temu</span>`:''}<div class="deal ${o.reviewed59?'special59':''}">${E(o.kind59==='fixed_price'?clp(o.price59):o.discount)}</div></div><div class="bankname">${bankMark(o.bank)} ${E(o.bank)}</div><div class="offer-card">${I('card')}${E(o.card)}</div><div class="offer-bottom"><span class="small muted">Hasta ${E(fmt(o.end))}</span><button class="linkbtn" data-detail="${E(o.id)}" aria-label="Ver beneficio de ${E(o.name)} con ${E(o.bank)}">Ver beneficio ${I('arrow')}</button></div>${p?`<a class="credit" href="${E(p.page)}" target="_blank" rel="noopener noreferrer">Foto: ${E(p.author)} · ${E(p.license)}</a>`:''}</div></article>`}
 function empty(title,desc,action=''){return `<div class="empty">${I('search')}<h3>${E(title)}</h3><p class="muted small">${E(desc)}</p>${action}</div>`}
 function rowOffers(rows){
  if(!offers.length&&syncMode==='loading')return '<p role="status">Cargando descuentos…</p>';
@@ -443,7 +443,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('input',e=>{let t=e.target;if(t.id==='search'){state.q=t.value;state.limit=24;updateResults()}if(['amount','rate','cap','fixed'].includes(t.id)){state[t.id]=t.value;calc()}});
 document.addEventListener('change',e=>{let t=e.target;if(t.id==='catFilter')window.metrics694?.category(t.value);if(t.id==='bankFilter'&&t.value)window.metrics694?.bank(t.value);if(['bankFilter','catFilter','sortFilter','rateFilter','channelFilter','cardFilter','kindFilter59'].includes(t.id)){state[{bankFilter:'bank',catFilter:'category',sortFilter:'sort',rateFilter:'minRate',channelFilter:'channel',cardFilter:'cardType',kindFilter59:'kind59'}[t.id]]=t.value;state.limit=24;updateResults();document.querySelectorAll('[data-category]').forEach(b=>{let a=b.dataset.category===state.category;b.classList.toggle('selected',a);b.setAttribute('aria-pressed',a)})}if(['only','calOnly','cardsOnly'].includes(t.id)){state.only=t.checked;persist('only',state.only);render()}if(t.id==='calcOffer'){selectCalc(t.value);render()} });
 document.addEventListener('submit',e=>{if(e.target.id!=='ledgerForm')return;e.preventDefault();let name=$('ledgerName').value.trim(),amount=Number($('ledgerAmount').value),day=$('ledgerDate').value;if(!name||!Number.isInteger(amount)||amount<1||amount>1e9||!validDate(day)||day>today()){toast('Revisa los datos del registro.');return}ledger.push({id:String(Date.now())+'-'+Math.random().toString(36).slice(2),name,amount,date:day});persist('ledger-v2',ledger);render();toast('Ahorro registrado.');});
-$('importFile').onchange=async e=>{try{let file=e.target.files[0];if(!file)return;if(file.size>5e6)throw Error('Archivo demasiado grande');let a=JSON.parse(await file.text());if(!valid(a))throw Error('Formato de catálogo incorrecto');offers=a;stored=a;syncMode='manual';persist('catalog',a);state.bank='';state.category='';render();toast('Catálogo importado.')}catch(err){toast('No se pudo importar: '+err.message)}finally{e.target.value=''}};
+$('importFile').onchange=async e=>{try{let file=e.target.files[0];if(!file)return;if(file.size>5e6)throw Error('Archivo demasiado grande');let a=JSON.parse(await file.text());if(!valid(a))throw Error('Formato de catálogo incorrecto');offers=allowed695(a);stored=offers;syncMode='manual';persist('catalog',offers);state.bank='';state.category='';render();toast('Catálogo importado.')}catch(err){toast('No se pudo importar: '+err.message)}finally{e.target.value=''}};
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=I(e.dataset.icon));if(load('dark-v2',false)){document.body.classList.add('dark');$('theme').innerHTML=I('sun')}
 if(stored!==null&&!valid(stored))stored=null;if(stored!==null)syncMode='manual';
 const assist={q:'',day:'',budget:'',bank:'',card:'',only:false,results:false};
@@ -838,24 +838,38 @@ function healthPanel68(){
 }
 document.addEventListener('click',e=>{if(!e.target.closest('[data-health68="refresh"]'))return;const panel=$('healthPanel68');if(panel){panel.outerHTML=healthPanel68();$('healthPanel68')?.querySelector('[data-health68="refresh"]')?.focus()}});
 function accountPage60(){return accountBase65()+(account60.user?account65():'')+healthPanel68()}
-function adminPage64(){return (window.metrics694?.panel()||'')+adminBase65()+adminPanel65()}
+function commercialPanel695(){
+ if(!adminOK65())return '';
+ const day=today(),ages=offers.map(o=>(date(day)-date(o.checked))/86400000);
+ const counts=[['Revisión registrada hoy',ages.filter(a=>a===0).length],['Hace 1 a 7 días',ages.filter(a=>a>=1&&a<=7).length],['Más de 7 días',ages.filter(a=>a>7).length],['Fecha futura',ages.filter(a=>a<0).length],['Vencidas',offers.filter(o=>o.end<day).length]];
+ return `<section class="panel"><h2>Integridad comercial</h2><p>${offers.length} fichas en el catálogo cargado · ${E(freshness())}</p>
+ <p>Antigüedad de la fecha registrada. No acredita contraste con el comercio.</p>
+ ${counts.map(([label,n])=>`<p>${label} · <strong>${n}</strong></p>`).join('')}
+ <p>La auditoría diaria de duplicados, contradicciones y cuarentenas se guarda en commercial695.json, dentro del informe de calidad de GitHub Actions.</p></section>`;
+}
+function adminPage64(){return commercialPanel695()+(window.metrics694?.panel()||'')+adminBase65()+adminPanel65()}
 render();if(new URLSearchParams(location.search).get("push")==="1")go("alerts");nearLoad();accountInit60();function mergePrecision(base,extra){let ids=new Set(base.map(o=>o.id)),urls=new Set(base.map(o=>o.url.replace(/\/$/,''))),keys=new Set(base.map(o=>norm(o.bank)+'|'+norm(o.name)+'|'+norm(o.discount)));return [...base,...extra.filter(o=>{let u=o.url.replace(/\/$/,''),k=norm(o.bank)+'|'+norm(o.name)+'|'+norm(o.discount);if(!o.reviewed_precision||o.bank!=='Itaú'||o.end<today()||ids.has(o.id)||urls.has(u)||keys.has(k))return false;ids.add(o.id);urls.add(u);keys.add(k);return true})];}
 // Offline Recovery 6.8: only a complete, freshly validated catalog becomes the new snapshot.
 let catalogFlight68=null;
+// También cubre copias anteriores, suplementos e importaciones locales.
+function allowed695(rows){
+ const blocked695=["chile69-dunkin-dto","chile69-bioparque-buinzoo"];
+ return rows.some(o=>blocked695.includes(o.id))?rows.filter(o=>!blocked695.includes(o.id)):rows;
+}
 function renderCatalog693(){
  if(typeof state!=='undefined'&&state.page==='account'&&$('accountForm60'))return;
  render();
 }
 async function catalogFetch68(url,requireRows=false){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
- try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('Catálogo no disponible');const rows=await r.json();if(!valid(rows)||(requireRows&&!rows.length))throw Error('Catálogo inválido');return {rows,offline:r.headers.get('X-SaleGo-Cache')==='offline'}}
+ try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('Catálogo no disponible');const rows=await r.json();if(!valid(rows)||(requireRows&&!rows.length))throw Error('Catálogo inválido');return {rows:allowed695(rows),offline:r.headers.get('X-SaleGo-Cache')==='offline'}}
  finally{clearTimeout(timer)}
 }
 async function catalogRefresh68(){
  // Never persist a preview or use it to trigger alerts.
  const snapshot=load('central-v5',null);
  if(!offers.length&&snapshot?.complete===true&&valid(snapshot.offers)&&snapshot.offers.length){
-  offers=snapshot.offers;centralDate=snapshot.date||'';syncMode='cached';
+  offers=allowed695(snapshot.offers);centralDate=snapshot.date||'';syncMode='cached';
   syncInfo='Copia guardada. Comprobando actualizaciones…';renderCatalog693();
  }
  let pending=true,previewTimer;
@@ -873,7 +887,7 @@ async function catalogRefresh68(){
  const [base,itau,tenpo]=results.map(r=>r.status==='fulfilled'?r.value:null);
  const complete=[base,itau,tenpo].every(r=>r&&!r.offline);
  const cached=load('central-v5',null),hasCached=!!(cached&&valid(cached.offers)&&cached.offers.length);
- if(!complete&&hasCached){offers=cached.offers;centralDate=cached.date||'';syncMode='cached';syncInfo='Copia guardada: la descarga completa no está disponible. Puede estar desactualizada.';renderCatalog693();return}
+ if(!complete&&hasCached){offers=allowed695(cached.offers);centralDate=cached.date||'';syncMode='cached';syncInfo='Copia guardada: la descarga completa no está disponible. Puede estar desactualizada.';renderCatalog693();return}
  if(!base){if(offers.length&&valid(offers)){syncMode='cached';syncInfo='Se conserva el catálogo disponible; no se pudo completar la descarga.'}else{syncMode='error';syncInfo=freshness()}renderCatalog693();return}
  let a=mergePrecision(base.rows,itau?.rows||[]);const itauCount=a.length-base.rows.length;a=mergeTenpo59(a,tenpo?.rows||[]);
  if(!valid(a)||!a.length){syncMode=offers.length?'cached':'error';syncInfo=freshness();renderCatalog693();return}

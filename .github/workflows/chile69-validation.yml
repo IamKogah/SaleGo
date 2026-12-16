@@ -4,6 +4,12 @@ on:
     paths:
       - 'data/chile69_reviewed.json'
       - 'scripts/*693.py'
+      - 'scripts/*695.py'
+      - 'scripts/integrity68.py'
+      - 'scripts/publish67.sh'
+      - 'data/quarantine695.json'
+      - 'site/tenpo_59.json'
+      - 'docs/control-center/RESEARCH.json'
       - 'data/comercios693.json'
       - 'site/campanas693.json'
       - 'security68/*693.test.cjs'
@@ -44,6 +50,7 @@ jobs:
           node-version: '24'
       - name: Contraste comercial y campañas de plan
         run: |
+          python scripts/commercial695.py > "$RUNNER_TEMP/commercial695.json"
           python scripts/cross693.py > "$RUNNER_TEMP/cross693.json"
           node --test security68/analytics694.test.cjs security68/offline.test.cjs security68/campaigns693.test.cjs security68/ui-performance.test.cjs
       - name: Smart Discounts y regresión de ahorro
@@ -72,7 +79,14 @@ jobs:
           day=dt.date(2026,12,14)
           rows,decisions=merge(read(site/'ofertas.json'),others,reviewed,day)
           assert sum(d['bank']=='Banco de Chile' and d['decision']=='incorporado' for d in decisions)==85, decisions
-          write(site/'ofertas.json',rows)
+          from commercial695 import HOLDS, publishable, review, day_now
+          catalogs={name:read(site/name) for name in FILES}
+          catalogs['ofertas.json']=rows
+          holds=read(HOLDS)
+          review(catalogs,holds,read(ROOT/'data/comercios693.json'),day_now())
+          clean=publishable(catalogs,holds)
+          assert not any(o['id'] in holds for records in clean.values() for o in records)
+          write(site/'ofertas.json',clean['ofertas.json'])
           report=inspect({name:read(site/name) for name in FILES},day)
           assert not report['errors'],report
           print(report)

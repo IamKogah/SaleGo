@@ -3814,36 +3814,6 @@
     "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope."
   },
   {
-    "id": "chile69-dunkin-dto",
-    "name": "Dunkin’",
-    "bank": "Banco de Chile",
-    "category": "Gastronomía",
-    "discount": "30%",
-    "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
-    "start": "2026-12-14",
-    "end": "2026-12-31",
-    "checked": "2026-12-14",
-    "days": [
-      1,
-      3
-    ],
-    "channels": [
-      "online",
-      "presencial"
-    ],
-    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dunkin-dto",
-    "terms": "En caja o web/app solicita el beneficio con el código correspondiente a los seis primeros dígitos de la tarjeta. Excluye cajas de 24 donas, merchandising y café en grano envasado. No acumulable.",
-    "reviewed672": true,
-    "reviewed69": true,
-    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
-    "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
-    "dates": [
-      "2026-12-14",
-      "2026-12-16",
-      "2026-12-21"
-    ]
-  },
-  {
     "id": "chile69-la-fete",
     "name": "La Fête Chocolat",
     "bank": "Banco de Chile",
@@ -4869,46 +4839,6 @@
     "review_note": "14-12-2026: ficha individual abierta y contrastada con listado oficial del banco (categorías/panoramas). Porcentaje y días del anuncio indexado, vigencia y canal de condiciones de ficha. Ventana máxima de siete días. Tope desconocido no implica ilimitado; no asimilar tope por viaje a compra.",
     "cap_clp": 3000,
     "cap_scope": "viaje",
-    "dates": [
-      "2026-12-14",
-      "2026-12-15",
-      "2026-12-16",
-      "2026-12-17",
-      "2026-12-18",
-      "2026-12-19",
-      "2026-12-20",
-      "2026-12-21"
-    ]
-  },
-  {
-    "id": "chile69-bioparque-buinzoo",
-    "name": "Bioparque Buin Zoo",
-    "bank": "Banco de Chile",
-    "category": "Panoramas",
-    "discount": "20%",
-    "card": "Tarjetas Banco de Chile o Banco Edwards",
-    "start": "2026-12-14",
-    "end": "2026-12-31",
-    "checked": "2026-12-14",
-    "days": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-    ],
-    "channels": [
-      "presencial",
-      "online"
-    ],
-    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/bioparque-buinzoo",
-    "terms": "20% en entradas, presencial u online con tarjeta del Chile o Edwards. Hasta 20 entradas por código, máximo cuatro descargas diarias por cliente. En web usa el código descargado del banco como cupón. No acumulable.",
-    "reviewed672": true,
-    "reviewed69": true,
-    "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/bioparque-buinzoo",
-    "review_note": "14-12-2026: ficha individual abierta y contrastada con listado oficial del banco (categorías/panoramas). Porcentaje y días del anuncio indexado, vigencia y canal de condiciones de ficha. Ventana máxima de siete días. Tope desconocido no implica ilimitado; no asimilar tope por viaje a compra.",
     "dates": [
       "2026-12-14",
       "2026-12-15",

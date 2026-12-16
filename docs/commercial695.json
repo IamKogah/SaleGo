@@ -1,0 +1,2379 @@
+{
+  "date": "2026-12-15",
+  "base": "4b94fdb651a4a1504edb776726d77ca0f422d465",
+  "columns": [
+    "id",
+    "checked_before",
+    "http",
+    "decision"
+  ],
+  "by_id": [
+    [
+      "bci-tabla-009d6452446e734219d7",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-00e111fe19a6fbfb5669",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-016ce0cdc7ec41656358",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-01ae82e5a0418badd4f7",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-03ee45e1d12602e3c275",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-046583529d751d288db1",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-057f963e138cf1d1afd0",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-05a6b7a44b6a79cd8cfe",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-067efb6a69fe44ee773f",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-08ab73ab66a061608300",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-08b686a7cd53ab566b46",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-09b30748d5aaa3eff11e",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-0ada55eab085c9449073",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-0b0c3b0eb32cd1f76d7f",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-0deaa35af0e52ff03313",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-0e8ad1b31b581ef9e7b5",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-10c88169f4c17bb961d4",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-11a6ac6874aee83358d7",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-12fc5d2e9c1cc08a366b",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-14ebe8d5b3f3c7631721",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-15997e691416e36057f3",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-17042adcc893a1786727",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-18f0dca0cdb55cb56d48",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-1902cfeca1cbef89dbd2",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-1adfb8c04a931531fa49",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-1cb2417afc9015c51c74",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-1f1b296c38ae38d35108",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-20da16a20b6884eb31ac",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-21643f9b8acc3ae73903",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-233d0f931604c91bfc87",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-235a7b1262b95e709331",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-241254aaba04c9eb99cb",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-25baa6abc38cdbe8329d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-26898ff4f5f43cd3dee4",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-26cd5cc5ecabc29c7fb6",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-271d511ae48ded6adf4d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-2764669676a9328177f1",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-2922c047cee26c11260e",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-29a213fb0dae9ed160e5",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-2aedabe0e1d7422a2ca6",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-2b3a5990b3c8d4a26d43",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-2bac46037c22b722f925",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-2c2e2c29b96372a0fbf6",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-2dec47fe16e0279f4496",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-2f4399c1d533f0819f22",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-2fae95f0bb0bf1b5a258",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-31c9e9454882c356f785",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-337ff8018a356407c6d9",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-342d5e97d525dc4b930d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-343c48eb93d2bf819114",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-34807f5c7f7a74446a94",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-36f0a6fda9f51a01a278",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-379282304b69a7f72b25",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-391ec49e4e0f0914d3d5",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-39a99de8b540dae6e1f1",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-3a81392b711ab3ca0299",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-3ac399288589f74a85d9",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-3b1bde68406c0406bc69",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-3bf884d78587e1241af9",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-3d9732aa00846be72a68",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-3ea585b154b745878c4b",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-409cadd2d4af513dbfee",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-44965aecb70f5667a812",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-450484139836c8a5f3b8",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-4b4b98e02c21f9394572",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-4b67387d94c077ea31d8",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-4d34add71b1efcb1d542",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-4d99893419ce1f0898e3",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-4f54a351f51c0c49f613",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-4f9688c334df482ddd0c",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-4fa85a9d4513cc5953b6",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-5026cc1e4c1ab8e32b18",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-508ee1f36ac1cf8440b8",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-510a48fb8592ab15d96f",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-5424794b09a0a3aebc77",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-577e0c7b57f67b399a87",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-5846dd99401f49ccb6f6",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-593ca8ec8d10b4d3fbdc",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-59552cb3678c51be9451",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-5ce9b517ee62cba78db7",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-5dc536154bc49baa98a5",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-5e522b1796fa87d475d6",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-5e8b08c7e52df0d508d7",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-5f7f6060a6627142d321",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-6128f2d65ffa8f1a8447",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-624ad71a6421707bf959",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-678cf211da5337c82ee8",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-68de7e10a0a8bb499277",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-6935e07b5bfb0b74b95b",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-6af838a52c31efd8a316",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-6d8f10ae5f621562e748",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-6de77f1e675a8e0e2e6d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-705931b62b1df9cf9e77",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-710333ebebd6d249a2f8",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-7313818f058a486f6a8d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-742faf8ad24db1d358d3",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-78d85e31de4b5c4bf9ac",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-793f12296042eec672fe",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-79fffb9f36ce6adb4142",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-7e938b5ab96c40ab4afe",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-7fcb0daa8b6b9684c0a8",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-81ca6ef0f518f8783fff",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-81cd4544b3501d3baf04",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-8218d3050a4899ca075d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-83dca226873779da6eca",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-84a29bff76fa258da4d9",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-86352149fcc45bdb79e2",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-8650d828f143821dd918",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-87e3a7c689438e0dd457",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-88c98515fe95b715d7da",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-8a4a1dc1b09352f08728",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-8a6873aae70967d9a956",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-8aee35c8e6eb2d83c1a7",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-8b02e3e6b99db45f580f",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-8c84c8dfd754ec6f1076",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-8f061917e6ecd8014ffb",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-94ca8dbdb1f192f97475",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-977c1d59dba41960a0ca",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-9b9194a2422e6d9ae000",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-9e5946692c0ed94314e4",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-a105d3c2d6e0c1d2c2ab",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-a28de04477e10706665d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-a74547871ab7294736a8",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-a7d3a07679a0d62d81fd",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-a9687b87235b7b930a22",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-a98bef14816796cae1a7",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-a99f0ee701665de1c353",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-aa15bbde24b202936c84",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-aae1e4e503521ee770da",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-af9b4b126dd282000b09",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-afdfb352c1558805c885",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b147e304f16de87c3ba3",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b22cebcfb0c0374fafc2",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b3df32c7e6d4791ce922",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b44f81baef8b73fb2e31",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b5981b71bac5b21c1303",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b5c78867d592107183bd",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b5ea6442885d2b412b7e",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b7752c4fc37eb832572f",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b8c57a3ade4e0da0f877",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b8d31bbc5a3866069dee",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-b9c3592e3ca2e7f12118",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-ba65b1900680fb52cc79",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-bab6c5e70c947a5148b2",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-bbdee9ac5b4b204aa4da",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-bf0cfa81f7d72fce1a93",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-bf5f88f55d028ae54d0a",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-c356073cb054042f8389",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-c78a070cdcf0e8d2713f",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-c7cf34208e6be4f5975f",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-c84648fa5b888f4152aa",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-c9b4811d43bb1450b709",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-ca8b7c20d0bfd82917a1",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-cc1d97c90e44be5736ea",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-cd3f770fd7e4bab54de3",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-cfbbc2b594e2a97769ba",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-d2a8f7b895f4bc98d9fb",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-d50bbc6a86bc1d1bf195",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-d775d6ac7c1a9a9233dc",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-d7b600795a47d2557db1",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-d7dc8b8292ff1bd267b0",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-d8a08242b3f483a53e8b",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-d8cba5dca0f418da3a6c",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-dd900371e74855a29c07",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-df43b860708ace71aeca",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-df59479e9df6c4ba8663",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-e0178af1d5f8b25d9be1",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-e02e3e22f3102a8bd692",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-e2c32180a243514d6d5b",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-e547ced343f32296503d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-e6238a12246c96db0a0d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-e78d8964cddefe5180b3",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-e7a46cdb03f668ccdd53",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-e7e5039b73fe865b8f8c",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-eaf447910c0aea683581",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-eb0a569ac940e4bc0401",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-ec080da5d0c3cdd487cd",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-ecf1e41d3adf0d4220b3",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-edd246908845271f593f",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-eff9cc523b74d518524d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-f03edce22e33ff016dcc",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-f0a2a514160f096c6940",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-f1a7f75446fd82d45e5d",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-f287320fe31bbb9db537",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-f416fba58d7f3d16d2fc",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-fa0e8acfb60390ad4b27",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-fab411d38ba5c94ef133",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "bci-tabla-ff673047cb776771d2f2",
+      "2026-12-15",
+      "200",
+      "conservada"
+    ],
+    [
+      "chile69-7veinte-20",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-acuario-vivamar",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-adidas-dto",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-agape",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-asics",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-azaleia",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-barrio-chicken",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-bioparque-buinzoo",
+      "2026-12-14",
+      "302 self",
+      "cuarentena"
+    ],
+    [
+      "chile69-bravo-cabrera",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-bsoul-20",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-casa-peru",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-cat-20",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-chile-lindo",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-chili-40visa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-china-wok",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-cioccolata-exclusivo-centro-40visa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-circus-barber-shop",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-clinica-kibido",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-clinica-kiprosport",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-columbia",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-coppelia",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-crocs-dto-presencial",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-dhouse",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-doga-sushi-visa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-doggis",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-dominos-pizza",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-don-teo-las-condes",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-don-teo-machali",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-dr-pet",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-dunkin-dto",
+      "2026-12-14",
+      "302 self",
+      "cuarentena"
+    ],
+    [
+      "chile69-efident",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-el-volcan",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-expendio-dcto-visa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-flixbus",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-funsport",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-glam-co-20dto",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-gorilas",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-haka-honu",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-hush-puppies-20",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-hush-puppies-kids-20",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-io",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-juan-maestro",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-kechua-40visa-vitacura",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-kfc",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-la-barra-andalue-visa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-la-calesa-valdivia",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-la-cevicheria",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-la-fete",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-la-quinta-pata-al-gato",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-lee",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-lippi",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-local-burger-visa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-lounge",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-lovdo",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-majestic",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-majka-bistro-visa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-marathon-zapatillas-20dto",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-marley-coffee",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-merrell",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-mountain-hardwear",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-mulata",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-oakberry",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-pangoa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-pedidosya",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-pf-changs-40visa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-piwen",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-pristino-50visa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-rappi-dto-mcdonalds",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-restaurante-aqui-jaime",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-rockford",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-rogusta",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-shoexpress",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-sicily-40visa",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-skechers",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-starbucks",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-the-home-studio",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-tomalis-food",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-tommy-beans",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-transvip",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-turin-ristorante",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-tus-odontopediatras",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-under-armour-20",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-wendy-dto",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-wrangler",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "chile69-yokono-sushi",
+      "2026-12-14",
+      "sin consulta",
+      "conservada"
+    ],
+    [
+      "estado672-ansaldo",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-034d56eb057e6e1cb066",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-05c8e9d0d5ef9e7b41dc",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-06799ab81134cc04c61f",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-0ecd9b5c75c760744ed2",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-158dc215533b0c12a245",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-1f5fb5e25a4f5df8b582",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-26a264f9ab8697d03ec6",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-2922276ce9f5a34603b5",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-34150e2cd5941d18b4ec",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-34b2f2d9598de36c6a2e",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-34b4938103790ac7e071",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-4104bc6bbbd0c0d28bee",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-43189479c9c35af1a645",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-54af086f8f208ddb31f1",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-58ce83dc822dbb005556",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-6056a0b36e5b3bd58a0b",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-672f8da826040f18c219",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-68ae09efa74508537f61",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-7c8f55f59b14805c4d6b",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-8efc0de81537f9023d1c",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-902114b01c244d2854c0",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-9acd354c56089e5f22f1",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-9bae9aa12992ee0a92ba",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-9d57c65e88081802321f",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-a917d27c1a328a70ac94",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-be47c90c36becb79979c",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-c4d399b19109ee015eb0",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-c73b10a0757c8b9b6755",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-deca9b3ef10388805040",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-e6b96a31184a6384e9b4",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau-ficha-eacbc2549ac39700c165",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau672-casa-bosch",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau672-dactic",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau672-pet-family",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau672-teatro-mori",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau672-waterdrop",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-aqua-force",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-around",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-asics-chile",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-bezen",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-first-care",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-garrido-joyeros",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-snow-force",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-terra-force",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-todeportes",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-top-spin",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-ultimate-clothing",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-ultimate-fitness",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "itau673-unno-underwea",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "mach671-mcd-credito",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "mach671-mcd-debito",
+      "2026-12-13",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-bar-sociedad",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-comunidad-feliz",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-extralife",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-juan-valdes",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-jumbo-prime",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-pronto-copec",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-ruca-bar",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-sbarro",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-sokobox",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-temu-antiguo",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-temu-nuevo",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-tienda-colo-colo",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ],
+    [
+      "tenpo59-we-are-four",
+      "2026-12-11",
+      "200",
+      "conservada"
+    ]
+  ],
+  "research": [
+    {
+      "merchant": "Nike",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Fabrics",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Fabrics",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Sabores del Ají Seco",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "Restaurante Misti",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "DO Sushi",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Autentiko French Takos",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Sushi Thai",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Trattoria Santtino",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "Hacienda El Llano",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "Candela Bistro",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Club de San Miguel",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Terrazza",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Loston Burger",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "Taringuita Mall Sport",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Don Sushito – Justo",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Tataki – Justo",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Puma",
+      "bank": "Banco de Chile",
+      "status": "pending",
+      "http": [
+        "sin consulta",
+        "301 redirect"
+      ]
+    },
+    {
+      "merchant": "Green Lab",
+      "bank": "Banco de Chile",
+      "status": "contradictory",
+      "http": [
+        "sin consulta",
+        "302 self"
+      ]
+    },
+    {
+      "merchant": "Casa Vitalis",
+      "bank": "Banco de Chile",
+      "status": "pending",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "Club Deportivo Alto Los Pinos",
+      "bank": "Banco de Chile",
+      "status": "pending",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "ProwashGo",
+      "bank": "Banco de Chile",
+      "status": "pending",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "QB Restaurant Bar",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "Visa Days Navidad",
+      "bank": "Banco de Chile",
+      "status": "expired",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "Visa Doce-doce",
+      "bank": "Banco de Chile",
+      "status": "expired",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "Unimarc",
+      "bank": "BancoEstado",
+      "status": "verified",
+      "http": [
+        "200",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Ari Nikkei",
+      "bank": "Cencosud Scotiabank",
+      "status": "verified",
+      "http": [
+        "200",
+        "200"
+      ]
+    },
+    {
+      "merchant": "FlixBus",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Bioparque Buinzoo",
+      "bank": "Banco de Chile",
+      "status": "contradictory",
+      "http": [
+        "302 self",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Jumbo",
+      "bank": "Scotiabank",
+      "status": "verified",
+      "http": [
+        "200",
+        "robots_unavailable",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Unimarc",
+      "bank": "MACHBANK",
+      "status": "verified",
+      "http": [
+        "200"
+      ]
+    },
+    {
+      "merchant": "PedidosYa — Regalos y tiendas",
+      "bank": "MACHBANK",
+      "status": "verified",
+      "http": [
+        "200"
+      ]
+    },
+    {
+      "merchant": "Unimarc — PedidosYa",
+      "bank": "MACHBANK",
+      "status": "verified",
+      "http": [
+        "200"
+      ]
+    },
+    {
+      "merchant": "Dunkin’",
+      "bank": "Banco de Chile",
+      "status": "contradictory",
+      "http": [
+        "302 self",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Temu — usuario nuevo",
+      "bank": "Tenpo",
+      "status": "verified",
+      "http": [
+        "200",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Temu — usuario antiguo",
+      "bank": "Tenpo",
+      "status": "verified",
+      "http": [
+        "200",
+        "200"
+      ]
+    },
+    {
+      "merchant": "Transvip",
+      "bank": "Banco de Chile",
+      "status": "verified",
+      "http": [
+        "sin consulta",
+        "200"
+      ]
+    },
+    {
+      "merchant": "La Sociedad",
+      "bank": "Banco de Chile",
+      "status": "pending",
+      "http": [
+        "sin consulta"
+      ]
+    },
+    {
+      "merchant": "Cnit",
+      "bank": "Santander",
+      "status": "verified",
+      "http": [
+        "200"
+      ]
+    }
+  ]
+}
