@@ -58,7 +58,7 @@ test('Worker intercepts all static paths and publishes no secondary hostname by 
   assert.equal(config.assets.run_worker_first, true);
   assert.equal(config.assets.directory, './probe');
   assert.equal(config.workers_dev, false);
-  assert.equal(config.previews_enabled, false);
+  assert.equal(config.preview_urls, false);
 });
 
 test('anonymous users get a sign-in page and cannot fetch HTML or JSON directly', async () => {
