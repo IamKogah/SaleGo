@@ -884,14 +884,19 @@ document.addEventListener('change',async e=>{
   const {queue}=JSON.parse(await file.text());
   if(!adminOK65()||seq!==admin64.seq||!output.isConnected)return;
   if(!Array.isArray(queue)||queue.length>3000)throw Error();
-  const groups=new Map();
+  const groups=new Map(), unique=new Map();
   for(const row of queue){
-   if(row.status!=='pending'||!banks.includes(row.bank)||typeof row.reason!=='string'||typeof row.url!=='string')throw Error();
-   const key=row.bank+' · '+row.reason.slice(0,80);
-   if(!groups.has(key))groups.set(key,[]);
-   groups.get(key).push(row.url.slice(0,500));
+   if(!['pending','resolved'].includes(row.status)||!banks.includes(row.bank)||typeof row.reason!=='string'||typeof row.url!=='string')throw Error();
+   const id=row.id||JSON.stringify([row.bank,row.url,row.reason]);
+   if(!unique.has(id)||row.status==='resolved')unique.set(id,row);
   }
-  output.innerHTML='<p>Solo revisión local. Sin cambios en el catálogo.</p>'+[...groups].map(([key,links])=>
+  for(const row of unique.values()){
+   const key=(row.status==='resolved'?'Resuelta':'Pendiente')+' · '+row.bank+' · '+row.reason.slice(0,100);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(row.url.slice(0,500)+(row.id?' · ID '+String(row.id).slice(0,64):''));
+  }
+  const open=[...unique.values()].filter(row=>row.status==='pending').length;
+  output.innerHTML='<p>'+open+' pendientes · '+(unique.size-open)+' resueltas. Cerrar una revisión no aprueba la campaña.</p>'+[...groups].map(([key,links])=>
    `<details><summary>${E(key)} · ${links.length}</summary><ul>${links.map(url=>'<li>'+E(url)+'</li>').join('')}</ul></details>`).join('');
  }catch{if(adminOK65()&&seq===admin64.seq)output.textContent='Archivo de revisión no válido.'}
  input.value='';
