@@ -1,0 +1,13 @@
+SaleGo 6.9.6 | S15 · HF2-iOS | 460 fichas | Solo pruebas privadas
+Comprueba la etiqueta S15 · HF2-iOS arriba y en Smart Delivery antes de probar la fecha.
+1. Extrae todo el ZIP. Necesitas Python 3.10 o posterior de python.org para Windows.
+2. Conecta el PC y el iPhone a la misma red doméstica de confianza. Evita redes de invitados y VPN.
+3. Abre Iniciar.cmd. Pulsa Enter si la primera IP corresponde al Wi-Fi. Si tienes dudas, consulta la IPv4 de Wi-Fi con ipconfig y escríbela en la ventana. Permite Python solo en redes privadas si Windows pregunta.
+4. Escanea el QR que se abre en el PC. Si no aparece abre Abrir-iPhone.html. También puedes copiar la dirección http://...:8080/ de la ventana en Safari. Mantén el PC encendido y la ventana abierta. Si falla, prueba la misma URL en el PC y revisa que el router permita comunicación entre dispositivos. No abras puertos de Internet ni desactives el firewall.
+5. Prueba navegación, filtros, tarjetas de ejemplo, favoritos y búsqueda. No uses datos personales. No abras enlaces externos. El catálogo corresponde al corte de diciembre de 2026 y las fechas condicionan la disponibilidad.
+6. HTTP local no valida el service worker ni la instalación y recarga PWA sin conexión. Usa el portal HTTPS privado con tu cuenta de propietario en Safari. Alternativamente, HTTPS.cmd requiere cert.pem (cadena de servidor) y key.pem (clave privada) junto a servidor.py, fuera de site. El certificado debe incluir la IP local como SAN y ser de confianza en el teléfono. No compartas la clave ni aceptes advertencias. El ZIP no incluye certificados. Si no tienes certificado usa HTTP solo para pruebas básicas.
+7. Con HTTPS válido, abre Safari, Compartir, Añadir a pantalla de inicio. Abre desde el icono con conexión, guarda un favorito, cierra, activa modo avión con Wi-Fi apagado, abre otra vez y comprueba el favorito. Reconecta y vuelve a primer plano.
+8. Cierra con Ctrl+C. Borra los datos de prueba en equipos compartidos. Cualquier dispositivo de la red privada con acceso al PC podría ver la vista mientras está encendida.
+Solo archivos de la interfaz y catálogo. Sin configuración de cuentas, Firebase ni envíos push.
+
+Extrae esta version en otra carpeta y cierra el servidor anterior. Comprueba las fechas, calendario, nombres, descuentos, altura de tarjetas y bancos en vertical y horizontal.

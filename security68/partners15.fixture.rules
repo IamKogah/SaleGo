@@ -1,0 +1,22 @@
+// Synthetic data only. Never deploy to a banking project.
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /organizations/{org}/redeemed/{grant} {
+   function active() {
+    return request.auth != null && request.auth.token.email_verified == true
+     && get(/databases/$(database)/documents/organizations/$(org)/operators/$(request.auth.uid)).data.active == true;
+   }
+   function validGrant() {
+    let ticket = get(/databases/$(database)/documents/organizations/$(org)/issued/$(grant)).data;
+    return ticket.enabled == true && ticket.start <= request.time && request.time < ticket.end;
+   }
+   allow get: if active();
+   allow create: if active() && validGrant()
+     && request.resource.data.keys().hasOnly(['operator','at'])
+     && request.resource.data.operator == request.auth.uid
+     && request.resource.data.at == request.time;
+   // No list, update or delete. Only the demo fixture can issue grants or roles.
+  }
+ }
+}
