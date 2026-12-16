@@ -9,24 +9,25 @@ Activas y futuras se refieren a la ventana de compra al corte. Renovación cuent
 | Banco | Fichas | Activas | Futuras | Renovación | Sin fechas | Vencidas al 1/1 | Aplicables en enero |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Banco BICE | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Banco de Chile | 118 | 118 | 0 | 56 | 62 | 56 | 0 |
-| Banco Falabella | 5 | 5 | 0 | 5 | 0 | 5 | 0 |
+| Banco de Chile | 119 | 119 | 0 | 56 | 63 | 56 | 0 |
+| Banco Falabella | 7 | 7 | 0 | 7 | 0 | 7 | 0 |
 | BancoEstado | 14 | 14 | 0 | 14 | 0 | 14 | 0 |
 | BancoEstado / MACHBANK | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Bci | 188 | 188 | 0 | 188 | 0 | 188 | 0 |
 | Bci / MACHBANK | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cencosud Scotiabank | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Coopeuch | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Itaú | 80 | 80 | 0 | 46 | 0 | 46 | 34 |
+| Itaú | 79 | 79 | 0 | 46 | 0 | 46 | 33 |
 | Itaú / Mastercard | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| MACHBANK | 6 | 6 | 0 | 6 | 0 | 6 | 0 |
+| Lider Bci | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| MACHBANK | 7 | 7 | 0 | 7 | 0 | 7 | 0 |
 | Santander | 9 | 9 | 0 | 9 | 0 | 9 | 0 |
 | Scotiabank | 15 | 15 | 0 | 15 | 0 | 15 | 0 |
 | Tarjeta abc | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Tarjeta Hites | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Tenpo | 14 | 14 | 0 | 14 | 0 | 14 | 0 |
 
-De las 449 fichas, 353 vencen antes del 1 de enero, 62 no tienen fechas aplicables en enero y 34 sí las tienen. Las 62 sin fechas incluyen diez variantes Justo, ocho continuidades del Sprint 08 y las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.
+De las 452 fichas, 356 vencen antes del 1 de enero, 63 no tienen fechas aplicables en enero y 33 sí las tienen. Las 63 sin fechas incluyen Transfer Win, diez variantes Justo, ocho continuidades del Sprint 08 y las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.
 
 ### Fechas habilitadas por el catálogo actual
 
@@ -63,7 +64,6 @@ Proyección sujeta a revisión de fuentes y a las condiciones de cada ficha. No 
 - Itaú · [Wanting Chile](https://itaubeneficios.cl/hogar/wanting-chile/) · 6, 7, 13, 14, 20, 21, 27, 28 · fin 2027-02-28
 - Itaú · [Barros Negros Restaurant — Machalí](https://itaubeneficios.cl/jueves-gourmet/barros-negros-restaurant/) · 7, 14, 21, 28 · fin 2027-02-28
 - Itaú · [Bohmoz & Co — Concepción](https://itaubeneficios.cl/restaurantes/bohmoz-co/) · 7, 14, 21, 28 · fin 2027-01-31
-- Itaú · [Tololo Beach — La Serena](https://itaubeneficios.cl/lunes-gourmet/tololo-beach/) · 4, 11, 18, 25 · fin 2027-04-01
 - Itaú · [Sushi & Burger Home — Viña del Mar martes presencial](https://itaubeneficios.cl/martes-gourmet/sushi-burger-home-vina-del-mar/) · 5, 12, 19, 26 · fin 2027-02-28
 - Itaú · [Animal Cocktail Lab](https://itaubeneficios.cl/restaurantes/animal-cocktail-lab/) · 6, 7, 13, 14, 20, 21, 27, 28 · fin 2027-02-28
 
@@ -76,28 +76,28 @@ Todas las promociones aplicables son de Itaú. Se cuentan fichas por fecha antes
 | 2027-01-01 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
 | 2027-01-02 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-03 | 1 | UNNO Underwear |
-| 2027-01-04 | 9 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat, Tololo Beach — La Serena |
+| 2027-01-04 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
 | 2027-01-05 | 9 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería, Sushi & Burger Home — Viña del Mar martes presencial |
 | 2027-01-06 | 9 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile, Animal Cocktail Lab |
 | 2027-01-07 | 13 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile, Barros Negros Restaurant — Machalí, Bohmoz & Co — Concepción, Animal Cocktail Lab |
 | 2027-01-08 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
 | 2027-01-09 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-10 | 1 | UNNO Underwear |
-| 2027-01-11 | 9 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat, Tololo Beach — La Serena |
+| 2027-01-11 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
 | 2027-01-12 | 9 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería, Sushi & Burger Home — Viña del Mar martes presencial |
 | 2027-01-13 | 9 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile, Animal Cocktail Lab |
 | 2027-01-14 | 13 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile, Barros Negros Restaurant — Machalí, Bohmoz & Co — Concepción, Animal Cocktail Lab |
 | 2027-01-15 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
 | 2027-01-16 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-17 | 1 | UNNO Underwear |
-| 2027-01-18 | 9 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat, Tololo Beach — La Serena |
+| 2027-01-18 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
 | 2027-01-19 | 9 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería, Sushi & Burger Home — Viña del Mar martes presencial |
 | 2027-01-20 | 9 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile, Animal Cocktail Lab |
 | 2027-01-21 | 13 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile, Barros Negros Restaurant — Machalí, Bohmoz & Co — Concepción, Animal Cocktail Lab |
 | 2027-01-22 | 3 | UNNO Underwear, Ágape Restobar, Rhenania |
 | 2027-01-23 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-24 | 1 | UNNO Underwear |
-| 2027-01-25 | 9 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat, Tololo Beach — La Serena |
+| 2027-01-25 | 8 | UNNO Underwear, Happy Point, Sushisan, Mr. Wurster, Otto Cocina & Café — lunes, Tololo Beef, Cantina Varas, Chocolates Nougat |
 | 2027-01-26 | 9 | UNNO Underwear, Fuente Peruana, ZULU bar, Mr. Wurster, Viña Santa Cruz — tours y experiencias, Viceverza, Fina Estampa, La Crepería, Sushi & Burger Home — Viña del Mar martes presencial |
 | 2027-01-27 | 9 | UNNO Underwear, Viña Santa Cruz — tours y experiencias, Nikkei 419, Cocina Frau Holle, Sushi & Burger Home Reñaca, Durán Bar de Carnes, Sir Fausto, Wanting Chile, Animal Cocktail Lab |
 | 2027-01-28 | 13 | UNNO Underwear, Entre Ríeles, Happy Point, Laika Mascotas, Piso 28, Viña Santa Cruz — tours y experiencias, Cantina Montt, Trattoria Di Torlaschi, Coya, Wanting Chile, Barros Negros Restaurant — Machalí, Bohmoz & Co — Concepción, Animal Cocktail Lab |
@@ -105,9 +105,9 @@ Todas las promociones aplicables son de Itaú. Se cuentan fichas por fecha antes
 | 2027-01-30 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-31 | 1 | UNNO Underwear |
 
-## Banco de Chile · calendario de revalidación de 118 fichas
+## Banco de Chile · calendario de revalidación de 119 fichas
 
-El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 36. El corte de frescura es el último día de la revisión vigente. Antes de esa fecha, verificar cada ficha con el emisor. Mantener las fechas explícitas y suspender la incorporación si falta respaldo. Estas fechas no programan consultas automáticas.
+El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 37. El corte de frescura es el último día de la revisión vigente. Antes de esa fecha, verificar cada ficha con el emisor. Mantener las fechas explícitas y suspender la incorporación si falta respaldo. Estas fechas no programan consultas automáticas.
 
 | Corte | Acción | Total | Fichas |
 |---|---|---:|---|
@@ -135,9 +135,10 @@ El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 36. El co
 | 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [Lila Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lila-restaurant) · [Local Burger — Justo Chile/Edwards](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/local-burger-justo) · [Marcopolo — Valparaíso](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marcopolo) · [Marliz Café Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marliz) · [Natura Sushi — Justo Chile/Edwards](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-sushi-justo) |
 | 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [Okei Sushi — Justo Chile/Edwards](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/okei-sushi-justo) · [Otra Cozza](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/otra-cozza) · [ProwashGo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/prowashgo) · [Rent a Car Mackenna](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/rent-a-car-mackenna) · [Rent a Car S-Sur](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-s-sur) |
 | 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [Restaurante Hotel Cabaña del Lago](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-hotel-cabana-del-lago) · [Sushi Ryge — Justo Chile/Edwards](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushi-ryge-justo) · [Sushiban — web y app](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushiban-dto) · [Tamashi — Justo Chile/Edwards](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tamashi-justo) · [Tataki – Justo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tataki-justo) |
+| 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 1 | [Transfer Win — Carriel Sur](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/transfer-win) |
 | 2026-12-22 | Confirmar edición de diciembre. Exigir bases nuevas para enero. | 1 | [La Sociedad](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-sociedad-50visa) |
 
-## Revalidación de enero · 62 fichas de Banco de Chile
+## Revalidación de enero · 63 fichas de Banco de Chile
 
 Solo planificación. Las fechas teóricas no habilitan compras. Para cada día D, comprobar entre D − 7 y D la ficha y el listado del emisor, vigencia, tarjetas, canal, topes, exclusiones y disponibilidad. La primera ventana corresponde solo al primer día teórico. No renovar ni enviar alertas por proyección.
 
@@ -146,6 +147,7 @@ Se ordena por apertura de la ventana. Dentro de cada fecha se priorizan salud, f
 | Primera ventana | Prioridad | Ficha y fuente | Categoría | Fin anunciado | Días teóricos de enero | Control pendiente |
 |---|---|---|---|---|---|---|
 | 2026-12-25 a 2027-01-01 | P1 | [Rent a Car Mackenna](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/rent-a-car-mackenna) | Transporte | 2027-02-28 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Revisar condiciones y frescura |
+| 2026-12-25 a 2027-01-01 | P1 | [Transfer Win — Carriel Sur](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/transfer-win) | Transporte | 2027-02-28 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Revisar condiciones y frescura |
 | 2026-12-25 a 2027-01-01 | P1 | [Clínica Kibido — ortodoncia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-kibido) | Salud | 2027-06-30 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
 | 2026-12-25 a 2027-01-01 | P2 | [El Gran Machu Picchu — Concepción](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-gran-machu-picchu) | Gastronomía | 2027-02-28 | 1, 7, 8, 14, 15, 21, 22, 28, 29 | Revisar condiciones y frescura |
 | 2026-12-25 a 2027-01-01 | P3 | [Lila Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lila-restaurant) | Gastronomía | 2027-01-31 | 1, 2, 3, 8, 9, 10, 15, 16, 17, 22, 23, 24, 29, 30, 31 | Revisar condiciones y frescura |
@@ -210,27 +212,28 @@ Se ordena por apertura de la ventana. Dentro de cada fecha se priorizan salud, f
 
 ## Investigación de Dot
 
-Fuente [RESEARCH.json](RESEARCH.json), PR #44 f20ecb0. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
+Fuente [RESEARCH.json](RESEARCH.json), PR #44 4856450. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
 
 | Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |
 |---|---:|---:|---:|---:|---:|---:|
-| Banco BICE | 7 | 0 | 0 | 2 | 7 | 0 |
-| Banco de Chile | 98 | 1 | 0 | 74 | 8 | 2 |
-| Banco Falabella | 30 | 0 | 0 | 2 | 17 | 0 |
+| Banco BICE | 8 | 0 | 0 | 2 | 8 | 0 |
+| Banco de Chile | 100 | 1 | 0 | 76 | 8 | 2 |
+| Banco Falabella | 33 | 0 | 0 | 2 | 17 | 0 |
 | BancoEstado | 21 | 1 | 0 | 0 | 4 | 0 |
 | BancoEstado / MACHBANK | 1 | 0 | 0 | 0 | 1 | 0 |
 | Bci | 3 | 0 | 0 | 0 | 1 | 0 |
 | Bci / MACHBANK | 1 | 0 | 0 | 0 | 1 | 0 |
 | Cencosud Scotiabank | 5 | 0 | 0 | 0 | 2 | 0 |
 | Coopeuch | 1 | 0 | 0 | 0 | 1 | 0 |
-| Itaú | 47 | 42 | 0 | 1 | 1 | 0 |
+| Itaú | 51 | 43 | 0 | 1 | 4 | 0 |
 | Itaú / Mastercard | 3 | 0 | 0 | 0 | 3 | 0 |
-| MACHBANK | 13 | 0 | 0 | 0 | 2 | 0 |
-| Santander | 33 | 4 | 0 | 1 | 13 | 0 |
+| Lider Bci | 1 | 0 | 0 | 0 | 1 | 0 |
+| MACHBANK | 16 | 0 | 0 | 0 | 4 | 0 |
+| Santander | 34 | 4 | 0 | 1 | 14 | 0 |
 | Scotiabank | 32 | 2 | 1 | 0 | 7 | 0 |
 | Tarjeta abc | 1 | 0 | 0 | 0 | 1 | 0 |
 | Tarjeta Hites | 1 | 0 | 0 | 0 | 1 | 0 |
-| Tenpo | 9 | 0 | 1 | 0 | 4 | 0 |
+| Tenpo | 10 | 0 | 1 | 0 | 5 | 0 |
 
 ### Vigencias documentadas que cruzan enero
 
@@ -272,7 +275,6 @@ Fuente [RESEARCH.json](RESEARCH.json), PR #44 f20ecb0. Cada variante cuenta una 
 - Itaú · Wanting Chile · 2026-12-01 a 2027-02-28 · activa · en catálogo
 - Itaú · Barros Negros Restaurant — Machalí · 2026-12-01 a 2027-02-28 · activa · en catálogo
 - Itaú · Bohmoz & Co — Concepción · 2026-12-01 a 2027-01-31 · activa · en catálogo
-- Itaú · Tololo Beach — La Serena · 2026-12-01 a 2027-04-01 · activa · en catálogo
 - Itaú · Sushi & Burger Home — Viña del Mar martes presencial · 2026-12-01 a 2027-02-28 · activa · en catálogo
 - Itaú · La Jauría — adiestramiento presencial Santiago · 2026-10-30 a 2027-06-30 · activa · solo investigación
 - Itaú · Clínica Costa Verde — estética corporal · 2026-10-01 a 2027-01-31 · activa · solo investigación
@@ -286,6 +288,8 @@ Fuente [RESEARCH.json](RESEARCH.json), PR #44 f20ecb0. Cada variante cuenta una 
 - Itaú · Ágape Restobar — Itaú Business · 2026-12-01 a 2027-02-28 · activa · solo investigación
 - BancoEstado · Rindegastos — BancoEstado Pyme · 2026-02-03 a 2027-01-31 · activa · solo investigación
 - Tenpo · Tenpo — renovación dirigida de tarjeta física · 2026-12-16 a 2027-01-15 · futura · en catálogo
+- Itaú · Trattoria Di Torlaschi · 2026-12-01 a 2027-01-31 · activa · solo investigación
+- Itaú · Tololo Beef · 2026-12-01 a 2027-04-01 · activa · solo investigación
 
 ### Itaú · Sprint 06
 
@@ -293,14 +297,14 @@ Se revisaron 15 propuestas normales y cinco especiales. Se incorporaron 13 norma
 
 | Comercio y fuente | Tarjeta | Decisión y condiciones |
 |---|---|---|
-| [Tololo Beef](https://itaubeneficios.cl/lunes-gourmet/tololo-beef/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Legend. No incluye Black. No supongas un saldo independiente para Tololo Beach. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Tololo Beef](https://itaubeneficios.cl/lunes-gourmet/tololo-beef/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · No incluye Black. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. Business admite billetera digital. Confirma el saldo mensual por titular sin sumar límites entre tarjetas ni variantes. |
 | [Cantina Varas](https://itaubeneficios.cl/lunes-gourmet/cantina-varas/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Mastercard Black o Visa Signature. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
 | [Fogón Austral](https://itaubeneficios.cl/restaurantes/fogon-austral-3/) | Crédito o débito Itaú emitidos en Chile, titular persona natural sin giro comercial. | En revisión. Faltan los días especiales excluidos. Tampoco cubre menú de almuerzo ni happy hour. |
 | [Cocina Frau Holle](https://itaubeneficios.cl/miercoles-gourmet/cocina-frau-holle-2/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo variante Black. No sumes porcentajes ni topes de otras variantes. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. Para Business, confirma el saldo mensual por titular sin sumar un tope adicional. |
 | [Fina Estampa](https://itaubeneficios.cl/martes-gourmet/fina-estampa/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Legend. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. Para Business, confirma el saldo mensual por titular sin sumar un tope adicional. |
 | [La Crepería](https://itaubeneficios.cl/restaurantes/la-creperia/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo crédito Legend en Los Mirlos 220, local 3, Reñaca. Excluye débito y Business. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
 | [Rhenania](https://itaubeneficios.cl/restaurantes/rhenania/) | Crédito Itaú Legend, Mastercard Business, Visa Business o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo carta del restaurante. Confirma apertura en festivos. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $20.000 por titular. Confirma el saldo disponible. |
-| [Trattoria Di Torlaschi](https://itaubeneficios.cl/jueves-gourmet/trattoria-di-torlaschi-2/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Hotel Di Torlaschi, Valdivia. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Trattoria Di Torlaschi](https://itaubeneficios.cl/jueves-gourmet/trattoria-di-torlaschi-2/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Hotel Di Torlaschi, Valdivia. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. Business admite billetera digital. Confirma el saldo mensual por titular sin sumar límites entre tarjetas ni variantes. |
 | [Chocolates Nougat](https://itaubeneficios.cl/restaurantes/chocolates-nougat/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Mastercard Black o Visa Signature. No se incluye Legend. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $20.000 por titular. Confirma el saldo disponible. |
 | [Coya](https://itaubeneficios.cl/jueves-gourmet/coya/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Arica. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
 | [Sushi & Burger Home Reñaca](https://itaubeneficios.cl/miercoles-gourmet/sushi-burger-home-renaca/) | Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · No incluye el delivery del martes. No sumes topes por tarjeta. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
@@ -323,7 +327,7 @@ En los cinco restaurantes del Sprint 04, Itaú requiere consumo presencial, conf
 
 ## Sprint 07 · Compras y recompensas
 
-Itaú suma Barros Negros, Bohmoz & Co, Tololo Beach, Sushi & Burger Home Viña y Animal Cocktail Lab. En Animal se admite billetera solo con crédito y tarjeta física con crédito o débito. Se mantienen las exclusiones especiales. Copec con MACHBANK exige crédito virtual en la app y se mide por litro. Papa Johns con Tenpo exige cupón y mínimo de $15.000, sin tope confirmado. Estas dos últimas compras quedan fuera del cálculo automático y terminan en diciembre.
+El Sprint 07 incorporó Barros Negros, Bohmoz & Co, Sushi & Burger Home Viña y Animal Cocktail Lab. Tololo Beach pasó a cuarentena en el Sprint 11. En Animal se admite billetera solo con crédito y tarjeta física con crédito o débito. Se mantienen las exclusiones especiales. Copec con MACHBANK exige crédito virtual en la app y se mide por litro. Papa Johns con Tenpo exige cupón y mínimo de $15.000, sin tope confirmado. Estas dos últimas compras quedan fuera del cálculo automático y terminan en diciembre.
 
 Sin días de compra confirmados quedan Navidad Iluminada (evento), La Jauría (servicio de adiestramiento), Clínica Costa Verde (reserva sin detalle de tratamientos) y WeTransport. Despegar tiene condiciones contradictorias. Examedi, Vira Vira y Salcobrand requieren aclarar acceso, estadía o cobertura. Ver las [fuentes por ficha](RESEARCH.json).
 
@@ -405,7 +409,7 @@ Ahumada Falabella incorpora la web de medicamentos tras el contraste del Sprint 
 
 ## Sprint 10 · Cupón compartido y variantes de diciembre
 
-BCHJUSTO26 tiene dos usos mensuales por cliente para el grupo de diez comercios. No sumar usos ni topes. Las ocho fichas nuevas no precisan el ámbito de los $8.000. Don Sushito y Tataki lo aplican al pedido. El registro local de usos no acredita saldo ni disponibilidad. No hay cálculo automático ni avisos del grupo. Revalidar código, canal, tasa, tope y elegibilidad desde el 25/12 para la primera fecha teórica de enero.
+BCHJUSTO26 indica dos usos mensuales por cliente. El banco no confirma si son por comercio o compartidos. Se mantiene un contador común conservador. No sumar usos ni topes. Las ocho fichas nuevas no precisan el ámbito de los $8.000. Don Sushito y Tataki lo aplican al pedido. El registro local de usos no acredita saldo ni disponibilidad. No hay cálculo automático ni avisos del grupo. Revalidar código, canal, tasa, tope y elegibilidad desde el 25/12 para la primera fecha teórica de enero.
 
 | Banco | Ficha y fuente | Descuento | Fin anunciado |
 |---|---|---|---|
@@ -426,6 +430,14 @@ BCHJUSTO26 tiene dos usos mensuales por cliente para el grupo de diez comercios.
 | Banco Falabella | [Juan Valdez — viernes Banco Falabella](https://www.bancofalabella.cl/descuentos/detalle/juan-valdez) | 40% en bebidas preparadas en barra | 2026-12-31 |
 
 La Sureña permanece pendiente. La tasa y los días de noviembre no acreditan continuidad. Las cuatro variantes CMR Days cuentan con fuente comercial y carecen de contraste bancario. No trasladar condiciones entre campañas.
+
+## Sprint 11 · Validación final
+
+Tololo Beach queda en cuarentena para Legend y Business por las diferencias de horario y de sucursal. Se retiran los lunes 4, 11, 18 y 25 de enero. Tololo Beef mantiene sus lunes. Beef y Trattoria Di Torlaschi incorporan Business sin duplicar la ficha ni el saldo. No se habilita el 31/12 para Trattoria. Coya conserva solo sus productos previos.
+
+Transfer Win se limita a la compra presencial en Gran Concepción. El listado no basta para habilitar el canal web. No se presume fecha de traslado. Piwén conserva una ficha con las dos evidencias y requiere revalidación desde el 30/12 para el 06/01. El cupón Travel es para la web.
+
+Tottus 6% los lunes, Búho Chile con botón MACHBANK y Kento Gourmet terminan en diciembre. No habilitar enero por el convenio general Tottus.
 
 ## Smart Conditions · revisión multibanco
 
@@ -462,6 +474,7 @@ Estas fichas siguen fuera del catálogo, el comparador y las alertas. La fecha d
 | Santander · [Equipaje de bodega LATAM Pass — WorldMember Santander](https://banco.santander.cl/personas/tarjetas-de-credito/worldmember-limited-santander-latam-pass) | 2026-12-31 | Beneficio de viaje condicionado a tarjeta y elegibilidad del vuelo, sin días de compra. |
 | Scotiabank · [Cabify — aeropuerto RM](https://www.scotiarewards.cl/scclubfront/categoria/mundos/descuentos?beneficio=APPCABIFYAON2026) | 2026-12-31 | Confirmar distribución del tope entre viajes y el período del resumen. |
 | Scotiabank · [Krossbar — Factoría Italia](https://www.scotiarewards.cl/scclubfront/categoria/platosycomida/rutagourmet?beneficio=755) | 2026-12-31 | Falta modelar los días festivos y el horario de 13 a 17 h. |
+| Banco Falabella · [Tottus — despacho gratis Elite edición Tottus](https://assets.falabella.com/v3/assets/blt72431f7a08fe765a/bltbf58ca298e3b1376/6aa743bd35eddc273711d0a3/BASES_LEGALES-Despacho_gratis_Elite_-_Tottus_-_2026(150494.2).docx.pdf) | 2026-12-31 | Exige nivel Elite, mínimo final, cobertura y exclusiones por producto y evento. No habilitar como descuento general. |
 
 ### Condiciones especiales que siguen en revisión
 
@@ -534,7 +547,7 @@ Sprint 10 mantiene ambas cuarentenas y suma diez variantes Justo a las 108 ficha
 | [Wrangler](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wrangler) | 20% | online, presencial | 2027-03-31 | Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta 2026-12-21. Revalidar enero. |
 | [Haka Honu](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/haka-honu) | 30% | presencial | 2027-05-30 | Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta 2026-12-15. Revalidar enero. |
 | [Lippi](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lippi) | 30% | presencial | 2027-05-30 | Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta 2026-12-16. Revalidar enero. |
-| [Piwén](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen) | 25% | online, presencial | 2027-05-31 | Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta 2026-12-16. Revalidar enero. |
+| [Piwén](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen) | 25% | online, presencial | 2027-05-31 | Misma ficha. Contraste bancario y comercial. Revalidar desde el 30/12. |
 | [Dr. Pet](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dr-pet) | 25% | presencial | 2027-02-09 | Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta 2026-12-15. Revalidar enero. |
 | [El Volcán](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-volcan) | 20% | presencial, online | 2027-06-30 | Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta 2026-12-16. Revalidar enero. |
 | [Acuario Vivamar](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/acuario-vivamar) | 25% | presencial, online | 2028-02-28 | Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta 2026-12-21. Revalidar enero. |
@@ -577,3 +590,5 @@ Sprint 10 mantiene ambas cuarentenas y suma diez variantes Justo a las 108 ficha
 | [Inagi — Justo Chile/Edwards](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/inagi-justo) | 30% | online | 2027-06-30 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
 | [Okei Sushi — Justo Chile/Edwards](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/okei-sushi-justo) | 30% | online | 2027-06-30 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
 | [Natura Sushi — Justo Chile/Edwards](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-sushi-justo) | 30% | online | 2027-06-30 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
+| [Piwén](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen) | 25% | presencial, online | 2027-05-31 | Misma ficha. Contraste bancario y comercial. Revalidar desde el 30/12. |
+| [Transfer Win — Carriel Sur](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/transfer-win) | 30% en presencial según listado del banco | presencial | 2027-02-28 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |

@@ -17,7 +17,7 @@ test('January availability excludes expired campaigns across all 31 days',()=>{
  for(let i=1;i<=31;i++){
   day=ctx.compare.day='2027-01-'+String(i).padStart(2,'0');
   // Sunday through Saturday. Only Itaú has January purchase days in this snapshot.
-  const expected=[1,9,9,9,13,3,2][new Date(day).getUTCDay()];
+  const expected=[1,8,9,9,13,3,2][new Date(day).getUTCDay()];
   const visible=ctx.filtered(), compared=ctx.compareRows();
   assert.equal(visible.length,expected,day);
   assert.deepEqual(Array.from(visible,x=>x.o.id).sort(),Array.from(compared,x=>x.o.id).sort());
@@ -36,7 +36,7 @@ test('January availability excludes expired campaigns across all 31 days',()=>{
   'Tololo Beef','Cantina Varas','Cocina Frau Holle','Fina Estampa','La Crepería','Rhenania',
   'Trattoria Di Torlaschi','Chocolates Nougat','Coya','Sushi & Burger Home Reñaca',
   'Durán Bar de Carnes','Puppies and Kittens','Wanting Chile','Sir Fausto',
-  'Barros Negros Restaurant — Machalí','Bohmoz & Co — Concepción','Tololo Beach — La Serena',
+  'Barros Negros Restaurant — Machalí','Bohmoz & Co — Concepción',
   'Sushi & Burger Home — Viña del Mar martes presencial','Animal Cocktail Lab'].sort());
 });
 
@@ -46,14 +46,14 @@ test('expired favorites remain visible as history, including both Temu variants'
  assert.equal(history.length,offers.length);
  assert.equal(fav.size,offers.length);
  const past=history.filter(({o})=>o.end<day);
- assert.equal(past.length,353);
+ assert.equal(past.length,356);
  assert.ok(past.every(({o,n})=>ctx.status(o,n)==='Vencido'));
  assert.deepEqual(Array.from(past,({o})=>o.variant59).filter(Boolean).sort().filter(x=>['nuevo','antiguo'].includes(x)),['antiguo','nuevo']);
 });
 
 test('bank evidence supports the December addition without automatic renewals',()=>{
  const rows=offers.filter(o=>o.bank==='Banco de Chile');
- assert.equal(rows.length,118);
+ assert.equal(rows.length,119);
  assert.ok(rows.every(o=>!holds[o.id]));
  const item=rows.find(o=>o.id==='chile69-la-sociedad-50visa');
  const source=research.find(o=>o.merchant===item.name&&o.bank===item.bank);

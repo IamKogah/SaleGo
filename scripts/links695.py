@@ -12,6 +12,14 @@ from commercial695 import FILES, HOLDS, RESEARCH, ROOT, day_now, read, urlkey
 from precision673 import HOSTS, NoRedirect, UA, catalog_source
 
 RESEARCH_HOSTS = {
+    'assets.falabella.com',
+    'goplus.shell.cl',
+    'tololo.cl',
+    'ww2.copec.cl',
+    'www.covermanager.com',
+    'www.liderbci.cl',
+    'www.piwen.cl',
+    'www.shell.cl',
     'media.ucsc.cl','www.farmaciasahumada.cl',
     'all.accor.com',
     'assets.ctfassets.net',

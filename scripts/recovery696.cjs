@@ -19,6 +19,11 @@ function januaryQueue(offers,research){
  for(const row of offers){
   if(row.bank!=='Banco de Chile'||row.end<stamp(1)||row.start>stamp(31))continue;
   const evidence=research.filter(r=>r.bank===row.bank&&r.sources.some(s=>s.url===row.url));
+  // Piwén has two confirmations of the same calendar. Do not count it twice.
+  if(row.id==='chile69-piwen'&&evidence.length===2&&evidence.every(x=>
+    x.status==='verified'&&!x.conflicts.length&&x.merchant===row.name&&x.end===row.end&&
+    x.discount===row.discount&&String(x.days)===String(row.days)&&
+    [...x.channels].sort().join() === [...row.channels].sort().join()))evidence.pop();
   const [r]=evidence;
   const verified=evidence.length===1&&r.status==='verified'&&!r.conflicts.length&&r.end===row.end&&Array.isArray(r.days);
   const days=verified?Array.from({length:31},(_,i)=>i+1).filter(i=>{
@@ -65,7 +70,7 @@ function calendar(offers){
   groups.get(key).push(row);
  }
  const lines=['## Banco de Chile · calendario de revalidación de '+rows.length+' fichas','',
-  'El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 36. El corte de frescura es el último día de la revisión vigente. Antes de esa fecha, verificar cada ficha con el emisor. Mantener las fechas explícitas y suspender la incorporación si falta respaldo. Estas fechas no programan consultas automáticas.','',
+  'El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 37. El corte de frescura es el último día de la revisión vigente. Antes de esa fecha, verificar cada ficha con el emisor. Mantener las fechas explícitas y suspender la incorporación si falta respaldo. Estas fechas no programan consultas automáticas.','',
   '| Corte | Acción | Total | Fichas |','|---|---|---:|---|'];
  for(const [key,items] of [...groups].sort(([a],[b])=>a.localeCompare(b))){
   const names=items.map(o=>'['+o.name+']('+o.url+')').sort((a,b)=>a.localeCompare(b,'es'));

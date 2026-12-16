@@ -27,6 +27,7 @@ function conditions(research){
 }
 
 const decisions={
+ 'Tottus — despacho gratis Elite edición Tottus':'Exige nivel Elite, mínimo final, cobertura y exclusiones por producto y evento. No habilitar como descuento general.',
  'Cabify — aeropuerto RM':'Confirmar distribución del tope entre viajes y el período del resumen.',
  'Krossbar — Factoría Italia':'Falta modelar los días festivos y el horario de 13 a 17 h.',
  'Equipaje de bodega LATAM Pass — WorldMember Santander':'Beneficio de viaje condicionado a tarjeta y elegibilidad del vuelo, sin días de compra.',

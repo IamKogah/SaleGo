@@ -48,7 +48,7 @@ class Collector(unittest.TestCase):
     def test_pinned_review(self):
         records=read(ROOT/'docs/control-center/RESEARCH.json')['records']
         offers=[o for o in read(ROOT/'site/ofertas.json') if o.get('manual696')]
-        self.assertEqual(len(offers),65)
+        self.assertEqual(len(offers),69)
         day=dt.date(2026,12,15)
         for o in offers:
             validate_activation(o,records,day)
@@ -67,7 +67,7 @@ class Collector(unittest.TestCase):
     def test_business_shares_cap(self):
         records=read(ROOT/'docs/control-center/RESEARCH.json')['records']
         variants=[o for o in read(ROOT/'site/itau_expansion.json') if o.get('business_url')]
-        self.assertEqual(len(variants),4)
+        self.assertEqual(len(variants),6)
         for o in variants:
             validate_activation(o,records,dt.date(2026,12,15))
             self.assertEqual((o['cap_scope'],o['cap_period'],o['cap_clp']),('holder','monthly',100000))

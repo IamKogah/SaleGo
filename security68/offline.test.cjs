@@ -65,3 +65,33 @@ test('Commercial holds apply to cached, partial and refreshed public data',async
  assert.ok(x.ctx.offers.includes(ok));
  assert.equal(x.ctx.allowed695([blocked,second]).length,0);
 });
+test('previous Beach snapshot and stale supplements cannot reintroduce the quarantined branch',async()=>{
+ const beach={id:'itau696-tololo-beach'},beef={id:'itau696-tololo-beef'};
+ const x=fixture({'./itau_expansion.json':[beach,beef]},{complete:true,offers:[beach,beef]});
+ const ready=x.run();
+ assert.deepEqual(Array.from(x.ctx.offers,o=>o.id),[beef.id]);
+ await ready;
+ for(const rows of [x.ctx.offers,x.writes[0][1].offers,x.alerts[0]]){
+  assert.ok(!rows.some(o=>o.id===beach.id));
+  assert.ok(rows.some(o=>o.id===beef.id));
+ }
+});
+test('returning to a cached app recovers without an online event or overriding manual imports',async()=>{
+ const x=fixture();
+ x.ctx.navigator={onLine:false};
+ x.ctx.syncMode='cached';
+ x.listeners.focus();
+ assert.equal(x.requests.length,0);
+ x.ctx.navigator.onLine=true;
+ x.ctx.stored=[];
+ x.listeners.focus();
+ assert.equal(x.requests.length,0);
+ x.ctx.stored=null;
+ x.listeners.focus();
+ x.listeners.focus();
+ await x.run();
+ assert.equal(x.ctx.syncMode,'live');
+ x.listeners.focus();
+ assert.equal(x.writes.length,1);
+ assert.equal(x.requests.length,4);
+});

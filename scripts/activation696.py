@@ -16,7 +16,8 @@ def validate_activation(row,research,today):
     if not pair or digest(row)!=pair['offer']:
         raise ValueError('Variante fuera de aprobación')
     name=row['name']+(' — Itaú Business' if row.get('business_url') else '')
-    sources=[x for x in research if x['bank']==row['bank'] and x['merchant']==name]
+    sources=[x for x in research if x['bank']==row['bank'] and x['merchant'] in (row['name'],name)
+             and (not row.get('business_url') or x['sources'][0]['url']==row['business_url'])]
     if len(sources)!=1 or digest(sources[0])!=pair['evidence'] or sources[0]['status']!='verified':
         raise ValueError('Revalidar condiciones bancarias')
     if not 0 <= (today-dt.date.fromisoformat(row['checked'])).days <= 7:

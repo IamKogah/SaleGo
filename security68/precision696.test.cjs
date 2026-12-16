@@ -8,7 +8,7 @@ for(const start of ['const percent=','function hourMatches(','function reviewedE
 
 const additions=offers.filter(o=>o.id.startsWith('itau696-'));
 test('Itaú offers match the bank evidence and monthly balances are mandatory',()=>{
- assert.equal(additions.length,29);
+ assert.equal(additions.length,28);
  for(const o of additions){
   const r=research.find(x=>x.bank===o.bank&&x.sources[0].url===o.url);
   assert.equal(r.status,'verified');
@@ -67,8 +67,8 @@ test('credit products, debit eligibility and separate Otto campaigns',()=>{
 
 test('ongoing offers never turn missing dates or caps into unlimited benefits',()=>{
  const rows=offers.filter(o=>o.commercial_start===null&&o.checked==='2026-12-15');
- assert.equal(rows.length,49);
- assert.equal(rows.filter(o=>o.manual696).length,32);
+ assert.equal(rows.length,51);
+ assert.equal(rows.filter(o=>o.manual696).length,34);
  for(const o of rows){
   assert.ok(ctx.applies(o,o.dates[0]));
   assert.equal(ctx.applies(o,'2026-12-14'),false);
@@ -115,10 +115,10 @@ test('Sprint 06 keeps product variants and monthly caps scoped to one campaign',
  };
  for(const [name,allowed] of [
   ['Rhenania',['Legend','Black','Signature','Mastercard Business','Visa Business']],
-  ['Tololo Beef',['Legend']],['La Crepería',['Legend']],['Fina Estampa',['Legend','Visa Business','Mastercard Business']],
+  ['Tololo Beef',['Legend','Mastercard Business','Visa Business']],['La Crepería',['Legend']],['Fina Estampa',['Legend','Visa Business','Mastercard Business']],
   ['Chocolates Nougat',['Black','Signature']],['Cantina Varas',['Black','Signature']],
   ['Cocina Frau Holle',['Black','Signature','Visa Business','Mastercard Business']],['Coya',['Black','Signature']],
-  ['Trattoria Di Torlaschi',['Legend']],['Sushi & Burger Home Reñaca',['Legend','Black','Signature']],
+  ['Trattoria Di Torlaschi',['Legend','Mastercard Business','Visa Business']],['Sushi & Burger Home Reñaca',['Legend','Black','Signature']],
   ['Durán Bar de Carnes',['Legend','Black','Signature']]]){
   const o=lookup(name);
   assert.equal(o.cap_clp,['Rhenania','Chocolates Nougat'].includes(name)?20000:100000);

@@ -8,5 +8,10 @@
     "checked": "2026-12-15",
     "reason": "El parque vende entradas solo por web y la ficha bancaria incluye boletería. La página del comercio no confirma el porcentaje.",
     "source": "https://www.buinzoo.cl/planifica-tu-visita/horarios-y-valores/"
+  },
+  "itau696-tololo-beach": {
+    "checked": "2026-12-15",
+    "source": "https://www.tololo.cl/beach/",
+    "reason": "Horario del lunes contradictorio. El texto bancario describe Tololo Beef. Confirmar apertura y beneficio en Beach antes de reactivar."
   }
 }

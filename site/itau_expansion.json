@@ -1342,18 +1342,20 @@
     "bank": "Itaú",
     "category": "Gastronomía",
     "discount": "40%",
-    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+    "card": "Crédito Itaú emitido en Chile. Legend para titular persona natural sin giro, o Visa Business o Mastercard Business.",
     "start": "2026-12-01",
     "end": "2027-04-01",
     "days": [
       1
     ],
-    "terms": "Solo Legend. No incluye Black. No supongas un saldo independiente para Tololo Beach. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "terms": "No incluye Black. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. Business admite billetera digital. Confirma el saldo mensual por titular sin sumar límites entre tarjetas ni variantes.",
     "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beef/",
     "checked": "2026-12-15",
     "id": "itau696-tololo-beef",
     "card_products": [
-      "Legend"
+      "Legend",
+      "Visa Business",
+      "Mastercard Business"
     ],
     "card_types": [
       "Crédito"
@@ -1365,7 +1367,8 @@
     "reviewed_58": true,
     "cap_clp": 100000,
     "cap_period": "monthly",
-    "cap_scope": "holder"
+    "cap_scope": "holder",
+    "business_url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beef-3/"
   },
   {
     "name": "Cantina Varas",
@@ -1534,18 +1537,20 @@
     "bank": "Itaú",
     "category": "Gastronomía",
     "discount": "40%",
-    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+    "card": "Crédito Itaú emitido en Chile. Legend para titular persona natural sin giro, o Visa Business o Mastercard Business.",
     "start": "2026-12-01",
     "end": "2027-01-31",
     "days": [
       4
     ],
-    "terms": "Hotel Di Torlaschi, Valdivia. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "terms": "Hotel Di Torlaschi, Valdivia. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. Business admite billetera digital. Confirma el saldo mensual por titular sin sumar límites entre tarjetas ni variantes.",
     "url": "https://itaubeneficios.cl/jueves-gourmet/trattoria-di-torlaschi-2/",
     "checked": "2026-12-15",
     "id": "itau696-trattoria-di-torlaschi-2",
     "card_products": [
-      "Legend"
+      "Legend",
+      "Visa Business",
+      "Mastercard Business"
     ],
     "card_types": [
       "Crédito"
@@ -1560,7 +1565,8 @@
     "cap_scope": "holder",
     "excluded_dates": [
       "2026-12-31"
-    ]
+    ],
+    "business_url": "https://itaubeneficios.cl/jueves-gourmet/trattoria-di-torlaschi-4/"
   },
   {
     "name": "Chocolates Nougat",
@@ -1848,36 +1854,6 @@
     "reviewed_precision": true,
     "reviewed_58": true,
     "cap_clp": 20000,
-    "cap_period": "monthly",
-    "cap_scope": "holder"
-  },
-  {
-    "name": "Tololo Beach — La Serena",
-    "bank": "Itaú",
-    "category": "Gastronomía",
-    "discount": "40%",
-    "card": "Crédito Itaú Legend emitido en Chile; titular persona natural sin giro.",
-    "start": "2026-12-01",
-    "end": "2027-04-01",
-    "days": [
-      1
-    ],
-    "terms": "Local Tololo Beach de La Serena. Solo Legend. No sumes topes con Tololo Beef. Avisa al pedir la cuenta. Consumo en local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma saldo disponible.",
-    "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beach/",
-    "checked": "2026-12-15",
-    "id": "itau696-tololo-beach",
-    "card_products": [
-      "Legend"
-    ],
-    "card_types": [
-      "Crédito"
-    ],
-    "channels": [
-      "presencial"
-    ],
-    "reviewed_precision": true,
-    "reviewed_58": true,
-    "cap_clp": 100000,
     "cap_period": "monthly",
     "cap_scope": "holder"
   },

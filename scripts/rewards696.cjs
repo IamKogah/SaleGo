@@ -21,7 +21,7 @@ function report(records){
  const rows=rewards(records);
  const source=o=>'['+o.merchant+']('+o.sources[0].url+')';
  return ['## Sprint 07 · Compras y recompensas','',
- 'Itaú suma Barros Negros, Bohmoz & Co, Tololo Beach, Sushi & Burger Home Viña y Animal Cocktail Lab. En Animal se admite billetera solo con crédito y tarjeta física con crédito o débito. Se mantienen las exclusiones especiales. Copec con MACHBANK exige crédito virtual en la app y se mide por litro. Papa Johns con Tenpo exige cupón y mínimo de $15.000, sin tope confirmado. Estas dos últimas compras quedan fuera del cálculo automático y terminan en diciembre.','',
+ 'El Sprint 07 incorporó Barros Negros, Bohmoz & Co, Sushi & Burger Home Viña y Animal Cocktail Lab. Tololo Beach pasó a cuarentena en el Sprint 11. En Animal se admite billetera solo con crédito y tarjeta física con crédito o débito. Se mantienen las exclusiones especiales. Copec con MACHBANK exige crédito virtual en la app y se mide por litro. Papa Johns con Tenpo exige cupón y mínimo de $15.000, sin tope confirmado. Estas dos últimas compras quedan fuera del cálculo automático y terminan en diciembre.','',
  'Sin días de compra confirmados quedan Navidad Iluminada (evento), La Jauría (servicio de adiestramiento), Clínica Costa Verde (reserva sin detalle de tratamientos) y WeTransport. Despegar tiene condiciones contradictorias. Examedi, Vira Vira y Salcobrand requieren aclarar acceso, estadía o cobertura. Ver las [fuentes por ficha](RESEARCH.json).','',
  'La obtención del código y el período de canje siguen sin confirmar. El fin de uso se refiere al cupón ya obtenido. No se estima un valor en pesos ni se generan alertas de compra.','',
  '| Fuente | Requisito y recompensa | Último uso |','|---|---|---|',

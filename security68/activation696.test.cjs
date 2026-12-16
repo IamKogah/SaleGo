@@ -8,7 +8,7 @@ test('offline snapshot retains reviewed bank variants with a bounded calendar',(
   vm.runInContext(html.split('\n').find(line=>line.startsWith(start)),ctx);
  const cached=JSON.parse(JSON.stringify(offers));
  assert.ok(ctx.valid(cached));
- assert.equal(rows.length,65);
+ assert.equal(rows.length,69);
  for(const o of cached.filter(x=>x.manual696)){
   const source=research.find(r=>r.merchant===o.name&&r.bank===o.bank);
   assert.equal(source.status,'verified');
@@ -38,9 +38,9 @@ test('bank, payment and channel filters exclude incompatible variants',()=>{
  const ids=()=>Array.from(ctx.filtered(),x=>x.o.id).sort();
  assert.deepEqual(ids(),[204,207,210].map(i=>row(i).id));
  ctx.state.bank='Banco Falabella';
- assert.deepEqual(ids(),[row(212).id,row(290).id]);
+ assert.deepEqual(ids(),[212,290,308,311].map(i=>row(i).id));
  ctx.state.channel='presencial';
- assert.deepEqual(ids(),[212,290,291,305].map(i=>row(i).id));
+ assert.deepEqual(ids(),[212,290,291,305,308,311].map(i=>row(i).id));
  ctx.state.bank='Scotiabank';
  assert.deepEqual(ids(),[]);
  ctx.state.channel='online';
@@ -72,4 +72,23 @@ test('search, personalization and alerts use the selected bank and verified date
  assert.ok(ctx.alertItems().some(x=>x.id===row(204).id));
  ctx.offers=[{...row(204),status:'pending'}];
  assert.equal(ctx.alertItems().length,0);
+});
+test('release eligibility stays inside the documented channel and product boundaries',()=>{
+ const win=row(307);
+ assert.deepEqual(win.channels,['presencial']);
+ assert.equal(win.commercial_start,null);
+ assert.ok(ctx.applies(win,'2026-12-22'));
+ assert.ok(!ctx.applies(win,'2026-12-23'));
+ assert.equal(row(310).minimum_clp,25001);
+ assert.ok(!ctx.applies(row(308),'2027-01-04'));
+ assert.equal(offers.filter(o=>o.name==='Piwén'&&o.bank==='Banco de Chile').length,1);
+ assert.ok(!offers.some(o=>o.id==='itau696-tololo-beach'));
+ for(const name of ['Tololo Beef','Trattoria Di Torlaschi']){
+  const matches=offers.filter(o=>o.name===name&&o.bank==='Itaú');
+  assert.equal(matches.length,1);
+  assert.ok(matches[0].card_products.includes('Visa Business'));
+  assert.equal(matches[0].cap_clp,100000);
+  assert.equal(matches[0].cap_period,'monthly');
+ }
+ assert.ok(!offers.find(o=>o.id==='itau696-coya').card_products.some(s=>s.includes('Business')));
 });

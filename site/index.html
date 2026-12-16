@@ -436,7 +436,7 @@ function couponPanel696(o){
  if(!state||!applies(o,day))return '';
  const options=Array.from({length:state.limit+1},(_,i)=>`<option value="${i}" ${state.used===i?'selected':''}>${i} de ${state.limit}</option>`).join('');
  return `<section class="panel"><b>Cupón compartido · ${E(o.coupon_code)}</b>
- <p>Registra el total del mes entre todos los comercios de este cupón. Solo se guarda en este dispositivo y perfil.</p>
+ <p>El banco no aclara si los usos se comparten. Registra un único total mensual por precaución. Solo se guarda en este dispositivo y perfil.</p>
  <label>Usos del mes <select class="field" data-coupon696="${E(o.id)}"><option value="">Sin registrar</option>${options}</select></label>
  <p class="small" role="status" id="couponStatus696">${state.exhausted?'Límite mensual declarado alcanzado. ':' '}Confirma la disponibilidad con el banco.</p></section>`;
 }
@@ -952,7 +952,7 @@ render();if(new URLSearchParams(location.search).get("push")==="1")go("alerts");
 let catalogFlight68=null;
 // También cubre copias anteriores, suplementos e importaciones locales.
 function allowed695(rows){
- const blocked695=["chile69-dunkin-dto","chile69-bioparque-buinzoo"];
+ const blocked695=["chile69-dunkin-dto","chile69-bioparque-buinzoo","itau696-tololo-beach"];
  return rows.some(o=>blocked695.includes(o.id))?rows.filter(o=>!blocked695.includes(o.id)):rows;
 }
 function renderCatalog693(){
@@ -999,6 +999,10 @@ async function catalogRefresh68(){
  try{const z=await fetch('./estado.json',{cache:'no-store',signal:controller.signal});if(z.ok&&z.headers.get('X-SaleGo-Cache')!=='offline'){const st=await z.json();if(stored===null&&offers===a){syncInfo+=' Última ejecución informada: '+(st.date||'no disponible')+'. Pendientes: '+(st.pending??'—')+'. Fuentes con errores: '+Object.values(st.sources||{}).filter(x=>x.errors?.length).length+'.';if(typeof state!=='undefined'&&state.page==='settings')render()}}}catch{}finally{clearTimeout(timer)}
 }
 function refresh(){if(location.protocol==='file:'||stored!==null)return Promise.resolve();if(catalogFlight68)return catalogFlight68;catalogFlight68=catalogRefresh68().catch(()=>{if(stored!==null)return;syncMode='error';syncInfo=freshness();renderCatalog693()}).finally(()=>{catalogFlight68=null});return catalogFlight68}
+// After an offline relaunch some mobile browsers omit the online event.
+window.addEventListener('focus',()=>{
+ if(stored===null&&!catalogFlight68&&['cached','error'].includes(syncMode)&&navigator.onLine)refresh();
+});
 window.addEventListener('online',()=>{if(stored!==null||syncMode==='live')return;const pending=catalogFlight68;if(pending)pending.then(()=>{if(stored===null&&syncMode!=='live')refresh()});else refresh()});
 refresh();if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
