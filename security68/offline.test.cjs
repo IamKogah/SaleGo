@@ -95,3 +95,12 @@ test('returning to a cached app recovers without an online event or overriding m
  assert.equal(x.writes.length,1);
  assert.equal(x.requests.length,4);
 });
+test('old pooled Justo snapshots are hidden until corrected data arrives',async()=>{
+ const old={id:'multi696-280',coupon_group:'chile-justo-26',usage_scope:'customer'};
+ const current={...old,usage_scope:'customer_restaurant',coupon_restaurant:'local-burger-justo'};
+ const x=fixture({'./itau_expansion.json':[current]},{complete:true,offers:[old,{id:'other'}]});
+ const ready=x.run();
+ assert.deepEqual(Array.from(x.ctx.offers,o=>o.id),['other']);
+ await ready;
+ assert.equal(x.ctx.offers.find(o=>o.id===old.id).usage_scope,'customer_restaurant');
+});

@@ -121,8 +121,14 @@ def exercise(browser, device, origin, baseline):
     detail.locator('[data-action=close]').click()
     search.fill('Inagi')
     page.locator('#results [data-detail="multi696-285"]').click()
-    assert detail.locator('[data-coupon696]').input_value()=='2'
+    assert detail.locator('[data-coupon696]').count()==0
     assert 'inagi.cl' in detail.inner_text()
+    detail.locator('[data-action=close]').click()
+    for term,code,used in [('Relativo','321',''),('Local Burger','280','2')]:
+        search.fill(term)
+        page.locator(f'#results [data-detail="multi696-{code}"]').click()
+        assert detail.locator('[data-coupon696]').input_value()==used
+        if not used: detail.locator('[data-action=close]').click()
     detail.locator('[data-coupon696]').select_option('')
     detail.locator('[data-action=close]').click()
     search.fill('')

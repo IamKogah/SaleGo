@@ -8367,9 +8367,10 @@
     "coupon_code": "BCHJUSTO26",
     "usage_limit": 2,
     "usage_period": "monthly",
-    "usage_scope": "customer",
+    "usage_scope": "customer_restaurant",
     "cap_scope": null,
-    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente. No se confirma un cupo por comercio. Registra los usos juntos por precaución. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado.",
+    "coupon_restaurant": "local-burger-justo"
   },
   {
     "bank": "Banco de Chile",
@@ -8413,9 +8414,10 @@
     "coupon_code": "BCHJUSTO26",
     "usage_limit": 2,
     "usage_period": "monthly",
-    "usage_scope": "customer",
+    "usage_scope": "customer_restaurant",
     "cap_scope": null,
-    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente. No se confirma un cupo por comercio. Registra los usos juntos por precaución. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado.",
+    "coupon_restaurant": "la-fuente-carrera-justo"
   },
   {
     "bank": "Banco de Chile",
@@ -8459,9 +8461,10 @@
     "coupon_code": "BCHJUSTO26",
     "usage_limit": 2,
     "usage_period": "monthly",
-    "usage_scope": "customer",
+    "usage_scope": "customer_restaurant",
     "cap_scope": null,
-    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente. No se confirma un cupo por comercio. Registra los usos juntos por precaución. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado.",
+    "coupon_restaurant": "tamashi-justo"
   },
   {
     "bank": "Banco de Chile",
@@ -8505,9 +8508,10 @@
     "coupon_code": "BCHJUSTO26",
     "usage_limit": 2,
     "usage_period": "monthly",
-    "usage_scope": "customer",
+    "usage_scope": "customer_restaurant",
     "cap_scope": null,
-    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente. No se confirma un cupo por comercio. Registra los usos juntos por precaución. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado.",
+    "coupon_restaurant": "kento-sushi-justo"
   },
   {
     "bank": "Banco de Chile",
@@ -8551,9 +8555,10 @@
     "coupon_code": "BCHJUSTO26",
     "usage_limit": 2,
     "usage_period": "monthly",
-    "usage_scope": "customer",
+    "usage_scope": "customer_restaurant",
     "cap_scope": null,
-    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente. No se confirma un cupo por comercio. Registra los usos juntos por precaución. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado.",
+    "coupon_restaurant": "sushi-ryge-justo"
   },
   {
     "bank": "Banco de Chile",
@@ -8597,9 +8602,9 @@
     "coupon_code": "BCHJUSTO26",
     "usage_limit": 2,
     "usage_period": "monthly",
-    "usage_scope": "customer",
+    "usage_scope": null,
     "cap_scope": null,
-    "terms": "Solo en App Justo o inagi.cl. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente. No se confirma un cupo por comercio. Registra los usos juntos por precaución. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+    "terms": "Solo en App Justo o inagi.cl. Cupón BCHJUSTO26. Dos usos mensuales por cliente. El banco no aclara si se comparten entre restaurantes. Confirma antes de usar. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado."
   },
   {
     "bank": "Banco de Chile",
@@ -8643,9 +8648,10 @@
     "coupon_code": "BCHJUSTO26",
     "usage_limit": 2,
     "usage_period": "monthly",
-    "usage_scope": "customer",
+    "usage_scope": "customer_restaurant",
     "cap_scope": null,
-    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente. No se confirma un cupo por comercio. Registra los usos juntos por precaución. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado.",
+    "coupon_restaurant": "okei-sushi-justo"
   },
   {
     "bank": "Banco de Chile",
@@ -8689,9 +8695,10 @@
     "coupon_code": "BCHJUSTO26",
     "usage_limit": 2,
     "usage_period": "monthly",
-    "usage_scope": "customer",
+    "usage_scope": "customer_restaurant",
     "cap_scope": null,
-    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente. No se confirma un cupo por comercio. Registra los usos juntos por precaución. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado.",
+    "coupon_restaurant": "natura-sushi-justo"
   },
   {
     "bank": "Banco de Chile",
@@ -8735,9 +8742,9 @@
     "coupon_code": "BCHJUSTO26",
     "usage_limit": 2,
     "usage_period": "monthly",
-    "usage_scope": "customer",
-    "cap_scope": "order",
-    "terms": "Solo en App Justo o donsushito.cl/pedir. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente. No se confirma un cupo por comercio. Registra los usos juntos por precaución. Tope de $8.000 aplicado al pedido. No incluye despacho. No acumulable. Mínimo no informado."
+    "usage_scope": null,
+    "cap_scope": null,
+    "terms": "Solo en App Justo o donsushito.cl/pedir. Cupón BCHJUSTO26. Dos usos mensuales por cliente. El banco no aclara si se comparten entre restaurantes. Confirma antes de usar. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado."
   },
   {
     "bank": "Banco de Chile",
@@ -8781,9 +8788,9 @@
     "coupon_code": "BCHJUSTO26",
     "usage_limit": 2,
     "usage_period": "monthly",
-    "usage_scope": "customer",
-    "cap_scope": "order",
-    "terms": "Solo en App Justo o tataki.cl. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente. No se confirma un cupo por comercio. Registra los usos juntos por precaución. Tope de $8.000 aplicado al pedido. No incluye despacho. No acumulable. Mínimo no informado."
+    "usage_scope": null,
+    "cap_scope": null,
+    "terms": "Solo en App Justo o tataki.cl. Cupón BCHJUSTO26. Dos usos mensuales por cliente. El banco no aclara si se comparten entre restaurantes. Confirma antes de usar. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado."
   },
   {
     "bank": "Banco Falabella",
@@ -9049,5 +9056,364 @@
       "2026-12-21",
       "2026-12-22"
     ]
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "10% en web o 15% en vitaminas, minerales y suplementos",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-02-28",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Farmacias",
+    "id": "multi696-230",
+    "name": "Farmex — ficha de farmacia",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmex-dto",
+    "start": "2026-12-15",
+    "commercial_start": null,
+    "manual696": true,
+    "reward_kind": "direct",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "terms": "Solo farmex.cl. CHILE10 para 10% web o CHILE15 para 15% en vitaminas, minerales y suplementos. No combinables entre sí ni con otras promociones. Excluye despacho. Tope y mínimo no informados."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Restaurantes",
+    "id": "multi696-321",
+    "name": "Relativo — Justo",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/relativo-justo",
+    "start": "2026-12-15",
+    "commercial_start": null,
+    "manual696": true,
+    "reward_kind": "direct",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "cap_scope": null,
+    "usage_scope": "customer_restaurant",
+    "coupon_restaurant": "relativo-justo",
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Restaurantes",
+    "id": "multi696-322",
+    "name": "Sushi Home — Justo",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushi-home-justo",
+    "start": "2026-12-15",
+    "commercial_start": null,
+    "manual696": true,
+    "reward_kind": "direct",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "cap_scope": null,
+    "usage_scope": "customer_restaurant",
+    "coupon_restaurant": "sushi-home-justo",
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "25%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Restaurantes",
+    "id": "multi696-323",
+    "name": "Pizzería Roma — Justo",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pizzeria-roma-justo",
+    "start": "2026-12-15",
+    "commercial_start": null,
+    "manual696": true,
+    "reward_kind": "direct",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "cap_scope": null,
+    "usage_scope": "customer_restaurant",
+    "coupon_restaurant": "pizzeria-roma-justo",
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Restaurantes",
+    "id": "multi696-324",
+    "name": "Hocha — Justo",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hocha-justo",
+    "start": "2026-12-15",
+    "commercial_start": null,
+    "manual696": true,
+    "reward_kind": "direct",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "cap_scope": null,
+    "usage_scope": "customer_restaurant",
+    "coupon_restaurant": "hocha-justo",
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Restaurantes",
+    "id": "multi696-325",
+    "name": "Happy Gelato — Justo",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/happy-gelato-justo",
+    "start": "2026-12-15",
+    "commercial_start": null,
+    "manual696": true,
+    "reward_kind": "direct",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "cap_scope": null,
+    "usage_scope": "customer_restaurant",
+    "coupon_restaurant": "happy-gelato-justo",
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26. Hasta dos usos mensuales por cliente y restaurante, contando todas las sucursales y tarjetas. Tope informado de $8.000 sin ámbito confirmado. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "20%",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-03-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Restaurantes",
+    "id": "multi696-326",
+    "name": "Mandala Food & Bar",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+    "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/mandala-food-bar",
+    "start": "2026-12-15",
+    "commercial_start": null,
+    "manual696": true,
+    "reward_kind": "direct",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "terms": "Solicita al pagar presencialmente en Carlos Antúnez 1823, Providencia, de 17:00 a 22:00. No acumulable con otras ofertas, menú ni promociones. Tope y mínimo no informados.",
+    "hours": [
+      {
+        "start": "17:00",
+        "end": "22:00"
+      }
+    ]
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "20%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Alimentos",
+    "id": "multi696-327",
+    "name": "Tendencias Gourmet",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tendencias-gourmet",
+    "start": "2026-12-15",
+    "commercial_start": null,
+    "manual696": true,
+    "reward_kind": "direct",
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "terms": "Solo web del comercio. Sigue el procedimiento oficial del banco en el sitio del comercio. No acumulable. Tope y mínimo no informados."
   }
 ]

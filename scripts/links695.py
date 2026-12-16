@@ -12,6 +12,7 @@ from commercial695 import FILES, HOLDS, RESEARCH, ROOT, day_now, read, urlkey
 from precision673 import HOSTS, NoRedirect, UA, catalog_source
 
 RESEARCH_HOSTS = {
+    'farmex.cl', 'www.survip.cl', 'www.mandalafood.cl',
     'assets.falabella.com',
     'goplus.shell.cl',
     'tololo.cl',

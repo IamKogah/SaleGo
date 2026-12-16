@@ -8,7 +8,7 @@ test('offline snapshot retains reviewed bank variants with a bounded calendar',(
   vm.runInContext(html.split('\n').find(line=>line.startsWith(start)),ctx);
  const cached=JSON.parse(JSON.stringify(offers));
  assert.ok(ctx.valid(cached));
- assert.equal(rows.length,69);
+ assert.equal(rows.length,77);
  for(const o of cached.filter(x=>x.manual696)){
   const source=research.find(r=>r.merchant===o.name&&r.bank===o.bank);
   assert.equal(source.status,'verified');

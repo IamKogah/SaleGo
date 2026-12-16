@@ -23,6 +23,7 @@ def fingerprint(o):return merchant(o),norm(o.get('card')),norm(o.get('discount')
 COPEC696 = 'https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026'
 
 ACTIVATION_SOURCES={
+ ('Banco de Chile', 'https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/mandala-food-bar'),
  ('Banco de Chile', 'https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/aquachile'),
  ('Banco de Chile', 'https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/farmacias-cruz-verde'),
  ('Banco de Chile', 'https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/fundo-sofruco'),

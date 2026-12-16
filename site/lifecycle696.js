@@ -53,11 +53,11 @@ function reviewQueue(offers,day=today()){
  }).sort((a,b)=>a.bank.localeCompare(b.bank,'es')||a.priority-b.priority||
    a.due.localeCompare(b.due)||a.end.localeCompare(b.end)||a.id.localeCompare(b.id));
 }
-// The allowance belongs to the issuer and coupon, independent of the offer ID.
+// Separate restaurant counts. Legacy pooled records cannot be attributed safely.
 function couponState(o,day,records){
- if(!valid(day)||!o?.coupon_group||!o.bank||o.usage_scope!=='customer'||o.usage_period!=='monthly'||
+ if(!valid(day)||!o?.coupon_group||!o.bank||o.usage_scope!=='customer_restaurant'||!o.coupon_restaurant||o.usage_period!=='monthly'||
     !Number.isSafeInteger(o.usage_limit)||o.usage_limit<1||o.usage_limit>20)return null;
- const key=JSON.stringify([o.bank,o.coupon_group]),month=day.slice(0,7);
+ const key=JSON.stringify([o.bank,o.coupon_group,o.coupon_restaurant]),month=day.slice(0,7);
  const value=records?.[key];
  const used=value?.month===month&&Number.isSafeInteger(value.used)&&value.used>=0&&value.used<=o.usage_limit?value.used:null;
  return {key,month,used,limit:o.usage_limit,exhausted:used===o.usage_limit};
@@ -71,7 +71,7 @@ function recordCoupon(o,day,records,used){
  return next;
 }
 function block(o){
- if(o.coupon_group)return 'Cupón compartido. Confirma usos y tope con el banco.';
+ if(o.coupon_group)return 'Cupón Justo. Confirma usos y tope con el banco.';
  if(o.manual696)return 'Confirma productos, medio de pago y condiciones del banco. Sin cálculo automático.';
  if(rewardKind(o)!=='direct')return 'Recompensa fuera del cálculo directo';
  if(o.conflict===true||['pending','contradictory'].includes(o.status))return 'Condiciones en revisión';

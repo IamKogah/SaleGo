@@ -25,16 +25,18 @@ def validate_activation(row,research,today):
 
 
 def validate_coupons(rows):
-    # A shared code is one pool across merchants, never one pool per card or shop.
-    groups={}
+    # Only issuer-listed restaurants have a counter. Cap scope remains unknown.
+    restaurants=set()
     for row in rows:
-        group=row.get('coupon_group')
-        if not group:
+        if not row.get('coupon_group'):
             continue
-        key=(row['bank'],row['coupon_code'])
-        rule=(group,row['usage_limit'],row['usage_period'],row['usage_scope'])
-        if groups.setdefault(key,rule)!=rule or not row.get('manual696'):
+        slug=row.get('coupon_restaurant')
+        if (not row.get('manual696') or digest(row)!=APPROVED.get(row['id'],{}).get('offer')
+                or row.get('cap_scope') is not None or slug and slug in restaurants
+                or row.get('usage_scope')!=('customer_restaurant' if slug else None)):
             raise ValueError('Límite de cupón compartido incoherente')
+        if slug:
+            restaurants.add(slug)
 
 
 def distinct(a,b):

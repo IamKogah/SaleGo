@@ -56,7 +56,7 @@ function report(){
   lines.push(table([bank,rows.length,count(rows,active),count(rows,future),count(rows,o=>active(o)&&o.end<first),
    count(rows,o=>o.end>=first&&o.start<=last&&!jan(o)),count(rows,o=>o.end<first),count(rows,jan)]));
  }
- lines.push('', 'De las '+offers.length+' fichas, '+count(offers,o=>o.end<first)+' vencen antes del 1 de enero, '+count(offers,o=>o.end>=first&&!jan(o))+' no tienen fechas aplicables en enero y '+count(offers,jan)+' sí las tienen. Las 63 sin fechas incluyen Transfer Win, diez variantes Justo, ocho continuidades del Sprint 08 y las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.', '', '### Fechas habilitadas por el catálogo actual','',
+ lines.push('', 'De las '+offers.length+' fichas, '+count(offers,o=>o.end<first)+' vencen antes del 1 de enero, '+count(offers,o=>o.end>=first&&!jan(o))+' no tienen fechas aplicables en enero y '+count(offers,jan)+' sí las tienen. Las 70 sin fechas incluyen Farmex web, Mandala, Transfer Win, quince variantes Justo, ocho continuidades del Sprint 08 y las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.', '', '### Fechas habilitadas por el catálogo actual','',
  'Proyección sujeta a revisión de fuentes y a las condiciones de cada ficha. No garantiza disponibilidad en enero.','');
  for(const o of offers.filter(jan)){
   const days=Array.from({length:31},(_,i)=>i+1).filter(i=>ctx.applies(o,'2027-01-'+String(i).padStart(2,'0')));
@@ -72,7 +72,7 @@ function report(){
  }
  lines.push('',...require('./recovery696.cjs').calendar(offers),'',...require('./recovery696.cjs')(offers,research));
  lines.push('','## Investigación de Dot','',
- 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 4856450. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
+ 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 70e6f0e. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
  '| Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |',
  '|---|---:|---:|---:|---:|---:|---:|');
  for(const bank of banks){
@@ -106,16 +106,18 @@ function report(){
   '## Sprint 08 · Diciembre sin renovación','',
   '50 variantes de compra directa, incluidas 30 del preflight y ocho continuidades de Banco de Chile. Diecinueve tienen inicio comercial desconocido. La verificación del 15/12 solo respalda la ventana operativa hasta el 22/12. Revalidar antes de ofrecer días posteriores. La fecha final contractual no amplía la frescura. No hay cálculo automático ni envío push para estas fichas.','',
   '| Banco | Ficha y fuente | Canal | Fin anunciado |','|---|---|---|---|',
-  ...offers.filter(o=>o.manual696&&Number(o.id.split("-")[1])>=185&&Number(o.id.split("-")[1])<280).map(o=>table([o.bank,'['+o.name+']('+o.url+')',o.channels.join(', '),o.end])),'',
+  ...offers.filter(o=>o.manual696&&o.id!=="multi696-230"&&Number(o.id.split("-")[1])>=185&&Number(o.id.split("-")[1])<280).map(o=>table([o.bank,'['+o.name+']('+o.url+')',o.channels.join(', '),o.end])),'',
   'Ahumada Falabella incorpora la web de medicamentos tras el contraste del Sprint 10. Excluye billeteras y teléfono. Sakura solo admite crédito CMR, sin teléfono. Se separan los calendarios de Ahumada BancoEstado. El cupón mensual de Scotiabank no se multiplica por tienda.','',
-  '## Sprint 10 · Cupón compartido y variantes de diciembre','',
-  'BCHJUSTO26 indica dos usos mensuales por cliente. El banco no confirma si son por comercio o compartidos. Se mantiene un contador común conservador. No sumar usos ni topes. Las ocho fichas nuevas no precisan el ámbito de los $8.000. Don Sushito y Tataki lo aplican al pedido. El registro local de usos no acredita saldo ni disponibilidad. No hay cálculo automático ni avisos del grupo. Revalidar código, canal, tasa, tope y elegibilidad desde el 25/12 para la primera fecha teórica de enero.','',
+  '## Sprints 10 y 12 · Justo y variantes de diciembre','',
+  '[BCHJUSTO26](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo) permite hasta dos usos por cliente, restaurante y mes en doce marcas expresas. Las cinco nuevas son Relativo, Sushi Home, Pizzería Roma, Hocha y Happy Gelato. Sin contador para Inagi, Don Sushito y Tataki. Los $8.000 carecen de ámbito confirmado en las quince variantes. Sin cálculo, saldo ni alertas. Revalidar código, canal, tasa, tope y elegibilidad desde el 25/12 para la primera fecha teórica de enero.','',
   '| Banco | Ficha y fuente | Descuento | Fin anunciado |','|---|---|---|---|',
   ...offers.filter(o=>o.coupon_group||o.manual696&&Number(o.id.split('-')[1])>=290&&Number(o.id.split('-')[1])<=305).map(o=>table([o.bank,'['+o.name+']('+o.url+')',o.discount,o.end])),'',
   'La Sureña permanece pendiente. La tasa y los días de noviembre no acreditan continuidad. Las cuatro variantes CMR Days cuentan con fuente comercial y carecen de contraste bancario. No trasladar condiciones entre campañas.','',
+  '## Sprint 12 · Revalidación comercial','',
+  'Revisar desde el 25/12 las cinco altas Justo, Mandala presencial de lunes a sábado de 17 a 22 h y Farmex Banco de Chile exclusivamente web. No sumar los cupones CHILE10 y CHILE15. Tendencias Gourmet vence en diciembre. Farmex Itaú queda pendiente por días y productos. Las cuotas de Fresa Solar no son descuento. Tololo Beach sigue en cuarentena.','',
   '## Sprint 11 · Validación final','',
   'Tololo Beach queda en cuarentena para Legend y Business por las diferencias de horario y de sucursal. Se retiran los lunes 4, 11, 18 y 25 de enero. Tololo Beef mantiene sus lunes. Beef y Trattoria Di Torlaschi incorporan Business sin duplicar la ficha ni el saldo. No se habilita el 31/12 para Trattoria. Coya conserva solo sus productos previos.','',
-  'Transfer Win se limita a la compra presencial en Gran Concepción. El listado no basta para habilitar el canal web. No se presume fecha de traslado. Piwén conserva una ficha con las dos evidencias y requiere revalidación desde el 30/12 para el 06/01. El cupón Travel es para la web.','',
+  'Transfer Win se limita a la compra presencial en Gran Concepción. El listado no basta para habilitar el canal web. No se presume fecha de traslado. Piwén conserva una ficha con la evidencia consolidada y requiere revalidación desde el 30/12 para el 06/01. El cupón Travel es para la web.','',
   'Tottus 6% los lunes, Búho Chile con botón MACHBANK y Kento Gourmet terminan en diciembre. No habilitar enero por el convenio general Tottus.','',
   ...require('./conditions696.cjs').report(research,offers),
   '## Banco de Chile · decisiones por variante','',

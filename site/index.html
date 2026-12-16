@@ -121,7 +121,7 @@ const percent=o=>o.reviewed59?null:['delivery_percent','variable_percent'].inclu
 // Discrepancia documentada en data/comercios693.json. Solo afecta a esta revisión.
 function disputed693(o){return o.id==='chile69-dunkin-dto'&&o.checked==='2026-12-14'&&o.end==='2026-12-31'}
 function status(o,n){let t=today();const lifecycle=globalThis.lifecycle696?.classify(o,t);if(lifecycle==='quarantine')return 'Vigencia por confirmar';if(lifecycle==='expired')return 'Vencido';if(lifecycle==='future')return 'Programado · '+fmt(o.start);if(disputed693(o)&&o.end>=t)return 'Vigencia por confirmar';if(o.reviewed59&&o.day_unknown59&&o.end>=t)return 'Vigencia anunciada · confirma día';if(o.hours?.length&&applies(o,state.page==='calendar'?state.selected:t))return 'Horario limitado · '+o.hours.map(w=>w.start+'–'+w.end).join(', ');if(state.page==='calendar'&&n===state.selected&&n!==t)return n<t?'Histórico · '+fmt(n):'Programado · '+fmt(n);return o.end<t?'Vencido':applies(o,t)?(lifecycle==='expiring'?'Hoy · próximo a vencer':'Según calendario: hoy'):n?`Próx. ${fmt(n)}`:'Sin fecha próxima'}
-function offerCard(o,n){let p=photoFor(o);return `<article class="offer">${artwork(o)}<div class="offerbody"><div class="offer-meta"><span class="tag ${o.end<today()?'neutral':''}">${E(status(o,n))}</span><span>${E(o.category)}${o.reviewed59?' · '+E(kindLabel59(o)):''}</span></div><div class="offer-title"><div class="merchant">${E(o.name.trim())}<button class="linkbtn brand-link" data-brand-open="${E(brandKey(o))}">Ver comercio</button></div>${o.bank==='Tenpo'&&o.name==='Temu'&&o.variant59?`<span class="tag">Usuario ${E(o.variant59)} de Temu</span>`:''}<div class="deal ${o.reviewed59?'special59':''}">${E(o.kind59==='fixed_price'?clp(o.price59):o.discount)}</div></div><div class="bankname">${bankMark(o.bank)} ${E(o.bank)}</div><div class="offer-card">${I('card')}${E(o.card)}</div>${o.manual696?'<p class="small muted">'+E(o.channels.join(' · '))+' · '+(o.coupon_group?'Cupón compartido':'Verifica requisitos y disponibilidad')+'</p>':''}<div class="offer-bottom"><span class="small muted">Hasta ${E(fmt(o.end))}</span><button class="linkbtn" data-detail="${E(o.id)}" aria-label="Ver beneficio de ${E(o.name)} con ${E(o.bank)}">Ver beneficio ${I('arrow')}</button></div>${p?`<a class="credit" href="${E(p.page)}" target="_blank" rel="noopener noreferrer">Foto: ${E(p.author)} · ${E(p.license)}</a>`:''}</div></article>`}
+function offerCard(o,n){let p=photoFor(o);return `<article class="offer">${artwork(o)}<div class="offerbody"><div class="offer-meta"><span class="tag ${o.end<today()?'neutral':''}">${E(status(o,n))}</span><span>${E(o.category)}${o.reviewed59?' · '+E(kindLabel59(o)):''}</span></div><div class="offer-title"><div class="merchant">${E(o.name.trim())}<button class="linkbtn brand-link" data-brand-open="${E(brandKey(o))}">Ver comercio</button></div>${o.bank==='Tenpo'&&o.name==='Temu'&&o.variant59?`<span class="tag">Usuario ${E(o.variant59)} de Temu</span>`:''}<div class="deal ${o.reviewed59?'special59':''}">${E(o.kind59==='fixed_price'?clp(o.price59):o.discount)}</div></div><div class="bankname">${bankMark(o.bank)} ${E(o.bank)}</div><div class="offer-card">${I('card')}${E(o.card)}</div>${o.manual696?'<p class="small muted">'+E(o.channels.join(' · '))+' · '+(o.coupon_group?'Cupón Justo':'Verifica requisitos y disponibilidad')+'</p>':''}<div class="offer-bottom"><span class="small muted">Hasta ${E(fmt(o.end))}</span><button class="linkbtn" data-detail="${E(o.id)}" aria-label="Ver beneficio de ${E(o.name)} con ${E(o.bank)}">Ver beneficio ${I('arrow')}</button></div>${p?`<a class="credit" href="${E(p.page)}" target="_blank" rel="noopener noreferrer">Foto: ${E(p.author)} · ${E(p.license)}</a>`:''}</div></article>`}
 function empty(title,desc,action=''){return `<div class="empty">${I('search')}<h3>${E(title)}</h3><p class="muted small">${E(desc)}</p>${action}</div>`}
 function rowOffers(rows){
  if(!offers.length&&syncMode==='loading')return '<p role="status">Cargando descuentos…</p>';
@@ -435,8 +435,8 @@ function couponPanel696(o){
  const day=today(),state=lifecycle696.couponState(o,day,load('coupon-uses696',{}));
  if(!state||!applies(o,day))return '';
  const options=Array.from({length:state.limit+1},(_,i)=>`<option value="${i}" ${state.used===i?'selected':''}>${i} de ${state.limit}</option>`).join('');
- return `<section class="panel"><b>Cupón compartido · ${E(o.coupon_code)}</b>
- <p>El banco no aclara si los usos se comparten. Registra un único total mensual por precaución. Solo se guarda en este dispositivo y perfil.</p>
+ return `<section class="panel"><b>Cupón Justo · ${E(o.coupon_code)}</b>
+ <p>Registra hasta dos usos al mes en este restaurante entre todas tus tarjetas y sucursales. El total antiguo no se reparte entre restaurantes. Solo se guarda en este dispositivo y perfil.</p>
  <label>Usos del mes <select class="field" data-coupon696="${E(o.id)}"><option value="">Sin registrar</option>${options}</select></label>
  <p class="small" role="status" id="couponStatus696">${state.exhausted?'Límite mensual declarado alcanzado. ':' '}Confirma la disponibilidad con el banco.</p></section>`;
 }
@@ -569,7 +569,7 @@ function reviewedEstimate(o,amount,c){const no=reason=>({reason});const blocked=
 
 function compareEstimate(o,amount){
  if(o.reviewed69)return {reason:'Condiciones Banco de Chile: confirma requisitos y usa Smart Discounts'};
- if(o.coupon_group)return {reason:'Cupón compartido. Sin cálculo automático. Confirma usos y tope.'};
+ if(o.coupon_group)return {reason:'Cupón Justo. Sin cálculo automático. Confirma usos y tope.'};
  if(o.manual696)return {reason:'Revisa condiciones, canal y disponibilidad en la ficha. Sin cálculo automático.'};
  if(o.reviewed59)return {reason:specialNote59(o)+'; no se incluye en ranking automático'};
  if(o.reviewed_58)return reviewedEstimate(o,amount,compare);
@@ -953,7 +953,8 @@ let catalogFlight68=null;
 // También cubre copias anteriores, suplementos e importaciones locales.
 function allowed695(rows){
  const blocked695=["chile69-dunkin-dto","chile69-bioparque-buinzoo","itau696-tololo-beach"];
- return rows.some(o=>blocked695.includes(o.id))?rows.filter(o=>!blocked695.includes(o.id)):rows;
+ const hidden=o=>blocked695.includes(o.id)||(o.coupon_group&&o.usage_scope==='customer');
+ return rows.some(hidden)?rows.filter(o=>!hidden(o)):rows;
 }
 function renderCatalog693(){
  if(typeof state!=='undefined'&&state.page==='account'&&$('accountForm60'))return;
