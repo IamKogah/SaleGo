@@ -105,7 +105,27 @@ def exercise(browser, device, origin, baseline):
         assert 'Usuario '+variant+' de Temu' in page.inner_text('#results')
     search.fill('')
     page.locator('[data-action=togglefilters]').click()
+    page.click('[data-period=all]')
+    for bank in ('Banco de Chile','BancoEstado','Santander','Scotiabank','Banco Falabella',
+                 'Bci','MACHBANK','Itaú','Tenpo'):
+        page.select_option('#bankFilter',bank)
+        assert page.evaluate("""bank=>filtered().length>0 && filtered().every(r=>r.o.bank===bank)
+            && document.documentElement.scrollWidth<=innerWidth""",bank), bank
     page.select_option('#bankFilter','Banco de Chile')
+    search.fill('Local Burger')
+    assert page.locator('#results [data-detail="chile69-local-burger-visa"]').count()==1
+    page.locator('#results [data-detail="multi696-280"]').click()
+    assert detail.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+    detail.locator('[data-coupon696]').select_option('2')
+    assert 'alcanzado' in detail.locator('#couponStatus696').inner_text()
+    detail.locator('[data-action=close]').click()
+    search.fill('Inagi')
+    page.locator('#results [data-detail="multi696-285"]').click()
+    assert detail.locator('[data-coupon696]').input_value()=='2'
+    assert 'inagi.cl' in detail.inner_text()
+    detail.locator('[data-coupon696]').select_option('')
+    detail.locator('[data-action=close]').click()
+    search.fill('')
     assert page.evaluate("filtered().length>0 && filtered().every(r=>r.o.bank==='Banco de Chile')")
     page.fill('#search','La Fête Chocolat')
     page.click('[data-period=today]')

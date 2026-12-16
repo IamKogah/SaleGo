@@ -53,7 +53,25 @@ function reviewQueue(offers,day=today()){
  }).sort((a,b)=>a.bank.localeCompare(b.bank,'es')||a.priority-b.priority||
    a.due.localeCompare(b.due)||a.end.localeCompare(b.end)||a.id.localeCompare(b.id));
 }
+// The allowance belongs to the issuer and coupon, independent of the offer ID.
+function couponState(o,day,records){
+ if(!valid(day)||!o?.coupon_group||!o.bank||o.usage_scope!=='customer'||o.usage_period!=='monthly'||
+    !Number.isSafeInteger(o.usage_limit)||o.usage_limit<1||o.usage_limit>20)return null;
+ const key=JSON.stringify([o.bank,o.coupon_group]),month=day.slice(0,7);
+ const value=records?.[key];
+ const used=value?.month===month&&Number.isSafeInteger(value.used)&&value.used>=0&&value.used<=o.usage_limit?value.used:null;
+ return {key,month,used,limit:o.usage_limit,exhausted:used===o.usage_limit};
+}
+function recordCoupon(o,day,records,used){
+ const state=couponState(o,day,records);
+ if(!state||!inWindow(o,day)||used!==null&&(!Number.isSafeInteger(used)||used<0||used>state.limit))return null;
+ const next={...records};
+ if(used===null)delete next[state.key];
+ else next[state.key]={month:state.month,used};
+ return next;
+}
 function block(o){
+ if(o.coupon_group)return 'Cupón compartido. Confirma usos y tope con el banco.';
  if(o.manual696)return 'Confirma productos, medio de pago y condiciones del banco. Sin cálculo automático.';
  if(rewardKind(o)!=='direct')return 'Recompensa fuera del cálculo directo';
  if(o.conflict===true||['pending','contradictory'].includes(o.status))return 'Condiciones en revisión';
@@ -84,7 +102,7 @@ function inWindow(o,day){
  const state=classify(o,day);
  return state==='active'||state==='expiring';
 }
-const api=Object.freeze({reviewQueue,rewardKind,today,valid,classify,inWindow,rateFor,capLabel,eventLabels,block});
+const api=Object.freeze({couponState,recordCoupon,reviewQueue,rewardKind,today,valid,classify,inWindow,rateFor,capLabel,eventLabels,block});
 if(typeof module==='object'&&module.exports)module.exports=api;
 else root.lifecycle696=api;
 })(globalThis);

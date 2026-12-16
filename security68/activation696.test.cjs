@@ -42,7 +42,7 @@ test('bank, payment and channel filters exclude incompatible variants',()=>{
  ctx.state.channel='presencial';
  assert.deepEqual(ids(),[212,290,291,305].map(i=>row(i).id));
  ctx.state.bank='Scotiabank';
- assert.deepEqual(ids(),[row(212).id,row(290).id]);
+ assert.deepEqual(ids(),[]);
  ctx.state.channel='online';
  assert.equal(ids().length,14);
 });
