@@ -1927,12 +1927,17 @@
         "online"
       ],
       "code_required": "Pagar con la tarjeta elegible; consultar ficha de cada producto.",
-      "restrictions": "Convenio recurrente con vigencia 2027 anunciada; no garantiza ninguna tasa, inventario ni duración de SKU. No es oferta fija ni perpetua. Cobertura anunciada: todas las regiones; el beneficio se materializa al pagar y no se acumula con otras ofertas. No sustituye verificación de ficha de cada SKU ni resuelve Días D.",
+      "restrictions": "Convenio recurrente con vigencia 2027 anunciada; no garantiza ninguna tasa, inventario ni duración de SKU. No es oferta fija ni perpetua. Cobertura anunciada: todas las regiones; el beneficio se materializa al pagar y no se acumula con otras ofertas. No sustituye verificación de ficha de cada SKU ni resuelve Días D. Sprint 10: las bases minoristas de pollo/pavo, vacuno y 6% lunes terminan el 31/12/2026; la fecha del programa no les otorga continuidad.",
       "sources": [
         {
           "url": "https://www.bancofalabella.cl/descuentos/detalle/descuentos-exclusivos-tottus",
           "checked": "2026-12-15",
           "evidence": "El banco confirma el marco recurrente para CMR/débito hasta 31/12/2027; condiciones dependen de la oferta concreta. Ficha explicita ambas modalidades, cobertura nacional y no acumulación."
+        },
+        {
+          "url": "https://assets.falabella.com/v3/assets/blt72431f7a08fe765a/bltf6e0b2d4f842526d/6af5b9ad289292bd30aa4214/Bases_legales_Oportunidades_%C3%BAnicas_-_Julio_a_Diciembre_2026_(1).pdf",
+          "checked": "2026-12-15",
+          "evidence": "Tottus publica bases de ofertas concretas julio–diciembre 2026, independientes del marco bancario."
         }
       ],
       "checked": "2026-12-15",
@@ -3285,7 +3290,7 @@
       "days": [
         3
       ],
-      "start": null,
+      "start": "2026-07-01",
       "end": "2026-12-31",
       "cards": "CMR o débito Banco Falabella",
       "required_plan": null,
@@ -3293,15 +3298,21 @@
       "cap_period": null,
       "minimum_clp": null,
       "channels": [
+        "presencial",
         "online"
       ],
       "code_required": null,
-      "restrictions": "Canal Tottus.cl. Es una campaña de categoría, no el convenio genérico Tottus. No programar enero mientras no se aclare la fecha.",
+      "restrictions": "Edición diciembre respaldada en alcance y fecha por bases específicas de Tottus. Miércoles: carne de vacuno congelada y refrigerada; excluye fiambrería y formatos procesados/preparados enumerados. Máximo 8 kg por boleta. Compra con boleta, no factura; precio regular, sin acumulación salvo que se aplique el mejor precio. En Tottus.cl o app, pagar y programar despacho para el mismo día. Bases de compra 01/07–31/12/2026; no confundir con el convenio general 2027. Mantener contradictoria la posible extensión de la ficha bancaria, no habilitar enero.",
       "sources": [
         {
           "url": "https://www.bancofalabella.cl/descuentos/detalle/dias-d-20-carnes-de-vacuno",
           "checked": "2026-12-15",
           "evidence": "La ficha muestra 31/10/2027; el bloque legal al pie indica 31/12/2026 para Tottus.cl."
+        },
+        {
+          "url": "https://assets.falabella.com/v3/assets/blt72431f7a08fe765a/bltf6e0b2d4f842526d/6af5b9ad289292bd30aa4214/Bases_legales_Oportunidades_%C3%BAnicas_-_Julio_a_Diciembre_2026_(1).pdf",
+          "checked": "2026-12-15",
+          "evidence": "Miércoles: carne de vacuno congelada y refrigerada; excluye fiambrería y formatos procesados/preparados enumerados. La base incluye tienda, web y app y confirma fin de la edición 2026."
         }
       ],
       "checked": "2026-12-15",
@@ -3318,7 +3329,7 @@
       "days": [
         2
       ],
-      "start": null,
+      "start": "2026-07-01",
       "end": "2026-12-31",
       "cards": "CMR o débito Banco Falabella",
       "required_plan": null,
@@ -3326,15 +3337,21 @@
       "cap_period": null,
       "minimum_clp": null,
       "channels": [
+        "presencial",
         "online"
       ],
       "code_required": null,
-      "restrictions": "Canal Tottus.cl. Es una campaña de categoría, no el convenio genérico Tottus. No programar enero mientras no se aclare la fecha.",
+      "restrictions": "Edición diciembre respaldada en alcance y fecha por bases específicas de Tottus. Martes: pollo y pavo envasado o a granel, no fiambrería. Máximo 8 kg por boleta. Compra con boleta, no factura; precio regular, sin acumulación salvo que se aplique el mejor precio. En Tottus.cl o app, pagar y programar despacho para el mismo día. Bases de compra 01/07–31/12/2026; no confundir con el convenio general 2027. Mantener contradictoria la posible extensión de la ficha bancaria, no habilitar enero.",
       "sources": [
         {
           "url": "https://www.bancofalabella.cl/descuentos/detalle/dias-d-20-pollo-y-pavo",
           "checked": "2026-12-15",
           "evidence": "La ficha muestra 31/10/2027; el bloque legal al pie indica 31/12/2026 para Tottus.cl."
+        },
+        {
+          "url": "https://assets.falabella.com/v3/assets/blt72431f7a08fe765a/bltf6e0b2d4f842526d/6af5b9ad289292bd30aa4214/Bases_legales_Oportunidades_%C3%BAnicas_-_Julio_a_Diciembre_2026_(1).pdf",
+          "checked": "2026-12-15",
+          "evidence": "Martes: pollo y pavo envasado o a granel, no fiambrería. La base incluye tienda, web y app y confirma fin de la edición 2026."
         }
       ],
       "checked": "2026-12-15",
@@ -5590,7 +5607,7 @@
         "presencial"
       ],
       "code_required": "Informar al pedir la cuenta y pagar con tarjeta elegible.",
-      "restrictions": "Sprint 05 · prioridad alta, verificar ventana operativa y saldo mensual antes de alta. Consumo en local, excluye propina, no acumulable. Local distinto de Tololo Beef, identificado por el comercio. Parte de la ficha del banco repite el texto de Beef; no sumar topes ni publicar Black: su ficha específica se contradice.",
+      "restrictions": "Sprint 05 · prioridad alta, verificar ventana operativa y saldo mensual antes de alta. Consumo en local, excluye propina, no acumulable. Local distinto de Tololo Beef, identificado por el comercio. Parte de la ficha del banco repite el texto de Beef; no sumar topes ni publicar Black: su ficha específica se contradice. Revalidación: no recomendar Tololo Beach los lunes ni enero sin confirmación del horario de sucursal y aplicación efectiva de Itaú en esa sucursal. No arrastrar el bloqueo a Tololo Beef. Mantener el día publicado por el banco como evidencia, no como ocurrencia habilitada.",
       "sources": [
         {
           "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beach/",
@@ -5600,12 +5617,25 @@
         {
           "url": "https://www.tololo.cl/beach/",
           "checked": "2026-12-15",
-          "evidence": "El comercio confirma que Tololo Beach y Tololo Beef son locales separados; no fija la vigencia ni reglas del banco."
+          "evidence": "Ficha propia de la sucursal: horario martes a sábado y domingo; omite lunes."
+        },
+        {
+          "url": "https://tololo.cl/",
+          "checked": "2026-12-15",
+          "evidence": "Portada del mismo comercio: bajo Tololo Beach indica atención lunes a sábado más domingo."
+        },
+        {
+          "url": "https://www.covermanager.com/legal/load_legal_dynamic/restaurante-tololo-beach/spanish/use_conditions/0/0",
+          "checked": "2026-12-15",
+          "evidence": "El motor de reservas identifica Tololo Beach y su dirección en avenida del Mar, frente al 5200. No acredita apertura el 4 de enero ni aplicabilidad de Itaú."
         }
       ],
       "checked": "2026-12-15",
-      "status": "verified",
-      "conflicts": []
+      "status": "contradictory",
+      "conflicts": [
+        "La página específica de Tololo Beach omite lunes y la portada del comercio sí incluye lunes.",
+        "Itaú titula Tololo Beach y anuncia lunes, pero reproduce descripción y horario de Tololo Beef, un local distinto."
+      ]
     },
     {
       "merchant": "Sushi & Burger Home — Viña del Mar martes presencial",
@@ -9466,12 +9496,17 @@
         "online"
       ],
       "code_required": null,
-      "restrictions": "P1 · Beneficio estructural vigente anunciado, sin vencimiento absoluto publicado ni promesa 2027. Online en Falabella, Sodimac y Tottus (web/apps), artículos seleccionados; monto estrictamente superior a $19.990. Ilimitado en número según ficha, no cubre todo SKU ni todo destino. Verificar sucursal/destino y elegibilidad en checkout. No es porcentaje sobre los productos.",
+      "restrictions": "Beneficio de producto vigente anunciado para Falabella, Sodimac y Tottus; no es un porcentaje sobre productos ni garantía para 2027. El mínimo estrictamente superior a $19.990 corresponde al anuncio general; para Tottus usar solo sus bases específicas de septiembre a diciembre de 2026, que indican monto final igual o superior a $19.990 y exclusiones. No habilitar Tottus en enero por esta ficha general.",
       "sources": [
         {
           "url": "https://www.bancofalabella.cl/tarjetas-credito-cmr/mastercard-elite",
           "checked": "2026-12-15",
           "evidence": "Ficha del producto y preguntas frecuentes confirman alcance, tarjeta, monto y artículos."
+        },
+        {
+          "url": "https://assets.falabella.com/v3/assets/blt72431f7a08fe765a/bltbf58ca298e3b1376/6aa743bd35eddc273711d0a3/BASES_LEGALES-Despacho_gratis_Elite_-_Tottus_-_2026(150494.2).docx.pdf",
+          "checked": "2026-12-15",
+          "evidence": "Bases Tottus: compras 14/09–31/12/2026, $19.990 inclusive después de descuentos, zonas y categorías limitadas; la ficha general de tarjeta no confirma otra vigencia para Tottus."
         }
       ],
       "checked": "2026-12-15",
@@ -10011,7 +10046,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y fecha de término; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/local-burger-justo",
@@ -10022,6 +10057,11 @@
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/local-burger-justo",
           "checked": "2026-12-15",
           "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
         }
       ],
       "checked": "2026-12-15",
@@ -10053,7 +10093,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-fuente-carrera-justo",
@@ -10064,6 +10104,11 @@
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/la-fuente-carrera-justo",
           "checked": "2026-12-15",
           "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
         }
       ],
       "checked": "2026-12-15",
@@ -10095,7 +10140,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tamashi-justo",
@@ -10106,6 +10151,11 @@
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/tamashi-justo",
           "checked": "2026-12-15",
           "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
         }
       ],
       "checked": "2026-12-15",
@@ -10137,7 +10187,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kento-sushi-justo",
@@ -10148,6 +10198,11 @@
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/kento-sushi-justo",
           "checked": "2026-12-15",
           "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
         }
       ],
       "checked": "2026-12-15",
@@ -10179,7 +10234,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. Edwards lista Chillán y locales RM; disponibilidad de pedidos por cobertura del canal, no presencial. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. Edwards lista Chillán y locales RM; disponibilidad de pedidos por cobertura del canal, no presencial. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushi-ryge-justo",
@@ -10190,6 +10245,11 @@
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/sushi-ryge-justo",
           "checked": "2026-12-15",
           "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
         }
       ],
       "checked": "2026-12-15",
@@ -10221,7 +10281,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o inagi.cl para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "restrictions": "P1 · Directo en App Justo o inagi.cl para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/inagi-justo",
@@ -10232,6 +10292,11 @@
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/inagi-justo",
           "checked": "2026-12-15",
           "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
         }
       ],
       "checked": "2026-12-15",
@@ -10263,7 +10328,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/okei-sushi-justo",
@@ -10274,6 +10339,11 @@
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/okei-sushi-justo",
           "checked": "2026-12-15",
           "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
         }
       ],
       "checked": "2026-12-15",
@@ -10305,7 +10375,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-sushi-justo",
@@ -10316,6 +10386,11 @@
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/natura-sushi-justo",
           "checked": "2026-12-15",
           "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
         }
       ],
       "checked": "2026-12-15",
@@ -10920,6 +10995,598 @@
       "checked": "2026-12-15",
       "status": "verified",
       "conflicts": []
+    },
+    {
+      "merchant": "Piwén",
+      "bank": "Banco de Chile",
+      "category": "Alimentos",
+      "discount": "25%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": "2027-05-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": "Solicitar al pagar presencial. Web: obtener cupón de la app Travel del banco e ingresarlo en checkout oficial.",
+      "restrictions": "Continuidad, no marca nueva en staging. Miércoles, sin tope según el comercio, sin acumulación. No mezclar con Club Piwén del lunes ni con los mínimos de despacho. Revalidar compra del 06/01 desde el 30/12.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen",
+          "checked": "2026-12-15",
+          "evidence": "Emisor: alcance Chile/Edwards, presencial y online hasta 31/05/2027."
+        },
+        {
+          "url": "https://www.piwen.cl/pages/promociones",
+          "checked": "2026-12-15",
+          "evidence": "Comercio confirma miércoles, tasa del 25%, modalidad, sin tope y cupón Travel para web."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Transfer Win — Carriel Sur",
+      "bank": "Banco de Chile",
+      "category": "Transporte",
+      "discount": "30% en presencial según listado del banco",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-02-28",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Pedir el descuento al pagar presencial.",
+      "restrictions": "Traslados en Gran Concepción. La ficha legal de compra respalda presencial, no online; no habilitar este último. No extender a viaje en marzo solo porque haya compra en febrero: fecha de traslado no informada. Sin pruebas de checkout.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/transfer-win",
+          "checked": "2026-12-15",
+          "evidence": "Legal específico confirma compras presenciales para Chile/Edwards hasta el 28/02/2027, sin acumulación."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/fiestaspatrias",
+          "checked": "2026-12-15",
+          "evidence": "El listado del emisor identifica tasa 30% y todos los días; incluye online que el legal específico no confirma."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": [
+        "Discrepancia de canal limitada a online; no usarlo. El alcance presencial coincide."
+      ]
+    },
+    {
+      "merchant": "Tottus — 6% lunes Oportunidades Únicas",
+      "bank": "Banco Falabella",
+      "category": "Supermercados",
+      "discount": "6% sobre el total elegible de la boleta",
+      "days": [
+        1
+      ],
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "cards": "CMR crédito o débito Banco Falabella",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Excluye productos electro. Compra con boleta, no factura; precio regular, sin acumulación salvo que se aplique el mejor precio. En Tottus.cl o app, pagar y programar despacho para el mismo día. Bases de compra 01/07–31/12/2026; no confundir con el convenio general 2027.",
+      "sources": [
+        {
+          "url": "https://www.bancofalabella.cl/descuentos/detalle/descuentos-exclusivos-tottus",
+          "checked": "2026-12-15",
+          "evidence": "Marco recurrente de ofertas Tottus, no establece vigencia ni tasa de este 6%."
+        },
+        {
+          "url": "https://assets.falabella.com/v3/assets/blt72431f7a08fe765a/bltf6e0b2d4f842526d/6af5b9ad289292bd30aa4214/Bases_legales_Oportunidades_%C3%BAnicas_-_Julio_a_Diciembre_2026_(1).pdf",
+          "checked": "2026-12-15",
+          "evidence": "Cláusula cuarta a): lunes, 6% sobre boleta con exclusión electro, ambas tarjetas y vigencia diciembre."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Tottus — despacho gratis Elite edición Tottus",
+      "bank": "Banco Falabella",
+      "category": "Supermercados",
+      "discount": "Despacho gratis en compra elegible",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-09-14",
+      "end": "2026-12-31",
+      "cards": null,
+      "required_plan": "Nivel Elite del Programa de Lealtad de Grupo Falabella",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": 19990,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Persona natural mayor de edad. Compra Tottus.cl o Tottus App desde $19.990 inclusive de monto final después de descuentos. Zonas de Chile continental cubiertas, menos exclusiones de las bases; productos y fechas de eventos masivos pueden quedar fuera. No exigir tarjeta específica que las bases no identifican ni atribuir continuidad a enero.",
+      "sources": [
+        {
+          "url": "https://assets.falabella.com/v3/assets/blt72431f7a08fe765a/bltbf58ca298e3b1376/6aa743bd35eddc273711d0a3/BASES_LEGALES-Despacho_gratis_Elite_-_Tottus_-_2026(150494.2).docx.pdf",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas de Tottus, cláusulas primera a cuarta: fecha, mínimo final, nivel Elite, canal y exclusiones."
+        },
+        {
+          "url": "https://www.bancofalabella.cl/tarjetas-credito-cmr/mastercard-elite",
+          "checked": "2026-12-15",
+          "evidence": "Anuncio del beneficio general de despacho; no sustituye las bases particulares de Tottus."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Búho Chile — botón MACHBANK",
+      "bank": "MACHBANK",
+      "category": "Farmacias",
+      "discount": "$5.000 de descuento",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "cards": null,
+      "required_plan": null,
+      "cap_clp": 5000,
+      "cap_period": "por única compra elegible por usuario durante campaña",
+      "minimum_clp": 25001,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público MACHXBUHO en buhochile.com y botón MACHBANK online.",
+      "restrictions": "Sobre $25.000, no desde $25.000. El hasta 60% de farmacia es un anuncio distinto; no sumarlo ni atribuirlo al cupón. No hay renovación de enero confirmada.",
+      "sources": [
+        {
+          "url": "https://www.machbank.cl/beneficios/detalle/ahorra-todos-los-dias-en-buho-chile",
+          "checked": "2026-12-15",
+          "evidence": "Las bases bancarias confirman $5.000 sobre $25.000, una compra, botón y código, 1 a 31 de diciembre."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Kento Gourmet",
+      "bank": "Banco Falabella",
+      "category": "Restaurantes",
+      "discount": "40% CMR Mastercard / 30% débito Banco Falabella",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "CMR crédito o débito Banco Falabella",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Sin tope anunciado. Locales Alto Las Condes, Parque Arauco y Vitacura 5460; web oficial enlazada. Excluye promociones; no acumulable. No confundir con Kento Sushi por Justo ni prolongar a enero.",
+      "sources": [
+        {
+          "url": "https://www.bancofalabella.cl/descuentos/detalle/kento-gourmet",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del emisor: porcentajes, lunes a jueves, modalidades, locales y fin 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Apps de combustible — misión dirigida viernes",
+      "bank": "Tenpo",
+      "category": "Combustible",
+      "discount": "50, 100 o 300 Tenpesos por litro referencial según misión",
+      "days": [
+        5
+      ],
+      "start": "2026-12-04",
+      "end": "2026-12-25",
+      "cards": "Crédito o prepago Mastercard Tenpo física o digital, según misión; enrolada en app.",
+      "required_plan": "Programa Tenpesos y Wallet activa; 18+, notificación y misión exclusiva activa.",
+      "cap_clp": null,
+      "cap_period": "4.000 Tenpesos; alcance exacto no resuelto, no modelar como CLP",
+      "minimum_clp": 5000,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Cashback en punto de carga, no baja el precio al pagar. App Copec, Mi Copiloto y Aramco Estaciones coinciden en cláusulas dos y cinco; no ampliar a Shell sin aclarar. Bencina, diésel o parafina. Compra en viernes 4, 11, 18 y 25 o hasta agotar fondo de 30 millones Tenpesos. Usa valor referencial $1.615/L, no volumen real. Abono en Wallet hasta 72 horas hábiles. Excluye Teenpo, mora y transacciones anuladas. No asumir dos beneficios por la contradicción.",
+      "sources": [
+        {
+          "url": "https://tenpoimagesstorage2.blob.core.windows.net/marketing/Bases_legales/2026/Noviembre/viernes-diciembre-gana-hasta-300-tenpesos-por-litro-de-combustible-en-apps-bencina.pdf",
+          "checked": "2026-12-15",
+          "evidence": "Cláusulas segunda, cuarta, quinta y sexta: compras de diciembre, misión, mínimos, monto máximo en Tenpesos, apps, fondo y plazo de abono."
+        },
+        {
+          "url": "https://www.tenpo.cl/beneficios/apps-de-bencina-diciembre-2026",
+          "checked": "2026-12-15",
+          "evidence": "La portada dice noviembre aunque la base específica vinculada por el índice es diciembre."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "Las bases mencionan primera transacción única y también dos viernes/dos usos mensuales.",
+        "App Shell aparece en requisitos, pero se omite en el listado exclusivo de aplicaciones en la cláusula quinta."
+      ]
+    },
+    {
+      "merchant": "Copec — crédito Lider Bci martes",
+      "bank": "Lider Bci",
+      "category": "Combustible",
+      "discount": "$100 por litro",
+      "days": [
+        2
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "cards": "Tarjeta de crédito Lider Bci enrolada en App Copec",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Se descuenta al pagar carga elegible en estación adherida usando la app. Gasolina 93, 95, 97 o diésel; no aplica a factura ni acumula. El tope/veces no se presumen. Diferenciar del cashback Bci 7% del jueves. Sin alta automática de emisor ni enero confirmado.",
+      "sources": [
+        {
+          "url": "https://www.liderbci.cl/descuentos/copec",
+          "checked": "2026-12-15",
+          "evidence": "Base de la tarjeta: martes, $100/L con crédito mediante App Copec, estaciones adheridas, 01–31/12 y exclusión factura."
+        },
+        {
+          "url": "https://ww2.copec.cl/personas/promociones/disfruta-de-un-gran-beneficio",
+          "checked": "2026-12-15",
+          "evidence": "Detalle legal confirma combustibles elegibles y descuento aplicado al pagar."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cruz Verde — complemento Seguro Catastrófico",
+      "bank": "Santander",
+      "category": "Farmacias",
+      "discount": "30% genéricos; 15% Andrómaco/Mintlab; 10% marcas nacionales; 5% internacionales y no farma",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Ser beneficiario elegible del Seguro Catastrófico específico según su póliza; no requiere una tarjeta Santander.",
+      "cap_clp": 10000,
+      "cap_period": "mensual según Santander; no inferir granularidad adicional",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Identificarse solo ante el comercio con el mecanismo que indique la póliza; no recopilar RUT.",
+      "restrictions": "Descuento adicional al precio vigente de farmacia según condiciones del seguro. No incluye las categorías de oncología, inmunología y vacunas de medicina reproductiva y veterinaria indicadas. El 03/01/2027 pertenece a la oferta de contratación, no al fin de compra en farmacia; no inventar días, inicio ni término ni activar para público general. No es recomendación de contratar.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/personas/seguros/seguro-catastrofico",
+          "checked": "2026-12-15",
+          "evidence": "Beneficios adicionales: porcentajes, tope y acceso por póliza, distinto del 50% temporal de primeras cuotas."
+        },
+        {
+          "url": "https://banco.santander.cl/uploads/000/048/661/d1172221-c3e7-4c25-80e8-ae4f000dcc1a/original/Seguro_Catastrofico-COBERTURAS_2024_68_.pdf#page=5",
+          "checked": "2026-12-15",
+          "evidence": "Documento de asistencia del emisor, página 5, confirma tramos e identificación presencial. No fija fin comercial de farmacia."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Shell — $100/L App Shell BICE",
+      "bank": "Banco BICE",
+      "category": "Combustible",
+      "discount": "$100 por litro",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": "Crédito BICE Visa Gold, Platinum, Signature o Infinite enrolada; no confundir con Security.",
+      "required_plan": null,
+      "cap_clp": 5000,
+      "cap_period": "una transacción al mes por usuario, hasta 50 litros según ficha del banco",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Seleccionar cupón en App Shell antes de pagar.",
+      "restrictions": "Candidato para futura cobertura. No habilitar día ni enero. Carga de nafta o diésel elegible en estación adherida mediante app. No usar fecha de agregadores.",
+      "sources": [
+        {
+          "url": "https://banco.bice.cl/personas/beneficios/shell",
+          "checked": "2026-12-15",
+          "evidence": "Resultado indexado de la ficha del banco confirma condiciones de carga y tope; el detalle completo no estuvo visible al abrir."
+        },
+        {
+          "url": "https://goplus.shell.cl/como-funciona/",
+          "checked": "2026-12-15",
+          "evidence": "Portal Shell GO+ dice domingo."
+        },
+        {
+          "url": "https://www.shell.cl/estaciones-de-servicio/app%20shell.html",
+          "checked": "2026-12-15",
+          "evidence": "Landing oficial de App Shell dice sábado para BICE y domingo para Security."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "Las dos páginas de Shell no coinciden en el día para BICE; no se confirmó vigencia absoluta en fuente oficial."
+      ]
+    },
+    {
+      "merchant": "McDonald’s app — 40% crédito",
+      "bank": "MACHBANK",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        2
+      ],
+      "start": "2026-02-01",
+      "end": "2026-12-31",
+      "cards": "crédito MACHBANK",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": 12000,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Enrolar y pagar con la tarjeta elegible en App McDonald’s.",
+      "restrictions": "Evidencia adicional de una variante ya en staging; no alta nueva. Personas naturales, sin tope según ficha. McDelivery en locales adheridos, retiro en local, estacionamiento, entrega en mesa y AutoMac; el pedido y pago son en app. No acumulable. Bases: mínimo $12.000; el paso a paso exige superar $12.000. Para recomendar, usar ejemplos superiores y no garantizar la frontera exacta.",
+      "sources": [
+        {
+          "url": "https://www.machbank.cl/beneficios/detalle/40-descuento-app-mcdonald",
+          "checked": "2026-12-15",
+          "evidence": "Términos específicos: martes hasta 31/12/2026, app, tarjeta enrolada y mínimo $12.000; el paso a paso emplea un comparador estricto."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "En exactamente $12.000 el mínimo legal y el paso a paso difieren; coincide para montos superiores."
+      ]
+    },
+    {
+      "merchant": "McDonald’s app — 20% débito o prepago",
+      "bank": "MACHBANK",
+      "category": "Restaurantes",
+      "discount": "20%",
+      "days": [
+        2
+      ],
+      "start": "2026-02-01",
+      "end": "2026-12-31",
+      "cards": "débito o prepago MACHBANK",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": 12000,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Enrolar y pagar con la tarjeta elegible en App McDonald’s.",
+      "restrictions": "Evidencia adicional de una variante ya en staging; no alta nueva. Personas naturales, sin tope según ficha. McDelivery en locales adheridos, retiro en local, estacionamiento, entrega en mesa y AutoMac; el pedido y pago son en app. No acumulable. Bases: mínimo $12.000; el paso a paso exige superar $12.000. Para recomendar, usar ejemplos superiores y no garantizar la frontera exacta.",
+      "sources": [
+        {
+          "url": "https://www.machbank.cl/beneficios/detalle/20-descuento-app-mcdonald",
+          "checked": "2026-12-15",
+          "evidence": "Términos específicos: martes hasta 31/12/2026, app, tarjeta enrolada y mínimo $12.000; el paso a paso emplea un comparador estricto."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "En exactamente $12.000 el mínimo legal y el paso a paso difieren; coincide para montos superiores."
+      ]
+    },
+    {
+      "merchant": "Trattoria Di Torlaschi",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "cards": "Crédito Visa Business o Mastercard Business Itaú emitido en Chile; admite esa tarjeta en billetera digital al pagar.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Variante Business de un comercio ya presente en staging; no contar como alta nueva. Compra presencial para consumo en local; excluye propina y no es acumulable. Hotel Di Torlaschi, Valdivia. Confirmar saldo disponible del tope mensual por titular. No asumir un tope independiente por comercio, tarjeta o variante. La ficha Business no explicita excepción del 31/12; la ficha Legend sí para su variante. Priorizar 07, 14, 21 y 28 de enero al revalidar; no recomendar 31/12 sin confirmar.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/jueves-gourmet/trattoria-di-torlaschi-4/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha Business: 40%, jueves, del 2026-12-01 al 2027-01-31, consumo presencial, crédito Visa/Mastercard Business o billetera digital y $100.000 al mes por titular."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Tololo Beef",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        1
+      ],
+      "start": "2026-12-01",
+      "end": "2027-04-01",
+      "cards": "Crédito Visa Business o Mastercard Business Itaú emitido en Chile; admite esa tarjeta en billetera digital al pagar.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Variante Business de un comercio ya presente en staging; no contar como alta nueva. Compra presencial para consumo en local; excluye propina y no es acumulable. Tololo Beef de La Serena, no Tololo Beach. Confirmar saldo disponible del tope mensual por titular. No asumir un tope independiente por comercio, tarjeta o variante.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beef-3/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha Business: 40%, lunes, del 2026-12-01 al 2027-04-01, consumo presencial, crédito Visa/Mastercard Business o billetera digital y $100.000 al mes por titular."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Coya",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "cards": "Crédito Visa Business o Mastercard Business Itaú emitido en Chile; admite esa tarjeta en billetera digital al pagar. El legal añade titular persona natural sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Variante Business de un comercio ya presente en staging; no contar como alta nueva. Compra presencial para consumo en local; excluye propina y no es acumulable. Arica. Excluye expresamente el 31/12/2026. Confirmar saldo disponible del tope mensual por titular. No asumir un tope independiente por comercio, tarjeta o variante. Mantener fuera de recomendaciones hasta aclarar quién puede usar la variante Business; no amplía el alcance Black previamente verificado.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/jueves-gourmet/coya-3/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha Business: 40%, jueves, del 2026-12-01 al 2027-02-28, consumo presencial, crédito Visa/Mastercard Business o billetera digital y $100.000 al mes por titular."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": [
+        "El emisor anuncia crédito Visa/Mastercard Business, pero sus restricciones limitan la elegibilidad a titulares personas naturales sin giro comercial. No basta para generalizar a empresas."
+      ]
+    },
+    {
+      "merchant": "Tololo Beach — La Serena",
+      "bank": "Itaú",
+      "category": "Restaurantes",
+      "discount": "40%",
+      "days": [
+        1
+      ],
+      "start": "2026-12-01",
+      "end": "2027-04-01",
+      "cards": "Crédito Visa Business o Mastercard Business Itaú emitido en Chile; admite esa tarjeta en billetera digital al pagar.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "por cliente titular y mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
+      "restrictions": "Variante Business de un comercio ya presente en staging; no contar como alta nueva. Compra presencial para consumo en local; excluye propina y no es acumulable. No confundir con Tololo Beef ni tratar el lunes como disponible. Confirmar saldo disponible del tope mensual por titular. No asumir un tope independiente por comercio, tarjeta o variante. Solo evidencia para revisión; no sugerir la visita hasta confirmar sucursal y horario.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beach-3/",
+          "checked": "2026-12-15",
+          "evidence": "El título y mecanismo Business dicen Beach y lunes, 40% con tope mensual de $100.000, pero la propia ficha describe Beef."
+        },
+        {
+          "url": "https://www.tololo.cl/beach/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha propia de la sucursal: horario martes a sábado y domingo; omite lunes."
+        },
+        {
+          "url": "https://tololo.cl/",
+          "checked": "2026-12-15",
+          "evidence": "Portada del mismo comercio: bajo Tololo Beach indica atención lunes a sábado más domingo."
+        },
+        {
+          "url": "https://www.covermanager.com/legal/load_legal_dynamic/restaurante-tololo-beach/spanish/use_conditions/0/0",
+          "checked": "2026-12-15",
+          "evidence": "El motor de reservas identifica Tololo Beach y su dirección en avenida del Mar, frente al 5200. No acredita apertura el 4 de enero ni aplicabilidad de Itaú."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "La página específica de Tololo Beach omite lunes y la portada del comercio sí incluye lunes.",
+        "Itaú titula Tololo Beach y anuncia lunes, pero reproduce descripción y horario de Tololo Beef, un local distinto."
+      ]
     }
   ],
   "record_fields": [
