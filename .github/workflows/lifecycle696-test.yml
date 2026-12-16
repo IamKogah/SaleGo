@@ -1,0 +1,29 @@
+name: Lifecycle 696 tests
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'collector47/date_roles696.py'
+      - 'collector47/test_date_roles696.py'
+      - 'collector47/deep.py'
+      - 'collector47/test_deep.py'
+      - 'site/lifecycle696.js'
+      - 'security68/lifecycle696.test.cjs'
+      - '.github/workflows/lifecycle696-test.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test security68/lifecycle696.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s collector47 -p test_date_roles696.py
+      - run: python -m unittest discover -s collector47 -p test_deep.py
