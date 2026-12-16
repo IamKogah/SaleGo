@@ -12380,6 +12380,553 @@
       "checked": "2026-12-15",
       "status": "pending",
       "conflicts": []
+    },
+    {
+      "merchant": "Ocarrol Rent a Car",
+      "bank": "Banco de Chile",
+      "category": "Transporte",
+      "discount": "30% sobre tiempo y kilometraje del arriendo",
+      "days": null,
+      "start": null,
+      "end": "2027-10-31",
+      "cards": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Continuidad 2027; no es campaña nueva de enero. Solicitar al pagar. Solo personas naturales; no acumulable. No incluye seguro obligatorio CDW, opcionales, TAG, combustible, aeropuerto ni impuestos. La descripción del emisor lista sucursales regionales; no presumir días ni equiparar fecha de pago con entrega del vehículo. Prioridad alta de validación Codex: comprobar días visibles y base del cálculo; no mostrar 30% sobre el total.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/ocarrol-rent-a-car",
+          "checked": "2026-12-15",
+          "evidence": "Lectura directa actual: compra presencial con tarjetas Chile/Edwards, fecha 31/10/2027 y no acumulable."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/ocarrol-rent-a-car",
+          "checked": "2026-12-15",
+          "evidence": "Términos actuales coinciden con Chile. La descripción específica indexada por Edwards indica 30% sobre tiempo y kilometraje y detalla exclusiones."
+        },
+        {
+          "url": "https://ocarrol.com/beneficios",
+          "checked": "2026-12-15",
+          "evidence": "El comercio confirma el convenio y deriva las condiciones al banco. No aporta calendario propio."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Canasta Raíces Sanas",
+      "bank": "Banco de Chile",
+      "category": "Alimentos",
+      "discount": null,
+      "days": null,
+      "start": null,
+      "end": "2027-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Continuidad de vigencia documentada para compra online; no alcanza para publicar. Las fichas actuales directas coinciden en 31/12/2027; una copia anterior indexada de Edwards decía 2026 y no refleja la lectura vigente. Pedir la rebaja al pagar; no acumulable. Falta confirmar importe, días y mecanismo práctico de aplicación. No deducir alcance de despacho de las reglas de la rebaja.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/canasta-raices-sanas",
+          "checked": "2026-12-15",
+          "evidence": "Bases vigentes hasta 31/12/2027, tarjetas Chile/Edwards, canal online y no acumulación; no exponen el monto."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/canasta-raices-sanas",
+          "checked": "2026-12-15",
+          "evidence": "Lectura directa confirma 31/12/2027 y canal online; el índice histórico anterior conserva 2026."
+        },
+        {
+          "url": "https://www.canastaraicessanas.cl/",
+          "checked": "2026-12-15",
+          "evidence": "El comercio no documenta el descuento de este convenio en el contenido consultado."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Clínica Norden — prestaciones clínicas",
+      "bank": "Tapp",
+      "category": "Salud",
+      "discount": "30% en prestaciones clínicas elegibles",
+      "days": null,
+      "start": null,
+      "end": "2027-10-30",
+      "cards": "Tarjeta prepago Tapp",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Emisor prepago exploratorio, no alta automática. Presentar tarjeta en clínica adherida de la RM. Excluye laboratorio y prestaciones indicadas por Norden, incluidos informes, materiales radiológicos, controles de alineadores invisibles y pabellón. No acumulable. No mezclar con el diagnóstico ni el primer pack radiográfico, que tienen reglas y alcances distintos.",
+      "sources": [
+        {
+          "url": "https://www.tapp.cl/beneficios/convenios/clinica-norden-aprovecha-un-30percent-de-descuento",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica del emisor: 30% de prestaciones clínicas elegibles, exclusiones y fin 30/10/2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Ezypark — reservas de estacionamiento aeropuerto",
+      "bank": "Copec Pay",
+      "category": "Transporte",
+      "discount": "15% en reservas online",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Copec Pay Mastercard digital",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Validación con prefijo de tarjeta solo en el checkout oficial; no recopilarlo.",
+      "restrictions": "Emisor prepago exploratorio, no alta automática. Reserva y pago online; no presentar la fecha de término como límite de estadía o uso del estacionamiento sin confirmación. No combinable con promociones.",
+      "sources": [
+        {
+          "url": "https://copecpay.cl/beneficios/movilidad/ezypark/",
+          "checked": "2026-12-15",
+          "evidence": "15% diario al reservar estacionamiento de aeropuerto por web; al 31/03/2027. La ficha identifica tarjeta digital y validación en el comercio."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Parkup — abono por recarga",
+      "bank": "Copec Pay",
+      "category": "Transporte",
+      "discount": "$2.000 de cashback",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-02-28",
+      "cards": "Copec Pay Mastercard digital",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Emisor prepago exploratorio. El abono se anuncia 48–72 h después de comprar saldo. No descontar en caja ni usar $8.000 como compra mínima; confirmar el umbral de recarga o reserva, su alcance y el inicio.",
+      "sources": [
+        {
+          "url": "https://copecpay.cl/beneficios/movilidad/parkup/",
+          "checked": "2026-12-15",
+          "evidence": "La cabecera menciona reservas de $8.000; las condiciones específicas hablan de recargar la billetera y no reservar. La ficha da plazo de abono y fin 28/02/2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "La cabecera vincula $8.000 con una reserva, pero la letra chica indica que la compra de saldo, no la reserva, activa la devolución."
+      ]
+    },
+    {
+      "merchant": "Parkup — tarjeta de crédito",
+      "bank": "Banco Ripley",
+      "category": "Transporte",
+      "discount": null,
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Emisor bancario exploratorio. La app de Parkup confirma el producto de estacionamiento, no las condiciones del convenio. No emitir porcentaje, fecha, fondo ni reinicio sin la ficha específica o bases del banco.",
+      "sources": [
+        {
+          "url": "https://www.bancoripley.cl/beneficios-y-promociones",
+          "checked": "2026-12-15",
+          "evidence": "Directorio oficial; no se obtuvo la ficha específica y sus términos renderizados."
+        },
+        {
+          "url": "https://www.parkup.cl/",
+          "checked": "2026-12-15",
+          "evidence": "Confirma el canal de estacionamientos vía app, no la promoción bancaria."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cuenta Corriente Plus — primera compra con crédito",
+      "bank": "Banco Consorcio",
+      "category": "Finanzas",
+      "discount": "$15.000 de cashback informado para primera compra elegible",
+      "days": null,
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "cards": "Tarjeta de crédito asociada al Plan Cuenta Corriente Plus; elegibilidad por confirmar",
+      "required_plan": "Cuenta Corriente Plus",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": 15000,
+      "channels": [],
+      "code_required": null,
+      "restrictions": "Emisor exploratorio; contratación y cashback de primera compra, no descuento directo. Fechas de la campaña informadas por índice oficial; confirmar si corresponden a contratación, compra o ambas, exclusiones, fecha y forma de abono antes de usar.",
+      "sources": [
+        {
+          "url": "https://sitio.consorcio.cl/banca-personas/cuenta-corriente",
+          "checked": "2026-12-15",
+          "evidence": "Índice oficial: campaña 01/12/2026 a 31/01/2027, cashback $15.000 por primera compra con crédito de al menos $15.000. La ficha pública abierta no expuso las bases específicas."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Lucano Rent a Car — descuento BICE",
+      "bank": "Banco BICE",
+      "category": "Transporte",
+      "discount": "20% en tarifa de tiempo y kilometraje después del tramo inicial con cupo",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas de crédito o débito Banco BICE elegibles; exclusiones Visa Universal, Pago, Business, Empresarial y Credivida",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Validación de prefijo de tarjeta solo en checkout oficial; no recopilarlo.",
+      "restrictions": "Emisor exploratorio. Cierre de diciembre, sin continuidad en enero. Condiciones para reserva web, no para fecha de retiro. La ficha incluye un 25% limitado a primeras 30 reservas; no consta saldo de ese cupo. El 20% publicado aplica sobre tarifa T+K; no incluye adicionales o seguros, ni acumula otras promociones.",
+      "sources": [
+        {
+          "url": "https://banco.bice.cl/personas/beneficios/lucano-rent-a-car",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica de Banco BICE recuperada por índice: 20% diario en tarifa de tiempo y kilometraje tras las primeras 30 reservas, canal web y cierre 31/12/2026. No se verificó cupo residual del lanzamiento al 25%."
+        },
+        {
+          "url": "https://www.lucanorent.cl/es/promociones",
+          "checked": "2026-12-15",
+          "evidence": "El directorio del comercio incluye su convenio BICE, no anuncia prórroga para enero."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmacia Junto a Ti — Talca",
+      "bank": "Coopeuch",
+      "category": "Farmacia",
+      "discount": "Hasta 40% en medicamentos elegibles",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": null,
+      "required_plan": "Socio Coopeuch",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Convenio de afiliación cooperativa, no alta bancaria inmediata. Alcance Talca. Verificar medicamentos y tramos concretos; el máximo no aplica al total de la compra. Sin vigencia de enero confirmada.",
+      "sources": [
+        {
+          "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/25",
+          "checked": "2026-12-15",
+          "evidence": "Ficha actual del convenio: hasta 40% en medicamentos; fecha 31/12/2026."
+        },
+        {
+          "url": "https://corporaciondedesarrollotalca.cl/farmacia-junto-a-ti/",
+          "checked": "2026-12-15",
+          "evidence": "La corporación operadora de la farmacia confirma ubicación en Talca y convenio para socios Coopeuch."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Boletos.la — pasajes de bus",
+      "bank": "Coopeuch",
+      "category": "Transporte",
+      "discount": "10% en pasajes de bus elegibles",
+      "days": null,
+      "start": null,
+      "end": "2026-12-31",
+      "cards": null,
+      "required_plan": "Socio Coopeuch",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Solicitar cupón mediante el sitio oficial; no recopilar códigos personales.",
+      "restrictions": "Convenio de afiliación cooperativa, no alta bancaria inmediata. Portal corporativo del vendedor; seleccionar Coopeuch. Cierre de diciembre sin renovación confirmada.",
+      "sources": [
+        {
+          "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/216",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del emisor confirma 10% al canjear en la plataforma de pasajes; vigente hasta el 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmacias Ahumada — genéricos, bioequivalentes y marca",
+      "bank": "Municipalidad de Huechuraba",
+      "category": "Farmacia",
+      "discount": "20% genéricos; 15% bioequivalentes; 5% en medicamentos de marca nacional/internacional",
+      "days": null,
+      "start": null,
+      "end": "2027-09-11",
+      "cards": null,
+      "required_plan": "Tarjeta Vecino Huechuraba",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Convenio municipal, sin alta bancaria. Presentar credencial física o digital. Verificar sucursal participante; el domicilio de empresa no prueba un punto de venta. No extrapolar la tarifa a otras comunas ni sumar porcentajes.",
+      "sources": [
+        {
+          "url": "https://tarjeta.huechuraba.cl/beneficios/comercio/01M4BDCNTY0TVZ364MHEV3TPXP",
+          "checked": "2026-12-15",
+          "evidence": "El municipio diferencia 20%, 15% y 5% por tipo de medicamento, con credencial de vecino y final 11/09/2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmacias Ahumada — vademécum y recetario magistral",
+      "bank": "Municipalidad de Huechuraba",
+      "category": "Farmacia",
+      "discount": "Hasta 40% en vademécum y recetario magistral elegibles",
+      "days": null,
+      "start": null,
+      "end": "2027-09-22",
+      "cards": null,
+      "required_plan": "Tarjeta Vecino Huechuraba",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Convenio municipal, sin alta bancaria. Presentar credencial física o digital; validar producto y punto de venta. Variante separada por base de cálculo y fecha final.",
+      "sources": [
+        {
+          "url": "https://tarjeta.huechuraba.cl/beneficios/comercio/01M4BDCNTY0TVZ364MHEV3TPXP",
+          "checked": "2026-12-15",
+          "evidence": "El municipio publica una variante con máximo de 40% y final 22/09/2027, distinta de genéricos y bioequivalentes."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Búho — medicamentos para afiliados",
+      "bank": "Caja La Araucana",
+      "category": "Farmacia",
+      "discount": "30% en medicamentos elegibles",
+      "days": null,
+      "start": null,
+      "end": "2026-12-31",
+      "cards": null,
+      "required_plan": "Afiliado Caja La Araucana",
+      "cap_clp": 7500,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Obtener cupón de afiliación por canal oficial; no recopilar códigos personales.",
+      "restrictions": "Convenio de afiliación no bancario. Despacho a $990 según ficha; sin límite de usos mensuales informado por el operador. No reutilizar las reglas del convenio MACHBANK. Sin continuidad enero confirmada.",
+      "sources": [
+        {
+          "url": "https://beneficios.laaraucana.cl/beneficio/buho",
+          "checked": "2026-12-15",
+          "evidence": "Caja La Araucana informa 30% en medicamentos online, tope $7.500, despacho $990 y vigencia a diciembre."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "AgendaPro — servicios del miércoles",
+      "bank": "Entel",
+      "category": "Salud",
+      "discount": "40% en prestaciones adheridas realizadas miércoles",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-12-01",
+      "end": "2027-06-30",
+      "cards": null,
+      "required_plan": "Cliente Entel móvil, hogar o prepago registrado según bases",
+      "cap_clp": 30000,
+      "cap_period": "por transacción",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Código personal desde App Entel; no recopilarlo.",
+      "restrictions": "Convenio de telecomunicaciones, no alta bancaria. Días en esta fila corresponden a compra/reserva online; la prestación se realiza el miércoles. Solo comercios elegibles de la app. No presencial, link de pago, QR o factura; no acumulable.",
+      "sources": [
+        {
+          "url": "https://www.entel.cl/beneficios/descuentos/agendapro",
+          "checked": "2026-12-15",
+          "evidence": "Bases de Entel separan pago/reserva online de la realización el miércoles; 40% con tope $30.000 por transacción hasta 30/06/2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Acuario VivaMar — entradas Entel",
+      "bank": "Entel",
+      "category": "Entretención",
+      "discount": "25% en entrada individual adulto o niño",
+      "days": null,
+      "start": "2026-12-01",
+      "end": "2027-03-31",
+      "cards": null,
+      "required_plan": "Cliente Entel elegible según bases",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Código público VIVAMARENTEL.",
+      "restrictions": "Convenio de telecomunicaciones, no alta bancaria. Acuario de Ritoque, Quintero. Hasta cinco entradas por cupón; no boletería ni grupos; sujeto a disponibilidad. Distinto del convenio de Banco de Chile.",
+      "sources": [
+        {
+          "url": "https://www.entel.cl/beneficios/descuentos/vivamar",
+          "checked": "2026-12-15",
+          "evidence": "Bases Entel: 25%, compra web, no boletería, cupón y máximo de entradas, del 01/12/2026 al 31/03/2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Gasco — Tarjeta Capital",
+      "bank": "Municipalidad de Puerto Montt",
+      "category": "Hogar",
+      "discount": "15% en hasta dos cargas de gas al mes por persona",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Tarjeta Capital Puerto Montt",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [],
+      "code_required": null,
+      "restrictions": "Convenio municipal, no bancario y no equivale a combustible vehicular. Descuento y frecuencia documentados; faltan vigencia específica de enero, canal y formatos elegibles. No presentar público elegible para nuevas altas mientras las páginas municipales difieran sobre estudiantes.",
+      "sources": [
+        {
+          "url": "https://www.puertomontt.cl/tarjeta-capital-suma-a-gasco-y-amplia-beneficios-para-vecinos-de-puerto-montt/",
+          "checked": "2026-12-15",
+          "evidence": "Anuncio municipal del 17/11/2026: 15%, dos cargas al mes por persona. Sin fecha de cierre ni formatos en el alcance publicado."
+        },
+        {
+          "url": "https://tarjetacapital.puertomontt.cl/obtener-tarjeta/",
+          "checked": "2026-12-15",
+          "evidence": "La página de obtención incluye personas adultas que viven, trabajan o estudian en Puerto Montt."
+        },
+        {
+          "url": "https://tarjetacapital.puertomontt.cl/preguntas-frecuentes/",
+          "checked": "2026-12-15",
+          "evidence": "El resumen de preguntas frecuentes describe residentes o trabajadores."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
     }
   ],
   "record_fields": [
