@@ -54,10 +54,10 @@ with Server((address,port),Handler) as server:
  page=site.parent/'Abrir-iPhone.html'
  qr=segno.make_qr(url,error='M').svg_inline(scale=8,border=4)
  page.write_text(f'''<!doctype html><html lang="es"><meta charset="utf-8">
- <meta name="referrer" content="no-referrer"><title>SaleGo · RC16</title>
+ <meta name="referrer" content="no-referrer"><title>SaleGo · RC17</title>
  <style>body{{background:#FAF6EE;color:#171719;text-align:center;font:18px system-ui}}
  svg{{padding:10px;background:white;max-width:88vw;height:auto}}a{{color:inherit;background:#F2D36B;padding:8px;border-radius:8px}}</style>
- <h1>SaleGo · RC16</h1><p>Conecta el iPhone al mismo Wi-Fi y apunta la cámara al código.</p>
+ <h1>SaleGo · RC17</h1><p>Conecta el iPhone al mismo Wi-Fi y apunta la cámara al código.</p>
  {qr}<p><a href="{url}">{url}</a></p><p>Solo para pruebas. Mantén abierta la ventana del servidor.</p></html>''',encoding='utf-8')
  if sys.platform=='win32':
   webbrowser.open(page.as_uri())

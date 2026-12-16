@@ -71,10 +71,19 @@ def exercise(engine):
         page.goto(ORIGIN)
         page.wait_for_function("account60.status==='ready'")
         assert page.evaluate("!account60.user && !cloud61.enabled")
-        method='createUserWithEmailAndPassword' if register else 'signInWithEmailAndPassword'
-        page.evaluate("async ([method,email,pw])=>{await account60.sdk[method](account60.auth,email,pw)}",[method,email,password])
-        page.wait_for_function("accountScope60 && cloud61.uid===accountScope60")
         page.evaluate("go('account')")
+        if register:
+            page.click('[data-ac60=register]')
+            page.fill('#accountName60','Perfil de ensayo')
+            page.check('#accountForm60 [name=consent]')
+        page.fill('#accountEmail60',email)
+        page.fill('#accountPassword60',password)
+        page.click('#accountForm60 button[type=submit]')
+        page.wait_for_function("accountScope60 && cloud61.uid===accountScope60 && !account60.busy")
+        assert not page.evaluate("cloud61.enabled")
+        page.click('.account-guest60')
+        assert 'Elige tus bancos' in page.inner_text('.hero-copy')
+        page.click('#accountBtn60')
         return page
     first=visit(True)
     first.evaluate("persist('fav',['itau696-tololo-beef'])")

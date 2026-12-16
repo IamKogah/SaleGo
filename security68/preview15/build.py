@@ -21,9 +21,9 @@ with zipfile.ZipFile(sys.argv[2],'w',zipfile.ZIP_DEFLATED) as z:
     for n in files:
         data=(site/n).read_bytes()
         if n=='index.html':
-            badge='<span style="display:inline-block;background:#F2D36B;color:#171719;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px">RC16</span>'
+            badge='<span style="display:inline-block;background:#F2D36B;color:#171719;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px">RC17</span>'
             data=data.decode().replace('<header class="topbar">',badge+'<header class="topbar">').replace('SMART DELIVERY · 6.9','SMART DELIVERY · '+badge).encode()
-            assert data.count(b"RC16")==2
+            assert data.count(b"RC17")==2
         if n=='sw.js':
             data=data.split(b'// Only fixed same-origin navigation')[0]
             assert b'showNotification' not in data

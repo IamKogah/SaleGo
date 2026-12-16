@@ -45,7 +45,9 @@ function aggregate(records,kind,day){
   return {n,eligible,returned};
  });
  const trend=Array.from({length:14},(_,i)=>since(14-i)).map(d=>[d,rows.filter(r=>r.days.includes(d)).length]);
- return {unique:rows.length,active:[1,7,30].map(active),newToday:rows.filter(r=>r.days[0]===day).length,
+ // Count each consenting profile once. No new events or identifiers.
+ const activated=rows.filter(r=>Object.keys(r.counts).some(k=>k.startsWith('offer:'))).length;
+ return {unique:rows.length,activated,active:[1,7,30].map(active),newToday:rows.filter(r=>r.days[0]===day).length,
   plus:rows.filter(r=>r.counts.plus).length,current:rows.filter(r=>r.cut===day).length,trend,counts,retention};
 }
 if(typeof module!=='undefined'&&module.exports){module.exports={check,aggregate};return}
@@ -106,7 +108,7 @@ function report(a,kind,day){
  const labelsActions=['Búsquedas sin resultados','Clics a comercios','Clics a fuentes bancarias','Favoritos añadidos','Favoritos retirados','Compartidos'];
  return `<h3>${kind==='test'?'PRUEBAS · DATOS SIMULADOS':'BETA · MUESTRA VOLUNTARIA'} · ${day}</h3>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:10px;margin:16px 0">
- ${[['Únicos estimados',a.unique],['Nuevos hoy',a.newToday],['Interés en Plus',a.plus],['Informes de hoy',a.current]].map(([label,n])=>`<div style="padding:12px;border-radius:14px;background:#171719;color:#FAF6EE"><span class="small">${label}</span><strong style="display:block;color:#E9BD70;font-size:28px">${n}</strong></div>`).join('')}
+ ${[['Únicos estimados',a.unique],['Perfiles que abrieron una ficha',a.activated],['Nuevos hoy',a.newToday],['Interés en Plus',a.plus],['Informes de hoy',a.current]].map(([label,n])=>`<div style="padding:12px;border-radius:14px;background:#171719;color:#FAF6EE"><span class="small">${label}</span><strong style="display:block;color:#E9BD70;font-size:28px">${n}</strong></div>`).join('')}
  </div>
  <p>Los días sin informes completos pueden estar subestimados. Los eventos son acumulados del lote.</p>`+
  bars('Actividad por ventana',['Hoy','7 días','30 días'].map((s,i)=>[s,a.active[i]]))+

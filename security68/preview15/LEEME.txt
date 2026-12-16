@@ -1,5 +1,5 @@
-SaleGo 6.9.6 | RC16 | 460 fichas | Solo pruebas privadas
-Comprueba la etiqueta RC16 arriba y en Smart Delivery antes de probar la fecha.
+SaleGo 6.9.6 | RC17 | 460 fichas | Solo pruebas privadas
+Comprueba la etiqueta RC17 arriba y en Smart Delivery antes de probar la fecha.
 1. Extrae todo el ZIP. Necesitas Python 3.10 o posterior de python.org para Windows.
 2. Conecta el PC y el iPhone a la misma red doméstica de confianza. Evita redes de invitados y VPN.
 3. Abre Iniciar.cmd. Pulsa Enter si la primera IP corresponde al Wi-Fi. Si tienes dudas, consulta la IPv4 de Wi-Fi con ipconfig y escríbela en la ventana. Permite Python solo en redes privadas si Windows pregunta.

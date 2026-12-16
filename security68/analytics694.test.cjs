@@ -37,3 +37,8 @@ test('analytics remains local, per profile, excluded from cloud, push and backup
  for(const marker of ['const syncKeys61=','function pushPayload62('])assert.ok(!html.split(marker)[1].split('\n')[0].includes('beta694'));
  assert.doesNotMatch(require('node:fs').readFileSync(__dirname+'/../site/analytics694.js','utf8'),/fetch\(|sendBeacon|XMLHttpRequest|\.email\b|\.uid\b/);
 });
+test('activation uses existing detail views once per consenting profile',()=>{
+ const several={...a,counts:{'offer:first':2,'offer:second':3}};
+ assert.equal(run(several,several,b).activated,1);
+ assert.equal(run(b).activated,0);
+});
