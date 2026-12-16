@@ -46,7 +46,10 @@ function reviewQueue(offers,day=today()){
   const freshness=checked?new Date(Date.parse(o.checked)+7*86400000).toISOString().slice(0,10):'';
   const due=end<freshness?end:freshness;
   const priority=due<=day||classify(o,day)==='quarantine'?1:Date.parse(due)-Date.parse(day)<=2*86400000?2:3;
-  return {bank:o.bank,id:o.id,name:o.name,end,due,priority};
+  const reason=end&&end<day?'Vencida':classify(o,day)==='quarantine'?'En revisión':
+   end&&end<=freshness?'Vencimiento':freshness<=day?'Revalidar hoy':
+   priority===2?'Próxima a perder frescura':'Control de frescura';
+  return {bank:o.bank,id:o.id,name:o.name,end,due,priority,reason};
  }).sort((a,b)=>a.bank.localeCompare(b.bank,'es')||a.priority-b.priority||
    a.due.localeCompare(b.due)||a.end.localeCompare(b.end)||a.id.localeCompare(b.id));
 }
