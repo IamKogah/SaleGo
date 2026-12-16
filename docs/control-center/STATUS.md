@@ -117,3 +117,37 @@ Por actualización: fecha, versión, commit/PR, tareas terminadas, pruebas y res
 - La cola privada ordena por banco, prioridad, próxima revisión y vencimiento. Se toma el menor plazo entre siete días desde el control y el fin registrado. Revisar 42 fichas el 18 de diciembre, 21 el 20, 82 el 21 y 239 el 22. Las 100 de Banco de Chile se distribuyen en 82 el 21 y 18 el 22. Ninguna revisión renueva ni habilita fechas.
 - Pasaron el control comercial local y las pruebas específicas de condiciones, calendario de 31 días, comparador, alertas, favoritos, medios de pago, puntos y privacidad.
 - [GitHub Actions](https://github.com/IamKogah/SaleGo/actions/runs/49604501775) aprobó la regresión conjunta en `f295341`, incluida la fusión temporal, integridad, Smart Push sin envío real y WebKit con datos sintéticos. Advertencia de compatibilidad de las acciones de instalación y checkout por el retiro de Node.js 20. Sin despliegue, cambios en Firebase ni servicios de pago.
+
+## 2026-12-15 · SaleGo 6.9.6 · Sprint 08
+
+Base de staging `826ea1d`. Se conservan las decisiones del Sprint 07. El corte [ba6d3a2 de Dot](https://github.com/IamKogah/SaleGo/commit/ba6d3a2c8681bd8d2a1810bb0a9e4c69b5bd5b24) deja 280 evidencias reconciliadas, 214 verificadas, 45 pendientes, 19 contradictorias y dos vencidas. Se contrastaron emisor, variante, descuento y término de las 41 filas del [preflight de PR #56](COMMERCIAL_PREFLIGHT696.md) en `9354e13`. La revisión usa transcripciones y documentos identificados por Dot. No se ejecutó extracción en vivo.
+
+### Catálogo al corte de Santiago
+
+| Banco | Sprint 07 | Altas | Sprint 08 |
+|---|---:|---:|---:|
+| Bci | 188 | 0 | 188 |
+| Banco de Chile | 100 | 8 | 108 |
+| Itaú | 78 | 1 | 79 |
+| Scotiabank | 0 | 15 | 15 |
+| BancoEstado | 1 | 13 | 14 |
+| Tenpo | 14 | 0 | 14 |
+| Santander | 0 | 9 | 9 |
+| MACHBANK | 3 | 2 | 5 |
+| Banco Falabella | 0 | 2 | 2 |
+| Total | 384 | 50 | 434 |
+
+- `75344e2` incorpora las 30 variantes de diciembre. `dfb59ea` añade 12 de diciembre y ocho continuidades de Banco de Chile. Las cuatro variantes Business de Cocina Frau Holle, Cantina Montt, Fina Estampa y Ágape se integran en las fichas existentes con saldo mensual único por titular. Permanecen las exclusiones de fechas y productos.
+- Las 50 fichas nuevas requieren confirmar condiciones, sin cálculo automático ni Smart Push. Se admiten alertas locales de calendario solo dentro de vigencia y frescura. Diecinueve conservan inicio comercial desconocido. Revalidar como máximo el 22/12, sin habilitar enero. En [enero](JANUARY696.md) se proyectan 34 fichas de Itaú, 348 vencidas y 52 sin fechas habilitadas. Se conservan favoritos e historial.
+- En el preflight de continuidad entran Cruz Verde (Club incluido en el 25%), El Gran Machu Picchu, Lila, Farmacias La Botika y Sushiban. Europa Secreta carece de día de compra y Viña VIK tiene alcances distintos. Se añaden Mackenna y los canales presenciales de AquaChile y Fundo Sofruco. Confirmar disponibilidad en cada local.
+- Siguen en revisión Mesón del Marinero, Frida Kahlo y Udon por diferencias entre encabezado y bases. Cabify y Krossbar requieren aclarar topes o calendario. No se amplía Tenpo por contradicciones de FlixBus y Despegar o falta de bases de Avis/Budget. Se mantienen las cuarentenas anteriores y los límites para seguros, puntos, cashback, inscripciones y nuevos emisores.
+
+### Smart Collector 5.0 y revisión privada
+
+- `fe9b71e` aporta el inventario con 54 direcciones únicas en los conectores de Falabella (18), Santander (17), BancoEstado (11) y Scotiabank (8). Ejecutar `python scripts/collector696.py` para listar sin consultar. Con acceso autorizado, `--fetch --bank Santander` realiza consultas HTTP estáticas limitadas a 24 fuentes. Usar `--previous` con la instantánea privada anterior y guardar la salida JSON fuera del sitio. El recolector no sigue redirecciones ni enlaces descubiertos y suspende el origen si fallan las reglas de acceso.
+- Huellas SHA-256 del documento y texto, cláusulas y fechas por compra, inscripción, contratación, canje, estadía o cashback. PDF limitado a las primeras 60 páginas de texto mediante pdftotext. Sin texto utilizable se conserva la huella del archivo y queda pendiente. Los cambios de fechas son indicios de renovación sujetos a revisión.
+- `6439eef` habilita la importación local en el panel autorizado y prioriza frescura, cuarentena y vencimientos. No se modifican las fechas desde la cola. Los objetivos de 100 Itaú y 500 totales quedan a 21 y 66 fichas respectivamente.
+
+### Validación
+
+Control comercial sin duplicados, vencidas ni fichas fuera de frescura al corte. Pasaron 159 pruebas Python, incluidas siete específicas de conectores y activación, y las pruebas JavaScript de filtros, búsqueda, selección de tarjetas, personalización, calendario, comparador, favoritos, alertas y caché. Los dos primeros intentos de CI detectaron el orden de las protecciones de cálculo y un error de sintaxis. Se corrigieron en `3241d85` y `e4caffd`. [Regresión conjunta aprobada en e4caffd](https://github.com/IamKogah/SaleGo/actions/runs/49682905381) con fusión temporal, Smart Push sin envío, WebKit móvil, consentimiento y panel privado con datos sintéticos. Persiste la advertencia de GitHub Actions por el retiro de Node.js 20. Sin despliegue, cambios en Firebase ni servicios de pago.
