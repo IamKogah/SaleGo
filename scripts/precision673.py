@@ -22,8 +22,17 @@ def fingerprint(o):return merchant(o),norm(o.get('card')),norm(o.get('discount')
 # Reviewed public legal document only. The network fetcher's host policy stays unchanged.
 COPEC696 = 'https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026'
 
+ACTIVATION_SOURCES={
+ ('Banco de Chile', 'https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/aquachile'),
+ ('Banco de Chile', 'https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/farmacias-cruz-verde'),
+ ('Banco de Chile', 'https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/fundo-sofruco'),
+ ('Banco de Chile', 'https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/rent-a-car-mackenna'),
+ ('MACHBANK', 'https://bases.somosmach.com/hc/es/articles/51063971022861-Legales-Promociones-PedidosYa-Diciembre-2026'),
+ ('Scotiabank', 'https://www.scotiarewards.cl/scclubfront/categoria/mundos/descuentos?beneficio=GASCOAON2025'),
+}
+
 def catalog_source(bank,url):
- return safe(bank,url) or (bank=='MACHBANK' and url in (COPEC696,'https://bases.somosmach.com/hc/es/articles/51063926904973-Legales-Campa%C3%B1as-y-promociones-Vigentes-Diciembre-2026'))
+ return (bank,url) in ACTIVATION_SOURCES or safe(bank,url) or (bank=='MACHBANK' and url in (COPEC696,'https://bases.somosmach.com/hc/es/articles/51063926904973-Legales-Campa%C3%B1as-y-promociones-Vigentes-Diciembre-2026'))
 
 def validate(o):
  if o.get('id')=='mach696-copec-credito' or o.get('url')==COPEC696:

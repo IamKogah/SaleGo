@@ -7755,5 +7755,572 @@
       "2026-12-20"
     ],
     "terms": "Usar el mecanismo de cupón de tarjeta en app/web de Papa Johns, sin recopilar dígitos. Tope no informado. Domingos en app y web. Compra mínima $15.000. Excluye despacho y propina. No acumulable. Sujeto a stock y condiciones Mastercard."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "25% total en medicamentos y vitaminas seleccionados (20% Club + 5% banco)",
+    "days": [
+      1
+    ],
+    "end": "2027-02-15",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial",
+      "online"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Farmacias",
+    "id": "multi696-224",
+    "name": "Cruz Verde — 25% estructural Banco de Chile",
+    "card": "Crédito o débito Banco de Chile/Edwards, personas naturales",
+    "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/farmacias-cruz-verde",
+    "start": "2026-11-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Tope monetario no informado. Descuento directo condicionado a Club Cruz Verde. Locales en Chile excepto Isla de Pascua y Cerro Sombrero; web y app. Registrar compra como socio; máximo 4 unidades del mismo SKU por día y boleta. No acumulable aparte del 20% Club incluido. Excluye vacunas, oncológicos, inmunológicos, medicina reproductiva, GLP-1, dispositivos/accesorios, recetarios, veterinarios y Centro de Especialidades. No aplicar el hasta 40% de otras categorías de diciembre."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "20%",
+    "days": [
+      4,
+      5
+    ],
+    "end": "2027-02-28",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-225",
+    "name": "El Gran Machu Picchu — Concepción",
+    "card": "Tarjetas emitidas por Banco de Chile o Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-gran-machu-picchu",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-17",
+      "2026-12-18"
+    ],
+    "terms": "Tope monetario no informado. Directo en local; solo en días habilitados. Doctor Wilhelm 1010, Parque Ecuador, Concepción. Solicitar al pagar; no acumulable. Sin inicio original, tope ni mínimo documentados."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "20%",
+    "days": [
+      0,
+      5,
+      6
+    ],
+    "end": "2027-01-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-226",
+    "name": "Lila Restaurant",
+    "card": "Tarjetas emitidas por Banco de Chile o Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lila-restaurant",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20"
+    ],
+    "terms": "Tope monetario no informado. Directo en local; solo en días habilitados. Las Condes, RM. Solicitar al pagar; no acumulable. Sin inicio original, tope ni mínimo documentados."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "15%",
+    "days": [
+      3
+    ],
+    "end": "2027-01-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Farmacias",
+    "id": "multi696-227",
+    "name": "Farmacias La Botika",
+    "card": "Tarjetas emitidas por Banco de Chile o Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-la-botika",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-16"
+    ],
+    "terms": "Tope monetario no informado. Directo en local; solo en días habilitados. Sucursales adheridas de la RM; no inferir cantidad de locales de la lista de comunas. Solicitar al pagar; no acumulable. Sin inicio original, tope ni mínimo documentados. Excluye pañales, anticonceptivos, leches, fórmulas lácteas, CENABAST y delivery."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "end": "2027-02-28",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-228",
+    "name": "Sushiban — web y app",
+    "card": "Tarjetas emitidas por Banco de Chile o Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushiban-dto",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "terms": "Prefijo de tarjeta en el sitio/app del comercio; SaleGo no lo recopila. Tope monetario no informado. Directo al pagar; solo en días habilitados. Solo canal propio web/app y locales disponibles allí; no acumulable, no reintegro posterior por omisión del cupón."
+  },
+  {
+    "bank": "Santander",
+    "discount": "40%",
+    "days": [
+      3
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-237",
+    "name": "Augusta Bar — Concepción",
+    "card": "Crédito Santander",
+    "url": "https://banco.santander.cl/beneficios/promociones/augusta-bar-2",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-16"
+    ],
+    "terms": "Tope $40.000 con período no informado. Directo en local, Paso Hondo 209, Concepción. Miércoles hasta fin de diciembre, no acumulable; no hay renovación de enero documentada."
+  },
+  {
+    "bank": "Scotiabank",
+    "discount": "40% en una carga de gas elegible",
+    "days": [
+      5
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 30000,
+    "minimum_clp": null,
+    "category": "Energía / hogar",
+    "id": "multi696-238",
+    "name": "Gasco — app OneClick",
+    "card": "Tarjetas Scotiabank elegibles enroladas por OneClick; no Cencosud Scotiabank ni productos excluidos en bases",
+    "url": "https://www.scotiarewards.cl/scclubfront/categoria/mundos/descuentos?beneficio=GASCOAON2025",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Tope $30.000 por cliente titular; un uso en campaña. Directo al pagar una carga de 5, 11, 15 o 45 kg en app Gasco; no acumulable ni aplica al despacho. Una carga y un uso por cliente; fondo total $4.000.000 o fin de diciembre, lo primero. Verifica tu tarjeta."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "$50 por litro",
+    "days": [
+      2
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Combustible",
+    "id": "multi696-245",
+    "name": "Copec — Rutpay BancoEstado",
+    "card": "Pago vía Rutpay BancoEstado; no tarjeta directa",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/copec---bancoestado--bieeeneficios-que-te-vienen-bien.html",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Directo los martes 1, 8, 15, 22, 29/12 en estaciones que aceptan Rutpay y con stock. Hasta 50 L por carga ($2.500 matemáticos por carga, no cap bancario en pesos); gasolina/diésel y kerosene según legal, que prevalece sobre el titular."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 5000,
+    "minimum_clp": null,
+    "category": "Supermercados",
+    "id": "multi696-246",
+    "name": "PedidosYa Market",
+    "card": "Débito, crédito o CuentaRUT BancoEstado",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pedidosya.html",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Cupón público BEPEYADIC26 en la app. Tope $5.000 por uso; máximo dos usos mensuales en la categoría. Directo en aplicación PedidosYa, activar el cupón en la sección del perfil. Dos usos al mes para esta categoría; no acumulable y sujeto a fondo de cada categoría. No usar códigos históricos que aparecen en la misma página. No hay enero confirmado."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 5000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-247",
+    "name": "PedidosYa — Restaurantes BancoEstado",
+    "card": "Débito o crédito BancoEstado, excepto CuentaRUT",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pedidosya.html",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Cupón público BEPEYA1226 en la app. Tope $5.000 por uso; máximo dos usos mensuales en la categoría. Directo en aplicación PedidosYa, activar el cupón en la sección del perfil. Dos usos al mes para esta categoría; no acumulable y sujeto a fondo de cada categoría. No usar códigos históricos que aparecen en la misma página. No hay enero confirmado."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "40%",
+    "days": [
+      0
+    ],
+    "end": "2026-12-27",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 10000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-248",
+    "name": "Burger King — BancoEstado",
+    "card": "Tarjetas físicas de débito o crédito BancoEstado según legal",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/burger-king-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html",
+    "start": "2026-12-06",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Tope $10.000 por compra. Directo en mesón/AutoKing, productos desde $3.000 (criterio por producto, no compra mínima global); tope $10.000 por compra. Solicitar antes de pagar; primeras 15.000 compras. No acumulable; excluye NFC, billeteras virtuales y tarjetas digitales, tótem, app y delivery. BE Pay no confirmado."
+  },
+  {
+    "bank": "MACHBANK",
+    "discount": "40%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 3000,
+    "minimum_clp": null,
+    "category": "Supermercados",
+    "id": "multi696-249",
+    "name": "PedidosYa Market — MACHBANK",
+    "card": "Tarjetas MACHBANK enroladas en la app PedidosYa; excluye Líder Bci",
+    "url": "https://bases.somosmach.com/hc/es/articles/51063971022861-Legales-Promociones-PedidosYa-Diciembre-2026",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Cupón público MACHMARKET12. Tope $3.000 por uso; dos usos mensuales por usuario. Directo, máximo dos usos por usuario en diciembre. Distinto de PedidosYa tiendas, Unimarc y BancoEstado. No usar botón MACHBANK, solo tarjeta enrolada."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "20%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-02-28",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Transporte",
+    "id": "multi696-258",
+    "name": "Rent a Car Mackenna",
+    "card": "Tarjetas emitidas por Banco de Chile o Edwards",
+    "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/rent-a-car-mackenna",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "terms": "Tope monetario no informado. Descuento directo al pagar presencialmente; solicitarlo antes de pagar. No acumulable. La red del comercio incluye Osorno y Puerto Montt; verificar participación de cada oficina y disponibilidad al reservar. Fecha bancaria de la promoción, verifica las fechas de retiro y devolución. Inicio sin informar."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "20%",
+    "days": [
+      4
+    ],
+    "end": "2027-03-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Alimentos",
+    "id": "multi696-259",
+    "name": "AquaChile",
+    "card": "Tarjetas emitidas por Banco de Chile o Edwards",
+    "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/aquachile",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-17"
+    ],
+    "terms": "Tope monetario no informado. Directo presencial verificado; pedir descuento en caja, no acumulable. El banco también anuncia canal online, pero no se verificó allí el mecanismo de canje en fuente oficial; confirma el local antes de pagar. Inicio, tope y compra mínima no informados."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "25%",
+    "days": [
+      4
+    ],
+    "end": "2027-03-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Alimentos",
+    "id": "multi696-260",
+    "name": "Fundo Sofruco",
+    "card": "Tarjetas emitidas por Banco de Chile o Edwards",
+    "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/fundo-sofruco",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-17"
+    ],
+    "terms": "Tope monetario no informado. Directo presencial verificado; pedir descuento en caja, no acumulable. El banco también anuncia canal online, pero no se verificó allí el mecanismo de canje en fuente oficial; confirma el local antes de pagar. Inicio, tope y compra mínima no informados."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "50%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-265",
+    "name": "Casamar Sushi — Concón",
+    "card": "Crédito Visa BancoEstado",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html",
+    "start": "2026-09-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Tope $40.000 por transacción. Compra directa en Blanca Estela 1927, local 3, Concón. Mostrar tarjeta y pedir descuento en caja; sin propina y no acumulable. Sujeto a presupuesto de campaña. Sin renovación de enero verificada."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "50%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-266",
+    "name": "Lebol — Concepción",
+    "card": "Crédito Visa BancoEstado",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "terms": "Tope $40.000 por transacción. Compra directa en Av. Ramón Carrasco 99, local 19, Concepción. Mostrar tarjeta y pedir descuento en caja; sin propina y no acumulable. Sujeto a presupuesto de campaña. Sin renovación de enero verificada."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "50%",
+    "days": [
+      0,
+      1,
+      4,
+      5,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-267",
+    "name": "Don Berna Pizza — Valparaíso",
+    "card": "Crédito Visa BancoEstado",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html",
+    "start": "2026-10-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Tope $40.000 por transacción. Compra directa en Pasaje Quillota 72, Valparaíso. Mostrar tarjeta y pedir descuento en caja; sin propina y no acumulable. Sujeto a presupuesto de campaña. Sin renovación de enero verificada."
+  },
+  {
+    "bank": "BancoEstado",
+    "discount": "50%",
+    "days": [
+      1,
+      3,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-268",
+    "name": "La Tranquera — Coyhaique",
+    "card": "Crédito Visa BancoEstado",
+    "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html",
+    "start": "2026-08-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Tope $40.000 por transacción. Compra directa en General Parra 220, Coyhaique. Mostrar tarjeta y pedir descuento en caja; sin propina y no acumulable. Sujeto a presupuesto de campaña. Sin renovación de enero verificada."
+  },
+  {
+    "bank": "Santander",
+    "discount": "40%",
+    "days": [
+      2
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 100000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-273",
+    "name": "Vicenta — Antofagasta",
+    "card": "Crédito WorldMember Limited Santander",
+    "url": "https://banco.santander.cl/beneficios/promociones/vicenta",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-22"
+    ],
+    "terms": "Tope $100.000 por pedido. Directo en el local de Antofagasta; no acumulable. No se confirmó renovación en enero."
   }
 ]

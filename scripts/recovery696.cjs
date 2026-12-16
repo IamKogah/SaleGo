@@ -38,7 +38,7 @@ function calendar(offers){
   groups.get(key).push(row);
  }
  const lines=['## Banco de Chile · calendario de revalidación de '+rows.length+' fichas','',
-  'El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 18. El corte de frescura es el último día de la revisión vigente. Antes de esa fecha, verificar cada ficha con el emisor. Mantener las fechas explícitas y suspender la incorporación si falta respaldo. Estas fechas no programan consultas automáticas.','',
+  'El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 26. El corte de frescura es el último día de la revisión vigente. Antes de esa fecha, verificar cada ficha con el emisor. Mantener las fechas explícitas y suspender la incorporación si falta respaldo. Estas fechas no programan consultas automáticas.','',
   '| Corte | Acción | Total | Fichas |','|---|---|---:|---|'];
  for(const [key,items] of [...groups].sort(([a],[b])=>a.localeCompare(b))){
   const names=items.map(o=>'['+o.name+']('+o.url+')').sort((a,b)=>a.localeCompare(b,'es'));

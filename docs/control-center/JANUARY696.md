@@ -8,21 +8,25 @@ Activas y futuras se refieren a la ventana de compra al corte. Renovación cuent
 
 | Banco | Fichas | Activas | Futuras | Renovación | Sin fechas | Vencidas al 1/1 | Aplicables en enero |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Banco de Chile | 100 | 100 | 0 | 56 | 44 | 56 | 0 |
+| Banco BICE | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Banco de Chile | 108 | 108 | 0 | 56 | 52 | 56 | 0 |
 | Banco Falabella | 2 | 2 | 0 | 2 | 0 | 2 | 0 |
-| BancoEstado | 6 | 6 | 0 | 6 | 0 | 6 | 0 |
+| BancoEstado | 14 | 14 | 0 | 14 | 0 | 14 | 0 |
 | BancoEstado / MACHBANK | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Bci | 188 | 188 | 0 | 188 | 0 | 188 | 0 |
 | Bci / MACHBANK | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Cencosud Scotiabank | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Coopeuch | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Itaú | 79 | 79 | 0 | 45 | 0 | 45 | 34 |
 | Itaú / Mastercard | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| MACHBANK | 4 | 4 | 0 | 4 | 0 | 4 | 0 |
-| Santander | 7 | 7 | 0 | 7 | 0 | 7 | 0 |
-| Scotiabank | 14 | 14 | 0 | 14 | 0 | 14 | 0 |
+| MACHBANK | 5 | 5 | 0 | 5 | 0 | 5 | 0 |
+| Santander | 9 | 9 | 0 | 9 | 0 | 9 | 0 |
+| Scotiabank | 15 | 15 | 0 | 15 | 0 | 15 | 0 |
+| Tarjeta abc | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Tarjeta Hites | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Tenpo | 14 | 14 | 0 | 14 | 0 | 14 | 0 |
 
-De las 414 fichas, 336 vencen antes del 1 de enero, 44 no tienen fechas aplicables en enero y 34 sí las tienen. Las 44 sin fechas son las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.
+De las 434 fichas, 348 vencen antes del 1 de enero, 52 no tienen fechas aplicables en enero y 34 sí las tienen. Las 52 sin fechas incluyen ocho continuidades del Sprint 08 y las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.
 
 ### Fechas habilitadas por el catálogo actual
 
@@ -101,9 +105,9 @@ Todas las promociones aplicables son de Itaú. Se cuentan fichas por fecha antes
 | 2027-01-30 | 2 | UNNO Underwear, Puppies and Kittens |
 | 2027-01-31 | 1 | UNNO Underwear |
 
-## Banco de Chile · calendario de revalidación de 100 fichas
+## Banco de Chile · calendario de revalidación de 108 fichas
 
-El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 18. El corte de frescura es el último día de la revisión vigente. Antes de esa fecha, verificar cada ficha con el emisor. Mantener las fechas explícitas y suspender la incorporación si falta respaldo. Estas fechas no programan consultas automáticas.
+El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 26. El corte de frescura es el último día de la revisión vigente. Antes de esa fecha, verificar cada ficha con el emisor. Mantener las fechas explícitas y suspender la incorporación si falta respaldo. Estas fechas no programan consultas automáticas.
 
 | Corte | Acción | Total | Fichas |
 |---|---|---:|---|
@@ -124,10 +128,11 @@ El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 18. El co
 | 2026-12-21 | Confirmar edición de diciembre. Exigir bases nuevas para enero. | 5 | [Mountain Hardwear](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mountain-hardwear) · [P.F. Chang’s](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pf-changs-40visa) · [PedidosYa Market](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pedidosya) · [Pristino](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pristino-50visa) · [Rockford](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rockford) |
 | 2026-12-21 | Confirmar edición de diciembre. Exigir bases nuevas para enero. | 5 | [Shoexpress](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/shoexpress) · [Sicily](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sicily-40visa) · [Skechers](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/skechers) · [Starbucks](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/starbucks) · [Tommy Beans](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tommy-beans) |
 | 2026-12-21 | Confirmar edición de diciembre. Exigir bases nuevas para enero. | 5 | [Transvip](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/transvip) · [Tus Odontopediatras — flúor](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tus-odontopediatras) · [Under Armour](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/under-armour-20) · [Wendy’s](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wendy-dto) · [Yokono Sushi](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/yokono-sushi) |
-| 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [Adelma Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/adelma-restaurant) · [Alma Chilanga](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/alma-chilanga) · [Basildon Listening Restobar](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/basildon-listening-restobar) · [Experiencia Domo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/experiencia-domo) · [Fuente Las Pircas](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fuente-las-pircas) |
+| 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [Adelma Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/adelma-restaurant) · [Alma Chilanga](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/alma-chilanga) · [AquaChile](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/aquachile) · [Basildon Listening Restobar](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/basildon-listening-restobar) · [Cruz Verde — 25% estructural Banco de Chile](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/farmacias-cruz-verde) |
+| 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [El Gran Machu Picchu — Concepción](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-gran-machu-picchu) · [Experiencia Domo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/experiencia-domo) · [Farmacias La Botika](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-la-botika) · [Fuente Las Pircas](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fuente-las-pircas) · [Fundo Sofruco](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/fundo-sofruco) |
 | 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [Green Lab](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/greenlab) · [Hertz Chile — arriendos nacionales](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hertz-cl) · [iO](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/io) · [La Barquera — Antofagasta](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-barquera) · [La Olla — Puerto Varas](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-olla) |
-| 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [Lebol Restobar](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lebol-restobar) · [Marcopolo — Valparaíso](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marcopolo) · [Marliz Café Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marliz) · [Otra Cozza](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/otra-cozza) · [ProwashGo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/prowashgo) |
-| 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 2 | [Rent a Car S-Sur](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-s-sur) · [Restaurante Hotel Cabaña del Lago](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-hotel-cabana-del-lago) |
+| 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [Lebol Restobar](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lebol-restobar) · [Lila Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lila-restaurant) · [Marcopolo — Valparaíso](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marcopolo) · [Marliz Café Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marliz) · [Otra Cozza](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/otra-cozza) |
+| 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [ProwashGo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/prowashgo) · [Rent a Car Mackenna](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/rent-a-car-mackenna) · [Rent a Car S-Sur](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-s-sur) · [Restaurante Hotel Cabaña del Lago](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-hotel-cabana-del-lago) · [Sushiban — web y app](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushiban-dto) |
 | 2026-12-22 | Confirmar edición de diciembre. Exigir bases nuevas para enero. | 1 | [La Sociedad](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-sociedad-50visa) |
 
 ## Revisión de las 27 fichas originales de Banco de Chile
@@ -166,22 +171,26 @@ Las 25 fichas con días teóricos se ordenan por la primera fecha de revisión p
 
 ## Investigación de Dot
 
-Fuente [RESEARCH.json](RESEARCH.json), PR #44 937e92f. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
+Fuente [RESEARCH.json](RESEARCH.json), PR #44 ba6d3a2. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.
 
 | Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |
 |---|---:|---:|---:|---:|---:|---:|
-| Banco de Chile | 77 | 0 | 0 | 54 | 4 | 2 |
-| Banco Falabella | 18 | 0 | 0 | 2 | 8 | 0 |
-| BancoEstado | 10 | 0 | 0 | 0 | 2 | 0 |
+| Banco BICE | 5 | 0 | 0 | 2 | 5 | 0 |
+| Banco de Chile | 90 | 1 | 0 | 66 | 8 | 2 |
+| Banco Falabella | 23 | 0 | 0 | 2 | 13 | 0 |
+| BancoEstado | 21 | 1 | 0 | 0 | 4 | 0 |
 | BancoEstado / MACHBANK | 1 | 0 | 0 | 0 | 1 | 0 |
-| Bci | 2 | 0 | 0 | 0 | 0 | 0 |
+| Bci | 3 | 0 | 0 | 0 | 1 | 0 |
 | Bci / MACHBANK | 1 | 0 | 0 | 0 | 1 | 0 |
-| Cencosud Scotiabank | 3 | 0 | 0 | 0 | 1 | 0 |
-| Itaú | 40 | 38 | 0 | 1 | 0 | 0 |
+| Cencosud Scotiabank | 4 | 0 | 0 | 0 | 1 | 0 |
+| Coopeuch | 1 | 0 | 0 | 0 | 1 | 0 |
+| Itaú | 46 | 42 | 0 | 1 | 1 | 0 |
 | Itaú / Mastercard | 3 | 0 | 0 | 0 | 3 | 0 |
-| MACHBANK | 7 | 0 | 0 | 0 | 0 | 0 |
-| Santander | 28 | 4 | 0 | 0 | 10 | 0 |
-| Scotiabank | 28 | 2 | 1 | 0 | 6 | 0 |
+| MACHBANK | 11 | 0 | 0 | 0 | 2 | 0 |
+| Santander | 31 | 4 | 0 | 1 | 11 | 0 |
+| Scotiabank | 32 | 2 | 1 | 0 | 7 | 0 |
+| Tarjeta abc | 1 | 0 | 0 | 0 | 1 | 0 |
+| Tarjeta Hites | 1 | 0 | 0 | 0 | 1 | 0 |
 | Tenpo | 6 | 0 | 0 | 0 | 3 | 0 |
 
 ### Vigencias documentadas que cruzan enero
@@ -231,6 +240,12 @@ Fuente [RESEARCH.json](RESEARCH.json), PR #44 937e92f. Cada variante cuenta una 
 - Santander · Seguro Catastrófico de Salud · 2026-11-30 a 2027-01-03 · activa · solo investigación
 - Santander · Seguro Oncológico · 2026-11-30 a 2027-01-03 · activa · solo investigación
 - Santander · Seguro Accidentes con Urgencias Médicas · 2026-11-30 a 2027-01-03 · activa · solo investigación
+- Banco de Chile · Cruz Verde — 25% estructural Banco de Chile · 2026-11-01 a 2027-02-15 · activa · en catálogo
+- Itaú · Cocina Frau Holle — Itaú Business · 2026-12-01 a 2027-02-28 · activa · solo investigación
+- Itaú · Cantina Montt — Itaú Business · 2026-12-01 a 2027-01-31 · activa · solo investigación
+- Itaú · Fina Estampa — Itaú Business · 2026-12-01 a 2027-02-28 · activa · solo investigación
+- Itaú · Ágape Restobar — Itaú Business · 2026-12-01 a 2027-02-28 · activa · solo investigación
+- BancoEstado · Rindegastos — BancoEstado Pyme · 2026-02-03 a 2027-01-31 · activa · solo investigación
 
 ### Itaú · Sprint 06
 
@@ -241,8 +256,8 @@ Se revisaron 15 propuestas normales y cinco especiales. Se incorporaron 13 norma
 | [Tololo Beef](https://itaubeneficios.cl/lunes-gourmet/tololo-beef/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Legend. No incluye Black. No supongas un saldo independiente para Tololo Beach. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
 | [Cantina Varas](https://itaubeneficios.cl/lunes-gourmet/cantina-varas/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Mastercard Black o Visa Signature. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
 | [Fogón Austral](https://itaubeneficios.cl/restaurantes/fogon-austral-3/) | Crédito o débito Itaú emitidos en Chile, titular persona natural sin giro comercial. | En revisión. Faltan los días especiales excluidos. Tampoco cubre menú de almuerzo ni happy hour. |
-| [Cocina Frau Holle](https://itaubeneficios.cl/miercoles-gourmet/cocina-frau-holle-2/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo variante Black. No sumes porcentajes ni topes de otras variantes. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
-| [Fina Estampa](https://itaubeneficios.cl/martes-gourmet/fina-estampa/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Legend. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
+| [Cocina Frau Holle](https://itaubeneficios.cl/miercoles-gourmet/cocina-frau-holle-2/) | Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo variante Black. No sumes porcentajes ni topes de otras variantes. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. Para Business, confirma el saldo mensual por titular sin sumar un tope adicional. |
+| [Fina Estampa](https://itaubeneficios.cl/martes-gourmet/fina-estampa/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo Legend. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. Para Business, confirma el saldo mensual por titular sin sumar un tope adicional. |
 | [La Crepería](https://itaubeneficios.cl/restaurantes/la-creperia/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo crédito Legend en Los Mirlos 220, local 3, Reñaca. Excluye débito y Business. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
 | [Rhenania](https://itaubeneficios.cl/restaurantes/rhenania/) | Crédito Itaú Legend, Mastercard Business, Visa Business o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Solo carta del restaurante. Confirma apertura en festivos. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $20.000 por titular. Confirma el saldo disponible. |
 | [Trattoria Di Torlaschi](https://itaubeneficios.cl/jueves-gourmet/trattoria-di-torlaschi-2/) | Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. | Alta. 40% · Hotel Di Torlaschi, Valdivia. Excluye el 31/12/2026. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. |
@@ -291,7 +306,7 @@ La obtención del código y el período de canje siguen sin confirmar. El fin de
 
 ## Sprint 08 · Diciembre sin renovación
 
-30 variantes de compra directa. Nueve tienen inicio comercial desconocido. La verificación del 15/12 solo respalda la ventana operativa hasta el 22/12. Revalidar antes de ofrecer días posteriores. La fecha final contractual no amplía la frescura. No hay cálculo automático ni envío push para estas fichas.
+50 variantes de compra directa, incluidas 30 del preflight y ocho continuidades de Banco de Chile. Diecinueve tienen inicio comercial desconocido. La verificación del 15/12 solo respalda la ventana operativa hasta el 22/12. Revalidar antes de ofrecer días posteriores. La fecha final contractual no amplía la frescura. No hay cálculo automático ni envío push para estas fichas.
 
 | Banco | Ficha y fuente | Canal | Fin anunciado |
 |---|---|---|---|
@@ -325,6 +340,26 @@ La obtención del código y el período de canje siguen sin confirmar. El fin de
 | Banco Falabella | [Sakura — crédito CMR, sábados](https://www.bancofalabella.cl/descuentos/detalle/sakura) | online, presencial | 2026-12-31 |
 | MACHBANK | [Salcobrand — primera unidad MiSalcobrand MACHBANK](https://bases.somosmach.com/hc/es/articles/51063926904973-Legales-Campa%C3%B1as-y-promociones-Vigentes-Diciembre-2026) | presencial | 2026-12-31 |
 | Itaú | [Papa Johns — domingos Itaú Mastercard](https://itaubeneficios.cl/wp-content/uploads/2026/12/Beneficios_Mastercard_Cliente_Dic2026_900KB.pdf#page=6) | online | 2026-12-27 |
+| Banco de Chile | [Cruz Verde — 25% estructural Banco de Chile](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/farmacias-cruz-verde) | presencial, online | 2027-02-15 |
+| Banco de Chile | [El Gran Machu Picchu — Concepción](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-gran-machu-picchu) | presencial | 2027-02-28 |
+| Banco de Chile | [Lila Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lila-restaurant) | presencial | 2027-01-31 |
+| Banco de Chile | [Farmacias La Botika](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-la-botika) | presencial | 2027-01-31 |
+| Banco de Chile | [Sushiban — web y app](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushiban-dto) | online | 2027-02-28 |
+| Santander | [Augusta Bar — Concepción](https://banco.santander.cl/beneficios/promociones/augusta-bar-2) | presencial | 2026-12-31 |
+| Scotiabank | [Gasco — app OneClick](https://www.scotiarewards.cl/scclubfront/categoria/mundos/descuentos?beneficio=GASCOAON2025) | online | 2026-12-31 |
+| BancoEstado | [Copec — Rutpay BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/copec---bancoestado--bieeeneficios-que-te-vienen-bien.html) | presencial | 2026-12-31 |
+| BancoEstado | [PedidosYa Market](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pedidosya.html) | online | 2026-12-31 |
+| BancoEstado | [PedidosYa — Restaurantes BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pedidosya.html) | online | 2026-12-31 |
+| BancoEstado | [Burger King — BancoEstado](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/burger-king-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html) | presencial | 2026-12-27 |
+| MACHBANK | [PedidosYa Market — MACHBANK](https://bases.somosmach.com/hc/es/articles/51063971022861-Legales-Promociones-PedidosYa-Diciembre-2026) | online | 2026-12-31 |
+| Banco de Chile | [Rent a Car Mackenna](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/rent-a-car-mackenna) | presencial | 2027-02-28 |
+| Banco de Chile | [AquaChile](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/aquachile) | presencial | 2027-03-31 |
+| Banco de Chile | [Fundo Sofruco](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/fundo-sofruco) | presencial | 2027-03-31 |
+| BancoEstado | [Casamar Sushi — Concón](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html) | presencial | 2026-12-31 |
+| BancoEstado | [Lebol — Concepción](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html) | presencial | 2026-12-31 |
+| BancoEstado | [Don Berna Pizza — Valparaíso](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html) | presencial | 2026-12-31 |
+| BancoEstado | [La Tranquera — Coyhaique](https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html) | presencial | 2026-12-31 |
+| Santander | [Vicenta — Antofagasta](https://banco.santander.cl/beneficios/promociones/vicenta) | presencial | 2026-12-31 |
 
 Ahumada Falabella se limita a caja por ambigüedad de pago web. Sakura solo admite crédito CMR, sin teléfono. Se separan los calendarios de Ahumada BancoEstado. El cupón mensual de Scotiabank no se multiplica por tienda.
 
@@ -361,6 +396,8 @@ Estas fichas siguen fuera del catálogo, el comparador y las alertas. La fecha d
 | Scotiabank · [Cruz Verde — jueves Scotiabank](https://www.scotiabankchile.cl/refiere-y-gana) | 2026-12-31 | Verificar afiliación, productos y cantidades elegibles. |
 | Scotiabank · [Seguro de Viaje Scotia Travel — contratación web](https://www.scotiabankchile.cl/seguros/seguro-de-viaje-scotia-travel) | 2026-12-31 | Verificar elegibilidad y contratación del seguro antes de ofrecerlo. |
 | Santander · [Equipaje de bodega LATAM Pass — WorldMember Santander](https://banco.santander.cl/personas/tarjetas-de-credito/worldmember-limited-santander-latam-pass) | 2026-12-31 | Beneficio de viaje condicionado a tarjeta y elegibilidad del vuelo, sin días de compra. |
+| Scotiabank · [Cabify — aeropuerto RM](https://www.scotiarewards.cl/scclubfront/categoria/mundos/descuentos?beneficio=APPCABIFYAON2026) | 2026-12-31 | Confirmar distribución del tope entre viajes y el período del resumen. |
+| Scotiabank · [Krossbar — Factoría Italia](https://www.scotiarewards.cl/scclubfront/categoria/platosycomida/rutagourmet?beneficio=755) | 2026-12-31 | Falta modelar los días festivos y el horario de 13 a 17 h. |
 
 ### Condiciones especiales que siguen en revisión
 
@@ -372,9 +409,9 @@ Estas fichas siguen fuera del catálogo, el comparador y las alertas. La fecha d
 
 ## Banco de Chile · decisiones por variante
 
-Las 77 evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva separadas las variantes de Temu en Tenpo. La Sociedad se mantiene en diciembre. Green Lab y ProwashGo acreditan continuidad en las transcripciones bancarias de Dot. Se conserva el inicio comercial desconocido, se usa la verificación como límite operativo inferior y se exigen días explícitos dentro de siete días. Los topes no informados permanecen desconocidos.
+Las evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva separadas las variantes de Temu en Tenpo. La Sociedad se mantiene en diciembre. Green Lab y ProwashGo acreditan continuidad en las transcripciones bancarias de Dot. Se conserva el inicio comercial desconocido, se usa la verificación como límite operativo inferior y se exigen días explícitos dentro de siete días. Los topes no informados permanecen desconocidos.
 
-102 revisadas, 2 en cuarentena y 100 en catálogo. Las 100 tienen un día aplicable entre el 15 y el 22 de diciembre. El día 15 aplican 45. Se incorporan nueve restaurantes de reglas simples, La Barquera y Marliz con tope por mesa, S-Sur, Hertz y la reserva Experiencia Domo. No se cuentan como altas las renovaciones ni los registros de investigación. La Calesa y Tomali’s conservan su calendario de diciembre y requieren revisión dentro de siete días de la compra. iO conserva su ID y su fin se actualiza al 31/12/2027 tras comprobar las dos fuentes bancarias.
+Sprint 08 conserva las dos cuarentenas y añade ocho fichas para llegar a 108. En el Sprint 07 había 100 en catálogo. Las 100 tienen un día aplicable entre el 15 y el 22 de diciembre. El día 15 aplican 45. Se incorporan nueve restaurantes de reglas simples, La Barquera y Marliz con tope por mesa, S-Sur, Hertz y la reserva Experiencia Domo. No se cuentan como altas las renovaciones ni los registros de investigación. La Calesa y Tomali’s conservan su calendario de diciembre y requieren revisión dentro de siete días de la compra. iO conserva su ID y su fin se actualiza al 31/12/2027 tras comprobar las dos fuentes bancarias.
 
 | Comercio | Descuento | Canal | Fin registrado | Decisión |
 |---|---|---|---|---|
@@ -455,3 +492,16 @@ Las 77 evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva se
 | [Restaurante Aquí Jaime](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-aqui-jaime) | 20% | presencial | 2027-04-30 | Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta 2026-12-21. Revalidar enero. |
 | [La Cevichería](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-cevicheria) | 15% | presencial | 2027-05-31 | Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta 2026-12-17. Revalidar enero. |
 | [Experiencia Domo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/experiencia-domo) | 10% | presencial | 2027-06-30 | Continuidad acreditada. Inicio desconocido. Fechas revisadas hasta 2026-12-22. Revalidar enero. |
+| [Cruz Verde — 25% estructural Banco de Chile](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/farmacias-cruz-verde) | 25% total en medicamentos y vitaminas seleccionados (20% Club + 5% banco) | presencial, online | 2027-02-15 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
+| [El Gran Machu Picchu — Concepción](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-gran-machu-picchu) | 20% | presencial | 2027-02-28 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
+| [Lila Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lila-restaurant) | 20% | presencial | 2027-01-31 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
+| [Farmacias La Botika](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-la-botika) | 15% | presencial | 2027-01-31 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
+| [Sushiban — web y app](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushiban-dto) | 30% | online | 2027-02-28 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
+| [Europa Secreta](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/europa-secreta) | 20% en productos elegibles a precio normal | presencial, online | 2027-02-28 | Falta inicio o confirmación expresa de campaña ya activa, tope por compra. |
+| [Farmex — ficha de farmacia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmex-dto) | Hasta 15% anunciado online | online | 2027-02-28 | Falta inicio o confirmación expresa de campaña ya activa, tope no informado. |
+| [Rent a Car Mackenna](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/rent-a-car-mackenna) | 20% | presencial | 2027-02-28 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
+| [AquaChile](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/aquachile) | 20% | presencial | 2027-03-31 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
+| [Fundo Sofruco](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/fundo-sofruco) | 25% | presencial | 2027-03-31 | Alta. Confirmar condiciones y días dentro de D−7 antes de habilitar enero. |
+| [La Sureña](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-surena) | — | presencial | 2027-03-31 | Falta inicio o confirmación expresa de campaña ya activa, tope no informado. |
+| [Puerto Colono](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/puerto-colono) | — | presencial | 2027-03-31 | Falta inicio o confirmación expresa de campaña ya activa, tope no informado. |
+| [Cambalache](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/cambalache) | — | presencial | 2027-12-31 | Falta inicio o confirmación expresa de campaña ya activa, tope no informado. |

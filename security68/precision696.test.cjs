@@ -67,12 +67,14 @@ test('credit products, debit eligibility and separate Otto campaigns',()=>{
 
 test('ongoing offers never turn missing dates or caps into unlimited benefits',()=>{
  const rows=offers.filter(o=>o.commercial_start===null&&o.checked==='2026-12-15');
- assert.equal(rows.length,17);
+ assert.equal(rows.length,36);
+ assert.equal(rows.filter(o=>o.manual696).length,19);
  for(const o of rows){
   assert.ok(ctx.applies(o,o.dates[0]));
   assert.equal(ctx.applies(o,'2026-12-14'),false);
   assert.equal(ctx.applies({...o,dates:undefined},o.dates[0]),false);
   assert.equal(ctx.applies({...o,dates:['2027-01-08']},'2027-01-08'),false);
+  if(o.manual696){assert.ok(ctx.lifecycle696.block(o));continue;}
   if(o.cap_clp){
    assert.equal(o.cap_scope,'mesa');
    assert.equal(o.cap_clp,50000);
@@ -84,8 +86,8 @@ test('ongoing offers never turn missing dates or caps into unlimited benefits',(
 });
 
 test('Itaú enforces product boundaries and calendar exclusions',()=>{
- for(const [slug,products] of [['agape-restobar-legend',['Legend']],['viceverza-2',['Black','Signature']],
-  ['nikkei-419-2',['Black','Signature']],['cantina-montt-2',['Black','Signature']]]){
+ for(const [slug,products] of [['agape-restobar-legend',['Legend','Visa Business','Mastercard Business']],['viceverza-2',['Black','Signature']],
+  ['nikkei-419-2',['Black','Signature']],['cantina-montt-2',['Black','Signature','Visa Business','Mastercard Business']]]){
   const o=additions.find(x=>x.id==='itau696-'+slug);
   assert.deepEqual(o.card_products,products);
   assert.deepEqual(o.card_types,['Crédito']);
@@ -113,9 +115,9 @@ test('Sprint 06 keeps product variants and monthly caps scoped to one campaign',
  };
  for(const [name,allowed] of [
   ['Rhenania',['Legend','Black','Signature','Mastercard Business','Visa Business']],
-  ['Tololo Beef',['Legend']],['La Crepería',['Legend']],['Fina Estampa',['Legend']],
+  ['Tololo Beef',['Legend']],['La Crepería',['Legend']],['Fina Estampa',['Legend','Visa Business','Mastercard Business']],
   ['Chocolates Nougat',['Black','Signature']],['Cantina Varas',['Black','Signature']],
-  ['Cocina Frau Holle',['Black','Signature']],['Coya',['Black','Signature']],
+  ['Cocina Frau Holle',['Black','Signature','Visa Business','Mastercard Business']],['Coya',['Black','Signature']],
   ['Trattoria Di Torlaschi',['Legend']],['Sushi & Burger Home Reñaca',['Legend','Black','Signature']],
   ['Durán Bar de Carnes',['Legend','Black','Signature']]]){
   const o=lookup(name);

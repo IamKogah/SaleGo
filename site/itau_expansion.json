@@ -1210,18 +1210,20 @@
     "bank": "Itaú",
     "category": "Gastronomía",
     "discount": "40%",
-    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro.",
+    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro. También crédito Visa Business y Mastercard Business Itaú emitidas en Chile.",
     "start": "2026-12-01",
     "end": "2027-02-28",
     "days": [
       5
     ],
-    "terms": "Consumo presencial, excluye propinas; no acumulable. Avisar al pedir la cuenta y pagar con crédito elegible. Tope mensual de $100.000 por titular. Confirma saldo y si se comparte con otras promociones.",
+    "terms": "Consumo presencial, excluye propinas; no acumulable. Avisar al pedir la cuenta y pagar con crédito elegible. Tope mensual de $100.000 por titular. Confirma saldo y si se comparte con otras promociones. Para Business, confirma el saldo mensual por titular sin sumar un tope adicional.",
     "url": "https://itaubeneficios.cl/viernes-gourmet/agape-restobar-legend/",
     "checked": "2026-12-15",
     "id": "itau696-agape-restobar-legend",
     "card_products": [
-      "Legend"
+      "Legend",
+      "Visa Business",
+      "Mastercard Business"
     ],
     "card_types": [
       "Crédito"
@@ -1233,7 +1235,8 @@
     "reviewed_58": true,
     "cap_clp": 100000,
     "cap_scope": "holder",
-    "cap_period": "monthly"
+    "cap_period": "monthly",
+    "business_url": "https://itaubeneficios.cl/viernes-gourmet/agape-restobar/"
   },
   {
     "name": "Viceverza",
@@ -1302,19 +1305,21 @@
     "bank": "Itaú",
     "category": "Gastronomía",
     "discount": "40%",
-    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro.",
+    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro. También crédito Visa Business y Mastercard Business Itaú emitidas en Chile.",
     "start": "2026-12-01",
     "end": "2027-01-31",
     "days": [
       4
     ],
-    "terms": "Consumo presencial, excluye propinas; no acumulable. Excluye expresamente el 31/12/2026. Avisar al pedir la cuenta y pagar con crédito elegible. Tope mensual de $100.000 por titular. Confirma saldo y si se comparte con otras promociones.",
+    "terms": "Consumo presencial, excluye propinas; no acumulable. Excluye expresamente el 31/12/2026. Avisar al pedir la cuenta y pagar con crédito elegible. Tope mensual de $100.000 por titular. Confirma saldo y si se comparte con otras promociones. Para Business, confirma el saldo mensual por titular sin sumar un tope adicional.",
     "url": "https://itaubeneficios.cl/jueves-gourmet/cantina-montt-2/",
     "checked": "2026-12-15",
     "id": "itau696-cantina-montt-2",
     "card_products": [
       "Black",
-      "Signature"
+      "Signature",
+      "Visa Business",
+      "Mastercard Business"
     ],
     "card_types": [
       "Crédito"
@@ -1329,7 +1334,8 @@
     "cap_period": "monthly",
     "excluded_dates": [
       "2026-12-31"
-    ]
+    ],
+    "business_url": "https://itaubeneficios.cl/jueves-gourmet/cantina-montt-3/"
   },
   {
     "name": "Tololo Beef",
@@ -1397,19 +1403,21 @@
     "bank": "Itaú",
     "category": "Gastronomía",
     "discount": "40%",
-    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+    "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial. También crédito Visa Business y Mastercard Business Itaú emitidas en Chile.",
     "start": "2026-12-01",
     "end": "2027-02-28",
     "days": [
       3
     ],
-    "terms": "Solo variante Black. No sumes porcentajes ni topes de otras variantes. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "terms": "Solo variante Black. No sumes porcentajes ni topes de otras variantes. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. Para Business, confirma el saldo mensual por titular sin sumar un tope adicional.",
     "url": "https://itaubeneficios.cl/miercoles-gourmet/cocina-frau-holle-2/",
     "checked": "2026-12-15",
     "id": "itau696-cocina-frau-holle-2",
     "card_products": [
       "Black",
-      "Signature"
+      "Signature",
+      "Visa Business",
+      "Mastercard Business"
     ],
     "card_types": [
       "Crédito"
@@ -1421,25 +1429,28 @@
     "reviewed_58": true,
     "cap_clp": 100000,
     "cap_period": "monthly",
-    "cap_scope": "holder"
+    "cap_scope": "holder",
+    "business_url": "https://itaubeneficios.cl/miercoles-gourmet/cocina-frau-holle-3/"
   },
   {
     "name": "Fina Estampa",
     "bank": "Itaú",
     "category": "Gastronomía",
     "discount": "40%",
-    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial.",
+    "card": "Crédito Itaú Legend emitido en Chile, titular persona natural sin giro comercial. También crédito Visa Business y Mastercard Business Itaú emitidas en Chile.",
     "start": "2026-12-01",
     "end": "2027-02-28",
     "days": [
       2
     ],
-    "terms": "Solo Legend. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible.",
+    "terms": "Solo Legend. Avisa al pedir la cuenta y paga con la tarjeta elegible. Consumo en el local, sin propina. No acumulable. Tope mensual de $100.000 por titular. Confirma el saldo disponible. Para Business, confirma el saldo mensual por titular sin sumar un tope adicional.",
     "url": "https://itaubeneficios.cl/martes-gourmet/fina-estampa/",
     "checked": "2026-12-15",
     "id": "itau696-fina-estampa",
     "card_products": [
-      "Legend"
+      "Legend",
+      "Visa Business",
+      "Mastercard Business"
     ],
     "card_types": [
       "Crédito"
@@ -1451,7 +1462,8 @@
     "reviewed_58": true,
     "cap_clp": 100000,
     "cap_period": "monthly",
-    "cap_scope": "holder"
+    "cap_scope": "holder",
+    "business_url": "https://itaubeneficios.cl/martes-gourmet/fina-estampa-3/"
   },
   {
     "name": "La Crepería",

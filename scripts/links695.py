@@ -12,6 +12,21 @@ from commercial695 import FILES, HOLDS, RESEARCH, ROOT, day_now, read, urlkey
 from precision673 import HOSTS, NoRedirect, UA, catalog_source
 
 RESEARCH_HOSTS = {
+    'all.accor.com',
+    'assets.ctfassets.net',
+    'banco.bice.cl',
+    'beneficioscoopeuch.cl',
+    'club.cruzverde.cl',
+    'europasecreta.cl',
+    'rentacarmackenna.cl',
+    'sushiban.cl',
+    'tarjetahites.cl',
+    'www.aramcoestaciones.cl',
+    'www.coopeuch.cl',
+    'www.hertz.cl',
+    'www.scotiarewards.cl',
+    'www.tarjetaabc.cl',
+    'www.visa.cl',
     'www.red.cl','assets.santandermedia.com','lajauria.cl','www.tololo.cl',
     'tenpoimagesstorage2.blob.core.windows.net','experiencias.fpuntos.cl','ticketplus.cl',
     'www.americanexpress.com',

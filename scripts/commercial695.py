@@ -22,7 +22,7 @@ ISSUERS = {
     'Banco de Chile': {'sitiospublicos.bancoedwards.cl'},
     'MACHBANK': {'bases.somosmach.com'},
     'Cencosud Scotiabank': {'www.tarjetacencosud.cl'},
-    'Scotiabank': {'appservtrx.scotiabank.cl'},
+    'Scotiabank': {'appservtrx.scotiabank.cl','www.scotiarewards.cl'},
 }
 
 

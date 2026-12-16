@@ -118,5 +118,101 @@
   "multi696-221": {
     "evidence": "9f2eca33bce27c093cfae838c195094d91c49f92d795bae01287786be48a7224",
     "offer": "b79f55645392c77c1900d5acf41938baad01cf9cea1c0863f56a5cc65601d29a"
+  },
+  "multi696-224": {
+    "evidence": "af9201d8bbb0ab6c1da94ae2276b26fae8f31f1c1220d6c39646c2396bb30870",
+    "offer": "45193b05ae7b45e76eda77eda1148bf07dcb3bab3a0ed3cf8fb4fbfadaf70917"
+  },
+  "multi696-225": {
+    "evidence": "7792cd4eefc3312e91890689d5a25e4100fa84fecc33696fac2483d2ddc073b7",
+    "offer": "d22ede87dab03e5853937c380d2690392e61d308ac3449e93d9fa4f67cc2be50"
+  },
+  "multi696-226": {
+    "evidence": "f02c3c72e801e857594bca076c457f4de5e97154055af5b8a115e58c393ba45c",
+    "offer": "2849767494b8acfdb10bc17657d984ec183a17e4bae08dee913e4789ae178aa2"
+  },
+  "multi696-227": {
+    "evidence": "a33d7e67635718ee70d8b151ee7147bf6584bb53c2e597ae7c54e0c75bad51c6",
+    "offer": "8b10bd9d0a9945547a8a6fb186441218cd399e9c8708baa64713d74867e8b98b"
+  },
+  "multi696-228": {
+    "evidence": "3549a5f3c24a6837933aebc73ee0aab715333b63338d06ee9845b630ec80660f",
+    "offer": "2b10ec399b6a2e85258bb0caacd740ff60ec856630412391a3007183a22731c5"
+  },
+  "multi696-237": {
+    "evidence": "b56c6b09f308f0314db0753830e6f7dca9e9fb88e0001ae674f3825b77a6add3",
+    "offer": "583b240296297a3a06e3bdd76e64d1d4e78f2cb76e1ca7acd2558eea1845c088"
+  },
+  "multi696-238": {
+    "evidence": "0e6f855e21f4f3fd314d223ac386f5ee8323ca061c40b358abd5db63ecdb2f68",
+    "offer": "56a2c30fbbb1f3bec8a1f69648e6e4e277c70a72b25124203ac415956e1f87eb"
+  },
+  "multi696-245": {
+    "evidence": "d3b9906363c3c4b52ee99dfc96de29453734343e0a601dfdc825eb2abfe38e22",
+    "offer": "88a45ed3e04f0e3db5adec16e79fac7e14109175bcc2111dc86bcdf99eb59757"
+  },
+  "multi696-246": {
+    "evidence": "941cd73f62aa152e591880b58041acce4bc82f5678652edf89fc8b3622510224",
+    "offer": "d689d35b1e6ad2e830ad456413f8b1f1259886b2218819f31654c92f5a0b7119"
+  },
+  "multi696-247": {
+    "evidence": "e3275a46498de06e3b9c6d8a488c68da9be9a94a1b490d992cff5b3b4bdc0b70",
+    "offer": "bc95f7bb734983afa787c9237623ea34dffb7763831383997f7e8a80acb38af0"
+  },
+  "multi696-248": {
+    "evidence": "6e9e9311576c7efeeeb79671aea9d4faa00f597b64c21c8373cbbd171556f555",
+    "offer": "76b2fd5136e07d9045414f3120f74d44c0de3621f73713f34cf1d5181a209338"
+  },
+  "multi696-249": {
+    "evidence": "4c628fa3247ea9a42773903894be5e9331e91e5481a5d826494d7dd7d0a73b58",
+    "offer": "87c00c8274a10035ada427dfb7a8fafdb1bcd888a572e5fc5334e885af6ea630"
+  },
+  "multi696-258": {
+    "evidence": "f29eb1786ce7bf166e4723c6bd79d75c5de6c39b40c6b43aa2e9395d6c64cb54",
+    "offer": "62dc183000c837885f654d9560236a1f81066faa58fc3bdc769c48126d7aa832"
+  },
+  "multi696-259": {
+    "evidence": "66dece6680634e42cebeb29aee6ad86f63939baecdbfe4f4e077b804be469f08",
+    "offer": "af91b6377390f62087f6cd43b754fad160d988f9de2e00609cb7378694860693"
+  },
+  "multi696-260": {
+    "evidence": "7c3304dbd8a669fa73c2c9b60d5eb5c4902ad37c6087e43a5da500e8d9eecc91",
+    "offer": "3a0ac4d4bb0828e27de7beace94e1fb405d3c3234906dbe897bac4f4fea4d9d1"
+  },
+  "multi696-265": {
+    "evidence": "71121e92075c252e7a6713a55d267da9337418fb3b1e43c95a351772c7b52c3c",
+    "offer": "6757a395d74d7432eb832dbd71ae2f819d844609ac90a725494fa932a615db30"
+  },
+  "multi696-266": {
+    "evidence": "9f44c93be0708216f396b3417ae1425d73f36fce386f802fcf2e0da8d35c335d",
+    "offer": "1d497ce128cfd5fa949f138467dcc1cf7a2b1cd805a7ebd6ae8b10b78e83b22c"
+  },
+  "multi696-267": {
+    "evidence": "e6100fd147604719004cb37a8ecb60085ec21450e2b3ee1ea5f378b461ec6cc2",
+    "offer": "98977b2e6c8dc6b505f84b4433748d3091173c941b2ec170729eb9b8dcb5d934"
+  },
+  "multi696-268": {
+    "evidence": "ae19c644d95f67673b0978636dad63e0ae6bfef7255803f9ab482c0cd7b7caee",
+    "offer": "9ebd6b7d109ec606f4044f9b553f31e30b26eb31ad86df880064df5592c27bce"
+  },
+  "multi696-273": {
+    "evidence": "01df5f69d2450134cccc81f3dd8d4c27a65bad07efdb1a372cd91c3a44355558",
+    "offer": "b93da98561fe3693941eb530c8b0345656978b64ad7b1d40e79bab180db895f1"
+  },
+  "itau696-cocina-frau-holle-2": {
+    "evidence": "c12762a3f6175ad8775f7e1989670059efd279fd4912ce691bae45213dfb9db3",
+    "offer": "db2dc33952c95dec7456be3abb5ec5fafecd67e506247dd2281be5248278c283"
+  },
+  "itau696-cantina-montt-2": {
+    "evidence": "9b388e030472ac8b858bf69884ea143c655476f97bc11857c5cf6dc95c276649",
+    "offer": "c2a9a0a691ff99b6980557e183aea5b9606459247bdb15cc9d1f09d698a0a6bf"
+  },
+  "itau696-fina-estampa": {
+    "evidence": "082f4e0590f7f341ed5cfdc6c33e3b102af5a5572fdf412a384ef111bdb5bcbc",
+    "offer": "c07a764b1f6a0a53c8e8b7ed9d4c854e75211fbb11f05a27becf8b8748c94f31"
+  },
+  "itau696-agape-restobar-legend": {
+    "evidence": "d32a79035492065832ea867e010e983f4a204c198f87e7bd2de3ceb1641c0101",
+    "offer": "f27d2bd41d3b45f34d5e4be67252a84ce725bd7a2919679af1f12be98d583a07"
   }
 }

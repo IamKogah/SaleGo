@@ -27,6 +27,8 @@ function conditions(research){
 }
 
 const decisions={
+ 'Cabify — aeropuerto RM':'Confirmar distribución del tope entre viajes y el período del resumen.',
+ 'Krossbar — Factoría Italia':'Falta modelar los días festivos y el horario de 13 a 17 h.',
  'Equipaje de bodega LATAM Pass — WorldMember Santander':'Beneficio de viaje condicionado a tarjeta y elegibilidad del vuelo, sin días de compra.',
  ...Object.fromEntries(['Seguro Catastrófico de Salud','Seguro Oncológico','Seguro Accidentes con Urgencias Médicas','Seguro de Viaje Scotia Travel — contratación web'].map(name=>[name,'Verificar elegibilidad y contratación del seguro antes de ofrecerlo.'])),
  'Streat Burger':'Sin inicio confirmado. Controlar dos cupones semanales por persona.',
