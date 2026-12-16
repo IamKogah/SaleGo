@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "salego-beta-sandbox",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": false,
+  "previews_enabled": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "./probe",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}
