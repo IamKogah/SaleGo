@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Staging de evidencias; no es catálogo de producción",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "owner": "Dot",
   "records": [
     {
@@ -3626,11 +3626,11 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar presencial. Web: obtener cupón de la app Travel del banco e ingresarlo en checkout oficial.",
-      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-piwen; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 6, 13, 20, 27. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. No cubre despacho. Distinguir canje en caja de cupón generado para web. Solicita el descuento al pagar en tienda o web con tarjeta del Chile o Edwards. No acumulable. El comercio indica que no hay tope; confirma productos y locales adheridos. No confundir con Club Piwén del lunes. Primera revalidación del miércoles 06/01 desde el 30/12.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-piwen; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 6, 13, 20, 27. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. No cubre despacho. Distinguir canje en caja de cupón generado para web. Solicita el descuento al pagar en tienda o web con tarjeta del Chile o Edwards. No acumulable. El comercio indica que no hay tope; confirma productos y locales adheridos. No confundir con Club Piwén del lunes. Primera revalidación del miércoles 06/01 desde el 30/12. Comercio, 16/12: la campaña bancaria excluye el peluche Many; no trasladar esa condición al resto del catálogo.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen",
-          "checked": "2026-12-15",
+          "checked": "2026-12-16",
           "evidence": "Emisor: alcance Chile/Edwards, presencial y online hasta 31/05/2027."
         },
         {
@@ -3640,11 +3640,11 @@
         },
         {
           "url": "https://www.piwen.cl/pages/promociones",
-          "checked": "2026-12-15",
-          "evidence": "Comercio confirma miércoles, tasa del 25%, modalidad, sin tope y cupón Travel para web."
+          "checked": "2026-12-16",
+          "evidence": "Comercio confirma miércoles, tasa del 25%, modalidad, sin tope y cupón Travel para web. Excluye peluche Many."
         }
       ],
-      "checked": "2026-12-15",
+      "checked": "2026-12-16",
       "status": "verified",
       "conflicts": []
     },
@@ -12927,6 +12927,79 @@
       "checked": "2026-12-15",
       "status": "pending",
       "conflicts": []
+    },
+    {
+      "merchant": "Supermercados — Cashback Navidad Itaú",
+      "bank": "Itaú",
+      "category": "Supermercados / Cashback",
+      "discount": "Hasta $15.000 de devolución",
+      "days": [
+        3
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-25",
+      "cards": "Crédito Itaú Legend, Black y Blue; personas naturales sin giro comercial.",
+      "required_plan": null,
+      "cap_clp": 15000,
+      "cap_period": "Una devolución máxima por cliente durante toda la campaña.",
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Descargar el cupón del banco antes de comprar; no enviar ni guardar el cupón personal.",
+      "restrictions": "Compra elegible solo el 2, 9, 16 o 23 de diciembre; MCC 5411 o 5499. Se considera la compra elegible de mayor valor y un único cashback por cliente. El 25/12 es fin general, no día de compra. Bases: abono dentro de siete días hábiles. No es descuento inmediato ni hay compra en enero verificada. No mostrar el monto exacto de $25.000 como elegible.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/de-compras/cashback-navidad-supermercados/",
+          "checked": "2026-12-16",
+          "evidence": "Preguntas y resumen dicen $25.000 o más; bases específicas dicen sobre $25.000 y 7 días hábiles. Registro previo, días y tarjetas indicados en la misma ficha."
+        }
+      ],
+      "checked": "2026-12-16",
+      "status": "contradictory",
+      "conflicts": [
+        "Umbral inclusivo en resumen frente a estricto en bases. No automatizar ni promover el umbral exacto hasta que sea inequívoco."
+      ]
+    },
+    {
+      "merchant": "Doga Nikkei — ficha miércoles Black",
+      "bank": "Itaú",
+      "category": "Gastronomía",
+      "discount": "40% anunciado; no habilitar",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": null,
+      "cards": "Cabecera/ficha específica Black Mastercard Black y Visa Signature; bloque general también menciona Legend. No extender alcance.",
+      "required_plan": null,
+      "cap_clp": 100000,
+      "cap_period": "Mensual por titular según el bloque legal; no acumular ni inferir saldo independiente.",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pedir la cuenta; sin recopilar datos de tarjeta.",
+      "restrictions": "La ficha exacta anuncia miércoles Black y consumo en local, excluida la propina. La cabecera declara inicio 01/12/2026 posterior al fin 31/10/2026. No corregir por inferencia ni confundir con otra edición titular o día. No es evidencia de diciembre o enero vigente. La variante general ya está en staging (itau-ficha-43189479c9c35af1a645) y conserva su ficha independiente de diciembre; no duplicar ni alterar su vigencia.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/miercoles-gourmet/doga-nikkei-3/",
+          "checked": "2026-12-16",
+          "evidence": "Inversión explícita de fechas en la ficha específica y diferencia de alcance Black frente al bloque general Legend/Black."
+        },
+        {
+          "url": "https://itaubeneficios.cl/restaurantes/doga-nikkei-2/",
+          "checked": "2026-12-16",
+          "evidence": "Ficha distinta en staging: miércoles, crédito/débito Itaú, 1 a 31 de diciembre. No resuelve la fecha de la ficha Black específica ni permite alta doble."
+        }
+      ],
+      "checked": "2026-12-16",
+      "status": "contradictory",
+      "conflicts": [
+        "Rango imposible 01/12/2026 → 31/10/2026; retener hasta documento coherente.",
+        "No extrapolar Legend desde bloque general a la variante Black."
+      ]
     }
   ],
   "record_fields": [
