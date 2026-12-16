@@ -230,3 +230,10 @@ Rama `integration-696-staging`, base `dfd5367`. El [candidato interno](RC696.md)
 - Auth y Firestore locales en demo-salego-s15. WebKit y Chromium pasaron la validación de persistencia, aislamiento, sincronización entre dos sesiones, restauración con sincronización pausada y permisos. No se utilizó un proyecto real.
 - Partners en demo-salego-partners15. Pasaron cuatro pruebas, con un recibo para ocho transacciones simultáneas, denegación de reintentos y revocación comprobada. Sin canjes comerciales ni cambios de facturación.
 - Dot cd06f31 sin novedades. Siguen 460 fichas sin duplicados, vencidas ni fuera de frescura al corte. No renovar automáticamente. GO para pruebas privadas y NO-GO para publicación y canjes comerciales.
+
+## 2026-12-16 · Sprint 16 · RC bancario
+
+- [RC16](RC696.md), implementación 92dcb4b sobre 927db58. Se aclara el umbral disputado de las dos tarjetas de McDonald’s MACHBANK sin cambiar tasas, canales, fechas ni revisión. Se comprueba que el comparador no garantice $12.000 exactos.
+- 460 fichas en nueve bancos. Sin duplicados, vencidas ni revisiones fuera de plazo al corte. El PR #44 mantiene cd06f31 y 359 evidencias, 307 verificadas por Dot, 27 pendientes, 23 contradictorias y dos vencidas. No sumar estos grupos al catálogo. Cero altas.
+- El validador de seguridad reconoce la integración de salud de 6.9.6 sin aplicar de nuevo los cambios de 6.8. Seis pruebas del validador, 14 de salud y seis de activación aprobadas localmente. El registro de los dos flujos finales de GitHub Actions corresponde al SHA que incluye este informe.
+- ZIP RC16 y origen local comprobados en WebKit y Chromium. Carga offline y recuperación al volver al primer plano en Chromium. El acceso autenticado del titular, la validación física y las reglas reales de cierre de cuenta siguen pendientes. Partners queda excluido. Sin despliegue.
