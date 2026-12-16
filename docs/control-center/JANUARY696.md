@@ -135,39 +135,66 @@ El 21 de diciembre vence la revisión de 82 fichas y el 22 la de otras 26. El co
 | 2026-12-22 | Confirmar continuidad y días de compra. Revisar otra vez dentro de D − 7. | 5 | [ProwashGo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/prowashgo) · [Rent a Car Mackenna](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/rent-a-car-mackenna) · [Rent a Car S-Sur](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-s-sur) · [Restaurante Hotel Cabaña del Lago](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-hotel-cabana-del-lago) · [Sushiban — web y app](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushiban-dto) |
 | 2026-12-22 | Confirmar edición de diciembre. Exigir bases nuevas para enero. | 1 | [La Sociedad](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-sociedad-50visa) |
 
-## Revisión de las 27 fichas originales de Banco de Chile
+## Revalidación de enero · 52 fichas de Banco de Chile
 
-Las 25 fichas con días teóricos se ordenan por la primera fecha de revisión posible. Para cada día D, confirmar entre D − 7 y D la ficha y el listado del emisor, fechas, tarjetas, canal, topes, exclusiones y disponibilidad. Actualizar solo fechas comprobadas. La revisión del 15 de diciembre no sustituye este control. El Volcán añade domingos a la pauta teórica y mantiene su calendario habilitado de diciembre. Las dos sucursales de Don Teo vencen sin coincidencias.
+Solo planificación. Las fechas teóricas no habilitan compras. Para cada día D, comprobar entre D − 7 y D la ficha y el listado del emisor, vigencia, tarjetas, canal, topes, exclusiones y disponibilidad. La primera ventana corresponde solo al primer día teórico. No renovar ni enviar alertas por proyección.
 
-| Ficha oficial | Última fecha habilitada | Fin | Días teóricos de enero | Primera revisión desde |
-|---|---|---|---|---|
-| [Acuario Vivamar](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/acuario-vivamar) | 2026-12-21 | 2028-02-28 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | 2026-12-25 |
-| [Clínica Kibido — ortodoncia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-kibido) | 2026-12-21 | 2027-06-30 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | 2026-12-25 |
-| [The Home Studio — asesoría online](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/the-home-studio) | 2026-12-21 | 2027-05-31 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | 2026-12-25 |
-| [La Quinta Pata al Gato](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-quinta-pata-al-gato) | 2026-12-21 | 2027-03-31 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | 2026-12-25 |
-| [El Volcán](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-volcan) | 2026-12-16 | 2027-06-30 | 3, 6, 10, 13, 17, 20, 24, 27, 31 | 2026-12-27 |
-| [Lounge](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lounge) | 2026-12-20 | 2027-07-31 | 3, 10, 17, 24, 31 | 2026-12-27 |
-| [Tomali’s Food](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tomali-s-food) | 2026-12-21 | 2027-11-20 | 4, 5, 11, 12, 18, 19, 25, 26 | 2026-12-28 |
-| [Lee](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lee) | 2026-12-21 | 2027-03-31 | 4, 11, 18, 25 | 2026-12-28 |
-| [Wrangler](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wrangler) | 2026-12-21 | 2027-03-31 | 4, 11, 18, 25 | 2026-12-28 |
-| [Oakberry](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/oakberry) | 2026-12-21 | 2027-03-31 | 4, 11, 18, 25 | 2026-12-28 |
-| [Pangoa](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pangoa) | 2026-12-21 | 2027-03-31 | 4, 5, 6, 11, 12, 13, 18, 19, 20, 25, 26, 27 | 2026-12-28 |
-| [Restaurante Aquí Jaime](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-aqui-jaime) | 2026-12-21 | 2027-04-30 | 4, 5, 6, 7, 11, 12, 13, 14, 18, 19, 20, 21, 25, 26, 27, 28 | 2026-12-28 |
-| [Haka Honu](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/haka-honu) | 2026-12-15 | 2027-05-30 | 5, 12, 19, 26 | 2026-12-29 |
-| [Dr. Pet](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dr-pet) | 2026-12-15 | 2027-02-09 | 5, 12, 19, 26 | 2026-12-29 |
-| [Rogusta](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rogusta) | 2026-12-15 | 2027-03-31 | 5, 12, 19, 26 | 2026-12-29 |
-| [Chile Lindo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chile-lindo) | 2026-12-15 | 2027-03-31 | 5, 12, 19, 26 | 2026-12-29 |
-| [Turin Ristorante](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/turin-ristorante) | 2026-12-15 | 2027-03-31 | 5, 12, 19, 26 | 2026-12-29 |
-| [Mulata](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mulata) | 2026-12-15 | 2027-03-31 | 5, 12, 19, 26 | 2026-12-29 |
-| [La Calesa Valdivia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-calesa-valdivia) | 2026-12-16 | 2027-12-01 | 6, 13, 20, 27 | 2026-12-30 |
-| [Lippi](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lippi) | 2026-12-16 | 2027-05-30 | 6, 13, 20, 27 | 2026-12-30 |
-| [Piwén](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen) | 2026-12-16 | 2027-05-31 | 6, 13, 20, 27 | 2026-12-30 |
-| [Coppelia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/coppelia) | 2026-12-16 | 2027-02-28 | 6, 13, 20, 27 | 2026-12-30 |
-| [Gorilas](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/gorilas) | 2026-12-17 | 2027-09-30 | 7, 14, 21, 28 | 2026-12-31 |
-| [Ágape](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/agape) | 2026-12-17 | 2027-03-31 | 7, 14, 21, 28 | 2026-12-31 |
-| [La Cevichería](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-cevicheria) | 2026-12-17 | 2027-05-31 | 7, 14, 21, 28 | 2026-12-31 |
-| [Don Teo – Machalí](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-machali) | 2026-12-17 | 2027-01-01 | Sin coincidencia | — |
-| [Don Teo – Las Condes](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-las-condes) | 2026-12-21 | 2027-01-01 | Sin coincidencia | — |
+Se ordena por apertura de la ventana. Dentro de cada fecha se priorizan salud, farmacias, alimentación, supermercado y transporte (P1), luego localidades regionales explícitas en el nombre (P2) y otras fichas (P3). Comprobar cobertura local antes de ofrecer el beneficio. Sin coincidencia se conserva el historial.
+
+| Primera ventana | Prioridad | Ficha y fuente | Categoría | Fin anunciado | Días teóricos de enero | Control pendiente |
+|---|---|---|---|---|---|---|
+| 2026-12-25 a 2027-01-01 | P1 | [Rent a Car Mackenna](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/rent-a-car-mackenna) | Transporte | 2027-02-28 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Revisar condiciones y frescura |
+| 2026-12-25 a 2027-01-01 | P1 | [Clínica Kibido — ortodoncia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/clinica-kibido) | Salud | 2027-06-30 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-25 a 2027-01-01 | P2 | [El Gran Machu Picchu — Concepción](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-gran-machu-picchu) | Gastronomía | 2027-02-28 | 1, 7, 8, 14, 15, 21, 22, 28, 29 | Revisar condiciones y frescura |
+| 2026-12-25 a 2027-01-01 | P3 | [Lila Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lila-restaurant) | Gastronomía | 2027-01-31 | 1, 2, 3, 8, 9, 10, 15, 16, 17, 22, 23, 24, 29, 30, 31 | Revisar condiciones y frescura |
+| 2026-12-25 a 2027-01-01 | P3 | [ProwashGo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/prowashgo) | Automotriz | 2027-02-28 | 1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30 | Confirmar reglas y disponibilidad |
+| 2026-12-25 a 2027-01-01 | P3 | [La Quinta Pata al Gato](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-quinta-pata-al-gato) | Gastronomía | 2027-03-31 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-25 a 2027-01-01 | P3 | [Lebol Restobar](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lebol-restobar) | Gastronomía | 2027-03-31 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-25 a 2027-01-01 | P3 | [Hertz Chile — arriendos nacionales](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hertz-cl) | Turismo | 2027-04-20 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-25 a 2027-01-01 | P3 | [Green Lab](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/greenlab) | Gastronomía | 2027-05-31 | 1, 2, 3, 7, 8, 9, 10, 14, 15, 16, 17, 21, 22, 23, 24, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-25 a 2027-01-01 | P3 | [The Home Studio — asesoría online](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/the-home-studio) | Hogar | 2027-05-31 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-25 a 2027-01-01 | P3 | [Experiencia Domo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/experiencia-domo) | Entretenimiento | 2027-06-30 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-25 a 2027-01-01 | P3 | [Rent a Car S-Sur](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rent-a-car-s-sur) | Turismo | 2027-09-30 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-25 a 2027-01-01 | P3 | [iO](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/io) | Vestuario | 2027-12-31 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-25 a 2027-01-01 | P3 | [Acuario Vivamar](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/acuario-vivamar) | Panoramas | 2028-02-28 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-27 a 2027-01-03 | P3 | [Fuente Las Pircas](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/fuente-las-pircas) | Gastronomía | 2027-04-30 | 3, 5, 7, 10, 12, 14, 17, 19, 21, 24, 26, 28, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-27 a 2027-01-03 | P3 | [El Volcán](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/el-volcan) | Hogar | 2027-06-30 | 3, 6, 10, 13, 17, 20, 24, 27, 31 | Contrastar pauta con el emisor |
+| 2026-12-27 a 2027-01-03 | P3 | [Lounge](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lounge) | Vestuario | 2027-07-31 | 3, 10, 17, 24, 31 | Confirmar reglas y disponibilidad |
+| 2026-12-28 a 2027-01-04 | P1 | [Cruz Verde — 25% estructural Banco de Chile](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/farmacias-cruz-verde) | Farmacias | 2027-02-15 | 4, 11, 18, 25 | Revisar condiciones y frescura |
+| 2026-12-28 a 2027-01-04 | P3 | [Sushiban — web y app](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushiban-dto) | Gastronomía | 2027-02-28 | 4, 5, 6, 11, 12, 13, 18, 19, 20, 25, 26, 27 | Revisar condiciones y frescura |
+| 2026-12-28 a 2027-01-04 | P3 | [Basildon Listening Restobar](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/basildon-listening-restobar) | Gastronomía | 2027-03-31 | 4, 5, 6, 7, 11, 12, 13, 14, 18, 19, 20, 21, 25, 26, 27, 28 | Confirmar reglas y disponibilidad |
+| 2026-12-28 a 2027-01-04 | P3 | [Lee](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lee) | Vestuario | 2027-03-31 | 4, 11, 18, 25 | Confirmar reglas y disponibilidad |
+| 2026-12-28 a 2027-01-04 | P3 | [Marliz Café Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marliz) | Gastronomía | 2027-03-31 | 4, 5, 6, 11, 12, 13, 18, 19, 20, 25, 26, 27 | Confirmar reglas y disponibilidad |
+| 2026-12-28 a 2027-01-04 | P3 | [Oakberry](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/oakberry) | Gastronomía | 2027-03-31 | 4, 11, 18, 25 | Confirmar reglas y disponibilidad |
+| 2026-12-28 a 2027-01-04 | P3 | [Pangoa](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pangoa) | Gastronomía | 2027-03-31 | 4, 5, 6, 11, 12, 13, 18, 19, 20, 25, 26, 27 | Confirmar reglas y disponibilidad |
+| 2026-12-28 a 2027-01-04 | P3 | [Wrangler](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wrangler) | Vestuario | 2027-03-31 | 4, 11, 18, 25 | Confirmar reglas y disponibilidad |
+| 2026-12-28 a 2027-01-04 | P3 | [Adelma Restaurant](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/adelma-restaurant) | Gastronomía | 2027-04-30 | 4, 5, 6, 11, 12, 13, 18, 19, 20, 25, 26, 27 | Confirmar reglas y disponibilidad |
+| 2026-12-28 a 2027-01-04 | P3 | [Restaurante Aquí Jaime](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-aqui-jaime) | Gastronomía | 2027-04-30 | 4, 5, 6, 7, 11, 12, 13, 14, 18, 19, 20, 21, 25, 26, 27, 28 | Confirmar reglas y disponibilidad |
+| 2026-12-28 a 2027-01-04 | P3 | [Otra Cozza](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/otra-cozza) | Gastronomía | 2027-08-14 | 4, 11, 18, 25 | Confirmar reglas y disponibilidad |
+| 2026-12-28 a 2027-01-04 | P3 | [Tomali’s Food](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tomali-s-food) | Gastronomía | 2027-11-20 | 4, 5, 11, 12, 18, 19, 25, 26 | Confirmar reglas y disponibilidad |
+| 2026-12-29 a 2027-01-05 | P2 | [La Barquera — Antofagasta](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-barquera) | Gastronomía | 2027-06-30 | 5, 6, 7, 12, 13, 14, 19, 20, 21, 26, 27, 28 | Confirmar reglas y disponibilidad |
+| 2026-12-29 a 2027-01-05 | P2 | [La Olla — Puerto Varas](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-olla) | Gastronomía | 2027-12-31 | 5, 12, 19, 26 | Confirmar reglas y disponibilidad |
+| 2026-12-29 a 2027-01-05 | P3 | [Dr. Pet](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dr-pet) | Mascotas | 2027-02-09 | 5, 12, 19, 26 | Confirmar reglas y disponibilidad |
+| 2026-12-29 a 2027-01-05 | P3 | [Chile Lindo](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/chile-lindo) | Gastronomía | 2027-03-31 | 5, 12, 19, 26 | Confirmar reglas y disponibilidad |
+| 2026-12-29 a 2027-01-05 | P3 | [Mulata](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/mulata) | Gastronomía | 2027-03-31 | 5, 12, 19, 26 | Confirmar reglas y disponibilidad |
+| 2026-12-29 a 2027-01-05 | P3 | [Rogusta](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/rogusta) | Gastronomía | 2027-03-31 | 5, 12, 19, 26 | Confirmar reglas y disponibilidad |
+| 2026-12-29 a 2027-01-05 | P3 | [Turin Ristorante](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/turin-ristorante) | Gastronomía | 2027-03-31 | 5, 12, 19, 26 | Confirmar reglas y disponibilidad |
+| 2026-12-29 a 2027-01-05 | P3 | [Haka Honu](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/haka-honu) | Moda | 2027-05-30 | 5, 12, 19, 26 | Confirmar reglas y disponibilidad |
+| 2026-12-29 a 2027-01-05 | P3 | [Restaurante Hotel Cabaña del Lago](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/restaurante-hotel-cabana-del-lago) | Gastronomía | 2027-06-30 | 5, 12, 19, 26 | Confirmar reglas y disponibilidad |
+| 2026-12-30 a 2027-01-06 | P1 | [Farmacias La Botika](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-la-botika) | Farmacias | 2027-01-31 | 6, 13, 20, 27 | Revisar condiciones y frescura |
+| 2026-12-30 a 2027-01-06 | P1 | [Piwén](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen) | Supermercado | 2027-05-31 | 6, 13, 20, 27 | Confirmar reglas y disponibilidad |
+| 2026-12-30 a 2027-01-06 | P2 | [Marcopolo — Valparaíso](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/marcopolo) | Gastronomía | 2027-03-31 | 6, 13, 20, 27 | Confirmar reglas y disponibilidad |
+| 2026-12-30 a 2027-01-06 | P2 | [La Calesa Valdivia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-calesa-valdivia) | Gastronomía | 2027-12-01 | 6, 13, 20, 27 | Confirmar reglas y disponibilidad |
+| 2026-12-30 a 2027-01-06 | P3 | [Coppelia](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/coppelia) | Gastronomía | 2027-02-28 | 6, 13, 20, 27 | Confirmar reglas y disponibilidad |
+| 2026-12-30 a 2027-01-06 | P3 | [Lippi](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/lippi) | Moda | 2027-05-30 | 6, 13, 20, 27 | Confirmar reglas y disponibilidad |
+| 2026-12-30 a 2027-01-06 | P3 | [Alma Chilanga](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/alma-chilanga) | Gastronomía | 2027-05-31 | 6, 7, 13, 14, 20, 21, 27, 28 | Confirmar reglas y disponibilidad |
+| 2026-12-31 a 2027-01-07 | P1 | [AquaChile](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/aquachile) | Alimentos | 2027-03-31 | 7, 14, 21, 28 | Revisar condiciones y frescura |
+| 2026-12-31 a 2027-01-07 | P1 | [Fundo Sofruco](https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/fundo-sofruco) | Alimentos | 2027-03-31 | 7, 14, 21, 28 | Revisar condiciones y frescura |
+| 2026-12-31 a 2027-01-07 | P3 | [Ágape](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/agape) | Gastronomía | 2027-03-31 | 7, 14, 21, 28 | Confirmar reglas y disponibilidad |
+| 2026-12-31 a 2027-01-07 | P3 | [La Cevichería](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-cevicheria) | Gastronomía | 2027-05-31 | 7, 14, 21, 28 | Confirmar reglas y disponibilidad |
+| 2026-12-31 a 2027-01-07 | P3 | [Gorilas](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/gorilas) | Gastronomía | 2027-09-30 | 7, 14, 21, 28 | Confirmar reglas y disponibilidad |
+| — | P2 | [Don Teo – Machalí](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-machali) | Gastronomía | 2027-01-01 | — | Sin coincidencia antes del fin |
+| — | P3 | [Don Teo – Las Condes](https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-teo-las-condes) | Gastronomía | 2027-01-01 | — | Sin coincidencia antes del fin |
 
 ## Investigación de Dot
 
