@@ -18,3 +18,11 @@ class ApplyTest(unittest.TestCase):
  def test_partial_fails(self):
   s="const CACHE='radar-v6.8';\nconst ASSETS=['./','./index.html','x'];\nconst allowed=['','index.html','x'];"
   with self.assertRaises(ValueError):patch_sw(s)
+
+ def test_696_is_verified_without_mutation(self):
+  from pathlib import Path
+  site=Path(__file__).resolve().parents[1]/'site'
+  for fn,path in [(patch_html,'index.html'),(patch_sw,'sw.js')]:
+   s=(site/path).read_text()
+   self.assertEqual(fn(s),s)
+   with self.assertRaises(ValueError): fn(s.replace('health68.js','missing.js',1))

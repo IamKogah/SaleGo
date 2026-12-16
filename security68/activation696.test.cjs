@@ -92,3 +92,17 @@ test('release eligibility stays inside the documented channel and product bounda
  }
  assert.ok(!offers.find(o=>o.id==='itau696-coya').card_products.some(s=>s.includes('Business')));
 });
+test('MACHBANK app does not promise the disputed McDonald’s purchase threshold',()=>{
+ const scope=vm.createContext({lifecycle696:l,compare:{}});
+ for(const start of ['const norm=','const percent='])
+  vm.runInContext(html.split('\n').find(line=>line.startsWith(start)),scope);
+ vm.runInContext(html.slice(html.indexOf('function compareEstimate('),html.indexOf('function compareRows(')),scope);
+ for(const id of ['mach671-mcd-credito','mach671-mcd-debito']){
+  const offer=offers.find(x=>x.id===id);
+  assert.equal(offer.terms,require('../data/precision673_reviewed.json').find(x=>x.id===id).terms);
+  assert.match(offer.terms,/12\.000 exactos el descuento no está confirmado/);
+  assert.doesNotMatch(offer.terms,/compra mínima \$12\.000/);
+  const result=scope.compareEstimate(offer,12000);
+  assert.ok(result.reason && result.saving===undefined);
+ }
+});
