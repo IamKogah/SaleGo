@@ -578,13 +578,13 @@
       "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
       "required_plan": null,
       "cap_clp": 8000,
-      "cap_period": "Aplicado al pedido; periodicidad del cupón mensual separada",
+      "cap_period": null,
       "minimum_clp": null,
       "channels": [
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26.",
-      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Conservar tope $8.000 y revisar límites compartidos del cupón Justo. Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o donsushito.cl/pedir. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos; no ratifica tasa, código, tope ni fechas. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Conservar tope $8.000 y revisar el ámbito de los usos del cupón Justo. Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o donsushito.cl/pedir. Cupón público BCHJUSTO26. Tope $8.000 y dos usos al mes por cliente según la ficha individual. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos; no ratifica tasa, código, tope ni fechas. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes. Sprint 11 · Corrección P0: la ficha individual indica 2 usos mensuales por cliente. Esta marca no figura en el listado principal observado, aunque usa BCHJUSTO26; no extrapolar ni contador por restaurante ni contador de red. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. La ficha específica conserva su canal; no incorporar dominios que no autorice.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-sushito-justo",
@@ -600,6 +600,11 @@
           "url": "https://www.donsushito.cl/pedir",
           "checked": "2026-12-15",
           "evidence": "Confirma canal de pedidos; no ratifica tasa, código, tope ni fechas."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Control de alcance: la marca no figura en el listado principal observado. No proyectar su regla por restaurante al local."
         }
       ],
       "checked": "2026-12-15",
@@ -625,13 +630,13 @@
       "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
       "required_plan": null,
       "cap_clp": 8000,
-      "cap_period": "Aplicado al pedido; periodicidad del cupón mensual separada",
+      "cap_period": null,
       "minimum_clp": null,
       "channels": [
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26.",
-      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Conservar tope $8.000 y revisar límites compartidos del cupón Justo. Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o tataki.cl. Cupón público BCHJUSTO26. Tope $8.000 al aplicar el descuento y dos usos mensuales por cliente; no presupongas que el límite se multiplica por comercio. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos. Sus ofertas propias no ratifican ni se suman al beneficio bancario. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes.",
+      "restrictions": "Sprint 03 · GRUPO B, reserva o requiere modelado; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Conservar tope $8.000 y revisar el ámbito de los usos del cupón Justo. Nueva evidencia comercial; no es alta en producción ni renovación. Solo App Justo o tataki.cl. Cupón público BCHJUSTO26. Tope $8.000 y dos usos al mes por cliente según la ficha individual. No cubre despacho ni se acumula. Mínimo no informado. El lote anterior pasó la validación estructural local; no se publicó. Sprint 01: Confirma canal de pedidos. Sus ofertas propias no ratifican ni se suman al beneficio bancario. Bank First: candidata prioritaria para Codex; aprobación técnica y publicación siguen pendientes. Sprint 11 · Corrección P0: la ficha individual indica 2 usos mensuales por cliente. Esta marca no figura en el listado principal observado, aunque usa BCHJUSTO26; no extrapolar ni contador por restaurante ni contador de red. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. La ficha específica conserva su canal; no incorporar dominios que no autorice.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tataki-justo",
@@ -647,6 +652,11 @@
           "url": "https://www.tataki.cl/pedir",
           "checked": "2026-12-15",
           "evidence": "Confirma canal de pedidos. Sus ofertas propias no ratifican ni se suman al beneficio bancario."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Control de alcance: la marca no figura en el listado principal observado. No proyectar su regla por restaurante al local."
         }
       ],
       "checked": "2026-12-15",
@@ -1324,12 +1334,12 @@
         "online"
       ],
       "code_required": "Prefijo según el banco; no recopilar dígitos.",
-      "restrictions": "Sprint 03: corroboración documental de diciembre. La página de promociones del comercio fechada diciembre 2026 confirma 30% lunes y miércoles; el detalle 2025 es de otra edición. La ficha bancaria específica fija canal y 31/12. Excluye cajas de 24, merchandising y café de grano envasado; no acumulable. No se probó canje real: mantener bloqueo técnico hasta revisión de Codex. No contabilizar para enero.",
+      "restrictions": "Sprint 03: corroboración documental de diciembre. La página de promociones del comercio fechada diciembre 2026 confirma 30% lunes y miércoles; el detalle 2025 es de otra edición. La ficha bancaria específica fija canal y 31/12. Excluye cajas de 24, merchandising y café de grano envasado; no acumulable. No se probó canje real: mantener bloqueo técnico hasta revisión de Codex. No contabilizar para enero. Sprint 11 · Ficha bancaria renderizada muestra edición 2026, tasa y días para ambos canales, solicitud en caja presencial y mecanismo con prefijo únicamente en canal oficial online. El modal fechado 2026 respalda vigencia y exclusiones; no usar enlace histórico del comercio como condición de esta edición. Lista para revisión técnica acotada de diciembre, no para enero; no se hizo compra ni se elimina la cuarentena de staging.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dunkin-dto",
           "checked": "2026-12-15",
-          "evidence": "Bases específicas: edición hasta 31/12/2026, crédito/débito según flujo de pago, no acumulación."
+          "evidence": "Detalle oficial renderizado: 30% lunes/miércoles, en caja y por web/app; modalidad online con mecanismo emitido por el banco. Modal legal 31/12/2026 incluye Edwards y confirma exclusiones; sin monto máximo publicado."
         },
         {
           "url": "https://dunkin.cl/promociones/",
@@ -2792,7 +2802,7 @@
         "online"
       ],
       "code_required": "Usar el mecanismo de cupón indicado por el banco en Survip.cl; no recopilar ni guardar datos de tarjeta.",
-      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Solo web para el código verificado, no extender a presencial. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Transfer privado en rutas habilitadas del sur. Solo online: el detalle de reserva confirma la web; el texto legal general también menciona presencial, sin mecanismo específico para este alcance. No acumulable.",
+      "restrictions": "Sprint 03 · GRUPO B, prioridad para validación técnica; inicio original no informado. Vigencia observada el 2026-12-15 en directorio del emisor y ficha específica (días, condiciones y fecha de fin); esta observación precede a enero, no completa start ni habilita calendario. Solo web para el código verificado, no extender a presencial. Sprint 02: candidata prioritaria para validación técnica de enero. Nueva evidencia para el catálogo, no campaña nueva ni renovación documentada. Transfer privado en rutas habilitadas del sur. Solo online: el detalle de reserva confirma la web; el texto legal general también menciona presencial, sin mecanismo específico para este alcance. No acumulable. Sprint 11 · El detalle renderizado del emisor confirma $3.000 diariamente en reserva online; la web oficial del operador enumera traslados regionales, pero no prueba el beneficio fuera de rutas o del canal publicado. Candidata a revisión técnica solo web; no inferir fecha de viaje, inicio comercial o producto elegible por presencia en el sitio.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/survip",
@@ -2808,6 +2818,11 @@
           "url": "https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries?per_page=100&page=5",
           "checked": "2026-12-15",
           "evidence": "Registro público oficial «survip»: $3.000, días del esquema 0=domingo (0, 1, 2, 3, 4, 5, 6), condiciones específicas y vigencia. Transfer privado en rutas habilitadas del sur. Solo online: el detalle de reserva confirma la web; el texto legal general también menciona presencial, sin mecanismo específico para este alcance."
+        },
+        {
+          "url": "https://www.survip.cl/",
+          "checked": "2026-12-15",
+          "evidence": "Sitio oficial con reserva online y trayectos, entre otros Puerto Varas, Temuco, Osorno y Concepción. No da por sí solo la cobertura bancaria."
         }
       ],
       "checked": "2026-12-15",
@@ -3610,18 +3625,23 @@
         "online",
         "presencial"
       ],
-      "code_required": "Seguir indicaciones oficiales en caja; para web, generar el código en el canal indicado por el banco. No guardar datos ni cupones personales.",
-      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-piwen; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 6, 13, 20, 27. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. No cubre despacho. Distinguir canje en caja de cupón generado para web. Solicita el descuento al pagar en tienda o web con tarjeta del Chile o Edwards. No acumulable. Tope no indicado; confirma productos y locales adheridos.",
+      "code_required": "Solicitar al pagar presencial. Web: obtener cupón de la app Travel del banco e ingresarlo en checkout oficial.",
+      "restrictions": "Sprint 03 · GRUPO A, ficha de catálogo chile69-piwen; recuperación, no alta. Oferta comprobada en el directorio bancario al 2026-12-15; inicio comercial original no informado (no usar fecha del catálogo ni la de revisión como inicio). Fechas teóricas de enero por regla oficial (día del mes): 6, 13, 20, 27. No son fechas habilitadas, no aseguran apertura ni sustituyen revalidación reciente. No cubre despacho. Distinguir canje en caja de cupón generado para web. Solicita el descuento al pagar en tienda o web con tarjeta del Chile o Edwards. No acumulable. El comercio indica que no hay tope; confirma productos y locales adheridos. No confundir con Club Piwén del lunes. Primera revalidación del miércoles 06/01 desde el 30/12.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen",
           "checked": "2026-12-15",
-          "evidence": "Ficha oficial individual: fin 2027-05-31; condiciones de tarjeta y canal. No cubre despacho. Distinguir canje en caja de cupón generado para web."
+          "evidence": "Emisor: alcance Chile/Edwards, presencial y online hasta 31/05/2027."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/todos-los-beneficios",
           "checked": "2026-12-15",
           "evidence": "Resultado visible del día para Piwén: 25%, miércoles. "
+        },
+        {
+          "url": "https://www.piwen.cl/pages/promociones",
+          "checked": "2026-12-15",
+          "evidence": "Comercio confirma miércoles, tasa del 25%, modalidad, sin tope y cupón Travel para web."
         }
       ],
       "checked": "2026-12-15",
@@ -5607,7 +5627,7 @@
         "presencial"
       ],
       "code_required": "Informar al pedir la cuenta y pagar con tarjeta elegible.",
-      "restrictions": "Sprint 05 · prioridad alta, verificar ventana operativa y saldo mensual antes de alta. Consumo en local, excluye propina, no acumulable. Local distinto de Tololo Beef, identificado por el comercio. Parte de la ficha del banco repite el texto de Beef; no sumar topes ni publicar Black: su ficha específica se contradice. Revalidación: no recomendar Tololo Beach los lunes ni enero sin confirmación del horario de sucursal y aplicación efectiva de Itaú en esa sucursal. No arrastrar el bloqueo a Tololo Beef. Mantener el día publicado por el banco como evidencia, no como ocurrencia habilitada.",
+      "restrictions": "Sprint 05 · prioridad alta, verificar ventana operativa y saldo mensual antes de alta. Consumo en local, excluye propina, no acumulable. Local distinto de Tololo Beef, identificado por el comercio. Parte de la ficha del banco repite el texto de Beef; no sumar topes ni publicar Black: su ficha específica se contradice. Revalidación: no recomendar Tololo Beach los lunes ni enero sin confirmación del horario de sucursal y aplicación efectiva de Itaú en esa sucursal. No arrastrar el bloqueo a Tololo Beef. Mantener el día publicado por el banco como evidencia, no como ocurrencia habilitada. Sprint 11 · El motor oficial de reservas de la sucursal mostró horarios seleccionables para dos personas el lunes 04/01/2027; observación operativa puntual del 15/12 (fuera de D−7), no reserva ni validación de pago. No resuelve que Itaú copie el local Beef. Mantener fuera de recomendaciones y alertas hasta revalidar el local exacto y su beneficio desde el 28/12.",
       "sources": [
         {
           "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beach/",
@@ -5628,6 +5648,11 @@
           "url": "https://www.covermanager.com/legal/load_legal_dynamic/restaurante-tololo-beach/spanish/use_conditions/0/0",
           "checked": "2026-12-15",
           "evidence": "El motor de reservas identifica Tololo Beach y su dirección en avenida del Mar, frente al 5200. No acredita apertura el 4 de enero ni aplicabilidad de Itaú."
+        },
+        {
+          "url": "https://www.covermanager.com/reservation/module_restaurant/restaurante-tololo-beach/spanish",
+          "checked": "2026-12-15",
+          "evidence": "Motor enlazado por el grupo de restaurantes: se seleccionó lunes 04/01/2027 para dos personas y aparecieron horas posibles. No se completó una reserva. La agenda sirve para indagar atención, no elegibilidad de la tarjeta."
         }
       ],
       "checked": "2026-12-15",
@@ -8308,7 +8333,7 @@
       "merchant": "Farmex — ficha de farmacia",
       "bank": "Banco de Chile",
       "category": "Farmacias",
-      "discount": "Hasta 15% anunciado online",
+      "discount": "10% en web o 15% en vitaminas, minerales y suplementos",
       "days": [
         0,
         1,
@@ -8320,7 +8345,7 @@
       ],
       "start": null,
       "end": "2027-02-28",
-      "cards": "Tarjetas emitidas por Banco de Chile o Edwards",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
       "required_plan": null,
       "cap_clp": null,
       "cap_period": null,
@@ -8328,23 +8353,30 @@
       "channels": [
         "online"
       ],
-      "code_required": null,
-      "restrictions": "P2 · Pendiente: ficha legal admite online/presencial, pero tarjeta relacionada del emisor solo anuncia hasta 15% online a diario. No extrapolar tasa a caja ni todos los productos. Faltan tramos y productos; sin estimación de ahorro.",
+      "code_required": "Códigos públicos CHILE10 (web) o CHILE15 (vitaminas, minerales y suplementos), sin mezclarlos.",
+      "restrictions": "P1 · Corrección de evidencia existente, compra directa todos los días en farmex.cl hasta 28/02/2027. La ficha describe dos cupones no acumulables entre sí ni con otras promociones y excluye el costo de despacho. No confirmar venta en local, que aparece solo en el modal genérico. No extrapolar a productos que el comercio no admita al aplicar el cupón. Inicio, mínimo y tope monetario no informados; no marcar ausencia de tope. Revalidar 01/01 desde 25/12.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmex-dto",
           "checked": "2026-12-15",
-          "evidence": "Plazo, medios y ambos canales legales, sin desglose comercial."
+          "evidence": "En el cuerpo del emisor renderizado aparecen 10% web (CHILE10), 15% vitaminas/minerales/suplementos (CHILE15), online diario, despacho excluido, no acumulación; el modal específico fija fecha hasta febrero y emisor."
         },
         {
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/clinicas-odontologicas-everest",
           "checked": "2026-12-15",
           "evidence": "Ficha oficial relacionada menciona hasta 15% online a diario; no acredita tramos ni presencial."
+        },
+        {
+          "url": "https://farmex.cl/pages/terminos-y-condiciones",
+          "checked": "2026-12-15",
+          "evidence": "Condiciones del canal web oficial. No reemplazan las condiciones bancarias ni verifican canje o stock."
         }
       ],
       "checked": "2026-12-15",
-      "status": "pending",
-      "conflicts": []
+      "status": "verified",
+      "conflicts": [
+        "El modal genérico incluye presencial, pero los dos mecanismos específicos se limitan a la web. Solo online verificado."
+      ]
     },
     {
       "merchant": "Cocina Frau Holle — Itaú Business",
@@ -10046,7 +10078,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y fecha de término; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 11 · Corrección P0: el listado primario nombra el comercio y establece hasta dos usos al mes por cliente y restaurante. No presentar un cupo de toda la red ni uno por sucursal o por tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No confirmar saldo real ni enero antes de D−7.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/local-burger-justo",
@@ -10061,7 +10093,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
           "checked": "2026-12-15",
-          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
         }
       ],
       "checked": "2026-12-15",
@@ -10093,7 +10125,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 11 · Corrección P0: el listado primario nombra el comercio y establece hasta dos usos al mes por cliente y restaurante. No presentar un cupo de toda la red ni uno por sucursal o por tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No confirmar saldo real ni enero antes de D−7.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-fuente-carrera-justo",
@@ -10108,7 +10140,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
           "checked": "2026-12-15",
-          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
         }
       ],
       "checked": "2026-12-15",
@@ -10140,7 +10172,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 11 · Corrección P0: el listado primario nombra el comercio y establece hasta dos usos al mes por cliente y restaurante. No presentar un cupo de toda la red ni uno por sucursal o por tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No confirmar saldo real ni enero antes de D−7.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tamashi-justo",
@@ -10155,7 +10187,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
           "checked": "2026-12-15",
-          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
         }
       ],
       "checked": "2026-12-15",
@@ -10187,7 +10219,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 11 · Corrección P0: el listado primario nombra el comercio y establece hasta dos usos al mes por cliente y restaurante. No presentar un cupo de toda la red ni uno por sucursal o por tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No confirmar saldo real ni enero antes de D−7.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kento-sushi-justo",
@@ -10202,7 +10234,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
           "checked": "2026-12-15",
-          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
         }
       ],
       "checked": "2026-12-15",
@@ -10234,7 +10266,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. Edwards lista Chillán y locales RM; disponibilidad de pedidos por cobertura del canal, no presencial. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. Edwards lista Chillán y locales RM; disponibilidad de pedidos por cobertura del canal, no presencial. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 11 · Corrección P0: el listado primario nombra el comercio y establece hasta dos usos al mes por cliente y restaurante. No presentar un cupo de toda la red ni uno por sucursal o por tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No confirmar saldo real ni enero antes de D−7.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushi-ryge-justo",
@@ -10249,7 +10281,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
           "checked": "2026-12-15",
-          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
         }
       ],
       "checked": "2026-12-15",
@@ -10281,7 +10313,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o inagi.cl para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
+      "restrictions": "P1 · Directo en App Justo o inagi.cl para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 11 · Corrección P0: la ficha individual indica 2 usos mensuales por cliente. Esta marca no figura en el listado principal observado, aunque usa BCHJUSTO26; no extrapolar ni contador por restaurante ni contador de red. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. La ficha específica conserva su canal; no incorporar dominios que no autorice.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/inagi-justo",
@@ -10296,7 +10328,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
           "checked": "2026-12-15",
-          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
+          "evidence": "Control de alcance: la marca no figura en el listado principal observado. No proyectar su regla por restaurante al local."
         }
       ],
       "checked": "2026-12-15",
@@ -10328,7 +10360,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 11 · Corrección P0: el listado primario nombra el comercio y establece hasta dos usos al mes por cliente y restaurante. No presentar un cupo de toda la red ni uno por sucursal o por tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No confirmar saldo real ni enero antes de D−7.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/okei-sushi-justo",
@@ -10343,7 +10375,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
           "checked": "2026-12-15",
-          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
         }
       ],
       "checked": "2026-12-15",
@@ -10375,7 +10407,7 @@
         "online"
       ],
       "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
-      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 10: la ficha general oficial confirma campaña y end; no especifica si el contador de dos usos mensuales es por comercio o común. Aplicar el tope solo a la simulación de una compra elegible; no simular saldo mensual, sumar usos ni extender reglas a otras marcas.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero. Sprint 11 · Corrección P0: el listado primario nombra el comercio y establece hasta dos usos al mes por cliente y restaurante. No presentar un cupo de toda la red ni uno por sucursal o por tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No confirmar saldo real ni enero antes de D−7.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-sushi-justo",
@@ -10390,7 +10422,7 @@
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
           "checked": "2026-12-15",
-          "evidence": "Ficha de la alianza confirma vigencia 30/06/2027 y uso online con cupón, sin desglosar públicamente el contador por comercio."
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
         }
       ],
       "checked": "2026-12-15",
@@ -10997,43 +11029,6 @@
       "conflicts": []
     },
     {
-      "merchant": "Piwén",
-      "bank": "Banco de Chile",
-      "category": "Alimentos",
-      "discount": "25%",
-      "days": [
-        3
-      ],
-      "start": null,
-      "end": "2027-05-31",
-      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
-      "required_plan": null,
-      "cap_clp": null,
-      "cap_period": null,
-      "minimum_clp": null,
-      "channels": [
-        "presencial",
-        "online"
-      ],
-      "code_required": "Solicitar al pagar presencial. Web: obtener cupón de la app Travel del banco e ingresarlo en checkout oficial.",
-      "restrictions": "Continuidad, no marca nueva en staging. Miércoles, sin tope según el comercio, sin acumulación. No mezclar con Club Piwén del lunes ni con los mínimos de despacho. Revalidar compra del 06/01 desde el 30/12.",
-      "sources": [
-        {
-          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen",
-          "checked": "2026-12-15",
-          "evidence": "Emisor: alcance Chile/Edwards, presencial y online hasta 31/05/2027."
-        },
-        {
-          "url": "https://www.piwen.cl/pages/promociones",
-          "checked": "2026-12-15",
-          "evidence": "Comercio confirma miércoles, tasa del 25%, modalidad, sin tope y cupón Travel para web."
-        }
-      ],
-      "checked": "2026-12-15",
-      "status": "verified",
-      "conflicts": []
-    },
-    {
       "merchant": "Transfer Win — Carriel Sur",
       "bank": "Banco de Chile",
       "category": "Transporte",
@@ -11058,12 +11053,12 @@
         "presencial"
       ],
       "code_required": "Pedir el descuento al pagar presencial.",
-      "restrictions": "Traslados en Gran Concepción. La ficha legal de compra respalda presencial, no online; no habilitar este último. No extender a viaje en marzo solo porque haya compra en febrero: fecha de traslado no informada. Sin pruebas de checkout.",
+      "restrictions": "Traslados en Gran Concepción. La ficha legal de compra respalda presencial, no online; no habilitar este último. No extender a viaje en marzo solo porque haya compra en febrero: fecha de traslado no informada. Sin pruebas de checkout. Sprint 11: el cuerpo exacto también enumera modalidad remota, no solo el listado; no extender mientras el modal siga limitando a presencial.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/transfer-win",
           "checked": "2026-12-15",
-          "evidence": "Legal específico confirma compras presenciales para Chile/Edwards hasta el 28/02/2027, sin acumulación."
+          "evidence": "Detalle renderizado: 30% todos los días y mecanismo presencial y remoto. Modal legal específico limita a presencial y confirma fin 28/02/2027. Mantener habilitación técnica propuesta únicamente presencial."
         },
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/fiestaspatrias",
@@ -11558,7 +11553,7 @@
         "presencial"
       ],
       "code_required": "Avisar al pedir la cuenta y pagar con tarjeta elegible; no se anuncia cupón.",
-      "restrictions": "Variante Business de un comercio ya presente en staging; no contar como alta nueva. Compra presencial para consumo en local; excluye propina y no es acumulable. No confundir con Tololo Beef ni tratar el lunes como disponible. Confirmar saldo disponible del tope mensual por titular. No asumir un tope independiente por comercio, tarjeta o variante. Solo evidencia para revisión; no sugerir la visita hasta confirmar sucursal y horario.",
+      "restrictions": "Variante Business de un comercio ya presente en staging; no contar como alta nueva. Compra presencial para consumo en local; excluye propina y no es acumulable. No confundir con Tololo Beef ni tratar el lunes como disponible. Confirmar saldo disponible del tope mensual por titular. No asumir un tope independiente por comercio, tarjeta o variante. Solo evidencia para revisión; no sugerir la visita hasta confirmar sucursal y horario. Sprint 11 · El motor oficial de reservas de la sucursal mostró horarios seleccionables para dos personas el lunes 04/01/2027; observación operativa puntual del 15/12 (fuera de D−7), no reserva ni validación de pago. No resuelve que Itaú copie el local Beef. Mantener fuera de recomendaciones y alertas hasta revalidar el local exacto y su beneficio desde el 28/12.",
       "sources": [
         {
           "url": "https://itaubeneficios.cl/lunes-gourmet/tololo-beach-3/",
@@ -11579,6 +11574,11 @@
           "url": "https://www.covermanager.com/legal/load_legal_dynamic/restaurante-tololo-beach/spanish/use_conditions/0/0",
           "checked": "2026-12-15",
           "evidence": "El motor de reservas identifica Tololo Beach y su dirección en avenida del Mar, frente al 5200. No acredita apertura el 4 de enero ni aplicabilidad de Itaú."
+        },
+        {
+          "url": "https://www.covermanager.com/reservation/module_restaurant/restaurante-tololo-beach/spanish",
+          "checked": "2026-12-15",
+          "evidence": "Motor enlazado por el grupo de restaurantes: se seleccionó lunes 04/01/2027 para dos personas y aparecieron horas posibles. No se completó una reserva. La agenda sirve para indagar atención, no elegibilidad de la tarjeta."
         }
       ],
       "checked": "2026-12-15",
@@ -11587,6 +11587,357 @@
         "La página específica de Tololo Beach omite lunes y la portada del comercio sí incluye lunes.",
         "Itaú titula Tololo Beach y anuncia lunes, pero reproduce descripción y horario de Tololo Beef, un local distinto."
       ]
+    },
+    {
+      "merchant": "Relativo — Justo",
+      "bank": "Banco de Chile",
+      "category": "Restaurantes",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26 en App Justo o pide.getjusto.com.",
+      "restrictions": "Nueva variante documental de compra directa. No aplica al despacho ni acumula. El comercio figura en la ficha general y la regla publicada es dos usos al mes por cliente y restaurante, no por local físico o tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No extender a pedidos directos, nuevos locales ni enero sin D−7.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/relativo-justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual renderizada: 30% diario online, cupón BCHJUSTO26, $8.000, sin despacho, hasta 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Sushi Home — Justo",
+      "bank": "Banco de Chile",
+      "category": "Restaurantes",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26 en App Justo o pide.getjusto.com.",
+      "restrictions": "Nueva variante documental de compra directa. No aplica al despacho ni acumula. El comercio figura en la ficha general y la regla publicada es dos usos al mes por cliente y restaurante, no por local físico o tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No extender a pedidos directos, nuevos locales ni enero sin D−7.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushi-home-justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual renderizada: 30% diario online, cupón BCHJUSTO26, $8.000, sin despacho, hasta 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Pizzería Roma — Justo",
+      "bank": "Banco de Chile",
+      "category": "Restaurantes",
+      "discount": "25%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26 en App Justo o pide.getjusto.com.",
+      "restrictions": "Nueva variante documental de compra directa. No aplica al despacho ni acumula. El comercio figura en la ficha general y la regla publicada es dos usos al mes por cliente y restaurante, no por local físico o tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No extender a pedidos directos, nuevos locales ni enero sin D−7.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pizzeria-roma-justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual renderizada: 25% diario online, cupón BCHJUSTO26, $8.000, sin despacho, hasta 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Hocha — Justo",
+      "bank": "Banco de Chile",
+      "category": "Restaurantes",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26 en App Justo o pide.getjusto.com.",
+      "restrictions": "Nueva variante documental de compra directa. No aplica al despacho ni acumula. El comercio figura en la ficha general y la regla publicada es dos usos al mes por cliente y restaurante, no por local físico o tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No extender a pedidos directos, nuevos locales ni enero sin D−7.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/hocha-justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual renderizada: 30% diario online, cupón BCHJUSTO26, $8.000, sin despacho, hasta 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Happy Gelato — Justo",
+      "bank": "Banco de Chile",
+      "category": "Restaurantes",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26 en App Justo o pide.getjusto.com.",
+      "restrictions": "Nueva variante documental de compra directa. No aplica al despacho ni acumula. El comercio figura en la ficha general y la regla publicada es dos usos al mes por cliente y restaurante, no por local físico o tarjeta. El importe publicado es $8.000; no consta si es por pedido, mes o un saldo distinto. No estimar ahorro ni informar saldo/alertas automáticamente. No extender a pedidos directos, nuevos locales ni enero sin D−7.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/happy-gelato-justo",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual renderizada: 30% diario online, cupón BCHJUSTO26, $8.000, sin despacho, hasta 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/justo",
+          "checked": "2026-12-15",
+          "evidence": "Vista oficial renderizada: señala hasta dos usos mensuales por restaurante para cada cliente y nombra los adheridos. Su modal de términos confirma compra online, emisor, no acumulación y fecha hasta 30/06/2027; no precisa el ámbito del tope de $8.000."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Mandala Food & Bar",
+      "bank": "Banco de Chile",
+      "category": "Restaurantes",
+      "discount": "20%",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Solicitar al pagar en el local con tarjeta elegible.",
+      "restrictions": "P2 · Compra presencial, 17:00 a 22:00, Carlos Antúnez 1823, Providencia. No acumulable con otras ofertas, menú y/o promociones. Verificado para la sede que coincide con título y dirección; el texto promocional menciona otro nombre como parte de la descripción, por lo que no extender a ningún otro comercio ni al canal de pedidos. Días, tasa y horario de la ficha actual Edwards, no de una edición anterior. No se confirmó inicio ni tope.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/mandala-food-bar",
+          "checked": "2026-12-15",
+          "evidence": "Ficha renderizada: 20%, lunes a sábado 17:00–22:00, dirección exacta y fin 31/03/2027. El modal dice Chile/Edwards presencial."
+        },
+        {
+          "url": "https://www.mandalafood.cl/pedir",
+          "checked": "2026-12-15",
+          "evidence": "El comercio se identifica como Mandala Food. El menú de pedidos no acredita descuento online ni sustituye la ficha del emisor."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Tendencias Gourmet",
+      "bank": "Banco de Chile",
+      "category": "Alimentos",
+      "discount": "20%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Aplicar el mecanismo oficial del banco en la web del comercio; no almacenar dígitos de tarjeta.",
+      "restrictions": "P2 · Compra directa diaria por web, no acumulable. Sin fecha de inicio, tope monetario, mínimo ni nueva edición de enero informados. No adelantar renovación por el listado.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tendencias-gourmet",
+          "checked": "2026-12-15",
+          "evidence": "Legal: 31/12/2026, compra online, tarjetas Chile/Edwards y no acumulación."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/tendencias-gourmet",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del banco indexada con tasa 20%, días y canje online."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmex — crédito o débito Itaú",
+      "bank": "Itaú",
+      "category": "Farmacias",
+      "discount": "10% web o 15% en vitaminas y tests",
+      "days": null,
+      "start": "2025-02-02",
+      "end": "2026-12-31",
+      "cards": "Crédito o débito Itaú; personas naturales sin giro. Excluye Condell, American Express, Business y Rappi.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Códigos públicos ITAU10 o ITAU15 según categoría elegible.",
+      "restrictions": "Descuento directo, no acumula ni aplica sobre despacho. 10% excluye productos sobre $99.990 de precio unitario; no es tope de descuento ni compra mínima. 15%: usar alcance de ficha; el paso a paso cita vitaminas al describir cupón, por lo que confirmar tests en checkout. No proyectar a enero ni mezclar códigos con Banco de Chile. La disponibilidad web 24/7 no prueba días de la promoción.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/belleza-y-salud/farmex/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha Itaú indica vigencia hasta 31/12/2026, tasas, medios de pago, cupones y exclusiones de precio y despacho."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Fresa Solar / Valvenergy — cuotas",
+      "bank": "Itaú",
+      "category": "Financiamiento",
+      "discount": "3 a 48 cuotas sin interés",
+      "days": null,
+      "start": null,
+      "end": "2027-03-31",
+      "cards": "Crédito Itaú emitido en Chile. Excluye RappiCard, Mastercard Business y Visa Business.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Solicitar las cuotas al comercio, en la modalidad anunciada.",
+      "restrictions": "Contratación/compra web en CLP, personas naturales sin giro. Exclusivamente financiación: no rebaja el precio, no sumar al comparador de descuentos. El banco informa CAE referencial y pueden aplicar otros costos; no es recomendación financiera. Sin fecha inicial ni día de semana informado.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/promociones-del-mes/fresa-solar-en-cuotas-sin-interes/",
+          "checked": "2026-12-15",
+          "evidence": "Edición del emisor hasta 31/03/2027 para compra en CLP con 3 a 48 cuotas y excepciones de tarjetas."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
     }
   ],
   "record_fields": [
