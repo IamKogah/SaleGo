@@ -151,3 +151,23 @@ Base de staging `826ea1d`. Se conservan las decisiones del Sprint 07. El corte [
 ### Validación
 
 Control comercial sin duplicados, vencidas ni fichas fuera de frescura al corte. Pasaron 159 pruebas Python, incluidas siete específicas de conectores y activación, y las pruebas JavaScript de filtros, búsqueda, selección de tarjetas, personalización, calendario, comparador, favoritos, alertas y caché. Los dos primeros intentos de CI detectaron el orden de las protecciones de cálculo y un error de sintaxis. Se corrigieron en `3241d85` y `e4caffd`. [Regresión conjunta aprobada en e4caffd](https://github.com/IamKogah/SaleGo/actions/runs/49682905381) con fusión temporal, Smart Push sin envío, WebKit móvil, consentimiento y panel privado con datos sintéticos. Persiste la advertencia de GitHub Actions por el retiro de Node.js 20. Sin despliegue, cambios en Firebase ni servicios de pago.
+
+## 2026-12-15 · SaleGo 6.9.6 · Sprint 09
+
+Rama integration-696-staging, base `fdf547c`. Se aplicaron los criterios de la [revisión documental del PR #57](https://github.com/IamKogah/SaleGo/blob/90f6f3b453290c883e0f4e1213c76a39a69b31da/docs/control-center/COLLECTOR696_READINESS.md). No se encontró autorización documentada para un piloto en los cuatro bancos. Se usaron muestras locales, sin peticiones a los emisores ni ejecución de navegador contra sus sitios.
+
+### Collector y cola privada
+
+- `76a9347` verifica el inventario sin red. Santander 17, Scotiabank 8, Banco Falabella 18 y BancoEstado 11. Por ruta hay tres directorios raíz, un PDF y 50 rutas de páginas o fichas. El tipo real de respuesta y la accesibilidad externa quedan sin confirmar.
+- Se preservan bloques de HTML y líneas de PDF. Las huellas de archivo y texto permiten señalar cambios de descuento, tope, condiciones y fechas. Las fechas ambiguas y exclusiones se separan de las fechas de compra. Los cambios son indicios de revisión. La extracción no demuestra elegibilidad, no interpreta la maquetación de tablas complejas y mantiene el límite de 60 páginas de texto.
+- Las revisiones incluyen identificador, versión y evidencia anterior y posterior. Una lectura idéntica no abre otro caso. Cerrar por ID con `python scripts/collector696.py --previous privada.json --resolve ID > cerrada.json` conserva la evidencia. Generar la importación con `python scripts/collector696.py --previous cerrada.json --summary > resumen.json`. Mantener los archivos privados fuera de site. La resolución afecta solo a la cola y nunca cambia el catálogo.
+- Ensayo local de las 54 rutas con contenido sintético, incluido un PDF de cinco páginas leído por pdftotext. 54 con texto, cero bloqueadas, incompletas, cambios iniciales o enlaces nuevos en esa muestra. Modificar una tasa del PDF generó una revisión adicional. Tras cerrarla, el resumen conservó 54 pendientes y una resuelta. Pruebas independientes cubrieron denegación, reglas ilegibles, redirección, HTTP 429, exceso de tamaño y PDF sin texto. Cero altas, renovaciones, alertas o publicaciones desde Collector.
+
+### Recuperación de enero
+
+- `5bed6ca` prepara la [cola de 52 fichas de Banco de Chile](JANUARY696.md). Primera revisión teórica D−7 en diciembre de 2026. El 25 abren 14 ventanas, el 27 otras 3, el 28 otras 12, el 29 otras 9, el 30 otras 7 y el 31 otras 5. El Volcán requiere contrastar domingos y miércoles. Las dos sucursales Don Teo vencen el 1 de enero sin coincidencia semanal. No se habilitaron fechas.
+- Se conservan 434 fichas, incluidas las 50 manuales sin estimación automática ni Smart Push. Se mantienen 348 vencimientos antes del 1 de enero, 52 sin días habilitados y 34 fichas de Itaú con calendario aplicable. El orden de revisión favorece la primera ventana, categorías esenciales y localidades regionales explícitas. Dot deberá contrastar las condiciones dentro de cada ventana antes de cualquier cambio comercial.
+
+### Validación y límites
+
+Pasaron las 7 pruebas previas de Collector, 6 nuevas de fiabilidad y 2 nuevas de enero y del panel. [Regresión conjunta aprobada](https://github.com/IamKogah/SaleGo/actions/runs/49687165056) en `5bed6cac3f760c81748fe7d11a75a08a899feb78`, con integridad, caché, Smart Push sin envío, WebKit móvil y consentimiento. Advertencia por el retiro de Node.js 20 en acciones de GitHub. Quedan pendientes el piloto autorizado y las pruebas físicas iOS/Android. Para revertir en staging, revertir primero `5bed6ca` y después `76a9347`, conservando instantáneas privadas. Sin cambios en Firebase, despliegue ni gasto adicional.
