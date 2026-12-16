@@ -7656,14 +7656,15 @@
     "end": "2026-12-31",
     "checked": "2026-12-15",
     "channels": [
-      "presencial"
+      "presencial",
+      "online"
     ],
     "cap_clp": null,
     "minimum_clp": null,
     "id": "multi696-212",
     "name": "Farmacias Ahumada — medicamentos CMR y débito",
     "category": "Farmacias",
-    "card": "Crédito CMR Mastercard o débito Banco Falabella elegible. Solo tarjeta física en caja.",
+    "card": "Crédito CMR Mastercard o débito Banco Falabella elegible. En caja, solo tarjeta física.",
     "url": "https://www.bancofalabella.cl/descuentos/detalle/farmacias-ahumada-medicamentos",
     "start": "2026-12-15",
     "manual696": true,
@@ -7674,7 +7675,8 @@
       "2026-12-20",
       "2026-12-21"
     ],
-    "terms": "Solicitar en caja. sin tope monetario según bases; elegibilidad por producto. Descuento directo fin 31/12/2026 según legal. No recupera copagos ni aplica a medicamentos con precio desde $90.000. Excluye fórmulas infantiles y categorías reproductivas, oncológicas, antineoplásicas, inmunológicas/biológicas, antieméticos ligados a radio/quimioterapia, hierro, trasplantes y catastróficos detallados en la fuente. No acumulable ni acumula Ahumada Contigo; sujeto a stock y dispensación legal. No renovación de enero verificada. Solo se incluye pago presencial. Excluye wallet y teléfono."
+    "terms": "Solicitar en caja o seguir el procedimiento en la web de Farmacias Ahumada. Sin tope monetario según bases; elegibilidad por producto. Descuento directo fin 31/12/2026 según legal. No recupera copagos ni aplica a medicamentos con precio desde $90.000. Excluye fórmulas infantiles y categorías reproductivas, oncológicas, antineoplásicas, inmunológicas/biológicas, antieméticos ligados a radio/quimioterapia, hierro, trasplantes y catastróficos detallados en la fuente. No acumulable ni acumula Ahumada Contigo; sujeto a stock y dispensación legal. No renovación de enero verificada. Excluye billeteras digitales y pedidos telefónicos. No confundir con CMR Days.",
+    "legal_url": "https://www.farmaciasahumada.cl/campanas/cmr-medicamentos"
   },
   {
     "bank": "Banco Falabella",
@@ -8322,5 +8324,601 @@
       "2026-12-22"
     ],
     "terms": "Tope $100.000 por pedido. Directo en el local de Antofagasta; no acumulable. No se confirmó renovación en enero."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-280",
+    "name": "Local Burger — Justo Chile/Edwards",
+    "card": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/local-burger-justo",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "usage_scope": "customer",
+    "cap_scope": null,
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente en total. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-281",
+    "name": "La Fuente Carrera — Justo Chile/Edwards",
+    "card": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-fuente-carrera-justo",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "usage_scope": "customer",
+    "cap_scope": null,
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente en total. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-282",
+    "name": "Tamashi — Justo Chile/Edwards",
+    "card": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tamashi-justo",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "usage_scope": "customer",
+    "cap_scope": null,
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente en total. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-283",
+    "name": "Kento Sushi — Justo Chile/Edwards",
+    "card": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kento-sushi-justo",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "usage_scope": "customer",
+    "cap_scope": null,
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente en total. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "25%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-284",
+    "name": "Sushi Ryge — Justo Chile/Edwards",
+    "card": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushi-ryge-justo",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "usage_scope": "customer",
+    "cap_scope": null,
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente en total. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-285",
+    "name": "Inagi — Justo Chile/Edwards",
+    "card": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/inagi-justo",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "usage_scope": "customer",
+    "cap_scope": null,
+    "terms": "Solo en App Justo o inagi.cl. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente en total. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-286",
+    "name": "Okei Sushi — Justo Chile/Edwards",
+    "card": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/okei-sushi-justo",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "usage_scope": "customer",
+    "cap_scope": null,
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente en total. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-287",
+    "name": "Natura Sushi — Justo Chile/Edwards",
+    "card": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-sushi-justo",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "usage_scope": "customer",
+    "cap_scope": null,
+    "terms": "Solo en App Justo o pide.getjusto.com. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente en total. Tope informado de $8.000. El banco no precisa su ámbito. Confirma cómo se aplica. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-15",
+    "name": "Don Sushito – Justo",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/don-sushito-justo",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "usage_scope": "customer",
+    "cap_scope": "order",
+    "terms": "Solo en App Justo o donsushito.cl/pedir. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente en total. Tope de $8.000 aplicado al pedido. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco de Chile",
+    "discount": "30%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2027-06-30",
+    "checked": "2026-12-15",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 8000,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-16",
+    "name": "Tataki – Justo",
+    "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards",
+    "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tataki-justo",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "coupon_group": "chile-justo-26",
+    "coupon_code": "BCHJUSTO26",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "usage_scope": "customer",
+    "cap_scope": "order",
+    "terms": "Solo en App Justo o tataki.cl. Cupón BCHJUSTO26 compartido entre comercios. Dos usos mensuales por cliente en total. Tope de $8.000 aplicado al pedido. No incluye despacho. No acumulable. Mínimo no informado."
+  },
+  {
+    "bank": "Banco Falabella",
+    "discount": "40%",
+    "days": [
+      2
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-290",
+    "name": "Dunkin’ — martes Falabella",
+    "card": "Crédito CMR Mastercard (incluye Premium y Elite) o débito Banco Falabella",
+    "url": "https://www.bancofalabella.cl/descuentos/detalle/dunkin",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-15",
+      "2026-12-22"
+    ],
+    "terms": "Ingresa el prefijo de tarjeta únicamente en el canal indicado por el comercio. Excluye caja de 24 unidades, café por libra, merchandising y mugs. Sin tope según el banco. No acumulable ni con factura. Verifica disponibilidad por local."
+  },
+  {
+    "bank": "Banco Falabella",
+    "discount": "40% en combo del mes",
+    "days": [
+      1
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-291",
+    "name": "McDonald’s — combo del mes Falabella",
+    "card": "Crédito CMR Mastercard (incluye Premium y Elite) o débito Banco Falabella",
+    "url": "https://www.bancofalabella.cl/descuentos/detalle/mccombodelmes",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-21"
+    ],
+    "terms": "Solo McCombo McNífica del mes en mesón y AutoMac. Sin tope anunciado. No acumulable. Excluye app y delivery."
+  },
+  {
+    "bank": "MACHBANK",
+    "discount": "20%",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "cap_clp": 120000,
+    "minimum_clp": null,
+    "category": "Turismo / transporte",
+    "id": "multi696-293",
+    "name": "Despegar — paquetes Avianca MACHBANK",
+    "card": "Crédito MACHBANK, personas naturales",
+    "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+    "start": "2026-12-07",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Solo paquetes con vuelo operado por Avianca. Tope de $120.000 con ámbito por confirmar. Hasta agotar presupuesto de $10.000.000 o fin de diciembre. Web oficial, call center, videollamada, WhatsApp o tienda. Sin cobro en efectivo ni reembolso por no uso. Reprogramación según disponibilidad y diferencia tarifaria. Fechas de viaje sin confirmar."
+  },
+  {
+    "bank": "Itaú",
+    "discount": "30%",
+    "days": [
+      2
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 30000,
+    "minimum_clp": null,
+    "category": "Alimentos",
+    "id": "multi696-300",
+    "name": "Corralosorno — Itaú Legend y Black",
+    "card": "Crédito Itaú Legend o Black emitido en Chile para personas naturales sin giro; no Gold, Platinum, Business, Condell ni RappiCard; incluye Mastercard Black y Visa Signature según emisor.",
+    "url": "https://itaubeneficios.cl/de-compras/corralosorno/",
+    "start": "2026-12-01",
+    "manual696": true,
+    "reward_kind": "direct",
+    "terms": "Descarga el cupón del enlace oficial Itaú y muéstralo en caja. Solo cecinas Fundosorno, vacuno al vacío Corral Osorno y hamburguesas Elaborados Corral Osorno. Tope de $30.000 por transacción del titular. Un uso por titular durante la campaña. No acumulable."
+  },
+  {
+    "bank": "Banco Falabella",
+    "discount": "40% en bebidas preparadas en barra",
+    "days": [
+      5
+    ],
+    "end": "2026-12-31",
+    "checked": "2026-12-15",
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": null,
+    "minimum_clp": null,
+    "category": "Gastronomía",
+    "id": "multi696-305",
+    "name": "Juan Valdez — viernes Banco Falabella",
+    "card": "Tarjetas emitidas por Promotora CMR Falabella S.A. o débito Banco Falabella",
+    "url": "https://www.bancofalabella.cl/descuentos/detalle/juan-valdez",
+    "start": "2026-12-15",
+    "manual696": true,
+    "reward_kind": "direct",
+    "commercial_start": null,
+    "dates": [
+      "2026-12-18"
+    ],
+    "terms": "Solo bebidas preparadas en barra en locales adheridos. No incluye todo el menú ni la oferta de precio fijo de App Copec. No acumulable. Tope no informado."
   }
 ]

@@ -55,7 +55,7 @@ function report(){
   lines.push(table([bank,rows.length,count(rows,active),count(rows,future),count(rows,o=>active(o)&&o.end<first),
    count(rows,o=>o.end>=first&&o.start<=last&&!jan(o)),count(rows,o=>o.end<first),count(rows,jan)]));
  }
- lines.push('', 'De las '+offers.length+' fichas, '+count(offers,o=>o.end<first)+' vencen antes del 1 de enero, '+count(offers,o=>o.end>=first&&!jan(o))+' no tienen fechas aplicables en enero y '+count(offers,jan)+' sí las tienen. Las 52 sin fechas incluyen ocho continuidades del Sprint 08 y las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.', '', '### Fechas habilitadas por el catálogo actual','',
+ lines.push('', 'De las '+offers.length+' fichas, '+count(offers,o=>o.end<first)+' vencen antes del 1 de enero, '+count(offers,o=>o.end>=first&&!jan(o))+' no tienen fechas aplicables en enero y '+count(offers,jan)+' sí las tienen. Las 62 sin fechas incluyen diez variantes Justo, ocho continuidades del Sprint 08 y las 27 originales, Green Lab, ProwashGo, iO y las 14 altas de Banco de Chile del Sprint 05.', '', '### Fechas habilitadas por el catálogo actual','',
  'Proyección sujeta a revisión de fuentes y a las condiciones de cada ficha. No garantiza disponibilidad en enero.','');
  for(const o of offers.filter(jan)){
   const days=Array.from({length:31},(_,i)=>i+1).filter(i=>ctx.applies(o,'2027-01-'+String(i).padStart(2,'0')));
@@ -71,7 +71,7 @@ function report(){
  }
  lines.push('',...require('./recovery696.cjs').calendar(offers),'',...require('./recovery696.cjs')(offers,research));
  lines.push('','## Investigación de Dot','',
- 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 ba6d3a2. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
+ 'Fuente [RESEARCH.json](RESEARCH.json), PR #44 f20ecb0. Cada variante cuenta una vez. Estas cifras son evidencia documental y pueden coincidir con el catálogo. No se suman a las altas. Las columnas de investigación agrupan rangos documentados que cruzan enero. Pueden corresponder a servicios o estadías y no habilitan por sí solos la compra. La columna de revisión agrupa estados pendientes y contradictorios. La ausencia de inicio se mide por separado.','',
  '| Banco | Evidencias | Activas hacia enero | Futuras de enero | Sin inicio con fin en 2027 | En revisión por estado | Vencidas al corte |',
  '|---|---:|---:|---:|---:|---:|---:|');
  for(const bank of banks){
@@ -105,12 +105,17 @@ function report(){
   '## Sprint 08 · Diciembre sin renovación','',
   '50 variantes de compra directa, incluidas 30 del preflight y ocho continuidades de Banco de Chile. Diecinueve tienen inicio comercial desconocido. La verificación del 15/12 solo respalda la ventana operativa hasta el 22/12. Revalidar antes de ofrecer días posteriores. La fecha final contractual no amplía la frescura. No hay cálculo automático ni envío push para estas fichas.','',
   '| Banco | Ficha y fuente | Canal | Fin anunciado |','|---|---|---|---|',
-  ...offers.filter(o=>o.manual696).map(o=>table([o.bank,'['+o.name+']('+o.url+')',o.channels.join(', '),o.end])),'',
-  'Ahumada Falabella se limita a caja por ambigüedad de pago web. Sakura solo admite crédito CMR, sin teléfono. Se separan los calendarios de Ahumada BancoEstado. El cupón mensual de Scotiabank no se multiplica por tienda.','',
+  ...offers.filter(o=>o.manual696&&Number(o.id.split("-")[1])>=185&&Number(o.id.split("-")[1])<280).map(o=>table([o.bank,'['+o.name+']('+o.url+')',o.channels.join(', '),o.end])),'',
+  'Ahumada Falabella incorpora la web de medicamentos tras el contraste del Sprint 10. Excluye billeteras y teléfono. Sakura solo admite crédito CMR, sin teléfono. Se separan los calendarios de Ahumada BancoEstado. El cupón mensual de Scotiabank no se multiplica por tienda.','',
+  '## Sprint 10 · Cupón compartido y variantes de diciembre','',
+  'BCHJUSTO26 tiene dos usos mensuales por cliente para el grupo de diez comercios. No sumar usos ni topes. Las ocho fichas nuevas no precisan el ámbito de los $8.000. Don Sushito y Tataki lo aplican al pedido. El registro local de usos no acredita saldo ni disponibilidad. No hay cálculo automático ni avisos del grupo. Revalidar código, canal, tasa, tope y elegibilidad desde el 25/12 para la primera fecha teórica de enero.','',
+  '| Banco | Ficha y fuente | Descuento | Fin anunciado |','|---|---|---|---|',
+  ...offers.filter(o=>o.coupon_group||o.manual696&&Number(o.id.split('-')[1])>=290).map(o=>table([o.bank,'['+o.name+']('+o.url+')',o.discount,o.end])),'',
+  'La Sureña permanece pendiente. La tasa y los días de noviembre no acreditan continuidad. Las cuatro variantes CMR Days cuentan con fuente comercial y carecen de contraste bancario. No trasladar condiciones entre campañas.','',
   ...require('./conditions696.cjs').report(research,offers),
   '## Banco de Chile · decisiones por variante','',
  'Las evidencias de Dot incluyen dos variantes de Fabrics. El cruce conserva separadas las variantes de Temu en Tenpo. La Sociedad se mantiene en diciembre. Green Lab y ProwashGo acreditan continuidad en las transcripciones bancarias de Dot. Se conserva el inicio comercial desconocido, se usa la verificación como límite operativo inferior y se exigen días explícitos dentro de siete días. Los topes no informados permanecen desconocidos.', '',
- 'Sprint 08 conserva las dos cuarentenas y añade ocho fichas para llegar a 108. En el Sprint 07 había 100 en catálogo. Las 100 tienen un día aplicable entre el 15 y el 22 de diciembre. El día 15 aplican 45. Se incorporan nueve restaurantes de reglas simples, La Barquera y Marliz con tope por mesa, S-Sur, Hertz y la reserva Experiencia Domo. No se cuentan como altas las renovaciones ni los registros de investigación. La Calesa y Tomali’s conservan su calendario de diciembre y requieren revisión dentro de siete días de la compra. iO conserva su ID y su fin se actualiza al 31/12/2027 tras comprobar las dos fuentes bancarias.','',
+ 'Sprint 10 mantiene ambas cuarentenas y suma diez variantes Justo a las 108 fichas del Sprint 08. En el Sprint 07 había 100 en catálogo. Las 100 tienen un día aplicable entre el 15 y el 22 de diciembre. El día 15 aplican 45. Se incorporan nueve restaurantes de reglas simples, La Barquera y Marliz con tope por mesa, S-Sur, Hertz y la reserva Experiencia Domo. No se cuentan como altas las renovaciones ni los registros de investigación. La Calesa y Tomali’s conservan su calendario de diciembre y requieren revisión dentro de siete días de la compra. iO conserva su ID y su fin se actualiza al 31/12/2027 tras comprobar las dos fuentes bancarias.','',
  '| Comercio | Descuento | Canal | Fin registrado | Decisión |','|---|---|---|---|---|');
  for(const o of research.filter(o=>o.bank==='Banco de Chile'))
   lines.push(table(['['+o.merchant+']('+o.sources[0].url+')',o.discount||'—',(o.channels||[]).join(', '),o.end||'—',decision(o)]));

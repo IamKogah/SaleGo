@@ -12,6 +12,7 @@ from commercial695 import FILES, HOLDS, RESEARCH, ROOT, day_now, read, urlkey
 from precision673 import HOSTS, NoRedirect, UA, catalog_source
 
 RESEARCH_HOSTS = {
+    'media.ucsc.cl','www.farmaciasahumada.cl',
     'all.accor.com',
     'assets.ctfassets.net',
     'banco.bice.cl',

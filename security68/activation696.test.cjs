@@ -8,7 +8,7 @@ test('offline snapshot retains reviewed bank variants with a bounded calendar',(
   vm.runInContext(html.split('\n').find(line=>line.startsWith(start)),ctx);
  const cached=JSON.parse(JSON.stringify(offers));
  assert.ok(ctx.valid(cached));
- assert.equal(rows.length,50);
+ assert.equal(rows.length,65);
  for(const o of cached.filter(x=>x.manual696)){
   const source=research.find(r=>r.merchant===o.name&&r.bank===o.bank);
   assert.equal(source.status,'verified');
@@ -38,11 +38,11 @@ test('bank, payment and channel filters exclude incompatible variants',()=>{
  const ids=()=>Array.from(ctx.filtered(),x=>x.o.id).sort();
  assert.deepEqual(ids(),[204,207,210].map(i=>row(i).id));
  ctx.state.bank='Banco Falabella';
- assert.deepEqual(ids(),[]);
+ assert.deepEqual(ids(),[row(212).id,row(290).id]);
  ctx.state.channel='presencial';
- assert.deepEqual(ids(),[row(212).id]);
+ assert.deepEqual(ids(),[212,290,291,305].map(i=>row(i).id));
  ctx.state.bank='Scotiabank';
- assert.deepEqual(ids(),[]);
+ assert.deepEqual(ids(),[row(212).id,row(290).id]);
  ctx.state.channel='online';
  assert.equal(ids().length,14);
 });

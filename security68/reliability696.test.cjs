@@ -5,9 +5,9 @@ const {januaryQueue}=require('../scripts/recovery696.cjs');
 test('January review has unique bounded opportunities and never activates an offer',()=>{
  const before=JSON.stringify(offers);
  const q=januaryQueue(offers,research);
- assert.equal(offers.length,434);
- assert.equal(q.length,52);
- assert.equal(new Set(q.map(x=>x.row.id)).size,52);
+ assert.equal(offers.length,449);
+ assert.equal(q.length,62);
+ assert.equal(new Set(q.map(x=>x.row.id)).size,62);
  assert.deepEqual(q.filter(x=>!x.from).map(x=>x.row.name).sort(),['Don Teo – Las Condes','Don Teo – Machalí']);
  assert.match(q.find(x=>x.row.name==='El Volcán').note,/Contrastar/);
  let prev;

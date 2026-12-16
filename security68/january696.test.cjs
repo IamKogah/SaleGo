@@ -46,14 +46,14 @@ test('expired favorites remain visible as history, including both Temu variants'
  assert.equal(history.length,offers.length);
  assert.equal(fav.size,offers.length);
  const past=history.filter(({o})=>o.end<day);
- assert.equal(past.length,348);
+ assert.equal(past.length,353);
  assert.ok(past.every(({o,n})=>ctx.status(o,n)==='Vencido'));
  assert.deepEqual(Array.from(past,({o})=>o.variant59).filter(Boolean).sort().filter(x=>['nuevo','antiguo'].includes(x)),['antiguo','nuevo']);
 });
 
 test('bank evidence supports the December addition without automatic renewals',()=>{
  const rows=offers.filter(o=>o.bank==='Banco de Chile');
- assert.equal(rows.length,108);
+ assert.equal(rows.length,118);
  assert.ok(rows.every(o=>!holds[o.id]));
  const item=rows.find(o=>o.id==='chile69-la-sociedad-50visa');
  const source=research.find(o=>o.merchant===item.name&&o.bank===item.bank);

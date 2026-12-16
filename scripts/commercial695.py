@@ -8,7 +8,7 @@ from integrity68 import norm
 from precision673 import HOSTS, validate
 
 from cross693 import audit
-from activation696 import APPROVED, validate_activation
+from activation696 import APPROVED, validate_activation, validate_coupons
 from integrity68 import FILES, date, inspect, read, urlkey
 from precision673 import ROOT, day_now, write
 from temu695 import URL, confirmed
@@ -144,6 +144,7 @@ def review(catalogs, holds, sources, today):
                        ('checked','end','days','discount','channels','cap_clp','minimum_clp'))
                 or not 0 <= (today-date(row['checked'])).days <= 7):
             raise ValueError('Continuidad sin respaldo vigente: '+row['id'])
+    validate_coupons(rows)
     results = audit(rows, [], sources, today)
     details = []
     for row, item in zip(rows, results, strict=True):

@@ -14,15 +14,15 @@ class Reliability(unittest.TestCase):
     def test_inventory_offline(self):
         inventory=seeds(read(ROOT/'docs/control-center/RESEARCH.json')['records'])
         self.assertEqual({b:len(u) for b,u in inventory.items()},
-            {'Santander':17,'Scotiabank':8,'Banco Falabella':18,'BancoEstado':11})
+            {'Santander':18,'Scotiabank':8,'Banco Falabella':21,'BancoEstado':11})
         targets=[(b,u) for b in inventory for u in inventory[b]]
-        self.assertEqual(len(set(u for b,u in targets)),54)
+        self.assertEqual(len(set(u for b,u in targets)),58)
         self.assertEqual(sum(u.endswith('.pdf') for b,u in targets),1)
         with patch('collector696.subprocess.run') as pdf:
             pdf.return_value.stdout=b'Compra 10% hasta 31/12/2026'
             out=collect(targets,{},lambda b,u:b'%PDF-test' if u.endswith('.pdf') else PAGE)
-        self.assertEqual(out['metrics'],dict(consulted=54,blocked=0,with_text=54,incomplete=0,changed=0,discovered=0))
-        self.assertEqual(Counter(q['status'] for q in out['queue']),{'pending':54})
+        self.assertEqual(out['metrics'],dict(consulted=58,blocked=0,with_text=58,incomplete=0,changed=0,discovered=0))
+        self.assertEqual(Counter(q['status'] for q in out['queue']),{'pending':58})
 
     def test_disjoint_html_and_pdf(self):
         blocks=['Archivo 01/01/2023','A Compra 10% hasta 31/12/2026. Tope $2.000',

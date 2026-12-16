@@ -48,7 +48,7 @@ class Collector(unittest.TestCase):
     def test_pinned_review(self):
         records=read(ROOT/'docs/control-center/RESEARCH.json')['records']
         offers=[o for o in read(ROOT/'site/ofertas.json') if o.get('manual696')]
-        self.assertEqual(len(offers),50)
+        self.assertEqual(len(offers),65)
         day=dt.date(2026,12,15)
         for o in offers:
             validate_activation(o,records,day)

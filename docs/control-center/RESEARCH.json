@@ -7636,12 +7636,17 @@
         "online"
       ],
       "code_required": "Solicitar en caja o seguir el mecanismo del emisor en web. No almacenar dígitos.",
-      "restrictions": "Sprint 06 · descuento directo fin 31/12/2026 según legal. No recupera copagos ni aplica a medicamentos con precio desde $90.000. Excluye fórmulas infantiles y categorías reproductivas, oncológicas, antineoplásicas, inmunológicas/biológicas, antieméticos ligados a radio/quimioterapia, hierro, trasplantes y catastróficos detallados en la fuente. No acumulable ni acumula Ahumada Contigo; sujeto a stock y dispensación legal. No renovación de enero verificada.",
+      "restrictions": "Sprint 06 · descuento directo fin 31/12/2026 según legal. No recupera copagos ni aplica a medicamentos con precio desde $90.000. Excluye fórmulas infantiles y categorías reproductivas, oncológicas, antineoplásicas, inmunológicas/biológicas, antieméticos ligados a radio/quimioterapia, hierro, trasplantes y catastróficos detallados en la fuente. No acumulable ni acumula Ahumada Contigo; sujeto a stock y dispensación legal. No renovación de enero verificada. Sprint 09: el comercio confirma edición y productos elegibles con bases, respaldando la tienda web de medicamentos; no ampliar a pedido telefónico. La edición CMR Days del 14 al 17 es otra campaña por categoría/canal.",
       "sources": [
         {
           "url": "https://www.bancofalabella.cl/descuentos/detalle/farmacias-ahumada-medicamentos",
           "checked": "2026-12-15",
           "evidence": "Bases: 25% sábados a lunes, ambos canales, tarjetas, limitaciones y fin."
+        },
+        {
+          "url": "https://www.farmaciasahumada.cl/campanas/cmr-medicamentos",
+          "checked": "2026-12-15",
+          "evidence": "El comercio publica la edición de medicamentos, fecha hasta 31/12/26, medio, no wallet y exclusiones. No acredita una edición de enero ni valida teléfono."
         }
       ],
       "checked": "2026-12-15",
@@ -9364,12 +9369,17 @@
         "presencial"
       ],
       "code_required": null,
-      "restrictions": "P3 · Candidato regional sin tasa ni día corroborados en emisor o comercio. Solicitar al pagar en local, no acumulable; no habilitar solo con las fechas.",
+      "restrictions": "P3 · Candidato regional sin tasa ni día corroborados en emisor o comercio. Solicitar al pagar en local, no acumulable; no habilitar solo con las fechas. Sprint 09: folleto oficial de edición noviembre difundido por UCSC aporta 15% lunes–viernes en Puerto Montt para ese mes. La ficha vigente mantiene fin 31/03/2027 pero no queda demostrada la continuidad de tasa/día; conservar pendiente hasta hallar la versión vigente con ese detalle.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-surena",
           "checked": "2026-12-15",
           "evidence": "Vigencia, banco y canal presencial explícitos; sin tasa ni día en el legal leído."
+        },
+        {
+          "url": "https://media.ucsc.cl/uploads/2026/11/La-Carta-del-Chile-Noviembre.pdf?class=full#page=3",
+          "checked": "2026-12-15",
+          "evidence": "El folleto del emisor reproducido por UCSC indica 15% lunes a viernes, explícitamente para noviembre. Contexto histórico, no valida enero."
         }
       ],
       "checked": "2026-12-15",
@@ -9969,6 +9979,941 @@
       ],
       "checked": "2026-12-15",
       "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Local Burger — Justo Chile/Edwards",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía / delivery",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/local-burger-justo",
+          "checked": "2026-12-15",
+          "evidence": "Legal individual del emisor confirma canal, tarjetas, no acumulación y fin 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/local-burger-justo",
+          "checked": "2026-12-15",
+          "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "La Fuente Carrera — Justo Chile/Edwards",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía / delivery",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-fuente-carrera-justo",
+          "checked": "2026-12-15",
+          "evidence": "Legal individual del emisor confirma canal, tarjetas, no acumulación y fin 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/la-fuente-carrera-justo",
+          "checked": "2026-12-15",
+          "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Tamashi — Justo Chile/Edwards",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía / delivery",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tamashi-justo",
+          "checked": "2026-12-15",
+          "evidence": "Legal individual del emisor confirma canal, tarjetas, no acumulación y fin 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/tamashi-justo",
+          "checked": "2026-12-15",
+          "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Kento Sushi — Justo Chile/Edwards",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía / delivery",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/kento-sushi-justo",
+          "checked": "2026-12-15",
+          "evidence": "Legal individual del emisor confirma canal, tarjetas, no acumulación y fin 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/kento-sushi-justo",
+          "checked": "2026-12-15",
+          "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Sushi Ryge — Justo Chile/Edwards",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía / delivery",
+      "discount": "25%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. Edwards lista Chillán y locales RM; disponibilidad de pedidos por cobertura del canal, no presencial. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/sushi-ryge-justo",
+          "checked": "2026-12-15",
+          "evidence": "Legal individual del emisor confirma canal, tarjetas, no acumulación y fin 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/sushi-ryge-justo",
+          "checked": "2026-12-15",
+          "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Inagi — Justo Chile/Edwards",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía / delivery",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
+      "restrictions": "P1 · Directo en App Justo o inagi.cl para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/inagi-justo",
+          "checked": "2026-12-15",
+          "evidence": "Legal individual del emisor confirma canal, tarjetas, no acumulación y fin 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/inagi-justo",
+          "checked": "2026-12-15",
+          "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Okei Sushi — Justo Chile/Edwards",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía / delivery",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/okei-sushi-justo",
+          "checked": "2026-12-15",
+          "evidence": "Legal individual del emisor confirma canal, tarjetas, no acumulación y fin 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/okei-sushi-justo",
+          "checked": "2026-12-15",
+          "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Natura Sushi — Justo Chile/Edwards",
+      "bank": "Banco de Chile",
+      "category": "Gastronomía / delivery",
+      "discount": "30%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-06-30",
+      "cards": "Tarjetas emitidas por Banco de Chile y Banco Edwards",
+      "required_plan": null,
+      "cap_clp": 8000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público BCHJUSTO26; no se confirmó un cupo independiente por comercio.",
+      "restrictions": "P1 · Directo en App Justo o pide.getjusto.com para el comercio elegido. 2 usos mensuales por cliente según ficha; no asumir que son 2 por comercio ni sumar límites porque el cupón se comparte. No incluye despacho y no acumulable. No poner fecha de inicio histórica si no está publicada. Revalidar código y términos a D−7 antes de habilitar enero.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-sushi-justo",
+          "checked": "2026-12-15",
+          "evidence": "Legal individual del emisor confirma canal, tarjetas, no acumulación y fin 30/06/2027."
+        },
+        {
+          "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/natura-sushi-justo",
+          "checked": "2026-12-15",
+          "evidence": "Presentación de la misma ficha por el emisor: porcentaje, días, tope, 2 usos mensuales y canal/cupón."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "La Pescá — AMEX For Foodies Maitencillo",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "days": [
+        4
+      ],
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "cards": "Crédito Santander Amex The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO según bases; no tarjetas horizontales",
+      "required_plan": null,
+      "cap_clp": 50000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P1 · Compra presencial en Av. del Mar 4420, Maitencillo, en horario del local y pidiendo el descuento al pagar. Exclusiones: propina, tabaco, división de cuenta, retiro, delivery y otras plataformas; no acumulable. Aplicación en feriados/festivos a criterio del local. No estimar ni habilitar cálculo hasta aclarar el ámbito y período del tope. No usar las condiciones con fecha 2025 de la ficha individual para esta edición.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/personas/tarjetas/promociones/amexforfoodies",
+          "checked": "2026-12-15",
+          "evidence": "Programa actual especifica jueves, comercios, plásticos y vigencia regional 01/12/26–31/05/27."
+        },
+        {
+          "url": "https://www.americanexpress.com/es-cl/network/beneficios/restaurantes-regiones/",
+          "checked": "2026-12-15",
+          "evidence": "Bases de la red para este periodo identifican retiro/delivery, segmentos de tarjeta y redacción del límite."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "Alcance de tope: resumen diario por tarjeta vs bases «diarios por cuenta y por mes». Coinciden porcentaje, compra en local y fin de la edición regional."
+      ]
+    },
+    {
+      "merchant": "Mirazú — Santander Reñaca",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "days": [
+        3
+      ],
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "cards": null,
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P3 · Av. Borgoño 15460, Reñaca. Banco y red coinciden en tasa, miércoles y fin, pero no en tarjetas y cap. No asumir que son dos campañas, ni convertir un mínimo común en garantía. No habilitar mientras no se distinga alcance.",
+      "sources": [
+        {
+          "url": "https://banco.santander.cl/beneficios/promociones/mirazu",
+          "checked": "2026-12-15",
+          "evidence": "Ficha individual: crédito WorldMember Limited y máximo $100.000."
+        },
+        {
+          "url": "https://banco.santander.cl/personas/tarjetas/promociones/amexforfoodies",
+          "checked": "2026-12-15",
+          "evidence": "Programa regional Amex vigente hasta mayo."
+        },
+        {
+          "url": "https://www.americanexpress.com/es-cl/network/beneficios/restaurantes-regiones/",
+          "checked": "2026-12-15",
+          "evidence": "Bases regionales Amex: 4 productos Santander Amex y $50.000 con condiciones."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "Ficha Santander muestra $100.000 y WorldMember Limited; bases de red $50.000 y cuatro tarjetas específicas."
+      ]
+    },
+    {
+      "merchant": "Dunkin’ — martes Falabella",
+      "bank": "Banco Falabella",
+      "category": "Gastronomía",
+      "discount": "40%",
+      "days": [
+        2
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Crédito CMR Mastercard (incluye Premium y Elite) o débito Banco Falabella",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Prefijo de la tarjeta en canal indicado por el comercio; no recopilar.",
+      "restrictions": "P2 · Directo. Excluye caja de 24 unidades, café por libra, merchandising y mugs. Sin tope anunciado. No acumulable ni con factura; verificar disponibilidad por local. No corresponde a Chile/Edwards ni a canje de puntos y no hay edición enero.",
+      "sources": [
+        {
+          "url": "https://www.bancofalabella.cl/descuentos/detalle/dunkin",
+          "checked": "2026-12-15",
+          "evidence": "Ficha específica del banco: 40%, martes, sin tope, canales, exclusiones y fin diciembre."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "McDonald’s — combo del mes Falabella",
+      "bank": "Banco Falabella",
+      "category": "Gastronomía",
+      "discount": "40% en combo del mes",
+      "days": [
+        1
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Crédito CMR Mastercard (incluye Premium y Elite) o débito Banco Falabella",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Directo solo en combo del mes, mesón y AutoMac; sin tope anunciado y no acumulable. El banco lo presenta en su cuponera como McCombo McNífica; tratar como promoción del producto indicado, no toda la carta, no app ni delivery. Sin enero confirmado.",
+      "sources": [
+        {
+          "url": "https://www.bancofalabella.cl/descuentos/detalle/mccombodelmes",
+          "checked": "2026-12-15",
+          "evidence": "Legal específico confirma tasa, canal, lunes y cierre en diciembre."
+        },
+        {
+          "url": "https://www.bancofalabella.cl/cuponeras",
+          "checked": "2026-12-15",
+          "evidence": "Portada identifica el combo del mes como McCombo McNífica."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cabify — MACHBANK diciembre",
+      "bank": "MACHBANK",
+      "category": "Transporte",
+      "discount": "40%",
+      "days": null,
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "cards": "Prepago, débito o crédito MACHBANK",
+      "required_plan": null,
+      "cap_clp": 3000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón público MACH12 en app Cabify y elegir tarjeta elegible.",
+      "restrictions": "P2 · Directo por app, máximo 2 viajes/usuario durante la edición. Cabify, Descubre Cabify, Promo, ASAP, Plus, Aeropuerto, Extra Equipaje, Haz tu oferta y Me quiero ir donde opere. No Taxi ni Van Compartida, no acumulable; aplica descuento de mayor valor si coincide. No extender a viajes de enero.",
+      "sources": [
+        {
+          "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+          "checked": "2026-12-15",
+          "evidence": "Subbloque Cabify, periodo, categorías, código 40%, tope informado y usos; día específico no indicado."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Despegar — paquetes Avianca MACHBANK",
+      "bank": "MACHBANK",
+      "category": "Turismo / transporte",
+      "discount": "20%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-12-07",
+      "end": "2026-12-31",
+      "cards": "Crédito MACHBANK, personas naturales",
+      "required_plan": null,
+      "cap_clp": 120000,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Directo al pagar solo paquetes con vuelo operado por Avianca. Fin diciembre o agotar presupuesto de $10.000.000; online oficial, call center, videollamada, WhatsApp o tienda. No cobro en efectivo/no reembolso por no uso; reprogramación sujeta a disponibilidad y diferencia tarifaria. No se informan fechas de viaje, no habilitar compra enero; no confundir con Tenpo.",
+      "sources": [
+        {
+          "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+          "checked": "2026-12-15",
+          "evidence": "Numeral específico Despegar–Avianca: tarjetas, canales, fechas de compra, fondo y tope."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Tenpo — renovación dirigida de tarjeta física",
+      "bank": "Tenpo",
+      "category": "Reembolso / programa dirigido",
+      "discount": "Hasta 7.490 Tenpesos",
+      "days": null,
+      "start": "2026-12-16",
+      "end": "2027-01-15",
+      "cards": "Titular prepago Mastercard Tenpo mayor de 18 años o titular Teenpo mayor de 14, notificado y elegible",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Campaña futura al corte del 15/12. Solicitud pagada de tarjeta física desde app 16/12 a 15/01 23:59 o fondo de 1.000.000 Tenpesos; abono a billetera de recompensas hasta siete días hábiles si cumple requisitos. No es descuento directo ni compra abierta en comercio. No convertir Tenpesos en ahorro en caja ni declarar a todos elegibles. Wallet Tenpo activa y adherido al programa Tenpesos.",
+      "sources": [
+        {
+          "url": "https://www.tenpo.cl/bases",
+          "checked": "2026-12-15",
+          "evidence": "Índice del emisor vincula la renovación a su periodo y PDF legal."
+        },
+        {
+          "url": "https://tenpoimagesstorage2.blob.core.windows.net/marketing/Bases_legales/2026/Diciembre/renovacion-tarjeta-fisica-diciembre-2026.pdf",
+          "checked": "2026-12-15",
+          "evidence": "Documento legal específico de renovación: elegibilidad comunicada, medio, stock en Tenpesos y ventana de abono."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Checkeados — bono de reserva Tenpo",
+      "bank": "Tenpo",
+      "category": "Transporte / compra condicionada",
+      "discount": "$100.000",
+      "days": null,
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Titular tarjeta Tenpo; presentar en oficina, no extender a terceros",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Bono descontado por vendedor al reservar en oficina comercial, una vez por vehículo, no autos consignados. No equivale a pago de todo el vehículo ni señala condiciones de financiamiento. No prorrogar a 2027.",
+      "sources": [
+        {
+          "url": "https://www.tenpo.cl/beneficios/checkeados-diciembre-2026",
+          "checked": "2026-12-15",
+          "evidence": "Emisor confirma descuento en reserva, presencial, titular, vigencia y exclusiones."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Expendio — Tenpo diciembre",
+      "bank": "Tenpo",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": "Tarjeta Tenpo según ficha promocional; tipo no resuelto",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": null,
+      "code_required": null,
+      "restrictions": "P3 · No aplicar. Mismo detalle mezcla martes–domingos de noviembre y una vigencia separada de diciembre. No trasladar tasa/día a otra edición ni a enero sin nueva fuente.",
+      "sources": [
+        {
+          "url": "https://www.tenpo.cl/beneficios/expendio-diciembre-2026",
+          "checked": "2026-12-15",
+          "evidence": "Texto del mismo detalle menciona noviembre; vigencia en pie 01–31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "El cuerpo fija días de noviembre y pie fija fechas de diciembre."
+      ]
+    },
+    {
+      "merchant": "Jumbo y Santa Isabel — 5% miércoles Cencosud",
+      "bank": "Cencosud Scotiabank",
+      "category": "Supermercados",
+      "discount": "5%",
+      "days": [
+        3
+      ],
+      "start": null,
+      "end": null,
+      "cards": "Tarjeta Cencosud Scotiabank, pago del total",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": "Cupón público TCENCO en web/app; presencial identificación al comercio, SaleGo no recopila.",
+      "restrictions": "P1 · Exploración de emisor, no importar. Descuento directo recurrente anunciado para miércoles, no cashback Jumbo Scotia ni puntos. Incluye caja presencial y web/apps oficiales, no acumulable. Identificación en caja solamente con el comercio. No se documentó inicio/tope/vencimiento: no asumir sin tope ni disponibilidad garantizada en enero.",
+      "sources": [
+        {
+          "url": "https://www.tarjetacencosud.cl/publico/beneficios/landing/cupon-jumbo-santa-isabel",
+          "checked": "2026-12-15",
+          "evidence": "Ficha y FAQ del emisor confirman día, porcentaje, pago total y mecanismo específico por canal; sin fecha absoluta publicada."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Hotel Corralco — BICE Travel Security",
+      "bank": "Banco BICE",
+      "category": "Turismo",
+      "discount": "23% incluido en tarifa de referencia de $693.000",
+      "days": null,
+      "start": null,
+      "end": "2026-12-30",
+      "cards": "Crédito/débito Visa BICE elegibles; excluye Universal, Pago, Credivida, Business y Empresarial",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": null,
+      "code_required": null,
+      "restrictions": "P2 · Exploración, no importar. En Malalcahuello, doble estándar 3 noches con media pensión. Reservar por correo indicando cliente BICE y pagar al 30/12; viaje hasta 06/06/2027 no habilita comprar en enero. Solo chilenos o residentes, según disponibilidad; no reembolsable, cambios hasta 60 días antes. No descontar 23% nuevamente del precio con rebaja incluida.",
+      "sources": [
+        {
+          "url": "https://banco.bice.cl/personas/beneficios/hotel-corralco-resort-travel-security",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del emisor separa pago/reserva y viaje; tarifa y elegibilidad."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Thermomix TM6 — bono Banco BICE",
+      "bank": "Banco BICE",
+      "category": "Retail / bono",
+      "discount": "$300.000 de descuento anunciado",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": "Crédito Visa BICE, persona natural sin mora de acuerdo con la oferta",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "P3 · Exploración, no importar. Verificar bono directo por separado de la oferta de hasta 18 cuotas; el beneficio depende de stock, no incluye despacho y no acumula con otras promociones. No atribuir al bono la fecha 2027 de la oferta de financiamiento.",
+      "sources": [
+        {
+          "url": "https://banco.bice.cl/personas/beneficios/thermomix",
+          "checked": "2026-12-15",
+          "evidence": "Ficha habla de plazo global en 2027; la cláusula de bono dice 31 de diciembre sin explicitar año."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Corralosorno — Itaú Legend y Black",
+      "bank": "Itaú",
+      "category": "Alimentos",
+      "discount": "30%",
+      "days": [
+        2
+      ],
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "cards": "Crédito Itaú Legend o Black emitido en Chile para personas naturales sin giro; no Gold, Platinum, Business, Condell ni RappiCard; incluye Mastercard Black y Visa Signature según emisor.",
+      "required_plan": null,
+      "cap_clp": 30000,
+      "cap_period": "por transacción del titular; un uso en campaña",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Descargar cupón desde el enlace oficial Itaú y mostrar en caja; no recopilar.",
+      "restrictions": "P2 · Alcance común y específico: compra presencial los martes y solo marcas propias Fundosorno (cecinas), Corral Osorno (vacuno al vacío), y Elaborados Corral Osorno (hamburguesas). Un uso por titular y no acumulable. No ampliar según el encabezado general o la referencia web. Fin diciembre; no sumar hacia 2027.",
+      "sources": [
+        {
+          "url": "https://itaubeneficios.cl/de-compras/corralosorno/",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del emisor: condiciones específicas por tarjeta y compra."
+        },
+        {
+          "url": "https://itaubeneficios.cl/promociones-del-mes/martes-beneficio-legend-y-black-en-corralosorno/",
+          "checked": "2026-12-15",
+          "evidence": "Landing de la edición mensual enlaza el beneficio con compra presencial/web."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmacias Ahumada CMR Days — Cuidado de la piel web",
+      "bank": "Banco Falabella",
+      "category": "Farmacias / Cuidado de la piel",
+      "discount": "30%",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "2026-12-14",
+      "end": "2026-12-17",
+      "cards": "Tarjetas emitidas por Promotora CMR Falabella S.A. o débito Banco Falabella",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Rebaja directa limitada a productos seleccionados, personas naturales consumidoras finales con pago total. Stock inicial de 1.000 unidades por SKU o fin 17/12, lo que ocurra primero; disponibilidades reales por local/web no comprobadas. No acumulable; no aplica al convenio semanal de medicamentos. La variante web solo en farmaciasahumada.cl, no trasladar a canal telefónico ni app.",
+      "sources": [
+        {
+          "url": "https://www.farmaciasahumada.cl/campanas/cmr/cmr-days/cuidado-de-la-piel",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas del comercio para el medio CMR/débito Falabella; separan 30% web de 25% presencial y declaran 14–17/12 y límite de stock."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmacias Ahumada CMR Days — Cuidado de la piel presencial",
+      "bank": "Banco Falabella",
+      "category": "Farmacias / Cuidado de la piel",
+      "discount": "25%",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "2026-12-14",
+      "end": "2026-12-17",
+      "cards": "Tarjetas emitidas por Promotora CMR Falabella S.A. o débito Banco Falabella",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Rebaja directa limitada a productos seleccionados, personas naturales consumidoras finales con pago total. Stock inicial de 1.000 unidades por SKU o fin 17/12, lo que ocurra primero; disponibilidades reales por local/web no comprobadas. No acumulable; no aplica al convenio semanal de medicamentos. La variante web solo en farmaciasahumada.cl, no trasladar a canal telefónico ni app.",
+      "sources": [
+        {
+          "url": "https://www.farmaciasahumada.cl/campanas/cmr/cmr-days/cuidado-de-la-piel",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas del comercio para el medio CMR/débito Falabella; separan 30% web de 25% presencial y declaran 14–17/12 y límite de stock."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmacias Ahumada CMR Days — Dermocosmética web",
+      "bank": "Banco Falabella",
+      "category": "Farmacias / Dermocosmética",
+      "discount": "30%",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "2026-12-14",
+      "end": "2026-12-17",
+      "cards": "Tarjetas emitidas por Promotora CMR Falabella S.A. o débito Banco Falabella",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Rebaja directa limitada a productos seleccionados, personas naturales consumidoras finales con pago total. Stock inicial de 1.000 unidades por SKU o fin 17/12, lo que ocurra primero; disponibilidades reales por local/web no comprobadas. No acumulable; no aplica al convenio semanal de medicamentos. La variante web solo en farmaciasahumada.cl, no trasladar a canal telefónico ni app.",
+      "sources": [
+        {
+          "url": "https://www.farmaciasahumada.cl/campanas/cmr/cmr-days/dermocosmetica",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas del comercio para el medio CMR/débito Falabella; separan 30% web de 25% presencial y declaran 14–17/12 y límite de stock."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmacias Ahumada CMR Days — Dermocosmética presencial",
+      "bank": "Banco Falabella",
+      "category": "Farmacias / Dermocosmética",
+      "discount": "25%",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "2026-12-14",
+      "end": "2026-12-17",
+      "cards": "Tarjetas emitidas por Promotora CMR Falabella S.A. o débito Banco Falabella",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Rebaja directa limitada a productos seleccionados, personas naturales consumidoras finales con pago total. Stock inicial de 1.000 unidades por SKU o fin 17/12, lo que ocurra primero; disponibilidades reales por local/web no comprobadas. No acumulable; no aplica al convenio semanal de medicamentos. La variante web solo en farmaciasahumada.cl, no trasladar a canal telefónico ni app.",
+      "sources": [
+        {
+          "url": "https://www.farmaciasahumada.cl/campanas/cmr/cmr-days/dermocosmetica",
+          "checked": "2026-12-15",
+          "evidence": "Bases específicas del comercio para el medio CMR/débito Falabella; separan 30% web de 25% presencial y declaran 14–17/12 y límite de stock."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
+      "conflicts": []
+    },
+    {
+      "merchant": "Juan Valdez — viernes Banco Falabella",
+      "bank": "Banco Falabella",
+      "category": "Gastronomía",
+      "discount": "40% en bebidas preparadas en barra",
+      "days": [
+        5
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": "Tarjetas emitidas por Promotora CMR Falabella S.A. o débito Banco Falabella",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "P2 · Directo en locales adheridos, no es la variante de precio fijo de App Copec ni cubre todo el menú. No acumulable, sin extensión oficial a 2027. Revisar locales elegibles antes de recomendar.",
+      "sources": [
+        {
+          "url": "https://www.bancofalabella.cl/descuentos/detalle/juan-valdez",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del emisor: 40%, viernes, consumo elegible, canal y cierre diciembre de 2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
       "conflicts": []
     }
   ],
