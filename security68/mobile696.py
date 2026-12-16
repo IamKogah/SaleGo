@@ -11,8 +11,22 @@ CHECK = """page => {
  if(page==='catalog'){
   document.getElementById('view').innerHTML='<div class="grid">'+offers.map(o=>offerCard(o,today())).join('')+'</div>';
  }else go(page);
+ if(page==='nearby'){
+  document.getElementById('nearFilter').open=true;
+  const mode=document.getElementById('nearMode');
+  mode.value='day';
+  mode.dispatchEvent(new Event('change',{bubbles:true}));
+ }
  const rect=e=>e.getBoundingClientRect(), issues=[];
  if(document.documentElement.scrollWidth>innerWidth)issues.push('viewport');
+ for(const e of document.querySelectorAll('input[type=date]')){
+  const box=rect(e);
+  if(box.width<120||box.height<44||e.disabled||getComputedStyle(e).boxSizing!=='border-box')issues.push(e.id);
+  for(let n=e;n.parentElement;n=n.parentElement){
+   const a=rect(n),parent=rect(n.parentElement);
+   if(a.left<parent.left-1||a.right>parent.right+1)issues.push(e.id+' outside '+n.parentElement.tagName);
+  }
+ }
  for(const e of document.querySelectorAll('input[type=date],.day,.banktile,.offerbody,.deal,.weekday,.offer-card,.offer-bottom')){
   const r=rect(e),p=rect(e.parentElement);
   if(!r.width)continue;
@@ -54,11 +68,15 @@ def check(engine, origin):
     page.add_style_tag(content='@media(orientation:landscape){:root{--side:47px}}')
     for width in (320,360,375,390,430,768,844):
         page.set_viewport_size({'width':width,'height':390 if width==844 else 844})
+        dates=set()
         for name in ('home','calendar','cards','savings','assistant','compare','nearby','favorites','catalog'):
             if name=='catalog' and width not in (320,375,844): continue
             issues=page.evaluate(CHECK,name)
+            dates.update(page.locator('input[type=date]').evaluate_all("els=>els.map(e=>e.id)"))
 
             if issues: failures.append((width,name,issues))
+        if dates!={'delivery69Day','ledgerDate','sm69Day','assistDay','compareDay','nearDay'}:
+            failures.append((width,'missing dates',dates))
     print(engine.name,failures or 'OK',flush=True)
     browser.close()
     return not failures
