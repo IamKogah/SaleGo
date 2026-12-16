@@ -6432,7 +6432,7 @@
         "presencial"
       ],
       "code_required": "Generar y validar un QR en cada viaje, incluso al llegar al umbral.",
-      "restrictions": "Sprint 05 · prioridad alta y recurrente; incentivo público, no exclusivo de un banco ni campaña nueva de enero. Buses Red, Metro y Tren Nos–Estación Central. No se suman apps ni meses y cada persona mantiene su propio avance. $42.000 es gasto acumulado mensual, no compra mínima de un viaje. Sin fin informado; el umbral puede cambiar. No se calculan ahorros personales sin viajes reales. Sprint 06: MACHBANK aclara que pagar sin contacto con la tarjeta puede integrar transbordos, pero no asegura el incentivo. Para ese alcance usa bip!QR de la app asociado al RUT. No extrapolar a una tarjeta física o wallet.",
+      "restrictions": "Sprint 05 · prioridad alta y recurrente; incentivo público, no exclusivo de un banco ni campaña nueva de enero. Buses Red, Metro y Tren Nos–Estación Central. No se suman apps ni meses y cada persona mantiene su propio avance. $42.000 es gasto acumulado mensual, no compra mínima de un viaje. Sin fin informado; el umbral puede cambiar. No se calculan ahorros personales sin viajes reales. Sprint 06: MACHBANK aclara que pagar sin contacto con la tarjeta puede integrar transbordos, pero no asegura el incentivo. Para ese alcance usa bip!QR de la app asociado al RUT. No extrapolar a una tarjeta física o wallet. Sprint 12: el transbordo integrado sin contacto entre Metro y Tren Nos usa el mismo dispositivo dentro de dos horas; una tarjeta física y su wallet son dispositivos distintos. Esto no acredita avance en Dale QR.",
       "sources": [
         {
           "url": "https://www.red.cl/daleqr/Dale-QR.html",
@@ -6448,6 +6448,11 @@
           "url": "https://ayuda.machbank.cl/hc/es/articles/43813947531149--C%C3%B3mo-puedo-pagar-el-transporte-con-mis-tarjetas-MACHBANK",
           "checked": "2026-12-15",
           "evidence": "El emisor distingue pago contactless del bip!QR requerido para mantener el incentivo mensual."
+        },
+        {
+          "url": "https://ayuda.machbank.cl/hc/es/articles/43814737367949--Por-qu%C3%A9-tengo-cobros-duplicados-de-mi-pasaje",
+          "checked": "2026-12-15",
+          "evidence": "Ayuda del emisor: para tarifa integrada contactless usar exactamente el mismo dispositivo dentro de 2 horas. No fija umbral ni elegibilidad del incentivo QR."
         }
       ],
       "checked": "2026-12-15",
@@ -11937,6 +11942,443 @@
       ],
       "checked": "2026-12-15",
       "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmacias Knop — Pharmaknop y Laboratorio Knop",
+      "bank": "Caja Los Andes (afiliación)",
+      "category": "Farmacias",
+      "discount": "20% en productos elegibles de Pharmaknop y Laboratorio Knop",
+      "days": null,
+      "start": null,
+      "end": "2027-05-31",
+      "cards": null,
+      "required_plan": "Afiliación activa a Caja Los Andes o pensionado afiliado según el convenio.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Acreditar afiliación e identidad solo ante el local.",
+      "restrictions": "Exploratorio, no es promoción bancaria ni se incorpora automáticamente. Solo en los locales de la cadena y al momento de pagar. Máximo tres unidades del mismo producto o código de compra; uso familiar y stock por sucursal. No acumulable. Entre las líneas de laboratorio se excluye Cannabiol. No mezclar con el convenio bancario Rutpay. Día de semana e inicio original no informados.",
+      "sources": [
+        {
+          "url": "https://masbeneficios.cajalosandes.cl/convenios-convenio?beneficio=farmacias-knop-desc-hasta-20-dcto&idb=Y70&idc=28J",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del administrador: 20% en las dos marcas/categorías definidas, compra presencial, tope en unidades y 31/05/2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmex — despacho estándar RM",
+      "bank": "Caja Los Andes (afiliación)",
+      "category": "Farmacias",
+      "discount": "Despacho estándar gratis",
+      "days": null,
+      "start": null,
+      "end": "2027-04-30",
+      "cards": null,
+      "required_plan": "Afiliación activa a Caja Los Andes o pensionado afiliado según el convenio.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": 15001,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Seguir el flujo del afiliado y acreditar elegibilidad solo en el checkout oficial Farmex.",
+      "restrictions": "Exploratorio, no es promoción bancaria ni se incorpora automáticamente. Solo despacho estándar 24–48 h en Región Metropolitana. Compra estrictamente superior a $15.000 y hasta $99.900 de valor de compra, no tope de ahorro. Excluye productos refrigerados de transporte especial; no acumulable. No rebaja medicamentos ni se suma a cupones Chile/Edwards o Itaú.",
+      "sources": [
+        {
+          "url": "https://masbeneficios.cajalosandes.cl/salud-convenio?beneficio=farmex-desc-despacho-gratis&idb=5GR&idc=okB",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del administrador confirma fecha fin, monto inferior estricto, compra máxima, zona, tipo de despacho y elegibilidad."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Farmaloop — envío RM y regiones",
+      "bank": "Caja Los Andes (afiliación)",
+      "category": "Farmacias",
+      "discount": "Despacho estándar gratis en RM; rebaja de $3.500 al envío fuera de RM según zona",
+      "days": null,
+      "start": null,
+      "end": "2027-06-30",
+      "cards": null,
+      "required_plan": "Afiliación activa a Caja Los Andes o pensionado afiliado según el convenio.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": 15001,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Acreditarse únicamente en Farmaloop al comprar por su sitio oficial.",
+      "restrictions": "Exploratorio, no es promoción bancaria ni se incorpora automáticamente. La frase general de envío gratis en todas las compras RM no elimina el mínimo legal: aplicar solo sobre $15.000. Fuera de RM no prometer envío gratis: beneficio sobre tarifa estándar por región según cuadro del comercio; confirmar cobertura. No acumula ni modifica el valor del producto. No hay inicio ni semana publicados.",
+      "sources": [
+        {
+          "url": "https://masbeneficios.cajalosandes.cl/grandes-beneficios-para-pensionados-convenio?beneficio=farmaloop-desc-despacho-gratis&idb=n8P&idc=nGY",
+          "checked": "2026-12-15",
+          "evidence": "Convenio oficial confirma modalidades zonales, mínimo específico, farmacia online y fin 30/06/2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Red YAPP — farmacias independientes",
+      "bank": "Caja Los Andes (afiliación)",
+      "category": "Farmacias",
+      "discount": "10% en locales adheridos",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Afiliados, pensionados o cargas legalmente acreditadas de Caja Los Andes.",
+      "cap_clp": 10000,
+      "cap_period": "por afiliado al mes",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Acreditar afiliación en caja; no recopilar RUT ni cédula.",
+      "restrictions": "Exploratorio, no es promoción bancaria ni se incorpora automáticamente. Farmacias y direcciones listadas por la Caja. Tope general de 3.200 transacciones mensuales; no es un derecho individual. Excluye medicamentos con valor mayor a $70.000 y no acumula. La página lista también sitios web pero no se verifica aquí su mecanismo. No se publica fecha final: recurrencia observada, no renovación 2027.",
+      "sources": [
+        {
+          "url": "https://masbeneficios.cajalosandes.cl/yapp",
+          "checked": "2026-12-15",
+          "evidence": "Red del administrador: tasa, identidad, lista regional de locales, exclusiones, límite individual y límite del convenio."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Mercado Carozzi — afiliación Caja Los Andes",
+      "bank": "Caja Los Andes (afiliación)",
+      "category": "Supermercados",
+      "discount": "Desde 20% en productos publicados a precio normal",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2026-12-31",
+      "cards": null,
+      "required_plan": "Afiliación activa a Caja Los Andes o pensionado afiliado según el convenio.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Obtener beneficio como afiliado y utilizar cuenta del comercio.",
+      "restrictions": "Exploratorio, no es promoción bancaria ni se incorpora automáticamente. Excluye packs y accesorios y no aplica a productos ya en oferta. El umbral para despacho RM no es mínimo para el porcentaje. No hay edición 2027 confirmada ni se garantiza tasa única en todo el sitio.",
+      "sources": [
+        {
+          "url": "https://masbeneficios.cajalosandes.cl/hogar-y-servicios-convenio?beneficio=mercado-carozzi-desc-desde-20-dcto&idb=MJQ&idc=Q67",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del administrador: productos publicados, uso diario online, exclusiones y cierre 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "PriceSmart — bono por membresía fundadora",
+      "bank": "Banco de Chile",
+      "category": "Supermercados / membresía",
+      "discount": "20 Dólares-Premio Diamond o Business; 30 Diamond Platinum o Business Platinum",
+      "days": null,
+      "start": "2026-11-10",
+      "end": null,
+      "cards": "Tarjetas de crédito Banco de Chile y Banco Edwards.",
+      "required_plan": "Comprar nueva membresía fundadora PriceSmart elegible.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online",
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Contratación con bono de puntos, no rebaja de supermercado. La venta de membresías arrancó el 10/11; límite del bono: primera apertura o agotar 20.000 bonos, lo que suceda antes. Sin fecha absoluta de fin ni stock disponible confirmado. Abono Travel Club en estado de cuenta siguiente o subsiguiente a la compra. La anualidad local de 12 meses comienza al abrir el club; oficina comercial no es club de compras ya abierto. El 2% Platinum del comercio es un programa distinto. No convertir puntos a USD/CLP ni recomendarlo como canasta barata en enero.",
+      "sources": [
+        {
+          "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pricesmart",
+          "checked": "2026-12-15",
+          "evidence": "Emisor confirma tarjetas de crédito, cierre por apertura/cupo y abono posterior."
+        },
+        {
+          "url": "https://sitiospublicos.bancochile.cl/nuestro-banco/es/prensa/noticias/detalle/pricesmart-y-banco-de-chile-sellan-alianza-comercial-ante-la-llegada-del-primer-club-de-compras-de-la-cadena-al-pais-y-se-inicia-la-venta-de-membrecias",
+          "checked": "2026-12-15",
+          "evidence": "Anuncio oficial del 10/11: compra en web u oficina y tramos de puntos; explica inicio separado de anualidad."
+        },
+        {
+          "url": "https://www.pricesmart.com/es-cl",
+          "checked": "2026-12-15",
+          "evidence": "Comercio publica los tramos de puntos, 20.000 bonos y uso local de la membresía a partir de la apertura."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "FlixBus — app con tarjeta Tapp",
+      "bank": "Tapp",
+      "category": "Transporte",
+      "discount": "15%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-10-01",
+      "end": "2026-12-31",
+      "cards": "Tarjeta prepago Tapp",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Solicitar cupón personal en el flujo enlazado por Tapp y usarlo en app FlixBus; no recopilar ni publicar datos o códigos personales.",
+      "restrictions": "Emisor exploratorio. Solo app FlixBus y pago total con Tapp, todos los tramos; hasta 12 pasajes por cliente durante la campaña según legal. No acumulable, transferible ni reembolsable. No habilitar enero con la fecha larga en conflicto, ni confundir con convenio de afiliación Caja Los Andes o Banco de Chile.",
+      "sources": [
+        {
+          "url": "https://www.tapp.cl/beneficios/convenios/dcto-en-flixbus-pagando-con-tapp",
+          "checked": "2026-12-15",
+          "evidence": "Página del emisor: 15% en app, medio de pago y tope de pasajes; encabezado acaba 31/12/2026 y texto legal anuncia 01/10/2027."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "contradictory",
+      "conflicts": [
+        "Dos fechas distintas en la ficha oficial: encabezado 31/12/2026, bases 01/10/2027. Corte conservador diciembre; se requiere aclaración antes de habilitar enero."
+      ]
+    },
+    {
+      "merchant": "Transvip — pago con Tapp",
+      "bank": "Tapp",
+      "category": "Transporte",
+      "discount": "15%",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": "2026-06-15",
+      "end": "2026-12-31",
+      "cards": "Tarjeta prepago Tapp",
+      "required_plan": null,
+      "cap_clp": 3000,
+      "cap_period": "por transacción; el emisor no limita los usos",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Cupón comercial público en ficha Tapp al finalizar en web o app Transvip.",
+      "restrictions": "Emisor exploratorio, no alta automática. Compra web o app, todos los servicios mencionados, no acumula. El período de viaje no está fijado por estas condiciones; no interpretar flexibilidad de viaje como compras en enero.",
+      "sources": [
+        {
+          "url": "https://www.tapp.cl/beneficios/convenios/convenio-transvip-2026",
+          "checked": "2026-12-15",
+          "evidence": "Ficha del emisor: 15% directo diario, tope por transacción, sin tope de usos y cierre 31/12/2026."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Aramco — vecinos AMUCH",
+      "bank": "AMUCH (convenio municipal)",
+      "category": "Combustible",
+      "discount": "$15/L combustible; $25/L parafina",
+      "days": [
+        1,
+        2
+      ],
+      "start": "2026-01-01",
+      "end": null,
+      "cards": null,
+      "required_plan": "Persona natural mayor de 18 residente de comuna adherida y registro activo ante el operador o en nómina municipal.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": "Identificarse ante la estación adherida antes de cargar; no recopilar RUT.",
+      "restrictions": "Exploratorio, no es promoción bancaria ni se incorpora automáticamente. Cualquier medio de pago salvo Fleet y autoservicio PES. Máximo dos cargas al día; bases indican monto diario de carga de hasta $120.000 para combustible y $30.000 para parafina, no tope de rebaja. No acumula, salvo base expresa. Renovación mensual prevista por el operador mientras no termine con aviso; la página sigue publicándolo al corte. No asignar fecha 2027, comuna/estación ni club sin revalidar en D−7 para el lunes 04/01 (desde 28/12). No mezclar Municipio, AMUCH y ACHM.",
+      "sources": [
+        {
+          "url": "https://www.aramcoestaciones.cl/docs/web/Bases_Legales_Promocion-Descuentos_AMUCH_Estructural_EESS_Aramco_2026.pdf#page=1",
+          "checked": "2026-12-15",
+          "evidence": "Operador y administrador: importes por combustible y parafina, renovación mensual y condiciones."
+        },
+        {
+          "url": "https://www.aramcoestaciones.cl/alianzas-y-beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Operador mantiene en su directorio AMUCH lunes y martes, separado de otras alianzas municipales."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Aramco — App Aramco crédito Consorcio",
+      "bank": "Banco Consorcio",
+      "category": "Combustible",
+      "discount": "$150/L de cashback",
+      "days": [
+        1
+      ],
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "cards": "Tarjeta de crédito Banco Consorcio en App Aramco Estaciones.",
+      "required_plan": null,
+      "cap_clp": 10000,
+      "cap_period": "mensual para la modalidad app; no sumar con la física",
+      "minimum_clp": null,
+      "channels": [
+        "presencial"
+      ],
+      "code_required": null,
+      "restrictions": "Emisor exploratorio. Carga en estación adherida, mayores de 18 y residentes, excluye Fleet y pago en surtidor. Abono posterior: estado de cuenta siguiente o subsiguiente. Bases del operador con cláusula mensual y tramo físico separado; la ficha vigente del banco para app limita el corte a diciembre. No inferir renovación ni precio menor al pagar.",
+      "sources": [
+        {
+          "url": "https://sitio.consorcio.cl/home",
+          "checked": "2026-12-15",
+          "evidence": "Banco identifica titular, compra lunes, $150/L, tope mensual $10.000 y fecha fin 31/12/26."
+        },
+        {
+          "url": "https://www.aramcoestaciones.cl/docs/web/bases_consorcio_aramco.pdf#page=1",
+          "checked": "2026-12-15",
+          "evidence": "Bases de la alianza: app vs tarjeta física, rangos, abono y exclusiones. No sirven por sí solas para superar la fecha publicada por el banco."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Mis Beneficios — compras con cashback",
+      "bank": "MACHBANK",
+      "category": "Programa de cashback",
+      "discount": "Abono según tienda, no se publicó una tasa general",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Inscripción en Mis Beneficios y cuenta/app MACHBANK habilitadas.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Entrar al sitio del comercio desde el enlace en la app MACHBANK antes de comprar.",
+      "restrictions": "Programa recurrente de abono posterior; admite el medio de pago elegido según ayuda. Tras compra registrada y validada, abono en cuenta MACHBANK hasta 30 días. Sin fechas absolutas, tasas o topes verificables por comercio en la ficha pública. No importar como una oferta fija, no garantizar acumulación con cupones bancarios ni extender compras iniciadas fuera de app.",
+      "sources": [
+        {
+          "url": "https://ayuda.machbank.cl/hc/es/articles/10108703458061-Sobre-Mis-Beneficios",
+          "checked": "2026-12-15",
+          "evidence": "Ayuda oficial confirma alta, inicio desde app, medio de pago libre, validación y plazo de abono."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Cuenta Corriente MACHBANK — mantención cohorte 2026",
+      "bank": "MACHBANK",
+      "category": "Beneficio de producto",
+      "discount": "$0 de mantención de la cuenta para cohorte elegible",
+      "days": null,
+      "start": null,
+      "end": null,
+      "cards": null,
+      "required_plan": "Registrar o migrar a Cuenta Corriente MACHBANK antes del 31/12/2026 según cláusula del banco.",
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": null,
+      "restrictions": "Beneficio de contratación y mantención, no descuento de compra ni recomendación de abrir cuenta. La cláusula dice antes del 31/12: no considerar el día 31 incluido por defecto. Vigencia de mantención sin fecha final publicada para esa cohorte; podrían existir otros cobros o servicios. No afirmar acceso para nuevas contrataciones de enero ni calcular ahorro sin tarifa de referencia.",
+      "sources": [
+        {
+          "url": "https://ayuda.machbank.cl/hc/es/articles/16437695738637--La-nueva-cuenta-corriente-MACHBANK",
+          "checked": "2026-12-15",
+          "evidence": "Emisor anuncia mantención $0 para registros o migraciones anteriores al 31/12/2026; es la fecha de elegibilidad, no de fin del beneficio."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "verified",
+      "conflicts": []
+    },
+    {
+      "merchant": "Viña VIK — vinos online Infinite",
+      "bank": "Banco BICE",
+      "category": "Alimentos",
+      "discount": "20% en vinos online",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": null,
+      "end": "2027-04-30",
+      "cards": "Visa Infinite Banco BICE según condiciones de la variante.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": null,
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Seguir el mecanismo de validación de tarjeta solo en checkout oficial del comercio.",
+      "restrictions": "Emisor exploratorio. Banco anuncia 20% diario para vinos online de su portafolio, sujeto a stock y no acumulable. Fecha 30/04/2027 del encabezado oficial, no de una sección especial de vinos. El detalle abierto no cargó; el texto proviene del índice oficial. Confirmar vigencia de compras de la variante antes de activar; no arrastrar las fechas de estadías Uruguay ni el hotel Chile.",
+      "sources": [
+        {
+          "url": "https://banco.bice.cl/personas/beneficios/vik-visa",
+          "checked": "2026-12-15",
+          "evidence": "Texto indexado del emisor: tramo vinos online Visa Infinite, días, stock y encabezado 30/04/2027. No consta inicio de compra ni fecha específica de vinos separada del encabezado."
+        }
+      ],
+      "checked": "2026-12-15",
+      "status": "pending",
       "conflicts": []
     }
   ],
