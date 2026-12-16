@@ -47,3 +47,9 @@ Fuentes consultadas el 16/12/2026. Revisar límites al iniciar el piloto.
 - [Planes Firebase](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) y [cuotas de Firestore](https://firebase.google.com/docs/firestore/quotas)
 - [Reglas y operaciones atómicas](https://firebase.google.com/docs/firestore/security/rules-conditions)
 - [Límites de Workers](https://developers.cloudflare.com/workers/platform/limits/) y [Supabase Free](https://supabase.com/pricing)
+
+## Sprint 15 · Ensayo de canje
+
+[Resultados y reproducción](SPRINT15.md). El emulador dedicado modela derechos de prueba preemitidos y recibos inmutables separados por organización. Cada transacción lee el recibo y solo lo crea si todavía no existe. La regla de creación exige operador verificado activo, concesión habilitada, intervalo válido según hora de servidor e identidad del autor. No se permite a operadores emitir derechos ni modificar recibos. Ante respuesta perdida, consultar el mismo identificador y no entregar dos veces. Un ID de canje no resuelve por sí solo la emisión duplicada de derechos distintos para una persona. Las reglas de ensayo no deben desplegarse ni mezclarse con las bancarias.
+
+El piloto no prueba garantías de facturación, fraude o disponibilidad. Con presupuesto de $0 CLP se mantiene exclusivamente en el emulador. La alternativa para recopilar propuestas comerciales sigue siendo el intercambio privado de lotes revisados sin pagos ni canjes.
