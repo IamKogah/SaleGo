@@ -17,6 +17,34 @@
    ['Service Worker',s.worker==='unsupported'?'No compatible':s.worker==='controlled'?'Controla esta página; versión sin verificar':s.worker==='uncontrolled'?'Sin control de esta página; revisa la instalación':unknown]
   ];
  }
- const api=Object.freeze({snapshot});root.SaleGoHealth68=api;
+ // Private beta: these descriptions deliberately do not infer Firebase access
+ // from the separate GitHub OAuth gate.
+ function betaSnapshot(s={}) {
+  const entries=new Map(snapshot(s));
+  entries.set('Autenticación',!s.betaProfileValid?'Perfil de beta sin verificar':s.betaSession==='confirmed'?'Sesión GitHub confirmada en esta consulta; no implica permisos Firebase':s.betaSession==='rejected'?'Sesión rechazada o perfil cambiado; vuelve a entrar':s.betaSession==='unavailable'?'No se pudo comprobar la sesión actual':'Acceso GitHub validado al cargar; sesión actual sin comprobar');
+  entries.set('Cloud Sync','Desactivado en beta; requiere Firebase aislado');
+  entries.set('Smart Push','Desactivado en beta; requiere entorno aislado y pruebas de entrega');
+  entries.set('Smart Admin','Desactivado en beta; permisos de servidor pendientes');
+  entries.set('SaleGo Plus','Piloto sin cobros; acceso premium sin verificar');
+  entries.set('Cambios personales','Preferencias locales por perfil; sin sincronización');
+  entries.set('Service Worker','Desactivado intencionalmente en beta privada');
+  if(s.local==='ok'&&s.localWrite==='ok')entries.set('Almacenamiento local','Lectura y escritura de ensayo comprobadas; no valida todos los datos');
+  if(s.localWrite==='degraded')entries.set('Almacenamiento local','Escritura de ensayo fallida; requiere revisión');
+  return [...entries];
+ }
+ function probeStorage(storage,key) {
+  // Call only on explicit refresh; no personal values, no network, no overwrite.
+  if(typeof key!=='string'||!key.startsWith('salego-health-probe-'))return 'degraded';
+  let inserted=false;
+  try {
+   if(storage.getItem(key)!==null)return 'degraded';
+   storage.setItem(key,'1');inserted=true;
+   if(storage.getItem(key)!=='1')return 'degraded';
+   storage.removeItem(key);inserted=false;
+   return storage.getItem(key)===null?'ok':'degraded';
+  }catch{return 'degraded'}
+  finally{if(inserted)try{storage.removeItem(key)}catch{}}
+ }
+ const api=Object.freeze({snapshot,betaSnapshot,probeStorage});root.SaleGoHealth68=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

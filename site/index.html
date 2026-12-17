@@ -509,7 +509,7 @@ function betaExit(){
   if(!betaSandbox)return '';
   return '<form method="post" action="/_beta/logout" class="panel"><h2>Beta privada</h2><p>Salir cierra el acceso a la beta en este navegador. Tus favoritos y preferencias se conservan en el dispositivo.</p><button class="btn" type="submit">Salir de la beta</button></form>';
 }
-const currentBuild='6.9.6-e10.5';
+const currentBuild='6.9.6-e11.1';
 const pilotPolicy=Object.freeze({plans:['free','plus'],partners:false,ads:false,billing:false});
 let syncInfo="Sin conexión al catálogo central (vista local).";function settings(){return betaExit()+(window.metrics694?.preferences()||'')+`<section class="panel"><h2>Catálogo y preferencias</h2><div class="settings-row"><div>SaleGo ${currentBuild}<p id="buildStatus" role="status"></p></div><button class="btn" id="checkBuild">Buscar actualización</button></div><div class="settings-row"><div><b>Mi cuenta SaleGo</b><p class="small muted">Perfil, acceso y privacidad</p></div><button class="btn" data-page="account">${I('user60')} Mi cuenta</button></div><p class="note">${E(syncInfo)}</p><div class="settings-row"><div><b>Apariencia</b><p class="small muted">Modo claro u oscuro</p></div><button class="btn" data-action="theme">${I('moon')} Cambiar tema</button></div><div class="settings-row"><div><b>Importar catálogo JSON</b><p class="small muted">Reemplaza los beneficios con un archivo compatible.</p></div><button class="btn" data-action="import">${I('upload')} Importar</button></div><div class="settings-row"><div><b>Exportar catálogo</b><p class="small muted">Copia de los ${offers.length} beneficios actuales.</p></div><button class="btn" data-action="export">${I('download')} Exportar</button></div><div class="settings-row"><div><b>Restaurar catálogo inicial</b><p class="small muted">Elimina el catálogo manual y vuelve a sincronizar al recargar.</p></div><button class="btn" data-action="reset">Restaurar</button></div><div class="settings-row"><div><b>Instalar aplicación</b><p class="small muted">Desde una página alojada en HTTPS, usa el menú del navegador para instalarla.</p></div><button class="btn" id="installBtn" data-action="install">${I('download')} Instalar</button></div><details class="credits"><summary>Créditos de imágenes y marcas</summary>${Object.entries(photoMap).map(([k,p])=>`<p class="small">${E(p.desc)} · <a href="${E(p.page)}" target="_blank" rel="noopener noreferrer">${E(p.author)} · ${E(p.license)}</a></p>`).join('')}${Object.entries(bankLogos).map(([b,p])=>`<p class="small"><a href="${E(p.page)}" target="_blank" rel="noopener noreferrer">Logotipo ${E(b)} · Wikimedia Commons</a></p>`).join('')}<p class="small">La imagen de café de respaldo procede del tablero conceptual generado para SaleGo. Las marcas identifican a las entidades, no implican patrocinio. Las imágenes externas se cargan desde Wikimedia y pueden no estar disponibles.</p></details><p class="note">Los bancos seleccionados, favoritos, preferencias y ahorros se guardan en este navegador. La cuenta y la sincronización son opcionales. La analítica voluntaria no se sincroniza. No hay conexión bancaria. El catálogo publicado se sincroniza al abrir la web. Los datos importados manualmente prevalecen hasta restaurar el catálogo.</p></section>`}
 function render(){
@@ -969,7 +969,7 @@ document.addEventListener('click',e=>{
 });
 function home(){return homeBase65().replace('<!--commercial66-->',()=>smartMatchPanel69()+offers65())}
 // Smart Health Monitor 6.8: no network requests, no stored report.
-function healthPanel68(){
+function healthPanel68(runProbe=false,betaSession='unknown'){
  const h=globalThis.SaleGoHealth68;
  if(!h)return '<section id="healthPanel68" class="panel"><h3>Smart Health Monitor</h3><p>Diagnóstico no disponible.</p></section>';
  const uid=account60.user?.uid||'',current=uid?accountScope60===uid&&account60.auth?.currentUser?.uid===uid:accountScope60==='';
@@ -982,10 +982,34 @@ function healthPanel68(){
  let localPush=uid&&current?pushLocal62(uid):null;
  let catalogAge='unknown';try{if(validDate(centralDate)){const days=(date(today())-date(centralDate))/86400000;catalogAge=days<0?'future':days>7?'old':'recent'}}catch{}
  let worker='unknown';try{worker=!('serviceWorker'in navigator)?'unsupported':navigator.serviceWorker.controller?'controlled':'uncontrolled'}catch{}
- const snapshot=h.snapshot({online:navigator.onLine,authStatus:account60.status,signed:!!uid&&current,syncEnabled:current&&cloud61.enabled,syncBusy:cloud61.busy,syncConflict:!!cloud61.conflicts,syncLast,syncPending,pushActive:!!localPush?.active,pushConfigured:!!push62.cfg,pushSupported:pushSupported62(),pushPermission:typeof Notification==='undefined'?'unknown':Notification.permission,adminAllowed:admin64.allowed,planChecked:mon65.checked,collectorMode:syncMode,catalogAge,worker,local});
- return '<section id="healthPanel68" class="panel"><h3>Smart Health Monitor</h3><p class="small muted">Señales locales; no certifican permisos, vigencia de promociones ni entrega de avisos. No se realizan consultas adicionales a Firebase.</p><div aria-live="polite">'+snapshot.map(([label,status])=>'<p>'+E(label)+' · '+E(status)+'</p>').join('')+'</div><button class="btn" data-health68="refresh">Actualizar diagnóstico</button></section>';
+ let localWrite='unknown';
+ if(betaSandbox&&runProbe)try{localWrite=h.probeStorage(localStorage,'salego-health-probe-'+crypto.randomUUID())}catch{localWrite='degraded'}
+ const snapshot=(betaSandbox?h.betaSnapshot:h.snapshot)({betaProfileValid:betaSandbox&&/^[a-zA-Z0-9_-]{43}$/.test(betaProfile),localWrite,betaSession,online:navigator.onLine,authStatus:account60.status,signed:!!uid&&current,syncEnabled:current&&cloud61.enabled,syncBusy:cloud61.busy,syncConflict:!!cloud61.conflicts,syncLast,syncPending,pushActive:!!localPush?.active,pushConfigured:!!push62.cfg,pushSupported:pushSupported62(),pushPermission:typeof Notification==='undefined'?'unknown':Notification.permission,adminAllowed:admin64.allowed,planChecked:mon65.checked,collectorMode:syncMode,catalogAge,worker,local});
+ const category=(status)=>/Desactivado|Desactivada|Piloto sin cobros|sin sincronización/.test(status)?'Limitado':/fallida|Requiere revisión|Sin conexión|Conflicto|superior a 7 días|Fecha futura/.test(status)?'Revisar':/sin verificar|sin comprobar|Sin verificar|Sin control|No aplica/.test(status)?'Pendiente':'Señal local';
+ const time=new Intl.DateTimeFormat('es-CL',{dateStyle:'short',timeStyle:'short'}).format(new Date());
+ return '<section id="healthPanel68" class="panel"><h3>Smart Health Monitor</h3><p class="small muted">'+(betaSandbox?'Beta privada: el acceso GitHub es independiente de Firebase. Algunas funciones están desactivadas para proteger producción. ':'')+'Señales locales; no certifican permisos, vigencia ni entrega de avisos. Sin consultas adicionales a Firebase. '+(betaSandbox?'Al actualizar, se comprueba la sesión en el servidor de la beta.':'')+'</p><p class="health-updated11">Diagnóstico local: '+E(time)+'</p><dl aria-live="polite" class="health-list11">'+snapshot.map(([label,status])=>'<div class="health-row11"><dt>'+E(label)+'</dt><dd><span class="health-label11">'+E(category(status))+'</span>'+E(status)+'</dd></div>').join('')+'</dl><button class="btn" data-health68="refresh">Actualizar diagnóstico</button></section>';
 }
-document.addEventListener('click',e=>{if(!e.target.closest('[data-health68="refresh"]'))return;const panel=$('healthPanel68');if(panel){panel.outerHTML=healthPanel68();$('healthPanel68')?.querySelector('[data-health68="refresh"]')?.focus()}});
+document.addEventListener('click',async e=>{
+ const button=e.target.closest('[data-health68="refresh"]'),panel=$('healthPanel68');
+ if(!button||!panel||button.disabled)return;
+ let betaSession='unknown';
+ if(betaSandbox){
+   button.disabled=true;button.textContent='Comprobando sesión…';
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+   try{
+     const response=await fetch('./version.json?t='+Date.now(),{cache:'no-store',redirect:'error',signal:controller.signal});
+     if([401,403].includes(response.status))betaSession='rejected';
+     else if(response.ok){
+       const result=await response.json();
+       betaSession=result.profile===betaProfile?'confirmed':'rejected';
+     }else betaSession='unavailable';
+   }catch{betaSession='unavailable'}finally{clearTimeout(timer)}
+   if($('healthPanel68')!==panel)return;
+   if(betaSession==='rejected'){document.documentElement.hidden=true;location.replace('/');return}
+ }
+ panel.outerHTML=healthPanel68(true,betaSession);
+ $('healthPanel68')?.querySelector('[data-health68="refresh"]')?.focus();
+});
 function accountPage60(){return accountBase65()+(account60.user?account65():'')+healthPanel68()}
 document.addEventListener('change',async e=>{
  const input=e.target;
