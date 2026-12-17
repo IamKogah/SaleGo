@@ -87,3 +87,13 @@ jobs:
         run: python security68/launch693.py --webkit
       - name: Consentimiento y panel privado con datos sintéticos
         run: python security68/analytics694.py --webkit
+      - name: Visual Refresh · WebKit claro y oscuro
+        run: python security68/visual_refresh.test.py
+      - name: Capturas de revisión (datos históricos de prueba)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: salego-visual-preview
+          path: ${{ runner.temp }}/salego-visual-preview/*.png
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,62 @@
+"""Isolated guest visual checks. Never connects to production or external services."""
+import datetime as dt
+import os
+from functools import partial
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+from launch693 import Quiet, SITE
+
+def run():
+    out = Path(os.environ.get('RUNNER_TEMP', '/tmp'))/'salego-visual-preview'
+    out.mkdir(exist_ok=True)
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(SITE))) as server:
+        Thread(target=server.serve_forever,daemon=True).start()
+        origin=f'http://127.0.0.1:{server.server_port}/'
+        with sync_playwright() as pw:
+            browser=pw.webkit.launch()
+            for name,size in [('mobile320',(320,760)),('iphone390',(390,844)),('mobile430',(430,932)),('desktop',(1280,900))]:
+                context=browser.new_context(viewport={'width':size[0],'height':size[1]},is_mobile=size[0]<500,has_touch=size[0]<500,timezone_id='America/Santiago',service_workers='block')
+                context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) and not r.request.url.endswith(('firebase-config.json','push-config.json')) else r.abort())
+                page=context.new_page()
+                page.set_default_timeout(10000)
+                errors=[]
+                page.on('pageerror',lambda e:errors.append(str(e)))
+                page.clock.install(time=dt.datetime(2026,12,15,15,tzinfo=dt.timezone.utc))
+                page.goto(origin,wait_until='domcontentloaded')
+                page.wait_for_function("syncMode==='live' && offers.some(o=>o.id==='chile69-la-fete')")
+                assert page.locator('body').evaluate("e=>e.classList.contains('dark')")
+                assert page.locator('#search').bounding_box()['y'] < size[1]
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                assert page.locator('.brand-image:visible').first.evaluate('e=>e.complete && e.naturalWidth>0')
+                assert page.locator('#view .hero h2').inner_text()=='Ahorrar se siente bien.'
+                page.screenshot(path=out/f'{name}-dark.png',animations='disabled')
+                if size[0]<900:
+                    assert page.locator('#navMobile button').count()==5
+                    page.locator('#navMoreMenu summary').click()
+                    assert page.locator('#navMore [data-page=compare]').is_visible()
+                    page.locator('#navMore [data-page=compare]').click()
+                    assert page.locator('#view').get_attribute('data-screen')=='compare'
+                    page.locator('#navMobile [data-page=home]').click()
+                page.locator('#search').fill('La Fête')
+                page.locator('#results [data-detail="chile69-la-fete"]').click()
+                assert page.locator('#detail[open] [data-source694]').is_visible()
+                assert 'Condiciones:' in page.locator('#detail').inner_text()
+                page.screenshot(path=out/f'{name}-detail.png',animations='disabled')
+                page.locator('#detail [data-action=close]').click()
+                page.locator('#results [data-fav="chile69-la-fete"]').click()
+                page.locator(('#navMobile' if size[0]<900 else '#navDesktop')+' [data-page=favorites]').click()
+                assert page.locator('#results [data-fav="chile69-la-fete"]').get_attribute('aria-pressed')=='true'
+                page.locator(('#navMobile' if size[0]<900 else '#navDesktop')+' [data-page=home]').click()
+                page.locator('#search').fill('')
+                page.locator('#theme').click()
+                assert not page.locator('body').evaluate("e=>e.classList.contains('dark')")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                page.screenshot(path=out/f'{name}-light.png',animations='disabled')
+                assert not errors,errors
+                context.close()
+                print(name,'OK',flush=True)
+            browser.close()
+        server.shutdown()
+if __name__=='__main__': run()
