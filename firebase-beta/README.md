@@ -1,6 +1,6 @@
 # Engineering 12 — Firebase Beta isolation preflight
 
-The Firebase console confirmed the separate project `salego-beta` with Spark ($0/month). Gemini and Analytics were disabled during project creation. Production is not changed. Database creation requires founder confirmation of the permanent location: Santiago (southamerica-west1); initial rules must deny all client access. Do not deploy these candidate rules as part of the initial database creation.
+The Firebase console confirmed the separate project `salego-beta` with Spark ($0/month). Gemini and Analytics were disabled during project creation. Production is not changed. The founder approved Santiago (southamerica-west1) as the permanent location for salego-beta. Creation remains unconfirmed; initial rules must deny all client access. Do not deploy these candidate rules as part of the initial database creation.
 
 Candidate Firestore rules permit only bounded, owner-specific Cloud Sync documents when a server-issued beta claim AND an active unexpired server-managed admission document are present. Client-side membership changes, admin, plan, campaign and Push access are denied. Closing a sync record cannot be reversed by the client. Production rules remain untouched.
 
@@ -20,6 +20,6 @@ En una copia limpia ejecutar `node beta-access/stage-e11.mjs`. La configuración
 
 En security68 ejecutar `npm ci --ignore-scripts --no-audit --no-fund` y `node run-beta-isolation.mjs` con Node 24 y Java 21. Pasaron 7/7 pruebas locales. La sesión GitHub se simula con firma de prueba. El adaptador de servidor identity.mjs solo admite demo y está fuera del router. Liga el perfil autenticado a un UID preasignado por la autoridad de prueba. Auth usa memoria. Firestore permite personalización propia y deniega acceso ajeno y lectura y escritura tras revocar, incluso con el token anterior. El token sin firma pertenece exclusivamente al test local.
 
-Para abrir datos reales se requiere autorización de región (Santiago propuesta), denegación inicial, emisor confiable con firma y proyecto aislado, vínculo único persistente, revocación de membresía y de refresco, tratamiento de rotación de clave y cierre de cuenta. No vincular por correo, valor local ni perfil enviado por cliente. La revocación del servidor no borra copias locales. Validar limpieza, conflictos y desconexión antes de sincronizar.
+Para abrir datos reales se requiere verificar la región autorizada (Santiago), denegación inicial, emisor confiable con firma y proyecto aislado, vínculo único persistente, revocación de membresía y de refresco, tratamiento de rotación de clave y cierre de cuenta. No vincular por correo, valor local ni perfil enviado por cliente. La revocación del servidor no borra copias locales. Validar limpieza, conflictos y desconexión antes de sincronizar.
 
 Smart Health conserva los estados de e11.1. GitHub no acredita Firebase. Preferencias locales por perfil, Cloud Sync apagado, Push y SW apagados, Admin sin permisos, Plus sin cobros. No activar servicios por resultados del emulador. Ensayar Push solo tras aislar caché y permisos, Admin con roles de servidor y Plus sin facturación.

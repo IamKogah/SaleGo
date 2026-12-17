@@ -110,6 +110,7 @@ test('GitHub session → isolated Auth → owner sync, revoked while signed in',
    await assertFails(setDoc(own,payload()));
    await signOut(auth);
    assert.equal(auth.currentUser,null);
+   await assertFails(getDocFromServer(own));
  } finally {await deleteApp(app)}
 });
 
@@ -124,4 +125,32 @@ test('admitted private session cannot install SW or cache profile metadata',asyn
    assert.equal(res.status,status);
    assert.match(res.headers.get('cache-control'),/no-store/);
  }
+});
+
+import {runTransaction} from 'firebase/firestore';
+test('e11.1 transaction merges two devices, blocks divergent preferences and stops on session change',async()=>{
+ const source=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');
+ const helpers=source.slice(source.indexOf('const syncKeys61='),source.indexOf('const metaKey61='));
+ const transaction=source.match(/const result=await s\.runTransaction\(db,async tx=>[^\n]+/)[0];
+ // Exercise the reviewed application code against local Firestore, without
+ // loading its browser bootstrap or any site configuration.
+ const sync=Function('s',helpers+`
+   return async function(db,ref,changes,active=()=>true){
+     const current61=active,readMeta61=()=>({enabled:true}),uid='alice',gen=1;
+     const meta={base:empty61()},local={...empty61(),...changes};
+     ${transaction}
+     return result;
+   }`)({runTransaction,serverTimestamp});
+ const device=()=>{const store=db('alice');return [store,doc(store,'salegoSync','alice')]};
+ const a=device(),b=device();
+ await Promise.all([sync(...a,{fav:['first']}),sync(...b,{fav:['second']})]);
+ const read=async()=> (await getDocFromServer(a[1])).data().values;
+ assert.deepEqual(JSON.parse((await read()).fav),['first','second']);
+ await sync(...a,{only:true});
+ const conflict=await sync(...b,{only:false,mine:['Itaú']});
+ assert.deepEqual(conflict.conflicts,['only']);
+ assert.equal((await read()).mine,'null');
+ let checks=0;
+ await assert.rejects(sync(...b,{mine:['Itaú']},()=>++checks===1),/Sesión cambiada/);
+ assert.equal((await read()).mine,'null');
 });
