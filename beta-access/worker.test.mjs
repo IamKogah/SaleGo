@@ -168,3 +168,48 @@ test('OAuth refuses redirects from either provider endpoint without forwarding c
     mock.mock.restore();
   }
 });
+
+test('local RC16 snapshot checks every asset before and after withdrawal', { skip: process.env.SALEGO_RC16 !== '1' }, async t => {
+  const { execFileSync } = await import('node:child_process');
+  const git = (...args) => execFileSync('git', args, { cwd: new URL('../', import.meta.url) });
+  const rc = '92dcb4b0208fa8fe316fc1a0a0fdc0ad6498888a';
+  const files = new Map();
+  for (const path of git('ls-tree', '-r', '--name-only', rc, 'site').toString().trim().split('\n')) {
+    files.set(path.slice(4), git('show', rc + ':' + path));
+  }
+  assert.equal(files.size, 17);
+  files.set('/', files.get('/index.html'));
+  const { call, env } = fixture();
+  let reads = 0;
+  env.ASSETS.fetch = request => {
+    reads++;
+    return new Response(files.get(new URL(request.url).pathname));
+  };
+  async function denied(cookie) {
+    const before = reads;
+    for (const path of files.keys()) {
+      for (const method of ['GET', 'HEAD']) {
+        const response = await call(path, { method, headers: cookie ? { Cookie: cookie } : {} });
+        assert.equal(response.status, 401, path);
+        assert.match(response.headers.get('Cache-Control'), /no-store/);
+      }
+    }
+    assert.equal(reads, before);
+  }
+  await denied();
+  provider(t, 123);
+  const { session } = await login(call);
+  assert.ok(session);
+  for (const [path, bytes] of files) {
+    const response = await call(path, { headers: { Cookie: session } });
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
+    assert.match(response.headers.get('Content-Security-Policy'), /worker-src 'none'/);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
+  }
+  env.BETA_ALLOWED_GITHUB_IDS = '456';
+  await denied(session);
+  const excluded = await login(call);
+  assert.equal(excluded.finish.status, 403);
+  assert.equal(excluded.session, undefined);
+});
