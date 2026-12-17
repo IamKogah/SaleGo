@@ -18,6 +18,11 @@ class Tests(unittest.TestCase):
  def test_baseline(self):self.assertEqual(first_seen([O],None,D),{'a':'baseline'});self.assertEqual(first_seen([O],{},D),{'a':D.isoformat()})
  def test_new_expiry_favorite_today(self):
   c,e=plan([O],device(),{'a':D.isoformat()},[],NOW);self.assertEqual(c,{'new':1,'expiry':1,'favorites':1,'today':1});self.assertEqual(plan([O],device(),{'a':D.isoformat()},e,NOW),({},[]))
+ def test_lifecycle696_no_ineligible_push(self):
+  for patch in ({'start':'2026-12-13'},{'end':'2026-12-11'},{'conflict':True},{'status':'pending'},{'status':'contradictory'}):
+   self.assertEqual(plan([{**O,**patch}],device(),{'a':D.isoformat()},[],NOW),({},[]))
+  disputed={**O,'id':'chile69-dunkin-dto','checked':'2026-12-14','end':'2026-12-31'}
+  self.assertEqual(plan([disputed],device(),{disputed['id']:D.isoformat()},[],NOW),({},[]))
  def test_filters(self):
   self.assertEqual(plan([O],{**device(),'banks':['Bci']},{'a':D.isoformat()},[],NOW),({},[]));self.assertFalse(eligible(O,{**device(),'cards':['Itaú|Débito']}))
  def test_excluded(self):self.assertFalse(applies({**O,'excluded_dates':[D.isoformat()]},D));self.assertFalse(applies({**O,'day_unknown59':True},D));self.assertFalse(applies({**O,'dates':['2026-12-13']},D))

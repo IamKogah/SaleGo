@@ -4,17 +4,29 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import actualizar as core
 import multibanco as multi
-import smart, evidence
+import smart, evidence, date_roles696
 BANKS=('Itaú','Tenpo','BancoEstado','Banco de Chile','Banco Falabella')
 EXTRA={'Itaú':['https://itaubeneficios.cl/beneficios/beneficios-y-descuentos/ruta-gourmet/']}
 BaseHTML=core.HTML
-class ScopedHTML(BaseHTML):
+class DateContextHTML(BaseHTML):
+    # Retain block boundaries for evidence only; BaseHTML.content stays unchanged.
+    def handle_endtag(self,tag):
+        super().handle_endtag(tag)
+        if not self.skip and tag in ('p','li','div','h1','h2','h3','tr','section'):
+            self.parts.append('\n')
+    def handle_starttag(self,tag,attrs):
+        super().handle_starttag(tag,attrs)
+        if not self.skip and tag=='br':self.parts.append('\n')
+    def date_context(self):
+        return '\n'.join(' '.join(line.split()) for line in ' '.join(self.parts).splitlines())
+
+class ScopedHTML(DateContextHTML):
     def __init__(self):
         super().__init__(); self.omit=0; self.regions=[]; self.active=[]
     def handle_starttag(self,tag,attrs):
         if tag in ('nav','footer','header','aside'): self.omit+=1
         if tag in ('main','article') and not self.omit:
-            self.active.append((tag,BaseHTML()))
+            self.active.append((tag,DateContextHTML()))
         if not self.omit:
             super().handle_starttag(tag,attrs)
             for _,p in self.active:p.handle_starttag(tag,attrs)
@@ -45,15 +57,25 @@ def extract(bank,u,page,day):
     for m in re.finditer(r'(?:tope(?:\s+de\s+descuento)?|descuento\s+maximo|monto\s+maximo\s+de\s+descuento)\s*(?:es\s+)?(?:de\s+)?(?:hasta\s+)?[:]?\s*'+money,folded):
         v=int(m[1].replace('.','')); c=folded[max(0,m.start()-35):m.end()+80]
         if v and not any(x['clp']==v for x in ev['caps']):ev['caps'].append({'clp':v,'context':c})
+    # Monthly cap with intervening card conditions: preserve evidence, not a universal cap.
+    for m in re.finditer(r'\bmaximo descuento mensual\b[^;.!?\$]{0,220}'+money,folded):
+        v=int(m[1].replace('.',''))
+        if v and not any(x['clp']==v for x in ev['caps']):
+            ev['caps'].append({'clp':v,'context':m[0],'period_hint':'monthly'})
     ev['card_context']=[m[0] for m in re.finditer(r'[^.!?;]{0,70}\b(?:tarjetas? de (?:credito|debito|prepago)|tarjetas? itau|cmr|visa|mastercard)\b[^.!?;]{0,100}',folded)][:12]
     ev['percentages']=sorted({int(x) for x in re.findall(r'(?<!\d)(\d{1,3})\s*%',folded) if 0<int(x)<=100})
     ev['date_ranges']=sorted(multi.date_ranges(text));ev['specific_dates']=multi.explicit_dates(text)
+    role_text=scoped.date_context() if hasattr(scoped,'date_context') else text
+    role_text=re.split(r'\b(?:Otros beneficios|Beneficios relacionados|También te puede interesar|Galería|Descarga la app)\b',role_text,maxsplit=1,flags=re.I)[0]
+    ev['date_role_hints']=date_roles696.extract_roles(role_text)
     ev['conflicting_caps']=len({x['clp'] for x in ev['caps']})>1 or bool(ev['caps'] and ev['explicit_no_cap'])
     ev['scope']='semantic_region' if scoped is not page else 'page_fallback'
     class View:
         headings=scoped.headings
         def content(self):return text
     record,reason=multi.extract(bank,u,View(),day)
+    if re.search(r'\b(?:pagina no encontrada|la pagina que buscas no esta disponible)\b',folded):
+        record=None;reason='Página no disponible (respuesta HTML)'
     # Unresolved template variables must not be treated as real conditions.
     if re.search(r'\$\{[^}]+\}|\{\{[^}]+\}\}',text):record=None;reason='Plantilla dinámica sin resolver'
     fingerprint=hashlib.sha256(text.encode()).hexdigest()
