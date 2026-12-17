@@ -21,16 +21,30 @@ export default {
     const assets = env.ASSETS;
     const response = await gate.fetch(request, {
       ...env,
-      ASSETS: {async fetch(req) {
+      async serveBeta(req, profile, legacyOwner) {
         const path = new URL(req.url).pathname;
         if (path === '/sw.js') return new Response(null,{status:404});
-        if (!catalogs.has(path)) return assets.fetch(req);
+        if (path === '/version.json') {
+          const version = await assets.fetch(new Request(req.url));
+          if (version.status !== 200) return new Response(null,{status:503});
+          return Response.json({build:(await version.json()).build,profile});
+        }
+        if (!catalogs.has(path)) {
+          const asset = await assets.fetch(req);
+          if (req.method !== 'GET' || !asset.headers.get('Content-Type')?.includes('text/html')) return asset;
+          if (asset.status !== 200) return new Response(null,{status:asset.status});
+          const html = await asset.text();
+          if (!html.includes('<head>')) return new Response(null,{status:503});
+          const meta = '<meta name="beta-profile" content="'+profile+'" data-legacy="'+legacyOwner+'">';
+          return new Response(html.replace('<head>','<head>'+meta),
+            {headers:{'Content-Type':'text/html; charset=utf-8'}});
+        }
         const result = await assets.fetch(new Request(req.url));
         if (result.status !== 200) return new Response(null,{status:503});
         const data = current(await result.json());
         return new Response(req.method === 'HEAD' ? null : JSON.stringify(data),
           {headers:{'Content-Type':'application/json; charset=utf-8'}});
-      }}
+      }
     });
     if (response.ok && response.headers.get('Content-Type')?.includes('text/html')) {
       response.headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=(self), payment=()');

@@ -69,7 +69,23 @@ function redirect(location, cookies = []) {
 }
 
 function signInPage(headOnly) {
-  const page = '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beta privada | SaleGo</title><main><h1>Beta privada de SaleGo</h1><p>Acceso para cuentas invitadas.</p><a href="/_beta/login">Continuar con GitHub</a></main></html>';
+  const page = `<!doctype html><html lang="es-CL"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171719"><title>Beta privada | SaleGo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171719;color:#faf6ee;font-family:system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center}
+main{width:min(100%,510px);padding:clamp(24px,6vw,48px) 24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:24px;border-bottom:1px solid #36363b}
+b{font-size:29px;letter-spacing:-1.5px}small{font-size:12px;font-weight:650;border-radius:30px;padding:7px 12px;color:#e9bd70;background:#302a22}
+h1{font-size:clamp(42px,11vw,68px);line-height:1.01;letter-spacing:-.055em;margin:56px 0 22px}span{color:#e9bd70}
+p{line-height:1.55;margin:0;color:#d1cdc7}a{display:flex;align-items:center;justify-content:space-between;margin:32px 0 20px;background:#e9bd70;color:#171719;min-height:56px;border-radius:16px;padding:14px 18px;font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid #faf6ee;outline-offset:5px}a:hover{background:#f5d398}footer{font-size:14px;color:#bcb8b2;line-height:1.5}
+</style></head><body><main>
+<header><b>salego</b><small>Beta privada</small></header>
+<h1>Ahorrar se<br>siente <span>bien.</span></h1>
+<p>Para entrar, usa la cuenta de GitHub con la que recibiste tu invitación.</p>
+<a href="/_beta/login">Continuar con GitHub <strong aria-hidden="true">→</strong></a>
+<footer>SaleGo usa GitHub para verificar tu acceso. No solicita permisos para tus repositorios.</footer>
+</main></body></html>`;
   return text(headOnly ? null : page, 401, { 'Content-Type': 'text/html; charset=utf-8' });
 }
 
@@ -159,6 +175,12 @@ async function handle(request, env) {
     return text(request.method === 'HEAD' ? null : 'Sin acceso.', 401);
   }
   if (url.pathname.startsWith('/_beta/')) return text('Página no encontrada.', 404);
+  // Only the integration adapter receives identity, after signature and allowlist checks.
+  if (typeof env.serveBeta === 'function') {
+    const id = readCookie(request, sessionCookie).split('.')[0];
+    const tag = await crypto.subtle.sign('HMAC', await cfg.key, encoder.encode('local-profile:' + cfg.origin + '/' + id));
+    return env.serveBeta(request, base64url(new Uint8Array(tag)), id === env.BETA_LEGACY_OWNER);
+  }
   return dashboardAssets(request);
 }
 

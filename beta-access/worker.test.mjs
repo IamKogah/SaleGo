@@ -230,3 +230,21 @@ test('integration keeps private JSON behind the gate and disables offline worker
   env.BETA_ALLOWED_GITHUB_IDS='456';
   assert.equal((await get('/ofertas.json')).status,401);
 });
+
+test('only a signed and admitted session gets the correct storage profile',async t=>{
+  const {default:integration}=await import('./integration.mjs');
+  const {env,call}=fixture();
+  env.BETA_LEGACY_OWNER='123';
+  env.ASSETS.fetch=async req=>new URL(req.url).pathname==='/version.json'
+    ?Response.json({build:'test'}):new Response('<head></head>',{headers:{'Content-Type':'text/html'}});
+  provider(t,123);
+  const {session}=await login(call);
+  const get=path=>integration.fetch(new Request(origin+path,{headers:{Cookie:session}}),env);
+  const version=await (await get('/version.json')).json();
+  assert.match(version.profile,/^[\w-]{43}$/);
+  assert.ok((await (await get('/')).text()).includes('content="'+version.profile+'" data-legacy="true"'));
+  env.BETA_LEGACY_OWNER='456';
+  assert.match(await (await get('/')).text(),/data-legacy="false"/);
+  env.BETA_ALLOWED_GITHUB_IDS='456';
+  assert.equal((await get('/version.json')).status,401);
+});

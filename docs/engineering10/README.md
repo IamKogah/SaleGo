@@ -9,3 +9,7 @@ La publicación diaria de Pages toma main. Mantener esta rama separada. El ensay
 En cada entrega cambiar conjuntamente currentBuild, version.json y la caché de sw.js, incluidos los retrocesos hacia otra compilación. Ejecutar python security68/beta10.py con WebKit. En móvil abrir el menú superior y elegir Ajustes. La aplicación consulta la versión al volver al primer plano y ofrece recargar sin borrar preferencias. El almacenamiento del navegador es independiente en cada dominio.
 
 Free y Plus mantienen el piloto existente. Partners y Ads siguen desactivados. No hay facturación. Las preferencias del cliente no conceden privilegios.
+
+## Perfiles locales de la beta
+La versión e10.4 usa un identificador derivado por HMAC tras validar la sesión. BETA_LEGACY_OWNER identifica la cuenta GitHub del propietario del repositorio para conservar las claves locales anteriores a las invitaciones. Solo tiene efecto tras validar la firma y la lista de acceso. No concede acceso. Mantener esa variable en la configuración privada del sandbox. Si falta, las claves antiguas quedan intactas y el perfil se inicia separado. Cambiar la clave HMAC cambia los identificadores de almacenamiento. Planificar la recuperación antes de rotarla.
+La separación evita mezclar perfiles en la interfaz. Los datos siguen en el almacenamiento del navegador, accesibles para quien controla el dispositivo. Usar perfiles de navegador distintos en equipos compartidos. Firebase y las altas de Push quedan deshabilitados en la beta.

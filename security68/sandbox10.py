@@ -5,6 +5,7 @@ from launch693 import SITE
 
 origin = 'https://salego-beta-sandbox.example.workers.dev'
 requests = []
+profile = 'A'*43
 
 
 def local(route):
@@ -18,6 +19,13 @@ def local(route):
     file = (SITE / (url.path.lstrip('/') or 'index.html')).resolve()
     if not file.is_relative_to(SITE) or not file.is_file() or file.name in ['firebase-config.json','push-config.json']:
         return route.abort()
+    if file.name=='index.html':
+        meta=f'<meta name="beta-profile" content="{profile}" data-legacy="{str(profile.startswith("A")).lower()}">'
+        route.fulfill(body=file.read_text().replace('<head>','<head>'+meta),content_type='text/html')
+        return
+    if file.name=='version.json':
+        route.fulfill(json={'build':'6.9.6-e10.4','profile':profile})
+        return
     route.fulfill(path=file, headers={'Referrer-Policy':'same-origin',
         'Content-Security-Policy':"worker-src 'none'; form-action 'self'; connect-src 'self'"})
 
@@ -28,6 +36,16 @@ with sync_playwright() as pw:
     page.set_default_timeout(10000)
     page.route('**/*',local)
     page.goto(origin)
+    page.evaluate("save('fav',['original']); save('dark-v2',false)")
+    assert page.evaluate("localStorage.getItem('radar-fav')") == '["original"]'
+    profile = 'B'*43
+    page.reload()
+    assert page.evaluate("fav.size===0 && load('dark-v2',true)")
+    page.evaluate("save('fav',['second']);go('account')")
+    page.get_by_text('Tu beta privada',exact=True).wait_for()
+    profile = 'A'*43
+    page.reload()
+    assert page.evaluate("fav.has('original')&&!fav.has('second')&&!load('dark-v2',true)")
     page.evaluate("go('settings')")
     assert page.evaluate('betaSandbox && !pushSupported62()')
     page.get_by_role('button',name='Salir de la beta').click()
