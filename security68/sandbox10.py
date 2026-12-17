@@ -44,6 +44,19 @@ with sync_playwright() as pw:
     assert page.evaluate("fav.size===0 && load('dark-v2',true)")
     page.evaluate("save('fav',['second']);go('account')")
     page.get_by_text('Tu beta privada',exact=True).wait_for()
+    # Engineering 11: active account remains readable in both themes.
+    account = page.locator('#navMobile [data-page=account]')
+    for dark in (True, False):
+        page.evaluate('(dark)=>document.body.classList.toggle("dark",dark)',dark)
+        assert account.is_visible()
+        assert account.locator('span').inner_text() == 'Mi cuenta'
+        assert account.locator('svg').is_visible()
+        assert account.evaluate('e=>getComputedStyle(e).backgroundColor') == 'rgb(233, 189, 112)'
+        assert account.locator('span').evaluate('e=>getComputedStyle(e).color') == 'rgb(23, 23, 25)'
+    page.locator('[data-health68=refresh]').click()
+    page.get_by_text('Sesión GitHub confirmada en esta consulta; no implica permisos Firebase',exact=False).wait_for()
+    page.get_by_text('Lectura y escritura de ensayo comprobadas',exact=False).wait_for()
+    assert page.evaluate("Object.keys(localStorage).every(k=>!k.startsWith('salego-health-probe-'))")
     profile = 'A'*43
     page.reload()
     assert page.evaluate("fav.has('original')&&!fav.has('second')&&!load('dark-v2',true)")

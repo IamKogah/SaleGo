@@ -115,3 +115,21 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
  #view[data-searching="true"] #results .offer-bottom{padding-top:4px}
  #view[data-searching="true"] #results .offerart{min-height:132px}
 }
+
+/* Engineering 11: ensure explicit foreground/background pairs on mobile,
+   including active account; never inherit the gold accent as foreground. */
+@media(max-width:900px){
+ body .mobilebar button.navbtn{background:transparent;color:var(--ink)}
+ body .mobilebar button.navbtn.active,body.dark .mobilebar button.navbtn.active{background:#E9BD70;color:#171719}
+ body .mobilebar button.navbtn .svg,body .mobilebar button.navbtn span{color:inherit;opacity:1;visibility:visible}
+ body .mobilebar button.navbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ .mobilebar button.navbtn span{max-width:100%;white-space:normal;text-align:center}
+}
+.health-list11{display:grid;gap:0;margin:12px 0 16px}
+.health-row11{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:11px 0;border-bottom:1px solid var(--line)}
+.health-row11:last-child{border-bottom:0}
+.health-row11 dt{font-weight:700;font-size:14px}
+.health-row11 dd{margin:0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.health-label11{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:650;margin-right:6px;color:var(--ink);background:var(--soft)}
+.health-updated11{font-size:12px;color:var(--muted);margin:0 0 8px}
+@media(min-width:640px){.health-row11{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px}}

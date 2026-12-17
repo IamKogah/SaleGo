@@ -1,4 +1,4 @@
-const CACHE='radar-v6.9.6-e10.5';
+const CACHE='radar-v6.9.6-e11.1';
 const ASSETS=['./','./index.html','./health68.js','./lifecycle696.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./brand/visual-refresh.css','./brand/logo_claro.svg','./brand/logo_oscuro.svg','./brand/savings_ribbon.svg','./vendor/leaflet/leaflet.css','./vendor/leaflet/leaflet.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('radar-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
