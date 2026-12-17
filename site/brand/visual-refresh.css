@@ -162,8 +162,35 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-seri
  #view[data-searching="true"] #results .offerbody{padding:9px;gap:4px}
 }
 @media(prefers-reduced-motion:no-preference){
- .btn,.iconbtn,.chip,.navbtn,.heart{transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+ .btn,.iconbtn,.chip,.navbtn,.heart{transition:box-shadow 160ms ease}
 }
 @media(prefers-reduced-motion:reduce){
  .btn,.iconbtn,.chip,.navbtn,.heart{transition:none;animation:none}
 }
+
+
+/* Keep text and its surface in sync when changing theme. */
+.sidebar .navlabel,.sidebar .brand small,.sidebar footer{color:#C7C1B7}
+.sidebar footer b,.sidebar #navDesktop .navbtn{color:#FAF6EE}
+.sidebar #navDesktop .navbtn.active{background:#E9BD70;color:#171719}
+.sidebar #navDesktop .navbtn:focus-visible{outline:2px solid #E9BD70;outline-offset:2px}
+.feature,.chip,.filterpanel .mobilefilter,.nav-more-refresh summary{color:var(--ink);background:var(--surface)}
+.feature .featurebody b{color:var(--ink)}
+.feature .featurebody small{color:var(--muted)}
+.chip.selected{background:#E9BD70;color:#171719}
+body:not(.dark) .offerbody,
+body:not(.dark) .offer .merchant,
+body:not(.dark) .filterpanel :is(.check,.advanced > summary,select){
+ color:#171719;
+}
+body:not(.dark) .filterpanel select{background:#FFFDF9;color-scheme:light}
+/* Bind the foreground to the same theme as each content surface in WebKit. */
+body:not(.dark),body:not(.dark) .main,body:not(.dark) .panel,
+body:not(.dark) .nearlaunch,body:not(.dark) .btn:not(.primary){
+ color:#171719;
+}
+body:not(.dark) .main select,
+body:not(.dark) .stat b,
+body:not(.dark) button[data-brand-open] > b,
+body:not(.dark) button[data-brand-open] > small{color:#171719}
+body:not(.dark) .main select,body:not(.dark) #sm69Form .field{background:#FFFDF9;color:#171719;color-scheme:light}
