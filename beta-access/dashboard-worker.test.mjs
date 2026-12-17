@@ -40,6 +40,7 @@ test('dashboard artifact returns only the neutral fixtures after a valid allowed
   }), env);
   const root = await call('/');
   assert.equal(root.status, 200);
+  assert.equal(root.headers.get('Referrer-Policy'), 'same-origin');
   assert.equal(await root.text(), await readFile(new URL('./probe/index.html', import.meta.url), 'utf8'));
   const json = await call('/catalogo-prueba.json');
   assert.equal(json.status, 200);
