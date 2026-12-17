@@ -1,0 +1,117 @@
+/* SaleGo Visual Refresh · Brand Assets 1.2. Presentation only. */
+:root{--butter:#E9BD70;--accent:#E9BD70;--bg:#FAF6EE;--surface:#fffdf9;--ink:#171719;--muted:#665f55;--line:#ded6c9;--soft:#f3e7d5;--green:#171719;--radius:19px;--shadow:0 6px 22px #17171908}
+body.dark{--bg:#171719;--surface:#232326;--ink:#FAF6EE;--muted:#c7c1b7;--line:#424246;--soft:#36363B;--green:#E9BD70;--shadow:none}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.sidebar{background:#171719}
+.brand{padding:8px 10px 24px;min-height:80px}
+.brand-image{display:block;width:155px;height:auto;max-width:100%}
+.mobilebrand{min-width:0}
+.mobilebrand .brand-image{width:124px}
+.brand-mobile-light{display:block}
+.brand-mobile-dark{display:none}
+.dark .brand-mobile-light{display:none}
+.dark .brand-mobile-dark{display:block}
+.navbtn.active,.dark .navbtn.active,.mobilebar button.active,.btn.primary,.offer .deal,.offer .deal.special59,.skip66{background:#E9BD70;color:#171719}
+.btn.primary{border-color:#E9BD70}
+.topbar{align-items:center}.topbar h1{font-weight:800;letter-spacing:-.045em}
+.topbar .overline{letter-spacing:.05em;font-size:11px;text-transform:none}
+.hero.hero5{position:relative;isolation:isolate;overflow:hidden;min-height:156px;padding:24px 28px;border:1px solid #46413a;border-radius:22px;background:linear-gradient(115deg,#171719 5%,#252426 100%);color:#FAF6EE}
+.hero.hero5::after{content:"";position:absolute;inset:0;background:url("savings_ribbon.svg") right -60px bottom -90px/340px auto no-repeat;opacity:.36;z-index:-1;pointer-events:none}
+.hero5 .hero-copy{max-width:76%}
+.hero5 h2{font-size:clamp(28px,4vw,46px);line-height:1.04;letter-spacing:-.055em;color:#FAF6EE}
+.hero5 h2 em{font-style:normal;color:#E9BD70}
+.hero5 p{color:#dad2c6;font-size:14px;margin:8px 0 0}
+.hero5 .btn.primary{margin-top:12px;min-height:44px}
+.hero5 .hero-art{display:none}
+.filterpanel{display:flex;flex-direction:column;padding:14px;border:1px solid var(--line);border-radius:18px;margin-bottom:10px;box-shadow:none;gap:7px}
+.filterpanel .filters{order:-1;margin:0}
+.filterpanel .tabs{margin:0}
+.filterpanel #search{background:var(--bg);border-radius:14px;min-height:48px;font-size:16px}
+.filterpanel .searchwrap .svg{color:var(--muted)}
+.filterpanel .tabs button.active,.chip.selected{background:#E9BD70;color:#171719;border-color:#E9BD70}
+.filterpanel .field,.filterpanel .mobilefilter{border-color:var(--line)}
+.fresh{font-size:11px;margin:8px 0 12px}
+.chips{gap:8px;margin-bottom:14px}
+.chip{display:flex;align-items:center;gap:7px;min-height:45px;border:1px solid var(--line);border-radius:13px;padding:9px 12px;background:var(--surface);font-weight:650}
+.chip .svg{color:var(--green)}.chip.selected .svg{color:#171719}
+.sectionhead h2{font-size:21px;letter-spacing:-.035em}
+.feature{border:1px solid var(--line);border-radius:17px;background:var(--surface);min-height:82px;gap:10px;padding:13px}
+.feature strong{background:#E9BD70;color:#171719;border-radius:10px;padding:8px}
+.feature .ranknum{font-size:12px;color:var(--muted)}
+.featurebody{min-width:0}
+.offer{border:1px solid var(--line);border-radius:19px;overflow:hidden}
+.offerart{background:#36363B}
+.offerart .heart{background:#171719dd;color:#FAF6EE;border-radius:50%;border:1px solid #faf6ee70}
+.offerart .heart.on{color:#E9BD70}
+.offerbody{gap:8px}
+.offer .merchant{font-size:17px;letter-spacing:-.025em}
+.offer-meta{font-size:11px;flex-wrap:wrap}
+.offer .deal,.offer .deal.special59{font-size:clamp(17px,2vw,23px);line-height:1.1;border-radius:11px}
+.offer-bottom{gap:6px}
+.offer-bottom .linkbtn{font-weight:750}
+#detail{border-radius:22px;max-width:min(520px,calc(100vw - 26px));max-height:88dvh;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#detail h2{font-size:29px;letter-spacing:-.04em}
+#detail .deal{color:var(--green);font-size:37px;letter-spacing:-.045em}
+#detail .inline{gap:8px}
+#detail .btn{min-height:44px}
+.nav-more-refresh{display:none}
+@media(max-width:900px){
+ .main{padding:calc(14px + env(safe-area-inset-top)) calc(15px + env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) calc(15px + env(safe-area-inset-left))}
+ .topbar{align-items:flex-start;gap:7px;margin-bottom:14px}
+ .topbar .mobilebrand{margin:0 0 9px}
+ .topbar .topright{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px!important;max-width:145px}
+ .topright #accountBtn60,.topright #settingsBtn{display:none}
+ .topright .iconbtn{min-width:44px;min-height:44px}
+ .topbar h1{font-size:clamp(23px,6.2vw,30px)}
+ .hero.hero5{padding:18px 16px;min-height:0;border-radius:19px}
+ .hero5 .hero-copy{max-width:84%}
+ .hero5 h2{font-size:clamp(25px,7vw,35px)}
+ .hero5 p{margin:6px 0 0;line-height:1.4}
+ .hero.hero5::after{background-size:230px;background-position:right -86px bottom -80px}
+ .filterpanel{padding:11px}
+ .filterpanel #search{font-size:16px}
+ .filterpanel .tabs button{font-size:12px;min-height:44px}
+ .chips .chip{flex:none}
+ .featuretrack{scroll-snap-type:x proximity}
+ .feature{scroll-snap-align:start;min-width:215px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ #results .offer{display:grid!important;grid-template-columns:minmax(96px,32%) minmax(0,1fr);height:auto}
+ #results .offerart,#view:has(#search:not(:placeholder-shown)) #results .offerart{height:100%;min-height:158px}
+ #results .offerart .heart{right:5px;top:5px;width:44px;height:44px}
+ #results .artfallback{padding:48px 5px 25px;gap:4px}
+ #results .artword{font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+ #results .articon{display:none}
+ #results .offerbody,#view:has(#search:not(:placeholder-shown)) #results .offerbody{padding:10px;gap:6px;min-width:0}
+ #results .offer-title{align-items:flex-start;flex-wrap:wrap}
+ #results .offer .deal{font-size:19px}
+ #results .offer-card{min-width:0;overflow-wrap:anywhere}
+ #results .offer-bottom{flex-wrap:wrap}
+ #results .offer .merchant{font-size:16px;overflow-wrap:anywhere}
+ #results .offer .credit{font-size:10px;overflow-wrap:anywhere}
+ .mobilebar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;left:0;right:0;padding:7px calc(8px + env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));background:var(--surface);border-top:1px solid var(--line);overflow:visible}
+ .mobilebar button{width:100%;min-width:0;max-width:none;font-size:10px!important;margin:0;min-height:52px;border-radius:12px;line-height:1.2}
+ .mobilebar button.active{background:var(--soft);color:var(--green)}
+ .dark .mobilebar button.active{color:#E9BD70}
+ .mobilebar .svg{width:22px;height:22px}
+ .nav-more-refresh{display:block;position:relative}
+ .nav-more-refresh summary{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;list-style:none;font-size:21px;line-height:1}
+ .nav-more-refresh summary::-webkit-details-marker{display:none}
+ #navMore{position:absolute;right:0;top:50px;z-index:9;width:min(240px,80vw);max-height:60dvh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:6px;box-shadow:0 12px 28px #0003}
+ #navMore button{color:var(--ink);min-height:44px}
+ #navMore button.active{color:#171719}
+}
+@media(max-width:359px){#results .offer{grid-template-columns:minmax(0,1fr)}#results .offerart,#view:has(#search:not(:placeholder-shown)) #results .offerart{height:115px;min-height:0}.topbar .topright{max-width:92px}.mobilebar button{font-size:9px!important}}
+/* Search mode leaves the results immediately after the filters. */
+#view:has(#search:not(:placeholder-shown)) .hero.hero5{display:none}
+
+/* In search mode, keep category controls reachable after the result list, and compact the first matching card. */
+#view[data-searching="true"] .hero.hero5{display:none}
+@media(max-width:900px){
+ #view[data-searching="true"] .filterpanel{margin-bottom:4px;gap:4px;padding:8px}
+ #view[data-searching="true"] .fresh{margin:6px 0 8px}
+ #view[data-searching="true"] .sectionhead{margin:8px 0 6px}
+ #view[data-searching="true"] #results .offer{padding:0;gap:0}
+ #view[data-searching="true"] #results .offerbody{padding:9px;gap:4px}
+ #view[data-searching="true"] #results .offer-bottom{padding-top:4px}
+ #view[data-searching="true"] #results .offerart{min-height:132px}
+}

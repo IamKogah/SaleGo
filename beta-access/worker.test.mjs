@@ -169,15 +169,15 @@ test('OAuth refuses redirects from either provider endpoint without forwarding c
   }
 });
 
-test('local RC16 snapshot checks every asset before and after withdrawal', { skip: process.env.SALEGO_RC16 !== '1' }, async t => {
+for (const [rc,count] of [['92dcb4b0208fa8fe316fc1a0a0fdc0ad6498888a',17],['HEAD',22]])
+test('local '+rc+' snapshot checks every asset before and after withdrawal', { skip: process.env.SALEGO_RC16 !== '1' }, async t => {
   const { execFileSync } = await import('node:child_process');
   const git = (...args) => execFileSync('git', args, { cwd: new URL('../', import.meta.url) });
-  const rc = '92dcb4b0208fa8fe316fc1a0a0fdc0ad6498888a';
   const files = new Map();
   for (const path of git('ls-tree', '-r', '--name-only', rc, 'site').toString().trim().split('\n')) {
     files.set(path.slice(4), git('show', rc + ':' + path));
   }
-  assert.equal(files.size, 17);
+  assert.equal(files.size, count);
   files.set('/', files.get('/index.html'));
   const { call, env } = fixture();
   let reads = 0;
