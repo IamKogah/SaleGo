@@ -1,0 +1,60 @@
+.smart14 {
+  margin: 1rem 0;
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+.smart14 .links14, .smart14 dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
+  gap: .5rem;
+}
+.smart14 .intro14, .smart14 .interests14 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.smart14 .intro14 { padding-bottom: .75rem; }
+.smart14 .interests14 { margin-top: .5rem; }
+.smart14 .intro14 p { flex: 1 1 16rem; margin: 0; }
+.smart14 p { line-height: 1.5; }
+.smart14 button {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  font: inherit;
+  font-weight: 650;
+}
+.smart14 button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.smart14 button[aria-pressed="true"], .smart14 dl div {
+  background: var(--butter);
+  color: #171719;
+}
+.smart14 dl div { padding: .85rem; border-radius: 14px; }
+.smart14 dd { margin: .25rem 0 0; font-size: 1.35rem; font-weight: 800; }
+body .smart14 p, body .smart14 strong, body .smart14 h2,
+body .smart14 button.linkbtn { color: var(--ink); }
+body .smart14 button.btn:not(.primary):not([aria-pressed="true"]) {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--muted);
+}
+/* The inherited simulator used Ink on Graphite in the dark savings view. */
+body.dark #view[data-screen="savings"] .panel :is(h2,h3,form label,.field) {
+  color: #faf6ee;
+}
+body.dark #view[data-screen="savings"] .panel .field {
+  background: #232326;
+  border-color: #99938c;
+  color-scheme: dark;
+}
+body.dark #view[data-screen="savings"] .panel { background: #232326; }
+@media (prefers-reduced-motion: reduce) {
+  #view[data-screen="savings"] .panel,
+  #view[data-screen="savings"] .panel * { transition: none; }
+}
