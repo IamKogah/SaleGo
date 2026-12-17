@@ -91,7 +91,7 @@ async function startLogin(cfg, env) {
   const url = new URL('https://github.com/login/oauth/authorize');
   url.search = new URLSearchParams({ client_id: env.GITHUB_CLIENT_ID, redirect_uri: cfg.redirectUri,
     state, code_challenge: base64url(new Uint8Array(digest)), code_challenge_method: 'S256',
-    allow_signup: 'false', prompt: 'select_account' });
+    allow_signup: 'false', prompt: 'select_account' }).toString();
   return redirect(url.href, [cookie(stateCookie, `${state}.${verifier}`, oauthSeconds)]);
 }
 
