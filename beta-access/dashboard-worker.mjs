@@ -50,7 +50,9 @@ function guarded(response) {
   headers.set('Cache-Control', 'private, no-store');
   headers.set('X-Robots-Tag', 'noindex, nofollow');
   headers.set('X-Content-Type-Options', 'nosniff');
-  headers.set('Referrer-Policy', 'no-referrer');
+  // Native same-origin POST forms need a real Origin header for logout.
+  // Keep OAuth redirects/errors no-referrer; successful assets never send referrers off-site.
+  headers.set('Referrer-Policy', response.ok ? 'same-origin' : 'no-referrer');
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
   headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'none'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'");
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
