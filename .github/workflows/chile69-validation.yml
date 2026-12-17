@@ -88,6 +88,7 @@ jobs:
       - name: Consentimiento y panel privado con datos sintéticos
         run: python security68/analytics694.py --webkit
       - name: Visual Refresh · WebKit claro y oscuro
+        if: ${{ !cancelled() }}
         run: python security68/visual_refresh.test.py
       - name: Capturas de revisión (datos históricos de prueba)
         if: always()

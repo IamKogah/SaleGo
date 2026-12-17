@@ -103,3 +103,15 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 @media(max-width:359px){#results .offer{grid-template-columns:minmax(0,1fr)}#results .offerart,#view:has(#search:not(:placeholder-shown)) #results .offerart{height:115px;min-height:0}.topbar .topright{max-width:92px}.mobilebar button{font-size:9px!important}}
 /* Search mode leaves the results immediately after the filters. */
 #view:has(#search:not(:placeholder-shown)) .hero.hero5{display:none}
+
+/* In search mode, keep category controls reachable after the result list, and compact the first matching card. */
+#view[data-searching="true"] .hero.hero5{display:none}
+@media(max-width:900px){
+ #view[data-searching="true"] .filterpanel{margin-bottom:4px;gap:4px;padding:8px}
+ #view[data-searching="true"] .fresh{margin:6px 0 8px}
+ #view[data-searching="true"] .sectionhead{margin:8px 0 6px}
+ #view[data-searching="true"] #results .offer{padding:0;gap:0}
+ #view[data-searching="true"] #results .offerbody{padding:9px;gap:4px}
+ #view[data-searching="true"] #results .offer-bottom{padding-top:4px}
+ #view[data-searching="true"] #results .offerart{min-height:132px}
+}

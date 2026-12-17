@@ -26,12 +26,12 @@ def run():
                 page.clock.install(time=dt.datetime(2026,12,15,15,tzinfo=dt.timezone.utc))
                 page.goto(origin,wait_until='domcontentloaded')
                 page.wait_for_function("syncMode==='live' && offers.some(o=>o.id==='chile69-la-fete')")
+                page.screenshot(path=out/f'{name}-dark.png',animations='disabled')
                 assert page.locator('body').evaluate("e=>e.classList.contains('dark')")
                 assert page.locator('#search').bounding_box()['y'] < size[1]
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 assert page.locator('.brand-image:visible').first.evaluate('e=>e.complete && e.naturalWidth>0')
                 assert page.locator('#view .hero h2').inner_text()=='Ahorrar se siente bien.'
-                page.screenshot(path=out/f'{name}-dark.png',animations='disabled')
                 if size[0]<900:
                     assert page.locator('#navMobile button').count()==5
                     page.locator('#navMoreMenu summary').click()
@@ -40,7 +40,10 @@ def run():
                     assert page.locator('#view').get_attribute('data-screen')=='compare'
                     page.locator('#navMobile [data-page=home]').click()
                 page.locator('#search').fill('La Fête')
-                page.locator('#results [data-detail="chile69-la-fete"]').click()
+                result=page.locator('#results [data-detail="chile69-la-fete"]')
+                page.screenshot(path=out/f'{name}-search.png',animations='disabled')
+                assert result.bounding_box()['y']-page.locator('#search').bounding_box()['y']<size[1]
+                result.click()
                 assert page.locator('#detail[open] [data-source694]').is_visible()
                 assert 'Condiciones:' in page.locator('#detail').inner_text()
                 page.screenshot(path=out/f'{name}-detail.png',animations='disabled')
