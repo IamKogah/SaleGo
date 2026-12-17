@@ -25,12 +25,13 @@ function fixture() {
 function provider(t, id, scope = '') {
   return t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (url === 'https://github.com/login/oauth/access_token') {
-      assert.equal(options.redirect, 'error');
+      assert.equal(options.redirect, 'manual');
       assert.match(options.body.get('code_verifier'), /^[\w-]{43}$/);
       assert.equal(options.body.get('redirect_uri'), `${origin}/_beta/callback`);
       return Response.json({ access_token: 'mock-token', token_type: 'bearer', scope });
     }
     assert.equal(url, 'https://api.github.com/user');
+    assert.equal(options.redirect, 'manual');
     assert.equal(options.headers.Authorization, 'Bearer mock-token');
     return Response.json({ id });
   });
@@ -137,4 +138,27 @@ test('unknown host and missing config fail closed; logout requires a same-origin
   delete env.GITHUB_CLIENT_SECRET;
   assert.equal((await call('/index.html')).status, 503);
   assert.deepEqual(served, []);
+});
+
+test('OAuth refuses redirects from either provider endpoint without forwarding credentials', async t => {
+  for (const redirectAt of ['token', 'user']) {
+    const { call, served } = fixture();
+    const urls = [];
+    const mock = t.mock.method(globalThis, 'fetch', async (url, options) => {
+      urls.push(url);
+      assert.equal(options.redirect, 'manual');
+      if (url === 'https://github.com/login/oauth/access_token' && redirectAt === 'user') {
+        return Response.json({ access_token: 'mock-token', token_type: 'bearer', scope: '' });
+      }
+      return new Response(null, { status: 307, headers: { Location: 'https://untrusted.example.test/' } });
+    });
+    const { finish, session } = await login(call);
+    assert.equal(finish.status, 403);
+    assert.equal(session, undefined);
+    assert.deepEqual(urls, redirectAt === 'token'
+      ? ['https://github.com/login/oauth/access_token']
+      : ['https://github.com/login/oauth/access_token', 'https://api.github.com/user']);
+    assert.deepEqual(served, []);
+    mock.mock.restore();
+  }
 });
