@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Staging de evidencias; no es catálogo de producción",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "owner": "Dot",
   "records": [
     {
@@ -13000,6 +13000,37 @@
         "Rango imposible 01/12/2026 → 31/10/2026; retener hasta documento coherente.",
         "No extrapolar Legend desde bloque general a la variante Black."
       ]
+    },
+    {
+      "merchant": "Festival del Huaso de Olmué 2027 — preventa BancoEstado",
+      "bank": "BancoEstado",
+      "category": "Entretenimiento / Preventa vencida",
+      "discount": "20%",
+      "days": [
+        1
+      ],
+      "start": "2026-11-16",
+      "end": "2026-11-16",
+      "cards": "CuentaRUT, tarjetas de débito o crédito BancoEstado; personas naturales.",
+      "required_plan": null,
+      "cap_clp": null,
+      "cap_period": "Máximo dos entradas por cliente; stock promocional 2.728 entradas.",
+      "minimum_clp": null,
+      "channels": [
+        "online"
+      ],
+      "code_required": "Mecanismo de tarjeta solo en Ticketmaster según el emisor; no guardar ni comunicar dígitos.",
+      "restrictions": "VENCIDA para compras. Preventa exclusivamente el 16/11/2026 desde las 10:00 o hasta agotar stock. Evento 14–17/01/2027 en El Patagual: es asistencia, no extensión de venta con descuento. No aplica a cargos por servicio o impuestos; no acumulable.",
+      "sources": [
+        {
+          "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/campanas-bancoestado---bancoestado-personas/2026/festival-del-huaso-de-olmue-2027---bancoestado-personas.html",
+          "checked": "2026-12-17",
+          "evidence": "Legal específico distingue la fecha única de compra promocional y las fechas del festival; el encabezado 2027 no acredita compra de enero."
+        }
+      ],
+      "checked": "2026-12-17",
+      "status": "expired",
+      "conflicts": []
     }
   ],
   "record_fields": [
