@@ -1,5 +1,15 @@
 import gate from './worker.mjs';
 
+import {hashes} from './e11-hashes.mjs';
+import {verifyRelease} from './release-check.mjs';
+
+// MI10 holds where eligibility cannot be established by the frozen UI.
+const review = new Set([
+  'chile69-marathon-zapatillas-20dto', // conflicting scopes
+  'multi696-248', // per-product threshold, physical card, limited allocation
+  'itau-ficha-be47c90c36becb79979c', // delivery and purchase both restricted
+  'chile69-dunkin-dto','chile69-bioparque-buinzoo','itau696-tololo-beach'
+]);
 const catalogs = new Set(['/ofertas.json','/itau_expansion.json','/tenpo_59.json','/itau_precision.json']);
 const chile = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'});
 function day(value) {
@@ -10,8 +20,20 @@ function day(value) {
 export function current(rows, now = new Date()) {
   const today = day(chile.format(now));
   return rows.filter(row => {
-    const age = today - day(row.checked);
-    return age >= 0 && age <= 7 && day(row.end) >= today && day(row.start) <= day(row.end);
+    if (!row || review.has(row.id) || row.conflict || ['pending','contradictory'].includes(row.status) ||
+        (row.reward_kind!=null && row.reward_kind!=='direct')) return false;
+    const checked=day(row.checked), start=day(row.start), end=day(row.end);
+    if (!(checked<=today && today<=checked+7 && start<=end)) return false;
+    if (row.commercial_start===null && (!row.dates || start!==checked)) return false;
+    if (['days','dates','excluded_dates'].some(k=>row[k]!==undefined && !Array.isArray(row[k]))) return false;
+    // Retain future occurrences only inside the verified window. The app
+    // still applies the selected date, not the verification day.
+    for (let n=Math.max(today,start); n<=Math.min(end,checked+7); n++) {
+      const d=new Date(n*86400000), iso=d.toISOString().slice(0,10);
+      if ((!row.days || row.days.includes(d.getUTCDay())) &&
+          (!row.dates || row.dates.includes(iso)) && !row.excluded_dates?.includes(iso)) return true;
+    }
+    return false;
   });
 }
 
@@ -23,7 +45,9 @@ export default {
       ...env,
       async serveBeta(req, profile, legacyOwner) {
         const path = new URL(req.url).pathname;
-        if (path === '/sw.js') return new Response(null,{status:404});
+        if (path === '/release-check.json' && req.method==='GET')
+          return verifyRelease(new URL(req.url).origin,assets);
+        if (path !== '/' && !Object.hasOwn(hashes,path)) return new Response(null,{status:404});
         if (path === '/version.json') {
           const version = await assets.fetch(new Request(req.url));
           if (version.status !== 200) return new Response(null,{status:503});
