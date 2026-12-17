@@ -123,7 +123,7 @@ def exercise(browser, device, origin, baseline):
     page.click('#alertsBtn')
     assert page.locator('#alertPrefBox').count()==1
     assert page.locator('#pushForm62').count()==0
-    page.click('#accountBtn60')
+    page.locator('#navMobile [data-page=account]').click()
     assert page.locator('.account-guest60').is_visible()
     page.evaluate("account60.status='ready';accountDraw60()")
     assert page.locator('#accountPassword60').get_attribute('type')=='password'
