@@ -43,8 +43,8 @@ with sync_playwright() as pw:
     page.reload()
     assert page.evaluate("fav.size===0 && load('dark-v2',true)")
     page.evaluate("save('fav',['second'])")
-    # Pure Experience uses the shorter mobile label, while keeping the account route.
-    account = page.locator('#navMobile').get_by_role('button', name='Cuenta', exact=True)
+    # Pure Experience uses the same account label and route across layouts.
+    account = page.locator('#navMobile').get_by_role('button', name='Mi cuenta', exact=True)
     account.click()
     page.get_by_text('Tu beta privada',exact=True).wait_for()
     assert account.get_attribute('data-page') == 'account'
@@ -53,10 +53,10 @@ with sync_playwright() as pw:
     for dark in (True, False):
         page.evaluate('(dark)=>document.body.classList.toggle("dark",dark)',dark)
         assert account.is_visible()
-        assert account.locator('span').inner_text() == 'Cuenta'
+        assert account.locator('span').inner_text() == 'Mi cuenta'
         assert account.locator('svg').is_visible()
-        assert account.evaluate('e=>getComputedStyle(e).backgroundColor') == 'rgb(233, 189, 112)'
-        assert account.locator('span').evaluate('e=>getComputedStyle(e).color') == 'rgb(23, 23, 25)'
+        assert account.evaluate('e=>getComputedStyle(e).backgroundColor') == ('rgb(70, 56, 35)' if dark else 'rgb(243, 231, 213)')
+        assert account.locator('span').evaluate('e=>getComputedStyle(e).color') == ('rgb(233, 189, 112)' if dark else 'rgb(85, 55, 15)')
     page.locator('[data-health68=refresh]').click()
     page.get_by_text('Sesión GitHub confirmada en esta consulta; no implica permisos Firebase',exact=False).wait_for()
     page.get_by_text('Lectura y escritura de ensayo comprobadas',exact=False).wait_for()

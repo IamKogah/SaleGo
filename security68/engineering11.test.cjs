@@ -35,11 +35,11 @@ test('temporary storage check preserves existing keys and cleans up',()=>{
 test('production diagnostics keep original behavior',()=>{
  assert.equal(Object.fromEntries(snapshot({signed:false}))['Smart Push'],'No aplica');
 });
-test('mobile active button has explicit dark-on-gold contrast and account navigation is named',()=>{
+test('mobile active button has explicit theme-specific contrast and account navigation is named',()=>{
  const css=read('site/brand/visual-refresh.css'),html=read('site/index.html');
- assert.match(css,/body\.dark \.mobilebar button\.navbtn\.active\{background:#E9BD70;color:#171719\}/);
+ assert.match(css,/body\.dark nav\.mobilebar#navMobile \.navbtn\[aria-current="page"\]\{background:#463823;color:#E9BD70\}/);
  assert.match(html,/\['account','Mi cuenta','user60'\]/);
- assert.match(html,/primary=\['home','nearby','favorites','savings','account'\]/);
+ assert.match(html,/primary=\['home','cards','favorites','savings','account'\]/);
  assert.match(html,/panel\.outerHTML=healthPanel68\(true,betaSession\)/);
 });
 test('build identifiers agree',()=>{

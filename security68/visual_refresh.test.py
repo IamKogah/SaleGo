@@ -31,7 +31,9 @@ def run():
                 assert page.locator('#search').bounding_box()['y'] < size[1]
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 assert page.locator('.brand-image:visible').first.evaluate('e=>e.complete && e.naturalWidth>0')
-                assert page.locator('#view .hero h2').inner_text()=='Ahorrar se siente bien.'
+                assert page.locator('.pure-brand-line').inner_text()=='Ahorrar se siente bien.'
+                assert page.locator('#homeSpotlight img').evaluate('e=>e.complete && e.naturalWidth>0')
+                assert page.locator('.pure-deal-link strong').count()>=2
                 if size[0]<900:
                     assert page.locator('#navMobile button').count()==5
                     page.locator('#navMoreMenu summary').click()
