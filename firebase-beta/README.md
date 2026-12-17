@@ -12,3 +12,14 @@ Candidate Firestore rules permit only bounded, owner-specific Cloud Sync documen
 5. Keep Service Worker, Push, Admin and Plus inactive until independent controls pass; no paid services or billing.
 
 This is a review-only candidate, not an authentication integration, deployment or production configuration.
+## Engineering 12 · Validación privada posterior al PR #62
+
+**Estado de despliegue pendiente.** CI previo de #61 (50055259360) y #62 (50058270967) aprobado. Cinco rutas anónimas del sandbox devolvieron 401 y private, no-store (raíz, index.html, ofertas.json, version.json y sw.js). Esto no identifica el build instalado.
+
+En una copia limpia ejecutar `node beta-access/stage-e11.mjs`. La configuración de integración usa únicamente los 27 recursos extraídos del árbol de e11.1 de #61. Quedan fuera sw.js y las configuraciones Firebase y Push. El script rechaza árboles diferentes o directorios existentes. No subir el directorio por separado. Antes del despliegue comprobar en Cloudflare cuenta, Worker salego-beta-sandbox, ruta privada, secretos existentes, lista cerrada, plan gratuito y versión de reversión. Mantener previews apagadas. Validar sesión admitida, excluida y revocada, versión, navegación móvil y ausencia de caché privada. Revertir al despliegue anterior y cerrar acceso si falla cualquiera. No se certifica prueba física.
+
+En security68 ejecutar `npm ci --ignore-scripts --no-audit --no-fund` y `node run-beta-isolation.mjs` con Node 24 y Java 21. Pasaron 7/7 pruebas locales. La sesión GitHub se simula con firma de prueba. El adaptador de servidor identity.mjs solo admite demo y está fuera del router. Liga el perfil autenticado a un UID preasignado por la autoridad de prueba. Auth usa memoria. Firestore permite personalización propia y deniega acceso ajeno y lectura y escritura tras revocar, incluso con el token anterior. El token sin firma pertenece exclusivamente al test local.
+
+Para abrir datos reales se requiere autorización de región (Santiago propuesta), denegación inicial, emisor confiable con firma y proyecto aislado, vínculo único persistente, revocación de membresía y de refresco, tratamiento de rotación de clave y cierre de cuenta. No vincular por correo, valor local ni perfil enviado por cliente. La revocación del servidor no borra copias locales. Validar limpieza, conflictos y desconexión antes de sincronizar.
+
+Smart Health conserva los estados de e11.1. GitHub no acredita Firebase. Preferencias locales por perfil, Cloud Sync apagado, Push y SW apagados, Admin sin permisos, Plus sin cobros. No activar servicios por resultados del emulador. Ensayar Push solo tras aislar caché y permisos, Admin con roles de servidor y Plus sin facturación.

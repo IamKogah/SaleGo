@@ -54,3 +54,74 @@ test('validate schema and prevent client deletion or reopening closed data',asyn
  await assertSucceeds(setDoc(own,{schema:1,closed:true,updatedAt:serverTimestamp()}));
  await assertFails(setDoc(own,payload()));
 });
+
+import {exchange} from '../firebase-beta/identity.mjs';
+import {createHmac} from 'node:crypto';
+import {initializeApp,deleteApp} from 'firebase/app';
+import {initializeAuth,inMemoryPersistence,connectAuthEmulator,signInWithCustomToken,signOut} from 'firebase/auth';
+import {getFirestore,connectFirestoreEmulator,getDocFromServer} from 'firebase/firestore';
+import integration from '../beta-access/integration.mjs';
+
+test('GitHub session → isolated Auth → owner sync, revoked while signed in',async()=>{
+ assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:19099');
+ const origin='https://beta.example.test', key=Buffer.alloc(32,7);
+ const mac=value=>createHmac('sha256',key).update(value).digest('base64url');
+ const config={BETA_ORIGIN:origin,BETA_SESSION_KEY:key.toString('base64url'),
+   BETA_ALLOWED_GITHUB_IDS:'123,456',GITHUB_CLIENT_ID:'demo',GITHUB_CLIENT_SECRET:'demo'};
+ function cookie(id,ttl=600){
+   const data=id+'.'+(Math.floor(Date.now()/1000)+ttl);
+   return '__Host-salego-beta-session='+data+'.'+mac(origin+'/'+data);
+ }
+ const headers={Origin:origin,Cookie:cookie('123')};
+ const req=(overrides={},body)=>new Request(origin+'/_beta/identity',{method:'POST',headers:{...headers,...overrides},body});
+ const member={uid:'alice',active:true,expiresAt:Date.now()+600000};
+ let count=0;
+ const authority={projectId,lookup:async profile=>profile===mac('local-profile:'+origin+'/123')?member:null,
+   issue(uid,claims){
+     count++;
+     // Unsigned custom tokens are accepted only by the local Auth emulator.
+     const encode=obj=>Buffer.from(JSON.stringify(obj)).toString('base64url');
+     return encode({alg:'none',typ:'JWT'})+'.'+encode({uid,claims,aud:'https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit'})+'.';
+   }};
+ const login=r=>exchange(r,config,authority);
+ for(const r of [req({Cookie:''}),req({Cookie:cookie('456')}),req({Cookie:cookie('789')}),
+     req({Cookie:cookie('123',-1)}),req({Origin:'https://other.example'}),req({},'uid=bob')]){
+   await assert.rejects(login(r),/Denied/);
+ }
+ await assert.rejects(exchange(req(),config,{...authority,projectId:'salego-beta'}),/Denied/);
+ assert.equal(count,0);
+ const app=initializeApp({apiKey:'demo',projectId},'private-test');
+ try {
+   const auth=initializeAuth(app,{persistence:inMemoryPersistence});
+   connectAuthEmulator(auth,'http://127.0.0.1:19099',{disableWarnings:true});
+   const store=getFirestore(app);
+   connectFirestoreEmulator(store,'127.0.0.1',18081);
+   const {user}=await signInWithCustomToken(auth,await login(req()));
+   assert.equal(user.uid,'alice');
+   const own=doc(store,'salegoSync','alice');
+   await setDoc(own,{...payload(),values:{...values,personal63:'{"theme":"dark"}'}});
+   assert.equal((await getDocFromServer(own)).data().values.personal63,'{"theme":"dark"}');
+   await assertFails(getDocFromServer(doc(store,'salegoSync','bob')));
+   member.active=false;
+   await env.withSecurityRulesDisabled(c=>updateDoc(doc(c.firestore(),'salegoBetaMembers','alice'),{active:false}));
+   await assert.rejects(login(req()),/Denied/);
+   assert.equal(count,1);
+   await assertFails(getDocFromServer(own));
+   await assertFails(setDoc(own,payload()));
+   await signOut(auth);
+   assert.equal(auth.currentUser,null);
+ } finally {await deleteApp(app)}
+});
+
+test('admitted private session cannot install SW or cache profile metadata',async()=>{
+ const origin='https://beta.example.test',key=Buffer.alloc(32,8);
+ const data='123.'+(Math.floor(Date.now()/1000)+300);
+ const Cookie='__Host-salego-beta-session='+data+'.'+createHmac('sha256',key).update(origin+'/'+data).digest('base64url');
+ const config={BETA_ORIGIN:origin,BETA_SESSION_KEY:key.toString('base64url'),BETA_ALLOWED_GITHUB_IDS:'123',
+   GITHUB_CLIENT_ID:'demo',GITHUB_CLIENT_SECRET:'demo',ASSETS:{fetch:async()=>Response.json({build:'demo'})}};
+ for(const [path,status] of [['/sw.js',404],['/version.json',200],['/_beta/identity',404]]){
+   const res=await integration.fetch(new Request(origin+path,{headers:{Cookie}}),config);
+   assert.equal(res.status,status);
+   assert.match(res.headers.get('cache-control'),/no-store/);
+ }
+});
