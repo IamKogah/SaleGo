@@ -1865,7 +1865,7 @@
     {
       "bank": "Itaú",
       "url": "https://itaubeneficios.cl/viernes-gourmet/miscelaneo-restobar-2/",
-      "checked": "2026-12-11",
+      "checked": "2026-12-17",
       "hash": "ed744b27034758cd047d10924844188f67662fa3eb29f77b2033dc97175c700b",
       "name": "Misceláneo Restobar",
       "record": {
@@ -1881,7 +1881,7 @@
         ],
         "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
         "url": "https://itaubeneficios.cl/viernes-gourmet/miscelaneo-restobar-2/",
-        "checked": "2026-12-11",
+        "checked": "2026-12-17",
         "source_hash": "d68df6f0d92313c42069b0816cf67c433d42db3c983d6a19a3f96200bffc6e3f",
         "id": "itau-ficha-eacbc2549ac39700c165",
         "row_hash": "eacbc2549ac39700c165b9b30b329ecbd0641c247fbebb0e06a1063171679970"
@@ -1948,35 +1948,7 @@
       "reason": "Revisión humana obligatoria",
       "status": "review_required",
       "excerpt": "Misceláneo Restobar Inicio Beneficios Misceláneo Restobar Misceláneo Restobar Viernes Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Dirección: Email: Teléfono: Redes: Viernes Gourmet Viernes Gourmet Beneficio 40% de descuento todos los viernes con tu Tarjeta de Crédito Black (mastercard black y visa signature). Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Black (mastercard black y visa signature) Itaú o con tu billetera digital Crédito Black (mastercard black y visa signature) Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Descripción Lo nuevo, lo clásico y lo extraño fusionados. Un concepto único: Gastronomía Miscelánea y coctelería endémica. A los pies del Cerro Manquehue y a orillas del río ícono de la región metropolitana, nace el primer resto bar de Santa María, Vitacura. Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas de Crédito Legend y Black (mastercard black y visa signature) emitidas en Chile. ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
-      "truncated": false,
-      "quality": {
-        "kind": "porcentaje",
-        "percentages": [
-          40
-        ],
-        "fixed_clp": [],
-        "day_evidence": "dias_mencionados_revisar",
-        "flags": [
-          "revisar alcance del tope"
-        ],
-        "approval": "review_required",
-        "caps": [
-          {
-            "clp": 100000,
-            "scope": "monthly",
-            "holder": true,
-            "context": "maximo descuento mensual con tarjetas de credito legend y black (mastercard black y visa signature) $100.000 por cliente titular"
-          }
-        ],
-        "excluded_dates": [],
-        "date_ranges": [
-          [
-            "2026-12-01",
-            "2026-12-31"
-          ]
-        ],
-        "minimum_clp": []
-      }
+      "truncated": false
     },
     {
       "bank": "Itaú",
@@ -2346,7 +2318,7 @@
     {
       "bank": "Itaú",
       "url": "https://itaubeneficios.cl/martes-gourmet/alma-restaurant-4/",
-      "checked": "2026-12-11",
+      "checked": "2026-12-17",
       "hash": "4fbc403fe2806a4016f73eda2fa3861cb346686d545fcdf5857c4c605082f9f3",
       "name": "Alma Restaurant",
       "record": {
@@ -2362,7 +2334,7 @@
         ],
         "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
         "url": "https://itaubeneficios.cl/martes-gourmet/alma-restaurant-4/",
-        "checked": "2026-12-11",
+        "checked": "2026-12-17",
         "source_hash": "2572dcebdef2035956f120eef0376ff555549e3631435cb2433345b93006abfb",
         "id": "itau-ficha-34b2f2d9598de36c6a2e",
         "row_hash": "34b2f2d9598de36c6a2e8c64a4b2e1e22f9845cdbb37e0c9bf17a6800b7f7765"
@@ -2427,40 +2399,12 @@
       "reason": "Revisión humana obligatoria",
       "status": "review_required",
       "excerpt": "Alma Restaurant Inicio Beneficios Alma Restaurant Alma Restaurant Martes Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Dirección: Email: Teléfono: Redes: Martes Gourmet Martes Gourmet Beneficio 40% de descuento todos los martes con tu Tarjeta de Crédito Legend Itaú Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Legend Itaú o con tu billetera digital Crédito Legend Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Descripción Alma restaurant esta ubicado en Talca, especializado en gastronomía de inspiración italiana y cocina internacional, ofrece pizza napolitana, pastas, risottos, carnes y pescados, sándwiches en masa de pizza, hamburguesas y postres, en un ambiente familiar y acogedor. Además, desarrolla promociones gastronómicas, eventos temáticos y alianzas comerciales orientadas a potenciar la experiencia de sus clientes y el turismo gastronómico local alma atiende martes a jueves de 13:00 a 22:00 hr, viernes y sábado de 13:00 a 23:30 hrs y domingos de 13:00 a 22:00 hrs Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas de Crédito Legend y Black (mastercard black y visa signature) emitidas en Chile. ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
-      "truncated": false,
-      "quality": {
-        "kind": "porcentaje",
-        "percentages": [
-          40
-        ],
-        "fixed_clp": [],
-        "day_evidence": "dias_mencionados_revisar",
-        "flags": [
-          "revisar alcance del tope"
-        ],
-        "approval": "review_required",
-        "caps": [
-          {
-            "clp": 100000,
-            "scope": "monthly",
-            "holder": true,
-            "context": "maximo descuento mensual con tarjetas de credito legend y black (mastercard black y visa signature) $100.000 por cliente titular"
-          }
-        ],
-        "excluded_dates": [],
-        "date_ranges": [
-          [
-            "2026-12-01",
-            "2026-12-31"
-          ]
-        ],
-        "minimum_clp": []
-      }
+      "truncated": false
     },
     {
       "bank": "Itaú",
       "url": "https://itaubeneficios.cl/martes-gourmet/bar-la-santoria-2/",
-      "checked": "2026-12-11",
+      "checked": "2026-12-17",
       "hash": "261cce33702537aaf458908cb766534222edfc97ba971e25a161ecddb7496af3",
       "name": "Bar La Santoría",
       "record": {
@@ -2476,7 +2420,7 @@
         ],
         "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
         "url": "https://itaubeneficios.cl/martes-gourmet/bar-la-santoria-2/",
-        "checked": "2026-12-11",
+        "checked": "2026-12-17",
         "source_hash": "5c19838ed3de4591d8ec7ffdd3d57c9ad2e951bf3ba647b780d53501669b12d0",
         "id": "itau-ficha-8efc0de81537f9023d1c",
         "row_hash": "8efc0de81537f9023d1c536a7b047f47229c88e8727bd316ba7762a0d2cb6e5b"
@@ -2541,35 +2485,7 @@
       "reason": "Revisión humana obligatoria",
       "status": "review_required",
       "excerpt": "Bar La Santoría Inicio Beneficios Bar La Santoría Bar La Santoría Martes Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Dirección: Email: Teléfono: Redes: Martes Gourmet Martes Gourmet Beneficio 40% de descuento todos los martes con tu Tarjeta de Crédito Legend Itaú Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Legend Itaú o con tu billetera digital Crédito Legend Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Descripción Bar La Santoria – Ven a disfrutar un momento perfecto para compartir con amigos, familia y/o pareja, donde ¡Beber no es Pecado! Nuestro propósito es brindar una grata experiencia mediante variados sabores gastronómicos y nuestra extraordinaria coctelería, sumado a la decoración única que nos distingue como Bar. Nuestra aventura es de martes a sábado desde las 12:30 hrs (horario de cierre Martes 01:00 hrs, Miércoles 02:00 hrs., Jueves 03:00 hrs., Viernes y Sábados 04:00 hrs) en nuestra sucursal: Manuel Montt 422, Providencia. Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas de Crédito Legend y Black (mastercard black y visa signature) emitidas en Chile. ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
-      "truncated": false,
-      "quality": {
-        "kind": "porcentaje",
-        "percentages": [
-          40
-        ],
-        "fixed_clp": [],
-        "day_evidence": "dias_mencionados_revisar",
-        "flags": [
-          "revisar alcance del tope"
-        ],
-        "approval": "review_required",
-        "caps": [
-          {
-            "clp": 100000,
-            "scope": "monthly",
-            "holder": true,
-            "context": "maximo descuento mensual con tarjetas de credito legend y black (mastercard black y visa signature) $100.000 por cliente titular"
-          }
-        ],
-        "excluded_dates": [],
-        "date_ranges": [
-          [
-            "2026-12-01",
-            "2026-12-31"
-          ]
-        ],
-        "minimum_clp": []
-      }
+      "truncated": false
     },
     {
       "bank": "Itaú",
@@ -13269,7 +13185,7 @@
     {
       "bank": "Tenpo",
       "url": "https://www.tenpo.cl/beneficios/pronto-copec-diciembre-2026",
-      "checked": "2026-12-12",
+      "checked": "2026-12-17",
       "hash": "2c66e3333c5b9df967e2be01b7b31b9f3da815ce3ef69cbd8bf01ec287d74816",
       "name": "Descuento en Pronto Copec",
       "record": null,
@@ -13366,7 +13282,7 @@
     {
       "bank": "Tenpo",
       "url": "https://www.tenpo.cl/beneficios/sbarro-diciembre-2026",
-      "checked": "2026-12-12",
+      "checked": "2026-12-17",
       "hash": "052031373457c2d4cf70cdff577d7259cc4f295c0aebc5e34989728da81d03c8",
       "name": "Descuento en Sbarro",
       "record": null,
@@ -13805,7 +13721,7 @@
     {
       "bank": "Tenpo",
       "url": "https://www.tenpo.cl/beneficios/juan-valdes-diciembre-2026",
-      "checked": "2026-12-12",
+      "checked": "2026-12-17",
       "hash": "6b57007bbc303c044a82b87a1fbaaf8c36792ebedaf60d369532303ef144d0ca",
       "name": "Descuento en Juan Valdés",
       "record": null,
@@ -14614,9 +14530,9 @@
     "https://itaubeneficios.cl/jueves-gourmet/dominga-bistro-iquique-2/": 1,
     "https://itaubeneficios.cl/jueves-gourmet/entre-rieles-2/": 2,
     "https://itaubeneficios.cl/jueves-gourmet/fogon-del-mar-4/": 3,
-    "https://www.tenpo.cl/beneficios/pronto-copec-diciembre-2026": 4,
-    "https://www.tenpo.cl/beneficios/sbarro-diciembre-2026": 5,
-    "https://www.tenpo.cl/beneficios/juan-valdes-diciembre-2026": 6,
+    "https://www.tenpo.cl/beneficios/pronto-copec-diciembre-2026": 28,
+    "https://www.tenpo.cl/beneficios/sbarro-diciembre-2026": 29,
+    "https://www.tenpo.cl/beneficios/juan-valdes-diciembre-2026": 30,
     "https://itaubeneficios.cl/jueves-gourmet/la-cocina-de-javier/": 7,
     "https://itaubeneficios.cl/jueves-gourmet/la-maestranza-2/": 8,
     "https://itaubeneficios.cl/jueves-gourmet/moscowa-restobar-3/": 9,
@@ -14634,7 +14550,10 @@
     "https://itaubeneficios.cl/sabado-gourmet/vinoteca/": 21,
     "https://www.tenpo.cl/beneficios/tienda-colo-colo-diciembre-2026": 22,
     "https://www.tenpo.cl/beneficios/comunidad-feliz-diciembre-2026": 23,
-    "https://www.tenpo.cl/beneficios/jumbo-prime-diciembre-2026": 24
+    "https://www.tenpo.cl/beneficios/jumbo-prime-diciembre-2026": 24,
+    "https://itaubeneficios.cl/viernes-gourmet/miscelaneo-restobar-2/": 25,
+    "https://itaubeneficios.cl/martes-gourmet/alma-restaurant-4/": 26,
+    "https://itaubeneficios.cl/martes-gourmet/bar-la-santoria-2/": 27
   },
   "history": {
     "itau-ficha-deca9b3ef10388805040": [
@@ -14829,6 +14748,15 @@
         "attempted_this_run": true,
         "run": "SaleGo59-auditoria (3).zip",
         "date": "2026-12-11"
+      },
+      {
+        "name": "Misceláneo Restobar",
+        "url": "https://itaubeneficios.cl/viernes-gourmet/miscelaneo-restobar-2/",
+        "id": "itau-ficha-eacbc2549ac39700c165",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-17",
+        "run": "50098879342-1-2026-12-17T16:17:36.419875+00:00"
       }
     ],
     "itau-ficha-34b2f2d9598de36c6a2e": [
@@ -14849,6 +14777,15 @@
         "attempted_this_run": true,
         "run": "SaleGo59-auditoria (3).zip",
         "date": "2026-12-11"
+      },
+      {
+        "name": "Alma Restaurant",
+        "url": "https://itaubeneficios.cl/martes-gourmet/alma-restaurant-4/",
+        "id": "itau-ficha-34b2f2d9598de36c6a2e",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-17",
+        "run": "50098879342-1-2026-12-17T16:17:36.419875+00:00"
       }
     ],
     "itau-ficha-8efc0de81537f9023d1c": [
@@ -14869,6 +14806,15 @@
         "attempted_this_run": true,
         "run": "SaleGo59-auditoria (3).zip",
         "date": "2026-12-11"
+      },
+      {
+        "name": "Bar La Santoría",
+        "url": "https://itaubeneficios.cl/martes-gourmet/bar-la-santoria-2/",
+        "id": "itau-ficha-8efc0de81537f9023d1c",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-17",
+        "run": "50098879342-1-2026-12-17T16:17:36.419875+00:00"
       }
     ],
     "itau-ficha-034d56eb057e6e1cb066": [
@@ -15194,6 +15140,15 @@
         "attempted_this_run": true,
         "date": "2026-12-12",
         "run": "48950349608-1-2026-12-12T08:05:29.019459+00:00"
+      },
+      {
+        "name": "Pronto Copec",
+        "url": "https://www.tenpo.cl/beneficios/pronto-copec-diciembre-2026",
+        "id": "tenpo59-pronto-copec",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-17",
+        "run": "50098879342-1-2026-12-17T16:17:36.419875+00:00"
       }
     ],
     "tenpo59-sbarro": [
@@ -15205,6 +15160,15 @@
         "attempted_this_run": true,
         "date": "2026-12-12",
         "run": "48950349608-1-2026-12-12T08:05:29.019459+00:00"
+      },
+      {
+        "name": "Sbarro",
+        "url": "https://www.tenpo.cl/beneficios/sbarro-diciembre-2026",
+        "id": "tenpo59-sbarro",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-17",
+        "run": "50098879342-1-2026-12-17T16:17:36.419875+00:00"
       }
     ],
     "tenpo59-juan-valdes": [
@@ -15216,6 +15180,15 @@
         "attempted_this_run": true,
         "date": "2026-12-12",
         "run": "48950349608-1-2026-12-12T08:05:29.019459+00:00"
+      },
+      {
+        "name": "Juan Valdés",
+        "url": "https://www.tenpo.cl/beneficios/juan-valdes-diciembre-2026",
+        "id": "tenpo59-juan-valdes",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-17",
+        "run": "50098879342-1-2026-12-17T16:17:36.419875+00:00"
       }
     ],
     "tenpo59-bar-sociedad": [
