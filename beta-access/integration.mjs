@@ -7,6 +7,7 @@ import {verifyRelease} from './release-check.mjs';
 const review = new Set([
   'chile69-marathon-zapatillas-20dto', // conflicting scopes
   'multi696-248', // per-product threshold, physical card, limited allocation
+  'tenpo59-jumbo-prime', // membership, not a direct grocery discount
   'itau-ficha-be47c90c36becb79979c', // delivery and purchase both restricted
   'chile69-dunkin-dto','chile69-bioparque-buinzoo','itau696-tololo-beach'
 ]);

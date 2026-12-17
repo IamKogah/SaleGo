@@ -48,6 +48,7 @@ test('MI10: disputed scopes, conditional redemption and cashback never become di
  }
  assert.equal(at({name:'Jumbo',bank:'Scotiabank',reward_kind:'cashback',start:'2027-01-01',checked:'2027-01-01',end:'2027-01-31'},'2027-01-01'),0);
  assert.equal(lookup('tenpo59-jumbo-prime').bank,'Tenpo');
+ assert.equal(at(lookup('tenpo59-jumbo-prime'),'2026-12-17'),0);
 });
 test('private release proof checks all pinned bytes and rejects revoked sessions and aliases',async()=>{
  const origin='https://beta.example.test',key=Buffer.alloc(32,1);
