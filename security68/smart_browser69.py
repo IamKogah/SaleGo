@@ -41,7 +41,17 @@ def main():
     page.locator('#sm69Query').fill('La Fête')
     page.locator('#sm69Form button[type=submit]').click()
     assert 'La Fête' in page.locator('#sm69Results').inner_text()
-    page.get_by_role('button',name='Mis tarjetas',exact=True).click()
+    # Pure Experience intentionally exposes cards in two different contexts.
+    # Verify both routes independently instead of resolving an ambiguous global button.
+    shortcuts=page.get_by_role('navigation',name='Accesos rápidos de Inicio',exact=True)
+    shortcuts.get_by_role('button',name='Mis tarjetas',exact=True).click()
+    assert page.locator('#view').get_attribute('data-screen')=='cards'
+    assert page.locator('#cards69Form').is_visible()
+    page.locator('#navMobile').get_by_role('button',name='Inicio',exact=True).click()
+    assert page.locator('#view').get_attribute('data-screen')=='home'
+    page.locator('#homeTools').get_by_role('button',name='Mis tarjetas',exact=True).click()
+    assert page.locator('#view').get_attribute('data-screen')=='cards'
+    assert page.locator('#cards69Form').is_visible()
     page.locator('#cards69Network').select_option('Visa')
     page.locator('#cards69Tier').select_option('Infinite')
     page.locator('#cards69Plan').select_option('Travel Black')
