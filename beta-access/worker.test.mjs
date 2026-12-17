@@ -213,3 +213,20 @@ test('local '+rc+' snapshot checks every asset before and after withdrawal', { s
   assert.equal(excluded.finish.status, 403);
   assert.equal(excluded.session, undefined);
 });
+
+test('integration keeps private JSON behind the gate and disables offline worker', async t => {
+  const {default:integration}=await import('./integration.mjs');
+  const {call,env}=fixture();
+  provider(t,123);
+  const {session}=await login(call);
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago'}).format(new Date());
+  const active={checked:today,start:today,end:today};
+  env.ASSETS.fetch=async()=>Response.json([active,{...active,checked:'2000-01-01'}]);
+  const get=path=>integration.fetch(new Request(origin+path,{headers:{Cookie:session}}),env);
+  const r=await get('/ofertas.json?test=1');
+  assert.equal(r.headers.get('Cache-Control'),'private, no-store');
+  assert.deepEqual(await r.json(),[active]);
+  assert.equal((await get('/sw.js')).status,404);
+  env.BETA_ALLOWED_GITHUB_IDS='456';
+  assert.equal((await get('/ofertas.json')).status,401);
+});
