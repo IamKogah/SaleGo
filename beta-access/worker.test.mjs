@@ -66,6 +66,7 @@ test('anonymous users get a sign-in page and cannot fetch HTML or JSON directly'
   const { call, served } = fixture();
   const home = await call('/');
   assert.equal(home.status, 401);
+  assert.equal(home.headers.get('Referrer-Policy'), 'no-referrer');
   assert.match(await home.text(), /Continuar con GitHub/);
   for (const path of ['/index.html', '/catalogo-prueba.json', '/ofertas.json']) {
     assert.equal((await call(path)).status, 401);
@@ -79,9 +80,11 @@ test('an allowed account opens the assets with a signed private session', async 
   provider(t, 123);
   const { finish, session } = await login(call);
   assert.equal(finish.status, 303);
+  assert.equal(finish.headers.get('Referrer-Policy'), 'no-referrer');
   assert.ok(session);
   const asset = await call('/catalogo-prueba.json', { headers: { Cookie: session } });
   assert.equal(asset.status, 200);
+  assert.equal(asset.headers.get('Referrer-Policy'), 'same-origin');
   assert.equal(asset.headers.get('Cache-Control'), 'private, no-store');
   assert.match(asset.headers.get('Content-Security-Policy'), /worker-src 'none'/);
   assert.equal(await asset.text(), 'protected test payload');
@@ -132,6 +135,9 @@ test('unknown host and missing config fail closed; logout requires a same-origin
   assert.equal((await call('https://preview.example.test/index.html')).status, 403);
   assert.equal((await call('/_beta/logout')).status, 403);
   assert.equal((await call('/_beta/logout', { method: 'POST' })).status, 403);
+  for (const Origin of ['null', 'https://other.example.test']) {
+    assert.equal((await call('/_beta/logout', { method: 'POST', headers: { Origin } })).status, 403);
+  }
   const response = await call('/_beta/logout', { method: 'POST', headers: { Origin: origin } });
   assert.equal(response.status, 303);
   assert.ok(response.headers.getSetCookie().every(value => value.includes('Max-Age=0')));
