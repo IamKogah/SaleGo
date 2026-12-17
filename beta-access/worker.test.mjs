@@ -169,7 +169,7 @@ test('OAuth refuses redirects from either provider endpoint without forwarding c
   }
 });
 
-for (const [rc,count] of [['92dcb4b0208fa8fe316fc1a0a0fdc0ad6498888a',17],['HEAD',22]])
+for (const [rc,count] of [['92dcb4b0208fa8fe316fc1a0a0fdc0ad6498888a',17],['HEAD',30]])
 test('local '+rc+' snapshot checks every asset before and after withdrawal', { skip: process.env.SALEGO_RC16 !== '1' }, async t => {
   const { execFileSync } = await import('node:child_process');
   const git = (...args) => execFileSync('git', args, { cwd: new URL('../', import.meta.url) });
@@ -247,4 +247,17 @@ test('only a signed and admitted session gets the correct storage profile',async
   assert.match(await (await get('/')).text(),/data-legacy="false"/);
   env.BETA_ALLOWED_GITHUB_IDS='456';
   assert.equal((await get('/version.json')).status,401);
+});
+
+test('authenticated map permits OSM images but no remote map code or frames',async t=>{
+  const {default:integration}=await import('./integration.mjs');
+  const {env,call}=fixture();
+  provider(t,123);
+  const {session}=await login(call);
+  env.ASSETS.fetch=async()=>new Response('<head></head>',{headers:{'Content-Type':'text/html'}});
+  const response=await integration.fetch(new Request(origin,{headers:{Cookie:session}}),env);
+  const csp=response.headers.get('Content-Security-Policy');
+  assert.match(csp,/img-src 'self' data: https:\/\/tile\.openstreetmap\.org;/);
+  assert.doesNotMatch(csp,/unpkg|script-src [^;]*openstreetmap/);
+  assert.match(response.headers.get('Permissions-Policy'),/geolocation=\(self\)/);
 });

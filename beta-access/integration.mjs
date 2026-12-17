@@ -47,6 +47,8 @@ export default {
       }
     });
     if (response.ok && response.headers.get('Content-Type')?.includes('text/html')) {
+      const policy = response.headers.get('Content-Security-Policy');
+      response.headers.set('Content-Security-Policy',policy.replace("img-src 'self' data:", "img-src 'self' data: https://tile.openstreetmap.org"));
       response.headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=(self), payment=()');
     }
     return response;

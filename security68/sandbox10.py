@@ -1,4 +1,5 @@
 """WebKit form check. All requests intercepted, no Cloudflare session needed."""
+import json
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 from launch693 import SITE
@@ -24,7 +25,7 @@ def local(route):
         route.fulfill(body=file.read_text().replace('<head>','<head>'+meta),content_type='text/html')
         return
     if file.name=='version.json':
-        route.fulfill(json={'build':'6.9.6-e10.4','profile':profile})
+        route.fulfill(json={'build':json.loads((SITE/'version.json').read_text())['build'],'profile':profile})
         return
     route.fulfill(path=file, headers={'Referrer-Policy':'same-origin',
         'Content-Security-Policy':"worker-src 'none'; form-action 'self'; connect-src 'self'"})
