@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The custom claim is minted only after verified beta access.
+    // Membership is managed by a trusted server, never by the web client.
+    function member(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.salego_beta == true
+        && exists(/databases/$(database)/documents/salegoBetaMembers/$(uid))
+        && get(/databases/$(database)/documents/salegoBetaMembers/$(uid)).data.active == true
+        && get(/databases/$(database)/documents/salegoBetaMembers/$(uid)).data.expiresAt > request.time;
+    }
+    function sized(v, max) { return v is string && v.size() <= max; }
+    function allowedValues(v) {
+      return v is map && v.keys().hasAll(['fav','mine','cards61','ledger-v2','only','dark-v2','alerts-prefs-v1','alerts-read-v1'])
+        && v.keys().hasOnly(['fav','mine','cards61','ledger-v2','only','dark-v2','alerts-prefs-v1','alerts-read-v1','personal63'])
+        && (!('personal63' in v) || sized(v.personal63,8000))
+        && sized(v.fav,110000) && sized(v.mine,5000) && sized(v.cards61,10000)
+        && sized(v['ledger-v2'],250000) && sized(v.only,8) && sized(v['dark-v2'],8)
+        && sized(v['alerts-prefs-v1'],3000) && sized(v['alerts-read-v1'],110000);
+    }
+    function validDoc(d) {
+      return d.schema == 1 && d.updatedAt == request.time && (
+        (d.closed == true && d.keys().hasOnly(['schema','closed','updatedAt']) && d.keys().hasAll(['schema','closed','updatedAt'])) ||
+        (d.closed == false && d.keys().hasOnly(['schema','closed','updatedAt','values']) && d.keys().hasAll(['schema','closed','updatedAt','values']) && allowedValues(d.values))
+      );
+    }
+    match /salegoSync/{uid} {
+      allow get: if member(uid);
+      allow list: if false;
+      allow create: if member(uid) && validDoc(request.resource.data);
+      allow update: if member(uid) && resource.data.closed == false && validDoc(request.resource.data) && (request.resource.data.closed == true || !('personal63' in resource.data.values) || 'personal63' in request.resource.data.values);
+      allow delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
