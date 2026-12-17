@@ -80,8 +80,10 @@ async function startLogin(cfg, env) {
 }
 
 async function githubUser(code, verifier, cfg, env) {
+  // Manual redirects work before Workers' fetch_redirect_error compatibility cutoff.
+  // Both responses must be successful; never forward credentials to a redirect target.
   const token = await fetch('https://github.com/login/oauth/access_token', {
-    method: 'POST', redirect: 'error', headers: { Accept: 'application/json' },
+    method: 'POST', redirect: 'manual', headers: { Accept: 'application/json' },
     body: new URLSearchParams({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET,
       code, redirect_uri: cfg.redirectUri, code_verifier: verifier }),
   });
@@ -89,7 +91,7 @@ async function githubUser(code, verifier, cfg, env) {
   const result = await token.json();
   if (!result.access_token || result.scope !== '' || result.token_type?.toLowerCase() !== 'bearer') return '';
   const user = await fetch('https://api.github.com/user', {
-    redirect: 'error', headers: { Accept: 'application/vnd.github+json',
+    redirect: 'manual', headers: { Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${result.access_token}`, 'User-Agent': 'SaleGo-Private-Beta' },
   });
   if (!user.ok) return '';
