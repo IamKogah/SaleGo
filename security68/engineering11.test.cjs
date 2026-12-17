@@ -39,7 +39,7 @@ test('mobile active button has explicit dark-on-gold contrast and account naviga
  const css=read('site/brand/visual-refresh.css'),html=read('site/index.html');
  assert.match(css,/body\.dark \.mobilebar button\.navbtn\.active\{background:#E9BD70;color:#171719\}/);
  assert.match(html,/\['account','Mi cuenta','user60'\]/);
- assert.match(html,/primary=\['home','cards','favorites','savings','account'\]/);
+ assert.match(html,/primary=\['home','nearby','favorites','savings','account'\]/);
  assert.match(html,/panel\.outerHTML=healthPanel68\(true,betaSession\)/);
 });
 test('build identifiers agree',()=>{

@@ -1,11 +1,13 @@
 // Offline only. Pin the reviewed site tree even on shallow checkouts.
+import {createHash} from 'node:crypto';
+import {build,hashes} from './e11-hashes.mjs';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {dirname,join} from 'node:path';
 const cwd=dirname(fileURLToPath(import.meta.url));
 const git=(...args)=>execFileSync('git',args,{cwd,maxBuffer:32*1024*1024});
-const tree='7777346cc924681d2b9d740639d007345308c956';
+const tree='04613b7e18523ca98f4d1d747864cd82b031bab3';
 if(git('rev-parse','HEAD:site').toString().trim()!==tree) throw Error('Unreviewed site');
 const out=join(cwd,'.private-e11');
 const excluded=new Set(['firebase-config.json','push-config.json','sw.js']);
@@ -16,11 +18,16 @@ for(const row of rows){
  if(!name || name.includes('..')) throw Error('Unexpected asset');
  if(!excluded.delete(name)) assets.push([name,sha]);
 }
-if(excluded.size || assets.length!==27) throw Error('Unexpected manifest');
+if(excluded.size || assets.length!==27 || Object.keys(hashes).length!==assets.length) throw Error('Unexpected manifest');
+const checked=assets.map(([name,sha])=>{
+ const bytes=git('cat-file','blob',sha);
+ if(createHash('sha256').update(bytes).digest('hex')!==hashes['/'+name]) throw Error('Manifest mismatch: '+name);
+ return [name,bytes];
+});
 mkdirSync(out); // Never overlay a stale or untrusted directory.
-for(const [name,sha] of assets){
+for(const [name,bytes] of checked){
  const path=join(out,name);
  mkdirSync(dirname(path),{recursive:true});
- writeFileSync(path,git('cat-file','blob',sha),{flag:'wx'});
+ writeFileSync(path,bytes,{flag:'wx'});
 }
-console.log('Private e11.1 prepared offline:',assets.length);
+console.log('Private release verified:',build,checked.length);
