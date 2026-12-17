@@ -26,3 +26,9 @@ El comando se limita al hostname del sandbox y realiza diez solicitudes sin sesi
 Resultado verde no implica una beta aprobada: aún se deben verificar con cuentas reales el acceso autorizado, la cuenta excluida, la revocación de sesión existente y los dispositivos móviles. Conservar RC16 e invitaciones fuera del sandbox hasta superar esos controles.
 
 El Worker evita almacenar el token del proveedor y responde con `Cache-Control: private, no-store`. El ensayo bloquea service workers. Si se necesita funcionamiento offline para la beta, evaluar aparte qué recursos descargados quedarían disponibles después de revocar el acceso. Probar confidencialidad, compatibilidad móvil y límites en el despliegue real antes de preparar una candidata nueva. El ensayo no carga ni publica RC16, ni usa Firebase o cuentas de SaleGo.
+
+## Alternativa de despliegue para el editor web del Worker aislado
+
+Si Wrangler no está autenticado, generar el módulo neutro con `node beta-access/build-dashboard.mjs` y comprobar `node --test beta-access/*.test.mjs`. El archivo versionado `dashboard-worker.mjs` conserva el mismo control de acceso del Worker y sustituye exclusivamente el adaptador de los dos archivos de ensayo por respuestas embebidas. No contiene RC16 ni usa Firebase. Verificar que el archivo coincide con la salida reproducida antes de copiarlo al editor de `salego-beta-sandbox`.
+
+No copiarlo a producción ni a otro Worker. Las variables y los secretos se conservan en el panel, no en el código. Mantener el hostname y previews desactivados mientras se comprueba el despliegue. Antes del OAuth real, revisar el tratamiento de registros de solicitudes y evitar registrar códigos de autorización. La prueba con esta variante **no** valida el binding ASSETS, el enrutamiento de archivos estáticos de Cloudflare ni el paquete RC16. Esas pruebas siguen pendientes en la arquitectura de despliegue definitiva.
