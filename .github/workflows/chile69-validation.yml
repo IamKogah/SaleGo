@@ -106,6 +106,8 @@ jobs:
         run: python security68/visual_refresh.test.py
       - name: Verificar versión, pantallas y preferencias
         run: python security68/beta10.py
+      - name: Salida nativa del sandbox en WebKit
+        run: python security68/sandbox10.py
       - name: Capturas de revisión (datos históricos de prueba)
         if: always()
         uses: actions/upload-artifact@v4

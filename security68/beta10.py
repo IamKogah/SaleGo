@@ -28,6 +28,11 @@ def run():
                 page.evaluate('screen=>go(screen)', screen)
                 assert page.locator('#view').get_attribute('data-screen') == screen, screen
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), screen
+            assert page.locator('form[action="/_beta/logout"]').count() == 0
+            plan = page.evaluate('account65()')
+            assert '$1.990' in plan and '$19.104' in plan and 'no hay contratación ni cobros' in plan
+            assert page.evaluate("stats65([{plan:'plus',until:{toMillis:()=>100}}],1).scenario") == 1990
+            assert page.evaluate("!pilotPolicy.ads && !pilotPolicy.billing && !pilotPolicy.partners")
             page.click('#checkBuild')
             page.get_by_text('Versión actualizada', exact=True).wait_for()
             page.evaluate("save('fav',['chile69-la-fete']);save('dark-v2',false)")
