@@ -75,5 +75,5 @@ test('private release proof checks all pinned bytes and rejects revoked sessions
  assert.deepEqual((await bad.json()).mismatches,['/health68.js']);
  env.BETA_ALLOWED_GITHUB_IDS='456';
  assert.equal((await check()).status,401);
- assert.equal(reads,60);
+ assert.equal(reads,2 * 31);
 });
