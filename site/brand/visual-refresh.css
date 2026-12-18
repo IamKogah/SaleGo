@@ -384,12 +384,13 @@ body.dark .offerbody,body.dark .offer .merchant{color:#FAF6EE}
 body:not(.dark){
  --bg:#fff6e7;--surface:#fffefa;--line:#eddcc3;--soft:#fff0d6;
  --ink:#20170f;--muted:#6b5844;--shadow:0 5px 22px #6936000b;
- background:radial-gradient(ellipse 76% 180px at 0 0,#fff 15%,#fffdf8 47%,transparent 100%),
+ background:linear-gradient(var(--bg),transparent 76px),
+ radial-gradient(ellipse 76% 180px at 0 0,#fff 15%,#fffdf8 47%,transparent 100%),
  radial-gradient(ellipse at 95% -110px,#ffdf80 0 33%,#fff0b0 33.2%,transparent 33.6%),
  linear-gradient(165deg,#ffba40,#ffdf8d 42%,#fff6e7 76%) top/100% 420px no-repeat,var(--bg);
  background-size:100% 420px;background-repeat:no-repeat;
 }
-body.dark{--soft:#393023;--surface:#26231f;--line:#494035;--bg:#181613;background:linear-gradient(#513512,transparent 340px),var(--bg)}
+body.dark{--soft:#393023;--surface:#26231f;--line:#494035;--bg:#181613;background:linear-gradient(var(--bg),#513512 88px,transparent 340px),var(--bg)}
 body .topbar{background:transparent;border:none;box-shadow:none;position:relative;top:auto}
 body .topbar .iconbtn,.topbar .nav-more-refresh summary{background:var(--surface);border:0;border-radius:50%}
 body #view :is(.panel,.offer,.account-panel60,.filterpanel:not(.pure-discovery),.saving66){
@@ -426,4 +427,12 @@ body #view :is(.btn.primary,.deal,.pure-deal-link strong),body .sidebar #navDesk
  #view>:is(.panel,.pure-spotlight,.pure-banks,#featured,.filterpanel){animation:sgEnter .23s ease-out}
  :is(.btn,.navbtn,.pure-bank,.pure-deal-link){transition:transform .16s ease}
  :is(.btn,.navbtn,.pure-bank,.pure-deal-link):active{transform:scale(.97)}
+}
+
+
+/* Match the iOS canvas at the top edge, including during elastic scrolling. */
+@media (pointer:coarse){
+ html,body{overscroll-behavior-y:none}
+ html{background:#fff6e7}
+ html:has(body.dark){background:#181613}
 }
