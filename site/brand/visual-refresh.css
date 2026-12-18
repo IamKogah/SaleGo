@@ -378,5 +378,4 @@ body.dark .offerbody,body.dark .offer .merchant{color:#FAF6EE}
 #featured .pure-deal-copy b{font-size:14px}
 #featured .pure-deal-copy small{display:flex;align-items:center;gap:5px}
 #featured .pure-deal-copy .bankmark{width:18px;height:18px;min-width:18px;padding:1px;font-size:8px}
-.pure-deal-thumb img.merchant-logo,.artfallback img.merchant-logo{background:white;object-fit:contain;box-sizing:border-box;padding:3px}
-.artfallback img.merchant-logo{width:min(72%,78px);height:auto;aspect-ratio:1;border-radius:20%;padding:6px;box-shadow:0 3px 12px #39250014}
+#featured .pure-deal-thumb .svg{width:22px;height:22px}
