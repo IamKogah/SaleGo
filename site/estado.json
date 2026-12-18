@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "sources": {
     "BancoEstado": {
       "discovered": 0,
@@ -75,17 +75,17 @@
       }
     },
     "Banco Falabella": {
-      "discovered": 2,
-      "checked_ok": 2,
+      "discovered": 18,
+      "checked_ok": 6,
       "errors": [],
-      "planned_details": 2,
+      "planned_details": 6,
       "new_budget": 6,
       "detail_candidates": 0,
-      "detail_incomplete": 2,
+      "detail_incomplete": 6,
       "detail_approved": 0,
       "monitor": {
         "status": "sin_fichas",
-        "http_ok": 3,
+        "http_ok": 7,
         "browser_attempts": 0,
         "browser_ok": 0,
         "browser_errors": [],
@@ -98,8 +98,8 @@
       "errors": [],
       "planned_details": 18,
       "new_budget": 18,
-      "detail_candidates": 13,
-      "detail_incomplete": 5,
+      "detail_candidates": 12,
+      "detail_incomplete": 6,
       "detail_approved": 0,
       "monitor": {
         "status": "operativo",
@@ -116,11 +116,11 @@
       "errors": [],
       "planned_details": 12,
       "new_budget": 12,
-      "detail_candidates": 0,
-      "detail_incomplete": 12,
+      "detail_candidates": 1,
+      "detail_incomplete": 11,
       "detail_approved": 0,
       "monitor": {
-        "status": "sin_fichas",
+        "status": "operativo",
         "http_ok": 13,
         "browser_attempts": 0,
         "browser_ok": 0,
@@ -167,7 +167,7 @@
       }
     }
   },
-  "pending": 151,
+  "pending": 155,
   "published": 188,
   "collector_version": "4.4",
   "retained_pending": 43
