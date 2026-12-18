@@ -24,7 +24,7 @@ const rows=['ofertas','itau_expansion','tenpo_59'].flatMap(f=>JSON.parse(read('/
 const lookup=id=>rows.find(o=>o.id===id);
 const at=(o,date)=>current([o],new Date(date+'T15:00:00Z')).length;
 test('MI10: dates do not extend to the end date, next month or another variant',()=>{
- assert.equal(new Set(rows.map(o=>o.id)).size,460);
+ assert.equal(new Set(rows.map(o=>o.id)).size,608);
  const papa=lookup('multi696-221'),marley=lookup('chile69-marley-coffee');
  assert.equal(at(papa,'2026-12-20'),1);
  for(const [row,d] of [[papa,27],[marley,22],[marley,29]]){
@@ -68,7 +68,7 @@ test('private release proof checks all pinned bytes and rejects revoked sessions
  assert.equal(reads,0);
  const res=await check();
  assert.match(res.headers.get('cache-control'),/no-store/);
- assert.deepEqual(await res.json(),{ok:true,build:'6.9.6-pure.4',checked:30,mismatches:[]});
+ assert.deepEqual(await res.json(),{ok:true,build:'6.9.6-pure.4-regional.1',checked:30,mismatches:[]});
  corrupt=true;
  const bad=await check();
  assert.equal(bad.status,503);

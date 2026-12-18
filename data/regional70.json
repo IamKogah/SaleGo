@@ -1,0 +1,746 @@
+{
+  "checked": "2026-12-18",
+  "report": "https://app.notion.com/p/43ae925c71d2817aadd3cdaa5809c976",
+  "records": {
+    "reg70-985c9f9cbcc908": {
+      "offer": "2c0de285cc3f24b56857eb2461adbe16fe41da593d3639051f4ece2ed12b7a20",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/a-las-rocas-bices"
+    },
+    "reg70-7abb23dc5af4fd": {
+      "offer": "51168914a8764525ac06b551aa719b8a64833e85c791cab72823eecd5b47eadf",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/alma-salud"
+    },
+    "reg70-b6941956e4a765": {
+      "offer": "57b383714362311d5200b6a1e1dffce736f4c9d497baddb4bac0cc1e4f0cef64",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/aqua-force"
+    },
+    "reg70-2534fc3f21a987": {
+      "offer": "694752ed15a25bf60ba2b2b728d12c2a8337b15edb12b1248038816fedbf13cc",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/bang-olufsen"
+    },
+    "reg70-b7a19369f4a6bb": {
+      "offer": "44a7ee8160f100b1aa31a5c66439daa68a11aeb237a7942ca01bdc0f41e936f7",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/bice-store-3"
+    },
+    "reg70-837a65f97e9674": {
+      "offer": "64a242ec292103f9321f9782d9db366c9ce787a43edade59b8514d219f4c4cbb",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/byp-iluminacion"
+    },
+    "reg70-b06b3e060429f4": {
+      "offer": "cb7d0fd9aeea628a142799bafc490a4a1715e332faf7845dc7267d32d8774d7e",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/la-cascade-bistro-and-cafe"
+    },
+    "reg70-ca4b2d89a333d2": {
+      "offer": "96af9df89298005e07ad1972ce1096d343a24f4228abe81f8ac594573d2f1070",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/ceze"
+    },
+    "reg70-b206c2bcf11688": {
+      "offer": "8d46f2d98731779af09f3deda5416bb289f3c43144be8b58e35623968e6617e4",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/chiuso-ristorante-permanente"
+    },
+    "reg70-e9d0c08a443e86": {
+      "offer": "49a49e051935fd21ba27ddbdb23b4615f8b3dc4b6c24dfef85078f1271c39b21",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/debaines-hotel-santiago"
+    },
+    "reg70-ad10233d2a2ab4": {
+      "offer": "141bb7526df21fa3abbb4b5170dcea98dbbf501853c4ffe84ce03e5aa825a9bb",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/delsey-paris"
+    },
+    "reg70-87ce7fd24fa028": {
+      "offer": "5304c79e4594b5e3887a4fdb54c58cb541052f3968a6242d1f5e224b036c0b4d",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/ergobaby"
+    },
+    "reg70-c54b9f6f2bf928": {
+      "offer": "a2bac35644fd7dd16524c5634622102fa21400f99da70c75b5170c21857b3a11",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/escuela-punto-surf"
+    },
+    "reg70-581592c1aebd17": {
+      "offer": "de397597c9cfe2a80069eb1b0457fc102791c2b7654f9c6f495db2288392c256",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/fast-not-junk"
+    },
+    "reg70-b6934e5ff35908": {
+      "offer": "4259a22a0e56a92503b54e3730efdd59ae2f797ac416898e75c73458b4fff1fd",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/foodtech"
+    },
+    "reg70-0c8e29400a414b": {
+      "offer": "2f82b0bd6bc5b720e96cfce5630189bc1fbe81f9d03cc8e34b20eeb6b52b21f3",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/freemet"
+    },
+    "reg70-09177fdeafc982": {
+      "offer": "211e45bc2291de0d99721dd9fa7cac51f4fffe7276fc37ce71238ee1d3abdb3f",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/grds"
+    },
+    "reg70-4ee55325376c21": {
+      "offer": "046b6b5caa36c93e773c3d3356be785fea5e3ac131ff9d7af5a5960fed9b520b",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/green-glass"
+    },
+    "reg70-8474770904133c": {
+      "offer": "bd03a685c22baa4854cd01a33a73951c6a184625d8a7b61792889e8ca591c935",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/haras-de-pirque-experiencia"
+    },
+    "reg70-4b596645c22ea4": {
+      "offer": "d236a977d7db3d1fa447cac4fb26be09c2ee8f174ac1223381e6a8d3f84332e6",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/huilo-huilo"
+    },
+    "reg70-86cd2b785f8468": {
+      "offer": "79b11990dff1a12b32e64c531832e7c759460e2cc108bf750f389909abd1325e",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/joyfitters"
+    },
+    "reg70-2ef7c5cb57edc0": {
+      "offer": "aa010ca7536f55e6e9ce183e01211fa2bf082cdc22ebf7f4c5e6f3ee2b2347c5",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/jugos-afe2"
+    },
+    "reg70-9034615c552faf": {
+      "offer": "836975c47427273bc3f0ebbf91159096c6842eae2f373a7a7436beac7cfdabee",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/kitchen-it"
+    },
+    "reg70-46b6727d954ec9": {
+      "offer": "8c69d0247b72ce55c94ab179e19b18bd79b0c5cfdef315376713c1d9850da025",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/la-santoria"
+    },
+    "reg70-befa4214fb9237": {
+      "offer": "417df5bbd5aa26abe3569f008c372ca8fd2ada9aa3251398067419f21a94df26",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/lipka"
+    },
+    "reg70-9ba5ed4f413f73": {
+      "offer": "c1f13ca1d25aaf102937ed1bd623bdf5121bee5b701d83ef68ec2196c08d902d",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/liz"
+    },
+    "reg70-fafcd78ce2993e": {
+      "offer": "e9e07e2977aa48582b917934df366c74f1bba48f98753c1c8581bad03038f7c7",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/maria-clarita"
+    },
+    "reg70-dc027b4c7ff9c9": {
+      "offer": "4993a11c54efc734fc894cbf7d7620cefcbce8e9800dc0be8ffc7459a42f8ed9",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/tienda-mini"
+    },
+    "reg70-92ee10406cbe50": {
+      "offer": "b2e9ad4fe18149c957feca97644aad547afe4c81ea1f8d003314e6fb1bbad1d1",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/agenda-tu-mantencion-en-mini"
+    },
+    "reg70-33a1193622fd75": {
+      "offer": "ce4676f7a0b01b3d3890fa058109b77153c3a681a419fa68bb174e8d233367b2",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/noi-hotels"
+    },
+    "reg70-cf921595d5f3fd": {
+      "offer": "3dca852ca4ffaef3080b570afa49e0e1ab1fcc6b4e915264446cfa7a36542335",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/panorama-lumon"
+    },
+    "reg70-43cbdd6527a351": {
+      "offer": "79442574ae905c3e1a336771cd3259ff662e03b91f3915bf479bea38265d1e88",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/parfumerie-daquitaine"
+    },
+    "reg70-6e7f0a78542b8c": {
+      "offer": "7566bd217391b327a7c8ef8a278d6a5f67f964ddac92a5e84163fd513b5985c8",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/plant-me"
+    },
+    "reg70-4254dd4039386e": {
+      "offer": "4ce62e8c459383bd6301e2b80f081d93a938e212fa6b6ce79b637406e4911d43",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/primeros-pueblos"
+    },
+    "reg70-6124e45a253221": {
+      "offer": "ae7bacaabc43ae742a28efd2fcaa2c0132110c3b0d1d313e550f2664dc0c868a",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/puppies-and-kittens"
+    },
+    "reg70-9d06a43111f863": {
+      "offer": "e8b2102ad556683041c9455ba6d83035d53329b6c1e1349d741fcc0002b34fc1",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/puppies-and-kittens"
+    },
+    "reg70-12401f1d8f5941": {
+      "offer": "85701738f17a04b96d34e31694f9eaa95c31c1cb1b3cdb1dc73a36cafbb7e75d",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/siegen"
+    },
+    "reg70-446c027697943a": {
+      "offer": "3b2d6ea3add1e71f5e0ede8494a6b5dd5e135c8a25c8112efd4453c0b7a9c59f",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/sonne-life"
+    },
+    "reg70-0ba81d07385bd8": {
+      "offer": "67b1340981c953357851cc4f6dc1a40d84138506c7474ee3a12090231a10598a",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/stanley-chile"
+    },
+    "reg70-62fc4ec6360d6f": {
+      "offer": "a4e6d7ae156e7886ff57c2971fab8f97fa6a8edede14b694a0a76d15d5f566eb",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/terra-force"
+    },
+    "reg70-2a3a5d6a670bbf": {
+      "offer": "e20b605e2efa1a148095ff58259e4201ce9f046c468ea563b1f3bae5d5defc11",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/tessa"
+    },
+    "reg70-872a3812ed9b2f": {
+      "offer": "f25140c7fe5ea33e66cc7becbf419d981b93927a30f42e1d6cb2d16c9bb11336",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/thermomix"
+    },
+    "reg70-9d861c15d8b2cf": {
+      "offer": "515f4e0f59cf64002d04da01c16dbe7ef319f99997a6feb5b773ea053f9d6cf8",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/torre-1"
+    },
+    "reg70-fe3588e0f8ba5d": {
+      "offer": "c3cdada00c878710b7a45ed619f408ccc0f858cdd6de17702b8a1b6c51ba028e",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/total-campers-chile"
+    },
+    "reg70-af4b10709d06a5": {
+      "offer": "81fef995c3f120224edcad307b0e93db66351ecea083b0551f16b14e5c59f2c0",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/total-home-1"
+    },
+    "reg70-fd8a04eb356c61": {
+      "offer": "5ede1fa460cd258ade292660730d9b57565e8e01ee92da86850c9ad49d70ab36",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/noi-hotels"
+    },
+    "reg70-813bf23e61c403": {
+      "offer": "5736924864e11f4bedbb74d9065ac46089f0e9f5dc0098056f6c7ce1777e07ca",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/trauko"
+    },
+    "reg70-2eabfef9e2050f": {
+      "offer": "def84c7af96487d136544d69e1e7fed958839b37b06b5e4bb01ccdd0b999e1a8",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/vanite-joyas-y-accesorios"
+    },
+    "reg70-16bc6d83672dfe": {
+      "offer": "4cdb8251236bbc4a97655a51d2fa0252f6d1d9fee9707c6708e22a849fac28b9",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/ventisquero-bice"
+    },
+    "reg70-312dc410cbce7a": {
+      "offer": "aabc73a3bcc1e78c1d5e4af461d276bfb86027deab314ffb9149be3b72d5e7fb",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/vinopolis"
+    },
+    "reg70-9b1d8109799a94": {
+      "offer": "035c8cb351368b3d141134bc658fc693808154ef94b6e8555201cea167f31e7b",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/whittard-of-chelsea-chile"
+    },
+    "reg70-bdba2ba26691e2": {
+      "offer": "bbedf6139857e75ed2c54ba03e84bae4d568859368fe3ee95358a7aafbc87f4c",
+      "bank": "Banco BICE",
+      "url": "https://banco.bice.cl/personas/beneficios/zia-cafe-bistro"
+    },
+    "reg70-809dba014b962e": {
+      "offer": "da9741634e6219135d0a255b1a1c012bcaf38d1055afb858ab1043a3ab1522d9",
+      "bank": "Banco Consorcio",
+      "url": "https://www.cocha.com/pago-en-cuotas"
+    },
+    "reg70-fee87deb8b3de5": {
+      "offer": "2c9b3417359929521ea7c1310cac61b53b329a9c648b5499a8a64f21d991c4cd",
+      "bank": "Banco Internacional",
+      "url": "https://www.cocha.com/pago-en-cuotas"
+    },
+    "reg70-d65415f9a49f00": {
+      "offer": "acd80a144260cd1c2613133ef75baf1738dfe79d989ef1122e9c7fe736624c96",
+      "bank": "Banco Internacional",
+      "url": "https://www.mastercard.com/cl/es/personal/experience-mastercard/priceless/promocion-papa-johns.html"
+    },
+    "reg70-66b140ef79a2fc": {
+      "offer": "47d1ee4dbf7e8718b45ef900189ad94090511344800356c745da19d840e33b21",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/amares-costafusion"
+    },
+    "reg70-8dba377a47b244": {
+      "offer": "9ad0c7626e442a8385cacc78259e4d2b80737cde025e6cd6deb223596d243101",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/cupones-amazon-mastercard"
+    },
+    "reg70-4183f1dc8693a5": {
+      "offer": "c3d565921cd1187fd77d787e92f933c441ef458bedbb38cd46ea84750f10cea1",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/amphora"
+    },
+    "reg70-f898a4e7cb4ba4": {
+      "offer": "7b242b1edcf2eed1c82eee27f25d10208526278cd9f11757ebcb0c2c4c1cc83c",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/bife-sureno"
+    },
+    "reg70-7ec1718ad72100": {
+      "offer": "abcd23a2f226fed41bb5be8adf4ebf2dcdcde63253e9c1da121c798a4c9ad423",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/cambalache"
+    },
+    "reg70-6a8f106d7da957": {
+      "offer": "841d4db5afb46e16ebeed546b9146dc713f9beeadc6d77e101cfca096ee62dc1",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/club-house-country"
+    },
+    "reg70-f735deba39f8d1": {
+      "offer": "e3d74f5902908d7cac14072589be1b6cf1ed31621778906d154e84f067357bb1",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/10-cuotas-sin-interes-en-educacion"
+    },
+    "reg70-1ffbee88ac71c2": {
+      "offer": "72334948d099bc70a9bd01850214ee441f3728a578630abf7b1c679b53930a2f",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/cuerovaca"
+    },
+    "reg70-084686a9a0cc91": {
+      "offer": "f33a4e25f44c28863715011653cab26bf351ab9b130c3d7f9725ef5d143852ae",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/de-lechon-salmon"
+    },
+    "reg70-d7083167da372d": {
+      "offer": "18a755c99a77ff53cbcb9bd989b5905272042121260b06a6ef873a79b960d1ec",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/viajes/despegar"
+    },
+    "reg70-da0539f773598a": {
+      "offer": "c367fc55fe7fec6b5599538291db9784897dbd2f485066469e3a7da7ee0e6b01",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/el-galpon"
+    },
+    "reg70-ce5d6b78afed68": {
+      "offer": "5c44832a7217aad4a406144013ca4030f2d70252f147ff65bb9bceb316bef4e1",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/viajes/hotel-casa-real"
+    },
+    "reg70-d0b180b9080f55": {
+      "offer": "fef2aea388f8dcba74fafcfe12ba313b67205a53af81f60d63a1f00e265813c3",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/viajes/hotel-vik"
+    },
+    "reg70-3a60d7621a9b21": {
+      "offer": "a7ff0ffec36e6ac8ce7c444b7f4979ae232cd5150b77ed800a3522f21a91d791",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/kiara-nikkei"
+    },
+    "reg70-af9fa39a4bcf4d": {
+      "offer": "c4c68484c1d9e1d6f581dc9685f73e08235dd50bb5f2e4b5f230c98c11904980",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/la-campina"
+    },
+    "reg70-bb91bb334e3573": {
+      "offer": "08f6d1a72606f98cd36970e5b5c9b7a74b191ad2cdeb13185b71d28b02443fce",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/la-dicha"
+    },
+    "reg70-97aac4a72a71bf": {
+      "offer": "2876e211b9e8d99ad36c1fb91b930688471ad17ebec711b6291c6caa97c0960b",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/lg"
+    },
+    "reg70-883e4738046acb": {
+      "offer": "a7fee346b040e3893438f1e6bcb7923919bb629c97cdd5a76e4343b53f6f16eb",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/mercado-libre-mastercard"
+    },
+    "reg70-2439819cacfd42": {
+      "offer": "cf22f09c9c92fa383486c4753f2815009b0a8ef2cc263427bef1b7ba4d6aa6fd",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/mercado-libre-mastercard"
+    },
+    "reg70-c92d34cde54450": {
+      "offer": "394f886b7bafcadf3ff87b4b91b050ab77f4894e3d9d4477b54e4a8c48596674",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/gourmet/nikkei-419"
+    },
+    "reg70-8bdd63d282341a": {
+      "offer": "60797e32dc5e012b0a457df8f27dd2311f9f2a571314b83e793bc016bf899a44",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/tineco"
+    },
+    "reg70-47c1c69334b56f": {
+      "offer": "5cceba03713bc50daedba9675a74fbdc6bc2defd07b93c3aa82ad8cdab8c2c6b",
+      "bank": "Banco Security",
+      "url": "https://personas.bancosecurity.cl/beneficios/viajes/travel-security"
+    },
+    "reg70-07733ccb4244c9": {
+      "offer": "8aa54b5419cefb3d7e15ba6c4630841dfe6964e528ceec0c8a5852ee526c67dc",
+      "bank": "Coopeuch",
+      "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/213"
+    },
+    "reg70-5a27a986f68677": {
+      "offer": "be6309d77850c75760347f57ccc5517951197c79de0f742ef615938c8baf7bee",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-andes-salud470208.html"
+    },
+    "reg70-479076f1ef81e1": {
+      "offer": "f3cfe2a9e2e012a00f7fee49d6650fb281ec2a02892ab40085e2c44b5ec630d9",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-andes-salud470.html"
+    },
+    "reg70-a20a36a26cebde": {
+      "offer": "8c66015f83eb228d6577cf9497ec9e3f14ade60ad110a0229fb9c9304ff86fb7",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/31"
+    },
+    "reg70-0e83c946d13d61": {
+      "offer": "52e97a32437975fb3f174046ad0d6c3858b4e60b113a5ae5449e7a669a4bdeda",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/151"
+    },
+    "reg70-d4e8ac68792fec": {
+      "offer": "284586e42a9941847b3f12c279b36ed1bf68dc72bb3a6ad9149a35f80ef71e0e",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-everest82.html"
+    },
+    "reg70-0067afdb289a5e": {
+      "offer": "e88ea62208a1b9b3424c6f8e33f10e4ffb7a30eadf8fd6bb794e3cffb117bb95",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-everest82189.html"
+    },
+    "reg70-b93eefe827c373": {
+      "offer": "6a4c435b54a5464e23d2fea5f4407a4835e400001b70fa54f466be9a8d68df7d",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7"
+    },
+    "reg70-8ab489cc646c9b": {
+      "offer": "3697051a1262b53cb769ade585f1ef2570266f0e42456c686fef8ef0f5f008d6",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7"
+    },
+    "reg70-bc96be3f2da52d": {
+      "offer": "f000514f1cd41e7d0802246ed8cc4a449c2efbad91c5c1921a55c34351e0327a",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/61"
+    },
+    "reg70-dcbd783e24a7a2": {
+      "offer": "c4c68928eb688ae1e9ab880b502628f769b959ed969bcdab8ed992636cc6888d",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-cruz-verde.html"
+    },
+    "reg70-314cdcb6a9a27b": {
+      "offer": "c20a4526487ad751a6f7f1da35d9834e41f3ced46eb2c837c4e84f2594d1330e",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-cruz-verde98.html"
+    },
+    "reg70-9478177c4569f9": {
+      "offer": "14ef0b6038965b92e96bb2b4e2433322ac728a7bc2b0749e0ba31f7b5e6fbd42",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7"
+    },
+    "reg70-2cbe36b32817ea": {
+      "offer": "edd2210866d3ff49d77347e339f8641916b67298c1f30a1e7aca3a9d51529e80",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-dentosalud.html"
+    },
+    "reg70-77375725bb6ea3": {
+      "offer": "60555aafd872544dcf9de03e785bd2543aa8767b9c11e948cd74dc9c6ae925fc",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/206"
+    },
+    "reg70-e0eeaa2744c09b": {
+      "offer": "7ab01bcff5b6d9edc7d67e2881ed561314eb104373801f5c12b174e9dee34a48",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-full-farmacias-knop.html"
+    },
+    "reg70-4b37fe3710e907": {
+      "offer": "c4729a1acc32cffac0c5a35eb417af216d4d73a17e780d80de024cad782d2b53",
+      "bank": "Coopeuch",
+      "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/179"
+    },
+    "reg70-5bee3ff7dae5ae": {
+      "offer": "e5aba0526fb1107df6e79fe2388f8a40c0637d58eb50370edbd2eb7f72e83230",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/77"
+    },
+    "reg70-045e3121475c23": {
+      "offer": "7c502dec9df94a35a1a11a446493033974234cedb5330e51a6ea8218d086293e",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/203"
+    },
+    "reg70-08feb6ba95bb24": {
+      "offer": "00945daaddec9cd7ce90e77d0719b2956ec189c95c8339e5acf1d3ec15c4a666",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/113"
+    },
+    "reg70-dc8d194006a86c": {
+      "offer": "8134db5831c96bfc4efc8f11802dbde3c1a16b017a3a8d6128d4568b6339266c",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-full-baterias.html"
+    },
+    "reg70-b4da13ff46e977": {
+      "offer": "860394b2c0143388456f979af7f3b3ba0e8d6a4cf8189a83e39689ed93f35c6d",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-full-neumaticos.html"
+    },
+    "reg70-ec69a990c4d3bf": {
+      "offer": "3ec53f381a666dcb10dd9709cc039bbb3e09a2dfab9f1fe54183e9ea673580f0",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-gencec.html"
+    },
+    "reg70-01c686852e129b": {
+      "offer": "1e8bc0382b130868f253273db252e4c0f210953f843e861f1ba13fc90d640b4f",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=3"
+    },
+    "reg70-754b33e6488436": {
+      "offer": "36e71a3090b6f89e2c8394f328a860c88d5fcacd39b1675247bf03fd300acc14",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7"
+    },
+    "reg70-aa80528fb04263": {
+      "offer": "d3d729231bb3244d8026ac3d565cd56e45159fc12bfaa4511f4ada69ecdb5e1f",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-interclinica.html"
+    },
+    "reg70-e2b8de911dd26d": {
+      "offer": "bf3a4ea61b2ec004a9bc2e8790845a82aa1b44a38c0e87c96b9005199d96176d",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/131"
+    },
+    "reg70-0cf7a62150401b": {
+      "offer": "83d9d1e67038411098f6d6250b64b94d909b0d2314be8c0de02ff91f7a377ab2",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-laboratorio-clinico-ancud.html"
+    },
+    "reg70-cbce59117475b5": {
+      "offer": "c0cfb40dbc645548e21615289b8f51dfb4dd45fe33bbb668138f23528cfbf26c",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-lipigas130.html"
+    },
+    "reg70-e2ce767370762e": {
+      "offer": "84613c0df05cae071c800ae87a804c26bb1e8b286568e8a435470b2dd861067b",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-mediclic286.html"
+    },
+    "reg70-ceb0ed4a6bd16d": {
+      "offer": "13a347844e345fe7f3decff50a849183a7d344ccbf5a6a252cba169fd69375e3",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-mediclic.html"
+    },
+    "reg70-f9b4b2f713e644": {
+      "offer": "898c071d48c41be9c13618210270665ba045242bedfb0eab25d1494b3523d417",
+      "bank": "Coopeuch",
+      "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/86"
+    },
+    "reg70-68c0d319477fab": {
+      "offer": "d7e5b1c512619fd8b70482d80d9de32f94c3e559a64b1ce6a54b290d63847551",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/87"
+    },
+    "reg70-7cb28ec973a4f6": {
+      "offer": "2119f5899d011a0edea09c66ae209089c7958c7cc06c4feb4d32cccd06802f90",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-neumaticos-san-jorge.html"
+    },
+    "reg70-14452c3017482a": {
+      "offer": "38c0dfbca0f71e44e499532030b6aff2391edc7163de50186bca3bf120b222d9",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/44"
+    },
+    "reg70-e2ce9e1567654a": {
+      "offer": "bf3fdd755b50c50c7ab1c50c7ad64a38c3f6644292f57bc16a8df46baf6dcb34",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7"
+    },
+    "reg70-f3d7b8da33fb65": {
+      "offer": "15fd3e7dbb8814c484a82af0f60dfdaa533a6df9d85cef0a089d99e963c19466",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/132"
+    },
+    "reg70-8b808f928899ae": {
+      "offer": "1b90eccd16a1f36fb19437200e828803dda9cefe428d3b66cf2040d1aead4354",
+      "bank": "Coopeuch",
+      "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/158"
+    },
+    "reg70-393c37c9218299": {
+      "offer": "3eba082a969e8f328d2a4380b9dd24323d4c35d74b2482c61f2bcdd2e801e1d1",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-preunic594.html"
+    },
+    "reg70-1af5685899e7dd": {
+      "offer": "386cb409af314daf04883fe9d361063985bdfbb0d4ab25692555b353bb7fe149",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-preunic222.html"
+    },
+    "reg70-142bd16ccaa40c": {
+      "offer": "308ee31bd5fa42b7a98f6bfa2eacf9236714d3ae7588819f6f4fee1c4cae4612",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-preuniversitario-uc.html"
+    },
+    "reg70-e0a23939539ebd": {
+      "offer": "22b9c8ad46dec88651a64874664956918b3452e2a1253d4d69e00ace2304c6b5",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-redsalud597.html"
+    },
+    "reg70-07a5d8d66fd0c4": {
+      "offer": "328f66bcfc23759323c8344f591b57644caf29f974b459feb7b959d826ac7a9d",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-redsalud597271.html"
+    },
+    "reg70-1c845fa8b88173": {
+      "offer": "98972433e8d2dfc9ace7344856c48f85afb9c9a8cacdbca1427d3c17e2b28fcd",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-redsalud.html"
+    },
+    "reg70-8e78bae7d8eb55": {
+      "offer": "239af1a756d7d8f8783ae25eabf45599aa9489e279657925ece92a6ccff85d68",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-salcobrand89.html"
+    },
+    "reg70-1efc0d1054c193": {
+      "offer": "9936f5201e29245767fc765dc751308d908902f44c5d1786bdaa26c3da0fbdf6",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-salcobrand.html"
+    },
+    "reg70-b77812de4d25ed": {
+      "offer": "b5fb055d07b640ca80dfcc3c1b19d88f253e08e6c39ee6e163d728c2da2893bf",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-Sitiosviajeros.html"
+    },
+    "reg70-23deed92ddc58d": {
+      "offer": "b6395239d07f2f8afe8b4da96cdff9b303954f85190214166715b6cd03f3436e",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7"
+    },
+    "reg70-99ff7494f02afb": {
+      "offer": "77dafa0c179295d90311c8eecc8141f15af72d570d83f885f3791338312fec99",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/156"
+    },
+    "reg70-2b4a86c13ee6da": {
+      "offer": "f7b4bf660ff3f4b213db9faf677d468fe2d4c71a6780e1a6a33d3f47ebe45ed7",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/201"
+    },
+    "reg70-c214bd55c5f941": {
+      "offer": "766c17181dbb0b6f741a1264d98657cb7c199c81fc99c345e1de46d9b167c984",
+      "bank": "Coopeuch",
+      "url": "https://beneficioscoopeuch.cl/detalle-beneficio/43"
+    },
+    "reg70-0d107db51d713b": {
+      "offer": "e1995ab5811d22aa4c8909214260c705f6653c6dcaa335bddcfecd37a75307d4",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-umayor45.html"
+    },
+    "reg70-e96e6b7923a629": {
+      "offer": "f03e4fd6adf70a610b4989fbf6768b350b398ecb4ef64135165f02829e131712",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-uno-salud-dental.html"
+    },
+    "reg70-9ebbec6a1103bc": {
+      "offer": "6a7693dd06b183f915122603a16d19ed5d03967d45f127eab1fd404ebb3f1063",
+      "bank": "Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/socios-vtr.html"
+    },
+    "reg70-c540c06d866230": {
+      "offer": "a6cb7d6117e3586664107e12dc05003c1c59673be5d4726986a518a56aadca1f",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/20-coderhouse.html"
+    },
+    "reg70-3486fecc7c06e1": {
+      "offer": "263f76d5d8c484b928f69195aca8daf2e4ef209f8e7534174f28d8311752b8af",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-copec384.html"
+    },
+    "reg70-a8920ce13d9ac1": {
+      "offer": "401f5c2f0242dcab50247104ab4daedbedff3b852c50cb04bbc0f6d9e7977d32",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-juan-valdez.html"
+    },
+    "reg70-d79769370c3c57": {
+      "offer": "e1f937cd5cba1b317a803e0628fb24e1d8a841dfa6ece788b74424c29b60af0b",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-natura.html"
+    },
+    "reg70-8e0ab2e45a58b1": {
+      "offer": "d4448cfbbe4f301b82b4df58fc5cf4f3ba513e69285b50ab436592f2e33e0e6a",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/papa-johns.html"
+    },
+    "reg70-38bb7422bd1646": {
+      "offer": "8e4ba4ab7f3631756bcf3b3f4a2b65d3a718a6477fc4514f90f1962a1fadaa32",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-petwoow.html"
+    },
+    "reg70-76f7b725564b5a": {
+      "offer": "e1342608235bc67d30eb375efaa6c42919d00559c8e53c0c6c24de53d42432f7",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-pillin.html"
+    },
+    "reg70-d917a404f9f57e": {
+      "offer": "6fc956758982819e2077c248497058904daba317d821c72cd95effdbb46d8aa9",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/primera-compra228.html"
+    },
+    "reg70-76699fd3c2cf99": {
+      "offer": "ea9d3fcb2d5b02f59f161bf7425dd25fdfc15f64572621bf6999ccfabb7d13b7",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-pronto-copec.html"
+    },
+    "reg70-b3320e51fd26ca": {
+      "offer": "28fb92908cb88d4e338de4597203689db3e825a95a041a7b4286eee48da1ee9b",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-pronto-copec232.html"
+    },
+    "reg70-2fd3b7ec0969f9": {
+      "offer": "e1452ae93d79486bb0d7822eeab74bca4f4163e4905fedc5bcd3e5a73a002dba",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-pago-cuentas-2025421318.html"
+    },
+    "reg70-5f03d166e98ca2": {
+      "offer": "83da4dd04bc23f6a85b2acbe921e5fb3910c4deb960cc6fb70c6eeaf9113aae7",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-pago-cuentas-2025421.html"
+    },
+    "reg70-8a6c6f69cb9917": {
+      "offer": "855abe1aad03762690ed539f089f757d1b98fd5e02db2878a3412b241a58957d",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/suscripciones391.html"
+    },
+    "reg70-ad5f5ff29ae91d": {
+      "offer": "35fd4b1c26fe4399e08dcae033de0537831802560280ea4f1628f26187a8b4f4",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-transvip.html"
+    },
+    "reg70-5dd7affafecb47": {
+      "offer": "f77ac060dae35be4cef79066f117d6b50858f8fee90da25da731a3347ca783ca",
+      "bank": "Dale Coopeuch",
+      "url": "https://www.dalecoopeuch.cl/blog/cashback-uber-didi-cabify.html"
+    },
+    "reg70-f5fd2f4707f2ec": {
+      "offer": "e7d6b1b8c1eadea15eb61b25a8b3e9223596655058dcba816ae88a315911060e",
+      "bank": "Héroes Prepago",
+      "url": "https://www.heroesprepago.cl/page/cashback-cuentas-basicas"
+    },
+    "reg70-483858b08f2d6c": {
+      "offer": "2b443d2758102d2f220e1e216aaea7b4ed20eeb64dc152fd3379064306ad61fb",
+      "bank": "Héroes Prepago",
+      "url": "https://www.heroesprepago.cl/page/cashback-cuentas-basicas"
+    }
+  }
+}
