@@ -379,3 +379,50 @@ body.dark .offerbody,body.dark .offer .merchant{color:#FAF6EE}
 #featured .pure-deal-copy small{display:flex;align-items:center;gap:5px}
 #featured .pure-deal-copy .bankmark{width:18px;height:18px;min-width:18px;padding:1px;font-size:8px}
 #featured .pure-deal-thumb .svg{width:22px;height:22px}
+
+/* SaleGo 7 · Dinámico */
+body:not(.dark){
+ --bg:#fff6e7;--surface:#fffefa;--line:#eddcc3;--soft:#fff0d6;
+ --ink:#20170f;--muted:#6b5844;--shadow:0 5px 22px #6936000b;
+ background:radial-gradient(ellipse at 95% -110px,#ffdf80 0 33%,#fff0b0 33.2%,transparent 33.6%),
+ linear-gradient(165deg,#ffba40,#ffdf8d 42%,#fff6e7 76%) top/100% 420px no-repeat,var(--bg);
+ background-size:100% 420px;background-repeat:no-repeat;
+}
+body.dark{--soft:#393023;--surface:#26231f;--line:#494035;--bg:#181613;background:linear-gradient(#513512,transparent 340px),var(--bg)}
+body .topbar{background:transparent;border:none;box-shadow:none;position:relative;top:auto}
+body .topbar .iconbtn,.topbar .nav-more-refresh summary{background:var(--surface);border:0;border-radius:50%}
+body #view :is(.panel,.offer,.account-panel60,.filterpanel:not(.pure-discovery),.saving66){
+ border-radius:22px;box-shadow:var(--shadow);border-color:var(--line)
+}
+body #view :is(.btn.primary,.deal,.pure-deal-link strong),body .sidebar #navDesktop .navbtn.active{
+ background:linear-gradient(115deg,#ffe475,#ffb431);color:#20170f;border:0
+}
+#view .field#search{background:var(--surface);border:0;border-radius:26px;box-shadow:0 4px 15px #74440010}
+#view .pure-search .mobilefilter{border-radius:50px;background:var(--surface);color:var(--ink);border:0}
+#view :is(.pure-banks,#featured){background:var(--surface);padding:5px 12px 12px;border-radius:22px;margin-bottom:12px;box-shadow:var(--shadow)}
+#view .pure-bank-list{padding:0;border:0;background:none}
+#view .pure-bank-icon{box-shadow:0 3px 10px #52270016;border-radius:12px}
+#view :is(.pure-banks,#featured) h2{font-size:18px;letter-spacing:-.045em}
+#featured .pure-deal-card{border:0;background:var(--soft)}
+#featured .pure-deal-thumb{background:var(--surface);width:36px;height:36px}
+#featured .pure-deal-link{padding:9px;gap:6px}
+#view #homeSpotlight{background:#1f1009;border:0;border-radius:22px;margin-bottom:12px}
+#homeSpotlight::after{background:linear-gradient(90deg,#180c06 5%,#180c06ec 32%,#180c0677 56%,transparent 82%)}
+#homeSpotlight .pure-spotlight-photo{width:85%;object-position:right center}
+#homeSpotlight h2{font-weight:900;color:#ffdb55;font-size:clamp(42px,12vw,72px);line-height:1;margin:3px 0;overflow-wrap:anywhere}
+#homeSpotlight .sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#homeSpotlight p b{font-size:19px;letter-spacing:-.03em}
+#homeSpotlight p{max-width:78%;text-shadow:0 1px 4px black}
+#homeSpotlight .btn.primary{border-radius:32px}
+#homeSpotlight .pure-photo-credit{font-size:9px}
+@media(max-width:900px){
+ body #navMobile.mobilebar{width:calc(100% - 20px);left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom));border-radius:26px;padding:6px;background:var(--surface);box-shadow:0 5px 25px #5a340025;border:1px solid var(--line)}
+ body #navMobile button.navbtn.active{background:var(--soft);color:var(--ink);border-radius:20px}
+ body .shell main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes sgEnter{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+ #view>:is(.panel,.pure-spotlight,.pure-banks,#featured,.filterpanel){animation:sgEnter .23s ease-out}
+ :is(.btn,.navbtn,.pure-bank,.pure-deal-link){transition:transform .16s ease}
+ :is(.btn,.navbtn,.pure-bank,.pure-deal-link):active{transform:scale(.97)}
+}
