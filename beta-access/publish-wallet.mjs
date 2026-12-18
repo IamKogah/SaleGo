@@ -22,10 +22,10 @@ function active(id){
  assert.equal(versions[0].percentage,100);
  return current;
 }
-function check(id,tag){
+function check(id,...tags){
  const v=JSON.parse(wrangler('versions','view',id,'--json'));
  assert.equal(v.id,id);
- assert.equal(v.annotations['workers/tag'],tag);
+ assert.ok(tags.includes(v.annotations['workers/tag']), 'Version inesperada: '+v.annotations['workers/tag']);
  const bindings=v.resources.bindings;
  assert.equal(bindings.find(b=>b.name==='BETA_ORIGIN')?.text,origin);
  for(const key of ['GITHUB_CLIENT_SECRET','BETA_SESSION_KEY','BETA_ALLOWED_GITHUB_IDS'])
@@ -35,7 +35,7 @@ function check(id,tag){
 }
 execFileSync(process.execPath,['beta-access/stage-e11.mjs'],{stdio:'inherit'});
 const old=active();
-const before=check(old,'6.9.6-pure.7');
+const before=check(old,'6.9.6-pure.7','6.9.6-pure.9','6.9.6-pure.10');
 console.log('Rollback:',old);
 const output=wrangler('versions','upload','--keep-vars','--tag',build);
 console.log(output);
@@ -43,6 +43,6 @@ const id=output.match(/Worker Version ID:\s*([a-f0-9-]{36})\b/i)?.[1];
 assert.ok(id,'Comprueba el ID en Cloudflare. No se ha cambiado el trafico.');
 assert.deepEqual(check(id,build),before,'Bindings diferentes. Se mantiene la version anterior.');
 active(old);
-console.log(wrangler('versions','deploy',id+'@100%','--message','SaleGo-Wallet-'+build,'--yes'));
+console.log(wrangler('versions','deploy',id+'@100%','--message','SaleGo-Dinamico-'+build,'--yes'));
 active(id);
 console.log(build,'100%',origin+'/release-check.json');
