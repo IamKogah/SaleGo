@@ -1,6 +1,6 @@
 # SaleGo Chile 7.0 · Bancos digitales y retail
 
-Revisión del 18 de diciembre de 2026 sobre `8c95395`. Se proponen **170 beneficios nuevos** de seis emisores. Los 170 terminan el **31 de diciembre de 2026**, sujetos a disponibilidad, fondos, horarios y condiciones de cada ficha. Revisar nuevamente al publicar. El control automático usa la fecha de corte para poder reproducir la auditoría.
+Revisión del 18 de diciembre de 2026 sobre `8c95395`. La rama integra **170 beneficios nuevos** de seis emisores. Los 170 terminan el **31 de diciembre de 2026**, sujetos a disponibilidad, fondos, horarios y condiciones de cada ficha. Revisar nuevamente al publicar. El control automático usa la fecha de corte para poder reproducir la auditoría.
 
 [JSON revisado](../data/digital70_reviewed.json) · [Cola de investigación](../data/digital70_pending.json)
 
@@ -24,7 +24,11 @@ La extracción de fichas y cláusulas fue automatizada con revisión selectiva d
 - Se identificaron 167 descuentos directos, un cashback del 0,50% con abono diferido, un precio preferente y una exención de comisión. No se acreditaron nuevas acumulaciones de puntos. La misión Tenpesos de noviembre quedó fuera.
 - El cupón es un mecanismo de acceso. Hay 20 registros con `coupon_required`. Cuando existe, `coupon_scope` lo limita al canal en línea o a la opción del 20% de HolaSIM. `first_purchase` marca primera orden y `required_plan` distingue Black y Elite. Las combinaciones de tarjeta y tasa figuran en `rate_conditions` y `terms`.
 - `days` usa domingo 0. `valid_from` es el inicio contractual conocido. Cuando falta, `start` usa la fecha de revisión. Los valores nulos indican falta de dato estructurado. Solo `cap_status=sin_tope` confirma expresamente ausencia de tope monetario. Pueden existir límites de uso. `coverage` resume el ámbito y las direcciones o excepciones constan en las condiciones.
-- El archivo sigue la estructura de los tres catálogos que controla `integrity68.py`. Se valida una combinación en memoria. El flujo de publicación `precision673.py` restringe emisores, formatos de descuento y planes. Se conserva ese control y no se asignan aprobaciones humanas ni se escribe en `site/`.
+## Integración en la aplicación
+
+La aplicación carga [digital70.json](../site/digital70.json) junto con los tres catálogos base. La actualización omite las fichas vencidas y mantiene la copia completa anterior si falla una descarga. El calendario usa las fechas y días de cada oferta. El suplemento se genera desde el lote revisado mediante `python3 scripts/digital70.py --write`. La prueba de integridad comprueba que ambas versiones coincidan. Los pendientes quedan fuera de la aplicación.
+
+Las 15 restricciones Black y Elite son categorías de tarjeta. La versión para la app las indica en `card_tier` y en el texto visible de la tarjeta. No se presupone que el usuario tenga ese producto. Se mantiene el filtro de planes de cuenta existente. Las condiciones incorporan cobertura, cupones y primera compra. La calculadora, el comparador, el asistente y las recomendaciones no estiman automáticamente el ahorro de estas fichas.
 
 ## Validación reproducible
 

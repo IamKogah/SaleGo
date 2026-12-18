@@ -2,7 +2,9 @@
 from collections import Counter
 from itertools import chain
 from pathlib import Path
+import json
 import re
+import sys
 from urllib.parse import urlsplit
 
 from integrity68 import FILES, date, inspect, norm, read, urlkey
@@ -74,11 +76,41 @@ def validate(batch, pending, catalogs):
     return report
 
 
-def check():
+def app_offer(source):
+    """Card editions are product restrictions, separate from bank account plans."""
+    row = dict(source, digital70=True)
+    tier = row.pop('required_plan')
+    notes = []
+    if tier is not None:
+        allowed = {'Banco Falabella': 'Elite', 'Cencosud Scotiabank': 'Black'}
+        if tier != allowed.get(row['bank']) or tier not in row['card']:
+            raise ValueError(row['id'])
+        row['card_tier'] = tier
+        row['card'] = 'Exclusivo con ' + row['card']
+    if row['first_purchase']:
+        notes.append('Solo primera compra.')
+    if row['coupon_required']:
+        scope = {'online': ' en línea', 'opcion_20': ' para el 20%'}.get(row.get('coupon_scope'), '')
+        notes.append('Requiere cupón' + scope + '.')
+    if row['coverage']:
+        notes.append('Cobertura: ' + row['coverage'] + '.')
+    if not row['valid_from']:
+        notes.append('La fecha inicial corresponde a la revisión.')
+    row['terms'] = ' '.join(notes + [row['terms']])
+    return row
+
+
+def check(write=False):
     batch, pending = (read(ROOT / 'data' / f'digital70_{kind}.json')
                       for kind in ('reviewed', 'pending'))
     catalogs = {name: read(ROOT / 'site' / name) for name in FILES}
     report = validate(batch, pending, catalogs)
+    public = ROOT / 'site' / 'digital70.json'
+    projected = [app_offer(row) for row in batch]
+    if write:
+        public.write_text(json.dumps(projected, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if read(public) != projected:
+        raise ValueError('Regenerar con python3 scripts/digital70.py --write')
     print(len(batch), 'revisados', len(pending), 'pendientes')
     print(Counter(row['bank'] for row in batch))
     print(report)
@@ -86,4 +118,4 @@ def check():
 
 
 if __name__ == '__main__':
-    check()
+    check(write=sys.argv[1:] == ['--write'])
