@@ -2,7 +2,6 @@
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {build} from './e11-hashes.mjs';
-const old='d3d4199d-3920-4bea-b9af-e48eb3fa28af';
 const origin='https://salego-beta-sandbox.matiasmonza-m21.workers.dev';
 const options=['--name','salego-beta-sandbox','--config','beta-access/wrangler.integration.jsonc'];
 process.env.CLOUDFLARE_ACCOUNT_ID='9618ea2979a04d64f1f26e37f0f286f1';
@@ -17,8 +16,11 @@ function wrangler(...args){
 function active(id){
  const {versions}=JSON.parse(wrangler('deployments','status','--json'));
  assert.equal(versions.length,1);
- assert.equal(versions[0].version_id,id);
+ const current=versions[0].version_id;
+ assert.match(current,/^[a-f0-9-]{36}$/i);
+ if(id!==undefined)assert.equal(current,id);
  assert.equal(versions[0].percentage,100);
+ return current;
 }
 function check(id,tag){
  const v=JSON.parse(wrangler('versions','view',id,'--json'));
@@ -32,8 +34,8 @@ function check(id,tag){
  return bindings.map(b=>JSON.stringify([b.name,b.type,b.text])).sort();
 }
 execFileSync(process.execPath,['beta-access/stage-e11.mjs'],{stdio:'inherit'});
-active(old);
-const before=check(old,'6.9.6-pure.4');
+const old=active();
+const before=check(old,'6.9.6-pure.6');
 console.log('Rollback:',old);
 const output=wrangler('versions','upload','--keep-vars','--tag',build);
 console.log(output);
