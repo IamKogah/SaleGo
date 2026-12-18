@@ -28,3 +28,11 @@ test('Favorites avoid date and score work for non-favorite records',()=>{const x
 test('Bank filter excludes other banks before date or score computation',()=>{const x=fixture();x.state.bank='Bci';x.run('filtered()');assert.equal(x.counts().next,rows.filter(o=>o.bank==='Bci').length);assert.equal(x.counts().search,x.counts().next)});
 test('No matching search avoids all date calculations',()=>{const x=fixture();x.state.q='fixture-no-match-84627';assert.equal(x.run('filtered()').length,0);assert.equal(x.counts().next,0)});
 test('Hidden ranking does not recalculate featured promotions',()=>{const x=fixture();x.state.q='sushi';x.run('updateResults()');assert.equal(x.nodes.featured.hidden,true);assert.equal(x.counts().featured,0);x.state.q='';x.run('updateResults()');assert.equal(x.counts().featured,1);assert.equal(x.nodes.featured.hidden,false)});
+test('Multiword search distinguishes La Fête from cafetería',()=>{
+ const {ctx}=fixture();
+ const score=(name,q)=>ctx.searchScore({name,terms:'La Araucanía'},q);
+ assert.ok(score('La Fête Chocolat','la fete')>0);
+ assert.equal(score('Chokolata Cafetería','la fete'),0);
+ assert.ok(score('Chokolata Cafetería','choko cafe')>0);
+ assert.ok(score('Chokolata Cafetería','kolata')>0);
+});
