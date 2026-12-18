@@ -28,7 +28,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url), scope=new URL(self.registration.scope);
   if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
   const relative=u.pathname.slice(scope.pathname.length);
-  const allowed=['','index.html','health68.js','manifest.webmanifest','icon-192.png','icon-512.png','ofertas.json','estado.json','locales.json','itau_expansion.json','itau_precision.json','tenpo_59.json'];
+  const allowed=['','index.html','health68.js','manifest.webmanifest','icon-192.png','icon-512.png','ofertas.json','estado.json','locales.json','itau_expansion.json','itau_precision.json','tenpo_59.json','digital70.json'];
   if(!allowed.includes(relative))return;
   // Only navigation may use the existing canonical cache for query URLs.
   if(u.search&&e.request.mode!=='navigate')return;

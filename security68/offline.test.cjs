@@ -11,8 +11,8 @@ function fixture(responses={},saved=null){
  const requests=[],writes=[],alerts=[],listeners={},timers=new Map();
  let id=0;
  const row=id=>({id,checked:'2026-12-14'});
- const defaults={'./ofertas.json':[row('base')],'./itau_expansion.json':[row('itau')],'./tenpo_59.json':[row('tenpo')],'./estado.json':{date:'2026-12-14',pending:0,sources:{}}};
- const ctx={stored:null,offers:[],centralDate:'',syncMode:'loading',syncInfo:'',location:{protocol:'https:'},AbortController,window:{addEventListener:(k,fn)=>listeners[k]=fn},setTimeout:(fn,delay)=>{timers.set(++id,{fn,delay});return id},clearTimeout:id=>timers.delete(id),valid:a=>Array.isArray(a)&&a.every(o=>o&&typeof o.id==='string')&&new Set(a.map(o=>o.id)).size===a.length,mergePrecision:(a,b)=>[...a,...b],mergeTenpo59:(a,b)=>[...a,...b],load:()=>saved,save:(k,v)=>{writes.push([k,v]);return true},alertRememberCatalog:a=>alerts.push(a),freshness:()=> 'status',render:()=>{},fetch:async(url,opts)=>{requests.push(url);const v=Object.hasOwn(responses,url)?responses[url]:defaults[url];if(v instanceof Error)throw v;const r=typeof v==='function'?await v(opts):v;return {ok:r?.ok!==false,headers:{get:()=>r?.offline?'offline':null},json:async()=>r?.rows??r}}};
+ const defaults={'./digital70.json':[],'./ofertas.json':[row('base')],'./itau_expansion.json':[row('itau')],'./tenpo_59.json':[row('tenpo')],'./estado.json':{date:'2026-12-14',pending:0,sources:{}}};
+ const ctx={today:()=>'2026-12-18',stored:null,offers:[],centralDate:'',syncMode:'loading',syncInfo:'',location:{protocol:'https:'},AbortController,window:{addEventListener:(k,fn)=>listeners[k]=fn},setTimeout:(fn,delay)=>{timers.set(++id,{fn,delay});return id},clearTimeout:id=>timers.delete(id),valid:a=>Array.isArray(a)&&a.every(o=>o&&typeof o.id==='string')&&new Set(a.map(o=>o.id)).size===a.length,mergePrecision:(a,b)=>[...a,...b],mergeTenpo59:(a,b)=>[...a,...b],load:()=>saved,save:(k,v)=>{writes.push([k,v]);return true},alertRememberCatalog:a=>alerts.push(a),freshness:()=> 'status',render:()=>{},fetch:async(url,opts)=>{requests.push(url);const v=Object.hasOwn(responses,url)?responses[url]:defaults[url];if(v instanceof Error)throw v;const r=typeof v==='function'?await v(opts):v;return {ok:r?.ok!==false,headers:{get:()=>r?.offline?'offline':null},json:async()=>r?.rows??r}}};
  vm.createContext(ctx);vm.runInContext(code,ctx);
  return {ctx,row,requests,writes,alerts,listeners,timers,run:()=>vm.runInContext('refresh()',ctx)};
 }
@@ -54,4 +54,29 @@ test('Preview remains ephemeral, never replaces a manual import or emits alerts'
   assert.equal(x.ctx.syncMode,manual?'manual':'live');
   assert.equal(x.writes.length,manual?0:1);
  }
+});
+
+test('Digital supplement includes reviewed rows only during validity',async()=>{
+ const batch=require('../site/digital70.json');
+ const x=fixture({'./digital70.json':batch});
+ await x.run();
+ assert.equal(x.ctx.offers.length,3+batch.length);
+ assert.equal(x.ctx.syncMode,'live');
+ x.ctx.today=()=>'2027-01-01';
+ await x.run();
+ assert.equal(x.ctx.offers.length,3);
+});
+test('Missing digital supplement preserves the complete offline snapshot',async()=>{
+ const saved={complete:true,offers:[{id:'previous'}]};
+ const x=fixture({'./digital70.json':new Error('offline')},saved);
+ await x.run();
+ assert.equal(x.ctx.offers,saved.offers);
+ assert.equal(x.writes.length+x.alerts.length,0);
+});
+test('An unrelated catalog cannot replace the retail supplement',async()=>{
+ const x=fixture({'./digital70.json':[{id:'other'}]});
+ await x.run();
+ assert.equal(x.ctx.syncMode,'cached');
+ assert.equal(x.writes.length+x.alerts.length,0);
+ assert.ok(!x.ctx.offers.some(o=>o.id==='other'));
 });
