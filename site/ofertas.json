@@ -9415,5 +9415,5637 @@
       "2026-12-22"
     ],
     "terms": "Solo web del comercio. Sigue el procedimiento oficial del banco en el sitio del comercio. No acumulable. Tope y mínimo no informados."
+  },
+  {
+    "id": "reg70-985c9f9cbcc908",
+    "name": "A las Rocas",
+    "bank": "Banco BICE",
+    "category": "Alimentos",
+    "discount": "20% adicional",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Compra en alasrocas.cl y paga con tarjeta BICE. No aplica a despacho. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Usa como cupón los primeros seis dígitos de tu tarjeta elegible. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/a-las-rocas-bices",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-7abb23dc5af4fd",
+    "name": "Alma Salud",
+    "bank": "Banco BICE",
+    "category": "Belleza y bienestar",
+    "discount": "Hasta 45%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Masajes y procedimientos estéticos seleccionados, con porcentajes por servicio. Identifícate como cliente antes de pagar. Sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/alma-salud",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Los Ilanes 86, torre B, oficina 817, Las Condes"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-b6941956e4a765",
+    "name": "Aqua Force",
+    "bank": "Banco BICE",
+    "category": "Deportes",
+    "discount": "15% adicional",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica el prefijo como cupón y paga con la tarjeta. Excluye Cyber y Black Friday. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/aqua-force",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      2
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-2534fc3f21a987",
+    "name": "Bang & Olufsen",
+    "bank": "Banco BICE",
+    "category": "Tecnología",
+    "discount": "5%",
+    "card": "Crédito Visa Limitless Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Identifícate como cliente y paga con crédito Limitless. Excluye despacho y acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/bang-olufsen",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Av. Nueva Costanera 3900 local 60 y Av. Santa María 5870 local 13B, Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-b7a19369f4a6bb",
+    "name": "BICE Store — 3 a 12 cuotas",
+    "bank": "Banco BICE",
+    "category": "Compras",
+    "discount": "3 a 12 cuotas sin interés",
+    "card": "Crédito Visa Gold, Platinum, Signature o Infinite Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Exclusivo en bicestore.cl con Visa crédito Gold, Platinum, Signature o Infinite. CAE referencial 1,47%. Excluye gift cards y acumulación. Las compras en cuotas sin interés no acumulan Dólares BICE. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/bice-store-3",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cuotas_sin_interes",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-837a65f97e9674",
+    "name": "ByP Iluminación",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Tiendas participantes y byp.cl. Usa el prefijo online y paga con la tarjeta. Excluye despacho y acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/byp-iluminacion",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-b06b3e060429f4",
+    "name": "Cascade Bistró",
+    "bank": "Banco BICE",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Visa Banco BICE",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Solicita la rebaja en caja. Tope por cuenta. Excluye propinas, menús y happy hours. Sujeto a disponibilidad, sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial.",
+    "url": "https://banco.bice.cl/personas/beneficios/la-cascade-bistro-and-cafe",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-ca4b2d89a333d2",
+    "name": "Cezé",
+    "bank": "Banco BICE",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Compra en ceze.cl. Tope por compra. Excluye despacho y acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Usa como cupón los primeros seis dígitos de tu tarjeta elegible. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/ceze",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      2
+    ],
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 40000,
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ],
+    "cap_period": "purchase"
+  },
+  {
+    "id": "reg70-b206c2bcf11688",
+    "name": "Chiuso Ristorante",
+    "bank": "Banco BICE",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Solicita la rebaja antes de pagar. Tope por cuenta. Excluye propinas, menús, happy hours y acumulación. Sujeto a disponibilidad. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/chiuso-ristorante-permanente",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Nueva Costanera 3835, Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-e9d0c08a443e86",
+    "name": "Debaines Hotel Santiago",
+    "bank": "Banco BICE",
+    "category": "Viajes",
+    "discount": "10% en habitaciones y 20% en suite",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Reserva en web, correo o por teléfono identificándote como cliente. Sobre tarifa disponible, incluye desayuno. En suite se aplica al salir. Sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/debaines-hotel-santiago",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Agustinas 720, Santiago"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-ad10233d2a2ab4",
+    "name": "Delsey Paris",
+    "bank": "Banco BICE",
+    "category": "Viajes",
+    "discount": "10%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica el cupón en el carrito y paga con la tarjeta. Excluye despacho, Cyber, Black Friday y acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BSDELSEY. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/delsey-paris",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "BSDELSEY",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-87ce7fd24fa028",
+    "name": "Ergobaby",
+    "bank": "Banco BICE",
+    "category": "Compras",
+    "discount": "15%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica el cupón en ergobaby.cl y paga con la tarjeta. Excluye despacho y acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BSERGO26. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/ergobaby",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "BSERGO26",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-c54b9f6f2bf928",
+    "name": "Escuela Punto Surf",
+    "bank": "Banco BICE",
+    "category": "Deportes",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Solo esta sede y presencial, para clases y arriendo de equipos. Indica que eres cliente al contratar. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/escuela-punto-surf",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Valparaíso"
+      ],
+      "branches": [
+        "Av. Borgoño 24975, Parque Playa La Boca local 49, Concón"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-581592c1aebd17",
+    "name": "Fast Not Junk",
+    "bank": "Banco BICE",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Identifícate como cliente al pagar. Excluye propina y acumulación. Sujeto a disponibilidad. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/fast-not-junk",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Valparaíso",
+        "Metropolitana"
+      ],
+      "branches": [
+        "Viña del Mar, Calle Quinta 262, San Martín 459 y Libertad 988 local 2",
+        "Providencia, General Flores 51",
+        "Las Condes, Alonso de Córdova 5320 local 1A"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      2,
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-b6934e5ff35908",
+    "name": "Foodtech",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Compra en línea el domingo y usa el prefijo al pagar con tu tarjeta. Sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/foodtech",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-0c8e29400a414b",
+    "name": "Freemet",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "15%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2027-01-01",
+    "terms": "Usa el cupón en freemet.cl y paga con la tarjeta. Excluye despacho, Cyber, Black Friday y eventos similares. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BSFREEMET26. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/freemet",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "BSFREEMET26",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-09177fdeafc982",
+    "name": "GRDS",
+    "bank": "Banco BICE",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Identifícate como cliente al pagar. Excluye propina y acumulación. Sujeto a disponibilidad. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/grds",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Valparaíso",
+        "O’Higgins",
+        "Metropolitana"
+      ],
+      "branches": [
+        "Viña del Mar, Av. Libertad 988 local 2",
+        "Rancagua, Membrillar 230 local 10",
+        "La Florida, Av. La Florida 9660 local 10",
+        "Providencia, Galvarino Gallardo 1546, Los Leones 40 y Santa Isabel 514",
+        "Las Condes, Av. Las Condes 6734 local 4"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      2,
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-4ee55325376c21",
+    "name": "Green Glass",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "15%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica el cupón antes de pagar. Excluye eventos Cyber, despacho y acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BSGREEN26. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/green-glass",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "BSGREEN26",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-8474770904133c",
+    "name": "Haras de Pirque",
+    "bank": "Banco BICE",
+    "category": "Turismo",
+    "discount": "30%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Reserva en línea una experiencia Ícono Privado o Terroir y paga con la tarjeta. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BSHARAS. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/haras-de-pirque-experiencia",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Fundo La Rochuela s/n, Pirque"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "BSHARAS",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-4b596645c22ea4",
+    "name": "Huilo Huilo",
+    "bank": "Banco BICE",
+    "category": "Viajes",
+    "discount": "15% a 20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-29",
+    "terms": "20% domingo a jueves en temporada baja y 15% viernes y sábado en temporada media sobre Bed & Breakfast. Solo teléfono o correo. Estadías hasta el 29 de diciembre. Excluye feriados, fines de semana largos y Navidad. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/huilo-huilo",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Los Ríos"
+      ],
+      "branches": [
+        "Hoteles Nothofagus, Reino Fungi y Montaña Mágica, CH-203 km 55, Neltume"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "reserva o contratación asistida"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-86cd2b785f8468",
+    "name": "Joyfitters",
+    "bank": "Banco BICE",
+    "category": "Deportes",
+    "discount": "15%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Compra en la tienda online, ingresa el cupón y paga con la tarjeta. Excluye descuentos y despacho. La ficha indica tarjetas Banco BICE. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BICESECURITY. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/joyfitters",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "BICESECURITY",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-2ef7c5cb57edc0",
+    "name": "Jugos AFE",
+    "bank": "Banco BICE",
+    "category": "Alimentos",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Ingresa el cupón en jugoafe.cl y paga con la tarjeta. Sin acumulación con promociones y ofertas. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BSAFE26. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/jugos-afe2",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "BSAFE26",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-9034615c552faf",
+    "name": "Kitchen IT",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica el prefijo como cupón en kitchenit.cl y paga con la tarjeta. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/kitchen-it",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-46b6727d954ec9",
+    "name": "La Santoría",
+    "bank": "Banco BICE",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Pide el beneficio antes de pagar. Sujeto a disponibilidad, sin acumulación. Excluye propinas, menús y happy hours. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/la-santoria",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Manuel Montt 422, Providencia"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-befa4214fb9237",
+    "name": "Lipka",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Cupón para web. En tienda, solicita el descuento y paga con la tarjeta. Sin acumulación ni descuento en despacho. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BICE20. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/lipka",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Biobío",
+        "Metropolitana"
+      ],
+      "branches": [
+        "Mall del Centro Concepción",
+        "Open Kennedy, MUT y Apumanque, Las Condes"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      1
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "coupon_code": "BICE20",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-9ba5ed4f413f73",
+    "name": "Liz",
+    "bank": "Banco BICE",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Para web, aplica el prefijo de la tarjeta antes del pago. En tienda, paga en caja. Excluye despacho y otros cupones. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/liz",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Av. Nueva Costanera 3900, piso 3, Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-fafcd78ce2993e",
+    "name": "María Clarita",
+    "bank": "Banco BICE",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Solicita el descuento en caja. Excluye propina y acumulación. Sujeto a disponibilidad. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/maria-clarita",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Valparaíso"
+      ],
+      "branches": [
+        "Av. San Martín 410, Viña del Mar"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      2,
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-dc027b4c7ff9c9",
+    "name": "MINI WBM — Lifestyle",
+    "bank": "Banco BICE",
+    "category": "Automotriz",
+    "discount": "20%",
+    "card": "Crédito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Solo productos lifestyle en sucursales WBM. Indica que eres cliente y paga con crédito BICE. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/tienda-mini",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Valparaíso",
+        "Biobío",
+        "Coquimbo",
+        "La Araucanía",
+        "Maule",
+        "Antofagasta",
+        "Metropolitana"
+      ],
+      "branches": [
+        "Viña del Mar, Av. Libertad 841",
+        "Av. Paicaví 1200, Concepción",
+        "La Serena, Balmaceda 5508",
+        "Temuco, San Martín 01040",
+        "Av. Francisco Bilbao 2245, Santiago",
+        "Talca, 1 Norte 2153",
+        "Antofagasta, Pedro Aguirre Cerda 8160",
+        "Lo Barnechea, La Dehesa 265",
+        "Huechuraba, Vespucio 1155"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito"
+    ],
+    "supporting_urls": [
+      "https://www.mini.cl/sucursales"
+    ]
+  },
+  {
+    "id": "reg70-92ee10406cbe50",
+    "name": "MINI WBM — Servicio técnico",
+    "bank": "Banco BICE",
+    "category": "Automotriz",
+    "discount": "25%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Agenda por la ficha o al 600 600 1323. Menciona el beneficio antes de pagar. Solo trabajos de servicio técnico WBM. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/agenda-tu-mantencion-en-mini",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Valparaíso",
+        "Biobío",
+        "Coquimbo",
+        "La Araucanía",
+        "Maule",
+        "Antofagasta",
+        "Metropolitana"
+      ],
+      "branches": [
+        "Viña del Mar, Av. Libertad 841",
+        "Av. Paicaví 1200, Concepción",
+        "La Serena, Balmaceda 5508",
+        "Temuco, San Martín 01040",
+        "Av. Francisco Bilbao 2245, Santiago",
+        "Talca, 1 Norte 2153",
+        "Antofagasta, Pedro Aguirre Cerda 8160",
+        "Lo Barnechea, La Dehesa 265",
+        "Huechuraba, Vespucio 1155"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ],
+    "supporting_urls": [
+      "https://www.mini.cl/sucursales"
+    ]
+  },
+  {
+    "id": "reg70-33a1193622fd75",
+    "name": "NOI Hotels — Tarifas de alojamiento",
+    "bank": "Banco BICE",
+    "category": "Viajes",
+    "discount": "Desde $135.000 + IVA",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-20",
+    "terms": "Reserva con el correo de la ficha como cliente BICE. Estadías hasta el 20/12/2026. Vitacura $135.000, Blend $149.000 y Puma Lodge $155.000 por noche. Casa Atacama $415.000 e Indigo $385.000 por 2 noches. Valores más IVA. Sujeto a cupos, sin feriados y sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/noi-hotels",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "precio_fijo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Antofagasta",
+        "O’Higgins",
+        "Magallanes",
+        "Metropolitana"
+      ],
+      "branches": [
+        "NOI Casa Atacama, San Pedro de Atacama",
+        "NOI Blend Colchagua, Palmilla",
+        "NOI Puma Lodge, Machalí",
+        "NOI Indigo Patagonia, Puerto Natales",
+        "NOI Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "reserva o contratación asistida"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ],
+    "source_conditions_note": "Cupos y fechas de estadía sujetos a las condiciones de la fuente."
+  },
+  {
+    "id": "reg70-cf921595d5f3fd",
+    "name": "Panorama Lumon",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "15% y hasta 12 cuotas sin interés",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Coordina visita y cotización por WhatsApp +56 9 5989 6092. El descuento acepta crédito o débito. Las 12 cuotas son solo con crédito. CAE referencial 1,47%. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/panorama-lumon",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "reserva o contratación asistida"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-43cbdd6527a351",
+    "name": "Parfumerie d’Aquitaine",
+    "bank": "Banco BICE",
+    "category": "Belleza y bienestar",
+    "discount": "10%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Compra en la web o identifícate como cliente en tienda. Sin acumulación. Usa las condiciones de aplicación de la ficha según el canal. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Usa como cupón los primeros seis dígitos de tu tarjeta elegible. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/parfumerie-daquitaine",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Av. Nueva Costanera 4010 local 1, Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-6e7f0a78542b8c",
+    "name": "Plant Me",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Pide descuento en tienda o ingresa el prefijo con asistencia web. Tope de descuento $30.000. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/plant-me",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "General O’Brien 2244, Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      2,
+      5
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "cap_clp": 30000,
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-4254dd4039386e",
+    "name": "Primeros Pueblos",
+    "bank": "Banco BICE",
+    "category": "Otros",
+    "discount": "15%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2027-01-01",
+    "terms": "Compra en las tiendas identificadas o en línea con débito o crédito BICE. Confirma con el comercio el paso de aplicación antes de pagar. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/primeros-pueblos",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Biobío",
+        "La Araucanía",
+        "Metropolitana"
+      ],
+      "branches": [
+        "Talcahuano, Av. Jorge Alessandri 3177 módulo MBL-112 Sector Aires piso 1",
+        "Temuco, Arturo Prat 427",
+        "Vitacura, Casa Costanera local 288"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-6124e45a253221",
+    "name": "Puppies and Kittens — Baños y productos",
+    "bank": "Banco BICE",
+    "category": "Mascotas",
+    "discount": "15%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Baños y productos sobre $30.000. Presenta cupón en tienda o aplícalo online. Excluye despacho y otras promociones. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BSPUPPIES. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/puppies-and-kittens",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Gerónimo de Alderete 1567, Vitacura",
+        "Av. Egaña 252 local 1, La Reina",
+        "Av. Las Condes 12751 locales 01 y 07"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      3
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "minimum_clp": 30000,
+    "minimum_operator": "gt",
+    "coupon_code": "BSPUPPIES",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-9d06a43111f863",
+    "name": "Puppies and Kittens — Consultas y vacunas",
+    "bank": "Banco BICE",
+    "category": "Mascotas",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Solo consultas y vacunas. Presenta cupón en tienda o aplícalo online. Excluye despacho y otras promociones. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BSVETERINARIA. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/puppies-and-kittens",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Gerónimo de Alderete 1567, Vitacura",
+        "Av. Egaña 252 local 1, La Reina",
+        "Av. Las Condes 12751 locales 01 y 07"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      3
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "coupon_code": "BSVETERINARIA",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-12401f1d8f5941",
+    "name": "Siegen",
+    "bank": "Banco BICE",
+    "category": "Belleza y bienestar",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "En siegen.cl sobre precio normal. Excluye accesorios, repuestos, despacho y acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Código público: BSSIEGEN26. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/siegen",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "BSSIEGEN26",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-446c027697943a",
+    "name": "Sonne Life",
+    "bank": "Banco BICE",
+    "category": "Energía / hogar",
+    "discount": "12 cuotas sin interés",
+    "card": "Crédito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Solo paneles solares en RM. CAE referencial 1,47%. Excluye Visa Universal, Empresarial y Business. Sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/sonne-life",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cuotas_sin_interes",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-0ba81d07385bd8",
+    "name": "Stanley Chile",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "25% y personalización a $1.000",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Compra en el portal de la alianza. Para personalización añade P al prefijo de la tarjeta. Excluye despacho y acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/stanley-chile",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-62fc4ec6360d6f",
+    "name": "Terra Force",
+    "bank": "Banco BICE",
+    "category": "Deportes",
+    "discount": "15% adicional",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica el prefijo de la tarjeta y paga con ella en tienda online. Excluye Cyber y Black Friday. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/terra-force",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      2
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-2a3a5d6a670bbf",
+    "name": "TESSA",
+    "bank": "Banco BICE",
+    "category": "Belleza y bienestar",
+    "discount": "25%",
+    "card": "Crédito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Pide la rebaja presencial al pagar. Tope por transacción. Excluye packs y acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/tessa",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Juan Bautista Pastene 3129, Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 30000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase"
+  },
+  {
+    "id": "reg70-872a3812ed9b2f",
+    "name": "Thermomix",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "Hasta 18 cuotas sin interés",
+    "card": "Crédito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2027-12-31",
+    "terms": "Solo personas naturales al día con el banco. Hasta 18 cuotas con crédito elegible. CAE referencial 1,02%. La ficha también anuncia un bono para TM6 sujeto al producto. Excluye despacho y acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/thermomix",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cuotas_sin_interes",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-9d861c15d8b2cf",
+    "name": "Torre",
+    "bank": "Banco BICE",
+    "category": "Compras",
+    "discount": "20% adicional",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-02-15",
+    "end": "2026-12-31",
+    "terms": "Aplica el código indicado en la ficha antes de pagar con la tarjeta. Excluye despacho, Cyber y Black Friday. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Usa como cupón los primeros seis dígitos de tu tarjeta elegible.",
+    "url": "https://banco.bice.cl/personas/beneficios/torre-1",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-fe3588e0f8ba5d",
+    "name": "Total Campers Chile",
+    "bank": "Banco BICE",
+    "category": "Automotriz",
+    "discount": "10%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica en campers nuevos y productos de camping de la tienda web. Usa el prefijo de la tarjeta como cupón. Sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/total-campers-chile",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-af4b10709d06a5",
+    "name": "Total Home",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "25% adicional",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica el prefijo de la tarjeta y paga con ella en la tienda online. La ficha detalla condiciones especiales para eventos Cyber y Black Friday. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/total-home-1",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-fd8a04eb356c61",
+    "name": "Tramonto Bar & Terrace — NOI Vitacura",
+    "bank": "Banco BICE",
+    "category": "Gastronomía",
+    "discount": "15%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Sobre la carta. Coordina reserva por el correo de la ficha y paga con Visa BICE. Excluye feriados, festivos y fechas especiales. Sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/noi-hotels",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Av. Nueva Costanera 3736, Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial",
+      "reserva o contratación asistida"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ],
+    "source_conditions_note": "Cupos y fechas de estadía sujetos a las condiciones de la fuente."
+  },
+  {
+    "id": "reg70-813bf23e61c403",
+    "name": "Trauko",
+    "bank": "Banco BICE",
+    "category": "Hogar",
+    "discount": "15%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "En línea usa el prefijo de la tarjeta y paga con la misma. En tienda paga directamente. Sin acumulación y fuera de Cyber o Black Friday. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/trauko",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "San Crescente 334, Las Condes",
+        "José Alcalde Délano 10492, Los Trapenses",
+        "Luis Pasteur 6411, Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      1,
+      2
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-2eabfef9e2050f",
+    "name": "Vanité",
+    "bank": "Banco BICE",
+    "category": "Moda",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Usa el prefijo como cupón al comprar. Aplica de jueves a domingo, sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/vanite-joyas-y-accesorios",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-16bc6d83672dfe",
+    "name": "Ventisquero",
+    "bank": "Banco BICE",
+    "category": "Alimentos",
+    "discount": "40%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Solo Reserva, Gran Reserva y Premium en formatos de 6 a 12 unidades de la tienda online. Beneficio personal y sin uso comercial. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Usa como cupón los primeros seis dígitos de tu tarjeta elegible. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/ventisquero-bice",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-312dc410cbce7a",
+    "name": "Vinopolis",
+    "bank": "Banco BICE",
+    "category": "Alimentos",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Compra en tienda web. Excluye despacho, ofertas del mes, Cyber y Black Friday. No acumulable. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. Usa como cupón los primeros seis dígitos de tu tarjeta elegible. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/vinopolis",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-9b1d8109799a94",
+    "name": "Whittard of Chelsea Chile",
+    "bank": "Banco BICE",
+    "category": "Alimentos",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Coordina por WhatsApp +56 9 7808 8604 o correo desde la ficha y pide la rebaja antes de pagar. Despacho a Chile excluido del descuento. Sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/whittard-of-chelsea-chile",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "reserva o contratación asistida"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-bdba2ba26691e2",
+    "name": "ZIA Café Bistró",
+    "bank": "Banco BICE",
+    "category": "Gastronomía",
+    "discount": "20%",
+    "card": "Crédito o débito Visa Banco BICE",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica a todo el menú. Identifícate como cliente al pagar. Sin acumulación. La regla general BICE excluye Visa Universal, Pago, Credivida, Business y Empresarial. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://banco.bice.cl/personas/beneficios/zia-cafe-bistro",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Av. El Rodeo 13453, Lo Barnechea"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-809dba014b962e",
+    "name": "COCHA",
+    "bank": "Banco Consorcio",
+    "category": "Viajes",
+    "discount": "3 a 12 cuotas sin interés",
+    "card": "Crédito Banco Consorcio",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "En todos los canales de COCHA. Impuesto de timbres a cargo del cliente. CAE referencial 1,1888% para $500.000 en 3 cuotas con costo total de $500.990. Pueden aplicar costos de la tarjeta. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://www.cocha.com/pago-en-cuotas",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cuotas_sin_interes",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-fee87deb8b3de5",
+    "name": "COCHA",
+    "bank": "Banco Internacional",
+    "category": "Viajes",
+    "discount": "3 o 7 cuotas sin interés",
+    "card": "Crédito Mastercard Classic, Gold, Black o DIRECTV Banco Internacional",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Para personas naturales al día. Compras nacionales en 3 o 7 cuotas. Excluye avances, casinos, juegos de azar y pago interbancario. Aplica impuesto de timbres e intereses moratorios o rotativos si se incumple el pago. CAE referencial 0,793% en 3 y 1,111% en 7 cuotas.",
+    "url": "https://www.cocha.com/pago-en-cuotas",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cuotas_sin_interes",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-d65415f9a49f00",
+    "name": "Papa John’s",
+    "bank": "Banco Internacional",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Mastercard Banco Internacional",
+    "start": "2026-01-04",
+    "end": "2026-12-27",
+    "terms": "Banco Internacional lista la campaña Mastercard. Bases Mastercard: mínimo $15.000, hasta 100.000 descuentos, web o app de Papa John’s. Usa los primeros seis dígitos de tu Mastercard como cupón antes de pagar. No acumulable.",
+    "url": "https://www.mastercard.com/cl/es/personal/experience-mastercard/priceless/promocion-papa-johns.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0
+    ],
+    "channels": [
+      "online"
+    ],
+    "minimum_clp": 15000,
+    "coupon_method": "first_six_card_digits",
+    "supporting_urls": [
+      "https://beneficios.internacional.cl/c/mastercard"
+    ]
+  },
+  {
+    "id": "reg70-66b140ef79a2fc",
+    "name": "Amares",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Av. Antonino Toro 995, Antofagasta. Pide el descuento al pagar. Tope por cuenta, sujeto a disponibilidad. Excluye propinas y acumulación. Se recomienda tarjeta física. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/amares-costafusion",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Antofagasta"
+      ],
+      "branches": [
+        "Av. Antonino Toro 995, Antofagasta"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-8dba377a47b244",
+    "name": "Amazon.com",
+    "bank": "Banco Security",
+    "category": "Compras",
+    "discount": "USD 30, 50 o 120 de descuento",
+    "card": "Crédito Mastercard One o Black One de Banco Security",
+    "start": "2026-11-20",
+    "end": "2026-12-31",
+    "terms": "Despacho a Chile. Usa MC30 desde USD 100 hasta USD 149,99, MC50 desde USD 150 hasta USD 299,99 o MC120 desde USD 300. Sujeto a stock. Acumulable con otras promociones, sin combinar códigos. Banco BICE es el emisor continuador. Aplican los productos Security especificados.",
+    "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/cupones-amazon-mastercard",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "issuer_legal": "Banco BICE",
+    "channels": [
+      "online"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-4183f1dc8693a5",
+    "name": "Amphora",
+    "bank": "Banco Security",
+    "category": "Moda",
+    "discount": "40%",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Solicita el descuento en tiendas físicas y paga con One. Tope por compra. No acumulable. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/amphora",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 30000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase"
+  },
+  {
+    "id": "reg70-f898a4e7cb4ba4",
+    "name": "Bife Sureño",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Lautaro 200, Los Ángeles. Pide el descuento al pagar. Tope por cuenta, sujeto a disponibilidad. Excluye propinas y acumulación. Se recomienda tarjeta física. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/bife-sureno",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Biobío"
+      ],
+      "branches": [
+        "Lautaro 200, Los Ángeles"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-7ec1718ad72100",
+    "name": "Cambalache",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Av. Vicente Pérez Rosales 1589, Puerto Varas. Pide el descuento al pagar. Tope por cuenta, sujeto a disponibilidad. Excluye propinas y acumulación. Se recomienda tarjeta física. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/cambalache",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Los Lagos"
+      ],
+      "branches": [
+        "Av. Vicente Pérez Rosales 1589, Puerto Varas"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-6a8f106d7da957",
+    "name": "Club House Country",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "23 Oriente 18 Norte 3201, Talca. Pide el descuento al pagar. Tope por cuenta, sujeto a disponibilidad. Excluye propinas y acumulación. Se recomienda tarjeta física. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/club-house-country",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Maule"
+      ],
+      "branches": [
+        "23 Oriente 18 Norte 3201, Talca"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-f735deba39f8d1",
+    "name": "Comercios de educación",
+    "bank": "Banco Security",
+    "category": "Educación",
+    "discount": "10 cuotas sin interés",
+    "card": "Crédito Mastercard Black One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Personas naturales sin mora. Solicita 10 cuotas en el comercio educacional nacional al pagar. Excluye avances. CAE referencial 1,45%. Aplica impuesto de timbres. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/10-cuotas-sin-interes-en-educacion",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cuotas_sin_interes",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-1ffbee88ac71c2",
+    "name": "Cuerovaca",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "50%",
+    "card": "Crédito Mastercard Black One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Paseo El Mañío 1659, Vitacura. Pide el descuento al pagar. Tope por cuenta, sujeto a disponibilidad. Excluye propinas y acumulación. Se recomienda tarjeta física. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/cuerovaca",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Paseo El Mañío 1659, Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 70000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-084686a9a0cc91",
+    "name": "De Lechón a Salmón",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Hochstetter 1019, Temuco. Pide el descuento al pagar. Tope por cuenta, sujeto a disponibilidad. Excluye propinas y acumulación. Se recomienda tarjeta física. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/de-lechon-salmon",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "La Araucanía"
+      ],
+      "branches": [
+        "Hochstetter 1019, Temuco"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-d7083167da372d",
+    "name": "Despegar",
+    "bank": "Banco Security",
+    "category": "Viajes",
+    "discount": "3 o 6 cuotas sin interés",
+    "card": "Crédito Mastercard One o Black One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Compra en bice.despegar.cl. Personas naturales. Excluye pagos por Servipag, recaudadoras y portales de pago. Impuesto de timbres a cargo del cliente, CAE referencial 1,36%. Sin acumulación. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/viajes/despegar",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cuotas_sin_interes",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "issuer_legal": "Banco BICE",
+    "channels": [
+      "online"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-da0539f773598a",
+    "name": "El Galpón",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Cochrane 816, Osorno. Pide el descuento al pagar. Tope por cuenta, sujeto a disponibilidad. Excluye propinas y acumulación. Se recomienda tarjeta física. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/el-galpon",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Los Lagos"
+      ],
+      "branches": [
+        "Cochrane 816, Osorno"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-ce5d6b78afed68",
+    "name": "Hotel Casa Real",
+    "bank": "Banco Security",
+    "category": "Viajes",
+    "discount": "$1.285.200 precio fijo por 2 noches",
+    "card": "Débito Debit o crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2027-04-30",
+    "terms": "Reserva por el canal indicado en la ficha. Oferta de domingo a viernes, excluidas noches del 24/12 y 31/12 de 2026. Solo habitación elegible para chilenos o residentes. Cupos limitados y tarifa no reembolsable, modificable hasta 30 días antes de viajar. Precio incluye IVA. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/viajes/hotel-casa-real",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "precio_fijo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Hotel Casa Real, Alto Jahuel, Buin"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "reserva o contratación asistida"
+    ],
+    "issuer_legal": "Banco BICE",
+    "windows": {
+      "purchase": {
+        "start": "2026-12-18",
+        "end": "2027-04-30"
+      },
+      "stay": {
+        "note": "Domingo a viernes, sin noches del 24/12/2026 ni 31/12/2026"
+      }
+    },
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-d0b180b9080f55",
+    "name": "Hotel VIK — Full Experience",
+    "bank": "Banco Security",
+    "category": "Viajes",
+    "discount": "60%",
+    "card": "Débito Debit o crédito Mastercard One de Banco Security",
+    "start": "2026-11-01",
+    "end": "2027-10-31",
+    "terms": "Reserva habitación Doble Suite Full Experience para chilenos o residentes. El precio divulgado ya aplica la rebaja. Reservas hasta el 22/12/2026 y desde el 03/01/2027. Excluye también viajes del 23/12 al 02/01. Tarifa no reembolsable, cambio hasta 30 días antes del viaje. Sujeto a disponibilidad. Banco BICE es el emisor continuador. Aplican los productos Security especificados.",
+    "url": "https://personas.bancosecurity.cl/beneficios/viajes/hotel-vik",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "O’Higgins"
+      ],
+      "branches": [
+        "Hotel VIK Chile, San Vicente de Tagua Tagua"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "reserva o contratación asistida"
+    ],
+    "issuer_legal": "Banco BICE",
+    "excluded_dates": [
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31",
+      "2027-01-01",
+      "2027-01-02"
+    ],
+    "windows": {
+      "purchase": {
+        "start": "2026-11-01",
+        "end": "2027-10-31"
+      },
+      "stay": {
+        "note": "Excluye viajes desde el 23/12/2026 hasta el 02/01/2027"
+      }
+    },
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-3a60d7621a9b21",
+    "name": "Kiara Nikkei",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "50%",
+    "card": "Crédito Mastercard Black One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "El Rodeo 13332, Lo Barnechea. Pide el descuento al pagar. Tope por cuenta, sujeto a disponibilidad. Excluye propinas y acumulación. Se recomienda tarjeta física. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/kiara-nikkei",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "El Rodeo 13332, Lo Barnechea"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      0
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 70000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-af9fa39a4bcf4d",
+    "name": "La Campiña",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Av. El Rodeo 13165, Lo Barnechea. Pide el descuento al pagar. Tope por cuenta, sujeto a disponibilidad. Excluye propinas y acumulación. Se recomienda tarjeta física. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/la-campina",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Av. El Rodeo 13165, Lo Barnechea"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      5
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-bb91bb334e3573",
+    "name": "La Dicha",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Alonso de Córdova 4355, local 202, Vitacura. Pide el descuento al pagar. Tope por cuenta, sujeto a disponibilidad. Excluye propinas y acumulación. Se recomienda tarjeta física. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/la-dicha",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Alonso de Córdova 4355, local 202, Vitacura"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-97aac4a72a71bf",
+    "name": "LG",
+    "bank": "Banco Security",
+    "category": "Tecnología",
+    "discount": "10% adicional y hasta 12 cuotas sin interés",
+    "card": "Débito Debit o crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Productos seleccionados en LG Chile. Usa el prefijo de la tarjeta en el campo cupón. Excluye envío, instalación, monitores, Cyber y Black Friday. Cuotas solo con crédito One para personas naturales sin mora. CAE referencial 1,47% y aplica impuesto de timbres. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/lg",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "issuer_legal": "Banco BICE",
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-883e4738046acb",
+    "name": "Mercado Libre — Cupón SECURITY15",
+    "bank": "Banco Security",
+    "category": "Compras",
+    "discount": "$15.000 de descuento",
+    "card": "Crédito Mastercard One o Black One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Compra desde $30.000 en mercadolibre.cl o app con cupón SECURITY15. Un uso por usuario de Mercado Libre en la campaña. Sujeto a fondo promocional y verificación al pagar. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/mercado-libre-mastercard",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "issuer_legal": "Banco BICE",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 15000,
+    "minimum_clp": 30000,
+    "coupon_code": "SECURITY15",
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase"
+  },
+  {
+    "id": "reg70-2439819cacfd42",
+    "name": "Mercado Libre — Cupón SECURITY30",
+    "bank": "Banco Security",
+    "category": "Compras",
+    "discount": "$30.000 de descuento",
+    "card": "Crédito Mastercard One o Black One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-22",
+    "terms": "Compra desde $60.000 en mercadolibre.cl o app con cupón SECURITY30. Un uso por usuario de Mercado Libre en la campaña. Sujeto a fondo promocional y verificación al pagar. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/mercado-libre-mastercard",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "issuer_legal": "Banco BICE",
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 30000,
+    "minimum_clp": 60000,
+    "coupon_code": "SECURITY30",
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase"
+  },
+  {
+    "id": "reg70-c92d34cde54450",
+    "name": "Nikkei 419",
+    "bank": "Banco Security",
+    "category": "Gastronomía",
+    "discount": "40%",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Av. San Martín 419, Viña del Mar. Pide el descuento al pagar. Aplica martes según la ficha individual. Tope por cuenta. Excluye propinas y acumulación. Sujeto a disponibilidad. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/gourmet/nikkei-419",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Valparaíso"
+      ],
+      "branches": [
+        "Av. San Martín 419, Viña del Mar"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "issuer_legal": "Banco BICE",
+    "days": [
+      2
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 40000,
+    "card_types": [
+      "credito"
+    ],
+    "cap_period": "purchase",
+    "cap_scope": "account"
+  },
+  {
+    "id": "reg70-8bdd63d282341a",
+    "name": "Tineco",
+    "bank": "Banco Security",
+    "category": "Hogar",
+    "discount": "Hasta 12 cuotas sin interés",
+    "card": "Crédito Mastercard One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2027-12-31",
+    "terms": "Solo tienda online, pagando mediante Mercado Pago. Personas naturales sin mora. Excluye avances. CAE referencial 1,47%. Aplica impuesto de timbres. No acumulable. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/tineco",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cuotas_sin_interes",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "issuer_legal": "Banco BICE",
+    "channels": [
+      "online"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-47c1c69334b56f",
+    "name": "Travel Security",
+    "bank": "Banco Security",
+    "category": "Viajes",
+    "discount": "3 o 6 cuotas sin interés",
+    "card": "Crédito Mastercard One o Black One de Banco Security",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Compra en el sitio de Travel Security para clientes. Personas naturales. Excluye pagos mediante recaudadoras o portales de pago. Impuesto de timbres a cargo del cliente, CAE referencial 1,36%. Sin acumulación. Banco BICE es el emisor continuador. Aplican los productos Security especificados. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://personas.bancosecurity.cl/beneficios/viajes/travel-security",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cuotas_sin_interes",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "issuer_legal": "Banco BICE",
+    "channels": [
+      "online"
+    ],
+    "card_types": [
+      "credito"
+    ]
+  },
+  {
+    "id": "reg70-07733ccb4244c9",
+    "name": "Alisha Perfumes",
+    "bank": "Coopeuch",
+    "category": "Belleza y bienestar",
+    "discount": "7% adicional",
+    "card": "Crédito o débito Coopeuch",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Aplica el prefijo de la tarjeta en alishaperfumes.cl. Excluye despacho y otros cupones.",
+    "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/213",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ],
+    "supporting_urls": [
+      "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf"
+    ]
+  },
+  {
+    "id": "reg70-5a27a986f68677",
+    "name": "Andes Salud — Preventivo de salud",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "$20.000 precio fijo",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Inscríbete en el sitio del convenio. Presenta cédula y usa I-Med con huella. Válido con Isapre o Fonasa B, C o D. Incluye evaluación médica y exámenes según la ficha. Sin acumulación. Confirma la sede participante.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-andes-salud470208.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "precio_fijo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-479076f1ef81e1",
+    "name": "Andes Salud — Preventivo oncológico",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "$35.000 precio fijo",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Presenta cédula y usa I-Med con huella. Válido con Isapre o Fonasa B, C o D. Sin acumulación. Confirma la sede participante con la red.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-andes-salud470.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "precio_fijo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-a20a36a26cebde",
+    "name": "Búho Chile — Vitaminas y suplementos",
+    "bank": "Coopeuch",
+    "category": "Farmacias",
+    "discount": "$2.000 adicional",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Obtén el código en el portal Coopeuch. La bonificación de $2.000 se limita a vitaminas y suplementos. La ficha también anuncia hasta 60% en medicamentos en el comercio, sin atribuir ese porcentaje completo al convenio. Despacho sujeto a condiciones. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/31",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-0e83c946d13d61",
+    "name": "Búho — Mascotas",
+    "bank": "Coopeuch",
+    "category": "Mascotas",
+    "discount": "Hasta 30%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Solicita código de socio para productos de mascotas en buhochile.com. Envío gratis según condiciones del sitio, sin acumulación con otras promociones de despacho o descuentos. Fondo mensual de $1.000.000. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/151",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-d4e8ac68792fec",
+    "name": "Clínica Everest — Prestaciones dentales",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "Hasta 62%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Sobre arancel base, sin límite según la ficha. Excluye laboratorios, insumos, pabellón y promociones. Incluye diagnóstico integral a $0. Agenda al 22 584 7120 e indica RUT.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-everest82.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-0067afdb289a5e",
+    "name": "Clínica Everest — Prevención e higiene",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "$19.990 precio fijo",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Mayores de 12 años, sujeto a evaluación. Excluye enfermedad periodontal y control posterior. Agenda al 22 584 7120 identificándote con RUT. Transferible o saldo a favor si queda sin uso.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-everest82189.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "precio_fijo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-b93eefe827c373",
+    "name": "Copec — Crédito Coopeuch",
+    "bank": "Coopeuch",
+    "category": "Combustible",
+    "discount": "$200 por litro de cashback",
+    "card": "Crédito Coopeuch",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Gasolina, diésel y parafina en App Copec con boleta. Tope de $5.000 por socio por día promocional. Fondo mensual $30.000.000 de la campaña. Abono en máximo 10 días hábiles. Precio de referencia $1.500/L. No acumulable.",
+    "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cashback",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      5
+    ],
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 5000,
+    "card_types": [
+      "credito"
+    ],
+    "reward_kind": "cashback",
+    "cap_period": "daily",
+    "cap_scope": "holder",
+    "clp_per_litre": 200,
+    "reviewed_cashback": true
+  },
+  {
+    "id": "reg70-8ab489cc646c9b",
+    "name": "Copec — Débito Coopeuch",
+    "bank": "Coopeuch",
+    "category": "Combustible",
+    "discount": "$100 por litro de cashback",
+    "card": "Débito Coopeuch",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Gasolina, diésel y parafina en App Copec con boleta. Tope de $5.000 por socio por día promocional, fondo mensual $30.000.000 de la campaña y abono en máximo 10 días hábiles. No acumulable.",
+    "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cashback",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      5
+    ],
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 5000,
+    "card_types": [
+      "debito"
+    ],
+    "reward_kind": "cashback",
+    "cap_period": "daily",
+    "cap_scope": "holder",
+    "clp_per_litre": 100,
+    "reviewed_cashback": true
+  },
+  {
+    "id": "reg70-bc96be3f2da52d",
+    "name": "Creado en Chile",
+    "bank": "Coopeuch",
+    "category": "Compras",
+    "discount": "10%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Obtén el código con tu cuenta de socio y aplícalo antes de pagar. Artesanía, moda, cuidado personal y gourmet. Acumula con promociones del portal, sin otros códigos. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/61",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-dcbd783e24a7a2",
+    "name": "Cruz Verde — Fragancias y vitaminas",
+    "bank": "Coopeuch",
+    "category": "Farmacias",
+    "discount": "15%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Solo artículos de la lista publicada, hasta 4 unidades iguales por día o boleta. Excluye packs, Oferta Ahorro Imperdible y locales de Rapa Nui, Cerro Sombrero y Mulchén. Indica RUT. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-cruz-verde.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-314cdcb6a9a27b",
+    "name": "Cruz Verde — Medicamentos, higiene y belleza",
+    "bank": "Coopeuch",
+    "category": "Farmacias",
+    "discount": "Hasta 20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Identifícate con RUT. Hasta 20% en genéricos y bioequivalentes, otros porcentajes por categoría. Excluye locales de Rapa Nui, Cerro Sombrero y Mulchén, packs y ofertas señaladas. Hasta 4 unidades del mismo producto por día o boleta. Ver exclusiones farmacéuticas en la ficha.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-cruz-verde98.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-9478177c4569f9",
+    "name": "Dactic",
+    "bank": "Coopeuch",
+    "category": "Compras",
+    "discount": "20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Compra en dactic.cl con el cupón del folleto de diciembre. Se verificó el canal web para ese corte. Excluye envío, Cyber, Black Friday y acumulación. Código público: COOPEUCH20.",
+    "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "COOPEUCH20",
+    "supporting_urls": [
+      "https://beneficioscoopeuch.cl/detalle-beneficio/197",
+      "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf"
+    ]
+  },
+  {
+    "id": "reg70-2cbe36b32817ea",
+    "name": "Dento Salud",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "Hasta 8%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Odontología y estética facial elegible. Para socio o familiar directo acreditando parentesco e indicando RUT. Excluye laboratorio, pabellón de cirugía compleja y servicios externalizados. Sin acumulación.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-dentosalud.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "supporting_urls": [
+      "https://www.beneficioscoopeuch.cl/detalle-beneficio/20"
+    ]
+  },
+  {
+    "id": "reg70-77375725bb6ea3",
+    "name": "El Club del Parrillero",
+    "bank": "Coopeuch",
+    "category": "Hogar",
+    "discount": "20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Obtén el código de socio y aplícalo a accesorios elegibles de la tienda web. Excluye despacho, Cyber, Black Friday y acumulación. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/206",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-e0eeaa2744c09b",
+    "name": "Farmacias Knop",
+    "bank": "Coopeuch",
+    "category": "Farmacias",
+    "discount": "15%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Aplica a PharmaKnop y Knop Laboratorios. Máximo 3 unidades del mismo producto y código. Identifícate con RUT en caja. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-full-farmacias-knop.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-4b37fe3710e907",
+    "name": "Fashion’s Park",
+    "bank": "Coopeuch",
+    "category": "Vestuario",
+    "discount": "30%",
+    "card": "Crédito o débito Coopeuch",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Tope por compra y 2 usos mensuales por socio sobre compras de hasta $35.000. En web usa Ventipay y en tienda indica el convenio. Excluye despacho y outlets de Coquimbo, Melipilla, Panamericana, Talca, Plaza de Armas, San Fernando, Concepción Centro, Puente Alto y Antofagasta. No acumulable. Fondo mensual $3.000.000. Las compras en cuotas Ventipay quedan excluidas según la ficha.",
+    "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/179",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "cap_clp": 10500,
+    "card_types": [
+      "credito",
+      "debito"
+    ],
+    "supporting_urls": [
+      "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf",
+      "https://fashionspark.com/pages/ubicacion-de-tiendas"
+    ],
+    "cap_period": "purchase"
+  },
+  {
+    "id": "reg70-5bee3ff7dae5ae",
+    "name": "Ferbus",
+    "bank": "Coopeuch",
+    "category": "Compras",
+    "discount": "20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Obtén el código de socio y aplícalo en el carrito de ferbus.cl antes de pagar. Excluye envío. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/77",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-045e3121475c23",
+    "name": "Feroz",
+    "bank": "Coopeuch",
+    "category": "Hogar",
+    "discount": "20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Obtén el código de socio y aplícalo a accesorios parrilleros de ferozchile.cl. Excluye Cyber, Black Friday y acumulación. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/203",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-08feb6ba95bb24",
+    "name": "Freemet",
+    "bank": "Coopeuch",
+    "category": "Hogar",
+    "discount": "15%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Obtén el código de socio y aplícalo en el carrito de freemet.cl. Productos de limpieza ecológicos. Excluye envío. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/113",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-dc8d194006a86c",
+    "name": "Full Baterías",
+    "bank": "Coopeuch",
+    "category": "Automotriz",
+    "discount": "15%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Venta e instalación de baterías Voltex. Domicilio sujeto a evaluación. Obtén cupón en el portal y preséntalo en Serviteca o por correo para agendar.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-full-baterias.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Gran Santiago, Padre Hurtado, Pirque, Colina y San José de Maipo"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial",
+      "reserva o contratación asistida"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-b4da13ff46e977",
+    "name": "Full Neumáticos",
+    "bank": "Coopeuch",
+    "category": "Automotriz",
+    "discount": "20% en servicios y 15% en neumáticos seleccionados",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Servicios elegibles de alineación, frenos, balanceo y revisión por kilometraje. Neumáticos Nexen, Lion Long, Windforce y Tracmax. Descarga el cupón para presentarlo en tienda o por correo. Sin acumulación.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-full-neumaticos.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Metropolitana"
+      ],
+      "branches": [
+        "Servitecas de Peñalolén, La Cisterna y Santiago Centro"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-ec69a990c4d3bf",
+    "name": "GENCEC",
+    "bank": "Coopeuch",
+    "category": "Energía / hogar",
+    "discount": "10%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Paneles solares. Indica RUT y convenio Coopeuch al cotizar. No acumulable. Consulta alcance de instalación.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-gencec.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Maule"
+      ],
+      "branches": [
+        "Cooperativa Eléctrica Curicó"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-01c686852e129b",
+    "name": "Glowup",
+    "bank": "Coopeuch",
+    "category": "Hogar",
+    "discount": "10% adicional",
+    "card": "Tarjeta Coopeuch",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Piscinas y juegos infantiles en glowup.cl. Compra sobre $29.990. Usa los primeros seis dígitos de la tarjeta como cupón.",
+    "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=3",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "minimum_clp": 29990,
+    "minimum_operator": "gt",
+    "coupon_method": "first_six_card_digits"
+  },
+  {
+    "id": "reg70-754b33e6488436",
+    "name": "Green Dolphin",
+    "bank": "Coopeuch",
+    "category": "Hogar",
+    "discount": "20%",
+    "card": "Convenio para socios Coopeuch",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Usa COOPEUCH20 en greendolphin.cl o solicita el convenio antes de pagar en tienda. Excluye despacho, Cyber, Black Friday y acumulación.",
+    "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "coupon_code": "COOPEUCH20"
+  },
+  {
+    "id": "reg70-aa80528fb04263",
+    "name": "Interclínica",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "30% en urgencias y 15% en escáner o resonancia",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Sobre copago tras previsión y seguro. Excluye pacientes particulares y medio de contraste. Identifícate con RUT. Confirma participación de la sede con la red.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-interclinica.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-e2b8de911dd26d",
+    "name": "Ipanema",
+    "bank": "Coopeuch",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Obtén el código en el portal de socios y úsalo en sandaliasipanema.cl. Excluye Cyber, despacho y acumulación. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/131",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-0cf7a62150401b",
+    "name": "Laboratorio Clínico Ancud",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "15%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Sobre el copago después de previsión y seguros. Aplica a Fonasa, Isapre y particulares. Presenta cédula e indica convenio.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-laboratorio-clinico-ancud.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Los Lagos"
+      ],
+      "branches": [
+        "Aníbal Pinto 308, Ancud"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "supporting_urls": [
+      "https://www.laboratorioancud.cl/contacto-2/",
+      "https://www.superdesalud.gob.cl/registro/laboratorio-clinico-ancud/"
+    ]
+  },
+  {
+    "id": "reg70-cbce59117475b5",
+    "name": "Lipigas",
+    "bank": "Coopeuch",
+    "category": "Energía / hogar",
+    "discount": "Hasta $5.000 y $500 adicional por app",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "$5.000 por carga de 45 kg, $3.500 en 15 kg, $3.000 en 11 kg y $1.000 en 5 kg. Hasta 3 compras mensuales y 2 cargas por compra. RUT en web, app o teléfono. $500 adicional al pagar en LipiApp. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-lipigas130.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online",
+      "reserva o contratación asistida"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-e2ce767370762e",
+    "name": "Mediclic Mascotas",
+    "bank": "Coopeuch",
+    "category": "Mascotas",
+    "discount": "15%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Para terapia conductual y veterinaria. Solicita por el formulario del convenio. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-mediclic286.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "supporting_urls": [
+      "https://www.mediclic.cl/beneficios/coopeuch"
+    ]
+  },
+  {
+    "id": "reg70-ceb0ed4a6bd16d",
+    "name": "Mediclic — Atención médica",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "Hasta 25%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Solo telemedicina y especialidades solicitadas por el formulario del convenio en mediclic.cl. Registro previo. Sin acumulación.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-mediclic.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "supporting_urls": [
+      "https://www.mediclic.cl/beneficios/coopeuch"
+    ]
+  },
+  {
+    "id": "reg70-f9b4b2f713e644",
+    "name": "Mundo Hogar — Hogar y compras",
+    "bank": "Coopeuch",
+    "category": "Hogar",
+    "discount": "Hasta 10%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "10% en vestuario, calzado, decoración y escolares, 5% en muebles y 2% en línea blanca. Indica el código en caja y confirma sucursales con el comercio. Código público: COOPEUCH. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/86",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "coupon_code": "COOPEUCH"
+  },
+  {
+    "id": "reg70-68c0d319477fab",
+    "name": "Mundo Hogar — Mascotas",
+    "bank": "Coopeuch",
+    "category": "Mascotas",
+    "discount": "Hasta 10%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Presenta en caja el código obtenido en el portal de socios. Solo categoría mascotas. No acumulable. La ficha consigna región del Biobío. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/87",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Biobío"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-7cb28ec973a4f6",
+    "name": "Neumáticos San Jorge",
+    "bank": "Coopeuch",
+    "category": "Automotriz",
+    "discount": "Hasta 25%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Incluye neumáticos, llantas y servicios de montaje, balanceo o alineación según la oferta. Indica RUT y convenio. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-neumaticos-san-jorge.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-14452c3017482a",
+    "name": "Olympikus",
+    "bank": "Coopeuch",
+    "category": "Deportes",
+    "discount": "20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Obtén el código de socio y úsalo en olympikus.cl. Aplica a zapatillas, vestuario y accesorios. Excluye Cyber, despacho y acumulación. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/44",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-e2ce9e1567654a",
+    "name": "Petrizzio",
+    "bank": "Coopeuch",
+    "category": "Belleza y bienestar",
+    "discount": "25%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Sobre productos de belleza y cuidado personal en petrizzio.cl. Aplica el código en el resumen de compra. Excluye despacho y acumulación. Código público: COOPEUCH.",
+    "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "COOPEUCH",
+    "supporting_urls": [
+      "https://beneficioscoopeuch.cl/detalle-beneficio/32"
+    ]
+  },
+  {
+    "id": "reg70-f3d7b8da33fb65",
+    "name": "Piccadilly",
+    "bank": "Coopeuch",
+    "category": "Vestuario",
+    "discount": "20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Obtén el código en el portal de socios y úsalo en calzadospiccadilly.cl. Excluye Cyber, despacho y acumulación. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/132",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      1,
+      2,
+      3
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-8b808f928899ae",
+    "name": "Pillin",
+    "bank": "Coopeuch",
+    "category": "Vestuario",
+    "discount": "10% adicional",
+    "card": "Crédito o débito Coopeuch",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica al vestuario y calzado en línea y en tiendas físicas. Usa como código los primeros seis dígitos de la tarjeta Coopeuch. La tarjeta prepago Dale tiene su propia ficha. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://www.beneficioscoopeuch.cl/detalle-beneficio/158",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "credito",
+      "debito"
+    ]
+  },
+  {
+    "id": "reg70-393c37c9218299",
+    "name": "Preunic — Bronceadores, bloqueadores y jabones",
+    "bank": "Coopeuch",
+    "category": "Belleza y bienestar",
+    "discount": "10%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Presenta RUT y menciona el convenio antes de pagar. Sin acumulación.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-preunic594.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-1af5685899e7dd",
+    "name": "Preunic — Juguetería y hogar",
+    "bank": "Coopeuch",
+    "category": "Hogar",
+    "discount": "20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Presenta RUT y menciona el convenio antes de pagar. Sin acumulación.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-preunic222.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-142bd16ccaa40c",
+    "name": "Preuniversitario UC",
+    "bank": "Coopeuch",
+    "category": "Educación",
+    "discount": "37% y matrícula gratis",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Sobre arancel anual de planes Básico y Básico Ciencias, presencial o en línea. Excluye cursos separados y acumulación. Matrícula en formulario del convenio o en sede identificándote como socio.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-preuniversitario-uc.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-e0a23939539ebd",
+    "name": "RedSalud Dental — Prestaciones",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "60%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Sobre Arancel Dental RedSalud 100 en especialidades, laboratorio y radiografías. Excluye insumos, aditamentos, injertos y prestaciones fuera de la red dental. Agenda con RUT. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-redsalud597.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-07a5d8d66fd0c4",
+    "name": "RedSalud — Exámenes preventivos",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "$0 precio fijo",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Socios pensionados o de 60 años o más incluidos en nómina. Un beneficio por socio con cédula e I-Med tras previsión y seguro. Fondo $50.000.000. Agenda al 600 718 6000, opción 0. Confirma requisitos en el convenio y la nómina.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-redsalud597271.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "precio_fijo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [
+        "Centros Médicos RedSalud participantes"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-1c845fa8b88173",
+    "name": "RedSalud — Pack prevención dental",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "$47.990 precio fijo",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Incluye diagnóstico e higiene dental completa. Para mayores de 6 años, sujeto a evaluación y cupo. Excluye caries activas, enfermedad periodontal y casos complejos. Agenda al 600 718 6000 con RUT. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-redsalud.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "precio_fijo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-8e78bae7d8eb55",
+    "name": "Salcobrand — Bonificación BFA45",
+    "bank": "Coopeuch",
+    "category": "Farmacias",
+    "discount": "Hasta 45% de bonificación",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Solo titulares pensionados o de 60 años o más inscritos en BFA45 y en nómina. Cédula y receta emitida hace menos de 30 días. 45% genéricos y bioequivalentes, 10% de marca según vademécum. Tope mensual y fondo $50.000.000. Aplica después del descuento de caja.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-salcobrand89.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 20000,
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "id": "reg70-1efc0d1054c193",
+    "name": "Salcobrand — Convenio socios",
+    "bank": "Coopeuch",
+    "category": "Farmacias",
+    "discount": "Hasta 25%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "25% genéricos, 20% recetario magistral y 6% en marca o consumo masivo elegible. Presenta RUT. Excluye Cenabast, vacunas, dermocosmética y otras categorías de la ficha. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-salcobrand.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-b77812de4d25ed",
+    "name": "Sitiosviajeros.cl",
+    "bank": "Coopeuch",
+    "category": "Turismo",
+    "discount": "Hasta 10%",
+    "card": "Socio con financiamiento Coopeuch",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Paquetes turísticos solo para socios con financiamiento Coopeuch. Cotiza por correo o teléfono en la ficha. Sin acumulación ni canje por efectivo.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-Sitiosviajeros.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "reserva o contratación asistida"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "reg70-23deed92ddc58d",
+    "name": "SuperZoo",
+    "bank": "Coopeuch",
+    "category": "Mascotas",
+    "discount": "20% primera compra",
+    "card": "Tarjeta Coopeuch",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Primera compra web. Regístrate en Cupones SuperZoo y usa los primeros seis dígitos de tu tarjeta Coopeuch en el carrito. No acumulable.",
+    "url": "https://beneficioscoopeuch.cl/strapi/uploads/brochure_socios_dic_30ad8fe5b1.pdf#page=7",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      2
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_method": "first_six_card_digits"
+  },
+  {
+    "id": "reg70-99ff7494f02afb",
+    "name": "Tefal Store",
+    "bank": "Coopeuch",
+    "category": "Hogar",
+    "discount": "10% adicional",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica a electrodomésticos en tefalstore.cl. El código se ingresa antes de pagar. Código público: COOPEUCHTEFAL. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/156",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "COOPEUCHTEFAL"
+  },
+  {
+    "id": "reg70-2b4a86c13ee6da",
+    "name": "Tika Foods",
+    "bank": "Coopeuch",
+    "category": "Alimentos",
+    "discount": "20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Solicita el código con acceso de socio y úsalo en la tienda web de snacks. Excluye Cyber, Black Friday y acumulación. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/201",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-c214bd55c5f941",
+    "name": "Tratur",
+    "bank": "Coopeuch",
+    "category": "Viajes",
+    "discount": "20%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-18",
+    "end": "2026-12-31",
+    "terms": "Aplica a bolsos, mochilas, vestuario y accesorios de la tienda online según la ficha. Obtén el código con sesión de socio y aplícalo antes de pagar. Excluye envío. El inicio comercial no figura en la fuente consultada. La fecha inicial del registro corresponde a la verificación.",
+    "url": "https://beneficioscoopeuch.cl/detalle-beneficio/43",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": false,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "reg70-0d107db51d713b",
+    "name": "Universidad Mayor — Admisión nueva",
+    "bank": "Coopeuch",
+    "category": "Educación",
+    "discount": "Hasta 45% y matrícula $0",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Hasta 45% en Advance y técnicos y hasta 20% en postgrados elegibles. Para estudiantes nuevos, extensivo a cónyuges e hijos. Contacta ejecutivo. Excluye pregrado diurno y especialidades médicas, odontológicas y de enfermería. Sin acumulación.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-umayor45.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_variable",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "reserva o contratación asistida"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "reg70-e96e6b7923a629",
+    "name": "Uno Salud Dental",
+    "bank": "Coopeuch",
+    "category": "Salud",
+    "discount": "60%",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Sobre arancel de la red. Excluye insumos de implantes, ortodoncia, análisis histopatológicos, laboratorio y pabellón. Solicita el convenio con RUT al 600 707 1010. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/descuento-socios-uno-salud-dental.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [
+        "Red Uno Salud Dental"
+      ],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "reg70-9ebbec6a1103bc",
+    "name": "VTR",
+    "bank": "Coopeuch",
+    "category": "Servicios",
+    "discount": "Hasta $18.000 mensuales",
+    "card": "Socio Coopeuch, sin tarjeta específica exigida en la ficha",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Solo Doble Pack elegible, sujeto a factibilidad y condición de socio. Incluye beneficio de streaming según plan hasta fecha publicada. Contrata por correo de convenios o al 600 800 9009 con RUT. Precios reajustables por IPC.",
+    "url": "https://www.dalecoopeuch.cl/blog/socios-vtr.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "reserva o contratación asistida"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "reg70-c540c06d866230",
+    "name": "Coderhouse",
+    "bank": "Dale Coopeuch",
+    "category": "Educación",
+    "discount": "20%",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "terms": "Aplica sobre el valor CoderBeca en la página de la alianza. Un uso por curso o carrera, sin tope publicado por la ficha. Paga con Dale. Código público: DALECODER.",
+    "url": "https://www.dalecoopeuch.cl/blog/20-coderhouse.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "coupon_code": "DALECODER",
+    "card_types": [
+      "prepago"
+    ]
+  },
+  {
+    "id": "reg70-3486fecc7c06e1",
+    "name": "Copec — Tarjeta Dale",
+    "bank": "Dale Coopeuch",
+    "category": "Combustible",
+    "discount": "$100 por litro de cashback",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Paga en App Copec con Dale y solicita boleta. Tope $5.000 por día de promoción por cliente. Bases de Dale indican abono hasta 10 días hábiles y fondo mensual $10.000.000. Revisa estaciones adheridas.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-copec384.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cashback",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      5
+    ],
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 5000,
+    "card_types": [
+      "prepago"
+    ],
+    "reward_kind": "cashback",
+    "cap_period": "daily",
+    "cap_scope": "holder",
+    "clp_per_litre": 100,
+    "reviewed_cashback": true
+  },
+  {
+    "id": "reg70-a8920ce13d9ac1",
+    "name": "Juan Valdez",
+    "bank": "Dale Coopeuch",
+    "category": "Gastronomía",
+    "discount": "$3.000 precio fijo",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Bebidas preparadas de todos los tamaños, una transacción semanal por cliente. Solo en tiendas físicas y pagando con Dale.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-juan-valdez.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "precio_fijo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      2,
+      4
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "card_types": [
+      "prepago"
+    ]
+  },
+  {
+    "id": "reg70-d79769370c3c57",
+    "name": "Natura",
+    "bank": "Dale Coopeuch",
+    "category": "Belleza y bienestar",
+    "discount": "20%",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Solo Natura.cl o App Natura. Un uso mensual por socio. Excluye consultoras, Botánica, outlet, bolsas, Creer para Ver, Biome, despacho y acumulación. Usa como cupón los primeros seis dígitos de tu tarjeta elegible.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-natura.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 30000,
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "prepago"
+    ],
+    "cap_period": "monthly",
+    "cap_scope": "holder"
+  },
+  {
+    "id": "reg70-8e0ab2e45a58b1",
+    "name": "Papa John’s",
+    "bank": "Dale Coopeuch",
+    "category": "Gastronomía",
+    "discount": "25%",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-03-24",
+    "end": "2026-12-27",
+    "terms": "Pide en web o app con mínimo $15.000 por transacción. Sin tope de descuento. Excluye despacho, propina y acumulación. Usa como cupón los primeros seis dígitos de tu tarjeta elegible.",
+    "url": "https://www.dalecoopeuch.cl/blog/papa-johns.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0
+    ],
+    "channels": [
+      "online"
+    ],
+    "minimum_clp": 15000,
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "prepago"
+    ],
+    "supporting_urls": [
+      "https://www.mastercard.com/cl/es/personal/experience-mastercard/priceless/promocion-papa-johns.html"
+    ]
+  },
+  {
+    "id": "reg70-38bb7422bd1646",
+    "name": "PetWoow",
+    "bank": "Dale Coopeuch",
+    "category": "Mascotas",
+    "discount": "10%",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Compra de artículos para mascotas por más de $29.990 en petwoow.cl. Usa el prefijo como cupón. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-petwoow.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "minimum_clp": 29990,
+    "minimum_operator": "gt",
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "prepago"
+    ]
+  },
+  {
+    "id": "reg70-76f7b725564b5a",
+    "name": "Pillin",
+    "bank": "Dale Coopeuch",
+    "category": "Vestuario",
+    "discount": "10%",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Aplica el prefijo de la tarjeta antes de pagar en tienda o web. Excluye envío y acumulación.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-pillin.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "coupon_method": "first_six_card_digits",
+    "card_types": [
+      "prepago"
+    ]
+  },
+  {
+    "id": "reg70-d917a404f9f57e",
+    "name": "Primera compra con Dale",
+    "bank": "Dale Coopeuch",
+    "category": "Compras",
+    "discount": "30% cashback",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-06-01",
+    "end": "2026-12-31",
+    "terms": "Una vez por usuario sobre la primera compra desde $2.000. Excluye reversas, anulaciones y pagos de cuentas desde la app. Abono el viernes de la semana siguiente. Sujeto a stock y no acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/primera-compra228.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cashback",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "cap_clp": 5000,
+    "minimum_clp": 2000,
+    "card_types": [
+      "prepago"
+    ],
+    "reward_kind": "cashback",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "reg70-76699fd3c2cf99",
+    "name": "Pronto Copec — Completo Palta Hass",
+    "bank": "Dale Coopeuch",
+    "category": "Gastronomía",
+    "discount": "$2.000 precio fijo",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Un canje por día de promoción en Pronto, Pronto Express o Punto Copec. Cupón de App Copec y pago Dale Mastercard. Stock semanal 20.992 cupones.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-pronto-copec.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "precio_fijo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      3
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "card_types": [
+      "prepago"
+    ]
+  },
+  {
+    "id": "reg70-b3320e51fd26ca",
+    "name": "Pronto Copec — Papas fritas grandes",
+    "bank": "Dale Coopeuch",
+    "category": "Gastronomía",
+    "discount": "$1.000 precio fijo",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Sábados y domingos según los términos detallados. Un canje diario en Pronto, Pronto Express o Punto Copec, con cupón App Copec y Dale Mastercard. Stock semanal 22.857. Se aplicó el calendario de los términos detallados sobre la ficha resumida.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-pronto-copec232.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "precio_fijo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online",
+      "presencial"
+    ],
+    "days": [
+      0,
+      6
+    ],
+    "channels": [
+      "online",
+      "presencial"
+    ],
+    "card_types": [
+      "prepago"
+    ]
+  },
+  {
+    "id": "reg70-2fd3b7ec0969f9",
+    "name": "Servicios básicos — Cuarta cuenta",
+    "bank": "Dale Coopeuch",
+    "category": "Servicios",
+    "discount": "100% cashback de la cuenta de mayor valor",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-06-01",
+    "end": "2026-12-31",
+    "terms": "Paga al menos cuatro cuentas de comercios distintos dentro del mes desde Pago de cuentas en la app Dale. Abono dentro de siete días tras cierre del mes. Fondo mensual $1.000.000. La primera cuenta con cashback se aplica antes de contar las siguientes cuatro.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-pago-cuentas-2025421318.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cashback",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 3000,
+    "card_types": [
+      "prepago"
+    ],
+    "reward_kind": "cashback",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "reg70-5f03d166e98ca2",
+    "name": "Servicios básicos — Primera cuenta",
+    "bank": "Dale Coopeuch",
+    "category": "Servicios",
+    "discount": "100% cashback de la primera cuenta",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-06-01",
+    "end": "2026-12-31",
+    "terms": "Una vez por usuario en Pago de cuentas de la app. Si pagas varias juntas se usa la de menor valor. Abono el viernes siguiente a la semana de compra. Fondo mensual $1.000.000. Se aplica antes del 4x3.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-pago-cuentas-2025421.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cashback",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 3000,
+    "card_types": [
+      "prepago"
+    ],
+    "reward_kind": "cashback",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "reg70-8a6c6f69cb9917",
+    "name": "Suscripciones — Cuarta plataforma",
+    "bank": "Dale Coopeuch",
+    "category": "Entretenimiento",
+    "discount": "100% cashback de la suscripción de menor valor",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-06-01",
+    "end": "2026-12-31",
+    "terms": "Paga directamente al menos cuatro plataformas elegibles distintas en el mes con la tarjeta. Incluye Netflix, Spotify, Disney+, Max y otras de las bases. Excluye intermediarios. Fondo mensual $1.300.000. Abono dentro de siete días tras cierre del mes.",
+    "url": "https://www.dalecoopeuch.cl/blog/suscripciones391.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cashback",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 3000,
+    "card_types": [
+      "prepago"
+    ],
+    "reward_kind": "cashback",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "reg70-ad5f5ff29ae91d",
+    "name": "Transvip",
+    "bank": "Dale Coopeuch",
+    "category": "Transporte",
+    "discount": "10%",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Usa el cupón en web o app. Tope de $3.000 y stock total de 30 cupones. Sin acumulación. Código público: COOPEUCHDICIEMBRE26.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-transvip.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 3000,
+    "coupon_code": "COOPEUCHDICIEMBRE26",
+    "card_types": [
+      "prepago"
+    ]
+  },
+  {
+    "id": "reg70-5dd7affafecb47",
+    "name": "Uber, DiDi y Cabify",
+    "bank": "Dale Coopeuch",
+    "category": "Transporte",
+    "discount": "10% cashback",
+    "card": "Prepago Dale Coopeuch Mastercard",
+    "start": "2026-06-01",
+    "end": "2026-12-31",
+    "terms": "Primera compra semanal elegible de $3.000 o más, sábado o domingo. Tope semanal $3.000 por usuario. Abono el viernes de la semana siguiente. Fondo mensual $500.000. No acumulable.",
+    "url": "https://www.dalecoopeuch.cl/blog/cashback-uber-didi-cabify.html",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cashback",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [],
+      "branches": [],
+      "status": "unspecified"
+    },
+    "purchase_channels": [
+      "online"
+    ],
+    "days": [
+      0,
+      6
+    ],
+    "channels": [
+      "online"
+    ],
+    "cap_clp": 3000,
+    "minimum_clp": 3000,
+    "card_types": [
+      "prepago"
+    ],
+    "reward_kind": "cashback",
+    "cap_period": "weekly",
+    "cap_scope": "holder",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "reg70-f5fd2f4707f2ec",
+    "name": "Cuentas de luz y agua",
+    "bank": "Héroes Prepago",
+    "category": "Servicios",
+    "discount": "100% cashback",
+    "card": "Tarjeta Héroes Prepago activa y afiliación vigente a Caja Los Héroes",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Una devolución por cliente para cuentas de agua o luz. La ficha no precisa el canal de pago. Stock total 10.000 devoluciones. Abono dentro de los primeros 10 días hábiles del mes siguiente con la tarjeta activa. El resumen y los legales discrepan sobre el máximo conjunto con combustible. No acumules ambos topes en una estimación.",
+    "url": "https://www.heroesprepago.cl/page/cashback-cuentas-basicas",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cashback",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cap_clp": 10000,
+    "card_types": [
+      "prepago"
+    ],
+    "reward_kind": "cashback",
+    "supporting_urls": [
+      "https://www.heroesprepago.cl/"
+    ],
+    "cap_period": "campaign",
+    "cap_scope": "holder",
+    "usage_limit": 1,
+    "usage_period": "campaign",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "reg70-483858b08f2d6c",
+    "name": "Estaciones de servicio — Bencina y parafina",
+    "bank": "Héroes Prepago",
+    "category": "Combustible",
+    "discount": "100% cashback",
+    "card": "Tarjeta Héroes Prepago activa y afiliación vigente a Caja Los Héroes",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "terms": "Una devolución por cliente para bencina o parafina en estaciones de servicio del país. Excluye comida y otros productos. Stock total 5.000 devoluciones. Abono dentro de 10 días hábiles del mes siguiente con la tarjeta activa. El máximo conjunto con cuentas básicas requiere confirmación.",
+    "url": "https://www.heroesprepago.cl/page/cashback-cuentas-basicas",
+    "checked": "2026-12-18",
+    "manual696": true,
+    "benefit_type": "cashback",
+    "commercial_start_verified": true,
+    "geography": {
+      "regions": [
+        "Nacional"
+      ],
+      "branches": [],
+      "status": "explicit"
+    },
+    "purchase_channels": [
+      "presencial"
+    ],
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "channels": [
+      "presencial"
+    ],
+    "cap_clp": 4000,
+    "card_types": [
+      "prepago"
+    ],
+    "reward_kind": "cashback",
+    "supporting_urls": [
+      "https://www.heroesprepago.cl/"
+    ],
+    "cap_period": "campaign",
+    "cap_scope": "holder",
+    "usage_limit": 1,
+    "usage_period": "campaign",
+    "reviewed_cashback": true
   }
 ]
