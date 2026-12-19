@@ -78,6 +78,29 @@ def run():
                 page.locator('#search').fill('La Fête')
                 result.click()
                 check_badge(page)
+                page.locator('#detail [data-action=close]').click()
+                page.locator('#search').fill('')
+                coupons=page.locator('#results .sgCoupon [data-detail]')
+                ids=lambda: coupons.evaluate_all('els=>els.map(e=>e.dataset.detail)')
+                first=ids()
+                assert len(first)==15
+                shortcuts=page.locator('.pure-shortcuts > button')
+                assert shortcuts.count()==3
+                assert shortcuts.evaluate_all("els=>new Set(els.map(e=>e.offsetTop)).size===1")
+                menu=page.locator('#exploreToggle')
+                options=page.locator('#exploreOptions')
+                assert not options.is_visible()
+                menu.click()
+                assert options.locator('[data-page=nearby]').is_visible()
+                assert options.locator('[data-action=ranking]').is_visible()
+                menu.press('Escape')
+                assert not options.is_visible()
+                page.locator('#moreResults [data-action=more]').click()
+                expanded=ids()
+                assert expanded[:15]==first and len(set(expanded))==len(expanded)==30
+                page.locator('#search').fill('la fete')
+                page.locator('#search').fill('')
+                assert ids()==first
                 assert not errors,errors
                 context.close()
                 print(name,'OK',flush=True)
