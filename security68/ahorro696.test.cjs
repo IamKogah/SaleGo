@@ -1,0 +1,32 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {empty,summarize}=require('../site/ahorro.js');
+const row={id:'x',category:'Súper',date:'2026-12-31',amount:3000,paid:9000,estimate:4000};
+test('El presupuesto usa el pago neto y no vuelve a descontar el ahorro',()=>{
+ const db=empty();
+ db.entries=[row,{...row,id:'b',estimate:null,amount:1000,paid:5000}];
+ db.budgets=[{id:'a',category:'Súper',month:'2026-12',limit:12000}];
+ const t=summarize(db,[],'2026-12');
+ assert.deepEqual([t.paid,t.saved,t.estimate,t.paired,t.count],[14000,4000,4000,3000,1]);
+ assert.equal(t.groups[0].paid-t.groups[0].limit,2000);
+});
+test('Año nuevo, presupuestos sin movimientos y registros eliminados',()=>{
+ const db=empty();
+ db.entries=[row,{...row,id:'b',date:'2027-01-01',deletedAt:'2027-01-02'}];
+ db.budgets=[{id:'a',category:'Farmacias',month:'2027-01',limit:20000}];
+ const t=summarize(db,[],'2027-01');
+ assert.equal(t.groups.length,1);
+ assert.equal(t.groups[0].limit,20000);
+ assert.equal(t.saved,0);
+ assert.equal(summarize(db,[],'2026-12').groups[0].limit,null);
+});
+test('El historial anterior no inventa gastos ni entra en la comparación',()=>{
+ const db=empty();
+ db.entries=[row,{...row,id:'z',paid:-1},{...row,id:'f',amount:0.7}];
+ const legacy=[{date:'2026-12-05',name:'Café',amount:500,id:'old'}];
+ const t=summarize(db,legacy,'2026-12');
+ assert.deepEqual([t.paid,t.saved,t.paired,t.missing],[9000,3500,3000,1]);
+ assert.equal(t.groups[1].category,'Sin categoría');
+ assert.equal(t.groups[1].rows[0].paid,null);
+ assert.equal(legacy[0].paid,undefined);
+});

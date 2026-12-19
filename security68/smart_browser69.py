@@ -236,9 +236,47 @@ def main():
     page.locator('#smartDiscount69Form button[type=submit]').click()
     assert '6.000' in page.locator('#sd69result').inner_text()
     assert '24.000' in page.locator('#sd69result').inner_text()
+    # Estimates are transient until the actual amounts are confirmed.
+    assert page.evaluate("Ahorro.current()")==0
+    page.locator('#sd69result button').click()
+    assert page.input_value('#ahPaid')=='24000'
+    assert page.input_value('#ahAmount')=='6000'
+    page.fill('#ahAmount','5000')
+    page.select_option('#ahCategory','Súper')
+    page.click('#ahForm button.primary')
+    assert page.evaluate("Ahorro.current()")==5000
+    assert '1.000 menos' in page.inner_text('#ahPanel')
+    page.click('.ahGroup [data-ah="budget"]')
+    page.fill('#ahLimit','20000')
+    page.click('[data-ah-form="budget"] button.primary')
+    assert 'Exceso de $4.000' in page.inner_text('#ahPanel')
+    page.click('[data-ah="prev"]')
+    assert not page.locator('.ahGroup').count()
+    page.click('[data-ah="next"]')
+    assert page.locator('.ahGroup progress').count()==1
+    page.evaluate("window.testOffer=offers.find(o=>eligible(o)&&applies(o,today())&&!o.day_unknown59&&!disputed693(o)&&o.checked<=today()&&o.checked>=add(today(),-7));fav.add(testOffer.id);go('favorites')")
+    page.click('[data-ah="plan"]')
+    page.fill('#planName','Compra del mes')
+    page.locator('#planChoices input').first.check()
+    page.click('[data-ah-form="plan"] button.primary')
+    page.click('.ahGroup summary')
+    page.click('[data-ah="sharePlan"]')
+    summary=page.input_value('#ahText')
+    assert 'Compra del mes' in summary and 'https://' in summary and '24.000' not in summary
+    page.click('#detail .close')
+    page.evaluate('detail(testOffer.id)')
+    page.click('[data-ah="report"]')
+    page.select_option('#ahReason','Tope')
+    page.click('[data-ah-form="report"] button.primary')
+    assert 'Tope' in page.input_value('#ahText')
+    page.click('#detail .close')
     page.evaluate("go('cards')")
     page.locator('[data-remove-card69="0"]').click()
     assert 'No has configurado tarjetas' in page.locator('body').inner_text()
+    page.evaluate("accountSwitch60('isolated-test',false);go('savings')")
+    assert page.evaluate("Ahorro.current()")==0
+    page.evaluate("accountSwitch60('',false);go('savings')")
+    assert page.evaluate("Ahorro.current()")==5000
     assert not errors,errors
     ctx.close()
     # Use an independent guest session for the regional verification window.
