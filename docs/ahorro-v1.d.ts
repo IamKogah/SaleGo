@@ -7,10 +7,10 @@ type Registro<T> = {id:string; createdAt:string; updatedAt:string} &
   (T & {deletedAt?:never} | {deletedAt:string});
 export interface AhorroLocalV1 {
  version: 1;
- incomes?: Registro<{date:Dia; name:string; amount:number}>[];
+ incomes?: Registro<{date:Dia; name:string; amount:number; source?:"statement"; batchId?:string}>[];
  entries: Registro<{
   date:Dia; category:Rubro; name:string; paid:number; amount:number;
-  estimate:number|null; offerId:string|null; source:'manual'|'offer'|'simulation';
+  estimate:number|null; offerId:string|null; batchId?:string; source:'statement'|'manual'|'offer'|'simulation';
  }>[];
  budgets: Registro<{month:Mes; category:Rubro; limit:number}>[];
  plans: Registro<{date:Dia; name:string; offerIds:string[]}>[];

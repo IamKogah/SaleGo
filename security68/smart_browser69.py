@@ -281,6 +281,28 @@ def main():
     assert page.evaluate("load('ahorro-v1',{}).incomes[0].deletedAt")
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
+    # Synthetic bank statement. No file or form submission to an external server.
+    fixture={'name':'demo.csv','mimeType':'text/csv','buffer':('Fecha;Glosa;Cargos;Abonos\n01/12/2026;Sueldo;;50000\n02/12/2026;Jumbo;2000;\n03/12/2026;Transferencia propia;1000;').encode()}
+    for attempt in range(2):
+        page.click('[data-ah="statement"]')
+        page.set_input_files('#statementFile',fixture)
+        page.check('#statementUpload input[type=checkbox]')
+        page.click('#statementUpload button.primary')
+        page.wait_for_selector('#statementReview')
+        assert page.locator('.stmtRow').count()==3
+        assert not page.locator('.stmtRow input').last.is_checked()
+        if attempt==0:
+            assert '2 seleccionados' in page.inner_text('#statementTotals')
+            assert page.evaluate("load('ahorro-v1',{}).entries.length")==2
+            page.click('#statementCommit')
+            assert '18.000' in page.inner_text('.finHero')
+        else:
+            assert page.is_disabled('#statementCommit')
+            page.click('#detail .close')
+    page.locator('#finData details').filter(has_text='Cartolas importadas').locator('summary').click()
+    page.once('dialog',lambda d:d.accept())
+    page.click('[data-ah="undoStatement"]')
+    assert '30.000' in page.inner_text('.finHero')
     page.evaluate("window.testOffer=offers.find(o=>eligible(o)&&applies(o,today())&&!o.day_unknown59&&!disputed693(o)&&o.checked<=today()&&o.checked>=add(today(),-7));fav.add(testOffer.id);go('favorites')")
     assert page.locator('#results .sgCoupon').count()>0
     assert page.locator('#results .offer').count()==0
