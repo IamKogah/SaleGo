@@ -8,6 +8,7 @@ from urllib.parse import urldefrag, urljoin, urlsplit
 from urllib.request import Request, build_opener
 from urllib.robotparser import RobotFileParser
 
+from activation696 import FINTECH
 from commercial695 import FILES, HOLDS, RESEARCH, ROOT, day_now, read, urlkey
 from precision673 import HOSTS, NoRedirect, UA, catalog_source
 
@@ -55,12 +56,15 @@ RESEARCH_HOSTS = {
 } | set().union(*HOSTS.values())
 
 
+MP_TERMS = {row['url'] for row in FINTECH.values() if row['bank']=='Mercado Pago'}
+
+
 def urls():
     targets = defaultdict(set)
     def add(url):
         urlkey(url)
         host = urlsplit(url).netloc
-        if host not in RESEARCH_HOSTS:
+        if host not in RESEARCH_HOSTS and not (host=='api.mercadopago.com' and url in MP_TERMS):
             raise ValueError('Dominio no revisado')
         targets[host].add(urldefrag(url).url)
     for name in FILES:
