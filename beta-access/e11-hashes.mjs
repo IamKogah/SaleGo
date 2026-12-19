@@ -1,4 +1,4 @@
-export const build = "7.0.0-cupones.2";
+export const build = "7.0.0-cupones.3";
 export const hashes = Object.freeze({
   "/analytics694.js": "a7818b2cf30ec4a5b11182b303e248f528464314436f78eeaed0b0b29f1a88ed",
   "/brand/home-sushi.webp": "00866006dc55076ef5b533fcadc3d5ae48db5ec86c0601a3736b1b080563ca6d",
@@ -8,13 +8,13 @@ export const hashes = Object.freeze({
   "/brand/logo_claro.svg": "12acced448fc1d3ce1ba935680695a13dea5d0e4d0e4d426fba4f3dabb96a8c7",
   "/brand/logo_oscuro.svg": "4872176eafb01632c20a37206cd7d0f1d89216b7f7ee3c6b36cd8f6aac17209e",
   "/brand/savings_ribbon.svg": "db637ebc5bb2e7736d7c858bd6dfe9fc4e93b00c4a675eebadfcac3570a646bb",
-  "/brand/visual-refresh.css": "eda530592a185b1b7c015a5f3bcde52f1b76d7d4a5fe8971176f5f8f5058db7b",
+  "/brand/visual-refresh.css": "0fcc5fd7e917422553241646c65f38a3b1cfda7925753ffbedc811b85d191b36",
   "/campanas693.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "/estado.json": "cdb72c5e4c127bfe7c44ecabfd39225fa68cce7673d993dbacb79c4e9edbe398",
   "/health68.js": "2aa368ce69cbb0418f59d8a47510b6d93926b79277adfc968f5b2ddddf6dc13e",
   "/icon-192.png": "50794f7a1134c2a40c573854bc36e38fee38c450f6ae59bf039be00d401ae27e",
   "/icon-512.png": "f6afcb2133915b2d57f37e9dde4c3eb59b4258533b73fe4fe37e38c61232f9ff",
-  "/index.html": "5677c7ab076eea52bc68ce740a252447360a7c3f2c345e6b470a2f5273fdb0f2",
+  "/index.html": "b61860530ff1447e3350294d78ce8ca4a2c07fdb6b57cb58be5af5e1d9a8f080",
   "/itau_expansion.json": "10227050d2a3c952a87a57dcc06218357d7594e3f870635fca3e8037ac3c7631",
   "/itau_precision.json": "c713b32096c3f23d9748d219b77c3975013051667c4fe3ad08d326cbd285da3e",
   "/lifecycle696.js": "76350d0520a4d64ec475ec8951a73f23ccb71feb0cc68d1ba28aa6141da69278",
@@ -30,5 +30,5 @@ export const hashes = Object.freeze({
   "/vendor/leaflet/images/marker-shadow.png": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
   "/vendor/leaflet/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
   "/vendor/leaflet/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
-  "/version.json": "c84beacea0e16e3d455d2d7ff9c45588772b0999081f5ee2160dc5d57a55de20"
+  "/version.json": "3d71be12b45be72eca77948cef822a141bd6ab1948e5d7bd3bb87a1e1864eec5"
 });
