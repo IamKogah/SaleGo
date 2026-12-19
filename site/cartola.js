@@ -113,11 +113,12 @@ function review(items,db,pdf=false){
  for(const x of db.entries)if(!x.deletedAt)existing.add(key(x.date,x.paid,'expense'));
  for(const x of db.incomes||[])if(!x.deletedAt)existing.add(key(x.date,x.amount,'income'));
  return items.map(x=>{
-  const k=key(x.date,x.amount,x.kind),duplicate=existing.has(k)||seen.has(k);
-  seen.add(k);
+  const k=key(x.date,x.amount,x.kind),within=x.ordinal?k+'|'+x.ordinal:k;
+  const duplicate=existing.has(k)||seen.has(within);
+  seen.add(within);
   const internal=x.transfer&&(/entre cuentas|cuenta propia|traspaso propio|transferencia propia/.test(normalize(x.name))||
    items.some(y=>y.transfer&&y.date===x.date&&y.kind!==x.kind&&y.amount===x.amount));
-  const reason=duplicate?'Posible duplicado':internal?'Posible transferencia propia':x.transfer?'Confirma si es un traspaso propio':x.uncertain?'Confirma el tipo de movimiento':pdf?'Revisa la lectura del PDF':'';
+  const reason=duplicate?'Posible duplicado':x.refund?'Devolución, revisa antes de incluir':internal?'Posible transferencia propia':x.transfer?'Confirma si es un traspaso propio':x.uncertain?'Confirma el tipo de movimiento':pdf?'Revisa la lectura del PDF':'';
   return {...x,duplicate,reason,include:!reason};
  });
 }
@@ -136,17 +137,76 @@ function validateExcel(buffer){
   pos+=46+data.getUint16(pos+28,true)+data.getUint16(pos+30,true)+data.getUint16(pos+32,true);
  }
 }
-function pdfRows(items){
- const lines=[];
- let heads;
+// Mercado Pago Chile uses left-aligned column anchors. Do not rely on page size
+// or the presence of a merchant. Its running summary is independent of the rows.
+function mercadoPagoPage(words){
+ const fields=['fecha de acreditacion','tipo de movimiento','tipo de transaccion','id de transaccion','moneda','monto de transaccion','otros conceptos','nombre del comercio'];
+ const anchors=fields.map(f=>words.find(w=>normalize(w.s)===f));
+ if(!anchors[0]||!anchors[5])return null;
+ if(anchors.some((a,i)=>!a||Math.abs(a.y-anchors[0].y)>3||(i&&a.x<=anchors[i-1].x)))
+  throw Error('No se reconocen todas las columnas de Mercado Pago. Prueba con el CSV.');
+ const summary=['balance inicial','depositos','debitos','balance final'].map(label=>{
+  const h=words.find(w=>w.y>anchors[0].y&&normalize(w.s)===label);
+  if(!h)return null;
+  const cell=words.find(w=>w.y<h.y&&w.y>anchors[0].y&&Math.abs(w.x-h.x)<3&&pesos(w.s)!==null);
+  return cell?pesos(cell.s):null;
+ });
  const rows=[];
- const words=items.filter(w=>clean(w.str)).map(w=>({x:w.transform[4],y:w.transform[5],s:clean(w.str),width:w.width})).sort((a,b)=>b.y-a.y);
+ for(const line of linesOf(words)){
+  if(line[0].y>=anchors[0].y-3)continue;
+  const cells=fields.map(()=>'');
+  for(const w of line){
+   const i=anchors.findLastIndex(a=>w.x>=a.x-3);
+   if(i>=0)cells[i]=(cells[i]+' '+w.s).trim();
+  }
+  const [stamp,direction,description,reference,currency,amount,other,merchant]=cells;
+  if(!day(stamp)&&!/^CLP$/i.test(currency)&&!/^(cargo|abono)$/i.test(direction))continue;
+  const value=pesos(amount),type=normalize(direction);
+  if(!day(stamp)||!description||normalize(currency)!=='clp'||!value||
+     (type!=='abono'&&type!=='cargo')||(type==='abono')!==(value>0)||pesos(other)!==0)
+   throw Error('No se pudo verificar un movimiento de Mercado Pago. Revisa la moneda y los montos o usa el CSV.');
+  rows.push({stamp,description,merchant,reference,value});
+ }
+ return {rows,summary:summary.every(Number.isSafeInteger)?summary:null};
+}
+function mercadoPagoStatement(pages,now){
+ if(pages.some(p=>!p))throw Error('No se pudieron leer todas las páginas de Mercado Pago. Usa el PDF completo o CSV.');
+ const movements=pages.flatMap(p=>p.rows);
+ if(!movements.length||movements.length>500)throw Error('Se necesitan entre 1 y 500 movimientos de Mercado Pago.');
+ let credit=0,debit=0;
+ const ids=new Map();
+ const items=movements.map(({stamp,description,merchant,reference,value})=>{
+  const date=day(stamp);
+  if(!date||date>now)throw Error('La cartola contiene fechas no válidas o futuras.');
+  const label=normalize(description);
+  const name=(merchant?description+' · '+merchant:description).replace(/\d{7,}/g,'•••').slice(0,100);
+  if(value>0)credit+=value;else debit-=value;
+  // Some fees and refunds share the original payment ID. Keep only a temporary
+  // ordinal in memory, never write the bank reference to the savings ledger.
+  const identity=reference+'|'+label+'|'+value;
+  if(!ids.has(identity))ids.set(identity,ids.size+1);
+  return {date,name,category:category(merchant||description),kind:value>0?'income':'expense',amount:Math.abs(value),
+   transfer:transfer.test(label)||label==='ingreso del dinero',refund:label.startsWith('devolucion'),
+   ordinal:reference?ids.get(identity):null};
+ });
+ const summary=pages[0].summary;
+ if(summary&&(summary[1]!==credit||Math.abs(summary[2])!==debit||summary[0]+credit-debit!==summary[3]))
+  throw Error('Los totales no coinciden con el resumen de Mercado Pago. Revisa que el PDF esté completo o usa CSV.');
+ return {items,skipped:0,mercadoPago:{verified:!!summary,credit,debit}};
+}
+
+function linesOf(words){
+ const lines=[];
  for(const w of words){
   if(!lines.length||Math.abs(lines.at(-1)[0].y-w.y)>2.5)lines.push([]);
   lines.at(-1).push(w);
  }
- for(const line of lines){
-  line.sort((a,b)=>a.x-b.x);
+ return lines.map(line=>line.sort((a,b)=>a.x-b.x));
+}
+function pdfRows(words){
+ let heads;
+ const rows=[];
+ for(const line of linesOf(words)){
   const cells=[];
   for(const w of line){
    const prev=cells.at(-1);
@@ -169,21 +229,26 @@ function pdfRows(items){
  }
  return rows;
 }
-async function pdf(buffer,password){
+async function pdf(buffer,password,now){
  await import('./vendor/cartola/pdf.worker.min.mjs');
  const lib=await import('./vendor/cartola/pdf.min.mjs');
  const task=lib.getDocument({data:new Uint8Array(buffer),password,isEvalSupported:false,disableFontFace:true,useSystemFonts:false,useWasm:false,enableXfa:false});
  try{
   const doc=await task.promise;
   if(doc.numPages>30)throw Error('Máximo 30 páginas por PDF.');
-  const rows=[];
+  const rows=[],pages=[];
   for(let i=1;i<=doc.numPages;i++){
    const page=await doc.getPage(i);
    const text=await page.getTextContent();
-   rows.push(...pdfRows(text.items));page.cleanup();
+   const words=text.items.filter(w=>clean(w.str)).map(w=>({x:w.transform[4],y:w.transform[5],s:clean(w.str),width:w.width})).sort((a,b)=>b.y-a.y);
+   const mp=mercadoPagoPage(words);
+   pages.push(mp);
+   if(!mp)rows.push(...pdfRows(words));
+   page.cleanup();
   }
+  if(pages.some(Boolean))return mercadoPagoStatement(pages,now);
   if(!rows.length)throw Error('PDF sin tabla de texto reconocible. Si es una imagen o usa otro diseño, exporta CSV o XLSX.');
-  return rows;
+  return parse(rows,now);
  }finally{await task.destroy()}
 }
 async function extract(file,password,now){
@@ -194,7 +259,7 @@ async function extract(file,password,now){
   validateExcel(buffer);
   const {readSheet}=await import('./vendor/cartola/excel.mjs');
   rows=await readSheet(buffer,1);
- }else if(ext==='pdf')rows=await pdf(buffer,password);
+ }else if(ext==='pdf')return {...await pdf(buffer,password,now),pdf:true};
  else if(['csv','txt','tsv'].includes(ext)){
   let text;
   try{text=new TextDecoder('utf-8',{fatal:true}).decode(buffer)}
@@ -218,6 +283,6 @@ function undo(db,batchId,now){
   x.batchId===batchId&&!x.deletedAt?{id:x.id,createdAt:x.createdAt,updatedAt:now,deletedAt:now}:x);
  return next;
 }
-return {extract,parse,csv,review,append,undo,pesos,normalize,day,category};
+return {mercadoPagoPage,mercadoPagoStatement,extract,parse,csv,review,append,undo,pesos,normalize,day,category};
 })();
 if(typeof module!=='undefined')module.exports=Cartola;

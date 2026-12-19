@@ -44,3 +44,37 @@ test('Una sola escritura, duplicados entre orígenes, deshacer y registros previ
  assert.equal(back.incomes[0].name,undefined);
  assert.equal(c.review(items,back)[1].include,true);
 });
+function mpPage(data,summary){
+ const words=[];
+ const line=(values,y)=>values.forEach((s,i)=>{if(s)words.push({s,x:30+140*i,y,width:90})});
+ if(summary){
+  line(['BALANCE INICIAL','DEPÓSITOS','DÉBITOS','BALANCE FINAL'],790);
+  line(summary,760);
+ }
+ line(['FECHA DE ACREDITACIÓN','TIPO DE MOVIMIENTO','TIPO DE TRANSACCIÓN','ID DE TRANSACCIÓN','MONEDA','MONTO DE TRANSACCIÓN','OTROS CONCEPTOS','NOMBRE DEL COMERCIO'],700);
+ data.forEach((r,i)=>line(['03-12-2026 12:00:00',...r],670-i*30));
+ return c.mercadoPagoPage(words);
+}
+test('Mercado Pago Chile combina páginas, distingue cargos iguales y verifica el resumen',()=>{
+ const first=mpPage([['Abono','Rentabilidad','11111111','CLP','500,00','0,00'],
+  ['Cargo','Pago','22222222','CLP','-1.000,00','0,00','Jumbo']],['4.000,00','1.500,00','2.000,00','3.500,00']);
+ const second=mpPage([['Cargo','Pago','33333333','CLP','-1.000,00','0,00','Jumbo'],
+  ['Abono','Devolución de pago','22222222','CLP','1.000,00','0,00','Jumbo']]);
+ const r=c.mercadoPagoStatement([first,second],'2026-12-19');
+ assert.deepEqual(r.mercadoPago,{verified:true,credit:1500,debit:2000});
+ assert.equal(r.items[0].name,'Rentabilidad');
+ assert.equal(r.items[1].category,'Súper');
+ assert.deepEqual(c.review(r.items,a.empty()).map(x=>x.include),[true,true,true,false]);
+ let id=0;const db=c.append(a.empty(),r.items,'mp','2026-12-19',()=>String(++id));
+ assert.equal(JSON.stringify(db).includes('22222222'),false);
+ assert.equal(c.review(r.items,db).some(x=>x.include),false);
+ assert.throws(()=>c.mercadoPagoStatement([first],'2026-12-19'),/totales/);
+ assert.throws(()=>c.mercadoPagoStatement([first,null],'2026-12-19'),/páginas/);
+});
+test('Mercado Pago no convierte errores de moneda, signo o comisiones en pagos',()=>{
+ for(const [currency,amount,other] of [['USD','-2','0'],['CLP','2','0'],['CLP','-1','3']])
+  assert.throws(()=>mpPage([['Cargo','Pago','x',currency,amount,other]]),/verificar/);
+ const r=c.mercadoPagoStatement([mpPage([['Cargo','Pago de comisión','x','CLP','-50','0']])],'2026-12-19');
+ assert.equal(r.mercadoPago.verified,false);
+ assert.equal(c.review(r.items,a.empty(),true)[0].include,false);
+});

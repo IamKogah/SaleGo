@@ -318,18 +318,20 @@ function statementStart(){
    if(!form.isConnected||!d.open)return;
    if(err.name==='PasswordException'){
     $('statementPassBox').hidden=false;status.textContent='El PDF requiere su clave de apertura. Compruébala e intenta de nuevo.';
-   }else status.textContent=/^(El |La |No |Máximo|Demasiad|PDF |Archivo |Convierte |Elige |Se necesita |Libro )/.test(err.message)?err.message:'No se pudo leer la cartola. Prueba con un CSV de movimientos.';
+   }else status.textContent=/^(El |La |Los totales |Se necesitan |No |Máximo|Demasiad|PDF |Archivo |Convierte |Elige |Se necesita |Libro )/.test(err.message)?err.message:'No se pudo leer la cartola. Prueba con un CSV de movimientos.';
   }finally{button.disabled=false;const input=form.querySelector('input[type=file]');if(input)input.disabled=false}
  };
 }
-function statementReview({items,skipped,pdf},owner){
+function statementReview({items,skipped,pdf,mercadoPago},owner){
  const db=read();
  if(!db)return toast('No se pudo leer el historial.');
- const rows=Cartola.review(items,db,pdf);
+ const rows=Cartola.review(items,db,pdf&&!mercadoPago?.verified);
  dialog('Revisar cartola',`<div id="statementReview">
- <p>${rows.length} movimientos · ${skipped} filas omitidas (incluye totales o datos incompletos).</p>
- <p class="small">Comprueba fechas, montos y categorías. Desmarca las transferencias entre tus cuentas. Por precaución se excluyen coincidencias de fecha, monto y tipo, posibles transferencias y lecturas dudosas.${pdf?' En PDF selecciona cada movimiento revisado.':''}</p>
- <div class="ahRow">${btn('none','Desmarcar todos')}${btn('safe','Solo sugeridos')}</div>
+ ${mercadoPago?`<strong>Mercado Pago · ${rows.length} movimientos</strong>
+ <p>${mercadoPago.verified?'Totales verificados con la cartola':'Sin resumen verificable'}<br>Abonos ${clp(mercadoPago.credit)} · Cargos ${clp(mercadoPago.debit)}</p>
+ <small>Los totales de abajo incluyen solo tu selección. Revisa las devoluciones, recargas y transferencias antes de sumarlas.</small>`:`<p>${rows.length} movimientos · ${skipped} filas omitidas (incluye totales o datos incompletos).</p>`}
+ <p class="small">Comprueba fechas, montos y categorías. Desmarca las transferencias entre tus cuentas. Por precaución se excluyen coincidencias de fecha, monto y tipo, posibles transferencias y lecturas dudosas.${pdf&&!mercadoPago?.verified?' En PDF selecciona cada movimiento revisado.':''}</p>
+ <div class="ahRow">${btn('none','Desmarcar todos')}${btn('safe','Solo sugeridos')}${mercadoPago?.verified?btn('allMP','Incluir todos salvo duplicados'):''}</div>
  <div id="statementRows">${rows.map((x,i)=>`<div class="stmtRow">
  <label class="ahChoice"><input type="checkbox" ${x.include?'checked':''}><span>${E(x.name)}<br><small>${E(x.date)} · <b>${clp(x.amount)}</b></small></span></label>
  ${x.reason?`<small class="stmtWarn">${x.reason}</small>`:''}
@@ -358,6 +360,11 @@ function statementReview({items,skipped,pdf},owner){
   saveButton.disabled=!list.length;
  }
  host.onchange=update;
+ const all=host.querySelector('[data-ah="allMP"]');
+ if(all)all.onclick=()=>{
+  for(const c of controls)c.check.checked=!c.item.duplicate&&!c.check.disabled;
+  update();
+ };
  for(const action of ['none','safe'])host.querySelector('[data-ah="'+action+'"]').onclick=()=>{
   for(const c of controls)c.check.checked=action==='safe'&&c.item.include&&!c.check.disabled&&c.kind.value===c.item.kind;
   update();
