@@ -1,5 +1,5 @@
-const CACHE='radar-v7.0.0-cupones.3';
-const ASSETS=['./','./index.html','./health68.js','./lifecycle696.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./brand/visual-refresh.css','./brand/logo_claro.svg','./brand/logo_oscuro.svg','./brand/savings_ribbon.svg','./vendor/leaflet/leaflet.css','./vendor/leaflet/leaflet.js'];
+const CACHE='radar-v7.0.0-ahorro.1';
+const ASSETS=['./','./index.html','./health68.js','./ahorro.js','./lifecycle696.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./brand/visual-refresh.css','./brand/logo_claro.svg','./brand/logo_oscuro.svg','./brand/savings_ribbon.svg','./vendor/leaflet/leaflet.css','./vendor/leaflet/leaflet.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('radar-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // PWA Reliability 6.8: cached public resources are a fallback, not a dependency.
@@ -28,7 +28,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url), scope=new URL(self.registration.scope);
   if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
   const relative=u.pathname.slice(scope.pathname.length);
-  const allowed=['','index.html','health68.js','lifecycle696.js','manifest.webmanifest','icon-192.png','icon-512.png','brand/visual-refresh.css','brand/logo_claro.svg','brand/logo_oscuro.svg','brand/savings_ribbon.svg','vendor/leaflet/leaflet.css','vendor/leaflet/leaflet.js','ofertas.json','estado.json','locales.json','itau_expansion.json','itau_precision.json','tenpo_59.json'];
+  const allowed=['','index.html','health68.js','ahorro.js','lifecycle696.js','manifest.webmanifest','icon-192.png','icon-512.png','brand/visual-refresh.css','brand/logo_claro.svg','brand/logo_oscuro.svg','brand/savings_ribbon.svg','vendor/leaflet/leaflet.css','vendor/leaflet/leaflet.js','ofertas.json','estado.json','locales.json','itau_expansion.json','itau_precision.json','tenpo_59.json'];
   if(!allowed.includes(relative))return;
   // Only navigation may use the existing canonical cache for query URLs.
   if(u.search&&e.request.mode!=='navigate')return;
