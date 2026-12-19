@@ -23,7 +23,7 @@ test('sin tope explícito, descuento directo',()=>assert.equal(run({kind:'direct
 test('porcentaje decimal redondeado hacia abajo',()=>assert.equal(run({kind:'direct',amount:'10001',rate:'12.34',minimum:'0'}).saving,1234));
 test('rechaza números no válidos y descuentos mayores a 100',()=>{for(const changes of [{amount:'1e6'},{prior:'30001'},{rate:'101'},{minimum:''},{cap:''},{amount:'-1'},{amount:'1000000001'},{rate:'NaN'}])assert.ok(run(changes).reason)});
 test('no ahorra más que el subtotal',()=>assert.equal(run({rate:'100',capMode:'unlimited'}).final,0));
-test('panel y protecciones de cálculo automático presentes',()=>{for(const s of ['smartDiscount69Form','return smartDiscountPanel69()+','if(selected?.reviewed69)','function compareEstimate(o,amount){\n if(o.reviewed69)','function assistantEstimate(o,budget){if(o.reviewed69)','function estimate63(o,budget){if(o.reviewed69)return null'])assert.ok(html.includes(s),s)});
+test('panel y protecciones de cálculo automático presentes',()=>{for(const s of ['smartDiscount69Form','return smartDiscountPanel69()+','if(selected?.reviewed69)','function compareEstimate(o,amount){\n if(o.reviewed69)','function assistantEstimate(o,budget){if(o.reviewed69)','function estimate63(o,budget){if(o.reviewed69||globalThis.lifecycle696?.block(o))return null'])assert.ok(html.includes(s),s)});
 test('shared limits require an explicit scope and period, with zero allowed',()=>{
  for(const scope of ['account','holder','card']){
   assert.equal(run({scope,period:'monthly',cap:'1000'}).saving,1000);

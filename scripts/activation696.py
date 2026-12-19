@@ -4,11 +4,25 @@ import hashlib
 import json
 from pathlib import Path
 
+REGIONAL = json.loads((Path(__file__).resolve().parents[1]/'data/regional70.json').read_text())['records']
+REGIONAL_SOURCES = {(r['bank'],r['url']) for r in REGIONAL.values()}
+
 APPROVED = json.loads((Path(__file__).resolve().parents[1]/'data/activation696.json').read_text())
 
 
 def digest(record):
     return hashlib.sha256(json.dumps(record,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
+
+def validate_regional(row,today):
+    pin=REGIONAL.get(row['id'])
+    if not pin or digest(row)!=pin['offer'] or not row.get('manual696'):
+        raise ValueError('Ficha regional fuera de aprobación')
+    if not 0 <= (today-dt.date.fromisoformat(row['checked'])).days <= 7:
+        raise ValueError('Revalidar ficha regional')
+    reward=row.get('reward_kind','direct')
+    if reward!='direct' and not (reward=='cashback' and row.get('reviewed_cashback') is True):
+        raise ValueError('Recompensa regional sin revisión manual')
 
 
 def validate_activation(row,research,today):
@@ -40,6 +54,8 @@ def validate_coupons(rows):
 
 
 def distinct(a,b):
+    if a['id']!=b['id'] and all(o['id'] in REGIONAL and digest(o)==REGIONAL[o['id']]['offer'] for o in (a,b)):
+        return (a['name'],a['card'],a['discount'],a.get('minimum_clp'),a.get('cap_clp')) != (b['name'],b['card'],b['discount'],b.get('minimum_clp'),b.get('cap_clp'))
     if {a['id'],b['id']}=={'mach696-copec-credito','multi696-293'}:
         fuel,travel=(a,b) if a['id']=='mach696-copec-credito' else (b,a)
         # Two individually approved clauses in the same December legal document.

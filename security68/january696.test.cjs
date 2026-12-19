@@ -46,7 +46,7 @@ test('expired favorites remain visible as history, including both Temu variants'
  assert.equal(history.length,offers.length);
  assert.equal(fav.size,offers.length);
  const past=history.filter(({o})=>o.end<day);
- assert.equal(past.length,357);
+ assert.equal(past.length,499);
  assert.ok(past.every(({o,n})=>ctx.status(o,n)==='Vencido'));
  assert.deepEqual(Array.from(past,({o})=>o.variant59).filter(Boolean).sort().filter(x=>['nuevo','antiguo'].includes(x)),['antiguo','nuevo']);
 });

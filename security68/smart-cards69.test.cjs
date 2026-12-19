@@ -23,7 +23,12 @@ test('unreviewed and other bank are unknown',()=>{assert.equal(match(offer(visa,
 test('one matching card sufficient; unknown not hidden',()=>{assert.equal(match(offer(visa),profile({...card,network:'Mastercard',tier:'Black'},card)),'match');assert.equal(match(offer(visa),profile({...card,network:'Mastercard',tier:'Black'},{...card,network:'',tier:''})),'unknown')});
 test('strict local schema strips arbitrary fields and duplicates',()=>{const p=clean(profile({...card,number:'123',cvv:'999'},card));assert.equal(p.cards.length,1);assert.equal(p.cards[0].number,undefined);assert.equal(p.cards[0].cvv,undefined)});
 test('invalid Infinite on non Visa is rejected; empty filter disabled',()=>{const p=clean(profile({...card,network:'Mastercard'}));assert.equal(p.cards.length,0);assert.equal(p.hide,false)});
-test('profile account isolation and deletion hooks; no new cloud or push key',()=>{assert.ok(html.includes("privateKeys60=new Set(['smart-cards69'"));assert.ok(html.includes("const accountLocalKeys60=['smart-cards69'"));assert.ok(html.includes("save('smart-cards69',"));assert.ok(!html.includes("persist('smart-cards69'"));for(const marker of ['const syncKeys61=','function pushPayload62(']){const line=html.split(marker)[1].split('\n')[0];assert.ok(!line.includes('smart-cards69'))}});
+test('profile account isolation and deletion hooks; no new cloud or push key',()=>{
+ for(const marker of ['privateKeys60=new Set([','const accountLocalKeys60=[']){
+  const keys=html.split(marker)[1].split(']')[0].split(',').map(k=>k.trim());
+  for(const key of ["'wallet-order'","'smart-cards69'"])assert.ok(keys.includes(key),marker+key);
+ }
+ assert.ok(html.includes("save('smart-cards69',"));assert.ok(!html.includes("persist('smart-cards69'"));for(const marker of ['const syncKeys61=','function pushPayload62(']){const line=html.split(marker)[1].split('\n')[0];assert.ok(!line.includes('smart-cards69'))}});
 test('local filter and detail integration',()=>{assert.ok(html.includes('&&cardVisible69(o)'));assert.ok(html.includes('+smartCardsPanel69()'));assert.ok(html.includes('${cardNote69(o)}'));assert.ok(html.includes("matchCard69(o,p)!=='mismatch'"))});
 
 test('other network not inferred as mismatch',()=>assert.equal(match(offer(visa),profile({...card,network:'Otra',tier:''})),'unknown'));

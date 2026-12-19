@@ -23,8 +23,8 @@ test('separate code, redemption and use without cash equivalence',()=>{
 test('review queue is private, ordered and read only',()=>{
  const day='2026-12-15',before=JSON.stringify(offers);
  const q=l.reviewQueue(offers,day);
- assert.equal(q.length,460);
- assert.equal(new Set(q.map(o=>o.id)).size,460);
+ assert.equal(q.length,608);
+ assert.equal(new Set(q.map(o=>o.id)).size,608);
  for(let i=1;i<q.length;i++){
   const a=q[i-1],b=q[i];
   if(a.bank===b.bank)assert.ok(a.priority<b.priority||a.priority===b.priority&&a.due<=b.due);

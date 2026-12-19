@@ -8,7 +8,7 @@ from integrity68 import norm
 from precision673 import HOSTS, validate
 
 from cross693 import audit
-from activation696 import APPROVED, validate_activation, validate_coupons
+from activation696 import APPROVED, REGIONAL, validate_activation, validate_coupons, validate_regional
 from integrity68 import FILES, date, inspect, read, urlkey
 from precision673 import ROOT, day_now, write
 from temu695 import URL, confirmed
@@ -96,6 +96,9 @@ def review(catalogs, holds, sources, today):
              if o.get('commercial_start', True) is None and o['checked']=='2026-12-14'}
     direct = {'mach696-copec-credito','tenpo59-papajohns-domingos'}
     for row in rows:
+        if row['id'] in REGIONAL or row['id'].startswith('reg70-'):
+            validate_regional(row,today)
+            continue
         if row.get('reward_kind','direct')!='direct':
             raise ValueError('Recompensa sin autorización de compra directa')
         if row['id'] in APPROVED or row.get('manual696') or row['id'].startswith('multi696-'):
