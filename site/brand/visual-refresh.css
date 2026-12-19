@@ -561,3 +561,16 @@ body #view :is(.btn.primary,.deal,.pure-deal-link strong),body .sidebar #navDesk
 .finLine b{text-align:right}
 .finTrack{height:8px;background:#9486772e;border-radius:6px;overflow:hidden}
 .finTrack i{display:block;height:100%;border-radius:6px}
+
+/* Revisión de cartolas */
+#statementFile{height:auto;white-space:normal}
+#statementFile::file-selector-button{color:var(--ink);background:var(--soft);padding:10px;border:1px solid var(--line);border-radius:10px}
+#statementReview{display:grid;gap:12px}
+#statementReview .ahChoice{border-top:0}
+.stmtRow{border-top:1px solid var(--line);padding:10px 0;scroll-margin-bottom:150px}
+.stmtRow .ahChoice input{flex-shrink:0}
+.stmtRow .finActions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stmtRow .field{width:100%;font-size:16px;padding:8px 4px}
+.stmtWarn{display:block;border-left:3px solid var(--accent);padding-left:8px;margin-bottom:10px}
+.stmtFooter{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 0;display:grid;gap:8px;font-size:14px}
+#statementCommit:disabled{opacity:.55}

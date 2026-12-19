@@ -265,6 +265,8 @@ function financeContent(period){
  <div class="finTotals">${series.map(([k,label])=>`<div><span><i class="fin-${k}"></i>${label}</span><b>${clp(t[k])}</b></div>`).join('')}</div>
  <small class="muted">Ahorros por descuentos ya incluidos en el pago. ${t.missing?'Los registros antiguos sin monto pagado solo suman al ahorro.':''}</small>
  <div class="finActions">${btn('income','+ Ingreso','','primary')}${btn('expense','+ Gasto')}</div>
+ ${btn('statement','Importar cartola')}
+ ${statementBatches(t)}${opportunities(t)}
  ${trend(months)}
  <h3>Gastos y ahorros por rubro</h3>${breakdown(t)}
  <details><summary>Ingresos registrados (${t.incomes.length})</summary>
@@ -283,6 +285,125 @@ function showMonth(period,focus=false){
   const head=$('finSummary').querySelector('summary');
   head.focus({preventScroll:true});head.scrollIntoView({block:'start'});
  }
+}
+function statementStart(){
+ dialog('Importar cartola',`<form id="statementUpload" class="formgrid">
+ <p>Elige la cartola de una cuenta en pesos chilenos. Revisarás los movimientos antes de guardarlos.</p>
+ <label>Archivo de hasta 5 MB<input id="statementFile" class="field" type="file" required accept=".csv,.txt,.tsv,.xlsx,.pdf"></label>
+ <small>CSV, Excel XLSX (primera hoja) o PDF con texto y columnas. Usa fechas con año, descripción y monto con signo, o cargos y abonos separados. Máximo 500 movimientos.</small>
+ <button type="button" class="btn" id="statementSample">Descargar ejemplo CSV</button>
+ <div id="statementPassBox" hidden><label>Clave del PDF<input id="statementPass" autocomplete="off" type="password" class="field"></label><small>Solo para abrir el documento en tu dispositivo. Nunca ingreses la clave de tu banca en línea.</small></div>
+ <label class="ahChoice"><input type="checkbox" required>Confirmo que los montos son en CLP.</label>
+ <button class="btn primary">Revisar movimientos</button><span role="status" id="statementStatus"></span>
+ <small class="muted">SaleGo no envía el archivo ni guarda su clave. Solo se conservan los movimientos que confirmes en este navegador. No hay conexión automática al banco.</small></form>`);
+ const form=$('statementUpload'),d=$('detail'),status=$('statementStatus'),button=form.querySelector('button.primary');
+ const owner=accountKey60(key);
+ $('statementSample').onclick=()=>{
+  const sample=['Fecha;Descripción;Cargos;Abonos',today()+';Sueldo de ejemplo;;500000',today()+';Supermercado de ejemplo;25000;',today()+';Transferencia propia;10000;'];
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+sample.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  a.download='SaleGo-ejemplo-cartola.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+ d.addEventListener('close',()=>{if(form.isConnected)form.remove()},{once:true});
+ $('statementFile').onchange=()=>{$('statementPassBox').hidden=true;$('statementPass').value='';status.textContent=''};
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const file=$('statementFile').files[0],pass=$('statementPass').value;
+  $('statementPass').value='';button.disabled=true;$('statementFile').disabled=true;
+  status.textContent='Leyendo en este dispositivo…';
+  try{
+   const result=await Cartola.extract(file,pass,today());
+   if(form.isConnected&&d.open&&accountKey60(key)===owner)statementReview(result,owner);
+  }catch(err){
+   if(!form.isConnected||!d.open)return;
+   if(err.name==='PasswordException'){
+    $('statementPassBox').hidden=false;status.textContent='El PDF requiere su clave de apertura. Compruébala e intenta de nuevo.';
+   }else status.textContent=/^(El |La |No |Máximo|Demasiad|PDF |Archivo |Convierte |Elige |Se necesita |Libro )/.test(err.message)?err.message:'No se pudo leer la cartola. Prueba con un CSV de movimientos.';
+  }finally{button.disabled=false;const input=form.querySelector('input[type=file]');if(input)input.disabled=false}
+ };
+}
+function statementReview({items,skipped,pdf},owner){
+ const db=read();
+ if(!db)return toast('No se pudo leer el historial.');
+ const rows=Cartola.review(items,db,pdf);
+ dialog('Revisar cartola',`<div id="statementReview">
+ <p>${rows.length} movimientos · ${skipped} filas omitidas (incluye totales o datos incompletos).</p>
+ <p class="small">Comprueba fechas, montos y categorías. Desmarca las transferencias entre tus cuentas. Por precaución se excluyen coincidencias de fecha, monto y tipo, posibles transferencias y lecturas dudosas.${pdf?' En PDF selecciona cada movimiento revisado.':''}</p>
+ <div class="ahRow">${btn('none','Desmarcar todos')}${btn('safe','Solo sugeridos')}</div>
+ <div id="statementRows">${rows.map((x,i)=>`<div class="stmtRow">
+ <label class="ahChoice"><input type="checkbox" ${x.include?'checked':''}><span>${E(x.name)}<br><small>${E(x.date)} · <b>${clp(x.amount)}</b></small></span></label>
+ ${x.reason?`<small class="stmtWarn">${x.reason}</small>`:''}
+ <div class="finActions"><select class="field" aria-label="Tipo del movimiento ${i+1}"><option value="expense">Gasto</option><option value="income" ${x.kind==='income'?'selected':''}>Ingreso</option><option value="transfer">Traspaso propio</option></select>
+ <select class="field" aria-label="Rubro del movimiento ${i+1}" ${x.kind==='expense'?'':'disabled'}>${options(categories,x.category)}</select></div></div>`).join('')}</div>
+ <div class="stmtFooter"><div id="statementTotals" aria-live="polite"></div>
+ <button id="statementCommit" class="btn primary">Confirmar importación</button><div role="alert"></div></div></div>`);
+ const host=$('statementReview'),saveButton=$('statementCommit');
+ $('detail').addEventListener('close',()=>host.remove(),{once:true});
+ const controls=[...host.querySelectorAll('.stmtRow')].map((node,i)=>{
+  const check=node.querySelector('input'),[kind,category]=node.querySelectorAll('select');
+  kind.onchange=()=>{
+   check.disabled=kind.value==='transfer';
+   if(check.disabled)check.checked=false;
+   category.disabled=kind.value!=='expense';
+  };
+  return {check,kind,category,item:rows[i]};
+ });
+ function chosen(){
+  return controls.filter(c=>c.check.checked&&!c.check.disabled).map(c=>({...c.item,kind:c.kind.value,category:c.category.value}));
+ }
+ function update(){
+  const list=chosen();
+  const sum=k=>list.reduce((v,x)=>v+(x.kind===k?x.amount:0),0);
+  $('statementTotals').textContent=list.length+' seleccionados · Ingresos '+clp(sum('income'))+' · Gastos '+clp(sum('expense'));
+  saveButton.disabled=!list.length;
+ }
+ host.onchange=update;
+ for(const action of ['none','safe'])host.querySelector('[data-ah="'+action+'"]').onclick=()=>{
+  for(const c of controls)c.check.checked=action==='safe'&&c.item.include&&!c.check.disabled&&c.kind.value===c.item.kind;
+  update();
+ };
+ update();
+ saveButton.onclick=()=>{
+  const current=read(),list=chosen();
+  const fail=msg=>host.querySelector('[role=alert]').textContent=msg;
+  if(!current||accountKey60(key)!==owner||!list.length)return fail('Vuelve a abrir la cartola en este perfil.');
+  const repeated=Cartola.review(list,current).filter(x=>x.duplicate).length;
+  if(repeated&&!confirm('Hay '+repeated+' posibles duplicados seleccionados. ¿Importarlos de todas formas?'))return;
+  const stamped=Cartola.append(current,list,crypto.randomUUID(),new Date().toISOString(),()=>crypto.randomUUID());
+  if(!save(key,stamped))return fail('No hay espacio para la importación. No se guardó ningún movimiento.');
+  saveButton.disabled=true;
+  finishMovement(monthOf(list.map(x=>x.date).sort().at(-1)),list.length+' movimientos importados.');
+ };
+}
+function statementBatches(t){
+ const batches=new Map();
+ for(const x of [...t.incomes,...t.groups.flatMap(g=>g.rows)])if(x.batchId)batches.set(x.batchId,x.createdAt);
+ if(!batches.size)return '';
+ return `<details><summary>Cartolas importadas (${batches.size})</summary>${[...batches].map(([id,at])=>`<div class="ahRow ahItem">Importada el ${E(new Date(at).toLocaleString('es-CL',{timeZone:'America/Santiago'}))}${btn('undoStatement','Deshacer importación',id)}</div>`).join('')}</details>`;
+}
+function opportunities(t){
+ const expenses=t.groups.flatMap(g=>g.rows).filter(x=>x.batchId&&x.paid);
+ if(!expenses.length)return '';
+ const catalog=offers.filter(o=>eligible(o)&&!disputed693(o)&&!o.day_unknown59&&o.checked<=today()&&o.checked>=add(today(),-7))
+  .map(o=>({o,key:Cartola.normalize(o.name)})).filter(x=>x.key.length>=4);
+ const matches=[];
+ for(const x of expenses){
+  const name=' '+Cartola.normalize(x.name)+' ';
+  const found=catalog.filter(({o,key})=>name.includes(' '+key+' ')&&applies(o,x.date));
+  if(!found.length)continue;
+  const candidates=found.map(({o})=>{
+   const simple=!o.reviewed_58&&!o.manual696&&!o.reviewed69&&!o.reviewed59&&!o.hours?.length&&!o.minimum_clp&&!o.coupon_group&&!o.reviewed_precision&&percent(o)>0&&(!o.cap_period||o.cap_period==='purchase');
+   const r=simple?compareEstimate(o,x.paid):null;
+   return {o,amount:r?.saving||0};
+  }).sort((a,b)=>b.amount-a.amount);
+  const {o,amount}=candidates[0];
+  matches.push(`<div class="ahItem"><strong>${E(o.name)} · ${E(o.bank)}</strong><p>${E(x.date)} · Pago ${clp(x.paid)}</p>
+  <p>${amount?'Estimación orientativa '+clp(amount):'Revisa las condiciones para simular'}</p>
+  <button class="btn" data-detail="${E(o.id)}">Ver beneficio</button></div>`);
+ }
+ return `<details><summary>Lo que pudiste ahorrar (${matches.length})</summary>
+ <small>Coincidencias de comercio y fecha del catálogo disponible. Se usa el pago como base y una oferta por compra. No sabemos si ya recibiste el descuento ni si cumplías los requisitos. Estas estimaciones no se suman al ahorro real.</small>
+ ${matches.join('')||'<p>Sin coincidencias para este mes.</p>'}</details>`;
 }
 function movement(income,period){
  const day=period===monthOf(today())?today():last(period+'-01');
@@ -350,6 +471,15 @@ async function click(e){
  const p=find('plans',ref);
  const period=document.querySelector('#finData .finBody')?.dataset.periodFin;
  switch(ah){
+  case 'statement':statementStart();break;
+  case 'undoStatement':{
+   const db=read();
+   if(db&&confirm('¿Eliminar todos los movimientos de esta importación, incluidos los de otros meses?')){
+    const ok=save(key,Cartola.undo(db,ref,new Date().toISOString()));
+    finishMovement(period,ok?'Importación deshecha.':'No se pudo deshacer.');
+   }
+   break;
+  }
   case 'finMonth':showMonth(ref,true);break;
   case 'income':case 'expense':movement(ah==='income',period);break;
   case 'purchases':selected=period;go('savings');break;
