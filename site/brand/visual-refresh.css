@@ -436,3 +436,39 @@ body #view :is(.btn.primary,.deal,.pure-deal-link strong),body .sidebar #navDesk
  html{background:#fff6e7}
  html:has(body.dark){background:#181613}
 }
+
+/* Cupones de Explorar beneficios */
+#view[data-screen="home"] #results.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,385px),1fr));gap:11px}
+#view[data-screen="home"] #results.grid>:only-child{grid-column:1/-1}
+.sgCoupon{display:grid;grid-template-columns:minmax(0,1fr) 46px;position:relative;min-width:0;isolation:isolate;background:var(--surface);border:1px solid var(--line);border-radius:17px;color:var(--ink);--stub:clamp(92px,26%,124px);--cut:var(--bg,#fff6e7)}
+.sgOpenDeal,.sgSave{font:inherit;color:inherit;padding:0;margin:0;background:transparent;border:0;border-radius:16px;cursor:pointer;min-width:0;touch-action:manipulation}
+.sgOpenDeal{display:grid;grid-template-columns:var(--stub) minmax(0,1fr);min-height:78px;text-align:left;overflow-wrap:anywhere}
+.sgStub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(125deg,#ffe777,#ffbf23);color:#19170f;border-radius:16px 0 0 16px;padding:12px 5px;text-align:center;line-height:1.08}
+.sgStub::before,.sgStub::after{content:"";position:absolute;right:-8px;width:16px;height:8px;background:var(--cut);border:1px solid var(--line);box-sizing:border-box;z-index:1}
+.sgStub::before{top:-1px;border-top:0;border-radius:0 0 12px 12px}
+.sgStub::after{bottom:-1px;border-bottom:0;border-radius:12px 12px 0 0}
+.sgStub strong{font-size:clamp(26px,7.6vw,32px);line-height:1.04;font-weight:850;letter-spacing:-.045em;max-width:100%}
+.sgStub strong.medium{font-size:20px}
+.sgStub strong.long{font-size:15px;line-height:1.12}
+.sgStub small{font-size:12px;font-weight:600;max-width:100%}
+.sgMerchant{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;padding:11px 0 11px 14px;position:relative}
+.sgMerchant::before{content:"";position:absolute;left:4px;top:11px;bottom:11px;border-left:2px dotted var(--line)}
+.sgMerchant b{font-size:16px;letter-spacing:-.025em;line-height:1.15}
+.sgMerchant small{font-size:12px;line-height:1.2;color:var(--muted)}
+.sgLine,.sgIssuer,.sgWhen{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;font-weight:550;line-height:1.25}
+.sgLine{flex-wrap:wrap;gap:4px 10px}
+.sgIssuer .bankmark.sgBankIcon{width:20px;height:20px;min-width:20px;padding:1px;font-size:8px;flex-shrink:0}
+.sgWhen::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:#97918a}
+.sgWhen.now::before{background:#159949}
+.sgWhen.soon::before{background:#eaa000}
+.sgSave{display:grid;place-items:center;min-height:44px}
+.sgSave svg{width:22px;height:22px}
+.sgSave[aria-pressed="true"] svg,.sgSave[aria-pressed="true"] path{fill:currentColor}
+.sgSave[aria-pressed="true"]{color:#c33b4b}
+.dark .sgSave[aria-pressed="true"]{color:#ff8594}
+.dark .sgStub{background:#161513;color:#ffda58}
+.dark .sgStub small{color:#fff8eb}
+.sgOpenDeal:active,.sgSave:active{opacity:.78}
+.sgOpenDeal:focus-visible,.sgSave:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+@media(max-width:360px){.sgCoupon{--stub:84px}.sgMerchant b{font-size:15px}.sgStub strong.medium{font-size:17px}.sgStub small{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.sgCoupon{transition:transform .14s ease}.sgCoupon:has(.sgOpenDeal:active){transform:scale(.985)}}
