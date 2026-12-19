@@ -53,13 +53,20 @@ def run():
                 result=page.locator('#results [data-detail="chile69-la-fete"]')
                 page.screenshot(path=out/f'{name}-search.png',animations='disabled')
                 assert result.bounding_box()['y']-page.locator('#search').bounding_box()['y']<size[1]
+                ticket=page.locator('#results .sgCoupon').filter(has=page.locator('[data-detail="chile69-la-fete"]'))
+                assert ticket.locator('.sgStub strong').inner_text()=='20%'
+                assert ticket.locator('.sgOpenDeal').bounding_box()['height']>=44
+                assert ticket.locator('.sgSave').bounding_box()['width']>=44
+                assert ticket.locator('.offerphoto').count()==0
                 result.click()
+                assert page.locator('#detail[open] [data-brand-open]').is_visible()
                 assert page.locator('#detail[open] [data-source694]').is_visible()
                 check_badge(page)
                 assert 'Condiciones:' in page.locator('#detail').inner_text()
                 page.screenshot(path=out/f'{name}-detail.png',animations='disabled')
                 page.locator('#detail [data-action=close]').click()
                 page.locator('#results [data-fav="chile69-la-fete"]').click()
+                assert page.locator('#detail[open]').count()==0
                 page.locator(('#navMobile' if size[0]<900 else '#navDesktop')+' [data-page=favorites]').click()
                 assert page.locator('#results [data-fav="chile69-la-fete"]').get_attribute('aria-pressed')=='true'
                 page.locator(('#navMobile' if size[0]<900 else '#navDesktop')+' [data-page=home]').click()
