@@ -5,7 +5,9 @@ import json
 from pathlib import Path
 
 REGIONAL = json.loads((Path(__file__).resolve().parents[1]/'data/regional70.json').read_text())['records']
-REGIONAL_SOURCES = {(r['bank'],r['url']) for r in REGIONAL.values()}
+FINTECH = json.loads((Path(__file__).resolve().parents[1]/'data/fintech70.json').read_text())['records']
+MANUAL_OFFERS = {**REGIONAL, **FINTECH}
+REGIONAL_SOURCES = {(r['bank'],r['url']) for r in MANUAL_OFFERS.values()}
 
 APPROVED = json.loads((Path(__file__).resolve().parents[1]/'data/activation696.json').read_text())
 
@@ -15,7 +17,7 @@ def digest(record):
 
 
 def validate_regional(row,today):
-    pin=REGIONAL.get(row['id'])
+    pin=MANUAL_OFFERS.get(row['id'])
     if not pin or digest(row)!=pin['offer'] or not row.get('manual696'):
         raise ValueError('Ficha regional fuera de aprobación')
     if not 0 <= (today-dt.date.fromisoformat(row['checked'])).days <= 7:
@@ -54,6 +56,12 @@ def validate_coupons(rows):
 
 
 def distinct(a,b):
+    if a['url']==b['url'] and any(x['id'] in FINTECH for x in (a,b)):
+        def reviewed(x):
+            if x['id']=='mach696-copec-credito':
+                return x==json.loads((Path(__file__).resolve().parents[1]/'data/direct696.json').read_text())[0]
+            return digest(x)==(FINTECH.get(x['id']) or APPROVED.get(x['id'],{})).get('offer')
+        return a['name']!=b['name'] and reviewed(a) and reviewed(b)
     if a['id']!=b['id'] and all(o['id'] in REGIONAL and digest(o)==REGIONAL[o['id']]['offer'] for o in (a,b)):
         return (a['name'],a['card'],a['discount'],a.get('minimum_clp'),a.get('cap_clp')) != (b['name'],b['card'],b['discount'],b.get('minimum_clp'),b.get('cap_clp'))
     if {a['id'],b['id']}=={'mach696-copec-credito','multi696-293'}:

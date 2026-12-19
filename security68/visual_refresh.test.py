@@ -8,6 +8,14 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 from launch693 import Quiet, SITE
 
+def check_badge(page):
+    badge=page.locator('#detail[open] .deal')
+    assert badge.is_visible()
+    # Check computed colors after the cascade, including the dark theme.
+    colors=badge.evaluate('e=>{const s=getComputedStyle(e);return [s.color,s.backgroundColor]}')
+    assert colors==['rgb(23, 23, 25)','rgb(242, 211, 107)'],colors
+    assert badge.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+
 def run():
     out = Path(os.environ.get('RUNNER_TEMP', '/tmp'))/'salego-visual-preview'
     out.mkdir(exist_ok=True)
@@ -47,6 +55,7 @@ def run():
                 assert result.bounding_box()['y']-page.locator('#search').bounding_box()['y']<size[1]
                 result.click()
                 assert page.locator('#detail[open] [data-source694]').is_visible()
+                check_badge(page)
                 assert 'Condiciones:' in page.locator('#detail').inner_text()
                 page.screenshot(path=out/f'{name}-detail.png',animations='disabled')
                 page.locator('#detail [data-action=close]').click()
@@ -59,6 +68,9 @@ def run():
                 assert not page.locator('body').evaluate("e=>e.classList.contains('dark')")
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 page.screenshot(path=out/f'{name}-light.png',animations='disabled')
+                page.locator('#search').fill('La Fête')
+                result.click()
+                check_badge(page)
                 assert not errors,errors
                 context.close()
                 print(name,'OK',flush=True)

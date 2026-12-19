@@ -57,7 +57,7 @@ def check(engine, origin):
     page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) and 'config.json' not in r.request.url else r.abort())
     page.clock.install(time=dt.datetime(2026,12,15,15,tzinfo=dt.timezone.utc))
     page.goto(origin)
-    page.wait_for_function("syncMode==='live' && offers.length===608",timeout=8000)
+    page.wait_for_function("syncMode==='live' && offers.length===624",timeout=8000)
     # Substitute non-zero values for the safe-area variables during landscape tests.
     page.evaluate("""() => {
       for(const style of document.querySelectorAll('style')){

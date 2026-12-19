@@ -51,7 +51,7 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 .offer-bottom .linkbtn{font-weight:750}
 #detail{border-radius:22px;max-width:min(520px,calc(100vw - 26px));max-height:88dvh;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 #detail h2{font-size:29px;letter-spacing:-.04em}
-#detail .deal{color:var(--green);font-size:37px;letter-spacing:-.045em}
+#detail .deal{background:#F2D36B;color:#171719;max-width:100%;overflow-wrap:anywhere;font-size:37px;letter-spacing:-.045em}
 #detail .inline{gap:8px}
 #detail .btn{min-height:44px}
 .nav-more-refresh{display:none}

@@ -1,4 +1,4 @@
-export const build = "7.0.0-dinamico.3-regional.1";
+export const build = "7.0.0-fintech.1";
 export const hashes = Object.freeze({
   "/analytics694.js": "a7818b2cf30ec4a5b11182b303e248f528464314436f78eeaed0b0b29f1a88ed",
   "/brand/home-sushi.webp": "00866006dc55076ef5b533fcadc3d5ae48db5ec86c0601a3736b1b080563ca6d",
@@ -8,19 +8,19 @@ export const hashes = Object.freeze({
   "/brand/logo_claro.svg": "12acced448fc1d3ce1ba935680695a13dea5d0e4d0e4d426fba4f3dabb96a8c7",
   "/brand/logo_oscuro.svg": "4872176eafb01632c20a37206cd7d0f1d89216b7f7ee3c6b36cd8f6aac17209e",
   "/brand/savings_ribbon.svg": "db637ebc5bb2e7736d7c858bd6dfe9fc4e93b00c4a675eebadfcac3570a646bb",
-  "/brand/visual-refresh.css": "38274b0e32a1c1d32b6e80a3ecf6df6925640552bfe59e8fbf0f99f2e15f42ba",
+  "/brand/visual-refresh.css": "5fdf6be1dba1228a3b7e9b16eb986bfdbfbb82ac06e9d698be00929825382d7b",
   "/campanas693.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "/estado.json": "cdb72c5e4c127bfe7c44ecabfd39225fa68cce7673d993dbacb79c4e9edbe398",
   "/health68.js": "2aa368ce69cbb0418f59d8a47510b6d93926b79277adfc968f5b2ddddf6dc13e",
   "/icon-192.png": "50794f7a1134c2a40c573854bc36e38fee38c450f6ae59bf039be00d401ae27e",
   "/icon-512.png": "f6afcb2133915b2d57f37e9dde4c3eb59b4258533b73fe4fe37e38c61232f9ff",
-  "/index.html": "0dc990987d31f88b48254ce334bdb0dc6dbe73d923636409e15e37c85b7e338c",
+  "/index.html": "d24b432fabf08c54313ef605a91de706d3a7663a1e87078a73a084677f2dddb1",
   "/itau_expansion.json": "10227050d2a3c952a87a57dcc06218357d7594e3f870635fca3e8037ac3c7631",
   "/itau_precision.json": "c713b32096c3f23d9748d219b77c3975013051667c4fe3ad08d326cbd285da3e",
-  "/lifecycle696.js": "5735380a50e0f071a4c5b886f6bd146a9e3f1486824e2391a48dd6814df8042b",
+  "/lifecycle696.js": "76350d0520a4d64ec475ec8951a73f23ccb71feb0cc68d1ba28aa6141da69278",
   "/locales.json": "bf5ea0f7a6250dd9af65d8f6a478fce020b6f80e72f14747ccf764d7a474980c",
   "/manifest.webmanifest": "bf6cd10da662df8ab56ab28f4371b5dcfaa97d4ec9d5b189f0b86de1a61fb959",
-  "/ofertas.json": "d7bba41ef6f414728d4251b488222502b08da8f221ef507ea91975d2b7ac71a3",
+  "/ofertas.json": "0836a7475440ceaa44593d1b14dd9debdabd64659e858610d51d12160351f29e",
   "/tenpo_59.json": "983e1a323b6540a759eb90ccc08ef94965ef057c904079911f24dc075c28246d",
   "/vendor/leaflet/LICENSE": "bbc959aaef7488b38942e7f05cfd1244351f8bce54261951ea17dd7cf60f894b",
   "/vendor/leaflet/images/layers-2x.png": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf",
@@ -30,5 +30,5 @@ export const hashes = Object.freeze({
   "/vendor/leaflet/images/marker-shadow.png": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
   "/vendor/leaflet/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
   "/vendor/leaflet/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
-  "/version.json": "9a83d3c57934c0a5bee113bd223da0119baf014ffb721a428d32975a03c4420a"
+  "/version.json": "ba653d2d06533d8832f6a3392b35a8f4190ceff285a2a3ed1534a92179956487"
 });

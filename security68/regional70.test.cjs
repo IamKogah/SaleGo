@@ -49,8 +49,8 @@ test('actual application loader consumes the three catalog assets and renders re
  vm.runInContext(html.slice(html.indexOf('function allowed695('),html.indexOf('function refresh()')),ctx);
  await ctx.catalogRefresh68();
  assert.deepEqual(calls.slice(0,3),['./ofertas.json','./itau_expansion.json','./tenpo_59.json']);
- assert.equal(ctx.syncMode,'live');assert.equal(ctx.offers.length,608);
- assert.equal(new Set(ctx.offers.map(o=>o.id)).size,608);
+ assert.equal(ctx.syncMode,'live');assert.equal(ctx.offers.length,624);
+ assert.equal(new Set(ctx.offers.map(o=>o.id)).size,624);
  assert.ok(renders.length);
  const loaded=ctx.offers.filter(o=>o.id.startsWith('reg70-'));
  assert.equal(loaded.length,148);

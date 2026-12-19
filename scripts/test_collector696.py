@@ -47,7 +47,7 @@ class Collector(unittest.TestCase):
 
     def test_pinned_review(self):
         records=read(ROOT/'docs/control-center/RESEARCH.json')['records']
-        offers=[o for o in read(ROOT/'site/ofertas.json') if o.get('manual696') and not o['id'].startswith('reg70-')]
+        offers=[o for o in read(ROOT/'site/ofertas.json') if o.get('manual696') and not o['id'].startswith(('reg70-', 'fin70-'))]
         self.assertEqual(len(offers),77)
         day=dt.date(2026,12,15)
         for o in offers:
