@@ -7,6 +7,7 @@ type Registro<T> = {id:string; createdAt:string; updatedAt:string} &
   (T & {deletedAt?:never} | {deletedAt:string});
 export interface AhorroLocalV1 {
  version: 1;
+ incomes?: Registro<{date:Dia; name:string; amount:number}>[];
  entries: Registro<{
   date:Dia; category:Rubro; name:string; paid:number; amount:number;
   estimate:number|null; offerId:string|null; source:'manual'|'offer'|'simulation';

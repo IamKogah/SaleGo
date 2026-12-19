@@ -254,7 +254,37 @@ def main():
     assert not page.locator('.ahGroup').count()
     page.click('[data-ah="next"]')
     assert page.locator('.ahGroup progress').count()==1
+    page.evaluate("go('account')")
+    page.click('#finSummary summary')
+    assert '24.000' in page.inner_text('.finTotals')
+    assert '5.000' in page.inner_text('.finTotals')
+    page.click('[data-ah="income"]')
+    page.fill('#finName','Sueldo')
+    page.fill('#finAmount','100000')
+    page.click('[data-ah-form="income"] button.primary')
+    assert '76.000' in page.inner_text('.finHero')
+    page.click('[data-ah="expense"]')
+    page.fill('#ahName','Transporte')
+    page.fill('#ahPaid','6000')
+    page.click('#ahForm button.primary')
+    assert '70.000' in page.inner_text('.finHero')
+    assert page.locator('.finPlot button').count()==6
+    page.click('.finPlot button:nth-child(5)')
+    assert 'noviembre' in page.inner_text('.finMonth')
+    assert '$0' in page.inner_text('.finHero')
+    page.click('.finMonth button:last-child')
+    assert '70.000' in page.inner_text('.finHero')
+    page.click('#finData details summary')
+    page.once('dialog',lambda d:d.accept())
+    page.click('[data-ah="removeIncome"]')
+    assert '30.000' in page.inner_text('.finHero')
+    assert page.evaluate("load('ahorro-v1',{}).incomes[0].deletedAt")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
     page.evaluate("window.testOffer=offers.find(o=>eligible(o)&&applies(o,today())&&!o.day_unknown59&&!disputed693(o)&&o.checked<=today()&&o.checked>=add(today(),-7));fav.add(testOffer.id);go('favorites')")
+    assert page.locator('#results .sgCoupon').count()>0
+    assert page.locator('#results .offer').count()==0
+    assert page.locator('#results .sgSave').first.get_attribute('aria-pressed')=='true'
     page.click('[data-ah="plan"]')
     page.fill('#planName','Compra del mes')
     page.locator('#planChoices input').first.check()
