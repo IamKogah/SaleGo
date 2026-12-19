@@ -27,3 +27,9 @@ export {readSheet} from "read-excel-file/universal-single-thread"
 ```
 
 Las pruebas en security68/cartola696.test.cjs y security68/smart_browser69.py utilizan datos sintéticos. No añadas cartolas reales al repositorio.
+
+## Mercado Pago Chile
+
+Se reconocen los PDF con fecha de acreditación, tipo de movimiento, tipo de transacción, ID, moneda, monto de transacción, otros conceptos y nombre del comercio. Si falta el comercio se usa la descripción. Las referencias bancarias se utilizan en memoria para distinguir pagos iguales y no se guardan.
+
+Se comparan los cargos y abonos con los débitos, depósitos y balances de la cartola. Si no cuadran, la importación se detiene. Sin resumen verificable hay que seleccionar cada fila. Si los totales cuadran, se sugieren movimientos y se dejan aparte traspasos, recargas, devoluciones y posibles duplicados. «Incluir todos salvo duplicados» suma también las recargas y devoluciones como abonos. Revisa esa selección antes de confirmar.
