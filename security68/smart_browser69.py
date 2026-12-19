@@ -41,15 +41,29 @@ def main():
     page.locator('#sm69Query').fill('La Fête')
     page.locator('#sm69Form button[type=submit]').click()
     assert 'La Fête' in page.locator('#sm69Results').inner_text()
-    # Pure Experience intentionally exposes cards in two different contexts.
-    # Verify both routes independently instead of resolving an ambiguous global button.
+    # Bank selection is shared by home and calendar. Wallet stays in the tab bar.
     shortcuts=page.get_by_role('navigation',name='Accesos rápidos de Inicio',exact=True)
-    shortcuts.get_by_role('button',name='Mis tarjetas',exact=True).click()
-    assert page.locator('#view').get_attribute('data-screen')=='cards'
-    assert page.locator('#cards69Form').is_visible()
-    page.locator('#navMobile').get_by_role('button',name='Inicio',exact=True).click()
-    assert page.locator('#view').get_attribute('data-screen')=='home'
-    page.locator('#homeTools').get_by_role('button',name='Mis tarjetas',exact=True).click()
+    assert page.get_by_role('button',name='Mis tarjetas',exact=True).count()==0
+    page.locator('#quickBank').select_option('Banco de Chile')
+    assert page.input_value('#bankFilter')=='Banco de Chile'
+    shortcuts.get_by_role('button',name='Calendario',exact=True).click()
+    assert page.input_value('#quickBank')=='Banco de Chile'
+    tickets=page.locator('#calendarCoupons .sgCoupon')
+    def day_count():
+     return int(page.locator('.calendar [aria-pressed=true]').get_attribute('aria-label').split(', ')[-1].split()[0])
+    assert day_count()>15 and tickets.count()==15
+    assert all('Banco de Chile' in t for t in tickets.all_inner_texts())
+    page.locator('[data-action=more]').click()
+    assert tickets.count()==min(day_count(),30)
+    page.locator('[data-day="2026-12-15"]').click()
+    assert tickets.count()==min(day_count(),15)
+    assert page.locator('#calendarCoupons .offerart').count()==0
+    page.locator('#quickBank').select_option('Bci')
+    assert tickets.count()>0 and all('Bci' in t for t in tickets.all_inner_texts())
+    page.locator('#navMobile [data-page=home]').click()
+    assert page.input_value('#quickBank')=='Bci'
+    page.select_option('#quickBank','')
+    page.locator('#navMobile [data-page=cards]').click()
     assert page.locator('#view').get_attribute('data-screen')=='cards'
     assert page.locator('#cards69Form').is_visible()
     page.locator('#cards69Network').select_option('Visa')

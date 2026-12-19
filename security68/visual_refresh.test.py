@@ -84,7 +84,7 @@ def run():
                 ids=lambda: coupons.evaluate_all('els=>els.map(e=>e.dataset.detail)')
                 first=ids()
                 assert len(first)==15
-                shortcuts=page.locator('.pure-shortcuts > button')
+                shortcuts=page.locator('.pure-shortcuts > .btn')
                 assert shortcuts.count()==3
                 assert shortcuts.evaluate_all("els=>new Set(els.map(e=>e.offsetTop)).size===1")
                 menu=page.locator('#exploreToggle')
