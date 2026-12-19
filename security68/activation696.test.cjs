@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');
 const {ctx,html,offers,research}=require('../scripts/january696.cjs');
-const rows=offers.filter(o=>o.manual696 && !o.id.startsWith('reg70-'));
+const rows=offers.filter(o=>o.manual696 && !/^(reg70|fin70)-/.test(o.id));
 const row=i=>rows.find(o=>o.id==='multi696-'+i);
 const l=ctx.lifecycle696;
 test('offline snapshot retains reviewed bank variants with a bounded calendar',()=>{
@@ -9,7 +9,7 @@ test('offline snapshot retains reviewed bank variants with a bounded calendar',(
  const cached=JSON.parse(JSON.stringify(offers));
  assert.ok(ctx.valid(cached));
  assert.equal(rows.length,77);
- for(const o of cached.filter(x=>x.manual696 && !x.id.startsWith('reg70-'))){
+ for(const o of cached.filter(x=>x.manual696 && !/^(reg70|fin70)-/.test(x.id))){
   const source=research.find(r=>r.merchant===o.name&&r.bank===o.bank);
   assert.equal(source.status,'verified');
   assert.deepEqual(source.conflicts,[]);

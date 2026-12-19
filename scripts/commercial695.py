@@ -96,7 +96,7 @@ def review(catalogs, holds, sources, today):
              if o.get('commercial_start', True) is None and o['checked']=='2026-12-14'}
     direct = {'mach696-copec-credito','tenpo59-papajohns-domingos'}
     for row in rows:
-        if row['id'] in REGIONAL or row['id'].startswith('reg70-'):
+        if row['id'] in REGIONAL or row['id'].startswith(('reg70-', 'fin70-')):
             validate_regional(row,today)
             continue
         if row.get('reward_kind','direct')!='direct':

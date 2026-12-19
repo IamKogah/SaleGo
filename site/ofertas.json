@@ -15047,5 +15047,352 @@
     "usage_limit": 1,
     "usage_period": "campaign",
     "reviewed_cashback": true
+  },
+  {
+    "id": "fin70-e23cc9462bf821",
+    "name": "Starbucks",
+    "discount": "30%",
+    "bank": "MACHBANK",
+    "category": "Gastronomía",
+    "card": "Débito, prepago o crédito MACHBANK",
+    "terms": "Solo bebidas preparadas en barra en tiendas de Chile. Excluye alimentos, café en grano y productos de retail. La fecha inicial corresponde a la revisión. La fuente no especifica el inicio.",
+    "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+    "checked": "2026-12-19",
+    "start": "2026-12-19",
+    "end": "2026-12-31",
+    "commercial_start_verified": false,
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "days": [
+      1
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "fin70-08d8870cefbb44",
+    "name": "Cabify",
+    "discount": "40%",
+    "bank": "MACHBANK",
+    "category": "Transporte",
+    "card": "Débito, prepago o crédito MACHBANK",
+    "terms": "Ingresa MACH12 en la app antes de pagar. Tope de $3.000 por viaje y dos viajes al mes por usuario. Excluye Taxi y Van Compartida. No acumulable. Solo categorías y zonas habilitadas.",
+    "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+    "checked": "2026-12-19",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "cap_clp": 3000,
+    "cap_period": "purchase",
+    "promo_code": "MACH12",
+    "usage_limit": 2,
+    "usage_period": "monthly",
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "fin70-4b3f9d3e6a055c",
+    "name": "KFC — Chicken Share Mixto",
+    "discount": "30%",
+    "bank": "MACHBANK",
+    "category": "Gastronomía",
+    "card": "Débito o crédito MACHBANK",
+    "terms": "Pide el descuento antes de pagar en KFC Chile. Solo Chicken Share Mixto con 4 alitas, 4 strips, 2 papas fritas y 2 bebidas regulares.",
+    "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+    "checked": "2026-12-19",
+    "start": "2026-09-01",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "days": [
+      1
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "fin70-6aadd54022b26c",
+    "name": "ChinaWok — Wok 1",
+    "discount": "30%",
+    "bank": "MACHBANK",
+    "category": "Gastronomía",
+    "card": "Débito o crédito MACHBANK",
+    "terms": "Solicita el descuento antes de pagar en el local. Solo Wok 1 de pollo teriyaki con arroz oriental y bebida.",
+    "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+    "checked": "2026-12-19",
+    "start": "2026-09-01",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "fin70-f5a96a6b7ec907",
+    "name": "Papa John’s",
+    "discount": "40%",
+    "bank": "MACHBANK",
+    "category": "Gastronomía",
+    "card": "Crédito MACHBANK",
+    "terms": "Mínimo $20.000 antes del descuento. Solicítalo en el local antes de comprar o usa los seis primeros dígitos de la tarjeta como código en papajohns.cl. Excluye despacho, propina, combos y otras promociones. Según stock.",
+    "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+    "checked": "2026-12-19",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "minimum_clp": 20000,
+    "days": [
+      3
+    ],
+    "channels": [
+      "presencial",
+      "online"
+    ]
+  },
+  {
+    "id": "fin70-fc69cb13d88fd5",
+    "name": "Buffet Express",
+    "discount": "20%",
+    "bank": "MACHBANK",
+    "category": "Gastronomía",
+    "card": "Tarjetas MACHBANK o pago QR MACHBANK",
+    "terms": "Solo personas naturales en locales participantes. Pídelo al solicitar la cuenta. Un uso al día. Excluye propina y otras promociones.",
+    "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+    "checked": "2026-12-19",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "days": [
+      5
+    ],
+    "channels": [
+      "presencial"
+    ]
+  },
+  {
+    "id": "fin70-d2d0e7c73d4d64",
+    "name": "FlixBus",
+    "discount": "15%",
+    "bank": "Tenpo",
+    "category": "Viajes",
+    "card": "Prepago, crédito o Crédito Control Tenpo Mastercard",
+    "terms": "Solo en la app FlixBus. Usa TENPO5PM al pagar. Un canje por cliente, sin combinar códigos. Solo la primera compra exitosa si divides el pago. Stock de 1.000 compras.",
+    "url": "https://tenpoimagesstorage2.blob.core.windows.net/marketing/Bases_legales/2026/Noviembre/flixbus-descuento-pagando-con-tarjetas-tenpo-diciembre.pdf",
+    "checked": "2026-12-19",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "promo_code": "TENPO5PM",
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "fin70-00774de9f6f61c",
+    "name": "Viña Encierra",
+    "discount": "Hasta 30%",
+    "bank": "Tenpo",
+    "category": "Viajes",
+    "card": "Tarjetas Tenpo Mastercard",
+    "terms": "Para tours y experiencias. Ingresa MASTERCARD30 y paga con tu tarjeta Tenpo Mastercard. Confirma disponibilidad antes de reservar. La fecha inicial corresponde a la revisión. La fuente no especifica el inicio.",
+    "url": "https://www.tenpo.cl/beneficios/vina-encierra-diciembre-2026",
+    "checked": "2026-12-19",
+    "start": "2026-12-19",
+    "end": "2026-12-31",
+    "commercial_start_verified": false,
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "promo_code": "MASTERCARD30"
+  },
+  {
+    "id": "fin70-35da1a4bebad6c",
+    "name": "Navidad Tenpo",
+    "discount": "3, 6 o 10 cuotas sin interés",
+    "bank": "Tenpo",
+    "category": "Otros",
+    "card": "Crédito Tenpo",
+    "terms": "3 cuotas para todos los clientes. 6 y 10 cuotas para clientes Estándar y Black. Revisa en la app que tengas el beneficio y la comunicación oficial. Pueden aplicar impuestos y otros costos de la tarjeta.",
+    "url": "https://www.tenpo.cl/beneficios/3-6-y-10-csi-en-todo-navidad-diciembre-2026",
+    "checked": "2026-12-19",
+    "start": "2026-12-01",
+    "end": "2026-12-27",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "cuotas"
+  },
+  {
+    "id": "fin70-2e1c6869570f43",
+    "name": "Samsung.com",
+    "discount": "Hasta 25.000 Tenpesos",
+    "bank": "Tenpo",
+    "category": "Tecnología",
+    "card": "Crédito Mastercard Tenpo o Crédito Control",
+    "terms": "Mayores de 18 con Wallet activa, programa Tenpesos y misión personal habilitada en la app. Solo en Samsung.com. Para el abono, las bases indican compras superiores a $250.000. Revisa tu misión antes de pagar. Fondo de 8 millones de Tenpesos. Abono en Tenpesos en hasta 72 horas hábiles. No es una rebaja inmediata.",
+    "url": "https://tenpoimagesstorage2.blob.core.windows.net/marketing/Bases_legales/2026/Noviembre/25000-de-devolucion-samsungcom-diciembre.pdf",
+    "checked": "2026-12-19",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "tenpesos",
+    "minimum_clp": 250001,
+    "channels": [
+      "online"
+    ],
+    "reward_kind": "cashback",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "fin70-6d7257a100d866",
+    "name": "Neat — primer pago de arriendo",
+    "discount": "Hasta 1% en Tenpesos",
+    "bank": "Tenpo",
+    "category": "Hogar",
+    "card": "Crédito Mastercard Tenpo o Crédito Control",
+    "terms": "Mayores de 18 con Wallet activa, programa Tenpesos y misión personal habilitada en la app. Sin transacciones anteriores en Neat. En la app Neat, pago superior a $400.000 según la cláusula del beneficio. Máximo 10.000 Tenpesos. Fondo de 6 millones de Tenpesos. Abono en Tenpesos en hasta 72 horas hábiles. No es una rebaja inmediata.",
+    "url": "https://tenpoimagesstorage2.blob.core.windows.net/marketing/Bases_legales/2026/Noviembre/neat-devolucion-tenpesos-pago-arriendo-con-tenpo-diciembre.pdf",
+    "checked": "2026-12-19",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "tenpesos",
+    "first_purchase": true,
+    "minimum_clp": 400001,
+    "channels": [
+      "online"
+    ],
+    "reward_kind": "cashback",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "fin70-a6cd086af18e28",
+    "name": "Combustible — Copec, Mi Copiloto y Aramco",
+    "discount": "Hasta 300 Tenpesos por litro",
+    "bank": "Tenpo",
+    "category": "Combustible",
+    "card": "Prepago o crédito Mastercard Tenpo según misión",
+    "terms": "Mayores de 18 con Wallet activa, programa Tenpesos y misión personal habilitada en la app. Requiere aviso de Tenpo, estar al día y tener la tarjeta inscrita en la app. Primera carga de bencina, diésel o parafina desde $5.000. Según misión, 50, 100 o 300 Tenpesos por litro, máximo 4.000. Hasta dos viernes al mes. Referencia $1.615/L. Fondo de 30 millones de Tenpesos. Shell no figura entre las apps de la cláusula quinta. Abono en Tenpesos en hasta 72 horas hábiles. No es una rebaja inmediata.",
+    "url": "https://tenpoimagesstorage2.blob.core.windows.net/marketing/Bases_legales/2026/Noviembre/viernes-diciembre-gana-hasta-300-tenpesos-por-litro-de-combustible-en-apps-bencina.pdf",
+    "checked": "2026-12-19",
+    "start": "2026-12-04",
+    "end": "2026-12-25",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "tenpesos",
+    "minimum_clp": 5000,
+    "days": [
+      5
+    ],
+    "channels": [
+      "online"
+    ],
+    "reward_kind": "cashback",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "fin70-5eef1b587bbeb8",
+    "name": "Lipigas — LipiApp",
+    "discount": "20%",
+    "bank": "Mercado Pago",
+    "category": "Hogar",
+    "card": "Tarjeta prepago virtual Mercado Pago",
+    "terms": "Ingresa el número de cuenta Mercado Pago como cupón solo en LipiApp. Confirma el descuento al pagar. Dos compras por mes y hasta dos cargas de 5, 11, 15 o 45 kg. Stock de 10.000 devoluciones. No acumulable.",
+    "url": "https://api.mercadopago.com/v2/discounts/campaign/13290918/terms/html",
+    "checked": "2026-12-19",
+    "start": "2025-01-01",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "descuento_directo",
+    "channels": [
+      "online"
+    ]
+  },
+  {
+    "id": "fin70-afe63302d7f785",
+    "name": "Gasconnect — primera compra",
+    "discount": "50% de devolución",
+    "bank": "Mercado Pago",
+    "category": "Hogar",
+    "card": "Tarjeta prepago virtual Mercado Pago",
+    "terms": "Solo app Gasconnect con OneClick (Onepay). Excluye Magallanes. Abono en la cuenta Mercado Pago en hasta 3 días hábiles. No acumulable. Solo primera compra histórica elegible en Gasconnect. Máximo $10.000 por usuario. Fondo de $10.000.000.",
+    "url": "https://api.mercadopago.com/v2/discounts/campaign/12966756/terms/html",
+    "checked": "2026-12-19",
+    "start": "2026-01-21",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "cashback",
+    "cap_clp": 10000,
+    "cap_period": "campaign",
+    "first_purchase": true,
+    "channels": [
+      "online"
+    ],
+    "reward_kind": "cashback",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "fin70-a0f857404f59e7",
+    "name": "Gasconnect — cilindros",
+    "discount": "15% de devolución",
+    "bank": "Mercado Pago",
+    "category": "Hogar",
+    "card": "Tarjeta prepago virtual Mercado Pago",
+    "terms": "Solo app Gasconnect con OneClick (Onepay). Excluye Magallanes. Abono en la cuenta Mercado Pago en hasta 3 días hábiles. No acumulable. Cilindros de 5, 11, 15 y 45 kg. Un beneficio al mes por usuario, máximo $10.000 mensuales. Fondo de $7.000.000 al mes.",
+    "url": "https://api.mercadopago.com/v2/discounts/campaign/12966436/terms/html",
+    "checked": "2026-12-19",
+    "start": "2026-01-21",
+    "end": "2026-12-31",
+    "commercial_start_verified": true,
+    "manual696": true,
+    "benefit_type": "cashback",
+    "cap_clp": 10000,
+    "cap_period": "monthly",
+    "usage_limit": 1,
+    "usage_period": "monthly",
+    "channels": [
+      "online"
+    ],
+    "reward_kind": "cashback",
+    "reviewed_cashback": true
+  },
+  {
+    "id": "fin70-901cec4832aa0a",
+    "name": "Rappi Pro",
+    "discount": "30 días gratis",
+    "bank": "Mercado Pago",
+    "category": "Servicios",
+    "card": "Prepago Mastercard Mercado Pago",
+    "terms": "Renovación automática de pago al terminar los 30 días. Precio de referencia $4.990 al mes. Usa rappiproxmp1 en Rappi al asociar tu tarjeta. Solo usuarios nuevos o sin Pro activo en los últimos 60 días, al día y sin bloqueos. Un uso por persona, en zonas de cobertura. Excluye Pro Black. La fecha inicial corresponde a la revisión. La fuente no especifica el inicio.",
+    "url": "https://api.mercadopago.com/v2/discounts/campaign/13688110/terms/html",
+    "checked": "2026-12-19",
+    "start": "2026-12-19",
+    "end": "2026-12-31",
+    "commercial_start_verified": false,
+    "manual696": true,
+    "benefit_type": "suscripcion",
+    "promo_code": "rappiproxmp1",
+    "channels": [
+      "online"
+    ]
   }
 ]

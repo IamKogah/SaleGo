@@ -88,7 +88,7 @@ function block(o){
  return '';
 }
 function classify(o,day){
- const reviewedCashback=o?.reward_kind==='cashback'&&/^reg70-[a-f0-9]{14}$/.test(o.id)&&o.manual696===true&&o.reviewed_cashback===true;
+ const reviewedCashback=o?.reward_kind==='cashback'&&/^(?:reg70|fin70)-[a-f0-9]{14}$/.test(o.id)&&o.manual696===true&&o.reviewed_cashback===true;
  if(o?.reward_kind!=null&&o.reward_kind!=='direct'&&!reviewedCashback)return 'quarantine';
  if(o?.windows&&(!o.windows.purchase||o.windows.purchase.start!==o.start||o.windows.purchase.end!==o.end))return 'quarantine';
  if(!valid(day)||!o||!valid(o.start)||!valid(o.end)||o.start>o.end||o.conflict===true||o.status==='contradictory'||o.status==='pending')return 'quarantine';
