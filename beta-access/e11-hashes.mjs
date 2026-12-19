@@ -1,4 +1,4 @@
-export const build = "7.0.0-dinamico.3";
+export const build = "7.0.0-dinamico.3-regional.1";
 export const hashes = Object.freeze({
   "/analytics694.js": "a7818b2cf30ec4a5b11182b303e248f528464314436f78eeaed0b0b29f1a88ed",
   "/brand/home-sushi.webp": "00866006dc55076ef5b533fcadc3d5ae48db5ec86c0601a3736b1b080563ca6d",
@@ -14,13 +14,13 @@ export const hashes = Object.freeze({
   "/health68.js": "2aa368ce69cbb0418f59d8a47510b6d93926b79277adfc968f5b2ddddf6dc13e",
   "/icon-192.png": "50794f7a1134c2a40c573854bc36e38fee38c450f6ae59bf039be00d401ae27e",
   "/icon-512.png": "f6afcb2133915b2d57f37e9dde4c3eb59b4258533b73fe4fe37e38c61232f9ff",
-  "/index.html": "f23c31098734ce07fa7b71fd14dd91f79fcd6904592e9e686d2f4ffb74091e5c",
+  "/index.html": "4334ae75cae1843a103a5667723a60080c219d2cdd322025e9cd5549fd24480d",
   "/itau_expansion.json": "10227050d2a3c952a87a57dcc06218357d7594e3f870635fca3e8037ac3c7631",
   "/itau_precision.json": "c713b32096c3f23d9748d219b77c3975013051667c4fe3ad08d326cbd285da3e",
-  "/lifecycle696.js": "65b663010967ea5d52b8862f24e580743e0c836a013869d1f4e12c568d1b9049",
+  "/lifecycle696.js": "5735380a50e0f071a4c5b886f6bd146a9e3f1486824e2391a48dd6814df8042b",
   "/locales.json": "bf5ea0f7a6250dd9af65d8f6a478fce020b6f80e72f14747ccf764d7a474980c",
   "/manifest.webmanifest": "bf6cd10da662df8ab56ab28f4371b5dcfaa97d4ec9d5b189f0b86de1a61fb959",
-  "/ofertas.json": "19a84f672559e6c47da6cefab4567660b77e9994460189c71ef0de5a80630d6f",
+  "/ofertas.json": "d7bba41ef6f414728d4251b488222502b08da8f221ef507ea91975d2b7ac71a3",
   "/tenpo_59.json": "983e1a323b6540a759eb90ccc08ef94965ef057c904079911f24dc075c28246d",
   "/vendor/leaflet/LICENSE": "bbc959aaef7488b38942e7f05cfd1244351f8bce54261951ea17dd7cf60f894b",
   "/vendor/leaflet/images/layers-2x.png": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf",
@@ -30,5 +30,5 @@ export const hashes = Object.freeze({
   "/vendor/leaflet/images/marker-shadow.png": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
   "/vendor/leaflet/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
   "/vendor/leaflet/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
-  "/version.json": "14ea34250746c3740882e85a487408ae17348bd75d9a27b1ac1bf9e4708accfd"
+  "/version.json": "9a83d3c57934c0a5bee113bd223da0119baf014ffb721a428d32975a03c4420a"
 });

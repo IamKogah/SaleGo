@@ -24,6 +24,8 @@ RESEARCH_HOSTS = {
     'media.ucsc.cl','www.farmaciasahumada.cl',
     'all.accor.com',
     'assets.ctfassets.net',
+    'personas.bancosecurity.cl','www.beneficioscoopeuch.cl','www.dalecoopeuch.cl',
+    'www.heroesprepago.cl','www.cocha.com',
     'banco.bice.cl',
     'beneficioscoopeuch.cl',
     'club.cruzverde.cl',

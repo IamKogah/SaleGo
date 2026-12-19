@@ -21,8 +21,9 @@ function day(value) {
 export function current(rows, now = new Date()) {
   const today = day(chile.format(now));
   return rows.filter(row => {
+    const reviewedCashback=row?.reward_kind==='cashback'&&/^reg70-[a-f0-9]{14}$/.test(row.id)&&row.manual696===true&&row.reviewed_cashback===true;
     if (!row || review.has(row.id) || row.conflict || ['pending','contradictory'].includes(row.status) ||
-        (row.reward_kind!=null && row.reward_kind!=='direct')) return false;
+        (row.reward_kind!=null && row.reward_kind!=='direct' && !reviewedCashback)) return false;
     const checked=day(row.checked), start=day(row.start), end=day(row.end);
     if (!(checked<=today && today<=checked+7 && start<=end)) return false;
     if (row.commercial_start===null && (!row.dates || start!==checked)) return false;
