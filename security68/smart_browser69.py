@@ -1,4 +1,4 @@
-"""Exercise actual 6.9 UI in WebKit mobile emulation; isolated local catalogue, no cloud."""
+"""Exercise SaleGo 7.0 UI in WebKit mobile emulation; isolated local catalogue, no cloud."""
 import datetime as dt
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -37,7 +37,7 @@ def main():
     page.clock.install(time=dt.datetime(2026,12,14,15,tzinfo=dt.timezone.utc))
     page.goto(origin,wait_until='domcontentloaded')
     page.wait_for_function("typeof offers!=='undefined' && offers.some(o=>o.id==='chile69-la-fete')")
-    assert '6.9' in page.title()
+    assert page.title() == 'SaleGo Chile · 7.0'
     page.locator('#sm69Query').fill('La Fête')
     page.locator('#sm69Form button[type=submit]').click()
     assert 'La Fête' in page.locator('#sm69Results').inner_text()
@@ -225,6 +225,21 @@ def main():
     page.evaluate("go('cards')")
     page.locator('[data-remove-card69="0"]').click()
     assert 'No has configurado tarjetas' in page.locator('body').inner_text()
+    assert not errors,errors
+    ctx.close()
+    # Use an independent guest session for the regional verification window.
+    ctx=browser.new_context(**{**pw.devices['iPhone 13'],'timezone_id':'America/Santiago'},service_workers='block')
+    ctx.route('**/*',route)
+    page=ctx.new_page()
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.clock.install(time=dt.datetime(2026,12,19,15,tzinfo=dt.timezone.utc))
+    page.goto(origin,wait_until='domcontentloaded')
+    page.wait_for_function("syncMode==='live' && offers.some(o=>o.id==='reg70-0cf7a62150401b')")
+    page.locator('#search').fill('Aníbal Pinto 308')
+    page.locator('#results [data-detail="reg70-0cf7a62150401b"]').click()
+    detail=page.locator('#detail[open]').inner_text()
+    assert 'Los Lagos' in detail and 'Aníbal Pinto 308, Ancud' in detail
+    assert 'copago' in detail and 'Coopeuch' in detail
     assert not errors,errors
     ctx.close();browser.close()
     print('WebKit móvil: carga, cartera, Smart Match, simulación, eliminación local aprobadas')
