@@ -30,3 +30,8 @@ test('El historial anterior no inventa gastos ni entra en la comparación',()=>{
  assert.equal(t.groups[1].rows[0].paid,null);
  assert.equal(legacy[0].paid,undefined);
 });
+test('El módulo de ahorro se instala y se puede recuperar sin conexión',()=>{
+ const sw=require('node:fs').readFileSync(require.resolve('../site/sw.js'),'utf8');
+ assert.match(sw,/const ASSETS=\[.*'\.\/ahorro\.js'/);
+ assert.match(sw,/const allowed=\[.*'ahorro\.js'/);
+});
