@@ -12,7 +12,7 @@ const bucket=c=>categories.includes(c)?c:
 const monthOf=d=>d.slice(0,7);
 let selected='';
 const month=()=>selected||monthOf(today());
-const empty=()=>({version:1,entries:[],budgets:[],plans:[],reports:[]});
+const empty=()=>({version:1,incomes:[],entries:[],budgets:[],plans:[],reports:[]});
 function read(){
  let db;
  try{
@@ -20,7 +20,8 @@ function read(){
   db=json===null?empty():JSON.parse(json);
  }catch{return null}
  if(!db)return null;
- if(db.version!==1||!['entries','budgets','plans','reports'].every(k=>Array.isArray(db[k])))return null;
+ if(!Object.hasOwn(db,'incomes'))db.incomes=[];
+ if(!Array.isArray(db.incomes)||db.version!==1||!['entries','budgets','plans','reports'].every(k=>Array.isArray(db[k])))return null;
  return db;
 }
 const live=rows=>rows.filter(x=>x&&typeof x.id==='string'&&!x.deletedAt);
@@ -216,13 +217,102 @@ function simulate(o){
 function refresh(message){
  $('detail').close();render();toast(message);
 }
+// The amount paid is already net of discounts. Never add savings to cash flow.
+function financialMonth(db,legacy,period){
+ const purchases=summarize(db,legacy,period);
+ const incomes=live(db.incomes||[]).filter(x=>typeof x.date==='string'&&monthOf(x.date)===period&&money(x.amount)&&x.amount>0)
+  .sort((a,b)=>b.date.localeCompare(a.date));
+ const income=incomes.reduce((sum,x)=>sum+x.amount,0);
+ return {...purchases,period,incomes,income,balance:income-purchases.paid};
+}
+function shiftMonth(period,delta){
+ const d=date(period+'-01');
+ d.setUTCMonth(d.getUTCMonth()+delta);
+ return monthOf(iso(d));
+}
+const monthName=m=>fmt(m+'-01',{month:'long',year:'numeric'});
+const series=[['income','Ingresos'],['paid','Gastos'],['saved','Ahorros']];
+function trend(months){
+ const max=Math.max(1,...months.flatMap(m=>series.map(([k])=>m[k])));
+ return `<h3>Últimos 6 meses</h3>
+ <div class="finLegend">${series.map(([k,label])=>`<span><i class="fin-${k}"></i>${label}</span>`).join('')}</div>
+ <div class="finPlot">${months.map(m=>{
+  const label=series.map(([k,l])=>l+' '+clp(m[k])).join(', ');
+  return `<button type="button" data-ah="finMonth" data-ref="${m.period}" aria-label="${monthName(m.period)}. ${label}" title="${label}">
+   <span class="finBars">${series.map(([k])=>`<i class="fin-${k}" style="height:${100*m[k]/max}%;min-height:${m[k]?2:0}px"></i>`).join('')}</span>
+   ${fmt(m.period+'-01',{month:'short'}).slice(0,3)}</button>`;
+ }).join('')}</div>
+ <small class="muted">${max===1&&!months.some(m=>m.paid||m.saved||m.income)?'Aún no hay movimientos registrados.':'Toca un mes para ver sus montos.'}</small>`;
+}
+function breakdown(t){
+ const rows=t.groups.filter(g=>g.saved||g.paid).sort((a,b)=>b.paid-a.paid||b.saved-a.saved);
+ if(!rows.length)return '<p class="muted">Sin compras registradas este mes.</p>';
+ const max=Math.max(...rows.flatMap(g=>[g.paid,g.saved]));
+ return rows.map(g=>`<div class="finGroup"><strong>${E(g.category)}</strong>
+ ${series.slice(1).map(([k,label])=>k==='paid'&&g.category==='Sin categoría'?'<small>Gasto sin informar</small>':`<div class="finLine"><span>${label}</span><span class="finTrack"><i class="fin-${k}" style="width:${100*g[k]/max}%"></i></span><b>${clp(g[k])}</b></div>`).join('')}</div>`).join('');
+}
+function financeContent(period){
+ const db=read();
+ if(!db)return '<p role="alert">No se pudieron leer los datos de este navegador.</p>';
+ const months=Array.from({length:6},(_,i)=>financialMonth(db,ledger,shiftMonth(period,i-5)));
+ const t=months[5];
+ return `<div class="ah finBody" data-period-fin="${period}">
+ <div class="finMonth"><button class="btn" data-ah="finMonth" data-ref="${shiftMonth(period,-1)}" aria-label="Mes anterior">‹</button>
+ <strong aria-live="polite">${monthName(period)}</strong>
+ <button class="btn" data-ah="finMonth" data-ref="${shiftMonth(period,1)}" aria-label="Mes siguiente" ${period>=monthOf(today())?'disabled':''}>›</button></div>
+ <div class="finHero">Saldo del mes<strong>${clp(t.balance)}</strong>
+ <small>Ingresos menos gastos registrados</small></div>
+ <div class="finTotals">${series.map(([k,label])=>`<div><span><i class="fin-${k}"></i>${label}</span><b>${clp(t[k])}</b></div>`).join('')}</div>
+ <small class="muted">Ahorros por descuentos ya incluidos en el pago. ${t.missing?'Los registros antiguos sin monto pagado solo suman al ahorro.':''}</small>
+ <div class="finActions">${btn('income','+ Ingreso','','primary')}${btn('expense','+ Gasto')}</div>
+ ${trend(months)}
+ <h3>Gastos y ahorros por rubro</h3>${breakdown(t)}
+ <details><summary>Ingresos registrados (${t.incomes.length})</summary>
+ ${t.incomes.map(x=>`<div class="ahRow ahItem"><div><b>${E(x.name)}</b><br>${E(x.date)} · ${clp(x.amount)}</div>${btn('removeIncome','Eliminar',x.id)}</div>`).join('')||'Agrega un ingreso para empezar.'}</details>
+ <button class="btn" data-ah="purchases">Ver compras en Mi ahorro</button>
+ <small class="muted">Datos locales de este perfil. Agrega solo gastos que aún no registraste en Mi ahorro.</small></div>`;
+}
+function account(){
+ return `<details id="finSummary" class="panel"><summary><strong>Resumen financiero</strong><span class="small muted">Ingresos, gastos y ahorros</span></summary><div id="finData"></div></details>`;
+}
+function showMonth(period,focus=false){
+ const container=$('finData');
+ if(!container)return;
+ container.innerHTML=financeContent(period);
+ if(focus){
+  const head=$('finSummary').querySelector('summary');
+  head.focus({preventScroll:true});head.scrollIntoView({block:'start'});
+ }
+}
+function movement(income,period){
+ const day=period===monthOf(today())?today():last(period+'-01');
+ if(income){
+  dialog('Agregar ingreso',`<form class="formgrid" data-ah-form="income">
+  <label>Descripción<input class="field" id="finName" maxlength="80" required placeholder="Ej. Sueldo"></label>
+  ${numeric('finAmount','Ingreso','',1)}
+  <label>Fecha<span class="date696"><input class="field" type="date" id="finDate" max="${today()}" value="${day}" required></span></label>
+  <button class="btn primary">Guardar ingreso</button><span role="alert"></span></form>`);
+ }else{
+  dialog('Agregar gasto','<p>También aparecerá en Mi ahorro. Si ya lo registraste allí, no lo agregues de nuevo.</p>'+entryForm());
+  $('ahDate').value=day;$('ahAmount').value=0;
+ }
+}
+function finishMovement(period,message){
+ $('detail').close();showMonth(period,true);toast(message);
+}
 function submit(e){
  const f=e.target,kind=f.dataset.ahForm;
  if(!kind)return;
  e.preventDefault();
  const id=f.dataset.ref;
  const fail=(msg='No se pudo guardar en este navegador.')=>f.querySelector('[role=alert]').textContent=msg;
- if(kind==='entry'){
+ if(kind==='income'){
+  const name=$('finName').value.trim(),date=$('finDate').value,amount=Number($('finAmount').value);
+  if(!name||!validDate(date)||date>today()||!money(amount)||!amount)return fail('Revisa la descripción, la fecha y el monto.');
+  if(live(read()?.incomes||[]).some(x=>x.date===date&&x.amount===amount&&x.name===name)&&!confirm('Ya hay un ingreso igual ese día. ¿Guardar otro?'))return;
+  if(!write('incomes',{name,date,amount}))return fail();
+  finishMovement(monthOf(date),'Ingreso guardado.');
+ }else if(kind==='entry'){
   const get=s=>$(f.id.replace('Form','')+s).value;
   const name=get('Name').trim(),category=get('Category'),paid=Number(get('Paid')),amount=Number(get('Amount')),date=get('Date');
   const estimate=f.dataset.estimate===''?null:Number(f.dataset.estimate);
@@ -230,6 +320,7 @@ function submit(e){
   const duplicate=live(read()?.entries||[]).some(x=>x.name===name&&x.paid===paid&&x.amount===amount&&x.date===date);
   if(duplicate&&!confirm('Ya registraste una compra igual ese día. ¿Guardar otra?'))return;
   if(!write('entries',{name,category,paid,amount,date,offerId:id||null,estimate,source:estimate!==null?'simulation':id?'offer':'manual'}))return fail();
+  if($('finSummary')?.open)return finishMovement(monthOf(date),'Gasto guardado.');
   f.reset();selected=monthOf(date);refresh('Compra guardada en Mi ahorro.');
   $('ahPanel')?.scrollIntoView();
  }else if(kind==='budget'){
@@ -257,7 +348,14 @@ async function click(e){
  const {ah,ref}=b.dataset;
  const o=offers.find(o=>o.id===ref);
  const p=find('plans',ref);
+ const period=document.querySelector('#finData .finBody')?.dataset.periodFin;
  switch(ah){
+  case 'finMonth':showMonth(ref,true);break;
+  case 'income':case 'expense':movement(ah==='income',period);break;
+  case 'purchases':selected=period;go('savings');break;
+  case 'removeIncome':
+   if(confirm('¿Eliminar este ingreso?'))finishMovement(period,write('incomes',{},ref,true)?'Ingreso eliminado.':'No se pudo eliminar.');
+   break;
   case 'prev':case 'next':{
    const firstDay=month()+'-01';
    selected=monthOf(ah==='prev'?add(firstDay,-1):add(last(firstDay),1));
@@ -306,9 +404,12 @@ async function click(e){
  }
 }
 if(typeof document!=='undefined'){
+ document.addEventListener('toggle',e=>{
+  if(e.target.id==='finSummary'&&e.target.open)showMonth(monthOf(today()));
+ },true);
  document.addEventListener('click',click);
  document.addEventListener('submit',submit);
 }
-return {panel,entryForm,actions,plans,result,summarize,empty,reset(){selected=''},current:()=>totals(monthOf(today())).saved};
+return {account,financialMonth,panel,entryForm,actions,plans,result,summarize,empty,reset(){selected=''},current:()=>totals(monthOf(today())).saved};
 })();
 if(typeof module!=='undefined')module.exports=Ahorro;

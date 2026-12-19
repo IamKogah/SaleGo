@@ -35,3 +35,15 @@ test('El módulo de ahorro se instala y se puede recuperar sin conexión',()=>{
  assert.match(sw,/const ASSETS=\[.*'\.\/ahorro\.js'/);
  assert.match(sw,/const allowed=\[.*'ahorro\.js'/);
 });
+test('El saldo resta pagos netos y no suma los descuentos otra vez',()=>{
+ const {financialMonth}=require('../site/ahorro.js');
+ const db=empty();
+ db.entries=[row];
+ db.incomes=[{id:'a',date:'2026-12-01',amount:20000},{id:'b',date:'2027-01-01',amount:4000},
+  {id:'c',date:'2026-12-05',amount:1000,deletedAt:'2026-12-06'},{id:'d',date:'2026-12-06',amount:-5}];
+ const t=financialMonth(db,[{id:'old',date:'2026-12-02',amount:500}],'2026-12');
+ assert.deepEqual([t.income,t.paid,t.saved,t.balance],[20000,9000,3500,11000]);
+ assert.equal(financialMonth(db,[],'2027-01').balance,4000);
+ delete db.incomes;
+ assert.equal(financialMonth(db,[],'2026-12').balance,-9000);
+});
