@@ -260,21 +260,91 @@ const homeCategories=[
  {names:['Farmacias'],label:'Farmacias',icon:'pharmacy'},
  {names:['Combustible'],label:'Combustible',icon:'fuel'}
 ];
-function categoryChips(){
- const available=[...new Set(offers.map(o=>o.category))].sort((a,b)=>a.localeCompare(b,'es'));
+const categorySections=[
+ ['Comida y delivery','food',['Alimentos','Gastronomía','Restaurantes','Cafetería','Delivery','Supermercado','Supermercados']],
+ ['Compras y moda','shop',['Compras','Moda','Vestuario','Tecnología']],
+ ['Salud y bienestar','heart',['Salud','Farmacias','Belleza y bienestar','Deportes']],
+ ['Viajes y transporte','plane',['Transporte','Automotriz','Turismo','Turismo / transporte','Viajes','Combustible']],
+ ['Panoramas y ocio','ticket',['Entretenimiento','Panoramas','Cine','Cultura']],
+ ['Hogar y servicios','house',['Hogar','Energía / hogar','Mascotas','Educación','Servicios','Otros']]
+];
+icons.ticket='<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z"/><path d="M15 6v2m0 3v2m0 3v2"/>';
+function homeCategoryOptions(){
+ const available=[...new Set(offers.map(o=>o.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
  const preferred=homeCategories.map(({names,label,icon})=>({value:names.find(v=>available.includes(v)),label,icon})).filter(c=>c.value);
- const remaining=available.filter(value=>!preferred.some(c=>c.value===value));
- const tile=(value,label,icon)=>`<button type="button" class="chip pure-category-tile ${state.category===value?'selected':''}" data-category="${E(value)}" aria-pressed="${state.category===value}"><span class="pure-category-icon">${I(icon)}</span><span>${E(label)}</span></button>`;
- const moreOpen=remaining.includes(state.category);
+ return {available,preferred,remaining:available.filter(value=>!preferred.some(c=>c.value===value))};
+}
+function categoryChips(){
+ const {preferred,remaining}=homeCategoryOptions();
+ const extra=remaining.includes(state.category);
+ const tile=({value,label,icon})=>`<button type="button" class="chip pure-category-tile ${state.category===value?'selected':''}" data-category="${E(value)}" aria-pressed="${state.category===value}"><span class="pure-category-icon">${I(icon)}</span><span>${E(label)}</span></button>`;
  return `<section class="pure-categories" aria-label="Categorías">
   <div class="pure-category-grid">
-   ${preferred.map(({value,label,icon})=>tile(value,label,icon)).join('')}
-   <button type="button" class="chip pure-category-tile pure-category-toggle" data-action="categoryMenu" aria-expanded="${moreOpen}" aria-controls="moreHomeCategories"><span class="pure-category-icon">${I('tile')}</span><span>Más</span></button>
+   ${preferred.map(tile).join('')}
+   <button type="button" class="chip pure-category-tile pure-category-toggle ${extra?'selected':''}" data-action="categoryMenu" aria-haspopup="dialog"><span class="pure-category-icon">${I('tile')}</span><span>Más</span></button>
   </div>
-  <div class="pure-category-grid pure-category-extras" id="moreHomeCategories" ${moreOpen?'':'hidden'}>
-   ${tile('','Todas','tile')}${remaining.map(c=>tile(c,c,categoryIcons[c]||'tag')).join('')}
-  </div>
+  ${state.category?`<button type="button" class="categoryClear" data-category="" aria-label="Quitar filtro de categoría ${E(state.category)}">${E(state.category)} ${I('x')}</button>`:''}
  </section>`;
+}
+function openCategoryMenu(){
+ const {available,preferred,remaining}=homeCategoryOptions();
+ const sheet=document.createElement('dialog');
+ sheet.id='categorySheet';
+ sheet.setAttribute('aria-labelledby','categoryTitle');
+ const choice=value=>`<button type="button" class="categoryChoice" data-category="${E(value)}" aria-pressed="${state.category===value}">${E(value||'Todas las categorías')}${state.category===value?I('check'):''}</button>`;
+ sheet.innerHTML=`<header><h2 id="categoryTitle" tabindex="-1" autofocus>Más categorías</h2>
+ <button type="button" class="iconbtn" aria-label="Cerrar categorías">${I('x')}</button></header>
+ <label class="categorySearch">${I('search')}<input id="categoryQuery" type="search" placeholder="Buscar categoría" aria-label="Buscar categoría" autocomplete="off"></label>
+ <div id="categoryList"></div>`;
+ const list=sheet.querySelector('#categoryList');
+ function draw(query){
+  const q=norm(query);
+  if(q){
+   const found=available.filter(v=>norm(v).includes(q)||preferred.some(c=>c.value===v&&norm(c.label).includes(q)));
+   list.innerHTML=found.map(choice).join('')||'<p class="muted" role="status">Sin coincidencias. Prueba con otro nombre.</p>';
+  }else{
+   const groups=categorySections.map(([name,icon])=>({name,icon,values:[]}));
+   for(const value of remaining){
+    const i=categorySections.findIndex(([, ,names])=>names.includes(value));
+    if(i<0&&groups.length===categorySections.length)groups.push({name:'Otras categorías',icon:'tag',values:[]});
+    groups[i<0?categorySections.length:i].values.push(value);
+   }
+   list.innerHTML=choice('')+groups.filter(g=>g.values.length).map(g=>
+    `<details name="salegoCategory" ${g.values.includes(state.category)?'open':''}><summary><span>${I(g.icon)}</span>${E(g.name)}${I('right')}</summary>
+     ${g.values.map(choice).join('')}</details>`).join('');
+  }
+  list.scrollTop=0;
+ }
+ sheet.querySelector('input').oninput=e=>draw(e.target.value);
+ sheet.querySelector('header button').onclick=()=>sheet.close();
+ sheet.addEventListener('click',e=>{
+  if(e.target.closest('[data-category]'))sheet.close();
+  if(e.target===sheet){
+   const r=sheet.getBoundingClientRect();
+   if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)sheet.close();
+  }
+ });
+ list.addEventListener('toggle',e=>{
+  if(!e.target.open||!e.target.isConnected)return;
+  for(const other of list.querySelectorAll('details[open]'))if(other!==e.target)other.open=false;
+  const r=e.target.getBoundingClientRect(),box=list.getBoundingClientRect();
+  if(r.bottom>box.bottom||r.top<box.top)list.scrollTop+=r.top-box.top;
+ },true);
+ const viewport=window.visualViewport;
+ function fitSheet(){
+  if(!viewport||viewport.scale!==1)return;
+  sheet.style.setProperty('--visible-height',viewport.height+'px');
+  sheet.style.setProperty('--keyboard',Math.max(0,innerHeight-viewport.height-viewport.offsetTop)+'px');
+ }
+ viewport?.addEventListener('resize',fitSheet);
+ viewport?.addEventListener('scroll',fitSheet);
+ fitSheet();
+ sheet.onclose=()=>{
+  viewport?.removeEventListener('resize',fitSheet);
+  viewport?.removeEventListener('scroll',fitSheet);
+  sheet.remove();
+ };
+ draw('');document.body.append(sheet);sheet.showModal();
 }
 let centralDate='',syncMode=location.protocol==='file:'?'preview':'loading';
 function freshness(){return syncMode==='partial'?'Catálogo parcial · cargando otros bancos…':syncMode==='preview'?'Vista local · catálogo aprobado de referencia (11 dic 2026)':syncMode==='manual'?'Catálogo importado localmente':syncMode==='live'?'Catálogo central + suplementos Itaú y Tenpo · '+(centralDate||'fecha no disponible'):syncMode==='cached'?'Copia guardada · puede estar desactualizada':syncMode==='error'?'No se pudo recibir el catálogo central':'Consultando catálogo central…'}
@@ -946,7 +1016,7 @@ function betaExit(){
   if(!betaSandbox)return '';
   return '<form method="post" action="/_beta/logout" class="panel"><h2>Beta privada</h2><p>Salir cierra el acceso a la beta en este navegador. Tus favoritos y preferencias se conservan en el dispositivo.</p><button class="btn" type="submit">Salir de la beta</button></form>';
 }
-const currentBuild='7.0.0-cartola.2';
+const currentBuild='7.0.0-categorias.1';
 document.getElementById('sidebarBuild').textContent = 'Versión ' + currentBuild + ' · Catálogo SaleGo';
 const pilotPolicy=Object.freeze({plans:['free','plus'],partners:false,ads:false,billing:false});
 let syncInfo="Sin conexión al catálogo central (vista local).";function settings(){return betaExit()+(window.metrics694?.preferences()||'')+`<section class="panel"><h2>Catálogo y preferencias</h2><div class="settings-row"><div>SaleGo ${currentBuild}<p id="buildStatus" role="status"></p></div><button class="btn" id="checkBuild">Buscar actualización</button></div><div class="settings-row"><div><b>Mi cuenta SaleGo</b><p class="small muted">Perfil, acceso y privacidad</p></div><button class="btn" data-page="account">${I('user60')} Mi cuenta</button></div><p class="note">${E(syncInfo)}</p><div class="settings-row"><div><b>Apariencia</b><p class="small muted">Modo claro u oscuro</p></div><button class="btn" data-action="theme">${I('moon')} Cambiar tema</button></div><div class="settings-row"><div><b>Importar catálogo JSON</b><p class="small muted">Reemplaza los beneficios con un archivo compatible.</p></div><button class="btn" data-action="import">${I('upload')} Importar</button></div><div class="settings-row"><div><b>Exportar catálogo</b><p class="small muted">Copia de los ${offers.length} beneficios actuales.</p></div><button class="btn" data-action="export">${I('download')} Exportar</button></div><div class="settings-row"><div><b>Restaurar catálogo inicial</b><p class="small muted">Elimina el catálogo manual y vuelve a sincronizar al recargar.</p></div><button class="btn" data-action="reset">Restaurar</button></div><div class="settings-row"><div><b>Instalar aplicación</b><p class="small muted">Desde una página alojada en HTTPS, usa el menú del navegador para instalarla.</p></div><button class="btn" id="installBtn" data-action="install">${I('download')} Instalar</button></div><details class="credits"><summary>Créditos de imágenes y marcas</summary>${Object.entries(photoMap).map(([k,p])=>`<p class="small">${E(p.desc)} · <a href="${E(p.page)}" target="_blank" rel="noopener noreferrer">${E(p.author)} · ${E(p.license)}</a></p>`).join('')}${Object.entries(bankLogos).map(([b,p])=>`<p class="small"><a href="${E(p.page)}" target="_blank" rel="noopener noreferrer">Logotipo ${E(b)} · Wikimedia Commons</a></p>`).join('')}<p class="small">La imagen de café de respaldo procede del tablero conceptual generado para SaleGo. Las marcas identifican a las entidades, no implican patrocinio. Las imágenes externas se cargan desde Wikimedia y pueden no estar disponibles.</p></details><p class="note">Los bancos seleccionados, favoritos, preferencias y ahorros se guardan en este navegador. La cuenta y la sincronización son opcionales. La analítica voluntaria no se sincroniza. No hay conexión bancaria. El catálogo publicado se sincroniza al abrir la web. Los datos importados manualmente prevalecen hasta restaurar el catálogo.</p></section>`}
@@ -1000,12 +1070,7 @@ function clear(){Object.assign(state,{q:'',bank:'',category:'',sort:'next',minRa
 function theme(){let dark=document.body.classList.toggle('dark');persist('dark-v2',dark);$('theme').innerHTML=I(dark?'sun':'moon')}
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 document.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.page){go(d.page);return}
- if(d.action==='categoryMenu'){
-  const extras=$('moreHomeCategories');
-  extras.hidden=!extras.hidden;
-  b.setAttribute('aria-expanded',String(!extras.hidden));
-  return;
- }
+ if(d.action==='categoryMenu'){openCategoryMenu();return}
  if(d.homeBank){
   state.bank=state.bank===d.homeBank?'':d.homeBank;
   if(state.bank)window.metrics694?.bank(state.bank);
