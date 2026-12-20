@@ -38,6 +38,30 @@ def main():
     page.goto(origin,wait_until='domcontentloaded')
     page.wait_for_function("typeof offers!=='undefined' && offers.some(o=>o.id==='chile69-la-fete')")
     assert page.title() == 'SaleGo Chile · 7.0'
+    # The compact menu keeps the entire catalogue reachable without reflowing home.
+    assert page.locator('.pure-category-grid').count()==1
+    page.click('.pure-category-toggle')
+    page.wait_for_selector('#categorySheet[open]')
+    assert page.evaluate('''() => {
+        const buttons=[...document.querySelectorAll('.pure-category-grid [data-category], #categoryList [data-category]')];
+        const values=buttons.map(b=>b.dataset.category).filter(Boolean);
+        return new Set(values).size===values.length && offers.every(o=>values.includes(o.category));
+    }''')
+    groups=page.locator('#categoryList summary')
+    groups.first.click()
+    groups.last.click()
+    assert page.locator('#categoryList details[open]').count()==1
+    page.fill('#categoryQuery','zzzzzz')
+    assert page.locator('#categoryList [role=status]').is_visible()
+    page.fill('#categoryQuery','tecnologia')
+    page.click('#categoryList [data-category="Tecnología"]')
+    assert page.evaluate("state.category==='Tecnología' && state.limit===15")
+    assert page.locator('#categorySheet[open]').count()==0
+    page.click('.pure-category-toggle')
+    page.keyboard.press('Escape')
+    assert page.evaluate("state.category==='Tecnología'")
+    page.click('.categoryClear')
+    assert page.evaluate("state.category===''")
     page.locator('#sm69Query').fill('La Fête')
     page.locator('#sm69Form button[type=submit]').click()
     assert 'La Fête' in page.locator('#sm69Results').inner_text()
