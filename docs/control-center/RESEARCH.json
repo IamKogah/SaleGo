@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Staging de evidencias; no es catálogo de producción",
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "owner": "Dot",
   "records": [
     {
@@ -8244,20 +8244,20 @@
         "presencial"
       ],
       "code_required": null,
-      "restrictions": "P1 · Directo en local; continuidad de compra en enero, no lanzamiento. Sucursales adheridas de la RM; no inferir cantidad de locales de la lista de comunas. Solicitar al pagar; no acumulable. Sin inicio original, tope ni mínimo documentados. Revisión técnica simple, sin estimar tope. Edwards excluye pañales, anticonceptivos, leches, fórmulas lácteas y CENABAST; no aplica a delivery.",
+      "restrictions": "P1 · Directo en local; continuidad de compra en enero, no lanzamiento. Sucursales adheridas de la RM; no inferir cantidad de locales de la lista de comunas. Solicitar al pagar; no acumulable. Sin inicio original, tope ni mínimo documentados. Revisión técnica simple, sin estimar tope. Edwards excluye pañales, anticonceptivos, leches, fórmulas lácteas y CENABAST; no aplica a delivery. 20/12: revalidación oficial, no alta ni renovación; miércoles efectivos de enero: 6, 13, 20 y 27. Staging multi696-227 solo trae fecha expresa 16/12: revisar calendario antes de habilitar enero y volver a comprobar frescura desde el 30/12 para el 6/01.",
       "sources": [
         {
           "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-la-botika",
-          "checked": "2026-12-15",
-          "evidence": "Legal bancario: vigencia, tipo de canal, tarjetas del emisor y no acumulación."
+          "checked": "2026-12-20",
+          "evidence": "Ficha Banco de Chile renderizada el 20/12: 15% miércoles hasta 31/01/2027. Presencial; solicitar al pagar; tarjetas del emisor. Exclusiones en la ficha."
         },
         {
           "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/farmacias-la-botika",
-          "checked": "2026-12-15",
-          "evidence": "Ficha de Edwards explicita días y porcentaje."
+          "checked": "2026-12-20",
+          "evidence": "Ficha Banco Edwards renderizada el 20/12: 15% miércoles hasta 31/01/2027. Presencial; solicitar al pagar; tarjetas del emisor. Exclusiones en la ficha."
         }
       ],
-      "checked": "2026-12-15",
+      "checked": "2026-12-20",
       "status": "verified",
       "conflicts": []
     },
