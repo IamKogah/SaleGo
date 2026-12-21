@@ -731,3 +731,6 @@ body #view #homeFilterOptions select{color:var(--ink);background-color:var(--sur
 body #view .savingsTool>.panel{border:none;box-shadow:none;padding:0}
 #view[data-screen=account] .account-panel60>.overline{display:none}
 #view .account-panel60 .panel{border:0;border-top:1px solid var(--line);padding-inline:0;border-radius:0}
+/* Contain the native select’s intrinsic option width on mobile WebKit. */
+#view .benefitsHead .bankPicker{overflow:hidden}
+#view .benefitsHead .bankPicker:focus-within{outline:2px solid var(--accentText);outline-offset:1px}

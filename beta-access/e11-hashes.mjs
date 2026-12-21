@@ -15,7 +15,7 @@ export const hashes = Object.freeze({
   "/brand/logo_claro.svg": "12acced448fc1d3ce1ba935680695a13dea5d0e4d0e4d426fba4f3dabb96a8c7",
   "/brand/logo_oscuro.svg": "4872176eafb01632c20a37206cd7d0f1d89216b7f7ee3c6b36cd8f6aac17209e",
   "/brand/savings_ribbon.svg": "db637ebc5bb2e7736d7c858bd6dfe9fc4e93b00c4a675eebadfcac3570a646bb",
-  "/brand/visual-refresh.css": "32358cadef6f558f2370b504e4a49cd9b6818d1b94a510b4775c549a9a631aee",
+  "/brand/visual-refresh.css": "13c1c2bcfc37595579041d3c11c6858096b99e3f6109f91c4b2350b3ec565682",
   "/campanas693.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "/estado.json": "cdb72c5e4c127bfe7c44ecabfd39225fa68cce7673d993dbacb79c4e9edbe398",
   "/health68.js": "2aa368ce69cbb0418f59d8a47510b6d93926b79277adfc968f5b2ddddf6dc13e",
