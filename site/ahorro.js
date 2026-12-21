@@ -199,7 +199,7 @@ function simulate(o){
   return;
  }
  if(/^\$[\d.]+$/.test(o.discount)&&!o.manual696&&!o.reviewed59&&!o.reviewed_58){
-  selectCalc(o.id);go('savings');$('calcOffer').scrollIntoView();return;
+  selectCalc(o.id);go('savings');$('simpleTool').open=true;$('calcOffer').scrollIntoView();return;
  }
  go('savings');
  $('smartDiscount69Form').dataset.linked=o.id;

@@ -35,7 +35,7 @@ function check(id,...tags){
 }
 execFileSync(process.execPath,['beta-access/stage-e11.mjs'],{stdio:'inherit'});
 const old=active();
-const before=check(old,'7.0.0-comercios.1','7.0.0-categorias.1','7.0.0-cartola.2','7.0.0-cartola.1');
+const before=check(old,'7.0.0-cercadeti.1','7.0.0-comercios.1','7.0.0-categorias.1','7.0.0-cartola.2','7.0.0-cartola.1');
 console.log('Rollback:',old);
 const output=wrangler('versions','upload','--keep-vars','--tag',build);
 console.log(output);

@@ -11,6 +11,7 @@ CHECK = """page => {
  if(page==='catalog'){
   document.getElementById('view').innerHTML='<div class="grid">'+offers.map(o=>offerCard(o,today())).join('')+'</div>';
  }else go(page);
+ if(page==='savings')document.querySelectorAll('.savingsTool').forEach(d=>d.open=true);
  if(page==='nearby'){
   document.getElementById('nearFilter').open=true;
   const mode=document.getElementById('nearMode');

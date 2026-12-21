@@ -68,7 +68,7 @@ test('private release proof checks all pinned bytes and rejects revoked sessions
  assert.equal(reads,0);
  const res=await check();
  assert.match(res.headers.get('cache-control'),/no-store/);
- assert.deepEqual(await res.json(),{ok:true,build:'7.0.0-cercadeti.1',checked:38,mismatches:[]});
+ assert.deepEqual(await res.json(),{ok:true,build:'7.0.0-minimal.1',checked:38,mismatches:[]});
  corrupt=true;
  const bad=await check();
  assert.equal(bad.status,503);
