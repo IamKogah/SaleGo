@@ -42,3 +42,12 @@ test('Group branches, reject mismatches and never calculate distance with null c
  c.nearLocations=[{...point,name:'Otra marca'},{...point,benefitSource:'https://example.org/'}];
  assert.equal(c.nearRows().length,0);
 });
+
+test('Overlapping markers group together until zoom makes space for each branch',()=>{
+ const c={};
+ vm.runInNewContext(lib,c);
+ const points=new Map([0,1,2].map(i=>[i,[{l:{lat:-33,lon:-70+i/100}}]]));
+ const cluster=scale=>c.nearClusters(points,{project:([lat,lon])=>({x:lon*scale,y:lat*scale})});
+ assert.equal(cluster(1000)[0].items.length,3);
+ assert.equal(cluster(10000).length,3);
+});

@@ -1203,10 +1203,21 @@ function nearGroups(rows){
  }
  return [...map.values()];
 }
+function nearClusters(points,map){
+  const clusters=[];
+  for(const entries of points.values()){
+   const {lat,lon}=entries[0].l,p=[lat,lon],pixel=map.project(p);
+   let group=clusters.find(c=>Math.abs(c.pixel.x-pixel.x)<70&&Math.abs(c.pixel.y-pixel.y)<36);
+   if(!group){group={pixel,p,items:[],positions:[]};clusters.push(group)}
+   group.positions.push(p);
+   group.items.push(...entries);
+  }
+  return clusters;
+}
 function nearListRender(groups,rows){
  const count=groups.filter(g=>g.l.lat!==null).length;
  $('nearList').innerHTML=`<h3>${groups.length} direcciones · ${new Set(rows.map(r=>r.o.id)).size} beneficios</h3>
- <p class="note">${count} con ubicación en el mapa. ${groups.length-count?`${groups.length-count} solo en la lista. `:''}Confirma que la sucursal participa antes de pagar. La distancia es en línea recta.</p>`+
+ <p class="note">${count} con ubicación en el mapa. Toca los grupos para explorar. ${groups.length-count?`${groups.length-count} solo en la lista. `:''}Confirma que la sucursal participa antes de pagar. La distancia es en línea recta.</p>`+
  (!groups.length?`<p>${nearLoading?'Cargando direcciones…':'Sin direcciones para esta búsqueda. Prueba otra comuna, fecha o distancia.'}</p>`:groups.slice(0,nearLimit).map(({l,km,items})=>`<article class="nearentry">
  <h3>${E(l.address)}</h3><p class="note">${km!==null?(km<1?Math.round(km*1000)+' m':km.toFixed(1)+' km')+' · ':l.lat===null?'Sin coordenadas · ':''}Dirección revisada: ${E(l.checked)}</p>
  ${items.map(({o,l:branch})=>`<div class="nearBenefit"><strong>${E(o.name)} · ${E(o.discount)}</strong><p class="small">${E(o.bank)} · ${E(o.card)} · Próxima fecha: ${E(fmt(next(o,near.mode==='day'?near.day:today(),near.mode==='day'?near.day:last(today()))))}</p>
@@ -1241,28 +1252,34 @@ function nearRender(){
  if(!points.size&&!nearPos){node.textContent='Sin puntos para este filtro. Consulta la lista de direcciones.';node.style.height='auto';return}
  node.style.height='';
  nearLeaflet().then(L=>{if(epoch!==nearEpoch||!node.isConnected)return;node.textContent='';nearMap=L.map(node,{scrollWheelZoom:false,zoomAnimation:false}).setView([-33.44,-70.62],11);let tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{referrerPolicy:'origin',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(nearMap);tiles.on('tileerror',()=>{if(epoch===nearEpoch){let msg=$('nearTileNote');if(!msg){msg=document.createElement('p');msg.id='nearTileNote';msg.className='note';msg.textContent='No se pudieron cargar algunas calles. La lista de direcciones sigue disponible.';node.after(msg)}}});const pts=[];
- for(const items of points.values()){
-  const {l,o}=items[0],p=[l.lat,l.lon];
-  pts.push(p);
-  const title=[...new Set(items.map(r=>r.o.name))].join(' · ');
-  let marker;
-  if(points.size>45){
-   marker=L.circleMarker(p,{radius:6,color:'#352707',weight:2,fillColor:'#ffcf54',fillOpacity:1});
-  }else{
-   const pin=document.createElement('span');
-   pin.textContent=items.length>1?items.length+' dto.':o.discount.length<=7?o.discount:'Ver';
-   marker=L.marker(p,{icon:L.divIcon({className:'near-pin',html:pin,iconSize:[65,30],iconAnchor:[32,15]}),title});
+ for(const [{l}] of points.values())pts.push([l.lat,l.lon]);
+ const map=nearMap,markers=L.layerGroup().addTo(map);
+ function drawLocations(){
+  markers.clearLayers();
+  const clusters=nearClusters(points,map);
+  for(const {items,positions,p} of clusters){
+   const pin=document.createElement('span'),discount=items[0].o.discount;
+   const count=new Set(items.map(r=>r.l.address)).size;
+   const zoom=count>3&&positions.length>1&&map.getZoom()<map.getMaxZoom();
+   const title=zoom?'Acercar para ver '+count+' direcciones':[...new Set(items.map(r=>r.o.name))].join(' · ');
+   pin.textContent=count>1?count+' loc.':items.length>1?items.length+' dto.':discount.length<=7?discount:'Ver';
+   const marker=L.marker(p,{icon:L.divIcon({className:'near-pin',html:pin,iconSize:[65,30],iconAnchor:[32,15]}),title}).addTo(markers);
+   if(zoom){
+    marker.on('click',()=>map.setView(L.latLngBounds(positions).getCenter(),Math.min(map.getZoom()+2,map.getMaxZoom()),{animate:false}));
+   }else marker.bindPopup(()=>{
+    const root=document.createElement('div');
+    for(const r of items)root.append(nearPopup68(r.o,r.l));
+    return root;
+   },{maxHeight:200});
   }
-  marker.addTo(nearMap).bindPopup(()=>{
-   const root=document.createElement('div');
-   for(const r of items)root.append(nearPopup68(r.o,r.l));
-   return root;
-  },{maxHeight:200});
  }
+
  if(nearPos){let p=[nearPos.lat,nearPos.lon];if(near.radius||!pts.length)pts.push(p);L.circleMarker(p,{radius:7,color:'#fff',fillColor:'#2266cc',fillOpacity:1}).addTo(nearMap).bindPopup('Tu ubicación aproximada');if(near.radius)L.circle(p,{radius:Number(near.radius)*1000,color:'#2266cc',fillOpacity:.05}).addTo(nearMap)}if(nearPos&&!near.region&&!near.commune&&!nearQuery&&!near.radius&&pts.length>15){
   const closest=groups.filter(g=>g.km!==null).slice(0,15).map(g=>[g.l.lat,g.l.lon]);
   nearMap.fitBounds([[nearPos.lat,nearPos.lon],...closest],{padding:[35,35],maxZoom:15,animate:false});
- }else if(pts.length)nearMap.fitBounds(pts,{padding:[35,35],maxZoom:15,animate:false});}).catch(()=>{if(epoch===nearEpoch&&node.isConnected)node.textContent='Mapa no disponible en este momento. Usa la lista de direcciones y enlaces para llegar.'})}
+ }else if(pts.length)nearMap.fitBounds(pts,{padding:[35,35],maxZoom:15,animate:false});
+ map.on('zoomend',drawLocations);drawLocations();
+ }).catch(()=>{if(epoch===nearEpoch&&node.isConnected)node.textContent='Mapa no disponible en este momento. Usa la lista de direcciones y enlaces para llegar.'})}
 let nearDebounce;
 document.addEventListener('input',e=>{
  if(e.target.id!=='nearSearch')return;

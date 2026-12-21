@@ -21,7 +21,7 @@ export const hashes = Object.freeze({
   "/health68.js": "2aa368ce69cbb0418f59d8a47510b6d93926b79277adfc968f5b2ddddf6dc13e",
   "/icon-192.png": "50794f7a1134c2a40c573854bc36e38fee38c450f6ae59bf039be00d401ae27e",
   "/icon-512.png": "f6afcb2133915b2d57f37e9dde4c3eb59b4258533b73fe4fe37e38c61232f9ff",
-  "/index.html": "0347cffcaba5965d7e1399b398004fdd3052eda845b754ccb8ac0a69528aa1f3",
+  "/index.html": "1b095636dab1c2fcc12ac7cd411513da381a7aae58c29b241b1deb933b17ca50",
   "/itau_expansion.json": "10227050d2a3c952a87a57dcc06218357d7594e3f870635fca3e8037ac3c7631",
   "/itau_precision.json": "c713b32096c3f23d9748d219b77c3975013051667c4fe3ad08d326cbd285da3e",
   "/lifecycle696.js": "76350d0520a4d64ec475ec8951a73f23ccb71feb0cc68d1ba28aa6141da69278",
