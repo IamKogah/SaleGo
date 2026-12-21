@@ -1,5 +1,6 @@
-export const build = "7.0.0-categorias.1";
+export const build = "7.0.0-comercios.1";
 export const hashes = Object.freeze({
+  "/merchant-media.js": "1c499a0640779da223e084ff257dceaafbd111df800dedd6df1080b73babf141",
   "/cartola.js": "367f6152003fbb196f6e7339fb4537a249d756bd75bada36bd0d163e5907f6ba",
   "/vendor/cartola/excel.mjs": "18f5f722eeee533bb0bcc4c9fc95f3db990bbb504d72422f02ed050b919e6e6f",
   "/vendor/cartola/pdf.min.mjs": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b",
@@ -14,13 +15,13 @@ export const hashes = Object.freeze({
   "/brand/logo_claro.svg": "12acced448fc1d3ce1ba935680695a13dea5d0e4d0e4d426fba4f3dabb96a8c7",
   "/brand/logo_oscuro.svg": "4872176eafb01632c20a37206cd7d0f1d89216b7f7ee3c6b36cd8f6aac17209e",
   "/brand/savings_ribbon.svg": "db637ebc5bb2e7736d7c858bd6dfe9fc4e93b00c4a675eebadfcac3570a646bb",
-  "/brand/visual-refresh.css": "e6dc2242d1071baaa64f542250d8ff6aa179e6a9a21f3baf1b69bd134dcb5319",
+  "/brand/visual-refresh.css": "995da472de4175f7653440bf78d848dc1bb998c032fea61cefb08c072ee8417d",
   "/campanas693.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "/estado.json": "cdb72c5e4c127bfe7c44ecabfd39225fa68cce7673d993dbacb79c4e9edbe398",
   "/health68.js": "2aa368ce69cbb0418f59d8a47510b6d93926b79277adfc968f5b2ddddf6dc13e",
   "/icon-192.png": "50794f7a1134c2a40c573854bc36e38fee38c450f6ae59bf039be00d401ae27e",
   "/icon-512.png": "f6afcb2133915b2d57f37e9dde4c3eb59b4258533b73fe4fe37e38c61232f9ff",
-  "/index.html": "c039cea2799ad1ff2138e816f601f8143648faac3e24ea1f2add911460b2b778",
+  "/index.html": "42d2bbaf9c9998f4b057d6c94d157becfbeda84799408eb9c023a20a1459fdf0",
   "/itau_expansion.json": "10227050d2a3c952a87a57dcc06218357d7594e3f870635fca3e8037ac3c7631",
   "/itau_precision.json": "c713b32096c3f23d9748d219b77c3975013051667c4fe3ad08d326cbd285da3e",
   "/lifecycle696.js": "76350d0520a4d64ec475ec8951a73f23ccb71feb0cc68d1ba28aa6141da69278",
@@ -36,5 +37,5 @@ export const hashes = Object.freeze({
   "/vendor/leaflet/images/marker-shadow.png": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
   "/vendor/leaflet/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
   "/vendor/leaflet/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
-  "/version.json": "e0a45e44ff6231348894c0885dd44a4508aafcd797ebc181257079c5a0bb67bf"
+  "/version.json": "4e9353b961e2dc4fdf157783ce320cd080619a563a09465ee409684b37913cc5"
 });

@@ -1,0 +1,913 @@
+{
+  "starbucks_1": {
+    "brands": [
+      "Starbucks"
+    ],
+    "source": "https://www.starbucks.cl/icons/apple-touch-icon.png",
+    "photo": {
+      "author": "Carlos Figueroa Rojas",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Starbucks_Coffee%2C_Vitacura%2C_Santiago_20260322.jpg"
+    }
+  },
+  "kfc_0": {
+    "brands": [
+      "KFC"
+    ],
+    "source": "https://www.kfc.cl/apple-icon.png?e769f450defb1c3b",
+    "photo": {
+      "author": "Ashoka Jegroo",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:KFC_Big_Pollo_Meal_in_Santiago%2C_Chile.JPG"
+    }
+  },
+  "papajohns_0": {
+    "brands": [
+      "Papa Johns",
+      "Papa John's"
+    ],
+    "source": "https://www.papajohns.cl/icons/apple-touch-icon.png"
+  },
+  "cabify_0": {
+    "brands": [
+      "Cabify"
+    ],
+    "source": "https://www.cabify.com/static/head/apple-icon-180x180.png"
+  },
+  "cruzverde_0": {
+    "brands": [
+      "Cruz Verde"
+    ],
+    "source": "https://www.cruzverde.cl/assets/favicon/favicon-32x32.png",
+    "photo": {
+      "author": "Carlos Figueroa Rojas",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cruz_Verde_Apoquindo,_Las_Condes,_Santiago_20250602.jpg"
+    }
+  },
+  "salcobrand_1": {
+    "brands": [
+      "Salcobrand"
+    ],
+    "source": "https://static.salcobrand.cl/assets/favicon-56ff5e764c9d39a74bcfc55d7e226b4c6507d54defe7124eefdae04b2f7b3b02.ico",
+    "photo": {
+      "author": "Carlos Figueroa Rojas",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Espacio_Salcobrand_Apoquindo,_Las_Condes,_Santiago_20250602.jpg"
+    }
+  },
+  "farmaciasahumada_0": {
+    "brands": [
+      "Farmacias Ahumada"
+    ],
+    "source": "https://www.farmaciasahumada.cl/on/demandware.static/Sites-ahumada-cl-Site/-/default/dw3331c4ef/images/logo.svg",
+    "photo": {
+      "author": "Carlos Figueroa Rojas",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Farmacias_Ahumada,_Vitacura,_Santiago_20250804.jpg"
+    }
+  },
+  "farmaciasknop_0": {
+    "brands": [
+      "Farmacias Knop"
+    ],
+    "source": "https://static.bolder.run/22994/logo/original/logo-964194-icono_logo_(1).png",
+    "photo": {
+      "author": "Carlos yo",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Farmacias_Knop,_Providencia,_Santiago_20230328.jpg"
+    }
+  },
+  "doggis_0": {
+    "brands": [
+      "Doggis"
+    ],
+    "source": "https://tofuu.getjusto.com/orioneat-prod/h5fPhTHcDcPh7fYuF-LOGO%20DG_FONDO%20AMARILLO.jpg",
+    "photo": {
+      "author": "Carlos Figueroa Rojas",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Doggis,_Limache_20240620.jpg"
+    }
+  },
+  "dominospizza_0": {
+    "brands": [
+      "Domino's Pizza"
+    ],
+    "source": "https://assets.dominospizza.cl/assets/logos/logo-dominos-header-51dca28d2d30068385e5de64c9ba774b640a59a56a67d19c24eee33a6aa10343.png"
+  },
+  "cocha_1": {
+    "brands": [
+      "COCHA"
+    ],
+    "source": "https://static-cdn-prod.cocha.cloud/images/icon/apple-touch-icon.png"
+  },
+  "comunidadfeliz_0": {
+    "brands": [
+      "Comunidad Feliz"
+    ],
+    "source": "https://cdn.prod.website-files.com/5a1c79495c97d30001744f58/6758a3b2b8146ea1c6d69177_Logo%20CF.svg"
+  },
+  "crocs_0": {
+    "brands": [
+      "Crocs"
+    ],
+    "source": "https://www.crocs.cl/cdn/shop/files/favicon-crocs-cl-192x192.png?crop=center&height=32&v=1788551338&width=32"
+  },
+  "dactic_0": {
+    "brands": [
+      "Dactic"
+    ],
+    "source": "https://www.dactic.cl/newdactic/img/logo-1761575994.jpg"
+  },
+  "flixbus_1": {
+    "brands": [
+      "FlixBus"
+    ],
+    "source": "https://cdn-cf.cms.flixbus.com/drupal-assets/favicon/flixbus/apple-icon-57x57.png"
+  },
+  "gasco_0": {
+    "brands": [
+      "Gasco"
+    ],
+    "source": "https://www.gasco.cl/Static/images/logoGasco2024.png"
+  },
+  "gasconnect_1": {
+    "brands": [
+      "Gasconnect"
+    ],
+    "source": "https://www.gasconnect.cl/public/img/favicon.png"
+  },
+  "greenglass_0": {
+    "brands": [
+      "Green Glass"
+    ],
+    "source": "https://www.greenglass.cl/cdn/shop/files/gg-logo-green-glass-main.png?v=1796839442&width=360"
+  },
+  "hushpuppies_0": {
+    "brands": [
+      "Hush Puppies",
+      "Hush Puppies Kids"
+    ],
+    "source": "https://www.hushpuppies.cl/cdn/shop/files/HP_Logo_horiz_large_2019_TM.png?crop=center&height=105&v=1768937255&width=420"
+  },
+  "juanvaldez_0": {
+    "brands": [
+      "Juan Valdez",
+      "Juan Valdés"
+    ],
+    "source": "https://www.juanvaldez.cl/cdn/shop/files/LOGOS_JV-02_2x_6f0253d2-1f9a-481c-929e-8546859be071.png?v=1720102326&width=600"
+  },
+  "jumbo_1": {
+    "brands": [
+      "Jumbo Prime"
+    ],
+    "source": "https://www.jumbo.cl/favicon/favicon-192.png"
+  },
+  "lafetechocolat_1": {
+    "brands": [
+      "La Fête Chocolat"
+    ],
+    "source": "https://cl.lafetechocolat.com/cdn/shop/files/3_7c83d723-dcf6-44d9-a533-fa794fb64252.png?crop=center&height=32&v=1780076743&width=32"
+  },
+  "lippioutdoor_1": {
+    "brands": [
+      "Lippi"
+    ],
+    "source": "https://www.lippioutdoor.com/cdn/shop/files/Lippi_logo_ads_1_57130844-d346-4354-9c0c-213a12034aa6.png?crop=center&height=32&v=1730812004&width=32"
+  },
+  "marathon_1": {
+    "brands": [
+      "Marathon"
+    ],
+    "source": "https://www.marathon.cl/on/demandware.static/Sites-MarathonChile-Site/-/default/dw09968539/images/favicons/apple-icon-57x57.png"
+  },
+  "merrell_0": {
+    "brands": [
+      "Merrell"
+    ],
+    "source": "https://www.merrell.cl/cdn/shop/files/Merrell-logo.png?crop=center&height=113&v=1784770192&width=460"
+  },
+  "natura_0": {
+    "brands": [
+      "Natura"
+    ],
+    "source": "https://www.natura.cl/natura/favicon.ico"
+  },
+  "pillin_0": {
+    "brands": [
+      "Pillin"
+    ],
+    "source": "https://pillin.vteximg.com.br/arquivos/android-icon-192x192.png"
+  },
+  "redsalud_1": {
+    "brands": [
+      "RedSalud",
+      "RedSalud Dental"
+    ],
+    "source": "https://www.redsalud.cl/themes/custom/redsalud/favicon.png"
+  },
+  "skechers_1": {
+    "brands": [
+      "Skechers"
+    ],
+    "source": "https://www.skechers.cl/mobify/bundle/21/static/img/global/apple-touch-icon.png"
+  },
+  "superzoo_1": {
+    "brands": [
+      "SuperZoo"
+    ],
+    "source": "https://www.superzoo.cl/on/demandware.static/Sites-SuperZoo-Site/-/default/dw6feb70c2/images/favicons/apple-touch-icon.png"
+  },
+  "sushiban_0": {
+    "brands": [
+      "Sushiban"
+    ],
+    "source": "https://cdn.mer-cat.com/sushiban/img/settings/logo_sushiban_nuevo_page0001removebgpreview_1729689560Is0xTp.png"
+  },
+  "temu_0": {
+    "brands": [
+      "Temu"
+    ],
+    "source": "https://www.temu.com/favicon.ico"
+  },
+  "tommybeans_0": {
+    "brands": [
+      "Tommy Beans"
+    ],
+    "source": "https://tofuu.getjusto.com/orioneat-prod/TQNR6YdZRyFmnkuku-logo%20tommy%20amarillo.jpg"
+  },
+  "transvip_1": {
+    "brands": [
+      "Transvip"
+    ],
+    "source": "https://www.transvip.cl/transvip_icon.png"
+  },
+  "underarmour_0": {
+    "brands": [
+      "Under Armour"
+    ],
+    "source": "https://www.underarmour.cl/cdn/shop/files/logo-UA.svg?crop=center&height=76&v=1758825445&width=130"
+  },
+  "vtr_0": {
+    "brands": [
+      "VTR"
+    ],
+    "source": "https://www.vtr.com/favicon.ico"
+  },
+  "wendys_0": {
+    "brands": [
+      "Wendy's"
+    ],
+    "source": "https://tofuu.getjusto.com/orioneat-prod/2MftZLPNc8Qs5n78W-voFo5J2uZLMYNYqZo-58429d58a6515b1e0ad75ae8.png"
+  },
+  "7veinte_0": {
+    "brands": [
+      "7Veinte"
+    ],
+    "source": "https://www.7veinte.cl/arquivos/sieteveintecl-favicon.ico"
+  },
+  "andessalud_0": {
+    "brands": [
+      "Andes Salud"
+    ],
+    "source": "https://www.andessalud.cl/wp-content/uploads/2024/07/cropped-cropped-logotipo-andessalud-192x192.png"
+  },
+  "aquachile_0": {
+    "brands": [
+      "AquaChile"
+    ],
+    "source": "https://www.aquachile.com/wp-content/uploads/2022/06/cropped-cropped-aqua-192x192.jpg"
+  },
+  "bebesit_0": {
+    "brands": [
+      "Bebesit"
+    ],
+    "source": "https://bebesit.cl/cdn/shop/files/fav_logo_32x32.png?v=1655477229"
+  },
+  "chilis_0": {
+    "brands": [
+      "Chili's"
+    ],
+    "source": "https://www.chilis.com/favicon.ico"
+  },
+  "chinawok_0": {
+    "brands": [
+      "China Wok",
+      "ChinaWok"
+    ],
+    "source": "https://tofuu.getjusto.com/orioneat-prod/MYtPTknYP6gjcDuDs-LOGO%20CHINAWOK.png"
+  },
+  "clinicaeverest_0": {
+    "brands": [
+      "Clínica Everest"
+    ],
+    "source": "https://clinicaeverest.cl/wp-content/uploads/2024/10/logo_everest_2025_jun_001.png"
+  },
+  "coderhouse_0": {
+    "brands": [
+      "Coderhouse"
+    ],
+    "source": "https://www.coderhouse.com/favicon.ico?favicon.0ojeblbfux384.ico"
+  },
+  "columbiachile_0": {
+    "brands": [
+      "Columbia"
+    ],
+    "source": "https://www.columbiachile.cl/cdn/shop/files/Columbia_Sportswear_Co_logo.svg?crop=center&height=65&v=1770133934&width=360"
+  },
+  "farmex_0": {
+    "brands": [
+      "Farmex"
+    ],
+    "source": "https://farmex.cl/cdn/shop/files/logo_farmex_4ee13daf-6c60-4afb-a7d9-b81060d095c8.svg?v=1774481874&width=600"
+  },
+  "fashionspark_0": {
+    "brands": [
+      "Fashion's Park"
+    ],
+    "source": "https://fashionspark.com/cdn/shop/files/FP_1_32x32.webp?v=1746023662"
+  },
+  "hakahonu_0": {
+    "brands": [
+      "Haka Honu"
+    ],
+    "source": "https://www.hakahonu.cl/cdn/shop/files/HEADER_LOGO_HAKA_400x_fd593647-1a20-4214-98e1-8499933dd5f8.webp?v=1731349933"
+  },
+  "hertz_0": {
+    "brands": [
+      "Hertz Chile"
+    ],
+    "source": "https://www.hertz.cl/_next/static/media/main-logo.5616d614.svg"
+  },
+  "mediclic_0": {
+    "brands": [
+      "Mediclic",
+      "Mediclic Mascotas"
+    ],
+    "source": "https://cdn.prod.website-files.com/6532d4e6e17de48600db316b/65474021ef09f430cebba8ce_Logo%404x%201.png"
+  },
+  "oakberry_1": {
+    "brands": [
+      "Oakberry"
+    ],
+    "source": "https://www.oakberry.com/favicon.ico"
+  },
+  "pfchangs_0": {
+    "brands": [
+      "P.F. Chang's"
+    ],
+    "source": "https://tofuu.getjusto.com/orioneat-prod/MRABqbPGutPFWuJsc-favicon%20pf.jpg"
+  },
+  "preunic_0": {
+    "brands": [
+      "Preunic"
+    ],
+    "source": "https://www.preunic.cl/favicon.ico"
+  },
+  "prontocopec_0": {
+    "brands": [
+      "Pronto Copec"
+    ],
+    "source": "https://prontocopec.cl/wp-content/themes/pronto-theme/img/LOGO-PRONTO.png",
+    "photo": {
+      "author": "Carlos yo",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pronto_Copec_Hu%C3%A9rfanos,_Santiago_20220627.jpg"
+    }
+  },
+  "sushihome_0": {
+    "brands": [
+      "Sushi Home"
+    ],
+    "source": "https://tofuu.getjusto.com/orioneat-prod/zSCLfdHBNARWo2B8Q-fav.png"
+  },
+  "umayor_0": {
+    "brands": [
+      "Universidad Mayor"
+    ],
+    "source": "https://www.umayor.cl/um/bundles/umayor/images/header-logo.webp"
+  },
+  "unosalud_0": {
+    "brands": [
+      "Uno Salud Dental"
+    ],
+    "source": "https://www.unosalud.cl/wp-content/uploads/2026/02/cropped-favicon-192x192.png"
+  },
+  "siMcdonalds": {
+    "brands": [
+      "McDonald's",
+      "McDonald's por Rappi"
+    ],
+    "source": "https://www.mcdonalds.com/gb/en-gb/newsroom.html",
+    "via": "Simple Icons 16.41.0",
+    "photo": {
+      "author": "Carlos yo",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:McDonald%27s,_Vi%C3%B1a_del_Mar_20230907.jpg"
+    }
+  },
+  "siAdidas": {
+    "brands": [
+      "Adidas"
+    ],
+    "source": "https://www.adidas.com",
+    "via": "Simple Icons 16.41.0"
+  },
+  "siSamsung": {
+    "brands": [
+      "Samsung.com"
+    ],
+    "source": "https://www.samsung.com/us/about-us/brand-identity/logo/",
+    "via": "Simple Icons 16.41.0"
+  },
+  "w9": {
+    "brands": [
+      "Copec"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Copec_Logo_2023.svg",
+    "photo": {
+      "author": "Carlos Figueroa",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Copec_Carrera,_La_Calera_20200302_59.jpg"
+    }
+  },
+  "t37": {
+    "brands": [
+      "Mercado Libre"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-11/Logo%20-%202026-11-24T123225.059_0.png.webp?itok=m-xqLRjW"
+  },
+  "t4": {
+    "brands": [
+      "Pet Family"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/09/logo-7.jpg"
+  },
+  "t0": {
+    "brands": [
+      "Casa Bosch"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/06/logo_bosch.jpg"
+  },
+  "t3": {
+    "brands": [
+      "Teatro Mori"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/02/LOGO-MORI-negro.png"
+  },
+  "t1": {
+    "brands": [
+      "Waterdrop"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/03/logo-3.jpg"
+  },
+  "t5": {
+    "brands": [
+      "Snow Force"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/11/logo1-4.jpg"
+  },
+  "t7": {
+    "brands": [
+      "Top Spin"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/11/logo1-5.jpg"
+  },
+  "t9": {
+    "brands": [
+      "Ultimate Fitness"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/11/logo1-6.jpg"
+  },
+  "t8": {
+    "brands": [
+      "Ultimate Clothing"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/11/logo1-8.jpg"
+  },
+  "t6": {
+    "brands": [
+      "Terra Force"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/11/logo1-3.jpg"
+  },
+  "t10": {
+    "brands": [
+      "First Care"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/11/logo1-10.jpg"
+  },
+  "t12": {
+    "brands": [
+      "Around"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/11/logo1-9.jpg"
+  },
+  "t11": {
+    "brands": [
+      "Aqua Force"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/11/logo1-2.jpg"
+  },
+  "t13": {
+    "brands": [
+      "ASICS"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/01/logo1.jpg"
+  },
+  "t15": {
+    "brands": [
+      "TDEPORTES"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/01/logo-5.jpg"
+  },
+  "t16": {
+    "brands": [
+      "UNNO Underwear"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/07/logo-14.jpg"
+  },
+  "t17": {
+    "brands": [
+      "BËZEN"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/04/logo-11.jpg"
+  },
+  "t19": {
+    "brands": [
+      "Corralosorno"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/01/logo_corral.jpg"
+  },
+  "t22": {
+    "brands": [
+      "Amphora"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-04/Logo%20%2817%29.png.webp?itok=Si_n7ogz"
+  },
+  "t20": {
+    "brands": [
+      "Amares"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-06/Logo%20%2887%29.png.webp?itok=29_Asfbh"
+  },
+  "t23": {
+    "brands": [
+      "Bife Sureño"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-06/Logo%20%2894%29.png.webp?itok=hxod0WU7"
+  },
+  "t24": {
+    "brands": [
+      "Cambalache"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2025-03/Cambalache%20LOGO.jpg.webp?itok=KMhV7Y7S"
+  },
+  "t27": {
+    "brands": [
+      "Cuerovaca"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2024-11/Cuerovaca%20LOGO.jpg.webp?itok=7kjXMNTR"
+  },
+  "t25": {
+    "brands": [
+      "Club House Country"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-11/Logo%20-%202026-11-30T121802.441.png.webp?itok=voEpniWI"
+  },
+  "t29": {
+    "brands": [
+      "Despegar"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-03/Logo_0.png.webp?itok=-PI7hm5a"
+  },
+  "t28": {
+    "brands": [
+      "De Lechón a Salmón"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-04/Logo%20%288%29.png.webp?itok=YyRP_rqP"
+  },
+  "t30": {
+    "brands": [
+      "El Galpón"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-02/120x120_el-galpon.png.webp?itok=NkNQpcmc"
+  },
+  "t31": {
+    "brands": [
+      "Hotel Casa Real"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-10/Logo%20-%202026-10-23T115356.747.png.webp?itok=KMOYrORk"
+  },
+  "t33": {
+    "brands": [
+      "Kiara Nikkei"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-03/Logo%20%283%29.png.webp?itok=n7C75TJi"
+  },
+  "t34": {
+    "brands": [
+      "La Campiña"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-07/Logo%20-%202026-07-28T163147.026.png.webp?itok=uofZ3fOH"
+  },
+  "t35": {
+    "brands": [
+      "La Dicha"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-06/Logo%20%2885%29.png.webp?itok=7e4oXNw7"
+  },
+  "t40": {
+    "brands": [
+      "Travel Security"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-02/Logo%20%2854%29.png.webp?itok=S3EAv9Wb"
+  },
+  "t38": {
+    "brands": [
+      "Nikkei 419"
+    ],
+    "source": "https://personas.bancosecurity.cl/sites/bancopersonas/files/styles/small_beneficios_logo_nodo/public/2026-04/Logo%20%2828%29.png.webp?itok=0zb0g201"
+  },
+  "t42": {
+    "brands": [
+      "Entre Ríeles"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/09/logo_piero_butti-3.jpg"
+  },
+  "t44": {
+    "brands": [
+      "La Cocina de Javier"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/11/logo_cocinadejavier.jpg"
+  },
+  "t46": {
+    "brands": [
+      "Moscowa Restobar"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/10/logo-13.jpg"
+  },
+  "t49": {
+    "brands": [
+      "Doga Nikkei"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/08/logo-12.jpg"
+  },
+  "t47": {
+    "brands": [
+      "Caracol Natural"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/11/logo-15.jpg"
+  },
+  "t48": {
+    "brands": [
+      "Burger King"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/04/logo-BK.jpg",
+    "photo": {
+      "author": "Carlos Figueroa Rojas",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Burger_King,_Vitacura,_Santiago_20240903.jpg"
+    }
+  },
+  "t51": {
+    "brands": [
+      "Maske Sandwich"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/09/logo-16.png"
+  },
+  "t50": {
+    "brands": [
+      "Happy Point"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/09/logo-17.jpg"
+  },
+  "t53": {
+    "brands": [
+      "Misceláneo Restobar"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/01/logo-5.jpg"
+  },
+  "t54": {
+    "brands": [
+      "Alma Restaurant"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/06/logo-9.jpg"
+  },
+  "t52": {
+    "brands": [
+      "La Vinoteca"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/02/logo-6.jpg"
+  },
+  "t56": {
+    "brands": [
+      "Matureo"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2023/05/logo.jpg"
+  },
+  "t57": {
+    "brands": [
+      "Otto´s"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/10/logo-11.jpg"
+  },
+  "t60": {
+    "brands": [
+      "Capogrossi"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2024/05/logo_security_capogrossi.jpg"
+  },
+  "t61": {
+    "brands": [
+      "Dekulto"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/05/logo-12.jpg"
+  },
+  "t63": {
+    "brands": [
+      "Martina Lounge bar"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/10/logo-16.jpg"
+  },
+  "t64": {
+    "brands": [
+      "PIZZERIA POPULAR"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/10/logo-7.jpg"
+  },
+  "t65": {
+    "brands": [
+      "THE CRUST"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/10/logo-14.jpg"
+  },
+  "t67": {
+    "brands": [
+      "Carnal"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/02/logo-6.jpg"
+  },
+  "t68": {
+    "brands": [
+      "Jazz Restaurant"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/04/logo-22.jpg"
+  },
+  "t66": {
+    "brands": [
+      "Piso 28"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/07/logo-13.jpg"
+  },
+  "t69": {
+    "brands": [
+      "La Fábbrica"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/07/logo-11.jpg"
+  },
+  "t70": {
+    "brands": [
+      "UNCLE FLETCH"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/07/logo-12.jpg"
+  },
+  "t72": {
+    "brands": [
+      "Fuente Peruana"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/10/logo-10.jpg"
+  },
+  "t71": {
+    "brands": [
+      "Anna Bistró"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/10/logo-8.jpg"
+  },
+  "t76": {
+    "brands": [
+      "Otto Cocina & Café"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/06/logo-4.jpg"
+  },
+  "t74": {
+    "brands": [
+      "Sushisan"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/11/logo-14.jpg"
+  },
+  "t75": {
+    "brands": [
+      "Mr. Wurster"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/10/logo-12.jpg"
+  },
+  "t77": {
+    "brands": [
+      "Viña Santa Cruz"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/07/logo-5.jpg"
+  },
+  "t78": {
+    "brands": [
+      "Ágape Restobar"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/10/logo-agape.png"
+  },
+  "t81": {
+    "brands": [
+      "Cantina Montt"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/04/logo-9.jpg"
+  },
+  "t83": {
+    "brands": [
+      "Cantina Varas"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/04/logo-10.jpg"
+  },
+  "t82": {
+    "brands": [
+      "Tololo Beef"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/04/logo-26.jpg"
+  },
+  "t84": {
+    "brands": [
+      "Cocina Frau Holle"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/11/logo-12.jpg"
+  },
+  "t86": {
+    "brands": [
+      "La Crepería"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/11/logo-11.jpg"
+  },
+  "t89": {
+    "brands": [
+      "Chocolates Nougat"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/11/logo-13.jpg"
+  },
+  "t88": {
+    "brands": [
+      "Trattoria Di Torlaschi"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/11/logo-5.jpg"
+  },
+  "t90": {
+    "brands": [
+      "Coya"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/09/logo_piero_butti-1.jpg"
+  },
+  "t87": {
+    "brands": [
+      "Rhenania"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/11/logo_rhenania.jpg"
+  },
+  "t93": {
+    "brands": [
+      "Sir Fausto"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2025/06/Logo-Sir-Fausto.png"
+  },
+  "t96": {
+    "brands": [
+      "Barros Negros Restaurant"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/08/logo-9.jpg"
+  },
+  "t95": {
+    "brands": [
+      "Wanting Chile"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/12/logo-4.jpg"
+  },
+  "t92": {
+    "brands": [
+      "Durán Bar de Carnes"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/06/logo-20.jpg"
+  },
+  "t94": {
+    "brands": [
+      "Puppies and Kittens"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/09/logo-2.jpg"
+  },
+  "t97": {
+    "brands": [
+      "Bohmoz & Co"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/08/logo-22.jpg"
+  },
+  "t99": {
+    "brands": [
+      "Animal Cocktail Lab"
+    ],
+    "source": "https://itaubeneficios.cl/wp-content/uploads/2026/11/logo-9.jpg"
+  }
+}
