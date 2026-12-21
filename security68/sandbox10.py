@@ -52,11 +52,13 @@ with sync_playwright() as pw:
     # Engineering 11: active account remains readable in both themes.
     for dark in (True, False):
         page.evaluate('(dark)=>document.body.classList.toggle("dark",dark)',dark)
+        # Minimal uses gold text on the floating navigation surface.
         assert account.is_visible()
+        assert page.locator('#navMobile').evaluate("e=>getComputedStyle(e).getPropertyValue('--surface').trim().toLowerCase()") == ('#1d1d20' if dark else '#fff')
         assert account.locator('span').inner_text() == 'Mi cuenta'
         assert account.locator('svg').is_visible()
-        assert account.evaluate('e=>getComputedStyle(e).backgroundColor') == ('rgb(70, 56, 35)' if dark else 'rgb(243, 231, 213)')
-        assert account.locator('span').evaluate('e=>getComputedStyle(e).color') == ('rgb(233, 189, 112)' if dark else 'rgb(85, 55, 15)')
+        assert account.evaluate('e=>getComputedStyle(e).backgroundColor') == 'rgba(0, 0, 0, 0)'
+        assert account.locator('span').evaluate('e=>getComputedStyle(e).color') == ('rgb(242, 198, 109)' if dark else 'rgb(137, 84, 0)')
     page.locator('[data-health68=refresh]').click()
     page.get_by_text('Sesión GitHub confirmada en esta consulta; no implica permisos Firebase',exact=False).wait_for()
     page.get_by_text('Lectura y escritura de ensayo comprobadas',exact=False).wait_for()
