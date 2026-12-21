@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Staging de evidencias; no es catálogo de producción",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "owner": "Dot",
   "records": [
     {
@@ -1828,7 +1828,7 @@
       ],
       "start": "2026-11-01",
       "end": "2027-01-31",
-      "cards": "Crédito o débito Itaú emitidos en Chile; personas naturales sin giro comercial",
+      "cards": "Crédito Itaú o billetera digital con crédito Itaú; titular persona natural sin giro. Débito pendiente de confirmar por discrepancia en la ficha.",
       "required_plan": null,
       "cap_clp": 100000,
       "cap_period": "por cliente titular y mes",
@@ -1837,17 +1837,19 @@
         "presencial"
       ],
       "code_required": "Solicitar al pagar; no se indica cupón.",
-      "restrictions": "Continuidad confirmada: campaña ya vigente, cubre enero en días indicados; no es renovación de una ficha que terminaba el 31/12. Consumo presencial, excluye propinas, no acumulable. ",
+      "restrictions": "Continuidad confirmada: campaña ya vigente, cubre enero en días indicados; no es renovación de una ficha que terminaba el 31/12. Consumo presencial, excluye propinas, no acumulable. Revisión 21/12: solo recomendar la mecánica explícita de canje con crédito. Avisar al pedir la cuenta; excluye retiro/delivery, propina, Menú de almuerzo, Happy Hour y acumulación.",
       "sources": [
         {
           "url": "https://itaubeneficios.cl/restaurantes/mr-wurster/",
-          "checked": "2026-12-15",
-          "evidence": "Ficha y bases oficiales: 25%, vigencia 2026-11-01 a 2027-01-31, canal presencial y tope mensual $100000."
+          "checked": "2026-12-21",
+          "evidence": "Itaú confirma 25% lunes/martes hasta 31/01 y tope $100.000 mensual por titular; el canje específico indica crédito o billetera de crédito, aunque cabecera y pie incluyen débito."
         }
       ],
-      "checked": "2026-12-15",
+      "checked": "2026-12-21",
       "status": "verified",
-      "conflicts": []
+      "conflicts": [
+        "Débito citado en beneficio y restricciones, omitido en mecanismo específico de canje. Alcance confirmado para crédito únicamente."
+      ]
     },
     {
       "merchant": "Otto Cocina & Café — lunes",
