@@ -1,3 +1,4 @@
+import {members,reconcile} from './memberships.mjs';
 import gate from './worker.mjs';
 
 import {hashes} from './e11-hashes.mjs';
@@ -40,13 +41,15 @@ export function current(rows, now = new Date()) {
 }
 
 export default {
+  scheduled(event,env,ctx){ctx.waitUntil(reconcile(env))},
   async fetch(request, env) {
     // Apply filtering inside the authenticated asset handler, before no-store headers.
     const assets = env.ASSETS;
     const response = await gate.fetch(request, {
       ...env,
-      async serveBeta(req, profile, legacyOwner) {
+      async serveBeta(req, profile, legacyOwner, moderator) {
         const path = new URL(req.url).pathname;
+        if(path.startsWith('/members/')) return members(req,env,profile,moderator);
         if (path === '/release-check.json' && req.method==='GET')
           return verifyRelease(new URL(req.url).origin,assets);
         if (path !== '/' && !Object.hasOwn(hashes,path)) return new Response(null,{status:404});

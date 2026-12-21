@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import {members,entitlement,reconcile} from './memberships.mjs';
+
+const origin='https://example.invalid';
+const sub={action:'subscribe',email:'test@example.invalid',plan:'business',amount:9990,accept:true};
+const promo={action:'submit',merchant:'Local',discount:25,place:'Online',terms:'Sin tope',starts:'2020-01-01',ends:'2099-01-01'};
+const invoice={preapproval_id:'provider123',currency_id:'CLP',transaction_amount:9990,status:'processed',payment:{id:123,status:'approved'},debit_date:'2024-01-31T12:00:00Z'};
+test('Validate payment identity, amount, status and last day of month',()=>{
+ const until=x=>entitlement([{...invoice,...x}],{plan:'business',provider:'provider123'});
+ assert.equal(until({}),Date.parse('2024-02-29T12:00:00Z'));
+ for(const delta of [{status:'pending'},{preapproval_id:'fake'},{payment:{id:123,status:'refunded'}},{currency_id:'USD'},{transaction_amount:1}])assert.equal(until(delta),0);
+});
+test('Payment and moderation lifecycle with SQLite and simulated Mercado Pago',async t=>{
+ const db=new DatabaseSync(':memory:');
+ db.exec(readFileSync(new URL('./memberships.sql',import.meta.url),'utf8'));
+ t.after(()=>db.close());
+ const env={BETA_ORIGIN:origin,SALEGO_DB:{prepare(q){return {bind(...args){
+  const s=db.prepare(q);
+  return {first:()=>s.get(...args),all:()=>({results:s.all(...args)}),run:()=>({meta:s.run(...args)})};
+ }}}}};
+ let info,paid=false;
+ t.mock.method(globalThis,'fetch',async(url,{method,body})=>{
+  if(method==='POST'){
+   const b=JSON.parse(body);
+   assert.deepEqual(b.auto_recurring,{currency_id:'CLP',frequency:1,frequency_type:'months',transaction_amount:9990});
+   info={...b,id:'provider123',init_point:'https://www.mercadopago.cl/subscriptions/checkout?preapproval_id=provider123'};
+  }
+  if(method==='PUT')info.status=JSON.parse(body).status;
+  if(url.includes('authorized_payments'))return Response.json({results:paid?[{...invoice,debit_date:new Date(Date.now()-60000).toISOString()}]:[]});
+  return Response.json(info);
+ });
+ const call=(body,user='alice',admin=false,path='account',from=origin)=>members(new Request(origin+'/members/'+path,body?{
+  method:'POST',headers:{origin:from,'content-type':'application/json'},body:JSON.stringify(body)
+ }:{}),env,user,admin);
+ const get=async(...args)=>(await call(undefined,...args)).json();
+ assert.equal((await call(sub)).status,503);
+ Object.assign(env,{MP_ACCESS_TOKEN:'test',MP_SUBSCRIPTIONS:'enabled'});
+ assert.equal((await call(sub,'alice',false,'account','https://bad.invalid')).status,403);
+ assert.equal((await call({...sub,amount:1})).status,400);
+ assert.ok((await (await call(sub)).json()).url);
+ assert.equal((await call(sub)).status,409);
+ info.status='authorized';
+ await reconcile(env);
+ assert.equal((await call(promo)).status,403);
+ paid=true;
+ await reconcile(env);
+ assert.equal((await get()).subs[0].active,true);
+ assert.equal((await call({...promo,owner:'alice'},'bob')).status,403);
+ for(let i=0;i<3;i++)assert.equal((await call(promo)).status,200);
+ assert.equal((await call(promo)).status,403);
+ assert.deepEqual((await get('bob')).queue,[]);
+ const feed=()=>get('bob',false,'feed');
+ assert.deepEqual(await feed(),[]);
+ const id=(await get('bob',true)).queue[0].id;
+ const approval={id,action:'approve'};
+ assert.equal((await call(approval,'alice',true)).status,403);
+ assert.notEqual((await call(approval,'bob')).status,200);
+ assert.equal((await call(approval,'bob',true)).status,200);
+ assert.equal((await feed()).length,1);
+ assert.equal((await call({action:'cancel',plan:'business'})).status,200);
+ assert.equal(info.status,'cancelled');
+ assert.equal((await feed()).length,1);
+ paid=false;
+ await reconcile(env);
+ assert.deepEqual(await feed(),[]);
+});

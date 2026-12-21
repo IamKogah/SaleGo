@@ -1,0 +1,139 @@
+// One independent subscription per audience and signed beta profile.
+export const tiers={
+ personal:{audience:'person',title:'Personas Plus',amount:2990},
+ business:{audience:'business',title:'Negocios Plus',amount:9990,limit:3},
+ premium:{audience:'business',title:'Negocios Premium',amount:19990,limit:10}
+};
+const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago'}).format(new Date());
+const reply=(data,status=200)=>Response.json(data,{status});
+const fail=(error,status=400)=>reply({error},status);
+const sql=(db,q,...args)=>db.prepare(q).bind(...args);
+const rows=async stmt=>(await stmt.all()).results;
+const enabled=e=>!!(e.SALEGO_DB&&e.MP_ACCESS_TOKEN&&e.MP_SUBSCRIPTIONS==='enabled');
+const idOK=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{8,100}$/.test(id);
+async function mp(env,path,method='GET',body){
+ const res=await fetch('https://api.mercadopago.com'+path,{
+  method,redirect:'error',headers:{Authorization:'Bearer '+env.MP_ACCESS_TOKEN,'Content-Type':'application/json'},
+  body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(9000)
+ });
+ if(!res.ok)throw Error('provider');
+ return res.json();
+}
+function checkout(value){
+ const url=new URL(value);
+ if(url.origin!=='https://www.mercadopago.cl'||url.pathname!=='/subscriptions/checkout'||url.username||url.password)throw Error('checkout');
+ return url.href;
+}
+export function entitlement(invoices,sub){
+ let until=0;
+ for(const invoice of invoices){
+  if(invoice.preapproval_id!==sub.provider||invoice.currency_id!=='CLP'||Number(invoice.transaction_amount)!==tiers[sub.plan].amount||
+     invoice.status!=='processed'||invoice.payment?.status!=='approved'||!invoice.payment.id)continue;
+  const due=new Date(invoice.debit_date);
+  if(!Number.isFinite(+due)||+due>Date.now())continue;
+  const d=due.getUTCDate();
+  due.setUTCMonth(due.getUTCMonth()+1,1);
+  const last=new Date(Date.UTC(due.getUTCFullYear(),due.getUTCMonth()+1,0)).getUTCDate();
+  due.setUTCDate(Math.min(d,last));
+  until=Math.max(until,+due);
+ }
+ return until;
+}
+function verify(r,sub){
+ const a=r.auto_recurring;
+ if(!idOK(r.id)||r.id!==sub.provider||r.external_reference!==sub.ref||
+    a?.currency_id!=='CLP'||Number(a.transaction_amount)!==tiers[sub.plan].amount||
+    a.frequency_type!=='months'||Number(a.frequency)!==1)throw Error('mismatch');
+}
+async function refresh(env,sub,cancel=false){
+ const path='/preapproval/'+sub.provider;
+ let info=await mp(env,path);
+ verify(info,sub);
+ if(cancel&&info.status!=='cancelled'){
+  info=await mp(env,path,'PUT',{status:'cancelled'});
+  if(info.status!=='cancelled'||info.id!==sub.provider)throw Error('cancel');
+ }
+ const payments=await mp(env,'/authorized_payments/search?preapproval_id='+sub.provider+'&limit=100');
+ const until=entitlement(payments.results,sub);
+ await sql(env.SALEGO_DB,'UPDATE memberships SET state=?,until_ms=?,checked=? WHERE ref=? AND (state<>? OR ?=?)',
+  info.status,until,Date.now(),sub.ref,'cancelled',info.status,'cancelled').run();
+ return info;
+}
+export async function reconcile(env){
+ if(!enabled(env))return;
+ const list=await rows(sql(env.SALEGO_DB,"SELECT * FROM memberships WHERE provider IS NOT NULL AND (state!='cancelled' OR until_ms>?) ORDER BY checked LIMIT 15",Date.now()));
+ for(const sub of list){
+  try{await refresh(env,sub)}catch{await sql(env.SALEGO_DB,'UPDATE memberships SET checked=? WHERE ref=?',Date.now(),sub.ref).run()}
+ }
+}
+async function subscribe(env,owner,b){
+ if(!enabled(env))return fail('Los cobros aún no están habilitados.',503);
+ if(typeof b.plan!=='string'||!Object.hasOwn(tiers,b.plan)||b.accept!==true||typeof b.email!=='string'||b.email.length>254||!/^\S+@\S+\.\S+$/.test(b.email))return fail('Revisa el correo y la autorización.');
+ const plan=tiers[b.plan],ref=crypto.randomUUID(),db=env.SALEGO_DB;
+ if(b.amount!==plan.amount)return fail('Vuelve a consultar el precio.');
+ const claim=await sql(db,`INSERT INTO memberships(owner,audience,plan,ref,state) VALUES(?,?,?,?,'creating')
+ ON CONFLICT(owner,audience) DO UPDATE SET plan=excluded.plan,ref=excluded.ref,provider=NULL,state='creating',until_ms=0,checked=0
+ WHERE memberships.state='cancelled' AND memberships.until_ms<=?`,owner,plan.audience,b.plan,ref,Date.now()).run();
+ if(!claim.meta.changes)return fail('Ya existe una suscripción o una solicitud en curso. Consulta su estado.',409);
+ // Never repeat an uncertain POST. The unique reference allows manual reconciliation.
+ const result=await mp(env,'/preapproval','POST',{
+  reason:'SaleGo · '+plan.title,external_reference:ref,payer_email:b.email,
+  auto_recurring:{frequency:1,frequency_type:'months',currency_id:'CLP',transaction_amount:plan.amount},
+  back_url:env.BETA_ORIGIN+'/?membership=return&tier='+b.plan,status:'pending'
+ });
+ if(!idOK(result.id)||result.external_reference!==ref)throw Error('reference');
+ await sql(db,'UPDATE memberships SET provider=?,state=? WHERE ref=?',result.id,result.status,ref).run();
+ return reply({url:checkout(result.init_point)});
+}
+const dateOK=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().startsWith(v);
+export function validPromo(b){
+ return ['merchant','terms','place'].every(k=>typeof b[k]==='string'&&b[k].trim().length>=2&&b[k].length<={merchant:70,place:150,terms:600}[k])&&
+ Number.isInteger(b.discount)&&b.discount>=1&&b.discount<=100&&dateOK(b.starts)&&dateOK(b.ends)&&b.starts<=b.ends&&b.ends>=day();
+}
+const fields='p.id,p.merchant,p.discount,p.place,p.terms,p.starts,p.ends,p.state';
+const join=" FROM promotions p JOIN memberships m ON p.owner=m.owner AND p.membership_ref=m.ref AND m.audience='business' ";
+export async function members(req,env,owner,moderator){
+ const db=env.SALEGO_DB;
+ const path=new URL(req.url).pathname;
+ try{
+  if(req.method==='GET'&&path==='/members/feed'){
+   if(!db)return reply([]);
+   return reply(await rows(sql(db,`SELECT ${fields} ${join} WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? ORDER BY p.created DESC`,day(),day(),Date.now())));
+  }
+  if(path!=='/members/account')return fail('Ruta no disponible.',404);
+  if(req.method==='GET'){
+   if(!db)return reply({enabled:false,subs:[],mine:[],queue:[]});
+   const subs=await rows(sql(db,'SELECT plan,state,until_ms FROM memberships WHERE owner=?',owner));
+   const mine=await rows(sql(db,'SELECT '+fields+' FROM promotions p WHERE owner=? AND membership_ref IN (SELECT ref FROM memberships) ORDER BY created DESC LIMIT 50',owner));
+   const queue=moderator?await rows(sql(db,`SELECT ${fields} ${join} WHERE p.state='pending' AND p.owner<>? AND p.ends>=? AND m.until_ms>? ORDER BY p.created LIMIT 50`,owner,day(),Date.now())):[];
+   return reply({enabled:enabled(env),subs:subs.map(s=>({...s,active:s.until_ms>Date.now()})),mine,queue});
+  }
+  if(req.method!=='POST'||req.headers.get('origin')!==env.BETA_ORIGIN||req.headers.get('content-type')!=='application/json')return fail('Solicitud inválida.',403);
+  if(!db)return fail('Servicio no configurado.',503);
+  const raw=await req.text();
+  if(raw.length>4000)return fail('Formulario demasiado extenso.');
+  const b=JSON.parse(raw);
+  if(b.action==='subscribe')return await subscribe(env,owner,b);
+  if(['sync','cancel','resume'].includes(b.action)&&Object.hasOwn(tiers,b.plan)&&enabled(env)){
+   const sub=await sql(db,'SELECT * FROM memberships WHERE owner=? AND plan=?',owner,b.plan).first();
+   if(!idOK(sub?.provider))return fail('Solicitud en revisión. No repitas el pago.',409);
+   const info=await refresh(env,sub,b.action==='cancel');
+   return reply(b.action==='resume'&&info.status==='pending'?{url:checkout(info.init_point)}:{ok:true});
+  }
+  if(b.action==='submit'&&validPromo(b)){
+   const res=await sql(db,`INSERT INTO promotions SELECT ?,?,m.ref,?,?,?,?,?,?,'pending',?
+    FROM memberships m WHERE m.owner=? AND m.audience='business' AND m.until_ms>?
+    AND (SELECT count(*) FROM promotions WHERE owner=m.owner AND membership_ref=m.ref AND state IN ('pending','published') AND ends>=?) <
+    CASE m.plan WHEN 'premium' THEN 10 WHEN 'business' THEN 3 ELSE 0 END`,
+    crypto.randomUUID(),owner,b.merchant.trim(),b.discount,b.terms.trim(),b.place.trim(),b.starts,b.ends,Date.now(),owner,Date.now(),day()).run();
+   return res.meta.changes?reply({ok:true}):fail('Revisa tu plan de negocio y los cupos disponibles.',403);
+  }
+  if(b.action==='withdraw'||(moderator&&['approve','reject'].includes(b.action))){
+   const target={withdraw:'withdrawn',approve:'published',reject:'rejected'}[b.action];
+   const rule=b.action==='withdraw'?"owner=? AND state IN ('pending','published')":"owner<>? AND state='pending'";
+   const res=await sql(db,'UPDATE promotions SET state=? WHERE id=? AND '+rule,target,b.id,owner).run();
+   return res.meta.changes?reply({ok:true}):fail('Operación no disponible.',403);
+  }
+  return fail('Revisa los datos o permisos.');
+ }catch{return fail('No pudimos confirmar la operación. Consulta el estado antes de volver a intentarlo.',503)}
+}

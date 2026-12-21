@@ -151,7 +151,8 @@ async function handle(request, env) {
     if (request.method !== 'POST' || request.headers.get('origin') !== cfg.origin) return text('Sin acceso.', 403);
     return redirect('/', [cookie(sessionCookie, '', 0), cookie(stateCookie, '', 0)]);
   }
-  if (!['GET', 'HEAD'].includes(request.method)) return text('Método no permitido.', 405, { Allow: 'GET, HEAD' });
+  const memberPost=request.method==='POST' && url.pathname==='/members/account' && typeof env.serveBeta==='function' && request.headers.get('origin')===cfg.origin;
+  if (!memberPost && !['GET', 'HEAD'].includes(request.method)) return text('Método no permitido.', 405, { Allow: 'GET, HEAD' });
   if (url.pathname === '/_beta/login' && request.method === 'GET') return startLogin(cfg, env);
   if (url.pathname === callback && request.method === 'GET') return finishLogin(request, url, cfg, env);
   if (!(await authorized(request, cfg))) {
@@ -163,7 +164,7 @@ async function handle(request, env) {
   if (typeof env.serveBeta === 'function') {
     const id = readCookie(request, sessionCookie).split('.')[0];
     const tag = await crypto.subtle.sign('HMAC', await cfg.key, encoder.encode('local-profile:' + cfg.origin + '/' + id));
-    return env.serveBeta(request, base64url(new Uint8Array(tag)), id === env.BETA_LEGACY_OWNER);
+    return env.serveBeta(request, base64url(new Uint8Array(tag)), id === env.BETA_LEGACY_OWNER, id === env.SALEGO_REVIEWER_ID);
   }
   return env.ASSETS.fetch(request);
 }
