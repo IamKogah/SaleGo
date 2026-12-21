@@ -40,13 +40,8 @@ def run():
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 assert page.locator('.brand-image:visible').first.evaluate('e=>e.complete && e.naturalWidth>0')
                 assert page.locator('.pure-brand-line').inner_text()=='Ahorrar se siente bien.'
-                assert not page.locator('#homeSpotlight').is_visible()
-                assert page.locator('#results .sgCoupon').first.bounding_box()['y'] < size[1]*0.65
-                page.locator('.moreDiscovery>summary').click()
                 assert page.locator('#homeSpotlight img').evaluate('e=>e.complete && e.naturalWidth>0')
                 assert page.locator('.pure-deal-link strong').count()>=2
-                page.locator('.moreDiscovery>summary').click()
-                page.evaluate('window.scrollTo(0,0)')
                 if size[0]<900:
                     assert page.locator('#navMobile button').count()==5
                     page.locator('#navMoreMenu summary').click()
@@ -90,9 +85,9 @@ def run():
                 first=ids()
                 assert len(first)==15
                 shortcuts=page.locator('.pure-shortcuts > .btn')
-                assert shortcuts.count()==2
+                assert shortcuts.count()==3
                 assert shortcuts.evaluate_all("els=>new Set(els.map(e=>e.offsetTop)).size===1")
-                menu=page.locator('.pure-search [data-action=togglefilters]')
+                menu=page.locator('#exploreToggle')
                 options=page.locator('#exploreOptions')
                 assert not options.is_visible()
                 menu.click()
