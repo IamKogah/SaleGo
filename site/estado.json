@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "sources": {
     "BancoEstado": {
       "discovered": 0,
@@ -75,7 +75,7 @@
       }
     },
     "Banco Falabella": {
-      "discovered": 18,
+      "discovered": 17,
       "checked_ok": 6,
       "errors": [],
       "planned_details": 6,
@@ -98,8 +98,8 @@
       "errors": [],
       "planned_details": 18,
       "new_budget": 18,
-      "detail_candidates": 6,
-      "detail_incomplete": 12,
+      "detail_candidates": 17,
+      "detail_incomplete": 1,
       "detail_approved": 0,
       "monitor": {
         "status": "operativo",
@@ -167,8 +167,8 @@
       }
     }
   },
-  "pending": 162,
+  "pending": 151,
   "published": 188,
   "collector_version": "4.4",
-  "retained_pending": 50
+  "retained_pending": 39
 }
