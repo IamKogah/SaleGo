@@ -30,7 +30,19 @@ def run():
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), screen
             assert page.locator('form[action="/_beta/logout"]').count() == 0
             plan = page.evaluate('account65()')
-            assert '$1.990' in plan and '$19.104' in plan and 'no hay contratación ni cobros' in plan
+            assert '$1.990' not in plan and '$19.104' not in plan
+            page.evaluate("go('account')")
+            panel = page.locator('#sgPlans')
+            panel.locator('summary').first.click()
+            panel.get_by_text('Pymes y empresas', exact=True).wait_for()
+            assert '$2.990 CLP al mes' in panel.inner_text()
+            assert 'Pagos aún no habilitados' in panel.inner_text()
+            assert panel.locator('form[data-plan]').count() == 0
+            panel.get_by_text('Pymes y empresas', exact=True).click()
+            assert '$9.990 CLP al mes' in panel.inner_text()
+            assert '$19.990 CLP al mes' in panel.inner_text()
+            assert panel.locator('form[data-plan]').count() == 0
+            page.evaluate("go('settings')")
             assert page.evaluate("stats65([{plan:'plus',until:{toMillis:()=>100}}],1).scenario") == 1990
             assert page.evaluate("!pilotPolicy.ads && !pilotPolicy.billing && !pilotPolicy.partners")
             page.click('#checkBuild')
