@@ -1,3 +1,4 @@
+import {windowsInput} from './windows-registration.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync,readFileSync} from 'node:fs';
@@ -72,4 +73,16 @@ test('Validate each OAuth field before proceeding and never echo inputs',async()
  assert.deepEqual(result,{id:client,reviewer:'',secret});
  assert.ok(!messages.join(' ').includes(secret));
  await assert.rejects(readRegistration(async()=>'',()=>{}),/cancelada/);
+});
+test('Windows GUI hands off three fields privately and cancellation stops publication',async()=>{
+ const secret='b'.repeat(40);
+ const input=windowsInput((file,args,options)=>{
+  assert.match(file,/powershell\.exe$/);
+  assert.ok(!args.join(' ').includes(secret));
+  assert.deepEqual(options.stdio,['ignore','pipe','pipe']);
+  return {status:0,stdout:JSON.stringify([client,'',secret])};
+ });
+ assert.deepEqual(await readRegistration(input,()=>{}),{id:client,reviewer:'',secret});
+ assert.throws(()=>windowsInput(()=>({status:2})),/cancelada/);
+ assert.throws(()=>windowsInput(()=>({status:0,stdout:'invalid'})),/tres campos/);
 });

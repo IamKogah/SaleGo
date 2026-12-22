@@ -4,6 +4,7 @@ import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createInterface} from 'node:readline/promises';
 import {Writable} from 'node:stream';
+import {windowsInput} from './windows-registration.mjs';
 import {prepare} from './prepare-d1.mjs';
 import {companyName,companyOrigin} from './companies-worker.mjs';
 
@@ -64,7 +65,9 @@ export async function launch({dir,run,database_id},publish,input=ask){
  if(database_id==='00000000-0000-4000-8000-000000000001')throw Error('Falta la base de pruebas remota.');
  if(run('versions','list','--json')!=='MISSING_WORKER')throw Error('El Worker ya existe. No se reemplazará ni se cambiarán sus claves.');
  console.log('Acceso inicial para IamKogah. El segundo usuario opcional podrá revisar descuentos.');
- const {id,reviewer,secret}=await readRegistration(input);
+ const dialog=process.platform==='win32'&&input===ask;
+ if(dialog)console.log('Completa la ventana de SaleGo Empresas Beta. Si no aparece delante, usa Alt+Tab.');
+ const {id,reviewer,secret}=dialog?await readRegistration(windowsInput(),()=>{}):await readRegistration(input);
  config(id,reviewer);
  const file=join(dir,'private.json');
  writeFileSync(file,JSON.stringify({GITHUB_CLIENT_SECRET:secret,BETA_SESSION_KEY:randomBytes(32).toString('base64url')}),{mode:0o600,flag:'wx'});
