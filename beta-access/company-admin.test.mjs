@@ -283,3 +283,71 @@ test('Pending Plus resumes without billing history, duplicate checkout or granti
  assert.equal(db.prepare('SELECT until_ms FROM test_subscriptions').get().until_ms,0);
  assert.equal(db.prepare('SELECT count(*) n FROM test_subscriptions').get().n,1);
 });
+
+test('Signed notifications recheck test payments and never activate commercial access',async t=>{
+ const {env,admin,db,account}=setup(t);
+ await account(admin,{action:'trial'});
+ const owner=db.prepare('SELECT owner FROM memberships').get().owner;
+ db.prepare("INSERT INTO test_subscriptions(owner,audience,plan,ref,provider,state) VALUES(?,'person','personal','unique','provider123','pending')").run(owner);
+ const info={id:'provider123',external_reference:'unique',status:'authorized',auto_recurring:{frequency:1,frequency_type:'months',transaction_amount:2990,currency_id:'CLP'}};
+ const invoice={id:99,preapproval_id:info.id,transaction_amount:2990,currency_id:'CLP',debit_date:new Date(Date.now()-5000).toISOString(),payment:{id:3,status:'rejected'},status:'processed'};
+ let requests=0;
+ t.mock.method(globalThis,'fetch',async(url,{method})=>{
+  requests++;assert.equal(method,'GET');
+  if(url.endsWith('/users/me'))return Response.json({tags:['test_user'],email:'test_user_22@testuser.com',site_id:'MLC'});
+  if(url.endsWith('/authorized_payments/99'))return Response.json(invoice);
+  if(url.includes('/authorized_payments/search'))return Response.json({results:[invoice]});
+  return Response.json(info);
+ });
+ const notify=(id='99',ts=Math.floor(Date.now()/1000),secret='fixture')=>{
+  const type=id==='99'?'subscription_authorized_payment':'subscription_preapproval';
+  const sig=createHmac('sha256',secret).update('id:'+id+';request-id:abc;ts:'+ts+';').digest('hex');
+  return companies.fetch(new Request(origin+'/webhooks/mp-test?type='+type+'&data.id='+id,{method:'POST',
+   headers:{'x-request-id':'abc','x-signature':'ts='+ts+',v1='+sig},body:'{"status":"approved"}'}),env);
+ };
+ assert.equal((await notify()).status,404);
+ Object.assign(env,{MP_TEST_WEBHOOK_SECRET:'fixture',MP_TEST_SELLER_TOKEN:'fake',MP_TEST_BUYER_EMAIL:'test_user_11@testuser.com'});
+ assert.equal((await notify('99',1)).status,401);
+ assert.equal((await notify('99',undefined,'wrong')).status,401);
+ assert.equal(requests,0);
+ const preview=async()=> (await (await account(admin)).json()).tests[0];
+ assert.equal((await notify('provider123')).status,200);
+ assert.equal((await preview()).active,false);
+ invoice.payment.status='approved';
+ assert.equal((await notify()).status,200);
+ const first=await preview();
+ assert.equal(first.active,true);
+ assert.equal((await notify()).status,200);
+ assert.equal((await preview()).until_ms,first.until_ms);
+ info.status='cancelled';
+ assert.equal((await notify('provider123')).status,200);
+ assert.equal((await preview()).active,true);
+ assert.equal((await preview()).state,'cancelled');
+ db.exec('UPDATE test_subscriptions SET until_ms=1');
+ assert.equal((await preview()).active,false);
+ assert.equal((await (await account('456')).json()).tests,undefined);
+ assert.equal(db.prepare("SELECT count(*) n FROM memberships WHERE audience='person'").get().n,0);
+});
+
+for(const [plan,limit] of [['business',3],['premium',10]])test('Private drafts obey '+plan+' limits, suspension and expiry',async t=>{
+ const {admin,db,account,dashboard,call}=setup(t);
+ await account(admin,{action:'trial'});
+ const owner=db.prepare('SELECT owner FROM memberships').get().owner;
+ db.prepare("INSERT INTO test_subscriptions(owner,audience,plan,ref,provider,state,until_ms) VALUES(?,'business',?,'unique','provider123','authorized',?)").run(owner,plan,Date.now()+60000);
+ const draft={action:'test-draft',merchant:'Prueba',discount:25,place:'Online',terms:'Sin tope',starts:'2025-01-01',ends:'2099-01-01'};
+ for(let i=0;i<limit;i++)assert.equal((await account(admin,draft)).status,200);
+ assert.equal((await account(admin,draft)).status,409);
+ const data=await (await account(admin)).json();
+ assert.equal(data.tests[0].drafts.length,limit);
+ assert.equal(data.mine.length,0);
+ assert.deepEqual((await dashboard()).activity,[]);
+ assert.deepEqual((await dashboard()).offers,[]);
+ assert.deepEqual(await (await call('456','/members/feed')).json(),[]);
+ const remove={action:'test-draft',remove:data.tests[0].drafts[0].id};
+ assert.notEqual((await account('456',remove)).status,200);
+ assert.equal((await account(admin,remove)).status,200);
+ db.prepare("INSERT INTO company_records VALUES('access',?,'actor','suspend','',1)").run(owner);
+ assert.equal((await account(admin,draft)).status,409);
+ db.exec("DELETE FROM company_records; UPDATE test_subscriptions SET until_ms=1");
+ assert.equal((await account(admin,draft)).status,409);
+});

@@ -81,6 +81,14 @@ async function refresh(env,sub,cancel=false){
  const payments=await mp(env,'/authorized_payments/search?preapproval_id='+sub.provider+(env.testOnly?'':'&limit=100'));
  if(!Array.isArray(payments.results))throw new PaymentError('FACTURAS-FORMATO');
  const until=entitlement(payments.results,sub);
+ if(env.testOnly){
+  if(!['authorized','cancelled','paused'].includes(info.status))throw new PaymentError('CONTRATO-ESTADO');
+  const saved=await sql(env.SALEGO_DB,`UPDATE test_subscriptions SET state=?,until_ms=?,checked=?
+    WHERE ref=? AND provider=? AND checked=? AND (state!='cancelled' OR ?='cancelled')`,
+    info.status,until,Math.max(Date.now(),sub.checked+1),sub.ref,sub.provider,sub.checked,info.status).run();
+  if(!saved.meta.changes)throw new PaymentError('CONTRATO-CAMBIO');
+  return info;
+ }
  await sql(env.SALEGO_DB,`UPDATE ${table(env)} SET state=?,until_ms=?,checked=? WHERE ref=? AND (state<>? OR ?=?)`,
   info.status,until,Date.now(),sub.ref,'cancelled',info.status,'cancelled').run();
  return info;
@@ -154,6 +162,17 @@ export async function members(req,env,owner,moderator,admin=false){
     FROM promotions p WHERE owner=? AND membership_ref IN (SELECT ref FROM memberships) ORDER BY CASE WHEN state IN ('pending','published') AND ends>=? THEN 0 ELSE 1 END,created DESC LIMIT 50`,owner,day()));
    const queue=moderator?await rows(sql(db,`SELECT ${fields} ${join} WHERE p.state='pending' AND p.owner<>? AND p.ends>=? AND m.until_ms>? ORDER BY p.created LIMIT 50`,owner,day(),Date.now())):[];
    const extra=panel?await panel.feedback(db,owner):{};
+   if(panel&&admin){
+    extra.tests=await rows(sql(db,'SELECT plan,state,until_ms,checked FROM test_subscriptions WHERE owner=?',owner));
+    for(const t of extra.tests){
+     t.active=['authorized','cancelled','paused'].includes(t.state)&&t.until_ms>Date.now()&&(t.plan==='personal'||!extra.suspended);
+     if(t.active&&tiers[t.plan]?.limit){
+      t.limit=tiers[t.plan].limit;
+      t.drafts=await rows(sql(db,`SELECT ${fields} FROM promotions p JOIN test_subscriptions t ON p.membership_ref=t.ref AND p.owner=t.owner
+       WHERE t.owner=? AND t.plan=? AND p.state='sandbox' AND p.ends>=? ORDER BY p.created DESC`,owner,t.plan,day()));
+     }
+    }
+   }
    return reply({...extra,trial:env.PRIVATE_COMPANIES===true,enabled:enabled(env),subs:subs.map(s=>({...s,active:s.until_ms>Date.now()&&!(extra.suspended&&s.plan!=='personal')})),mine,queue});
   }
   if(req.method!=='POST'||req.headers.get('origin')!==env.BETA_ORIGIN||req.headers.get('content-type')!=='application/json')return fail('Solicitud inválida.',403);
@@ -161,6 +180,20 @@ export async function members(req,env,owner,moderator,admin=false){
   const raw=await req.text();
   if(raw.length>(panel?80000:4000))return fail('Formulario demasiado extenso.');
   const b=JSON.parse(raw);
+  if(panel&&admin&&b.action==='test-draft'){
+   if(b.remove){
+    const r=await sql(db,"DELETE FROM promotions WHERE owner=? AND state='sandbox' AND id=?",owner,b.remove).run();
+    return r.meta.changes?reply({ok:true}):fail('Borrador no disponible.',404);
+   }
+   if(!validPromo(b))return fail('Revisa el descuento y sus fechas.');
+   const r=await sql(db,`INSERT INTO promotions SELECT ?,?,m.ref,?,?,?,?,?,?,'sandbox',?
+    FROM test_subscriptions m WHERE m.owner=? AND m.audience='business' ${panel.active}
+    AND m.state IN ('authorized','paused','cancelled') AND m.until_ms>?
+    AND (SELECT count(*) FROM promotions WHERE membership_ref=m.ref AND state='sandbox' AND ends>=?) <
+    CASE m.plan WHEN 'premium' THEN 10 WHEN 'business' THEN 3 ELSE 0 END`,
+    crypto.randomUUID(),owner,b.merchant.trim(),b.discount,b.terms.trim(),b.place.trim(),b.starts,b.ends,Date.now(),owner,Date.now(),day()).run();
+   return r.meta.changes?reply({ok:true}):fail('Revisa la vigencia y los cupos de prueba.',409);
+  }
   if(panel&&b.action==='register')return await panel.register(db,b,owner);
   if(panel&&b.action==='test-payment'){
    if(!admin)return fail('Sin acceso.',403);
@@ -230,17 +263,23 @@ export async function members(req,env,owner,moderator,admin=false){
  }catch{return fail('No pudimos confirmar la operación. Consulta el estado antes de volver a intentarlo.',503)}
 }
 
-// Only the authenticated administrator can initiate tests. No beta entitlement uses these records.
-async function paymentTest(env,owner,b){
+// Only the authenticated administrator can initiate tests. Only private previews use these records.
+async function sandbox(env){
  const email=env.MP_TEST_BUYER_EMAIL;
  if(!env.MP_TEST_SELLER_TOKEN||!/^test_user_[a-z0-9_]+@testuser\.com$/i.test(email||''))return fail('Configura el comprador y vendedor de prueba.',503);
- if(!Object.hasOwn(tiers,b.plan)||!['start','sync','cancel','resume'].includes(b.op))return fail('Prueba inválida.');
+
  const test={SALEGO_DB:env.SALEGO_DB,BETA_ORIGIN:env.BETA_ORIGIN,testOnly:true,MP_ACCESS_TOKEN:env.MP_TEST_SELLER_TOKEN,MP_SUBSCRIPTIONS:'enabled'};
  const seller=await mp(test,'/users/me');
  if(seller.site_id!=='MLC'||!Array.isArray(seller.tags)||!seller.tags.includes('test_user')||
     !/^test_user_[a-z0-9_]+@testuser\.com$/i.test(seller.email||'')||seller.email.toLowerCase()===email.toLowerCase())
   return fail('Se requiere una cuenta vendedora de prueba de Chile distinta al comprador.',403);
- if(b.op==='start')return subscribe(test,owner,{...b,email});
+ return test;
+}
+async function paymentTest(env,owner,b){
+ if(!Object.hasOwn(tiers,b.plan)||!['start','sync','cancel','resume'].includes(b.op))return fail('Prueba inválida.');
+ const test=await sandbox(env);
+ if(test instanceof Response)return test;
+ if(b.op==='start')return subscribe(test,owner,{...b,email:env.MP_TEST_BUYER_EMAIL});
  const sub=await sql(env.SALEGO_DB,'SELECT * FROM test_subscriptions WHERE owner=? AND plan=?',owner,b.plan).first();
  if(!idOK(sub?.provider))return fail('Revisa el estado antes de repetir.',409);
  const info=await refresh(test,sub,b.op==='cancel');
@@ -249,4 +288,35 @@ async function paymentTest(env,owner,b){
   return reply({ok:true,message:'Pendiente de autorización. Pulsa Continuar para recuperar el enlace de prueba.'});
  }
  return reply({ok:true});
+}
+
+// Notifications are hints only. Re-read the test seller's contract and payments.
+export async function testNotification(req,env){
+ const done=status=>new Response(null,{status,headers:{'Cache-Control':'no-store'}});
+ if(req.method!=='POST'||!env.MP_TEST_WEBHOOK_SECRET)return done(404);
+ const q=new URL(req.url).searchParams,id=q.get('data.id'),type=q.get('type');
+ const rid=req.headers.get('x-request-id')||'';
+ const fields=(req.headers.get('x-signature')||'').split(',').map(s=>s.trim().split('='));
+ const {ts,v1}=Object.fromEntries(fields);
+ if(q.getAll('data.id').length!==1||!id||!/^[a-z0-9_-]{1,100}$/i.test(id)||!/^[a-z0-9_-]{1,128}$/i.test(rid)||
+   !/^(?:\d{10}|\d{13})$/.test(ts)||Math.abs(Date.now()-Number(ts)*(ts.length===10?1000:1))>300000||
+   !/^[a-f0-9]{64}$/i.test(v1||''))return done(401);
+ try{
+  const bytes=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',bytes.encode(env.MP_TEST_WEBHOOK_SECRET),{name:'HMAC',hash:'SHA-256'},false,['verify']);
+  const mac=Uint8Array.from(v1.match(/../g),v=>parseInt(v,16));
+  if(!await crypto.subtle.verify('HMAC',key,mac,bytes.encode(`id:${id.toLowerCase()};request-id:${rid};ts:${ts};`)))return done(401);
+  if(!['subscription_preapproval','subscription_authorized_payment'].includes(type))return done(204);
+  const test=await sandbox(env);
+  if(test instanceof Response)return done(503);
+  let provider=id;
+  if(type==='subscription_authorized_payment'){
+   const invoice=await mp(test,'/authorized_payments/'+id);
+   if(String(invoice.id)!==id||!idOK(invoice.preapproval_id))return done(503);
+   provider=invoice.preapproval_id;
+  }
+  const sub=await sql(env.SALEGO_DB,'SELECT * FROM test_subscriptions WHERE provider=?',provider).first();
+  if(sub)await refresh(test,sub);
+  return done(200);
+ }catch{return done(503)}
 }

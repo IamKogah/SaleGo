@@ -24,7 +24,7 @@ export async function dashboard(db,owner,today,configured=false){
   (SELECT count(*) FROM memberships WHERE provider IS NOT NULL AND until_ms>?) paid,
   (SELECT count(*) ${live}) live`,now,now,today,today,now).first();
  const companies=await list(db,`SELECT coalesce(m.ref,b.id) id,m.plan,m.state,m.until_ms,x.owner=? mine,CASE WHEN length(b.logo)>0 THEN b.id END logoId,b.rut,b.address,b.contact,b.email,b.phone,b.updated,
-  coalesce(b.name,(SELECT merchant FROM promotions WHERE owner=x.owner ORDER BY created DESC LIMIT 1)) merchant,
+  coalesce(b.name,(SELECT merchant FROM promotions WHERE state<>'sandbox' AND owner=x.owner ORDER BY created DESC LIMIT 1)) merchant,
   (SELECT value FROM company_records WHERE kind='access' AND target=x.owner) access,
   (SELECT value FROM company_records WHERE kind='identity' AND target=x.owner) verified
   FROM (SELECT owner FROM memberships WHERE audience='business' UNION SELECT owner FROM business_profiles) x
@@ -34,7 +34,7 @@ export async function dashboard(db,owner,today,configured=false){
   p.owner=? mine,m.until_ms>? covered ${business} ORDER BY p.created DESC`,owner,now);
  const reports=await list(db,`SELECT target id,note,stamp,value FROM company_records WHERE kind='report' ORDER BY stamp DESC`);
  const tests=await list(db,'SELECT plan,state,until_ms,checked FROM test_subscriptions WHERE owner=?',owner);
- const activity=await list(db,'SELECT created FROM promotions WHERE created>=?',now-31*86400000);
+ const activity=await list(db,"SELECT created FROM promotions WHERE state!='sandbox' AND created>=?",now-31*86400000);
  return reply({metrics,companies,offers,reports,today,now,tests,configured,activity});
 }
 const upsert=' ON CONFLICT(kind,target) DO UPDATE SET actor=excluded.actor,value=excluded.value,note=excluded.note,stamp=excluded.stamp';

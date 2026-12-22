@@ -1,3 +1,4 @@
+import {testNotification} from './memberships.mjs';
 import * as companyPanel from './company-admin.mjs';
 import beta from './integration.mjs';
 
@@ -9,6 +10,7 @@ export default {
   const url=new URL(request.url);
   if(url.origin!==companyOrigin||env.BETA_ORIGIN!==companyOrigin||!env.SALEGO_DB||!env.ASSETS)
    return new Response('No disponible',{status:403,headers:{'Cache-Control':'no-store'}});
+  if(url.pathname==='/webhooks/mp-test')return testNotification(request,env);
   const response=await beta.fetch(request,{
    ASSETS:env.ASSETS,SALEGO_DB:env.SALEGO_DB,BETA_ORIGIN:companyOrigin,
    BETA_SESSION_KEY:env.BETA_SESSION_KEY,BETA_ALLOWED_GITHUB_IDS:env.BETA_ALLOWED_GITHUB_IDS,
