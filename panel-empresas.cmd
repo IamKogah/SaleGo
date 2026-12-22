@@ -1,0 +1,13 @@
+@echo off
+setlocal
+cd /d "%~dp0" || exit /b 1
+node -e "if(Number(process.versions.node.split('.')[0])<24)process.exit(1)" || exit /b 1
+node --test beta-access/companies.test.mjs beta-access/company-admin.test.mjs beta-access/memberships.test.mjs beta-access/prepare-d1.test.mjs
+if errorlevel 1 exit /b 1
+if /i "%~1"=="actualizar" (
+ echo Actualizando solo salego-empresas-beta. Se agregan tablas sin borrar datos. Sin cobros.
+ node beta-access/launch-companies.mjs actualizar
+) else (
+ node beta-access/launch-companies.mjs panel
+)
+exit /b %errorlevel%

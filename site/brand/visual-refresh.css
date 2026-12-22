@@ -646,3 +646,44 @@ html:has(#categorySheet[open]){overflow:hidden}
 .merchantBanks .sgBankIcon+.sgBankIcon{margin-left:-3px}
 .merchantOptions{display:grid;gap:10px}
 @media(max-width:370px){.merchantBody{padding:9px}.merchantCredit{font-size:7px}.merchantFooter strong{font-size:12px}.merchantImage~.merchantMark{left:6px;bottom:7px;width:40px}}
+
+/* Account and merchant offers */
+.sg{overflow-wrap:anywhere;line-height:1.45;scroll-margin-bottom:130px}
+.sg summary{cursor:pointer;padding:13px 0;font-weight:750;min-height:44px}
+.sg article,.sg form,.sg label{display:grid;gap:8px;min-width:0}
+.sg article{border:1px solid #aa905752;border-radius:17px;padding:15px;margin:12px 0}
+.sg strong{font-size:1.15rem}
+.sg .btn{min-height:44px;white-space:normal;justify-content:center;margin:4px 0}
+.sg .sgGold{background:#ffda68;color:#231a0c;border-color:transparent}
+.sgTabs{display:grid;grid-template-columns:2fr 3fr;gap:6px;margin:0 0 12px}
+.sg input:not([type=checkbox]),.sg textarea{min-width:0;width:100%;box-sizing:border-box;border:1px solid #ac925b99;border-radius:12px;color:inherit;background:transparent;padding:10px;min-height:44px;font:inherit;font-size:16px}
+.sg label:has([type=checkbox]){display:block}
+.sg [type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#e9ae42}
+.sg textarea{min-height:90px}
+.sg [role=status]:not(:empty){padding:10px;border-left:3px solid #e9ae42}
+
+body.sgBusiness > :not(#sgCompany):not(#lab){display:none!important}
+body.sgBusiness{padding:0!important;min-height:100vh;background:var(--bg)}
+#sgCompany{max-width:800px;margin:auto;padding:24px 14px 70px;color:var(--ink)}
+#sgCompany .sgHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.sgHead b{font-size:clamp(24px,5vw,32px);letter-spacing:-1px}
+.sgHead em{font-style:normal;color:#a46404}
+.dark .sgHead em{color:#ffda68}
+.sgHead small,.sgTicket small{display:block;font-weight:500;margin-top:4px;color:var(--muted)}
+.sgHead a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.sgMenu,.sgStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}
+#sgCompany .sgMenu button{min-width:0;padding:8px 2px;font-size:clamp(11px,3vw,15px);justify-content:center}
+.sgStats div{background:var(--bg);padding:14px 2px;border-radius:14px;text-align:center;font-size:clamp(11px,3vw,15px)}
+.sgStats strong{display:block;font-size:1.7rem}
+.sgMetric{display:grid;grid-template-columns:90px 1fr 34px;align-items:center;gap:8px;font-size:14px}
+.sgMetric progress{width:100%;accent-color:#d99d39}
+.sgMetric b{text-align:right}
+.sgCollect,.sgTicket{border:1px solid #ac925b66;border-radius:15px;padding:0 14px;margin:12px 0}
+.sgTicket summary{display:flex;gap:14px;align-items:center;font-size:17px}
+.sgTicket summary strong{font-size:26px;letter-spacing:-1px;color:#241909;background:#ffda68;padding:10px;border-radius:12px}
+.sgTicket summary span{border-left:2px dashed #ab925b77;padding-left:12px;flex:1}
+.sgTicket summary:after{content:'+'}
+.sgTicket[open] summary:after{content:'−'}
+.sgTicket output:not(:empty){display:block;font-weight:650;padding:14px 0}
+.sgTicket .btn{margin:10px 8px 10px 0}
+.sgCollect[open]{padding-bottom:14px}

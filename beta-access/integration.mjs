@@ -1,3 +1,4 @@
+import {members,reconcile} from './memberships.mjs';
 import gate from './worker.mjs';
 
 import {hashes} from './e11-hashes.mjs';
@@ -40,13 +41,17 @@ export function current(rows, now = new Date()) {
 }
 
 export default {
+  scheduled(event,env,ctx){ctx.waitUntil(reconcile(env))},
   async fetch(request, env) {
     // Apply filtering inside the authenticated asset handler, before no-store headers.
     const assets = env.ASSETS;
     const response = await gate.fetch(request, {
       ...env,
-      async serveBeta(req, profile, legacyOwner) {
+      async serveBeta(req, profile, legacyOwner, moderator, admin) {
         const path = new URL(req.url).pathname;
+        if(env.companyPanel && path==='/registro')return env.companyPanel.registration();
+        if(env.companyPanel && path==='/admin')return env.companyPanel.page(admin);
+        if(path.startsWith('/members/')) return members(req,env,profile,moderator,admin);
         if (path === '/release-check.json' && req.method==='GET')
           return verifyRelease(new URL(req.url).origin,assets);
         if (path !== '/' && !Object.hasOwn(hashes,path)) return new Response(null,{status:404});
@@ -62,7 +67,7 @@ export default {
           const html = await asset.text();
           if (!html.includes('<head>')) return new Response(null,{status:503});
           const meta = '<meta name="beta-profile" content="'+profile+'" data-legacy="'+legacyOwner+'">';
-          return new Response(html.replace('<head>','<head>'+meta),
+          return new Response(html.replace('<head>','<head>'+meta+(env.companyPanel?.enhance(admin)||'')),
             {headers:{'Content-Type':'text/html; charset=utf-8'}});
         }
         const result = await assets.fetch(new Request(req.url));

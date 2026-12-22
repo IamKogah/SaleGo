@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {dirname,join} from 'node:path';
 const cwd=dirname(fileURLToPath(import.meta.url));
 const git=(...args)=>execFileSync('git',args,{cwd,maxBuffer:32*1024*1024});
-const tree='02c0d33516f54b50bbdc41f1e501563263e8a004';
+const tree='770a765f79f315ee86508f2d447897901aaaa894';
 if(git('rev-parse','HEAD:site').toString().trim()!==tree) throw Error('Unreviewed site');
 const out=join(cwd,'.private-e11');
 const excluded=new Set(['firebase-config.json','push-config.json','sw.js']);
@@ -18,7 +18,7 @@ for(const row of rows){
  if(!name || name.includes('..')) throw Error('Unexpected asset');
  if(!excluded.delete(name)) assets.push([name,sha]);
 }
-if(excluded.size || assets.length!==38 || Object.keys(hashes).length!==assets.length) throw Error('Unexpected manifest');
+if(excluded.size || assets.length!==39 || Object.keys(hashes).length!==assets.length) throw Error('Unexpected manifest');
 const checked=assets.map(([name,sha])=>{
  const bytes=git('cat-file','blob',sha);
  if(createHash('sha256').update(bytes).digest('hex')!==hashes['/'+name]) throw Error('Manifest mismatch: '+name);

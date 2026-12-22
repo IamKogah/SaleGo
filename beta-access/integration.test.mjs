@@ -11,7 +11,7 @@ test('no anonymous reads from integration binding',async()=>{
  const origin='https://example.invalid';
  let reads=0;
  const env={BETA_ORIGIN:origin,GITHUB_CLIENT_ID:'fixture',GITHUB_CLIENT_SECRET:'fixture',BETA_SESSION_KEY:'a'.repeat(43),BETA_ALLOWED_GITHUB_IDS:'123',ASSETS:{fetch(){reads++}}};
- for(const path of ['/','/ofertas.json','/sw.js','/version.json','/brand/home-burger.webp','/brand/home-market.webp','/brand/home-pizza.webp']){
+ for(const path of ['/','/members/account','/members/feed','/ofertas.json','/sw.js','/version.json','/brand/home-burger.webp','/brand/home-market.webp','/brand/home-pizza.webp']){
   assert.equal((await integration.fetch(new Request(origin+path),env)).status,401);
  }
  assert.equal(reads,0);
@@ -68,12 +68,12 @@ test('private release proof checks all pinned bytes and rejects revoked sessions
  assert.equal(reads,0);
  const res=await check();
  assert.match(res.headers.get('cache-control'),/no-store/);
- assert.deepEqual(await res.json(),{ok:true,build:'7.0.0-cercadeti.1',checked:38,mismatches:[]});
+ assert.deepEqual(await res.json(),{ok:true,build:'7.0.0-planes.1',checked:39,mismatches:[]});
  corrupt=true;
  const bad=await check();
  assert.equal(bad.status,503);
  assert.deepEqual((await bad.json()).mismatches,['/health68.js']);
  env.BETA_ALLOWED_GITHUB_IDS='456';
  assert.equal((await check()).status,401);
- assert.equal(reads,2 * 38);
+ assert.equal(reads,2 * 39);
 });
