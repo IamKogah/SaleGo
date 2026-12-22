@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {dirname,join} from 'node:path';
 const cwd=dirname(fileURLToPath(import.meta.url));
 const git=(...args)=>execFileSync('git',args,{cwd,maxBuffer:32*1024*1024});
-const tree='55ec4209e86ec8eb8dbdd30f5153b7a2f3c88d5b';
+const tree='770a765f79f315ee86508f2d447897901aaaa894';
 if(git('rev-parse','HEAD:site').toString().trim()!==tree) throw Error('Unreviewed site');
 const out=join(cwd,'.private-e11');
 const excluded=new Set(['firebase-config.json','push-config.json','sw.js']);

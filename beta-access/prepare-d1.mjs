@@ -24,6 +24,7 @@ function command(dir,...args){
   });
  }catch(e){
   const error=String(e.stdout)+String(e.stderr);
+  if(args[0]==='versions'&&args[1]==='list'&&/\b(10007|10090)\b/.test(error)&&/not found|does not exist|no such|could not find/i.test(error))return 'MISSING_WORKER';
   if(/authenticat|login|non-interactive|CLOUDFLARE_API_TOKEN|permission|unauthorized|forbidden|10000|not logged/i.test(error))
    throw Error('Revisa la cuenta y los permisos D1 de Cloudflare. Para renovar la sesión usa npx --yes wrangler@4.176.0 login');
   if(args[0]==='probe')throw Error('No se confirmó el enlace '+(args[1]==='remote'?'remoto. Comprueba los permisos de Workers y D1 y la conexión a Cloudflare.':'local. Revisa Node y Wrangler.'));
@@ -66,7 +67,7 @@ export function remote(mode,run,configure,expected,onVerified=()=>{}){
  onVerified(id);
  return 'D1 remota verificada · '+name+' · 3 tablas y 2 índices. Sin despliegue.';
 }
-function main(mode){
+export async function prepare(mode,afterChecks){
  if(!['local','revisar','crear','conectar'].includes(mode))throw Error('Usa local, revisar, crear o conectar.');
  const schema=readFileSync(join(here,'memberships.sql'),'utf8').replaceAll('\r\n','\n');
  if(digest(schema)!=='f3eda6ee35bc64199a8deefbe7e93981dc92fb06ffc19a1bbce72aade49b5564')throw Error('Esquema sin verificar.');
@@ -111,8 +112,9 @@ function main(mode){
     console.log('Conexión temporal Worker local → D1 remota verificada. Sin despliegue ni cobros.');
    }
   }
+  if(afterChecks)await afterChecks({dir,run,config,database_id:verifiedId||localId});
  }finally{rmSync(dir,{recursive:true,force:true,maxRetries:3})}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- try{main(process.argv[2]||'local')}catch(e){console.error(e.message);process.exitCode=1}
+ try{await prepare(process.argv[2]||'local')}catch(e){console.error(e.message);process.exitCode=1}
 }

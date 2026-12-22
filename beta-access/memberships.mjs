@@ -114,7 +114,7 @@ export async function members(req,env,owner,moderator){
     (SELECT count(*) FROM promo_activity a WHERE a.promo=p.id AND redeemed IS NOT NULL) AS redemptions
     FROM promotions p WHERE owner=? AND membership_ref IN (SELECT ref FROM memberships) ORDER BY CASE WHEN state IN ('pending','published') AND ends>=? THEN 0 ELSE 1 END,created DESC LIMIT 50`,owner,day()));
    const queue=moderator?await rows(sql(db,`SELECT ${fields} ${join} WHERE p.state='pending' AND p.owner<>? AND p.ends>=? AND m.until_ms>? ORDER BY p.created LIMIT 50`,owner,day(),Date.now())):[];
-   return reply({enabled:enabled(env),subs:subs.map(s=>({...s,active:s.until_ms>Date.now()})),mine,queue});
+   return reply({trial:env.PRIVATE_COMPANIES===true,enabled:enabled(env),subs:subs.map(s=>({...s,active:s.until_ms>Date.now()})),mine,queue});
   }
   if(req.method!=='POST'||req.headers.get('origin')!==env.BETA_ORIGIN||req.headers.get('content-type')!=='application/json')return fail('Solicitud inválida.',403);
   if(!db)return fail('Servicio no configurado.',503);
@@ -144,6 +144,13 @@ export async function members(req,env,owner,moderator){
     owner,Number(b.action==='save'),issue?code:null,issue?expires:null,b.id,owner,day(),day(),Date.now()).run();
    if(!result.meta.changes)return fail('Este beneficio ya se usó o no está disponible.',409);
    return reply(issue?{code,expires}:{ok:true});
+  }
+  if(b.action==='trial'&&env.PRIVATE_COMPANIES===true&&!enabled(env)){
+   const expires=Date.now()+30*86400000;
+   const result=await sql(db,`INSERT INTO memberships(owner,audience,plan,ref,state,until_ms)
+    VALUES(?,'business','premium',?,'trial',?) ON CONFLICT(owner,audience) DO NOTHING`,
+    owner,crypto.randomUUID(),expires).run();
+   return result.meta.changes?reply({ok:true}):fail('Este perfil ya tiene una membresía de prueba o un contrato.',409);
   }
   if(b.action==='subscribe')return await subscribe(env,owner,b);
   if(['sync','cancel','resume'].includes(b.action)&&Object.hasOwn(tiers,b.plan)&&enabled(env)){

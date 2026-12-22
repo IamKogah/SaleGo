@@ -20,7 +20,8 @@ const SalegoPlans=(()=>{
   let action='';
   if(s&&(s.active||s.state!=='cancelled')){
    action=s.active?'Acceso pagado hasta el '+new Date(s.until_ms).toLocaleDateString('es-CL',{timeZone:'America/Santiago'}):'Sin pago vigente confirmado';
-   if(s.state==='cancelled')action+=' · Renovación cancelada';
+   if(s.state==='trial')action=s.active?'Prueba gratuita hasta el '+new Date(s.until_ms).toLocaleDateString('es-CL',{timeZone:'America/Santiago'})+' · Sin renovación':'Prueba finalizada';
+   else if(s.state==='cancelled')action+=' · Renovación cancelada';
    else if(s.state==='creating')action+=' · Solicitud en curso. Si persiste, contacta a soporte.';
    else if(data.enabled){
     if(s.state==='pending')action+=btn('resume','Continuar en Mercado Pago',key);
@@ -64,10 +65,12 @@ const SalegoPlans=(()=>{
    <p>Últimas 50 promociones del contrato actual. Cada perfil cuenta una vez por cupón abierto. Los guardados son actuales y los canjes requieren validación.</p>
    ${data.mine.map(p=>`<article><b>${E(p.merchant)} · ${p.discount}%</b><small>${E(p.starts)} — ${E(p.ends)}</small>
     ${metrics.map(([key,name])=>`<div class="sgMetric"><span>${name}</span><progress max="${Math.max(1,p.views)}" value="${p[key]}"></progress><b>${p[key]}</b></div>`).join('')}</article>`).join('')||'Aquí aparecerán los resultados de tu primera promoción.'}`;
+  const trial=data.trial&&!sub?btn('trial','Activar Premium gratis por 30 días','',true):'';
   const collect=`<details class="sgCollect"><summary>Validar canje</summary>
    <form data-redeem><label>Código del cliente<input required name="code" autocomplete="off" maxlength="10" pattern="[a-fA-F0-9]{10}" placeholder="10 caracteres"></label>
    <button class="btn sgGold">Confirmar canje</button></form></details>`;
-  root.querySelector('div').innerHTML=`<div class="sgHead"><div><b>SaleGo <em>Empresas</em></b><small>${sub?plans[sub.plan][0]+(sub.active?' · Activo':' · Pendiente'):'Sin plan activo'}</small></div><a href="/">Volver a SaleGo</a></div>
+  root.querySelector('div').innerHTML=`<div class="sgHead"><div><b>SaleGo <em>Empresas</em></b><small>${sub?plans[sub.plan][0]+(sub.active?' · Activo':sub.state==='trial'?' · Finalizado':' · Pendiente'):'Sin plan activo'}</small></div><a href="/">Volver a SaleGo</a></div>
+   ${data.trial?'<p>Beta privada · Sin pagos ni renovación automática</p>'+trial:''}
    <div class="sgMenu">${Object.entries(tabs).map(([k,v])=>btn('section',v,k,k===tab)).join('')}</div>
    <section class="panel"><h2>${tabs[tab]}</h2>
    ${tab==='stats'?stats:tab==='plan'?(data.enabled?'Renovación mensual con Mercado Pago.':'Vista previa · Pagos aún no habilitados.')+tier('business',data)+tier('premium',data):
@@ -164,6 +167,7 @@ const SalegoPlans=(()=>{
   const root=button.closest('#sgPlans,#sgCompany'),{sg:action,key}=button.dataset;
   if(action==='section'){root.section=key;draw(root);root.querySelector('[role=status]').textContent='';return}
   if(['biz','person'].includes(action)){root.biz=action==='biz';draw(root);return}
+  if(action==='trial'&&!confirm('¿Activar 30 días de Premium de prueba sin cobro ni renovación?'))return;
   if(action==='cancel'&&!confirm('¿Cancelar la renovación de '+plans[key][0]+'? Mantendrás el acceso por el período pagado.'))return;
   if(action==='withdraw'&&!confirm('¿Retirar este descuento?'))return;
   run(root,{action,...(['resume','cancel','sync'].includes(action)?{plan:key}:{id:key})});
