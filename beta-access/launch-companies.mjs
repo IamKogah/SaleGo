@@ -3,7 +3,6 @@ import {copyFileSync,writeFileSync,unlinkSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createInterface} from 'node:readline/promises';
-import {Writable} from 'node:stream';
 import {windowsInput} from './windows-registration.mjs';
 import {prepare} from './prepare-d1.mjs';
 import {companyName,companyOrigin} from './companies-worker.mjs';
@@ -23,32 +22,24 @@ export function configuration(database_id,client,reviewer=''){
    BETA_ALLOWED_GITHUB_IDS:reviewer?owner+','+reviewer:owner,SALEGO_REVIEWER_ID:reviewer||owner}
  };
 }
-async function ask(label,hidden){
+async function ask(label){
  if(!process.stdin.isTTY)throw Error('Ejecuta la publicación en una terminal interactiva.');
- console.log(label);
- const output=hidden?new Writable({write(chunk,encoding,done){done()}}):process.stdout;
- const rl=createInterface({input:process.stdin,output,terminal:true,historySize:0});
- const redraw=()=>process.stdout.write('\r> '+'*'.repeat(Math.min(rl.line.length,64))+'\x1b[K');
- if(hidden){process.stdout.write('> ');process.stdin.on('keypress',redraw)}
- try{return (await rl.question('> ')).trim()}
- finally{if(hidden){process.stdin.off('keypress',redraw);console.log()}rl.close()}
+ const rl=createInterface({input:process.stdin,output:process.stdout,terminal:true,historySize:0});
+ try{return (await rl.question(label+' ')).trim()}finally{rl.close()}
 }
 export async function readRegistration(input=ask,notice=console.log){
- async function field(prompt,validate,hidden=false){
+ async function field(prompt,validate){
   for(let i=0;i<3;i++){
-   const value=(await input(prompt,hidden)).trim();
+   const value=(await input(prompt,false)).trim();
    try{validate(value);return value}
    catch(error){notice(error.message)}
   }
   throw Error('Tres intentos incorrectos. Publicación cancelada sin enviar credenciales.');
  }
- notice('El Client ID y el revisor son visibles. Pega el secreto solo en el paso 3.');
- const id=await field('[1/3] Client ID de SaleGo Empresas Beta (obligatorio)',value=>configuration('test',value));
- const reviewer=await field('[2/3] ID numérico del revisor (solo pulsa Enter para omitirlo)',value=>configuration('test',id,value));
- const secret=await field('[3/3] Client secret de SaleGo Empresas Beta (oculto)',value=>{
-  if(!/^[a-f0-9]{40}$/i.test(value))throw Error('Formato de Client secret incorrecto. Copia el secreto completo de la aplicación OAuth.');
- },true);
- return {id,reviewer,secret};
+ notice('El Client ID y el revisor son visibles. Solo Wrangler debe pedir el secreto.');
+ const id=await field('[1/2] Client ID de SaleGo Empresas Beta (obligatorio)',value=>configuration('test',value));
+ const reviewer=await field('[2/2] ID numérico del revisor (solo pulsa Enter para omitirlo)',value=>configuration('test',id,value));
+ return {id,reviewer};
 }
 export async function verifyPrivate(request){
  for(const page of ['/','/index.html','/members/account','/members/feed','/ofertas.json','/version.json','/memberships.js']){
@@ -56,6 +47,16 @@ export async function verifyPrivate(request){
   if(res.status!==401||!res.headers.get('cache-control')?.includes('no-store'))throw Error('No se confirmó el bloqueo de '+page);
   if(page==='/'&&!(await res.text()).includes('/_beta/login'))throw Error('No aparece el acceso privado.');
  }
+}
+export async function verifyLogin(request){
+ const r=await request(companyOrigin+'/_beta/login',{redirect:'manual',signal:AbortSignal.timeout(10000)});
+ const target=new URL(r.headers.get('location')||'/',companyOrigin);
+ const q=target.searchParams;
+ if(r.status!==303||target.origin!=='https://github.com'||target.pathname!=='/login/oauth/authorize'||
+    q.get('redirect_uri')!==companyOrigin+'/_beta/callback'||!q.get('client_id')||
+    !q.get('state')||q.get('code_challenge_method')!=='S256'||!q.get('code_challenge')||
+    !r.headers.get('set-cookie')?.includes('__Host-salego-beta-oauth='))
+  throw Error('No se pudo confirmar la redirección de acceso a GitHub.');
 }
 export async function launch({dir,run,database_id},publish,input=ask){
  copyFileSync(new URL('./companies-worker.mjs',import.meta.url),join(dir,'companies-worker.mjs'));
@@ -69,16 +70,19 @@ export async function launch({dir,run,database_id},publish,input=ask){
  console.log('Acceso inicial para IamKogah. El segundo usuario opcional podrá revisar descuentos.');
  const dialog=process.platform==='win32'&&input===ask;
  if(dialog)console.log('Completa la ventana de SaleGo Empresas Beta. Si no aparece delante, usa Alt+Tab.');
- const {id,reviewer,secret}=dialog?await readRegistration(windowsInput(),()=>{}):await readRegistration(input);
+ const {id,reviewer}=dialog?await readRegistration(windowsInput(),()=>{}):await readRegistration(input);
  config(id,reviewer);
  const file=join(dir,'private.json');
- writeFileSync(file,JSON.stringify({GITHUB_CLIENT_SECRET:secret,BETA_SESSION_KEY:randomBytes(32).toString('base64url')}),{mode:0o600,flag:'wx'});
+ writeFileSync(file,JSON.stringify({BETA_SESSION_KEY:randomBytes(32).toString('base64url')}),{mode:0o600,flag:'wx'});
  try{
   run('deploy','--secrets-file','private.json','--no-autoconfig');
  }finally{unlinkSync(file)}
+ console.log('Espera a que Wrangler pida Enter a secret value para pegar el Client secret de GitHub.');
+ try{run('secret','put','GITHUB_CLIENT_SECRET','--name',companyName)}
+ catch{throw Error('Worker creado sin confirmar la clave. Para completar usa npx --yes wrangler@4.176.0 secret put GITHUB_CLIENT_SECRET --name salego-empresas-beta')}
  console.log('Cloudflare aceptó el despliegue. Comprobando acceso anónimo…');
  for(let i=0;i<5;i++){
-  try{await verifyPrivate(fetch);console.log('Acceso anónimo bloqueado. Abre '+companyOrigin+'/?empresas');return}
+  try{await verifyPrivate(fetch);await verifyLogin(fetch);console.log('Acceso anónimo bloqueado. Abre '+companyOrigin+'/?empresas');return}
   catch{if(i<4)await new Promise(r=>setTimeout(r,3000))}
  }
  throw Error('Despliegue enviado, sin verificar. No vuelvas a publicar. Ejecuta publicar-empresas.cmd verificar.');
@@ -88,6 +92,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const mode=process.argv[2]||'local';
   if(mode==='verificar'){
    await verifyPrivate(fetch);
+   await verifyLogin(fetch);
+   console.log('Redirección a GitHub verificada. Falta probar el inicio de sesión en el navegador.');
    console.log('Acceso anónimo bloqueado. Abre '+companyOrigin+'/?empresas');
   }else{
    if(!['local','publicar','consola'].includes(mode))throw Error('Modo incorrecto.');

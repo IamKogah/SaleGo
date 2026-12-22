@@ -31,12 +31,9 @@ Add-Caption '1. Client ID de GitHub' 18
 $idBox = Add-Field 45
 Add-Caption '2. ID del revisor (opcional, puedes dejarlo en blanco)' 88
 $reviewBox = Add-Field 115
-Add-Caption '3. Client secret de la misma OAuth App (oculto)' 158
-$keyBox = Add-Field 185
-$keyBox.UseSystemPasswordChar = $true
 $message = New-Object System.Windows.Forms.Label
 $message.SetBounds(22,232,456,62)
-$message.Text = 'Usa Ctrl+V en cada campo. Al continuar se intentara publicar la beta privada sin pagos.'
+$message.Text = 'Wrangler pedira el secreto en CMD. Al continuar se intentara publicar la beta privada sin pagos.'
 $form.Controls.Add($message)
 $cancel = New-Object System.Windows.Forms.Button
 $cancel.Text = 'Cancelar'
@@ -58,19 +55,14 @@ $ok.Add_Click({
   $message.Text = 'Usa otro ID numerico de GitHub o deja el revisor en blanco.'
   return
  }
- if ($keyBox.Text.Trim() -notmatch '^[a-f0-9]{40}$') {
-  $message.Text = 'Revisa el Client secret completo en el tercer campo.'
-  return
- }
  $form.DialogResult = 'OK'
 })
 $form.Add_Shown({ $form.TopMost = $true; $form.BringToFront(); $form.Activate(); $form.TopMost = $false; $null = $idBox.Focus() })
 try {
  if ($form.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { exit 2 }
- $values = @($idBox.Text.Trim(), $reviewBox.Text.Trim(), $keyBox.Text.Trim())
+ $values = @($idBox.Text.Trim(), $reviewBox.Text.Trim())
  [Console]::Out.Write((ConvertTo-Json -InputObject $values -Compress))
 } finally {
- $keyBox.Clear()
  $form.Dispose()
 }
 `;
@@ -82,7 +74,7 @@ export function windowsInput(run=spawnSync){
  if(result.status!==0)throw Error('No se pudo abrir la ventana de Windows. Comprueba que Windows PowerShell esté disponible.');
  let values;
  try{values=JSON.parse(result.stdout)}catch{}
- if(!Array.isArray(values)||values.length!==3||!values.every(v=>typeof v==='string'))
-  throw Error('No se recibieron los tres campos. Publicación cancelada.');
+ if(!Array.isArray(values)||values.length!==2||!values.every(v=>typeof v==='string'))
+  throw Error('No se recibieron los dos campos. Publicación cancelada.');
  return async()=>values.shift()||'';
 }

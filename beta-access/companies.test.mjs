@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {randomBytes,createHmac} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import companies,{companyOrigin as origin} from './companies-worker.mjs';
-import {configuration,launch,verifyPrivate,readRegistration} from './launch-companies.mjs';
+import {configuration,launch,verifyPrivate,verifyLogin,readRegistration} from './launch-companies.mjs';
 
 const client='fixtureClientId00001';
 test('Independent Worker refuses deployment over an existing Worker',async t=>{
@@ -38,6 +38,7 @@ test('Private company beta requires approved GitHub identity, no billing even wi
   }}}}};
  const request=url=>companies.fetch(new Request(url),env);
  await verifyPrivate(request);
+ await verifyLogin(request);
  const login=await request(origin+'/_beta/login');
  assert.equal(new URL(login.headers.get('location')).searchParams.get('redirect_uri'),origin+'/_beta/callback');
  assert.equal((await request('https://salego-beta-sandbox.matiasmonza-m21.workers.dev/')).status,403);
@@ -62,28 +63,54 @@ test('Private company beta requires approved GitHub identity, no billing even wi
 });
 test('Validate each OAuth field before proceeding and never echo inputs',async()=>{
  const secret='a'.repeat(40);
- const answers=['',secret,' '+client+' ','invalid','','short',secret];
+ const answers=['',secret,' '+client+' ','invalid',''];
  const messages=[],steps=[];
  const result=await readRegistration(async(label,hidden)=>{
-  assert.equal(hidden,label.startsWith('[3/3]'));
+  assert.equal(hidden,false);
   steps.push(label[1]);
   return answers.shift();
  },message=>messages.push(message));
- assert.deepEqual(steps,['1','1','1','2','2','3','3']);
- assert.deepEqual(result,{id:client,reviewer:'',secret});
+ assert.deepEqual(steps,['1','1','1','2','2']);
+ assert.deepEqual(result,{id:client,reviewer:''});
  assert.ok(!messages.join(' ').includes(secret));
  await assert.rejects(readRegistration(async()=>'',()=>{}),/cancelada/);
 });
-test('Windows GUI hands off three fields privately and cancellation stops publication',async()=>{
+test('Windows GUI hands off two public fields privately and cancellation stops publication',async()=>{
  const secret='b'.repeat(40);
  const input=windowsInput((file,args,options)=>{
   assert.equal(options.windowsHide,false);
   assert.match(file,/powershell\.exe$/);
   assert.ok(!args.join(' ').includes(secret));
   assert.deepEqual(options.stdio,['ignore','pipe','pipe']);
-  return {status:0,stdout:JSON.stringify([client,'',secret])};
+  return {status:0,stdout:JSON.stringify([client,''])};
  });
- assert.deepEqual(await readRegistration(input,()=>{}),{id:client,reviewer:'',secret});
+ assert.deepEqual(await readRegistration(input,()=>{}),{id:client,reviewer:''});
  assert.throws(()=>windowsInput(()=>({status:2})),/cancelada/);
- assert.throws(()=>windowsInput(()=>({status:0,stdout:'invalid'})),/tres campos/);
+ assert.throws(()=>windowsInput(()=>({status:0,stdout:'invalid'})),/dos campos/);
+});
+test('First launch delegates OAuth secret to Wrangler, never to the launcher or its file',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'sg-private-'));
+ t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const answers=[client,''];
+ const calls=[];
+ const run=(...args)=>{
+  calls.push(args);
+  if(args[0]==='versions')return 'MISSING_WORKER';
+  if(args.includes('--secrets-file')){
+   const values=JSON.parse(readFileSync(join(dir,'private.json'),'utf8'));
+   assert.deepEqual(Object.keys(values),['BETA_SESSION_KEY']);
+  }
+  if(args[0]==='secret')throw Error('Cancelled');
+ };
+ await assert.rejects(launch({dir,run,database_id:'test'},true,async()=>{
+  assert.ok(answers.length);
+  return answers.shift();
+ }),/Worker creado sin confirmar/);
+ assert.deepEqual(calls.at(-1),['secret','put','GITHUB_CLIENT_SECRET','--name','salego-empresas-beta']);
+ assert.throws(()=>readFileSync(join(dir,'private.json')), {code:'ENOENT'});
+});
+test('Refuse missing or misdirected GitHub redirect without printing the login URL',async()=>{
+ for(const location of ['https://example.invalid','https://github.com/login/oauth/authorize?state=private']){
+  await assert.rejects(verifyLogin(async()=>new Response(null,{status:303,headers:{location}})),/No se pudo confirmar/);
+ }
 });

@@ -16,11 +16,13 @@ const localId='00000000-0000-4000-8000-000000000001';
 function command(dir,...args){
  // Only internal constants reach the Windows command processor.
  const win=process.platform==='win32';
+ const nativePrompt=args.join(' ')==='secret put GITHUB_CLIENT_SECRET --name salego-empresas-beta';
+ if(nativePrompt&&(!process.stdin.isTTY||!process.stdout.isTTY))throw Error('Usa una terminal interactiva.');
  const cli=args[0]==='probe'?['npx','--yes','--package=wrangler@4.176.0','-c','node check-binding.mjs '+args[1]]:['npx','--yes','wrangler@4.176.0',...args];
  try{
   return execFileSync(win?'cmd.exe':'npx',win?['/d','/c',cli.map(a=>a.includes(' ')?'"'+a+'"':a).join(' ')]:cli.slice(1),{
-   cwd:dir,encoding:'utf8',stdio:['ignore','pipe','pipe'],windowsVerbatimArguments:win,
-   env:{...process.env,CI:'true',CLOUDFLARE_ACCOUNT_ID:account,WRANGLER_SEND_METRICS:'false',WRANGLER_HIDE_BANNER:'true'}
+   cwd:dir,encoding:'utf8',stdio:nativePrompt?'inherit':['ignore','pipe','pipe'],windowsVerbatimArguments:win,
+   env:{...process.env,CI:nativePrompt?undefined:'true',CLOUDFLARE_ACCOUNT_ID:account,WRANGLER_SEND_METRICS:'false',WRANGLER_HIDE_BANNER:'true'}
   });
  }catch(e){
   const error=String(e.stdout)+String(e.stderr);
