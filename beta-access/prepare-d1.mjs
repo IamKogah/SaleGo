@@ -1,0 +1,102 @@
+// Isolated database preparation. Never deploy or copy demo data.
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname,join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {hashes} from './e11-hashes.mjs';
+
+const here=dirname(fileURLToPath(import.meta.url));
+const name='salego-empresas-pruebas';
+const account='9618ea2979a04d64f1f26e37f0f286f1';
+const digest=s=>createHash('sha256').update(s).digest('hex');
+const query="SELECT name,sql FROM sqlite_master WHERE type IN ('table','index','view','trigger') ORDER BY name";
+const localId='00000000-0000-4000-8000-000000000001';
+function command(dir,...args){
+ // Only internal constants reach the Windows command processor.
+ const win=process.platform==='win32';
+ const cli=['npx','--yes','wrangler@4.176.0',...args];
+ try{
+  return execFileSync(win?'cmd.exe':'npx',win?['/d','/c',cli.map(a=>a.includes(' ')?'"'+a+'"':a).join(' ')]:cli.slice(1),{
+   cwd:dir,encoding:'utf8',stdio:['ignore','pipe','pipe'],windowsVerbatimArguments:win,
+   env:{...process.env,CI:'true',CLOUDFLARE_ACCOUNT_ID:account,WRANGLER_SEND_METRICS:'false',WRANGLER_HIDE_BANNER:'true'}
+  });
+ }catch(e){
+  const error=String(e.stdout)+String(e.stderr);
+  if(/authenticat|login|non-interactive|CLOUDFLARE_API_TOKEN|permission|unauthorized|forbidden|10000|not logged/i.test(error))
+   throw Error('Revisa la cuenta y los permisos D1 de Cloudflare. Para renovar la sesión usa npx --yes wrangler@4.176.0 login');
+  throw Error('Falló Wrangler en '+args.slice(0,2).join(' ')+'. Comprueba Node 24, la red y el acceso a Cloudflare. Revisa el estado antes de repetir.');
+ }
+}
+function parse(output){
+ try{return JSON.parse(output)}catch{throw Error('Respuesta de Wrangler no reconocida. Vuelve a comprobar el estado.')}
+}
+function inspect(run,scope){
+ const result=parse(run('d1','execute','SALEGO_DB',scope,'--json','--command',query));
+ if(result.length!==1||!result[0].success||!Array.isArray(result[0].results))throw Error('No se pudo leer la estructura D1.');
+ return result[0].results.filter(row=>!/^(_cf_|sqlite_)/.test(row.name)).map(row=>[row.name,row.sql.replace(/\s+/g,' ').trim()]);
+}
+function lookup(run){
+ const list=parse(run('d1','list','--json'));
+ if(!Array.isArray(list))throw Error('Listado D1 inválido.');
+ const found=list.filter(x=>x.name===name);
+ if(!found.length)return null;
+ if(found.length!==1||!(/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(found[0].uuid)))throw Error('No se pudo identificar la base de pruebas.');
+ return found[0].uuid;
+}
+export function remote(mode,run,configure,expected){
+ if(!['revisar','crear'].includes(mode))throw Error('Modo inválido.');
+ let id=lookup(run);
+ if(!id&&mode==='crear'){
+  run('d1','create',name,'--no-update-config');
+  id=lookup(run);
+  if(!id)throw Error('No se confirmó la creación. Ejecuta revisar.');
+ }
+ if(!id)return 'No existe la base de pruebas. Para crearla usa preparar-beta.cmd crear';
+ configure(id);
+ let current=inspect(run,'--remote');
+ if(!current.length&&mode==='crear'){
+  run('d1','execute','SALEGO_DB','--remote','--file','schema.sql','--yes');
+  current=inspect(run,'--remote');
+ }
+ if(!current.length&&mode==='revisar')return 'Base de pruebas vacía. Para inicializarla usa preparar-beta.cmd crear';
+ if(JSON.stringify(current)!==JSON.stringify(expected))throw Error('La estructura remota no coincide. No se intentará reemplazar ni eliminar tablas.');
+ return 'D1 remota verificada · '+name+' · 3 tablas y 2 índices. Sin despliegue.';
+}
+function main(mode){
+ if(!['local','revisar','crear'].includes(mode))throw Error('Usa local, revisar o crear.');
+ const schema=readFileSync(join(here,'memberships.sql'),'utf8').replaceAll('\r\n','\n');
+ if(digest(schema)!=='f3eda6ee35bc64199a8deefbe7e93981dc92fb06ffc19a1bbce72aade49b5564')throw Error('Esquema sin verificar.');
+ const dir=mkdtempSync(join(tmpdir(),'salego-d1-'));
+ try{
+  const run=(...args)=>command(dir,...args);
+  const config=JSON.parse(readFileSync(join(here,'wrangler.integration.jsonc'),'utf8'));
+  function configure(id){
+   writeFileSync(join(dir,'wrangler.jsonc'),JSON.stringify({...config,name,keep_vars:false,vars:{MP_SUBSCRIPTIONS:'disabled'},
+    d1_databases:[{binding:'SALEGO_DB',database_name:name,database_id:id}]}));
+  }
+  configure(localId);
+  writeFileSync(join(dir,'schema.sql'),schema);
+  for(const f of ['integration','memberships','worker','release-check','e11-hashes']){
+   writeFileSync(join(dir,f+'.mjs'),readFileSync(join(here,f+'.mjs')));
+  }
+  for(const [path,hash] of Object.entries(hashes)){
+   const dest=join(dir,'.private-e11',path);
+   let bytes=readFileSync(join(here,'../site',path));
+   if(digest(bytes)!==hash)bytes=Buffer.from(bytes.toString().replaceAll('\r\n','\n'));
+   if(digest(bytes)!==hash)throw Error('Archivo modificado en site'+path);
+   mkdirSync(dirname(dest),{recursive:true});
+   writeFileSync(dest,bytes);
+  }
+  run('d1','execute','SALEGO_DB','--local','--file','schema.sql','--yes');
+  const expected=inspect(run,'--local');
+  if(expected.length!==5)throw Error('Esquema local incompleto.');
+  run('deploy','--dry-run');
+  console.log('Worker y D1 local verificados. Pagos deshabilitados.');
+  if(mode!=='local')console.log(remote(mode,run,configure,expected));
+ }finally{rmSync(dir,{recursive:true,force:true,maxRetries:3})}
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ try{main(process.argv[2]||'local')}catch(e){console.error(e.message);process.exitCode=1}
+}

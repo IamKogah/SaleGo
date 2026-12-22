@@ -45,3 +45,13 @@ La demo añade la tabla `promo_activity` al iniciar sin borrar el historial prev
 ## Prueba opcional con D1 local
 
 En un directorio temporal con las copias de `memberships.mjs`, `memberships.sql` y `memberships.test.mjs`, instalar `npm install --no-save miniflare@4.20260730.0`. En CMD ejecutar `set "SALEGO_TEST_D1=1" && node --test memberships.test.mjs`. Cerrar esa terminal o limpiar la variable con `set "SALEGO_TEST_D1="`. Se ejecutan las mismas comprobaciones de pagos simulados, permisos y cupos con el emulador de D1, sin recursos remotos.
+
+## Preparación de D1 desde CMD
+
+Desde la raíz de la rama de planes, con Node 24, Git y npm. Se descarga Wrangler 4.176.0 si falta. Estos comandos no inician la demo ni publican Workers.
+
+- `preparar-beta.cmd local` prueba el esquema en D1 local y valida el empaquetado del Worker con los archivos verificados. Usa un directorio temporal que se elimina al finalizar.
+- `preparar-beta.cmd revisar` también comprueba la cuenta de Cloudflare que utiliza el publicador de la beta. Solo consulta el listado y la estructura de la base de pruebas. Es la opción predeterminada. Para renovar la sesión local, ejecutar `npx --yes wrangler@4.176.0 login` en otra línea y volver a revisar. No compartir credenciales.
+- `preparar-beta.cmd crear` crea el recurso remoto `salego-empresas-pruebas` si no existe y carga el esquema solo si está vacío. Requiere permisos de escritura D1. Comparar primero el resultado de revisar. Si hay tablas distintas, el proceso se detiene y requiere revisión manual. En caso de fallo de red, volver a revisar antes de reintentar.
+
+Se comparan nombres y definiciones de las tres tablas y dos índices. No se migran descuentos ni datos personales del PC. La vinculación remota del Worker, el acceso privado y los pagos son pasos separados. La configuración temporal de la prueba desactiva las suscripciones.
