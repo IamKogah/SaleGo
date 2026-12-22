@@ -164,3 +164,14 @@ La meta de 100 es orientativa. No se abre acceso anónimo, no se activa facturac
 - Seleccionar Crítica, Propuesta de mejora o Error. El mensaje privado admite de 8 a 800 caracteres, hasta cinco envíos en 24 horas y un minuto entre textos idénticos.
 - Mis últimos 5 mensajes muestra el texto y estado de la cuenta actual. Administración → Soporte permite filtrar los últimos 100 mensajes priorizando pendientes y marcar cada uno como revisado. La revisión indica que el equipo vio la opinión y no implica que ya implementó una propuesta.
 - Comprobar con dos perfiles que solo el remitente vea su historial. Las consultas cerradas antes de esta versión pueden figurar como Mensaje al carecer de categoría histórica.
+
+### Navegación consolidada · beta de Empresas
+
+Esta distribución sustituye los accesos repetidos de las secciones anteriores. Se mantienen los enlaces directos y la navegación principal.
+
+- Inicio reúne Para ti y Ver ranking. Calendario, Cerca de ti, Comparador y Asistente siguen disponibles en el menú de navegación.
+- Comercios reúne el directorio de negocios verificados y los descuentos directos.
+- La campana abre Alertas. Personalizar alertas controla los descuentos nuevos, vencimientos y promociones de empresas. Guardar el perfil no modifica estas opciones.
+- Mi cuenta reúne perfil, intereses, planes personales, Críticas y mejoras, Conocer la beta y cierre de sesión. Los enlaces `/?opinion` y `/?beta` abren la sección correspondiente sobre Mi cuenta.
+- Empresas → Suscripción reúne la prueba y los planes comerciales. Se puede acceder directamente mediante `/?empresas&plan`.
+- Ajustes reúne el tema y el diagnóstico técnico. Los filtros que se aplican a listas distintas permanecen en su propio contexto.

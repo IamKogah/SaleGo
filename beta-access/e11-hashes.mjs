@@ -1,6 +1,6 @@
 export const build = "7.0.0-planes.1";
 export const hashes = Object.freeze({
-  "/memberships.js": "fc18d93b8cc6360b148cc122125c576d332e147e1933d671a72ba360165f8987",
+  "/memberships.js": "a415590dfb83909fa099b1abe4771e819fa381483dca751f8616ea1867c3ffe0",
   "/merchant-media.js": "1c499a0640779da223e084ff257dceaafbd111df800dedd6df1080b73babf141",
   "/cartola.js": "367f6152003fbb196f6e7339fb4537a249d756bd75bada36bd0d163e5907f6ba",
   "/vendor/cartola/excel.mjs": "18f5f722eeee533bb0bcc4c9fc95f3db990bbb504d72422f02ed050b919e6e6f",
@@ -22,7 +22,7 @@ export const hashes = Object.freeze({
   "/health68.js": "2aa368ce69cbb0418f59d8a47510b6d93926b79277adfc968f5b2ddddf6dc13e",
   "/icon-192.png": "50794f7a1134c2a40c573854bc36e38fee38c450f6ae59bf039be00d401ae27e",
   "/icon-512.png": "f6afcb2133915b2d57f37e9dde4c3eb59b4258533b73fe4fe37e38c61232f9ff",
-  "/index.html": "eb19ced7e6c361128172fd86e85e63d5503cc5ffe6ebe5b756a7f986096c4d3f",
+  "/index.html": "b350811d47b71b8314c61463e6a5870c3dde69843fe875e5ad5f3231c64d13cd",
   "/itau_expansion.json": "10227050d2a3c952a87a57dcc06218357d7594e3f870635fca3e8037ac3c7631",
   "/itau_precision.json": "c713b32096c3f23d9748d219b77c3975013051667c4fe3ad08d326cbd285da3e",
   "/lifecycle696.js": "76350d0520a4d64ec475ec8951a73f23ccb71feb0cc68d1ba28aa6141da69278",
