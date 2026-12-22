@@ -10,7 +10,7 @@ Con Git y Node.js 24 o superior, ejecutar `probar-planes.cmd` desde la raíz de 
 2. Abrir **Crear descuento**, completar un beneficio vigente hoy y enviarlo a revisión. Comprobar que ocupa un cupo.
 3. Cambiar a **Cliente** y confirmar que todavía no aparece. En **Revisión**, publicar o rechazar la solicitud. Volver a **Cliente** para ver el resultado.
 4. Volver a **Mi negocio** y retirar la promoción. Comprobar que el contador baja. Cancelar la renovación para verificar que el acceso cubre el período pagado.
-5. Detener con Ctrl+C. SQLite y los contratos simulados se mantienen en memoria. Los borradores pueden quedar guardados en el navegador. El servidor solo escucha en 127.0.0.1 y no debe exponerse mediante túneles.
+5. Detener con Ctrl+C. Por defecto, la demo es temporal. Para conservar suscripciones, cupos y promociones entre sesiones, usar `probar-planes.cmd guardar` desde el inicio de cada sesión o `node beta-access/demo-planes.mjs --guardar`. En Windows usa `%LOCALAPPDATA%\SaleGo-Demo\planes.sqlite` y el puerto local 48731. En macOS y Linux usa `~/SaleGo-Demo/planes.sqlite`. Los datos son ficticios y locales. La demo temporal no modifica la base persistente. Los borradores pueden quedar guardados en el navegador. El servidor solo escucha en 127.0.0.1 y no debe exponerse mediante túneles.
 
 La demo utiliza el código de membresías con SQLite local y respuestas simuladas del proveedor. Los perfiles de demostración no prueban el inicio de sesión de GitHub. La siguiente etapa sí requiere un entorno independiente.
 
@@ -35,3 +35,7 @@ La demo utiliza el código de membresías con SQLite local y respuestas simulada
 - El Worker consulta el contrato y sus cuotas al volver, al actualizar y por cron en lotes de 15. Solo una cuota procesada con pago aprobado, moneda, importe y contrato coincidentes da acceso durante un mes calendario desde el débito, ajustado al último día en UTC. La cancelación conserva el período pagado. Sin webhooks, puede haber demora. Antes de escalar, incorporar notificaciones verificadas, historial de cobros, control de frecuencia y manejo operativo de errores y contracargos.
 - `promotions` registra negocio, lugar, porcentaje, condiciones, fechas de Chile, propietario, contrato y estado. `merchant-draft` permanece en el navegador. En Mi cuenta otro revisor comprueba identidad comercial, autorización y condiciones antes de publicar. El formulario no verifica representación legal. Comercios muestra solo publicaciones vigentes con cobertura pagada. Retirar las quita de inmediato. Un nuevo contrato requiere volver a enviarlas.
 - Pruebas locales con Node 24 y SQLite mediante `node --test beta-access/*.test.mjs security68/*.test.cjs`. Los pagos de las pruebas están simulados.
+
+## Prueba opcional con D1 local
+
+En un directorio temporal con las copias de `memberships.mjs`, `memberships.sql` y `memberships.test.mjs`, instalar `npm install --no-save miniflare@4.20260730.0`. En CMD ejecutar `set "SALEGO_TEST_D1=1" && node --test memberships.test.mjs`. Cerrar esa terminal o limpiar la variable con `set "SALEGO_TEST_D1="`. Se ejecutan las mismas comprobaciones de pagos simulados, permisos y cupos con el emulador de D1, sin recursos remotos.

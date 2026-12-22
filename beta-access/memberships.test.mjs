@@ -13,14 +13,26 @@ test('Validate payment identity, amount, status and last day of month',()=>{
  assert.equal(until({}),Date.parse('2024-02-29T12:00:00Z'));
  for(const delta of [{status:'pending'},{preapproval_id:'fake'},{payment:{id:123,status:'refunded'}},{currency_id:'USD'},{transaction_amount:1}])assert.equal(until(delta),0);
 });
-test('Payment and moderation lifecycle with SQLite and simulated Mercado Pago',async t=>{
+async function database(t){
+ if(process.env.SALEGO_TEST_D1==='1'){
+  const {Miniflare}=await import('miniflare');
+  const mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("ok")}}',d1Databases:['SALEGO_DB']});
+  t.after(()=>mf.dispose());
+  const db=await mf.getD1Database('SALEGO_DB');
+  const schema=readFileSync(new URL('./memberships.sql',import.meta.url),'utf8');
+  await db.batch(schema.split(';').map(x=>x.trim()).filter(Boolean).map(x=>db.prepare(x)));
+  return db;
+ }
  const db=new DatabaseSync(':memory:');
  db.exec(readFileSync(new URL('./memberships.sql',import.meta.url),'utf8'));
  t.after(()=>db.close());
- const env={BETA_ORIGIN:origin,SALEGO_DB:{prepare(q){return {bind(...args){
+ return {prepare(q){return {bind(...args){
   const s=db.prepare(q);
   return {first:()=>s.get(...args),all:()=>({results:s.all(...args)}),run:()=>({meta:s.run(...args)})};
- }}}}};
+ }}}};
+}
+test('Payment and moderation lifecycle with simulated Mercado Pago',async t=>{
+ const env={BETA_ORIGIN:origin,SALEGO_DB:await database(t)};
  let info,paid=false;
  t.mock.method(globalThis,'fetch',async(url,{method,body})=>{
   if(method==='POST'){
