@@ -35,18 +35,23 @@ const SalegoPlans=(()=>{
   return `<article><b>${title}</b><strong>${cost}</strong><div>${limit?'Hasta '+limit+' descuentos publicados o en revisión a la vez.':'Agenda de tus favoritos para los próximos 7 días.'}</div>${action}</article>`;
  }
  function editor(data){
-  const d=load('merchant-draft',{}),active=data.subs.some(s=>s.active&&s.plan!=='personal');
+  const d=load('merchant-draft',{}),active=data.subs.find(s=>s.active&&s.plan!=='personal');
+  const limit=active?plans[active.plan][2]:0,used=active?.used??0;
+  const summary=active?`<article><b>Mis descuentos</b><strong>${used} de ${limit} cupos usados</strong>
+   <progress style="width:100%;accent-color:#d99d39" aria-label="Cupos usados" max="${limit}" value="${used}"></progress>
+   <small>Los descuentos en revisión y publicados ocupan un cupo hasta su vencimiento o retiro.</small></article>`:'';
+  const status=p=>p.ends<today()&&['published','pending'].includes(p.state)?'Vencido':p.state==='published'&&p.starts>today()?'Programado':labels[p.state];
   function field(name,title,type,max){
    return `<label>${title}<input required type="${type}" name="${name}" value="${E(d[name]??'')}" ${type==='number'?'min="1" max="100"':type==='text'?'minlength="2" maxlength="'+max+'"':''}></label>`;
   }
-  return `<details><summary>Crear descuento</summary>
+  return `${summary}<details><summary>Crear descuento</summary>
   <form data-promo>${field('merchant','Nombre del negocio','text',70)}${field('discount','Descuento (%)','number')}
   ${field('place','Sucursal, comuna o canal online','text',150)}${field('starts','Desde','date')}${field('ends','Hasta','date')}
   <label>Condiciones, topes y exclusiones<textarea name="terms" required minlength="2" maxlength="600">${E(d.terms||'')}</textarea></label>
   <button class="btn" value="draft">Guardar y previsualizar</button>
   <div data-preview>${d.merchant?coupon(d):''}</div>
-  ${active?'<button class="btn sgGold" value="submit">Enviar a revisión</button>':'El borrador queda en este navegador. Para enviarlo necesitas un plan de negocio activo.'}</form></details>
-  ${data.mine.map(p=>coupon(p)+labels[p.state]+(['pending','published'].includes(p.state)?btn('withdraw','Retirar',p.id):'')).join('')}`;
+  ${active&&used>=limit?'Sin cupos disponibles. Puedes guardar el borrador.':active?'<button class="btn sgGold" value="submit">Enviar a revisión</button>':'El borrador queda en este navegador. Para enviarlo necesitas un plan de negocio activo.'}</form></details>
+  ${data.mine.map(p=>coupon(p)+status(p)+(['pending','published'].includes(p.state)?btn('withdraw','Retirar',p.id):'')).join('')}`;
  }
  function draw(root){
   const data=root.info,biz=root.biz;

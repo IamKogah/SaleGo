@@ -2,6 +2,18 @@
 
 Candidata sobre #77, sin cobros por defecto. Mi cuenta → Planes y suscripciones. Free conserva todas las funciones actuales. Personas Plus agrega la agenda semanal de favoritos por $2.990 CLP al mes. Negocios Plus permite 3 descuentos simultáneos por $9.990 y Premium 10 por $19.990. Los cupos son de prueba e incluyen solicitudes pendientes y publicaciones sin vencer. El piloto Firebase permanece independiente.
 
+## Demo desde CMD en Windows
+
+Con Git y Node.js 24 o superior, ejecutar `probar-planes.cmd` desde la raíz de esta rama. También se puede usar `node beta-access/demo-planes.mjs` en Windows, macOS o Linux y abrir la dirección que imprime. No requiere npm, Wrangler, cuenta externa ni claves. Usa solo datos ficticios.
+
+1. En **Mi negocio**, elegir Negocios Plus o Premium y simular la suscripción. Probar primero **Dejar pendiente**, luego **Continuar simulación** y **Aprobar pago simulado**.
+2. Abrir **Crear descuento**, completar un beneficio vigente hoy y enviarlo a revisión. Comprobar que ocupa un cupo.
+3. Cambiar a **Cliente** y confirmar que todavía no aparece. En **Revisión**, publicar o rechazar la solicitud. Volver a **Cliente** para ver el resultado.
+4. Volver a **Mi negocio** y retirar la promoción. Comprobar que el contador baja. Cancelar la renovación para verificar que el acceso cubre el período pagado.
+5. Detener con Ctrl+C. SQLite y los contratos simulados se mantienen en memoria. Los borradores pueden quedar guardados en el navegador. El servidor solo escucha en 127.0.0.1 y no debe exponerse mediante túneles.
+
+La demo utiliza el código de membresías con SQLite local y respuestas simuladas del proveedor. Los perfiles de demostración no prueban el inicio de sesión de GitHub. La siguiente etapa sí requiere un entorno independiente.
+
 ## Preparación en un entorno aislado
 
 1. Crear D1 de pruebas y aplicar `beta-access/memberships.sql`. En una copia de la configuración de integración, conservar el acceso privado y añadir los siguientes campos con el ID real de pruebas.
@@ -14,7 +26,7 @@ Candidata sobre #77, sin cobros por defecto. Mi cuenta → Planes y suscripcione
 ```
 
 2. Configurar `SALEGO_REVIEWER_ID` como texto con el ID numérico de GitHub de un revisor autorizado en la lista beta. Mantener estables el origen y la clave de sesión, que determinan el identificador del propietario. Antes de rotarlos o cambiar de autenticación se necesita migrar la identidad para conservar acceso y cancelación.
-3. Cargar `MP_ACCESS_TOKEN` de prueba como secreto del Worker. Usar `MP_SUBSCRIPTIONS=enabled` solo en el ensayo controlado. Sin D1, token o bandera se ve la vista previa y se guardan borradores locales. Desactivar la bandera no cancela contratos ya abiertos y detiene la conciliación. No usar el publicador anterior para habilitar este servicio.
+3. Seguir la [guía de suscripciones de Mercado Pago Chile](https://www.mercadopago.cl/developers/es/docs/subscriptions/integration-test/payment-approval). Usar la credencial de producción de la cuenta vendedora de prueba como secreto `MP_ACCESS_TOKEN` del Worker aislado. Nunca usar la cuenta vendedora real para ensayos. Usar `MP_SUBSCRIPTIONS=enabled` solo en el ensayo controlado. Sin D1, token o bandera se ve la vista previa y se guardan borradores locales. Desactivar la bandera no cancela contratos ya abiertos y detiene la conciliación. No usar el publicador anterior para habilitar este servicio.
 4. Comprobar el dominio del checkout chileno, el retorno a la beta y las respuestas reales con cuentas de prueba independientes. Ensayar pendiente, rechazo, aprobación, renovación, reembolso, cancelación y sesión vencida. Validar la tarea programada y el acceso a la cancelación antes de aceptar clientes.
 
 ## Datos y operación

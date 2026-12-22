@@ -103,8 +103,11 @@ export async function members(req,env,owner,moderator){
   if(path!=='/members/account')return fail('Ruta no disponible.',404);
   if(req.method==='GET'){
    if(!db)return reply({enabled:false,subs:[],mine:[],queue:[]});
-   const subs=await rows(sql(db,'SELECT plan,state,until_ms FROM memberships WHERE owner=?',owner));
-   const mine=await rows(sql(db,'SELECT '+fields+' FROM promotions p WHERE owner=? AND membership_ref IN (SELECT ref FROM memberships) ORDER BY created DESC LIMIT 50',owner));
+   const subs=await rows(sql(db,`SELECT plan,state,until_ms,
+    (SELECT COUNT(*) FROM promotions p WHERE p.owner=m.owner AND p.membership_ref=m.ref
+     AND p.state IN ('pending','published') AND p.ends>=?) AS used
+    FROM memberships m WHERE owner=?`,day(),owner));
+   const mine=await rows(sql(db,'SELECT '+fields+` FROM promotions p WHERE owner=? AND membership_ref IN (SELECT ref FROM memberships) ORDER BY CASE WHEN state IN ('pending','published') AND ends>=? THEN 0 ELSE 1 END,created DESC LIMIT 50`,owner,day()));
    const queue=moderator?await rows(sql(db,`SELECT ${fields} ${join} WHERE p.state='pending' AND p.owner<>? AND p.ends>=? AND m.until_ms>? ORDER BY p.created LIMIT 50`,owner,day(),Date.now())):[];
    return reply({enabled:enabled(env),subs:subs.map(s=>({...s,active:s.until_ms>Date.now()})),mine,queue});
   }

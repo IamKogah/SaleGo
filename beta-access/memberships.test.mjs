@@ -51,6 +51,12 @@ test('Payment and moderation lifecycle with SQLite and simulated Mercado Pago',a
  assert.equal((await call({...promo,owner:'alice'},'bob')).status,403);
  for(let i=0;i<3;i++)assert.equal((await call(promo)).status,200);
  assert.equal((await call(promo)).status,403);
+ assert.equal((await get()).subs[0].used,3);
+ const other=(await get()).mine[1].id;
+ assert.equal((await call({action:'withdraw',id:other},'bob')).status,403);
+ assert.equal((await call({action:'withdraw',id:other})).status,200);
+ assert.equal((await get()).subs[0].used,2);
+ assert.equal((await call(promo)).status,200);
  assert.deepEqual((await get('bob')).queue,[]);
  const feed=()=>get('bob',false,'feed');
  assert.deepEqual(await feed(),[]);
