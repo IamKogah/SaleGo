@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {verifyBinding} from './check-binding.mjs';
 import {remote} from './prepare-d1.mjs';
 
 const target={name:'salego-empresas-pruebas',uuid:'12345678-1234-1234-1234-123456789abc'};
@@ -26,7 +27,7 @@ function fixture({exists=false,schema=[]}={}){
   assert.match(args.at(-1),/^SELECT name,sql FROM sqlite_master/);
   return JSON.stringify([{success:true,results:schema.map(([name,sql])=>({name,sql}))}]);
  }
- return {writes,check:mode=>remote(mode,run,id=>configured.push(id),expected)};
+ return {writes,check:(mode,callback)=>remote(mode,run,id=>configured.push(id),expected,callback)};
 }
 test('Review does not create, import or deploy',()=>{
  for(const options of [{},{exists:true},{exists:true,schema:expected}]){
@@ -55,4 +56,21 @@ test('Authentication or malformed listing never falls back to creation',()=>{
   assert.throws(()=>remote('crear',(...args)=>{calls.push(args[1]);return invalid},()=>{},expected));
   assert.deepEqual(calls,['list']);
  }
+});
+test('Only an exact match can reach the temporary connection check',()=>{
+ const verified=[];
+ for(const options of [{},{exists:true},{exists:true,schema:expected}]){
+  fixture(options).check('revisar',id=>verified.push(id));
+ }
+ assert.deepEqual(verified,[target.uuid]);
+});
+test('The Worker probe rejects missing tables, blocks anonymous reads and only runs SELECT',async()=>{
+ await assert.rejects(verifyBinding({prepare(){throw Error('no such table')}}),/lectura/);
+ const queries=[];
+ await verifyBinding({prepare(q){
+  queries.push(q);
+  return {bind(){return {all:async()=>({results:[]})}}};
+ }});
+ assert.equal(queries.length,3);
+ assert.ok(queries.every(q=>q.startsWith('SELECT ')));
 });

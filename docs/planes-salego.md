@@ -55,3 +55,9 @@ Desde la raíz de la rama de planes, con Node 24, Git y npm. Se descarga Wrangle
 - `preparar-beta.cmd crear` crea el recurso remoto `salego-empresas-pruebas` si no existe y carga el esquema solo si está vacío. Requiere permisos de escritura D1. Comparar primero el resultado de revisar. Si hay tablas distintas, el proceso se detiene y requiere revisión manual. En caso de fallo de red, volver a revisar antes de reintentar.
 
 Se comparan nombres y definiciones de las tres tablas y dos índices. No se migran descuentos ni datos personales del PC. La vinculación remota del Worker, el acceso privado y los pagos son pasos separados. La configuración temporal de la prueba desactiva las suscripciones.
+
+### Prueba temporal de conexión
+
+Una vez verificada la base, ejecutar `preparar-beta.cmd conectar` desde el mismo PC con sesión en Wrangler. Primero se prueba el Worker local con D1 emulado. Después se confirma la estructura remota y se abre una conexión temporal de Wrangler a la base de pruebas. Puede requerir permisos de Workers y D1. La comprobación remota utiliza un entorno local nuevo sin tablas, de manera que un fallo de conexión no puede resolverse leyendo la demo.
+
+El Worker usa una identidad de prueba efímera. Se comprueba el rechazo de peticiones anónimas, el acceso a cuenta y catálogo, las cabeceras de caché y la desactivación de pagos. Solo se permiten consultas SELECT y no se imprimen registros. La conexión se cierra al terminar. No se prueba el inicio de sesión real de GitHub ni se configura el Worker publicado. El comando no abre la demo ni migra datos.

@@ -16,7 +16,7 @@ const localId='00000000-0000-4000-8000-000000000001';
 function command(dir,...args){
  // Only internal constants reach the Windows command processor.
  const win=process.platform==='win32';
- const cli=['npx','--yes','wrangler@4.176.0',...args];
+ const cli=args[0]==='probe'?['npx','--yes','--package=wrangler@4.176.0','-c','node check-binding.mjs '+args[1]]:['npx','--yes','wrangler@4.176.0',...args];
  try{
   return execFileSync(win?'cmd.exe':'npx',win?['/d','/c',cli.map(a=>a.includes(' ')?'"'+a+'"':a).join(' ')]:cli.slice(1),{
    cwd:dir,encoding:'utf8',stdio:['ignore','pipe','pipe'],windowsVerbatimArguments:win,
@@ -26,6 +26,7 @@ function command(dir,...args){
   const error=String(e.stdout)+String(e.stderr);
   if(/authenticat|login|non-interactive|CLOUDFLARE_API_TOKEN|permission|unauthorized|forbidden|10000|not logged/i.test(error))
    throw Error('Revisa la cuenta y los permisos D1 de Cloudflare. Para renovar la sesión usa npx --yes wrangler@4.176.0 login');
+  if(args[0]==='probe')throw Error('No se confirmó el enlace '+(args[1]==='remote'?'remoto. Comprueba los permisos de Workers y D1 y la conexión a Cloudflare.':'local. Revisa Node y Wrangler.'));
   throw Error('Falló Wrangler en '+args.slice(0,2).join(' ')+'. Comprueba Node 24, la red y el acceso a Cloudflare. Revisa el estado antes de repetir.');
  }
 }
@@ -45,7 +46,7 @@ function lookup(run){
  if(found.length!==1||!(/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(found[0].uuid)))throw Error('No se pudo identificar la base de pruebas.');
  return found[0].uuid;
 }
-export function remote(mode,run,configure,expected){
+export function remote(mode,run,configure,expected,onVerified=()=>{}){
  if(!['revisar','crear'].includes(mode))throw Error('Modo inválido.');
  let id=lookup(run);
  if(!id&&mode==='crear'){
@@ -62,23 +63,25 @@ export function remote(mode,run,configure,expected){
  }
  if(!current.length&&mode==='revisar')return 'Base de pruebas vacía. Para inicializarla usa preparar-beta.cmd crear';
  if(JSON.stringify(current)!==JSON.stringify(expected))throw Error('La estructura remota no coincide. No se intentará reemplazar ni eliminar tablas.');
+ onVerified(id);
  return 'D1 remota verificada · '+name+' · 3 tablas y 2 índices. Sin despliegue.';
 }
 function main(mode){
- if(!['local','revisar','crear'].includes(mode))throw Error('Usa local, revisar o crear.');
+ if(!['local','revisar','crear','conectar'].includes(mode))throw Error('Usa local, revisar, crear o conectar.');
  const schema=readFileSync(join(here,'memberships.sql'),'utf8').replaceAll('\r\n','\n');
  if(digest(schema)!=='f3eda6ee35bc64199a8deefbe7e93981dc92fb06ffc19a1bbce72aade49b5564')throw Error('Esquema sin verificar.');
  const dir=mkdtempSync(join(tmpdir(),'salego-d1-'));
  try{
   const run=(...args)=>command(dir,...args);
   const config=JSON.parse(readFileSync(join(here,'wrangler.integration.jsonc'),'utf8'));
-  function configure(id){
+  let verifiedId;
+  function configure(id,remote=false){
    writeFileSync(join(dir,'wrangler.jsonc'),JSON.stringify({...config,name,keep_vars:false,vars:{MP_SUBSCRIPTIONS:'disabled'},
-    d1_databases:[{binding:'SALEGO_DB',database_name:name,database_id:id}]}));
+    d1_databases:[{binding:'SALEGO_DB',database_name:name,database_id:id,remote}]}));
   }
   configure(localId);
   writeFileSync(join(dir,'schema.sql'),schema);
-  for(const f of ['integration','memberships','worker','release-check','e11-hashes']){
+  for(const f of ['check-binding','integration','memberships','worker','release-check','e11-hashes']){
    writeFileSync(join(dir,f+'.mjs'),readFileSync(join(here,f+'.mjs')));
   }
   for(const [path,hash] of Object.entries(hashes)){
@@ -94,7 +97,20 @@ function main(mode){
   if(expected.length!==5)throw Error('Esquema local incompleto.');
   run('deploy','--dry-run');
   console.log('Worker y D1 local verificados. Pagos deshabilitados.');
-  if(mode!=='local')console.log(remote(mode,run,configure,expected));
+  if(mode==='local'||mode==='conectar'){
+   if(!run('probe','local').includes('SALEGO_BINDING_OK'))throw Error('No se confirmó el enlace local.');
+   console.log('Cuenta y catálogo locales verificados. Acceso anónimo bloqueado.');
+  }
+  if(mode!=='local'){
+   const result=remote(mode==='conectar'?'revisar':mode,run,configure,expected,id=>{verifiedId=id});
+   console.log(result);
+   if(mode==='conectar'){
+    if(!verifiedId||verifiedId===localId)throw Error('No se confirmó la base de pruebas.');
+    configure(verifiedId,true);
+    if(!run('probe','remote').includes('SALEGO_BINDING_OK'))throw Error('No se confirmó el enlace remoto.');
+    console.log('Conexión temporal Worker local → D1 remota verificada. Sin despliegue ni cobros.');
+   }
+  }
  }finally{rmSync(dir,{recursive:true,force:true,maxRetries:3})}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

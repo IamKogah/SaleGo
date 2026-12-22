@@ -6,6 +6,7 @@ where npx >nul 2>&1 || goto missing
 node -e "if (Number(process.versions.node.split('.')[0]) < 24) process.exit(1)"
 if errorlevel 1 goto missing
 set "mode=revisar"
+if /i "%~1"=="conectar" set "mode=conectar"
 if /i "%~1"=="local" set "mode=local"
 if /i "%~1"=="crear" set "mode=crear"
 if "%mode%"=="crear" echo Se va a crear o inicializar salego-empresas-pruebas en Cloudflare. Sin cobros ni despliegue.
