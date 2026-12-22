@@ -49,6 +49,7 @@ export default {
       ...env,
       async serveBeta(req, profile, legacyOwner, moderator, admin) {
         const path = new URL(req.url).pathname;
+        if(env.companyPanel && path==='/registro')return env.companyPanel.registration();
         if(env.companyPanel && path==='/admin')return env.companyPanel.page(admin);
         if(path.startsWith('/members/')) return members(req,env,profile,moderator,admin);
         if (path === '/release-check.json' && req.method==='GET')

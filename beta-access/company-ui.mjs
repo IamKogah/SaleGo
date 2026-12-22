@@ -9,6 +9,14 @@ function attach(admin){
    head.dataset.tools='1';
    const box=document.createElement('div');
    if(admin)box.innerHTML='<a class="btn sgGold" href="/admin">Administración →</a>';
+   const link=document.createElement('a');
+   link.href='/registro';link.className='btn';link.textContent=root.info?.profile?'Editar empresa':'Registrar empresa';
+   box.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block:12px';
+   box.append(link);
+   if(root.info?.profile){
+    const merchant=root.querySelector('[name=merchant]');
+    if(merchant&&!merchant.value)merchant.value=root.info.profile.name;
+   }
    if(root.info?.suspended)box.append(' Publicaciones suspendidas. Contacta a SaleGo.');
    for(const item of root.info?.notes||[]){
     const p=document.createElement('p');
@@ -58,12 +66,19 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 @media(max-width:960px){#metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:550px){nav button{flex:1 1 42%}.tile{padding:10px;gap:3px}.tile span{font-size:13px}strong{font-size:24px}#metrics{gap:6px}article{padding:15px}nav{margin:16px 0}.row{margin:14px 0}}
 @media(max-width:355px){.tile{padding:8px}.tile span{font-size:12px}}
+#charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+#charts article{margin:0;min-width:0}.bars,.mix,.bar{display:flex;align-items:center;gap:10px}.mix{justify-content:space-evenly}.bars{height:120px;align-items:end;justify-content:space-between;gap:2px}
+.bar{flex:1;flex-direction:column;gap:4px}.bar span{font-size:12px}.bar i{width:65%;border-radius:6px 6px 2px 2px;background:linear-gradient(#ffda7b,#b58238)}
+.ring{display:grid;place-items:center;width:105px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ffcf69 var(--pct),var(--rest) 0)}.ring b{display:grid;place-items:center;border-radius:50%;width:78%;aspect-ratio:1;background:#221f1b;font-size:24px;color:white}
+.pay{border-top:1px solid var(--line);padding:12px 0}#testing{margin:16px 0}#testing[hidden]{display:none}#testing summary{cursor:pointer;color:var(--gold);padding-block:12px}
+#testing select{padding:10px;border-radius:12px;background:#181715;font-size:16px;max-width:100%;margin-top:10px}#testing [role=status]{margin-top:12px}
+@media(max-width:660px){#charts{grid-template-columns:1fr}.bar span{font-size:11px}}
 </style>
 <main><header><b>Sale<em>Go</em> <span> / Administración</span></b><a href="/?empresas">Volver a Empresas</a></header>
 <div class="row"><div><small>BETA PRIVADA</small><h1>Resumen general</h1></div><button id="reload">Actualizar</button></div>
 <section id="metrics"></section><p>Perfiles con actividad registrada · Ingresos de la beta en CLP · Cobros deshabilitados</p>
-<nav aria-label="Administración"></nav><div class="row"><h2></h2><span id="count"></span></div>
-<input id="search" type="search" placeholder="Buscar por comercio o comuna" aria-label="Buscar"><output role="status"></output><section id="list"></section></main>
+<section id="charts"></section><nav aria-label="Administración"></nav><div class="row"><h2></h2><span id="count"></span></div>
+<article id="testing" hidden></article><input id="search" type="search" placeholder="Buscar por comercio o comuna" aria-label="Buscar"><output role="status"></output><section id="list"></section></main>
 <dialog><form method="dialog"><h3></h3><p></p><textarea maxlength="300" minlength="3" aria-label="Cambio solicitado" placeholder="Explica qué debe corregir el negocio"></textarea><div class="actions"><button value="cancel" formnovalidate>Cancelar</button><button class="primary" value="yes">Confirmar</button></div></form></dialog>
 <script>(${dashboardUI.toString()})()</script></html>`,{headers:{'Content-Type':'text/html; charset=utf-8'}});
 }
@@ -72,14 +87,67 @@ function dashboardUI(){
  const tabs=['Promociones','Empresas','Suscripciones','Reportes'];
  const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const date=n=>new Date(n).toLocaleDateString('es-CL',{timeZone:'America/Santiago'});
- let data,tab=0,commands=[],busy=false;
+ let data,tab=location.search.includes("prueba=retorno")?2:0,commands=[],busy=false;
  function button(label,op,item,primary=false){
   const i=commands.push({label,op,item})-1;
   return '<button data-action="'+i+'" class="'+(primary?'primary':'')+'">'+label+'</button>';
  }
+ function charts(){
+  const {offers,metrics:m,companies,now,today,activity}=data;
+  const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago'});
+  const days=Array.from({length:7},(_,i)=>new Date(Date.parse(today)-(6-i)*86400000).toISOString().slice(0,10));
+  const buckets=activity.reduce((s,p)=>{const d=fmt.format(p.created);s[d]=(s[d]||0)+1;return s},{});
+  const counts=days.map(d=>buckets[d]||0),max=Math.max(1,...counts);
+  const bars=days.map((d,i)=>'<div class="bar"><b>'+counts[i]+'</b><i style="height:'+Math.max(2,70*counts[i]/max)+'px"></i><span>'+d.slice(8)+'/'+d.slice(5,7)+'</span></div>').join('');
+  const active=companies.filter(c=>c.until_ms>now&&c.access!=='suspend');
+  const plus=active.filter(c=>c.plan==='business').length;
+  const pct=active.length?100*plus/active.length:0;
+  $('#charts').innerHTML='<article><small>Últimos 7 días · Chile</small><h3>Promociones enviadas</h3><div class="bars">'+bars+'</div></article>'+
+   '<article><small>'+m.live+(m.live===1?' promoción vigente':' promociones vigentes')+'</small><h3>Planes de negocios activos</h3><div class="mix"><div class="ring" style="--pct:'+pct+'%;--rest:'+(active.length?'#af9aff':'#4c4439')+'"><b>'+active.length+'</b></div><div><p><b>●</b> Plus · '+plus+'</p><p><b style="color:#af9aff">●</b> Premium · '+(active.length-plus)+'</p><p>Incluye pruebas</p></div></div></article>';
+ }
+ const plans={personal:['Personas Plus',2990],business:['Negocios Plus',9990],premium:['Negocios Premium',19990]};
+ function paymentUI(){
+  const box=$('#testing');box.hidden=tab!==2;
+  if(box.hidden)return;
+  const labels={pending:'Pendiente',authorized:'Autorizada',cancelled:'Cancelada',creating:'En proceso',paused:'Pausada'};
+  box.innerHTML='<h3>Mercado Pago · Solo pruebas</h3><p>Usa únicamente el comprador y las tarjetas de prueba. Sin acceso pagado ni ingresos reales.</p>'+
+   (!data.configured?'<p>Faltan las credenciales de prueba. Puedes ensayar los estados con el simulador local.</p>':'')+
+   Object.entries(plans).map(([plan,[name,price]])=>{
+    const sub=data.tests.find(s=>s.plan===plan);
+    const blocked=data.tests.some(s=>(s.plan==='personal')===(plan==='personal')&&(s.state!=='cancelled'||s.until_ms>data.now));
+    const action=(op,title)=>'<button data-pay="'+op+'" data-tier="'+plan+'">'+title+'</button>';
+    let controls=blocked?'':action('start','Probar suscripción');
+    if(sub&&sub.state!=='creating'){
+     controls+=action('sync','Consultar pago');
+     if(sub.state==='pending')controls+=action('resume','Continuar');
+     if(sub.state!=='cancelled')controls+=action('cancel','Cancelar renovación');
+    }
+    return '<div class="pay"><b>'+name+' · $'+price.toLocaleString('es-CL')+'/mes</b><p>'+(sub?(labels[sub.state]||'Revisar')+(sub.until_ms>data.now?' · Pago de prueba hasta '+date(sub.until_ms):' · Sin pago vigente'):'Sin contrato')+'</p>'+(data.configured?'<div class="actions">'+controls+'</div>':'')+'</div>';
+   }).join('')+'<details><summary>Simulador local de renovación</summary><p>Los cambios de esta simulación desaparecen al actualizar. No se contacta a Mercado Pago.</p><select aria-label="Plan de simulación">'+Object.entries(plans).map(([key,[name]])=>'<option value="'+key+'">'+name+'</option>').join('')+'</select><div class="actions"><button data-demo="pay">Aprobar pago</button><button data-demo="renew" disabled>Renovar</button><button data-demo="stop" disabled>Cancelar renovación</button></div><p role="status">Pendiente de pago</p></details>';
+  const demo=box.querySelector('details'),select=demo.querySelector('select');
+  let months=0;
+  demo.onclick=e=>{
+   const action=e.target.dataset.demo;
+   if(!action)return;
+   if(action!=='stop')months++;
+   const [name,price]=plans[select.value];
+   select.disabled=true;
+   demo.querySelector('[data-demo=pay]').disabled=true;
+   for(const key of ['renew','stop'])demo.querySelector('[data-demo='+key+']').disabled=action==='stop';
+   demo.querySelector('[role=status]').textContent=name+' · '+months+' mes(es) · $'+(months*price).toLocaleString('es-CL')+' CLP simulados · '+(action==='stop'?'Renovación cancelada':'Renovación mensual activa');
+  };
+ }
+ $('#testing').onclick=e=>{
+  const {pay:op,tier:plan}=e.target.dataset;
+  if(!op||busy)return;
+  const [name,amount]=plans[plan];
+  if(op==='start'&&!confirm('¿Probar '+name+' por $'+amount.toLocaleString('es-CL')+' CLP con renovación mensual en Mercado Pago? Usa solo cuentas y tarjetas de prueba.'))return;
+  if(op==='cancel'&&!confirm('¿Cancelar la renovación de prueba?'))return;
+  load({action:'test-payment',op,plan,amount,accept:true});
+ };
  function draw(){
   if(!data)return;
-  commands=[];
+  commands=[];charts();paymentUI();
   const {metrics:m,offers,companies,reports,now,today}=data;
   const pending=offers.filter(p=>p.state==='pending'&&p.ends>=today).length;
   const open=reports.filter(r=>r.value==='open').length;
@@ -89,7 +157,7 @@ function dashboardUI(){
   const map=new Map(companies.map(c=>[c.id,c]));
   const promo=new Map(offers.map(o=>[o.id,o]));
   search.placeholder=tab===1||tab===2?'Buscar por comercio':'Buscar por comercio o comuna';
-  const rows=tab===0?[...offers].sort((a,b)=>Number(b.state==='pending')-Number(a.state==='pending')):tab===3?[...reports].sort((a,b)=>Number(b.value==='open')-Number(a.value==='open')):companies;
+  const rows=tab===0?[...offers].sort((a,b)=>Number(b.state==='pending')-Number(a.state==='pending')):tab===3?[...reports].sort((a,b)=>Number(b.value==='open')-Number(a.value==='open')):tab===2?companies.filter(c=>c.plan):companies;
   const cards=[];
   for(const r of rows){
    const p=tab===3?promo.get(r.id):tab===0?r:null;
@@ -118,6 +186,9 @@ function dashboardUI(){
    }else{
     tag=(paused?'Suspendida':verified?'Verificada':'Sin verificar')+' · '+esc(c.id.slice(0,6));
     info='<p>'+(c.plan==='premium'?'Premium':'Negocios Plus')+' · '+(c.state==='trial'?'Prueba':'Contrato')+' · '+(c.until_ms>now?'Hasta ':'Finalizó el ')+date(c.until_ms)+'</p>';
+    if(!c.plan)info='<p>Empresa registrada · Sin plan</p>';
+    if(tab===1&&c.logoId)info+='<img width="58" height="58" style="border-radius:12px" loading="lazy" alt="Logo" src="/members/logo?id='+encodeURIComponent(c.logoId)+'">';
+    if(tab===1&&c.rut)info+='<p>RUT '+esc(c.rut)+' · '+esc(c.address)+'</p><p>'+esc(c.contact)+' · '+esc(c.email)+' · '+esc(c.phone)+'</p>';
     if(!c.mine&&tab===1)actions=button(verified?'Quitar verificación':'Verificar',verified?'unverify':'verify',c)+button(paused?'Reactivar':'Suspender',paused?'restore':'suspend',c);
     if(!c.mine&&tab===2&&c.state==='trial'){
      actions=button('Extender 7 días','extend',c);
@@ -135,7 +206,9 @@ function dashboardUI(){
   try{
    if(body){
     const res=await fetch('/members/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if(!res.ok)throw Error((await res.json()).error);
+    const result=await res.json();
+    if(!res.ok)throw Error(result.error);
+    if(result.url){location.assign(result.url);return}
    }
    const res=await fetch('/members/admin',{cache:'no-store'});
    if(!res.ok)throw Error('No se pudo consultar el panel. Vuelve a iniciar sesión.');
@@ -152,7 +225,7 @@ function dashboardUI(){
   $('dialog p').textContent=item.merchant||'Confirma el cambio seleccionado.';
   note.hidden=note.disabled=op!=='correct';note.required=!note.hidden;note.value='';
   dialog.returnValue='';
-  dialog.onclose=()=>{if(dialog.returnValue==='yes')load({action:'manage',op,id:item.id,stamp:item.stamp,until_ms:item.until_ms,plan:item.plan,note:note.value})};
+  dialog.onclose=()=>{if(dialog.returnValue==='yes')load({action:'manage',op,id:item.id,stamp:item.stamp,updated:item.updated,until_ms:item.until_ms,plan:item.plan,note:note.value})};
   dialog.showModal();
  };
  search.oninput=draw;$('#reload').onclick=()=>load();load();

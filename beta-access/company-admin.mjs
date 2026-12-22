@@ -1,3 +1,4 @@
+export {registration,register} from './business.mjs';
 export {page,enhance} from './company-ui.mjs';
 const reply=data=>Response.json(data);
 const error=(msg='La información cambió o la operación no está permitida.',status=409)=>Response.json({error:msg},{status});
@@ -11,25 +12,30 @@ export async function feedback(db,owner){
  const notes=await list(db,`SELECT p.id,p.merchant,r.note FROM company_records r JOIN promotions p ON p.id=r.target
   WHERE p.owner=? AND p.state='rejected' AND r.kind='decision' AND r.value='correct' ORDER BY r.stamp DESC LIMIT 20`,owner);
  const suspended=!!await stmt(db,"SELECT 1 FROM company_records WHERE kind='access' AND target=? AND value='suspend'",owner).first();
- return {notes,suspended};
+ const profile=await stmt(db,'SELECT id,name FROM business_profiles WHERE owner=?',owner).first();
+ return {notes,suspended,profile};
 }
-export async function dashboard(db,owner,today){
+export async function dashboard(db,owner,today,configured=false){
  const now=Date.now();
  const metrics=await stmt(db,`SELECT
-  (SELECT count(*) FROM (SELECT owner FROM memberships UNION SELECT viewer FROM promo_activity UNION SELECT actor FROM company_records)) profiles,
-  (SELECT count(*) FROM memberships WHERE audience='business') companies,
+  (SELECT count(*) FROM (SELECT owner FROM memberships UNION SELECT viewer FROM promo_activity UNION SELECT actor FROM company_records UNION SELECT owner FROM business_profiles)) profiles,
+  (SELECT count(*) FROM (SELECT owner FROM memberships WHERE audience='business' UNION SELECT owner FROM business_profiles)) companies,
   (SELECT count(*) FROM memberships m WHERE audience='business' AND state='trial' AND until_ms>? ${active}) trials,
   (SELECT count(*) FROM memberships WHERE provider IS NOT NULL AND until_ms>?) paid,
   (SELECT count(*) ${live}) live`,now,now,today,today,now).first();
- const companies=await list(db,`SELECT m.ref id,m.plan,m.state,m.until_ms,m.owner=? mine,
-  (SELECT merchant FROM promotions WHERE owner=m.owner ORDER BY created DESC LIMIT 1) merchant,
-  (SELECT value FROM company_records WHERE kind='access' AND target=m.owner) access,
-  (SELECT value FROM company_records WHERE kind='identity' AND target=m.owner) verified
-  FROM memberships m WHERE audience='business' ORDER BY m.until_ms DESC`,owner);
+ const companies=await list(db,`SELECT coalesce(m.ref,b.id) id,m.plan,m.state,m.until_ms,x.owner=? mine,CASE WHEN length(b.logo)>0 THEN b.id END logoId,b.rut,b.address,b.contact,b.email,b.phone,b.updated,
+  coalesce(b.name,(SELECT merchant FROM promotions WHERE owner=x.owner ORDER BY created DESC LIMIT 1)) merchant,
+  (SELECT value FROM company_records WHERE kind='access' AND target=x.owner) access,
+  (SELECT value FROM company_records WHERE kind='identity' AND target=x.owner) verified
+  FROM (SELECT owner FROM memberships WHERE audience='business' UNION SELECT owner FROM business_profiles) x
+  LEFT JOIN memberships m ON m.owner=x.owner AND m.audience='business'
+  LEFT JOIN business_profiles b ON b.owner=x.owner ORDER BY m.until_ms DESC`,owner);
  const offers=await list(db,`SELECT p.id,p.merchant,p.place,p.terms,p.starts,p.ends,p.state,p.discount,m.ref company,
   p.owner=? mine,m.until_ms>? covered ${business} ORDER BY p.created DESC`,owner,now);
  const reports=await list(db,`SELECT target id,note,stamp,value FROM company_records WHERE kind='report' ORDER BY stamp DESC`);
- return reply({metrics,companies,offers,reports,today,now});
+ const tests=await list(db,'SELECT plan,state,until_ms,checked FROM test_subscriptions WHERE owner=?',owner);
+ const activity=await list(db,'SELECT created FROM promotions WHERE created>=?',now-31*86400000);
+ return reply({metrics,companies,offers,reports,today,now,tests,configured,activity});
 }
 const upsert=' ON CONFLICT(kind,target) DO UPDATE SET actor=excluded.actor,value=excluded.value,note=excluded.note,stamp=excluded.stamp';
 const result=r=>r.meta.changes?reply({ok:true}):error();
@@ -57,8 +63,9 @@ export async function manage(db,b,owner,today){
   "UPDATE company_records SET value='closed' WHERE kind='report' AND target=? AND stamp=? AND value='open'",id,b.stamp).run());
  if(['suspend','restore','verify','unverify'].includes(op)){
   const kind=['verify','unverify'].includes(op)?'identity':'access';
-  return result(await stmt(db,`INSERT INTO company_records SELECT ?,owner,?,?,?,? FROM memberships
-   WHERE audience='business' AND ref=? AND owner<>? ${upsert}`,kind,owner,op,'',now,id,owner).run());
+  return result(await stmt(db,`INSERT INTO company_records SELECT ?,x.owner,?,?,?,? FROM
+   (SELECT owner,ref FROM memberships WHERE audience='business' UNION SELECT owner,id FROM business_profiles) x
+   WHERE x.ref=? AND x.owner<>? AND (?<>'verify' OR coalesce((SELECT updated FROM business_profiles WHERE owner=x.owner),0)=?) ${upsert}`,kind,owner,op,'',now,id,owner,op,b.updated??0).run());
  }
  if(['extend','stop','business','premium'].includes(op)){
   const change=op==='extend'?'until_ms=max(until_ms,?)+604800000':op==='stop'?'until_ms=?':'plan=?';

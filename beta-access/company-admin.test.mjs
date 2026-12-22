@@ -11,7 +11,7 @@ import {configuration,updatePanel} from './launch-companies.mjs';
 function setup(t){
  const db=new DatabaseSync(':memory:');
  t.after(()=>db.close());
- for(const name of ['memberships','admin','admin'])db.exec(readFileSync(new URL('./'+name+'.sql',import.meta.url),'utf8'));
+ for(const name of ['memberships','admin','admin','business','business'])db.exec(readFileSync(new URL('./'+name+'.sql',import.meta.url),'utf8'));
  const key=randomBytes(32);
  const env={...configuration('test','fixtureClientId00001','456').vars,BETA_SESSION_KEY:key.toString('base64url'),
   GITHUB_CLIENT_SECRET:'fixture',BETA_ALLOWED_GITHUB_IDS:'367581084,456,789',
@@ -30,7 +30,7 @@ function setup(t){
  const dashboard=async()=> (await call(admin,'/members/admin')).json();
  const manage=(op,id,extra={})=>account(admin,{action:'manage',op,id,...extra});
  const submit=id=>account(id,{action:'submit',merchant:'Café Demo',discount:20,place:'Online',terms:'Sin tope',starts:'2025-01-01',ends:'2099-01-01'});
- return {db,call,account,admin,dashboard,manage,submit};
+ return {env,db,call,account,admin,dashboard,manage,submit};
 }
 test('Only the authenticated owner sees the admin page, data and actions, even with a separate reviewer',async t=>{
  const {admin,call,account,submit,manage,dashboard}=setup(t);
@@ -104,4 +104,89 @@ test('Updater refuses a missing deployment before migration and keeps vars witho
  assert.deepEqual(calls,[['deploy','--dry-run'],['deployments','status','--json']]);
  const config=JSON.parse(readFileSync(join(dir,'wrangler.jsonc')));
  assert.equal(config.name,'salego-empresas-beta');assert.equal(config.keep_vars,true);assert.equal(config.keep_names,false);assert.equal(config.vars,undefined);
+});
+test('Google accepts any verified address and isolates Google from admin and GitHub identities',async t=>{
+ const {env}=setup(t);
+ const get=(path,cookie='')=>companies.fetch(new Request(origin+path,{headers:{cookie}}),env);
+ assert.doesNotMatch(await (await get('/')).text(),/Continuar con Google/);
+ Object.assign(env,{GOOGLE_CLIENT_ID:'fixture.apps.googleusercontent.com',GOOGLE_CLIENT_SECRET:'test'});
+ assert.match(await (await get('/')).text(),/Continuar con Google/);
+ let verified=false,hits=0;
+ t.mock.method(globalThis,'fetch',async(url,options)=>{
+  hits++;
+  if(url==='https://oauth2.googleapis.com/token'){
+   assert.equal(options.body.get('code_verifier').length,43);
+   return Response.json({access_token:'mock',token_type:'Bearer'});
+  }
+  assert.equal(url,'https://openidconnect.googleapis.com/v1/userinfo');
+  return Response.json({sub:'367581084',email:'person@example.org',email_verified:verified});
+ });
+ const start=await get('/_beta/google'),url=new URL(start.headers.get('location'));
+ assert.equal(url.origin,'https://accounts.google.com');
+ assert.equal(url.searchParams.get('redirect_uri'),origin+'/_beta/google/callback');
+ const cookie=start.headers.get('set-cookie').split(';')[0],state=url.searchParams.get('state');
+ const finish=s=>get('/_beta/google/callback?code=demo&state='+s,cookie);
+ assert.equal((await finish('bad')).status,401);
+ assert.equal((await get('/_beta/callback?code=x&state='+state,cookie)).status,401);
+ assert.equal(hits,0);
+ assert.equal((await finish(state)).status,403);
+ verified=true;
+ const res=await finish(state);
+ assert.equal(res.headers.get('location'),'/?empresas');
+ const session=res.headers.getSetCookie().find(s=>s.startsWith('__Host-salego-beta-session=')).split(';')[0];
+ assert.equal((await get('/registro',session)).status,200);
+ assert.equal((await get('/members/admin',session)).status,403);
+ assert.equal((await get('/admin',session)).status,403);
+ delete env.GOOGLE_CLIENT_SECRET;
+ assert.equal((await get('/members/account',session)).status,401);
+});
+test('Business profile validates Chilean RUT, protects contact data and resets verification on edits',async t=>{
+ const {account,call,dashboard,manage}=setup(t);
+ const b={action:'register',name:'Café Demo',address:'Centro, Santiago',rut:'12.345.678-5',contact:'Contacto',phone:'+56 9 1234 5678',email:'test@example.org'};
+ for(const delta of [{rut:'12345678-4'},{phone:'12'},{logo:'data:image/svg+xml,abc'},{email:'no'}])assert.equal((await account('789',{...b,...delta})).status,400);
+ assert.equal((await account('789',b)).status,200);
+ assert.equal((await account('456',b)).status,409);
+ assert.deepEqual(await (await call('456','/members/profile')).json(),{});
+ assert.doesNotMatch(await (await call('456','/members/feed')).text(),/test@example.org/);
+ const profile=await (await call('789','/members/profile')).json();
+ assert.equal(profile.rut,'12345678-5');
+ assert.equal((await call('456','/members/logo?id=demo')).status,403);
+ const [c]=(await dashboard()).companies;
+ assert.equal(c.merchant,b.name);
+ assert.equal((await manage('verify',c.id,{updated:c.updated})).status,200);
+ assert.equal((await dashboard()).companies[0].verified,'verify');
+ assert.equal((await account('789',b)).status,409);
+ assert.equal((await account('789',{...b,name:'Café nuevo',updated:profile.updated})).status,200);
+ assert.equal((await dashboard()).companies[0].verified,null);
+});
+test('Test checkout only for admin and two test accounts, fixed amount, cancellation, no real entitlement',async t=>{
+ const {account,admin,env,dashboard,db}=setup(t);
+ let test=false,info,posts=0;
+ const start={action:'test-payment',op:'start',plan:'premium',amount:19990,accept:true};
+ assert.equal((await account(admin,start)).status,503);
+ env.MP_TEST_SELLER_TOKEN='fake';env.MP_TEST_BUYER_EMAIL='test_user_11@testuser.com';
+ t.mock.method(globalThis,'fetch',async(url,{method,body})=>{
+  if(url.endsWith('/users/me'))return Response.json({tags:test?['test_user']:[],email:'test_user_22@testuser.com',site_id:'MLC'});
+  if(method==='POST'){
+   posts++;const b=JSON.parse(body);
+   assert.equal(b.payer_email,env.MP_TEST_BUYER_EMAIL);
+   assert.deepEqual(b.auto_recurring,{frequency:1,frequency_type:'months',transaction_amount:19990,currency_id:'CLP'});
+   info={...b,id:'provider123',init_point:'https://www.mercadopago.cl/subscriptions/checkout?preapproval_id=provider123'};
+  }
+  if(method==='PUT')info.status=JSON.parse(body).status;
+  if(url.includes('authorized_payments'))return Response.json({results:[{payment:{id:123,status:'approved'},preapproval_id:info.id,transaction_amount:19990,currency_id:'CLP',status:'processed',debit_date:new Date(Date.now()-10000).toISOString()}]});
+  return Response.json(info);
+ });
+ assert.equal((await account('789',start)).status,403);
+ assert.equal((await account(admin,start)).status,403);
+ assert.equal(posts,0);test=true;
+ assert.equal((await account(admin,{...start,amount:1})).status,400);
+ assert.equal((await account(admin,start)).status,200);
+ assert.equal((await account(admin,start)).status,409);
+ assert.equal(posts,1);info.status='authorized';
+ assert.equal((await account(admin,{...start,op:'sync'})).status,200);
+ assert.ok((await dashboard()).tests[0].until_ms>Date.now());
+ assert.equal((await account(admin,{...start,op:'cancel'})).status,200);
+ assert.equal((await dashboard()).tests[0].state,'cancelled');
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM memberships').get().n,0);
 });

@@ -28,6 +28,7 @@ test('Private company beta requires approved GitHub identity, no billing even wi
  const db=new DatabaseSync(':memory:');
  db.exec(readFileSync(new URL('./memberships.sql',import.meta.url),'utf8'));
  db.exec(readFileSync(new URL('./admin.sql',import.meta.url),'utf8'));
+ db.exec(readFileSync(new URL('./business.sql',import.meta.url),'utf8'));
  t.after(()=>db.close());
  const key=randomBytes(32);
  const env={...configuration('test',client,'456').vars,BETA_SESSION_KEY:key.toString('base64url'),
