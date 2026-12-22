@@ -19,6 +19,9 @@ export async function feedback(db,owner){
  const fans=await stmt(db,"SELECT count(*) n FROM company_records WHERE kind='follow' AND value=?",profile?.id||'').first();
  return {notes,suspended,profile,verified,shop:shop?JSON.parse(shop.note):null,followers:fans.n};
 }
+// Read older closed tickets even when the original category was not retained.
+const ticketFields=`CASE WHEN value LIKE 'closed%' THEN 'closed' ELSE value END status,
+ CASE WHEN value='closed' THEN NULL WHEN value LIKE 'closed:%' THEN substr(value,8) ELSE value END category`;
 export async function dashboard(db,owner,today,configured=false){
  const now=Date.now();
  const metrics=await stmt(db,`SELECT
@@ -50,7 +53,7 @@ export async function dashboard(db,owner,today,configured=false){
   count(CASE WHEN p.stamp>=? AND p.stamp<? THEN 1 END) previous
   FROM company_records p LEFT JOIN company_records v ON v.kind='visit' AND v.target=p.target WHERE p.kind='profile'`,
   now-7*86400000,now-7*86400000,now-14*86400000,now-7*86400000).first();
- const tickets=await list(db,"SELECT target id,value status,note,stamp FROM company_records WHERE kind='help' ORDER BY value='closed',stamp DESC LIMIT 100");
+ const tickets=await list(db,`SELECT target id,${ticketFields},note,stamp FROM company_records WHERE kind='help' ORDER BY status='closed',stamp DESC LIMIT 100`);
  const insights=await stmt(db,`SELECT
   count(CASE WHEN v.stamp>=?1 THEN 1 END) daily,
   count(CASE WHEN v.stamp>=?2 THEN 1 END) monthly,
@@ -98,7 +101,7 @@ export async function manage(db,b,owner,today){
   return recorded(update,[log]);
  }
  if(op==='close-help'&&Number.isSafeInteger(b.stamp))return recorded(stmt(db,
-  "UPDATE company_records SET value='closed' WHERE kind='help' AND target=? AND stamp=? AND value!='closed'",id,b.stamp));
+  "UPDATE company_records SET value='closed:'||value WHERE kind='help' AND target=? AND stamp=? AND value IN ('error','idea','critique')",id,b.stamp));
  if(op==='resolve'&&Number.isSafeInteger(b.stamp))return recorded(stmt(db,
   "UPDATE company_records SET value='closed' WHERE kind='report' AND target=? AND stamp=? AND value='open'",id,b.stamp));
  if(['suspend','restore','verify','unverify'].includes(op)){
@@ -120,7 +123,7 @@ export async function manage(db,b,owner,today){
 // The audience only changes navigation. Identity and privileges come from the session.
 export async function community(db,owner){
  const profile=await stmt(db,"SELECT value audience,note name,stamp joined FROM company_records WHERE kind='profile' AND target=?",owner).first();
- const support=await list(db,"SELECT value status,stamp created FROM company_records WHERE kind='help' AND actor=? ORDER BY stamp DESC LIMIT 5",owner);
+ const support=await list(db,`SELECT ${ticketFields},note message,stamp created FROM company_records WHERE kind='help' AND actor=? ORDER BY stamp DESC LIMIT 5`,owner);
  const joined=!!await stmt(db,"SELECT 1 FROM company_records WHERE kind='pilot' AND target=?",owner).first();
  return reply({profile:profile||null,support,joined});
 }
@@ -162,7 +165,7 @@ export async function participate(db,owner,b){
  }
  if(b.action==='support'){
   const note=typeof b.message==='string'?b.message.trim():'';
-  if(!['error','idea'].includes(b.category)||note.length<8||note.length>800)return error('Escribe entre 8 y 800 caracteres.',400);
+  if(!['error','idea','critique'].includes(b.category)||note.length<8||note.length>800)return error('Escribe entre 8 y 800 caracteres.',400);
   const saved=await stmt(db,`INSERT INTO company_records SELECT 'help',?,?,?,?,?
     WHERE (SELECT count(*) FROM company_records WHERE actor=? AND kind='help' AND stamp>?)<5
     AND NOT EXISTS(SELECT 1 FROM company_records WHERE actor=? AND kind='help' AND note=? AND stamp>?)`,

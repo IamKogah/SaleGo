@@ -78,7 +78,38 @@ const SalegoPlans=(()=>{
  .sgCommunity .sgFlag{font-size:12px;font-weight:700;color:var(--green)}
  #sgFeed .sgSeal{display:block;font-weight:700;color:var(--green)}
  `;
- const categories={error:'Error',idea:'Sugerencia',closed:'Resuelto'};
+ const categories={critique:'Crítica',idea:'Propuesta de mejora',error:'Error'};
+ const prompts={
+  critique:'¿Qué te resultó incómodo o confuso? Cuéntanos en qué pantalla ocurrió.',
+  idea:'¿Qué cambiarías o agregarías? ¿En qué te ayudaría?',
+  error:'¿Qué hiciste, qué esperabas y qué ocurrió?'
+ };
+ function feedback(){
+  hub(`<h2>Críticas y mejoras</h2><p>Tu opinión nos ayuda a decidir qué cambiar en SaleGo.</p>
+   <form data-community="help">
+    <label>Quiero compartir<select name="category">${Object.entries(categories).map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}</select></label>
+    <label>Tu mensaje<textarea required name="message" rows="5" minlength="8" maxlength="800" placeholder="${prompts.critique}"></textarea></label>
+    <small data-length>0 / 800 · Mínimo 8 caracteres</small>
+    <small>Privado entre tú y Administración. Evita compartir claves, datos de pago o información personal. Hasta 5 mensajes en 24 horas.</small>
+    <button class="sgPrimary">Enviar opinión</button><output role="status"></output>
+   </form>
+   <details><summary>Mis últimos 5 mensajes</summary><div data-history></div></details>`);
+  const f=document.querySelector('#sgHub form'),field=f.elements.message;
+  f.elements.category.onchange=()=>field.placeholder=prompts[f.elements.category.value];
+  field.oninput=()=>f.querySelector('[data-length]').textContent=field.value.length+' / 800 · Mínimo 8 caracteres';
+  const history=f.nextElementSibling;
+  history.ontoggle=async()=>{
+   if(!history.open)return;
+   const box=history.querySelector('[data-history]');
+   box.textContent='Buscando mensajes…';
+   try{
+    const {support}=await api(null,'community');
+    box.innerHTML=support.map(t=>`<article class="sgNews"><b>${categories[t.category]||'Mensaje'} · ${t.status==='closed'?'Revisado':'Recibido'}</b>
+     <small>${localDate(t.created)}</small><p style="white-space:pre-wrap">${E(t.message)}</p></article>`).join('')||'<p>Todavía no has enviado opiniones.</p>';
+   }catch(err){box.textContent=err.message}
+  };
+ }
+
  // Version 1-L, byte mode, fixed mask 0. Keep single-use codes entirely on device.
  function qr(code){
   if(!/^[A-F0-9]{10}$/.test(code))throw Error('Código inválido');
@@ -152,13 +183,13 @@ const SalegoPlans=(()=>{
  }
  function pilot(){
   hub(`<div class="sgHero"><small>PRIMEROS 100 · CHILE</small><h2>Encuentra dónde ahorrar hoy</h2><p>Explora descuentos, sigue negocios de tu barrio y guarda los beneficios que te sirven.</p></div>
-   ${hubButton('tour','Conocer SaleGo','0')} ${hubButton('shops','Ver negocios')}
+   ${hubButton('tour','Conocer SaleGo','0')} ${hubButton('shops','Ver negocios')} ${hubButton('feedback','Críticas y mejoras')}
    <h3>Participa en la prueba</h3>
    ${!community?.profile?hubButton('go','Completar mi perfil','account'):community.joined?'<p>Ya estás inscrito.</p>'+hubButton('leave','Retirar inscripción'):
    '<form id="sgPilot"><label class="sgLine"><input type="checkbox" required> Quiero participar. SaleGo guardará mi inscripción asociada a mi perfil hasta que la retire.</label><button class="sgPrimary">Inscribirme gratis</button></form>'}
-   <details><summary>Preguntas frecuentes</summary><b>¿Tiene costo?</b><p>La beta no cobra ni activa renovaciones reales.</p><b>¿Cómo canjeo?</b><p>Abre el descuento directo y muestra en caja el QR o el código antes de que venza.</p><b>¿Cómo aviso de un error?</b><p>En Mi cuenta, abre Ayuda y sugerencias.</p></details>
+   <details><summary>Preguntas frecuentes</summary><b>¿Tiene costo?</b><p>La beta no cobra ni activa renovaciones reales.</p><b>¿Cómo canjeo?</b><p>Abre el descuento directo y muestra en caja el QR o el código antes de que venza.</p><b>¿Cómo aviso de un error?</b><p>En Mi cuenta, abre Críticas y mejoras.</p></details>
    <details><summary>Términos · Borrador</summary><p>Uso personal en fase de prueba. Revisa topes, fechas y tarjetas con el comercio antes de comprar. Publica solo promociones e imágenes que tengas autorización para usar. SaleGo puede retirar ofertas incorrectas y suspender usos abusivos.</p></details>
-   <details><summary>Privacidad · Borrador</summary><p>El servidor registra alias, tipo de perfil, participación, actividad, seguimiento de negocios, canjes y consultas de soporte. Usamos estos datos para operar la beta y medir su uso. Administración revisa las fichas y solicitudes. Foto personal y preferencias quedan en este navegador. La ubicación es opcional. Solicita correcciones o eliminación desde Ayuda y sugerencias.</p></details>`);
+   <details><summary>Privacidad · Borrador</summary><p>El servidor registra alias, tipo de perfil, participación, actividad, seguimiento de negocios, canjes y consultas de soporte. Usamos estos datos para operar la beta y medir su uso. Administración revisa las fichas y solicitudes. Foto personal y preferencias quedan en este navegador. La ubicación es opcional. Solicita correcciones o eliminación desde Críticas y mejoras.</p></details>`);
  }
  function shopForm(data){
   if(!data.profile)return '<a class="btn" href="/registro">Registrar empresa</a>';
@@ -183,10 +214,10 @@ const SalegoPlans=(()=>{
  }
  function initHub(){
   const params=new URLSearchParams(location.search);
-  if(params.has('beta'))pilot();
+  if(params.has('opinion'))feedback();else if(params.has('beta'))pilot();
   function shortcuts(){
    const nav=document.querySelector('#view .pure-shortcuts');
-   if(nav&&!nav.querySelector('[data-hub]'))nav.insertAdjacentHTML('afterbegin',hubButton('discover','Para ti')+hubButton('shops','Negocios')+hubButton('pilot','Beta'));
+   if(nav&&!nav.querySelector('[data-hub]'))nav.insertAdjacentHTML('afterbegin',hubButton('discover','Para ti')+hubButton('shops','Negocios')+hubButton('pilot','Beta')+hubButton('feedback','Críticas y mejoras'));
   }
   shortcuts();new MutationObserver(shortcuts).observe(document.getElementById('view'),{childList:true});
   document.addEventListener('click',async e=>{
@@ -197,6 +228,7 @@ const SalegoPlans=(()=>{
     if(op==='close')d.close();
     if(op==='go'){d?.close();go(ref)}
     if(op==='pilot')pilot();
+    if(op==='feedback')feedback();
     if(op==='tour'){
      const steps=[['Elige tus intereses','Busca por categoría y comuna desde Para ti.','discover','Probar filtros'],['Sigue a tus favoritos','En Negocios, los que sigues aparecen primero.','shops','Ver negocios'],['Aprovecha tus cupones','En Comercios, abre los descuentos directos y pide tu QR en caja.','go','Ir a Comercios']];
      const i=Number(ref),[title,text,action,label]=steps[i];
@@ -283,12 +315,7 @@ const SalegoPlans=(()=>{
    ${checkPref('newOffers','Nuevos descuentos',alertPrefs.newOffers)}${checkPref('expiry','Próximos vencimientos',alertPrefs.expiry)}
    ${checkPref('promos','Promociones de empresas',load('promo-notices7',true))}
    ${privacy}<button class="sgPrimary">Guardar cambios</button><output role="status"></output></form></details>
-   <details><summary>Ayuda y sugerencias</summary><form data-community="help">
-   <label>Tipo de mensaje<select name="category"><option value="idea">Sugerencia</option><option value="error">Reportar un error</option></select></label>
-   <label>Mensaje<textarea name="message" minlength="8" maxlength="800" rows="4" required></textarea></label>
-   <small>Lo recibe Administración. Evita incluir datos personales, claves o información de pago.</small>
-   <button class="sgPrimary">Enviar a soporte</button><output role="status"></output></form>
-   ${community.support.map(t=>`<p>${localDate(t.created)} · ${categories[t.status]||'Mensaje'}${t.status==='closed'?'':' · Recibido'}</p>`).join('')}</details>
+   <div class="sgNews">${hubButton('feedback','Críticas y mejoras')}<p>Comparte una idea, reporta un error o consulta tus mensajes.</p></div>
    <details><summary>Privacidad y sesión</summary>${privacy}<form method="post" action="/_beta/logout"><button>Cerrar sesión</button></form></details>
    <output role="status" data-profile-status></output>`;
  }
@@ -348,7 +375,7 @@ const SalegoPlans=(()=>{
     history.replaceState(null,'','/');
     if(community.profile?.audience==='business'){location.replace('/?empresas');return}
    }
-   if(!community.profile&&!params.has('beta')&&!params.has('empresas')&&!params.has('cuenta')&&!params.has('membership'))welcome();
+   if(!community.profile&&!params.has('opinion')&&!params.has('beta')&&!params.has('empresas')&&!params.has('cuenta')&&!params.has('membership'))welcome();
    [accountInfo,promotions]=await Promise.all([api().catch(()=>null),api(null,'feed').catch(()=>{feedError=true;return []})]);
   }catch(e){fetchError=e.message}
   const block=document.getElementById('sgProfile');
@@ -384,9 +411,11 @@ const SalegoPlans=(()=>{
    form.inert=true;out.textContent='Guardando…';
    try{
     if(mode==='help'){
+     out.textContent='Enviando…';
      await api({action:'support',category:f.get('category'),message:f.get('message')});
-     form.reset();out.textContent='Mensaje recibido. Gracias por ayudarnos a mejorar.';
-     community.support.unshift({status:f.get('category'),created:Date.now()});community.support.length=Math.min(5,community.support.length);return;
+     form.reset();form.elements.category.onchange();form.elements.message.oninput();
+     form.nextElementSibling.open=false;
+     out.textContent='Gracias, recibimos tu opinión. Puedes consultar su estado abajo.';return;
     }
     const photo=f.has('remove')?'':await photoData(f.get('photo'));
     const name=f.get('alias').trim(),audience=f.get('audience');
@@ -527,7 +556,7 @@ const SalegoPlans=(()=>{
   const collect=`<details class="sgCollect"><summary>Validar canje</summary>
    <form data-redeem><label>Código del cliente<input required name="code" autocomplete="off" maxlength="10" pattern="[a-fA-F0-9]{10}" placeholder="10 caracteres"></label>
    <button class="btn sgGold">Confirmar canje</button></form></details>`;
-  root.querySelector('div').innerHTML=`<div class="sgCompanyHead"><div><b>SaleGo <em>Empresas</em></b><small>${sub?plans[sub.plan][0]+(sub.active?(sub.state==='trial'?' · Gratis hasta ':' · Hasta ')+localDate(sub.until_ms):sub.state==='trial'?' · Finalizado':' · Pendiente'):'Sin plan activo'}</small></div><a href="/">Volver a SaleGo</a></div>
+  root.querySelector('div').innerHTML=`<div class="sgCompanyHead"><div><b>SaleGo <em>Empresas</em></b><small>${sub?plans[sub.plan][0]+(sub.active?(sub.state==='trial'?' · Gratis hasta ':' · Hasta ')+localDate(sub.until_ms):sub.state==='trial'?' · Finalizado':' · Pendiente'):'Sin plan activo'}</small></div>${communityEnabled?hubButton('feedback','Críticas y mejoras'):''}<a href="/">Volver a SaleGo</a></div>
    ${data.trial&&tab==='plan'&&!sub?'<p>La prueba gratuita dura 30 días y termina sin renovación.</p>'+trial:''}
    <div class="sgMenu">${Object.entries(tabs).map(([k,v])=>btn('section',v,k,k===tab)).join('')}</div>
    <section class="panel"><h2>${tabs[tab]}</h2>

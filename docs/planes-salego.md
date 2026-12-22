@@ -157,3 +157,10 @@ El comando valida el cliente, ejecuta las pruebas del panel y llama al actualiza
 3. Incorporar 60 participantes adicionales si se resolvieron los fallos de acceso y canje. Comparar semanalmente retención, aperturas, canjes y consultas de planes. Detener la ampliación ante filtración de datos, canjes repetidos o indicios de cobros reales.
 
 La meta de 100 es orientativa. No se abre acceso anónimo, no se activa facturación y no se modifica Mi billetera.
+
+### Críticas y mejoras
+
+- Dentro de la sesión de beta, abrir `/?opinion` o entrar desde Inicio, Mi cuenta, la presentación de la beta o Empresas.
+- Seleccionar Crítica, Propuesta de mejora o Error. El mensaje privado admite de 8 a 800 caracteres, hasta cinco envíos en 24 horas y un minuto entre textos idénticos.
+- Mis últimos 5 mensajes muestra el texto y estado de la cuenta actual. Administración → Soporte permite filtrar los últimos 100 mensajes priorizando pendientes y marcar cada uno como revisado. La revisión indica que el equipo vio la opinión y no implica que ya implementó una propuesta.
+- Comprobar con dos perfiles que solo el remitente vea su historial. Las consultas cerradas antes de esta versión pueden figurar como Mensaje al carecer de categoría histórica.

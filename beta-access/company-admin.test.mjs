@@ -480,3 +480,22 @@ test('A linked coupon can only be redeemed once by its own store and metrics exc
  assert.equal(d.stores[0].views,1);
  assert.equal(d.ranking[0].uses,1);
 });
+test('Private critiques preserve their text and category after review, without leaking across profiles',async t=>{
+ const {account,call,manage,dashboard,db}=setup(t);
+ const read=async id=>(await (await call(id,'/members/community')).json()).support;
+ const body={action:'support',category:'critique',message:'  Más contraste en <Inicio>  '};
+ assert.equal((await account('789',{...body,category:'closed'})).status,400);
+ assert.equal((await call('789','/members/account',body,origin,'456')).status,403);
+ assert.equal((await account('789',body)).status,200);
+ const [ticket]=(await dashboard()).tickets;
+ assert.equal(ticket.category,'critique');
+ assert.equal((await read('789'))[0].message,body.message.trim());
+ assert.deepEqual(await read('456'),[]);
+ assert.equal((await manage('close-help',ticket.id,{stamp:ticket.stamp})).status,200);
+ assert.equal((await manage('close-help',ticket.id,{stamp:ticket.stamp})).status,409);
+ assert.deepEqual(await read('789'),[{status:'closed',category:'critique',message:body.message.trim(),created:ticket.stamp}]);
+ assert.equal((await dashboard()).tickets[0].category,'critique');
+ db.exec("UPDATE company_records SET value='closed' WHERE kind='help'");
+ assert.equal((await read('789'))[0].category,null);
+ assert.equal((await read('789'))[0].status,'closed');
+});

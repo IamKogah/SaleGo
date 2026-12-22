@@ -99,7 +99,7 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 <p>Abre Mercado Pago en otro navegador con el comprador ficticio. Copia el enlace y pégalo allí. Si aparecen tus tarjetas personales, detente.</p>
 <button type="button" id="copy">Copiar enlace de prueba</button><input id="url" aria-label="Enlace de prueba" hidden readonly>
 <p role="status"></p><p>Vuelve a esta ventana para consultar el pago. No compartas el enlace.</p></article>
-<article id="testing" hidden></article><input id="search" type="search" placeholder="Buscar por comercio o comuna" aria-label="Buscar"><output role="status"></output><section id="list"></section></main>
+<article id="testing" hidden></article><select id="feedbackFilter" hidden aria-label="Filtrar opiniones" style="max-width:100%;font:inherit;padding:12px;border-radius:12px;background:#25221e;color:white"><option value="">Todos los mensajes</option><option value="critique">Críticas</option><option value="idea">Propuestas de mejora</option><option value="error">Errores</option></select><input id="search" type="search" placeholder="Buscar por comercio o comuna" aria-label="Buscar"><output role="status"></output><section id="list"></section></main>
 <dialog><form method="dialog"><h3></h3><p></p><textarea maxlength="300" minlength="3" aria-label="Cambio solicitado" placeholder="Explica qué debe corregir el negocio"></textarea><div class="actions"><button value="cancel" formnovalidate>Cancelar</button><button class="primary" value="yes">Confirmar</button></div></form></dialog>
 <script>(${dashboardUI.toString()})()</script></html>`,{headers:{'Content-Type':'text/html; charset=utf-8'}});
 }
@@ -207,12 +207,16 @@ function dashboardUI(){
   $('#metrics').innerHTML=[['Pendientes',pending],['Con actividad',m.profiles],['Empresas',m.companies],['Vigentes',m.live]].map(([k,v])=>'<div class="tile"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
   $('nav').innerHTML=tabs.map((t,i)=>'<button aria-current="'+(i===tab)+'" data-tab="'+i+'">'+t+(i===3&&open?' · '+open:i===4&&waiting?' · '+waiting:'')+'</button>').join('');
   $('h2').textContent=tabs[tab];
+  const filter=$('#feedbackFilter');
+  filter.hidden=tab!==4;
   if(tab===4){
+   $('h2').textContent='Soporte · Críticas y mejoras';
+   const types={idea:'Propuesta de mejora',critique:'Crítica',error:'Error'};
    search.placeholder='Buscar en soporte';
-   const results=tickets.filter(t=>t.note.toLowerCase().includes(search.value.trim().toLowerCase()));
-   $('#count').textContent=waiting+' pendientes';
-   $('#list').innerHTML=results.map(t=>'<article><small>'+date(t.stamp)+' · '+(t.status==='closed'?'Resuelto':t.status==='idea'?'Sugerencia':'Error')+
-    '</small><p style="white-space:pre-wrap">'+esc(t.note)+'</p>'+(t.status==='closed'?'':button('Marcar resuelto','close-help',t))+'</article>').join('')||'<article>Sin mensajes para mostrar.</article>';
+   const results=tickets.filter(t=>(!filter.value||t.category===filter.value)&&t.note.toLowerCase().includes(search.value.trim().toLowerCase()));
+   $('#count').textContent=results.length+' resultados · '+waiting+' pendientes en total';
+   $('#list').innerHTML=results.map(t=>'<article><small>'+date(t.stamp)+' · '+(types[t.category]||'Mensaje')+' · '+(t.status==='closed'?'Revisado':'Recibido')+
+    '</small><p style="white-space:pre-wrap">'+esc(t.note)+'</p>'+(t.status==='closed'?'':button('Marcar revisado','close-help',t))+'</article>').join('')||'<article>Sin mensajes para mostrar.</article>';
    return;
   }
   const map=new Map(companies.map(c=>[c.id,c]));
@@ -345,5 +349,5 @@ function dashboardUI(){
   dialog.onclose=()=>{if(dialog.returnValue==='yes')load({action:'manage',op,id:item.id,stamp:item.stamp,updated:item.updated,until_ms:item.until_ms,plan:item.plan,note:note.value})};
   dialog.showModal();
  };
- search.oninput=draw;$('#reload').onclick=()=>load();load();
+ $('#feedbackFilter').onchange=draw;search.oninput=draw;$('#reload').onclick=()=>load();load();
 }
