@@ -8,6 +8,7 @@ if /i "%~1"=="verificar" (
   exit /b
 )
 set "mode=local"
+if /i "%~1"=="consola" set "mode=consola"
 if /i "%~1"=="publicar" set "mode=publicar"
 node --test beta-access/companies.test.mjs beta-access/memberships.test.mjs beta-access/prepare-d1.test.mjs
 if errorlevel 1 exit /b 1

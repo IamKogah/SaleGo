@@ -23,29 +23,31 @@ export function configuration(database_id,client,reviewer=''){
    BETA_ALLOWED_GITHUB_IDS:reviewer?owner+','+reviewer:owner,SALEGO_REVIEWER_ID:reviewer||owner}
  };
 }
-async function ask(label){
+async function ask(label,hidden){
  if(!process.stdin.isTTY)throw Error('Ejecuta la publicación en una terminal interactiva.');
  console.log(label);
- process.stdout.write('> ');
- const output=new Writable({write(chunk,encoding,done){done()}});
+ const output=hidden?new Writable({write(chunk,encoding,done){done()}}):process.stdout;
  const rl=createInterface({input:process.stdin,output,terminal:true,historySize:0});
- try{return (await rl.question('')).trim()}finally{rl.close();console.log()}
+ const redraw=()=>process.stdout.write('\r> '+'*'.repeat(Math.min(rl.line.length,64))+'\x1b[K');
+ if(hidden){process.stdout.write('> ');process.stdin.on('keypress',redraw)}
+ try{return (await rl.question('> ')).trim()}
+ finally{if(hidden){process.stdin.off('keypress',redraw);console.log()}rl.close()}
 }
 export async function readRegistration(input=ask,notice=console.log){
- async function field(prompt,validate){
+ async function field(prompt,validate,hidden=false){
   for(let i=0;i<3;i++){
-   const value=(await input(prompt,true)).trim();
+   const value=(await input(prompt,hidden)).trim();
    try{validate(value);return value}
    catch(error){notice(error.message)}
   }
   throw Error('Tres intentos incorrectos. Publicación cancelada sin enviar credenciales.');
  }
- notice('Las entradas no se muestran. Pega un solo dato por paso y pulsa Enter.');
+ notice('El Client ID y el revisor son visibles. Pega el secreto solo en el paso 3.');
  const id=await field('[1/3] Client ID de SaleGo Empresas Beta (obligatorio)',value=>configuration('test',value));
  const reviewer=await field('[2/3] ID numérico del revisor (solo pulsa Enter para omitirlo)',value=>configuration('test',id,value));
  const secret=await field('[3/3] Client secret de SaleGo Empresas Beta (oculto)',value=>{
   if(!/^[a-f0-9]{40}$/i.test(value))throw Error('Formato de Client secret incorrecto. Copia el secreto completo de la aplicación OAuth.');
- });
+ },true);
  return {id,reviewer,secret};
 }
 export async function verifyPrivate(request){
@@ -88,8 +90,10 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
    await verifyPrivate(fetch);
    console.log('Acceso anónimo bloqueado. Abre '+companyOrigin+'/?empresas');
   }else{
-   if(!['local','publicar'].includes(mode))throw Error('Modo incorrecto.');
-   await prepare(mode==='publicar'?'conectar':'local',params=>launch(params,mode==='publicar'));
+   if(!['local','publicar','consola'].includes(mode))throw Error('Modo incorrecto.');
+   const publish=mode!=='local';
+   const input=mode==='consola'?((label,hidden)=>ask(label,hidden)):ask;
+   await prepare(publish?'conectar':'local',params=>launch(params,publish,input));
   }
  }catch(err){console.error(err.message);process.exitCode=1}
 }

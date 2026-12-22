@@ -64,7 +64,7 @@ $ok.Add_Click({
  }
  $form.DialogResult = 'OK'
 })
-$form.Add_Shown({ $form.Activate(); $null = $idBox.Focus() })
+$form.Add_Shown({ $form.TopMost = $true; $form.BringToFront(); $form.Activate(); $form.TopMost = $false; $null = $idBox.Focus() })
 try {
  if ($form.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { exit 2 }
  $values = @($idBox.Text.Trim(), $reviewBox.Text.Trim(), $keyBox.Text.Trim())
@@ -77,7 +77,7 @@ try {
 export function windowsInput(run=spawnSync){
  const executable=join(process.env.SystemRoot||'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe');
  const result=run(executable,['-NoLogo','-NoProfile','-STA','-Command',program],
-  {encoding:'utf8',windowsHide:true,stdio:['ignore','pipe','pipe']});
+  {encoding:'utf8',windowsHide:false,stdio:['ignore','pipe','pipe']});
  if(result.status===2)throw Error('Publicación cancelada.');
  if(result.status!==0)throw Error('No se pudo abrir la ventana de Windows. Comprueba que Windows PowerShell esté disponible.');
  let values;

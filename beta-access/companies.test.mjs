@@ -65,7 +65,7 @@ test('Validate each OAuth field before proceeding and never echo inputs',async()
  const answers=['',secret,' '+client+' ','invalid','','short',secret];
  const messages=[],steps=[];
  const result=await readRegistration(async(label,hidden)=>{
-  assert.ok(hidden);
+  assert.equal(hidden,label.startsWith('[3/3]'));
   steps.push(label[1]);
   return answers.shift();
  },message=>messages.push(message));
@@ -77,6 +77,7 @@ test('Validate each OAuth field before proceeding and never echo inputs',async()
 test('Windows GUI hands off three fields privately and cancellation stops publication',async()=>{
  const secret='b'.repeat(40);
  const input=windowsInput((file,args,options)=>{
+  assert.equal(options.windowsHide,false);
   assert.match(file,/powershell\.exe$/);
   assert.ok(!args.join(' ').includes(secret));
   assert.deepEqual(options.stdio,['ignore','pipe','pipe']);
