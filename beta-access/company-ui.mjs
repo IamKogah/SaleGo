@@ -116,6 +116,7 @@ function dashboardUI(){
   if(box.hidden)return;
   const labels={pending:'Pendiente',authorized:'Autorizada',cancelled:'Cancelada',creating:'En proceso',paused:'Pausada'};
   box.innerHTML='<h3>Mercado Pago · Solo pruebas</h3><p>Usa únicamente el comprador y las tarjetas de prueba. Sin acceso pagado ni ingresos reales.</p>'+
+   '<p id="autoCheck" aria-live="polite"></p>'+
    (!data.configured?'<p>Faltan las credenciales de prueba. Puedes ensayar los estados con el simulador local.</p>':'')+
    Object.entries(plans).map(([plan,[name,price]])=>{
     const sub=data.tests.find(s=>s.plan===plan);
@@ -127,7 +128,8 @@ function dashboardUI(){
      if(sub.state==='pending')controls+=action('resume','Continuar');
      if(sub.state!=='cancelled')controls+=action('cancel','Cancelar renovación');
     }
-    return '<div class="pay"><b>'+name+' · $'+price.toLocaleString('es-CL')+'/mes</b><p>'+(sub?(labels[sub.state]||'Revisar')+(sub.until_ms>data.now?' · Pago de prueba hasta '+date(sub.until_ms):' · Sin pago vigente'):'Sin contrato')+'</p>'+(data.configured?'<div class="actions">'+controls+'</div>':'')+'</div>';
+    const checked=sub?.checked?'<small>Última consulta · '+new Date(sub.checked).toLocaleString('es-CL',{timeZone:'America/Santiago'})+' (Chile)</small>':'';
+    return '<div class="pay"><b>'+name+' · $'+price.toLocaleString('es-CL')+'/mes</b><p>'+(sub?(labels[sub.state]||'Revisar')+(sub.until_ms>data.now?' · Pago de prueba hasta '+date(sub.until_ms):' · Sin pago vigente'):'Sin contrato')+'</p>'+checked+(data.configured?'<div class="actions">'+controls+'</div>':'')+'</div>';
    }).join('')+'<details><summary>Simulador local de renovación</summary><p>Los cambios de esta simulación desaparecen al actualizar. No se contacta a Mercado Pago.</p><select aria-label="Plan de simulación">'+Object.entries(plans).map(([key,[name]])=>'<option value="'+key+'">'+name+'</option>').join('')+'</select><div class="actions"><button data-demo="pay">Aprobar pago</button><button data-demo="renew" disabled>Renovar</button><button data-demo="stop" disabled>Cancelar renovación</button></div><p role="status">Pendiente de pago</p></details>';
   const demo=box.querySelector('details'),select=demo.querySelector('select');
   let months=0;
@@ -220,6 +222,39 @@ function dashboardUI(){
    location.replace('/admin');throw Error('Revisa tu sesión.');
   }
  }
+ let checking=false,lastCheck=-Infinity;
+ async function syncMissing(){
+  if(tab!==2||busy||checking||!data?.configured||document.hidden||performance.now()-lastCheck<15000)return;
+  const snapshot=data;
+  const due=data.tests.filter(s=>Object.hasOwn(plans,s.plan)&&
+    (s.state==='pending'||(['authorized','paused'].includes(s.state)&&s.until_ms<=Math.max(data.now,Date.now()))));
+  if(!due.length)return;
+  checking=true;lastCheck=performance.now();
+  const report=text=>{const node=$('#autoCheck');if(node&&tab===2)node.textContent=text};
+  report('Consultando contratos de prueba en Mercado Pago…');
+  const errors=[];
+  try{
+   for(const {plan} of due){
+    if(snapshot!==data||busy||tab!==2)return;
+    try{
+     const res=await fetch('/members/account',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'test-payment',op:'sync',plan}),signal:AbortSignal.timeout(32000)});
+     checkSession(res);
+     if(!res.ok)errors.push((await res.json()).error||'Consulta pendiente.');
+    }catch{errors.push('No pudimos verificar '+plans[plan][0]+'.')}
+   }
+   if(snapshot!==data||busy||tab!==2)return;
+   const res=await fetch('/members/admin',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+   checkSession(res);
+   if(!res.ok)throw Error();
+   const latest=await res.json();
+   if(snapshot!==data||busy||tab!==2)return;
+   data=latest;paymentUI();
+   report(errors.length?errors.join(' '):'Consulta automática finalizada. Si sigue pendiente, evita repetir el pago.');
+  }catch{if(snapshot===data)report('No se pudo actualizar. Usa Consultar pago.')}
+  finally{checking=false}
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncMissing()});
  async function load(body){
   if(busy)return;
   let message='';clearLink();busy=true;$('main').inert=true;status.textContent='Actualizando…';
@@ -241,9 +276,9 @@ function dashboardUI(){
     $('#handover').hidden=false;$('#handover').scrollIntoView({block:'center'});status.textContent='';
    }
   }catch(e){status.textContent=e.message;status.scrollIntoView({block:'center'})}
-  finally{busy=false;$('main').inert=false}
+  finally{busy=false;$('main').inert=false;if(!body)syncMissing()}
  }
- $('nav').onclick=e=>{if(e.target.dataset.tab){clearLink();tab=Number(e.target.dataset.tab);search.value='';status.textContent='';draw()}};
+ $('nav').onclick=e=>{if(e.target.dataset.tab){clearLink();tab=Number(e.target.dataset.tab);search.value='';status.textContent='';draw();syncMissing()}};
  $('#list').onclick=e=>{
   const cmd=commands[e.target.dataset.action];
   if(!cmd||busy)return;
