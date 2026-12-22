@@ -20,10 +20,10 @@ function setup(t){
    const s=db.prepare(q);
    return {first:()=>s.get(...args),all:()=>({results:s.all(...args)}),run:()=>({meta:s.run(...args)})};
   }}}}};
- const call=(id,path,body,site=origin)=>{
+ const call=(id,path,body,site=origin,profile=id)=>{
   const data=id+'.'+(Math.floor(Date.now()/1000)+60);
   const cookie='__Host-salego-beta-session='+data+'.'+createHmac('sha256',key).update(origin+'/'+data).digest('base64url');
-  return companies.fetch(new Request(origin+path,{method:body?'POST':'GET',headers:{cookie,origin:site,'content-type':'application/json'},body:JSON.stringify(body)}),env);
+  return companies.fetch(new Request(origin+path,{method:body?'POST':'GET',headers:{cookie,origin:site,'x-salego-profile':createHmac('sha256',key).update('local-profile:'+origin+'/'+profile).digest('base64url'),'content-type':'application/json'},body:JSON.stringify(body)}),env);
  };
  const account=(id,b)=>call(id,'/members/account',b);
  const admin='367581084';
@@ -69,7 +69,8 @@ test('Corrections reach the merchant only, suspension hides offers and blocks is
  const issue=()=>account('456',{action:'issue',id});
  const {code}=await (await issue()).json();
  assert.ok(code);
- for(const op of ['verify','suspend'])assert.equal((await manage(op,c.id)).status,200);
+ assert.equal((await manage('verify',c.id)).status,409);
+ assert.equal((await manage('suspend',c.id)).status,200);
  assert.equal((await dashboard()).metrics.live,0);
  assert.deepEqual(await (await call('456','/members/feed')).json(),[]);
  assert.equal((await issue()).status,409);
@@ -133,7 +134,7 @@ test('Google accepts any verified address and isolates Google from admin and Git
  assert.equal((await finish(state)).status,403);
  verified=true;
  const res=await finish(state);
- assert.equal(res.headers.get('location'),'/?empresas');
+ assert.equal(res.headers.get('location'),'/?bienvenida');
  const session=res.headers.getSetCookie().find(s=>s.startsWith('__Host-salego-beta-session=')).split(';')[0];
  assert.equal((await get('/registro',session)).status,200);
  assert.equal((await get('/members/admin',session)).status,403);
@@ -368,4 +369,59 @@ test('Monthly test value stays separate from trials, live subscriptions and expi
  assert.equal((await dashboard()).metrics.testValue,0);
  db.exec("UPDATE test_subscriptions SET state='authorized',plan='premium',until_ms=9999999999999 WHERE ref='two'");
  assert.equal((await dashboard()).metrics.testValue,19990);
+});
+
+test('Profile is private, audience never grants permissions, visits count once and edits preserve registration',async t=>{
+ const {db,call,account,dashboard}=setup(t);
+ const profile={action:'profile',name:'Mati',audience:'business'};
+ assert.equal((await call('789','/members/account',profile,origin,'456')).status,403);
+ assert.equal((await account('789',{...profile,audience:'admin'})).status,400);
+ assert.equal((await account('789',{...profile,name:'<iframe>'})).status,400);
+ assert.equal((await account('789',profile)).status,200);
+ assert.equal((await call('789','/admin')).status,403);
+ assert.equal((await call('456','/members/community',undefined,origin,'789')).status,403);
+ const read=async id=>(await call(id,'/members/community')).json();
+ assert.equal((await read('456')).profile,null);
+ const original=(await read('789')).profile;
+ assert.equal(original.name,'Mati');
+ assert.equal((await dashboard()).users.businesses,1);
+ await account('789',{...profile,audience:'person'});
+ await account('789',{action:'visit'});
+ assert.equal((await read('789')).profile.joined,original.joined);
+ assert.deepEqual((await dashboard()).users,{total:1,businesses:0,active:1,recent:1,previous:0});
+ assert.equal(db.prepare('SELECT count(*) n FROM memberships').get().n,0);
+ db.exec("UPDATE company_records SET stamp=stamp-691200000 WHERE kind IN ('profile','visit')");
+ assert.deepEqual((await dashboard()).users,{total:1,businesses:0,active:0,recent:0,previous:1});
+});
+test('Support is isolated and rate limited, only the administrator resolves cases',async t=>{
+ const {account,call,dashboard,manage}=setup(t);
+ const issue={action:'support',category:'error',message:'No aparece mi cupón de farmacia'};
+ assert.equal((await call('789','/members/account',issue,'https://example.org')).status,405);
+ assert.equal((await account('789',{...issue,message:'x'})).status,400);
+ assert.equal((await account('789',issue)).status,200);
+ assert.equal((await account('789',issue)).status,429);
+ const [ticket]=(await dashboard()).tickets;
+ assert.equal(ticket.note,issue.message);
+ assert.deepEqual((await (await call('456','/members/community')).json()).support,[]);
+ assert.equal((await account('456',{action:'manage',op:'close-help',...ticket})).status,403);
+ assert.equal((await manage('close-help',ticket.id,{stamp:ticket.stamp})).status,200);
+ assert.equal((await (await call('789','/members/community')).json()).support[0].status,'closed');
+ for(let i=1;i<=5;i++)assert.equal((await account('789',{...issue,message:issue.message+i})).status,i===5?429:200);
+});
+test('Verification requires the current profile, matches merchant and disappears on edit',async t=>{
+ const {account,call,dashboard,manage,submit}=setup(t);
+ const b={action:'register',name:'Café Demo',address:'Centro, Santiago',rut:'12.345.678-5',contact:'Contacto',phone:'+56 9 1234 5678',email:'test@example.org'};
+ await account('789',b);await account('789',{action:'trial'});await submit('789');
+ const {companies:[c],offers:[p]}=await dashboard();
+ const feed=async()=> (await (await call('456','/members/feed')).json())[0];
+ assert.equal((await manage('approve',p.id)).status,200);
+ assert.equal((await feed()).verified,0);
+ assert.equal((await manage('verify',c.id,{updated:c.updated})).status,200);
+ assert.equal((await feed()).verified,1);
+ assert.equal((await account('789',{...b,updated:c.updated,name:'Otra marca'})).status,200);
+ assert.equal((await feed()).verified,0);
+ const fresh=(await dashboard()).companies[0];
+ await manage('verify',fresh.id,{updated:fresh.updated});
+ assert.equal((await feed()).verified,0);
+ assert.doesNotMatch(JSON.stringify(await feed()),/test@example|Contacto|12345678/);
 });

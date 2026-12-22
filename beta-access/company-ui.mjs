@@ -1,6 +1,6 @@
 // The browser functions are self-contained. No user inputs are interpolated in executable code.
 export function enhance(admin){
- return '<script>('+attach.toString()+')('+Boolean(admin)+')</script>';
+ return '<meta name="sg-community" content="1"><script>('+attach.toString()+')('+Boolean(admin)+')</script>';
 }
 function attach(admin){
  function refresh(){
@@ -14,6 +14,14 @@ function attach(admin){
    link.href='/registro';link.className='btn';link.textContent=root.info?.profile?'Editar empresa':'Registrar empresa';
    box.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block:12px';
    box.append(link);
+   const account=document.createElement('a');
+   account.className='btn';account.href='/?cuenta';account.textContent='Mi cuenta';
+   box.append(account);
+   if(root.info?.profile){
+    const badge=document.createElement('small');
+    badge.textContent=root.info.verified?'✓ Empresa verificada':'Ficha sin verificar';
+    box.append(badge);
+   }
    if(root.info?.profile){
     const merchant=root.querySelector('[name=merchant]');
     if(merchant&&!merchant.value)merchant.value=root.info.profile.name;
@@ -73,6 +81,8 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 #finance small{color:#e0d7c9}#finance strong{font-variant-numeric:tabular-nums}
 #testing .pay{display:grid;gap:5px}#testing small{color:#c7bca9}
 @media(max-width:620px){#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#growth article{margin:0 0 14px}#growth .audience{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+#growth strong{display:block;font-size:24px}#growth span{display:block}#growth small{font-weight:500}
 #charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
 #charts article{margin:0;min-width:0}.bars,.mix,.bar{display:flex;align-items:center;gap:10px}.mix{justify-content:space-evenly}.bars{height:120px;align-items:end;justify-content:space-between;gap:2px}
 .bar{flex:1;flex-direction:column;gap:4px}.bar span{font-size:12px}.bar i{width:65%;border-radius:6px 6px 2px 2px;background:linear-gradient(#ffda7b,#b58238)}
@@ -84,7 +94,7 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 <main><header><b>Sale<em>Go</em> <span> / Administración</span></b><a href="/?empresas">Volver a Empresas</a></header>
 <div class="row"><div><small>BETA PRIVADA</small><h1>Resumen general</h1></div><button id="reload">Actualizar</button></div>
 <section id="metrics"></section><section id="finance" aria-label="Suscripciones y simulaciones"></section>
-<section id="charts"></section><nav aria-label="Administración"></nav><div class="row"><h2></h2><span id="count"></span></div>
+<section id="growth" aria-label="Usuarios registrados"></section><section id="charts"></section><nav aria-label="Administración"></nav><div class="row"><h2></h2><span id="count"></span></div>
 <article id="handover" hidden style="margin-bottom:16px"><h3>Pago de prueba pendiente</h3>
 <p>Abre Mercado Pago en otro navegador con el comprador ficticio. Copia el enlace y pégalo allí. Si aparecen tus tarjetas personales, detente.</p>
 <button type="button" id="copy">Copiar enlace de prueba</button><input id="url" aria-label="Enlace de prueba" hidden readonly>
@@ -95,7 +105,7 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 }
 function dashboardUI(){
  const $=s=>document.querySelector(s),status=$('output'),search=$('#search'),dialog=$('dialog'),note=$('textarea');
- const tabs=['Promociones','Empresas','Suscripciones','Reportes'];
+ const tabs=['Promociones','Empresas','Suscripciones','Reportes','Soporte'];
  const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const date=n=>new Date(n).toLocaleDateString('es-CL',{timeZone:'America/Santiago'});
  let data,tab=location.search.includes("prueba=retorno")?2:0,commands=[],busy=false;
@@ -169,11 +179,28 @@ function dashboardUI(){
   if(!data)return;
   commands=[];charts();finance();paymentUI();
   const {metrics:m,offers,companies,reports,now,today}=data;
+  const {users:u,tickets=[]}=data;
+  if(u){
+   const delta=u.recent-u.previous;
+   $('#growth').innerHTML='<article><h3>Usuarios de la beta</h3><div class="audience">'+
+    [['Registrados',u.total],['Personas',u.total-u.businesses],['Negocios',u.businesses],['Activos en 7 días',u.active],['Nuevos en 7 días',u.recent]]
+     .map(([label,value])=>'<div><span>'+label+'</span><strong>'+value+'</strong></div>').join('')+
+    '</div><small>'+(delta>0?'+':'')+delta+' registros frente a los 7 días anteriores · Se cuentan perfiles que completaron la bienvenida.</small></article>';
+  }
+  const waiting=tickets.filter(t=>t.status!=='closed').length;
   const pending=offers.filter(p=>p.state==='pending'&&p.ends>=today).length;
   const open=reports.filter(r=>r.value==='open').length;
-  $('#metrics').innerHTML=[['Pendientes',pending],['Perfiles',m.profiles],['Empresas',m.companies],['Vigentes',m.live]].map(([k,v])=>'<div class="tile"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
-  $('nav').innerHTML=tabs.map((t,i)=>'<button aria-current="'+(i===tab)+'" data-tab="'+i+'">'+t+(i===3&&open?' · '+open:'')+'</button>').join('');
+  $('#metrics').innerHTML=[['Pendientes',pending],['Con actividad',m.profiles],['Empresas',m.companies],['Vigentes',m.live]].map(([k,v])=>'<div class="tile"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
+  $('nav').innerHTML=tabs.map((t,i)=>'<button aria-current="'+(i===tab)+'" data-tab="'+i+'">'+t+(i===3&&open?' · '+open:i===4&&waiting?' · '+waiting:'')+'</button>').join('');
   $('h2').textContent=tabs[tab];
+  if(tab===4){
+   search.placeholder='Buscar en soporte';
+   const results=tickets.filter(t=>t.note.toLowerCase().includes(search.value.trim().toLowerCase()));
+   $('#count').textContent=waiting+' pendientes';
+   $('#list').innerHTML=results.map(t=>'<article><small>'+date(t.stamp)+' · '+(t.status==='closed'?'Resuelto':t.status==='idea'?'Sugerencia':'Error')+
+    '</small><p style="white-space:pre-wrap">'+esc(t.note)+'</p>'+(t.status==='closed'?'':button('Marcar resuelto','close-help',t))+'</article>').join('')||'<article>Sin mensajes para mostrar.</article>';
+   return;
+  }
   const map=new Map(companies.map(c=>[c.id,c]));
   const promo=new Map(offers.map(o=>[o.id,o]));
   search.placeholder=tab===1||tab===2?'Buscar por comercio':'Buscar por comercio o comuna';
@@ -209,7 +236,7 @@ function dashboardUI(){
     if(!c.plan)info='<p>Empresa registrada · Sin plan</p>';
     if(tab===1&&c.logoId)info+='<img width="58" height="58" style="border-radius:12px" loading="lazy" alt="Logo" src="/members/logo?id='+encodeURIComponent(c.logoId)+'">';
     if(tab===1&&c.rut)info+='<p>RUT '+esc(c.rut)+' · '+esc(c.address)+'</p><p>'+esc(c.contact)+' · '+esc(c.email)+' · '+esc(c.phone)+'</p>';
-    if(!c.mine&&tab===1)actions=button(verified?'Quitar verificación':'Verificar',verified?'unverify':'verify',c)+button(paused?'Reactivar':'Suspender',paused?'restore':'suspend',c);
+    if(!c.mine&&tab===1)actions=(c.updated?button(verified?'Quitar verificación':'Verificar',verified?'unverify':'verify',c):'')+button(paused?'Reactivar':'Suspender',paused?'restore':'suspend',c);
     if(!c.mine&&tab===2&&c.state==='trial'){
      actions=button('Extender 7 días','extend',c);
      if(c.until_ms>now)actions+=button(c.plan==='premium'?'Pasar a Plus':'Pasar a Premium',c.plan==='premium'?'business':'premium',c)+button('Finalizar prueba','stop',c);
@@ -298,6 +325,7 @@ function dashboardUI(){
   const {label,op,item}=cmd;
   $('dialog h3').textContent=label;
   $('dialog p').textContent=item.merchant||'Confirma el cambio seleccionado.';
+  if(op==='verify')$('dialog p').textContent='Confirma que revisaste la identidad y la representación de '+item.merchant+'. Se mostrará el sello en sus promociones coincidentes.';
   note.hidden=note.disabled=op!=='correct';note.required=!note.hidden;note.value='';
   dialog.returnValue='';
   dialog.onclose=()=>{if(dialog.returnValue==='yes')load({action:'manage',op,id:item.id,stamp:item.stamp,updated:item.updated,until_ms:item.until_ms,plan:item.plan,note:note.value})};

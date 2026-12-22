@@ -132,6 +132,10 @@ export async function members(req,env,owner,moderator,admin=false){
  const join=baseJoin+(panel?panel.active:'');
  const path=new URL(req.url).pathname;
  try{
+  if(panel&&req.method==='GET'&&path==='/members/community'){
+   if(req.headers.get('x-salego-profile')!==owner)return fail('La sesión cambió. Recarga la página.',403);
+   return await panel.community(db,owner);
+  }
   if(panel&&req.method==='GET'&&path==='/members/logo'){
    if(!admin)return fail('Sin acceso.',403);
    const item=await sql(db,'SELECT logo FROM business_profiles WHERE id=?',new URL(req.url).searchParams.get('id')||'').first();
@@ -145,7 +149,9 @@ export async function members(req,env,owner,moderator,admin=false){
   }
   if(req.method==='GET'&&path==='/members/feed'){
    if(!db)return reply([]);
-   return reply(await rows(sql(db,`SELECT ${fields},a.saved,a.redeemed ${join}
+   return reply(await rows(sql(db,`SELECT ${fields},a.saved,a.redeemed
+    ${panel?`,EXISTS(SELECT 1 FROM business_profiles bp JOIN company_records i ON i.kind='identity' AND i.target=bp.owner
+     WHERE bp.owner=p.owner AND bp.name=p.merchant AND i.value='verify') verified`:''} ${join}
     LEFT JOIN promo_activity a ON a.promo=p.id AND a.viewer=? WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? ORDER BY p.created DESC`,owner,day(),day(),Date.now())));
   }
   if(path!=='/members/account')return fail('Ruta no disponible.',404);
@@ -180,6 +186,10 @@ export async function members(req,env,owner,moderator,admin=false){
   const raw=await req.text();
   if(raw.length>(panel?80000:4000))return fail('Formulario demasiado extenso.');
   const b=JSON.parse(raw);
+  if(panel&&['profile','support','visit'].includes(b.action)){
+   if(req.headers.get('x-salego-profile')!==owner)return fail('La sesión cambió. Recarga la página.',403);
+   return await panel.participate(db,owner,b);
+  }
   if(panel&&admin&&b.action==='test-draft'){
    if(b.remove){
     const r=await sql(db,"DELETE FROM promotions WHERE owner=? AND state='sandbox' AND id=?",owner,b.remove).run();

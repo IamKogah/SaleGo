@@ -14,7 +14,8 @@ export async function feedback(db,owner){
   WHERE p.owner=? AND p.state='rejected' AND r.kind='decision' AND r.value='correct' ORDER BY r.stamp DESC LIMIT 20`,owner);
  const suspended=!!await stmt(db,"SELECT 1 FROM company_records WHERE kind='access' AND target=? AND value='suspend'",owner).first();
  const profile=await stmt(db,'SELECT id,name FROM business_profiles WHERE owner=?',owner).first();
- return {notes,suspended,profile};
+ const verified=!!profile&&!suspended&&!!await stmt(db,"SELECT 1 FROM company_records WHERE kind='identity' AND value='verify' AND target=?",owner).first();
+ return {notes,suspended,profile,verified};
 }
 export async function dashboard(db,owner,today,configured=false){
  const now=Date.now();
@@ -40,7 +41,15 @@ export async function dashboard(db,owner,today,configured=false){
  metrics.testCount=covered.length;
  metrics.testValue=covered.reduce((sum,t)=>sum+tiers[t.plan].amount,0);
  const activity=await list(db,"SELECT created FROM promotions WHERE state!='sandbox' AND created>=?",now-31*86400000);
- return reply({metrics,companies,offers,reports,today,now,tests,configured,activity});
+ const users=await stmt(db,`SELECT count(*) total,
+  count(CASE WHEN p.value='business' THEN 1 END) businesses,
+  count(CASE WHEN v.stamp>=? THEN 1 END) active,
+  count(CASE WHEN p.stamp>=? THEN 1 END) recent,
+  count(CASE WHEN p.stamp>=? AND p.stamp<? THEN 1 END) previous
+  FROM company_records p LEFT JOIN company_records v ON v.kind='visit' AND v.target=p.target WHERE p.kind='profile'`,
+  now-7*86400000,now-7*86400000,now-14*86400000,now-7*86400000).first();
+ const tickets=await list(db,"SELECT target id,value status,note,stamp FROM company_records WHERE kind='help' ORDER BY value='closed',stamp DESC LIMIT 100");
+ return reply({metrics,companies,offers,reports,today,now,tests,configured,activity,users,tickets});
 }
 const upsert=' ON CONFLICT(kind,target) DO UPDATE SET actor=excluded.actor,value=excluded.value,note=excluded.note,stamp=excluded.stamp';
 const result=r=>r.meta.changes?reply({ok:true}):error();
@@ -64,13 +73,15 @@ export async function manage(db,b,owner,today){
   const log=stmt(db,`INSERT INTO company_records SELECT 'decision',id,?,'correct',?,? FROM promotions WHERE ${guard} ${upsert}`,owner,note,now,...args);
   return result((await db.batch([log,update]))[1]);
  }
+ if(op==='close-help'&&Number.isSafeInteger(b.stamp))return result(await stmt(db,
+  "UPDATE company_records SET value='closed' WHERE kind='help' AND target=? AND stamp=? AND value!='closed'",id,b.stamp).run());
  if(op==='resolve'&&Number.isSafeInteger(b.stamp))return result(await stmt(db,
   "UPDATE company_records SET value='closed' WHERE kind='report' AND target=? AND stamp=? AND value='open'",id,b.stamp).run());
  if(['suspend','restore','verify','unverify'].includes(op)){
   const kind=['verify','unverify'].includes(op)?'identity':'access';
   return result(await stmt(db,`INSERT INTO company_records SELECT ?,x.owner,?,?,?,? FROM
    (SELECT owner,ref FROM memberships WHERE audience='business' UNION SELECT owner,id FROM business_profiles) x
-   WHERE x.ref=? AND x.owner<>? AND (?<>'verify' OR coalesce((SELECT updated FROM business_profiles WHERE owner=x.owner),0)=?) ${upsert}`,kind,owner,op,'',now,id,owner,op,b.updated??0).run());
+   WHERE x.ref=? AND x.owner<>? AND (?<>'verify' OR (SELECT updated FROM business_profiles WHERE owner=x.owner)=?) ${upsert}`,kind,owner,op,'',now,id,owner,op,b.updated??0).run());
  }
  if(['extend','stop','business','premium'].includes(op)){
   const change=op==='extend'?'until_ms=max(until_ms,?)+604800000':op==='stop'?'until_ms=?':'plan=?';
@@ -80,4 +91,35 @@ export async function manage(db,b,owner,today){
    ['extend','stop'].includes(op)?now:op,id,owner,b.until_ms,b.plan,...(restriction?[today]:[])).run());
  }
  return error();
+}
+
+// The audience only changes navigation. Identity and privileges come from the session.
+export async function community(db,owner){
+ const profile=await stmt(db,"SELECT value audience,note name,stamp joined FROM company_records WHERE kind='profile' AND target=?",owner).first();
+ const support=await list(db,"SELECT value status,stamp created FROM company_records WHERE kind='help' AND actor=? ORDER BY stamp DESC LIMIT 5",owner);
+ return reply({profile:profile||null,support});
+}
+export async function participate(db,owner,b){
+ const now=Date.now();
+ if(b.action==='profile'){
+  const name=typeof b.name==='string'?b.name.trim():'';
+  if(!['person','business'].includes(b.audience)||name.length<2||name.length>40||/[<>\u0000-\u001f]/.test(name))
+   return error('Usa un nombre o alias de 2 a 40 caracteres.',400);
+  await stmt(db,`INSERT INTO company_records VALUES('profile',?,?,?,?,?)
+   ON CONFLICT(kind,target) DO UPDATE SET note=excluded.note,value=excluded.value`,owner,owner,b.audience,name,now).run();
+ }
+ if(b.action==='support'){
+  const note=typeof b.message==='string'?b.message.trim():'';
+  if(!['error','idea'].includes(b.category)||note.length<8||note.length>800)return error('Escribe entre 8 y 800 caracteres.',400);
+  const saved=await stmt(db,`INSERT INTO company_records SELECT 'help',?,?,?,?,?
+    WHERE (SELECT count(*) FROM company_records WHERE actor=? AND kind='help' AND stamp>?)<5
+    AND NOT EXISTS(SELECT 1 FROM company_records WHERE actor=? AND kind='help' AND note=? AND stamp>?)`,
+    crypto.randomUUID(),owner,b.category,note,now,owner,now-86400000,owner,note,now-60000).run();
+  return saved.meta.changes?reply({ok:true}):error('Ya recibimos este mensaje o alcanzaste el límite de 5 envíos en 24 horas.',429);
+ }
+ await stmt(db,`INSERT INTO company_records SELECT 'visit',?,?,'','',?
+   WHERE EXISTS(SELECT 1 FROM company_records WHERE kind='profile' AND target=?)
+   ON CONFLICT(kind,target) DO UPDATE SET stamp=excluded.stamp WHERE company_records.stamp<=?`,
+   owner,owner,now,owner,now-900000).run();
+ return reply({ok:true});
 }

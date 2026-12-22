@@ -20,7 +20,7 @@ export default {
    SALEGO_REVIEWER_ID:env.SALEGO_REVIEWER_ID,MP_SUBSCRIPTIONS:'disabled',PRIVATE_COMPANIES:true,companyPanel,companyAdminId:'367581084'
   });
   if(['/_beta/callback','/_beta/google/callback'].includes(url.pathname)&&response.headers.get('location')==='/')
-   response.headers.set('location','/?empresas');
+   response.headers.set('location','/?bienvenida');
   const denied=[401,403].includes(response.status);
   if(denied&&request.method==='GET'&&['/admin','/_beta/callback','/_beta/google/callback','/registro'].includes(url.pathname)){
    const callback=url.pathname.startsWith('/_beta/');

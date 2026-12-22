@@ -124,3 +124,12 @@ Solo el administrador prueba la agenda semanal de Personas Plus y los borradores
 - Empresas → Promociones permite guardar un borrador local, previsualizar el cupón mientras se escribe y reutilizar una promoción con nueva vigencia. Enviar a revisión requiere confirmación. Los borradores privados de Mercado Pago son independientes de los cupos de publicación de la prueba gratuita.
 - Estadísticas ordena las promociones por canjes y después por aperturas. Las barras comparten escala. El resumen cubre hasta 50 promociones y cada perfil cuenta una vez por cupón.
 - Administración separa pruebas gratuitas, ingresos reales deshabilitados y valor mensual simulado de los contratos del administrador. Este valor suma los precios de los períodos de prueba con cobertura vigente, incluso después de detener una renovación. Excluye pendientes y vencidos. El simulador local tampoco se agrega al total.
+
+### Bienvenida y soporte en la beta de Empresas
+
+- Al entrar por primera vez se puede elegir Persona o Negocio, o continuar sin completar el perfil. La elección orienta la navegación y no concede permisos. Mi cuenta permite editar el alias y las preferencias. La foto y las preferencias de avisos quedan en el navegador.
+- Alertas → Empresas y planes muestra descuentos vigentes, cambios de estado de las promociones propias y próximos vencimientos. Los avisos se leen dentro de SaleGo.
+- Solo Administración puede verificar una ficha registrada de otra cuenta. Al editarla se retira el sello. Para mostrarlo en el catálogo debe coincidir el nombre del comercio.
+- Administración compara perfiles creados en los últimos siete días con los siete anteriores y cuenta perfiles activos. Cambiar el alias conserva la fecha de alta.
+- Mi cuenta → Ayuda y sugerencias admite errores e ideas. El equipo puede revisar y cerrar solicitudes. Cada cuenta ve el estado de sus últimos cinco envíos. Se permiten cinco en 24 horas y se bloquean duplicados durante un minuto. Evita incluir datos sensibles.
+- Para comprobar el flujo usa dos cuentas distintas. Registra un negocio, verifícalo desde Administración y revisa el sello en una promoción aprobada y vigente. Envía una sugerencia, ciérrala desde Administración y comprueba su estado al recargar la cuenta de origen. Los cobros reales siguen deshabilitados.

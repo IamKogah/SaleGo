@@ -47,10 +47,198 @@ const SalegoPlans=(()=>{
  @media(max-width:420px){#sgCompany .sgMenu button{font-size:12px;flex-basis:70px}#sgPlans .sgTabs button{font-size:13px}#sgCompany .sgCompanyHead b{font-size:21px}}
  `;
  document.head.append(styles);
+ const communityEnabled=!!document.querySelector('meta[name="sg-community"]');
+ let community=null,accountInfo=null,promotions=[],fetchError='',feedError=false;
+ const communityStyles=`
+ .sgCommunity{margin:0 auto 16px;max-width:850px;overflow-wrap:anywhere;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:21px;padding:clamp(14px,4vw,23px);scroll-margin-block:84px 120px}
+ dialog.sgCommunity{width:min(440px,94vw);margin:auto;max-height:88dvh;overflow:auto;position:fixed;inset:0}
+ dialog.sgCommunity::backdrop{background:#090804ad;backdrop-filter:blur(5px)}
+ .sgCommunity .sgLine{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ .sgCommunity h2,.sgCommunity p{margin:6px 0}.sgCommunity h2{font-size:22px;letter-spacing:-.5px}
+ .sgCommunity small,.sgCommunity p{font-size:14px;color:var(--muted);line-height:1.5}
+ .sgCommunity button,.sgCommunity a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:13px;text-decoration:none;padding:9px 13px;color:var(--ink);border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:650;scroll-margin-bottom:115px}
+ .sgCommunity .sgPrimary{background:#ffda77;color:#281b04;border-color:transparent}
+ .sgCommunity form,.sgCommunity label{display:grid;gap:8px;min-width:0;font-weight:600;font-size:14px}
+ .sgCommunity form{gap:14px;margin-top:12px}
+ .sgCommunity input:not([type=checkbox]),.sgCommunity textarea,.sgCommunity select{box-sizing:border-box;min-width:0;width:100%;padding:11px;background:var(--bg);border-radius:12px;border:1px solid var(--line);color:inherit;font:inherit;font-size:16px;scroll-margin-bottom:130px}
+ .sgCommunity input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:#d7a83e}
+ .sgCommunity summary{font-weight:650;cursor:pointer;padding:12px 0}
+ .sgCommunity details,.sgCommunity .sgNews{margin-top:12px;border-top:1px solid var(--line)}
+ .sgCommunity .sgNews{padding-top:10px}
+ .sgCommunity .sgFace{width:58px;height:58px;border-radius:50%;background:#ffda77;color:#332305;font-size:24px;font-weight:800;display:grid;place-items:center;object-fit:cover}
+ .sgCommunity .sgMeta{flex:1;min-width:125px}
+ .sgCommunity output{font-size:14px;font-weight:600}
+ .sgCommunity .sgWelcome{font-weight:800;color:var(--green);letter-spacing:1px}
+ .sgCommunity .sgFlag{font-size:12px;font-weight:700;color:var(--green)}
+ #sgFeed .sgSeal{display:block;font-weight:700;color:var(--green)}
+ `;
+ const categories={error:'Error',idea:'Sugerencia',closed:'Resuelto'};
+ function face(name){
+  const url=load('profile-photo7','');
+  return typeof url==='string'&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(url)
+   ?`<img class="sgFace" src="${url}" alt="Foto de perfil">`
+   :`<span class="sgFace" aria-hidden="true">${E(Array.from(name)[0]?.toUpperCase()||'S')}</span>`;
+ }
+ const roleSelect=(role='person')=>`<label>¿Cómo usarás SaleGo?<select name="audience"><option value="person">Persona · Buscar descuentos</option><option value="business" ${role==='business'?'selected':''}>Pyme o empresa · Publicar descuentos</option></select></label>`;
+ const aliasField=name=>`<label>Nombre o alias<input name="alias" minlength="2" maxlength="40" autocomplete="nickname" placeholder="Cómo te llamamos" value="${E(name)}" required></label>`;
+ const privacy='<p>Guardamos tu alias, tipo de perfil, fecha de registro y última visita para administrar la beta y medir su uso. La foto y las preferencias de avisos quedan en este navegador.</p>';
+ function welcome(){
+  if(document.getElementById('sgWelcome'))return;
+  const dialog=document.createElement('dialog');
+  dialog.className='sgCommunity';dialog.id='sgWelcome';dialog.setAttribute('aria-labelledby','sgWelcomeTitle');
+  dialog.innerHTML=`<span class="sgWelcome">SALEGO · BETA</span><h2 id="sgWelcomeTitle">Te damos la bienvenida</h2>
+   <p>Descubre beneficios para tus compras o crea descuentos para tu negocio. Puedes cambiar tu elección en Mi cuenta.</p>
+   <form data-community="join">${aliasField('')}${roleSelect()}${privacy}
+   <button class="sgPrimary">Crear mi perfil</button><button type="button" data-later>Ahora no</button><output role="status"></output></form>`;
+  dialog.onclose=()=>dialog.remove();
+  dialog.querySelector('[data-later]').onclick=()=>dialog.close();
+  document.body.append(dialog);dialog.showModal();
+ }
+ const checkPref=(key,label,enabled)=>`<label class="sgLine"><input name="${key}" type="checkbox" ${enabled?'checked':''}>${label}</label>`;
+ function profileHTML(){
+  if(!community)return `<p>${E(fetchError||'Cargando perfil…')}</p>${fetchError?'<button data-reload-profile>Reintentar</button>':''}`;
+  const user=community.profile,role=user?.audience,name=user?.name||'Tu perfil';
+  const current=accountInfo?.subs?.find(t=>t.active&&(t.plan!=='personal')===(role==='business'));
+  const plan=current?plans[current.plan][0]+(current.state==='trial'?' · Prueba gratuita':''):role==='business'?'Sin plan activo':'Personas Free';
+  return `<div class="sgLine">${face(name)}<div class="sgMeta"><h2>${E(name)}</h2><small>${accountInfo?plan:'Revisa tu plan en Planes y suscripciones'}</small></div>
+    <a href="/?empresas">Empresas →</a></div>
+   <details><summary>${user?'Editar perfil y preferencias':'Completar perfil'}</summary>
+   <form data-community="edit">${aliasField(user?.name||'')}${roleSelect(role)}
+   <label>Foto opcional<input type="file" accept="image/jpeg,image/png,image/webp" name="photo"></label>
+   ${checkPref('remove','Quitar foto de este navegador',false)}
+   <b>Avisos dentro de SaleGo</b>
+   ${checkPref('newOffers','Nuevos descuentos',alertPrefs.newOffers)}${checkPref('expiry','Próximos vencimientos',alertPrefs.expiry)}
+   ${checkPref('promos','Promociones de empresas',load('promo-notices7',true))}
+   ${privacy}<button class="sgPrimary">Guardar cambios</button><output role="status"></output></form></details>
+   <details><summary>Ayuda y sugerencias</summary><form data-community="help">
+   <label>Tipo de mensaje<select name="category"><option value="idea">Sugerencia</option><option value="error">Reportar un error</option></select></label>
+   <label>Mensaje<textarea name="message" minlength="8" maxlength="800" rows="4" required></textarea></label>
+   <small>Lo recibe Administración. Evita incluir datos personales, claves o información de pago.</small>
+   <button class="sgPrimary">Enviar a soporte</button><output role="status"></output></form>
+   ${community.support.map(t=>`<p>${localDate(t.created)} · ${categories[t.status]||'Mensaje'}${t.status==='closed'?'':' · Recibido'}</p>`).join('')}</details>
+   <details><summary>Privacidad y sesión</summary>${privacy}<form method="post" action="/_beta/logout"><button>Cerrar sesión</button></form></details>
+   <output role="status" data-profile-status></output>`;
+ }
+ function profileBlock(){
+  return communityEnabled?`<section class="sgCommunity" id="sgProfile">${profileHTML()}</section>`:'';
+ }
+ async function photoData(file){
+  if(!file?.name)return null;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>4000000)throw Error('Elige una foto JPG, PNG o WebP de hasta 4 MB.');
+  const bitmap=await createImageBitmap(file).catch(()=>null);
+  if(!bitmap)throw Error('No pudimos leer la imagen.');
+  const size=Math.min(bitmap.width,bitmap.height),canvas=document.createElement('canvas');
+  canvas.width=canvas.height=180;
+  canvas.getContext('2d').drawImage(bitmap,(bitmap.width-size)/2,(bitmap.height-size)/2,size,size,0,0,180,180);
+  bitmap.close();return canvas.toDataURL('image/jpeg',.84);
+ }
+ function notices(){
+  const list=[];
+  if(load('promo-notices7',true))for(const p of promotions){
+   if(p.ends<today()||p.starts>today())continue;
+   const ending=alertPrefs.expiry&&p.ends<=add(today(),Number(alertPrefs.days)||3);
+   list.push({key:'offer:'+p.id+':'+(ending?'end':'live'),title:p.discount+'% · '+p.merchant,
+    text:(ending?'Vence pronto':'Promoción de empresa')+' · '+p.place+' · Hasta '+fmt(p.ends),id:p.id});
+  }
+  for(const p of accountInfo?.mine||[])if(p.state!=='withdrawn')list.push({key:'mine:'+p.id+':'+p.state,title:p.merchant+' · '+p.discount+'%',text:'Tu promoción · '+(labels[p.state]||'En revisión'),mine:true});
+  for(const t of accountInfo?.subs||[])if(alertPrefs.expiry&&t.until_ms&&t.until_ms>Date.now()&&t.until_ms-Date.now()<=7*86400000)
+   list.push({key:'plan:'+t.plan+':'+t.until_ms,title:plans[t.plan][0],text:'Vigente hasta el '+localDate(t.until_ms),plan:true});
+  return list;
+ }
+ function newsBlock(){
+  const read=new Set(load('news-read7',[])),items=notices().sort((a,b)=>Number(read.has(a.key))-Number(read.has(b.key)));
+  if(!items.length&&!feedError)return '';
+  const count=items.filter(x=>!read.has(x.key)).length;
+  return `<section class="sgCommunity" id="sgNews"><details ${count?'open':''}><summary>Empresas y planes · ${count} sin leer</summary>
+   ${feedError?'<p>No se pudieron actualizar las promociones. Vuelve a abrir SaleGo.</p>':''}
+   ${count?'<button data-news-all>Marcar estos avisos como leídos</button>':''}
+   ${items.map(x=>`<div class="sgNews">${read.has(x.key)?'':'<span class="sgFlag">NUEVO · </span>'}<b>${E(x.title)}</b><p>${E(x.text)}</p>
+    <button data-news="${E(x.key)}">${x.mine?'Mis promociones':x.plan?'Ver mi plan':'Ver descuento'}</button></div>`).join('')}</details></section>`;
+ }
+ function showNews(){
+  const anchor=document.querySelector('#alertPrefBox');
+  if(!anchor||document.getElementById('sgNews'))return;
+  anchor.insertAdjacentHTML('afterend',newsBlock());
+ }
+ function markNews(key){
+  const old=new Set(load('news-read7',[]));
+  const keys=notices().filter(x=>!key||x.key===key||old.has(x.key)).map(x=>x.key);
+  save('news-read7',keys);
+  document.getElementById('sgNews')?.remove();showNews();
+ }
+ async function loadCommunity(){
+  try{
+   community=await api(null,'community');
+   if(community.profile)api({action:'visit'}).catch(()=>{});
+   const params=new URLSearchParams(location.search);
+   if(params.has('bienvenida')){
+    history.replaceState(null,'','/');
+    if(community.profile?.audience==='business'){location.replace('/?empresas');return}
+   }
+   if(!community.profile&&!params.has('empresas')&&!params.has('cuenta')&&!params.has('membership'))welcome();
+   [accountInfo,promotions]=await Promise.all([api().catch(()=>null),api(null,'feed').catch(()=>{feedError=true;return []})]);
+  }catch(e){fetchError=e.message}
+  const block=document.getElementById('sgProfile');
+  if(block&&!block.querySelector('details[open]'))block.innerHTML=profileHTML();
+  document.getElementById('sgNews')?.remove();showNews();
+ }
+ function startCommunity(){
+  if(!communityEnabled||!betaSandbox)return;
+  if(new URLSearchParams(location.search).has('cuenta'))go('account');
+  new MutationObserver(showNews).observe(document.getElementById('view'),{childList:true});
+  loadCommunity();
+  document.addEventListener('click',async e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.hasAttribute('data-reload-profile'))return loadCommunity();
+   if(b.hasAttribute('data-news-all')||b.dataset.alertAction==='readall')return markNews();
+   if(!b.dataset.news)return;
+   const item=notices().find(x=>x.key===b.dataset.news);if(!item)return;
+   markNews(item.key);
+   if(item.mine){location.assign('/?empresas');return}
+   if(item.plan){go('account');document.getElementById('sgPlans').open=true;return}
+   brandState.key='';go('brands');
+   const feed=document.getElementById('sgFeed');
+   if(!feed)return;
+   feed.open=true;await run(feed);
+   const ticket=Array.from(feed.querySelectorAll('[data-offer]')).find(el=>el.dataset.offer===item.id);
+   if(ticket){ticket.open=true;ticket.scrollIntoView({block:'center'})}
+   else feed.scrollIntoView({block:'center'});
+  });
+  document.addEventListener('submit',async e=>{
+   const form=e.target,mode=form.dataset.community;if(!mode)return;
+   e.preventDefault();if(form.inert)return;
+   const f=new FormData(form),out=form.querySelector('output');
+   form.inert=true;out.textContent='Guardando…';
+   try{
+    if(mode==='help'){
+     await api({action:'support',category:f.get('category'),message:f.get('message')});
+     form.reset();out.textContent='Mensaje recibido. Gracias por ayudarnos a mejorar.';
+     community.support.unshift({status:f.get('category'),created:Date.now()});community.support.length=Math.min(5,community.support.length);return;
+    }
+    const photo=f.has('remove')?'':await photoData(f.get('photo'));
+    const name=f.get('alias').trim(),audience=f.get('audience');
+    await api({action:'profile',name,audience});
+    community.profile={name,audience};
+    if(mode==='join'){
+     form.closest('dialog').close();
+     if(audience==='business'){location.assign('/?empresas');return}
+     go('home');return;
+    }
+    const prefs={...alertPrefs,expiry:f.has('expiry'),newOffers:f.has('newOffers')};
+    alertPrefs=prefs;
+    const saved=[save('alerts-prefs-v1',prefs),save('promo-notices7',f.has('promos')),photo===null||save('profile-photo7',photo)].every(Boolean);
+    updateAlertBadge();
+    const block=document.getElementById('sgProfile');
+    if(block){block.innerHTML=profileHTML();block.querySelector('[data-profile-status]').textContent=saved?'Perfil actualizado.':'Se guardó el perfil. Revisa el almacenamiento local de foto y avisos.'}
+   }catch(err){out.textContent=err.message}
+   finally{form.inert=false}
+  });
+ }
+ if(communityEnabled)styles.textContent+=communityStyles;
  const plans={personal:['Personas Plus',2990],business:['Negocios Plus',9990,3],premium:['Negocios Premium',19990,10]};
  const empty={enabled:false,subs:[],queue:[],mine:[]};
  const labels={pending:'En revisión',published:'Publicado',withdrawn:'Retirado',rejected:'Rechazado'};
- const panel=()=>'<details class="panel sg" id="sgPlans"><summary>Planes y suscripciones</summary><div></div><p role="status"></p></details>';
+ const panel=()=>profileBlock()+'<details class="panel sg" id="sgPlans"><summary>Planes y suscripciones</summary><div></div><p role="status"></p></details>';
  const feed=()=>betaSandbox?'<details class="panel sg" id="sgFeed"><summary>Descuentos directos de negocios</summary><div></div><p role="status"></p></details>':'';
  const btn=(action,label,key='',main=false)=>`<button type="button" class="btn ${main?'sgGold':''}" data-sg="${action}" data-key="${E(key)}">${label}</button>`;
  const coupon=p=>`<article><strong>${E(p.discount)}% · ${E(p.merchant)}</strong><div>${E(p.place)}</div><small>${E(p.starts)} al ${E(p.ends)}</small><div>${E(p.terms)}</div></article>`;
@@ -174,7 +362,7 @@ const SalegoPlans=(()=>{
     (sub?.active?collect:'<p>Prepara tu primer descuento. En Suscripción puedes revisar tus opciones para publicar.</p>')+editor(data)}</section>`;
  }
  function customer(p){
-  return `<details class="sgTicket" data-offer="${E(p.id)}"><summary><strong>${p.discount}%</strong><span>${E(p.merchant)}<small>${E(p.place)}</small></span></summary>
+  return `<details class="sgTicket" data-offer="${E(p.id)}"><summary><strong>${p.discount}%</strong><span>${E(p.merchant)}${p.verified?'<small class="sgSeal">✓ Empresa verificada</small>':''}<small>${E(p.place)}</small></span></summary>
    <p>${E(p.terms)}</p><small>Del ${E(p.starts)} al ${E(p.ends)}</small>
    <div>${btn(p.saved?'unsave':'save',p.saved?'♥ Guardado':'♡ Guardar',p.id)}
    ${p.redeemed?'Canje realizado':btn('issue','Obtener código',p.id,true)}</div><output></output></details>`;
@@ -224,7 +412,9 @@ const SalegoPlans=(()=>{
  }
  async function api(body,path='account'){
   if(!betaSandbox){if(body)throw Error('Solo en la beta.');return empty}
-  const res=await fetch('/members/'+path,{cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+  const headers=communityEnabled?{'X-SaleGo-Profile':betaProfile}:{};
+  if(body)headers['Content-Type']='application/json';
+  const res=await fetch('/members/'+path,{cache:'no-store',headers,...(body?{method:'POST',body:JSON.stringify(body)}:{})});
   if(!res.headers.get('content-type')?.includes('application/json'))throw Error('Vuelve a iniciar sesión en la beta.');
   const data=await res.json();
   if(!res.ok)throw Error(data.error);
@@ -251,6 +441,7 @@ const SalegoPlans=(()=>{
      await api({action:'sync',plan});
      root.info=await api();
     }
+    if(communityEnabled)accountInfo=root.info;
     if(root.isConnected)draw(root);
    }
    status.textContent=body?.action==='test-payment'?'Estado actualizado.':body?.action==='test-draft'?'Prueba privada actualizada.':body?.action==='submit'?'Enviado a revisión.':body?.action==='redeem'?'Canje confirmado.':'';
@@ -317,6 +508,7 @@ const SalegoPlans=(()=>{
   preview.innerHTML=(save('merchant-draft',b)?'Borrador guardado en este navegador.':'No se pudo guardar.')+ticket(b);
  });
  window.addEventListener('load',()=>{
+  startCommunity();
   const params=new URLSearchParams(location.search);
   if(betaSandbox&&params.has('empresas'))return openCompany();
   if(betaSandbox&&params.get('membership')==='return'&&['business','premium'].includes(params.get('tier')))return openCompany(params.get('tier'));
