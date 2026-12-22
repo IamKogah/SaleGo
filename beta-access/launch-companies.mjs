@@ -9,7 +9,9 @@ import {companyName,companyOrigin} from './companies-worker.mjs';
 
 const owner='367581084'; // IamKogah
 export function configuration(database_id,client,reviewer=''){
- if(!/^[a-zA-Z0-9]{16,40}$/.test(client))throw Error('Client ID de GitHub inválido.');
+ if(!client)throw Error('Client ID vacío. Pega el valor antes de pulsar Enter.');
+ if(/^[a-f0-9]{40}$/i.test(client))throw Error('Parece un secreto. Copia el Client ID, no el Client secret.');
+ if(!/^[a-zA-Z0-9]{16,40}$/.test(client))throw Error('Client ID inválido. Copia solo el valor junto a Client ID en GitHub, sin etiquetas ni URL.');
  if(reviewer&&(!/^[1-9][0-9]{0,15}$/.test(reviewer)||reviewer===owner))throw Error('Usa otro ID numérico de GitHub para la revisión o deja el campo vacío.');
  return {
   name:companyName,main:'companies-worker.mjs',compatibility_date:'2026-12-16',
@@ -20,12 +22,30 @@ export function configuration(database_id,client,reviewer=''){
    BETA_ALLOWED_GITHUB_IDS:reviewer?owner+','+reviewer:owner,SALEGO_REVIEWER_ID:reviewer||owner}
  };
 }
-async function ask(label,hidden=false){
+async function ask(label){
  if(!process.stdin.isTTY)throw Error('Ejecuta la publicación en una terminal interactiva.');
- process.stdout.write(label);
- const output=hidden?new Writable({write(chunk,encoding,done){done()}}):process.stdout;
+ console.log(label);
+ process.stdout.write('> ');
+ const output=new Writable({write(chunk,encoding,done){done()}});
  const rl=createInterface({input:process.stdin,output,terminal:true,historySize:0});
- try{return (await rl.question('')).trim()}finally{rl.close();if(hidden)console.log()}
+ try{return (await rl.question('')).trim()}finally{rl.close();console.log()}
+}
+export async function readRegistration(input=ask,notice=console.log){
+ async function field(prompt,validate){
+  for(let i=0;i<3;i++){
+   const value=(await input(prompt,true)).trim();
+   try{validate(value);return value}
+   catch(error){notice(error.message)}
+  }
+  throw Error('Tres intentos incorrectos. Publicación cancelada sin enviar credenciales.');
+ }
+ notice('Las entradas no se muestran. Pega un solo dato por paso y pulsa Enter.');
+ const id=await field('[1/3] Client ID de SaleGo Empresas Beta (obligatorio)',value=>configuration('test',value));
+ const reviewer=await field('[2/3] ID numérico del revisor (solo pulsa Enter para omitirlo)',value=>configuration('test',id,value));
+ const secret=await field('[3/3] Client secret de SaleGo Empresas Beta (oculto)',value=>{
+  if(!/^[a-f0-9]{40}$/i.test(value))throw Error('Formato de Client secret incorrecto. Copia el secreto completo de la aplicación OAuth.');
+ });
+ return {id,reviewer,secret};
 }
 export async function verifyPrivate(request){
  for(const page of ['/','/index.html','/members/account','/members/feed','/ofertas.json','/version.json','/memberships.js']){
@@ -44,11 +64,8 @@ export async function launch({dir,run,database_id},publish,input=ask){
  if(database_id==='00000000-0000-4000-8000-000000000001')throw Error('Falta la base de pruebas remota.');
  if(run('versions','list','--json')!=='MISSING_WORKER')throw Error('El Worker ya existe. No se reemplazará ni se cambiarán sus claves.');
  console.log('Acceso inicial para IamKogah. El segundo usuario opcional podrá revisar descuentos.');
- const id=await input('Client ID de la nueva OAuth App de GitHub: ');
- const reviewer=await input('ID numérico del revisor invitado (Enter para continuar solo): ');
+ const {id,reviewer,secret}=await readRegistration(input);
  config(id,reviewer);
- const secret=await input('Client secret de la nueva OAuth App (oculto): ',true);
- if(!/^[a-f0-9]{40}$/i.test(secret))throw Error('Formato de Client secret incorrecto. No uses tokens personales.');
  const file=join(dir,'private.json');
  writeFileSync(file,JSON.stringify({GITHUB_CLIENT_SECRET:secret,BETA_SESSION_KEY:randomBytes(32).toString('base64url')}),{mode:0o600,flag:'wx'});
  try{

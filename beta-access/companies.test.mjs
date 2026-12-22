@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {randomBytes,createHmac} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import companies,{companyOrigin as origin} from './companies-worker.mjs';
-import {configuration,launch,verifyPrivate} from './launch-companies.mjs';
+import {configuration,launch,verifyPrivate,readRegistration} from './launch-companies.mjs';
 
 const client='fixtureClientId00001';
 test('Independent Worker refuses deployment over an existing Worker',async t=>{
@@ -58,4 +58,18 @@ test('Private company beta requires approved GitHub identity, no billing even wi
  const {id}=(await (await call(undefined,'456')).json()).queue[0];
  assert.notEqual((await call({action:'approve',id})).status,200);
  assert.equal((await call({action:'approve',id},'456')).status,200);
+});
+test('Validate each OAuth field before proceeding and never echo inputs',async()=>{
+ const secret='a'.repeat(40);
+ const answers=['',secret,' '+client+' ','invalid','','short',secret];
+ const messages=[],steps=[];
+ const result=await readRegistration(async(label,hidden)=>{
+  assert.ok(hidden);
+  steps.push(label[1]);
+  return answers.shift();
+ },message=>messages.push(message));
+ assert.deepEqual(steps,['1','1','1','2','2','3','3']);
+ assert.deepEqual(result,{id:client,reviewer:'',secret});
+ assert.ok(!messages.join(' ').includes(secret));
+ await assert.rejects(readRegistration(async()=>'',()=>{}),/cancelada/);
 });
