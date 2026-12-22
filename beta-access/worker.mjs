@@ -88,7 +88,7 @@ function config(env) {
   return { google:!!(env.PRIVATE_COMPANIES===true&&env.GOOGLE_CLIENT_ID?.endsWith('.apps.googleusercontent.com')&&env.GOOGLE_CLIENT_SECRET),origin: origin.origin, ids: new Set(ids), key, redirectUri: `${origin.origin}${callback}` };
 }
 
-async function startLogin(cfg, env, google=false) {
+async function startLogin(cfg, env, google=false, admin=false) {
   const state = nonce();
   const verifier = nonce();
   const digest = await crypto.subtle.digest('SHA-256', encoder.encode(verifier));
@@ -103,7 +103,7 @@ async function startLogin(cfg, env, google=false) {
   url.search = new URLSearchParams({ client_id: env.GITHUB_CLIENT_ID, redirect_uri: cfg.redirectUri,
     state, code_challenge: base64url(new Uint8Array(digest)), code_challenge_method: 'S256',
     allow_signup: 'false', prompt: 'select_account' }).toString();
-  return redirect(url.href, [cookie(stateCookie, `${state}.${verifier}`, oauthSeconds)]);
+  return redirect(url.href, [cookie(stateCookie, (admin?'admin.':'')+state+'.'+verifier, oauthSeconds)]);
 }
 
 async function githubUser(code, verifier, cfg, env) {
@@ -148,6 +148,8 @@ function allowed(cfg,id){
 async function finishLogin(request, url, cfg, env,google=false) {
   const parts=readCookie(request,stateCookie).split('.');
   if(google&&parts.shift()!=='google')return text('Vuelve a iniciar sesión.',401);
+  const admin=!google&&env.PRIVATE_COMPANIES===true&&parts[0]==='admin';
+  if(admin)parts.shift();
   const [state,verifier,extra]=parts;
   const code = url.searchParams.get('code');
   const clearState = cookie(stateCookie, '', 0);
@@ -156,13 +158,14 @@ async function finishLogin(request, url, cfg, env,google=false) {
     return text('Autenticación inválida. Vuelve a iniciar el acceso.', 401, { 'Set-Cookie': clearState });
   }
   const id = google?await googleUser(code,verifier,cfg,env):await githubUser(code, verifier, cfg, env);
+  if(admin&&id&&id!==env.companyAdminId)return text('Cuenta sin permisos administrativos.',403,{'Set-Cookie':clearState});
   if (!id || !allowed(cfg,id)) {
     return text('Esta cuenta no tiene acceso a la beta.', 403, { 'Set-Cookie': clearState });
   }
   const expires = Math.floor(Date.now() / 1000) + sessionSeconds;
   const session = `${id}.${expires}`;
   const signature = await crypto.subtle.sign('HMAC', await cfg.key, encoder.encode(`${cfg.origin}/${session}`));
-  return redirect('/', [clearState, cookie(sessionCookie, `${session}.${base64url(new Uint8Array(signature))}`, sessionSeconds)]);
+  return redirect(admin?'/admin':'/', [clearState, cookie(sessionCookie, `${session}.${base64url(new Uint8Array(signature))}`, sessionSeconds)]);
 }
 
 async function authorized(request, cfg) {
@@ -183,6 +186,11 @@ async function handle(request, env) {
   }
   const memberPost=request.method==='POST' && url.pathname==='/members/account' && typeof env.serveBeta==='function' && request.headers.get('origin')===cfg.origin;
   if (!memberPost && !['GET', 'HEAD'].includes(request.method)) return text('Método no permitido.', 405, { Allow: 'GET, HEAD' });
+  if(env.PRIVATE_COMPANIES===true&&url.pathname==='/admin/entrar'&&request.method==='GET'){
+    if(await authorized(request,cfg)&&readCookie(request,sessionCookie).split('.')[0]===env.companyAdminId)
+      return redirect('/admin',[]);
+    return startLogin(cfg,env,false,true);
+  }
   if(cfg.google&&request.method==='GET'){
     if(url.pathname==='/_beta/google')return startLogin(cfg,env,true);
     if(url.pathname==='/_beta/google/callback')return finishLogin(request,url,cfg,env,true);

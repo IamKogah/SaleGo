@@ -9,6 +9,7 @@ function attach(admin){
    head.dataset.tools='1';
    const box=document.createElement('div');
    if(admin)box.innerHTML='<a class="btn sgGold" href="/admin">Administración →</a>';
+   else box.innerHTML='<a class="btn" href="/admin/entrar">Acceso administrador · GitHub</a>';
    const link=document.createElement('a');
    link.href='/registro';link.className='btn';link.textContent=root.info?.profile?'Editar empresa':'Registrar empresa';
    box.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block:12px';
@@ -70,7 +71,7 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 #charts article{margin:0;min-width:0}.bars,.mix,.bar{display:flex;align-items:center;gap:10px}.mix{justify-content:space-evenly}.bars{height:120px;align-items:end;justify-content:space-between;gap:2px}
 .bar{flex:1;flex-direction:column;gap:4px}.bar span{font-size:12px}.bar i{width:65%;border-radius:6px 6px 2px 2px;background:linear-gradient(#ffda7b,#b58238)}
 .ring{display:grid;place-items:center;width:105px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ffcf69 var(--pct),var(--rest) 0)}.ring b{display:grid;place-items:center;border-radius:50%;width:78%;aspect-ratio:1;background:#221f1b;font-size:24px;color:white}
-.pay{border-top:1px solid var(--line);padding:12px 0}#testing{margin:16px 0}#testing[hidden]{display:none}#testing summary{cursor:pointer;color:var(--gold);padding-block:12px}
+.pay{border-top:1px solid var(--line);padding:12px 0}#testing{margin:16px 0}#testing[hidden],#handover[hidden],#url[hidden]{display:none}#testing summary{cursor:pointer;color:var(--gold);padding-block:12px}
 #testing select{padding:10px;border-radius:12px;background:#181715;font-size:16px;max-width:100%;margin-top:10px}#testing [role=status]{margin-top:12px}
 @media(max-width:660px){#charts{grid-template-columns:1fr}.bar span{font-size:11px}}
 </style>
@@ -78,6 +79,10 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 <div class="row"><div><small>BETA PRIVADA</small><h1>Resumen general</h1></div><button id="reload">Actualizar</button></div>
 <section id="metrics"></section><p>Perfiles con actividad registrada · Ingresos de la beta en CLP · Cobros deshabilitados</p>
 <section id="charts"></section><nav aria-label="Administración"></nav><div class="row"><h2></h2><span id="count"></span></div>
+<article id="handover" hidden style="margin-bottom:16px"><h3>Pago de prueba pendiente</h3>
+<p>Abre Mercado Pago en otro navegador con el comprador ficticio. Copia el enlace y pégalo allí. Si aparecen tus tarjetas personales, detente.</p>
+<button type="button" id="copy">Copiar enlace de prueba</button><input id="url" aria-label="Enlace de prueba" hidden readonly>
+<p role="status"></p><p>Vuelve a esta ventana para consultar el pago. No compartas el enlace.</p></article>
 <article id="testing" hidden></article><input id="search" type="search" placeholder="Buscar por comercio o comuna" aria-label="Buscar"><output role="status"></output><section id="list"></section></main>
 <dialog><form method="dialog"><h3></h3><p></p><textarea maxlength="300" minlength="3" aria-label="Cambio solicitado" placeholder="Explica qué debe corregir el negocio"></textarea><div class="actions"><button value="cancel" formnovalidate>Cancelar</button><button class="primary" value="yes">Confirmar</button></div></form></dialog>
 <script>(${dashboardUI.toString()})()</script></html>`,{headers:{'Content-Type':'text/html; charset=utf-8'}});
@@ -200,23 +205,44 @@ function dashboardUI(){
   $('#count').textContent=cards.length+(cards.length===1?' resultado':' resultados');
   $('#list').innerHTML=cards.join('')||'<article>'+(search.value?'No hay coincidencias.':tab===3?'Sin reportes por ahora.':'Sin registros por ahora.')+'</article>';
  }
+ let checkoutLink='';
+ function clearLink(){
+  checkoutLink='';$('#handover').hidden=true;$('#url').value='';$('#url').hidden=true;
+  $('#handover p[role=status]').textContent='';
+ }
+ $('#copy').onclick=async()=>{
+  const msg=$('#handover p[role=status]');
+  try{await navigator.clipboard.writeText(checkoutLink);msg.textContent='Enlace copiado.'}
+  catch{const input=$('#url');input.value=checkoutLink;input.hidden=false;input.select();msg.textContent='Copia el enlace seleccionado.'}
+ };
+ function checkSession(res){
+  if(res.status===401||res.status===403&&res.headers.get('content-type')?.includes('text/plain')){
+   location.replace('/admin');throw Error('Revisa tu sesión.');
+  }
+ }
  async function load(body){
   if(busy)return;
-  busy=true;$('main').inert=true;status.textContent='Actualizando…';
+  clearLink();busy=true;$('main').inert=true;status.textContent='Actualizando…';
   try{
    if(body){
     const res=await fetch('/members/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    checkSession(res);
     const result=await res.json();
     if(!res.ok)throw Error(result.error);
-    if(result.url){location.assign(result.url);return}
+    if(result.url&&body.action==='test-payment')checkoutLink=result.url;
    }
    const res=await fetch('/members/admin',{cache:'no-store'});
+   checkSession(res);
+   if(res.status===403){location.replace('/admin');return}
    if(!res.ok)throw Error('No se pudo consultar el panel. Vuelve a iniciar sesión.');
    data=await res.json();draw();status.textContent=body?'Cambio guardado.':'';
+   if(checkoutLink){
+    $('#handover').hidden=false;$('#handover').scrollIntoView({block:'center'});status.textContent='';
+   }
   }catch(e){status.textContent=e.message+' Actualiza antes de repetir.'}
   finally{busy=false;$('main').inert=false}
  }
- $('nav').onclick=e=>{if(e.target.dataset.tab){tab=Number(e.target.dataset.tab);search.value='';status.textContent='';draw()}};
+ $('nav').onclick=e=>{if(e.target.dataset.tab){clearLink();tab=Number(e.target.dataset.tab);search.value='';status.textContent='';draw()}};
  $('#list').onclick=e=>{
   const cmd=commands[e.target.dataset.action];
   if(!cmd||busy)return;

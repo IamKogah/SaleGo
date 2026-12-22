@@ -213,3 +213,37 @@ test('Google callback stops on upstream redirects without issuing a session',asy
   assert.doesNotMatch(res.headers.get('set-cookie')||'',/salego-beta-session/);
  }
 });
+test('Dedicated admin entry bypasses company home, requires the allowed administrator and recovers expired sessions',async t=>{
+ const {env,call,admin}=setup(t);
+ const get=(path,cookie='')=>companies.fetch(new Request(origin+path,{headers:{cookie}}),env);
+ const expired=await get('/admin');
+ assert.equal(expired.status,401);
+ assert.match(await expired.text(),/No hay una sesión activa/);
+ assert.match(await (await call('456','/admin')).text(),/no tiene permisos/);
+ assert.match(await (await get('/admin?prueba=retorno')).text(),/Consultar pago/);
+ assert.equal((await call(admin,'/admin/entrar')).headers.get('location'),'/admin');
+ assert.equal((await get('/members/admin')).status,401);
+ let id=456;
+ t.mock.method(globalThis,'fetch',async url=>{
+  if(url==='https://github.com/login/oauth/access_token')return Response.json({scope:'',token_type:'bearer',access_token:'fixture'});
+  assert.equal(url,'https://api.github.com/user');
+  return Response.json({id});
+ });
+ async function login(){
+  const start=await get('/admin/entrar?next=https://example.invalid');
+  const target=new URL(start.headers.get('location'));
+  assert.equal(target.origin,'https://github.com');
+  assert.equal(target.searchParams.get('redirect_uri'),origin+'/_beta/callback');
+  return get('/_beta/callback?code=demo&state='+target.searchParams.get('state'),start.headers.get('set-cookie').split(';')[0]);
+ }
+ const denied=await login();
+ assert.equal(denied.status,403);
+ assert.doesNotMatch(denied.headers.get('set-cookie')||'',/salego-beta-session/);
+ id=Number(admin);
+ const result=await login();
+ assert.equal(result.status,303);
+ assert.equal(result.headers.get('location'),'/admin');
+ const cookie=result.headers.getSetCookie().find(s=>s.startsWith('__Host-salego-beta-session=')).split(';')[0];
+ assert.equal((await get('/admin',cookie)).status,200);
+ assert.equal((await get('/members/admin',cookie)).status,200);
+});
