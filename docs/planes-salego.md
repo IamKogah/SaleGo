@@ -133,3 +133,27 @@ Solo el administrador prueba la agenda semanal de Personas Plus y los borradores
 - Administración compara perfiles creados en los últimos siete días con los siete anteriores y cuenta perfiles activos. Cambiar el alias conserva la fecha de alta.
 - Mi cuenta → Ayuda y sugerencias admite errores e ideas. El equipo puede revisar y cerrar solicitudes. Cada cuenta ve el estado de sus últimos cinco envíos. Se permiten cinco en 24 horas y se bloquean duplicados durante un minuto. Evita incluir datos sensibles.
 - Para comprobar el flujo usa dos cuentas distintas. Registra un negocio, verifícalo desde Administración y revisa el sello en una promoción aprobada y vigente. Envía una sugerencia, ciérrala desde Administración y comprueba su estado al recargar la cuenta de origen. Los cobros reales siguen deshabilitados.
+
+### Actualización unificada de la beta de Empresas · 22 de diciembre de 2026
+
+Desde CMD en Windows, con Node 24 o superior, Git y la sesión de Wrangler de Empresas activa, ejecutar una sola línea.
+
+```cmd
+cd /d "%USERPROFILE%\SaleGo-Planes" && git switch feat/planes-negocios && git pull --ff-only && actualizar-salego.cmd
+```
+
+El comando valida el cliente, ejecuta las pruebas del panel y llama al actualizador existente de salego-empresas-beta. Conserva la configuración remota y verifica que Administración, el perfil y el directorio rechacen el acceso anónimo. Si Cloudflare recibió una actualización pero no se pudo confirmar, revisar primero la versión activa. No volver a crear el Worker.
+
+- **Inicio → Para ti.** Filtrar beneficios destacados de hoy por categoría y comuna. El filtro geográfico usa las sucursales del directorio, sin deducir direcciones ni requerir GPS. Se pueden borrar los filtros.
+- **Inicio → Negocios.** Directorio privado de hasta 100 negocios con seguimiento prioritario. En Empresas → Mi ficha se publican voluntariamente nombre, logo de registro, portada, horarios y sucursales. Verificar con una segunda cuenta. Suspender u ocultar la ficha debe retirarla del directorio.
+- **Canje.** El QR contiene solo el código temporal de 10 caracteres, válido durante 10 minutos. Leerlo con un lector externo o escribir el código en Validar canje. Renovar invalida el anterior. Verificar un segundo intento rechazado y un único canje en Estadísticas.
+- **Administración → Actividad, conversión e historial.** Los activos se miden en ventanas móviles de 24 horas, 7 y 30 días. La retención compara las altas de los siete días anteriores con los regresos en los siete siguientes. El embudo cuenta registros, perfiles que abrieron Planes y el subconjunto con Plus pagado vigente. Las consultas empiezan a medirse en esta versión. El ranking utiliza aperturas únicas de cupones publicados. El historial conserva las acciones de moderación, verificación, suspensión, gestión de pruebas y resolución de soporte o reportes, con las últimas 50 visibles.
+- **Inicio → Beta** o `/?beta` dentro de la sesión. Presentación, guía de tres pasos, preguntas frecuentes, borradores de términos y privacidad e inscripción voluntaria con opción de retiro. La inscripción mide participación de perfiles existentes. No envía invitaciones.
+
+#### Plan para los primeros 100 participantes
+
+1. Empezar con 10 personas del equipo y comercios piloto tras verificar accesos y revisar los textos. Probar desde iPhone y Android el ingreso, la búsqueda, el seguimiento y un canje completo con dos cuentas distintas.
+2. Sumar 30 personas de comunas con beneficios disponibles. Pedir a cada participante encontrar una oferta aplicable y registrar dudas en Ayuda y sugerencias. Revisar búsquedas sin coincidencias con comentarios voluntarios.
+3. Incorporar 60 participantes adicionales si se resolvieron los fallos de acceso y canje. Comparar semanalmente retención, aperturas, canjes y consultas de planes. Detener la ampliación ante filtración de datos, canjes repetidos o indicios de cobros reales.
+
+La meta de 100 es orientativa. No se abre acceso anónimo, no se activa facturación y no se modifica Mi billetera.

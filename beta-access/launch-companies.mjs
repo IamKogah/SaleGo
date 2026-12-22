@@ -86,7 +86,7 @@ export async function updatePanel({dir,run,database_id,migrate},publish){
    if(current()===previous)throw Error();
    await verifyPrivate(fetch);
    await verifyLogin(fetch);
-   for(const path of ['/admin','/members/admin','/registro','/members/profile']){
+   for(const path of ['/admin','/members/admin','/registro','/members/profile','/members/shops','/members/community']){
     const r=await fetch(companyOrigin+path,{redirect:'manual',signal:AbortSignal.timeout(10000)});
     if(r.status!==401)throw Error();
    }

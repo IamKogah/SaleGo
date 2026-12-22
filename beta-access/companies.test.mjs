@@ -34,7 +34,7 @@ test('Private company beta requires approved GitHub identity, no billing even wi
  const env={...configuration('test',client,'456').vars,BETA_SESSION_KEY:key.toString('base64url'),
   GITHUB_CLIENT_SECRET:'fixture',MP_ACCESS_TOKEN:'fixture',MP_SUBSCRIPTIONS:'enabled',
   ASSETS:{fetch(){throw Error('No anonymous access')}},
-  SALEGO_DB:{prepare(q){return {bind(...args){
+  SALEGO_DB:{batch:items=>items.map(s=>s.run()),prepare(q){return {bind(...args){
    const s=db.prepare(q);
    return {first:()=>s.get(...args),all:()=>({results:s.all(...args)}),run:()=>({meta:s.run(...args)})};
   }}}}};

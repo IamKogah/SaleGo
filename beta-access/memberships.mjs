@@ -132,6 +132,10 @@ export async function members(req,env,owner,moderator,admin=false){
  const join=baseJoin+(panel?panel.active:'');
  const path=new URL(req.url).pathname;
  try{
+  if(panel&&req.method==='GET'&&path==='/members/shops'){
+   if(req.headers.get('x-salego-profile')!==owner)return fail('Recarga la sesión.',403);
+   return await panel.shops(db,owner,new URL(req.url).searchParams.get('id'));
+  }
   if(panel&&req.method==='GET'&&path==='/members/community'){
    if(req.headers.get('x-salego-profile')!==owner)return fail('La sesión cambió. Recarga la página.',403);
    return await panel.community(db,owner);
@@ -150,7 +154,9 @@ export async function members(req,env,owner,moderator,admin=false){
   if(req.method==='GET'&&path==='/members/feed'){
    if(!db)return reply([]);
    return reply(await rows(sql(db,`SELECT ${fields},a.saved,a.redeemed
-    ${panel?`,EXISTS(SELECT 1 FROM business_profiles bp JOIN company_records i ON i.kind='identity' AND i.target=bp.owner
+    ${panel?`,(SELECT bp.id FROM business_profiles bp JOIN company_records s ON s.target=bp.owner AND s.kind='shop' AND s.value='visible'
+     JOIN company_records i ON i.target=bp.owner AND i.kind='identity' AND i.value='verify' WHERE bp.owner=p.owner AND bp.name=p.merchant) shopId,
+     EXISTS(SELECT 1 FROM business_profiles bp JOIN company_records i ON i.kind='identity' AND i.target=bp.owner
      WHERE bp.owner=p.owner AND bp.name=p.merchant AND i.value='verify') verified`:''} ${join}
     LEFT JOIN promo_activity a ON a.promo=p.id AND a.viewer=? WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? ORDER BY p.created DESC`,owner,day(),day(),Date.now())));
   }
@@ -186,7 +192,7 @@ export async function members(req,env,owner,moderator,admin=false){
   const raw=await req.text();
   if(raw.length>(panel?80000:4000))return fail('Formulario demasiado extenso.');
   const b=JSON.parse(raw);
-  if(panel&&['profile','support','visit'].includes(b.action)){
+  if(panel&&['profile','support','visit','shop','pilot','follow','plans'].includes(b.action)){
    if(req.headers.get('x-salego-profile')!==owner)return fail('La sesión cambió. Recarga la página.',403);
    return await panel.participate(db,owner,b);
   }

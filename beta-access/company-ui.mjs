@@ -187,6 +187,20 @@ function dashboardUI(){
      .map(([label,value])=>'<div><span>'+label+'</span><strong>'+value+'</strong></div>').join('')+
     '</div><small>'+(delta>0?'+':'')+delta+' registros frente a los 7 días anteriores · Se cuentan perfiles que completaron la bienvenida.</small></article>';
   }
+  if(data.insights){
+   const x=data.insights;
+   const rate=(a,b)=>b?Math.round(100*a/b)+'%':'Sin datos';
+   const best=rows=>rows.map(r=>'<p>'+esc(r.merchant)+(r.discount?' · '+r.discount+'% · '+esc(r.place):'')+' · '+r.views+' perfiles'+(r.discount?' · '+r.uses+' canjes':'')+'</p>').join('')||'<p>Sin aperturas todavía.</p>';
+   const names={verify:'Verificación',unverify:'Retiro de sello',approve:'Aprobación',reject:'Rechazo',correct:'Corrección',remove:'Retiro',suspend:'Suspensión',restore:'Reactivación',resolve:'Reporte cerrado','close-help':'Soporte cerrado',stop:'Fin de prueba',extend:'Extensión',business:'Cambio a Plus',premium:'Cambio a Premium'};
+   $('#growth article').insertAdjacentHTML('beforeend',`<details><summary style="padding:16px 0;cursor:pointer">Actividad, conversión e historial</summary>
+    <h3>Primeros 100 · ${x.signups} inscritos</h3><progress value="${x.signups}" max="100"></progress>
+    <p>Activos · ${x.daily} en 24 horas · ${x.monthly} en 30 días</p>
+    <p>Retención semanal · ${rate(x.returned,x.cohort)}. De ${x.cohort} altas de la semana anterior, ${x.returned} volvieron en los últimos 7 días.</p>
+    <h3>Conversión a Plus</h3><p>${u.total} registros → ${x.interested} abrieron Planes → ${x.converted} con Plus pagado vigente (${rate(x.converted,x.interested)} de quienes abrieron Planes).</p>
+    <small>Desde la incorporación del registro de consultas. Excluye pagos simulados y pruebas gratuitas.</small>
+    <h3>Comercios por alcance</h3>${best(data.stores)}<h3>Promociones más abiertas</h3>${best(data.ranking)}
+    <h3>Últimas 50 acciones de gestión</h3>${data.audit.map(a=>'<p>'+esc(new Date(a.stamp).toLocaleString('es-CL',{timeZone:'America/Santiago'}))+' · '+esc(names[a.op]||a.op)+' · '+esc(a.ref)+'</p>').join('')||'<p>Sin acciones nuevas.</p>'}</details>`);
+  }
   const waiting=tickets.filter(t=>t.status!=='closed').length;
   const pending=offers.filter(p=>p.state==='pending'&&p.ends>=today).length;
   const open=reports.filter(r=>r.value==='open').length;

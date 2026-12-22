@@ -425,3 +425,58 @@ test('Verification requires the current profile, matches merchant and disappears
  assert.equal((await feed()).verified,0);
  assert.doesNotMatch(JSON.stringify(await feed()),/test@example|Contacto|12345678/);
 });
+
+test('Storefront requires consent and verification, isolates contact data and follows, logs successful moderation',async t=>{
+ const {account,call,dashboard,manage}=setup(t);
+ await account('789',{action:'register',name:'Café Demo',address:'Centro, Santiago',rut:'12.345.678-5',contact:'Contacto',phone:'+56 9 1234 5678',email:'test@example.org'});
+ const c=(await dashboard()).companies[0],path='/members/shops?id='+c.id;
+ const shop={action:'shop',hours:'10 a 18',branches:'Sucursal Norte',cover:'',visible:true,updated:c.updated};
+ assert.equal((await account('456',shop)).status,409);
+ assert.equal((await account('789',shop)).status,200);
+ assert.equal((await call('456',path)).status,404);
+ await manage('verify',c.id,{updated:c.updated});
+ const follow={action:'follow',id:c.id,enabled:true};
+ assert.equal((await account('789',follow)).status,409);
+ for(let i=0;i<2;i++)assert.equal((await account('456',follow)).status,200);
+ const store=await (await call('456',path)).json();
+ assert.equal(store.followers,1);
+ assert.equal(store.hours,shop.hours);
+ assert.doesNotMatch(JSON.stringify(store),/Contacto|Centro|example.org|12345678|owner/);
+ await account('789',{...shop,visible:false});
+ assert.equal((await call('456',path)).status,404);
+ await account('789',shop);
+ await manage('suspend',c.id);
+ assert.equal((await call('456',path)).status,404);
+ await manage('verify','invalid',{updated:1});
+ assert.deepEqual((await dashboard()).audit.map(x=>x.op).sort(),['suspend','verify']);
+});
+test('Opt-in pilot, retention and Plus interest stay separate from charges',async t=>{
+ const {account,dashboard,db}=setup(t);
+ await account('789',{action:'profile',name:'Demo',audience:'person'});
+ db.exec("UPDATE company_records SET stamp=stamp-691200000 WHERE kind='profile'");
+ for(const action of ['visit','plans','pilot','pilot'])await account('789',{action,join:true});
+ assert.deepEqual((await dashboard()).insights,{daily:1,monthly:1,cohort:1,returned:1,interested:1,converted:0,signups:1});
+ await account('789',{action:'pilot',join:false});
+ assert.equal((await dashboard()).insights.signups,0);
+});
+
+test('A linked coupon can only be redeemed once by its own store and metrics exclude duplicate opens',async t=>{
+ const {account,call,dashboard,manage,submit}=setup(t);
+ const b={action:'register',name:'Café Demo',address:'Centro, Santiago',rut:'12.345.678-5',contact:'Contacto',phone:'+56 9 1234 5678',email:'test@example.org'};
+ await account('789',b);await account('789',{action:'trial'});await submit('789');
+ const {companies:[c],offers:[p]}=await dashboard();
+ await manage('approve',p.id);await manage('verify',c.id,{updated:c.updated});
+ await account('789',{action:'shop',hours:'',branches:'',cover:'',visible:true,updated:c.updated});
+ const [item]=await (await call('456','/members/feed')).json();
+ assert.ok(item.shopId);
+ for(let n=0;n<2;n++)await account('456',{action:'view',id:p.id});
+ const {code}=await (await account('456',{action:'issue',id:p.id})).json();
+ assert.match(code,/^[A-F0-9]{10}$/);
+ const redeem=id=>account(id,{action:'redeem',code});
+ assert.equal((await redeem('456')).status,409);
+ assert.equal((await redeem('789')).status,200);
+ assert.equal((await redeem('789')).status,409);
+ const d=await dashboard();
+ assert.equal(d.stores[0].views,1);
+ assert.equal(d.ranking[0].uses,1);
+});
