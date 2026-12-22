@@ -247,3 +247,39 @@ test('Dedicated admin entry bypasses company home, requires the allowed administ
  assert.equal((await get('/admin',cookie)).status,200);
  assert.equal((await get('/members/admin',cookie)).status,200);
 });
+test('Pending Plus resumes without billing history, duplicate checkout or granting access',async t=>{
+ const {env,db,admin,account}=setup(t);
+ env.MP_TEST_SELLER_TOKEN='fake';env.MP_TEST_BUYER_EMAIL='test_user_11@testuser.com';
+ await account(admin,{action:'trial'});
+ const owner=db.prepare('SELECT owner FROM memberships').get().owner;
+ db.prepare("INSERT INTO test_subscriptions(owner,audience,plan,ref,provider,state) VALUES(?,'person','personal','unique','provider123','pending')").run(owner);
+ const info={id:'provider123',external_reference:'unique',status:'pending',auto_recurring:{frequency:1,frequency_type:'months',transaction_amount:2990,currency_id:'CLP'}};
+ const link='https://www.mercadopago.cl/subscriptions/checkout?preapproval_id=provider123';
+ const calls=[];
+ let reject=false;
+ t.mock.method(globalThis,'fetch',async(url,{method})=>{
+  calls.push([method,url]);
+  if(url.endsWith('/users/me'))return Response.json({tags:['test_user'],email:'test_user_22@testuser.com',site_id:'MLC'});
+  if(url.endsWith('/preapproval/provider123'))return reject?new Response('secret',{status:401}):Response.json(info);
+  return new Response('unexpected',{status:500});
+ });
+ const send=op=>account(admin,{action:'test-payment',op,plan:'personal'});
+ assert.match((await (await send('sync')).json()).message,/Pendiente/);
+ for(const url of [undefined,link]){
+  info.init_point=url;
+  assert.deepEqual(await (await send('resume')).json(),{url:link});
+ }
+ for(const url of ['https://example.invalid',link+'0',link+'&preapproval_id=other']){
+  info.init_point=url;
+  assert.equal((await send('resume')).status,502);
+ }
+ info.init_point=link;
+ info.auto_recurring.transaction_amount=9990;
+ assert.match(await (await send('resume')).text(),/CONTRATO-DATOS/);
+ reject=true;
+ const response=await (await send('resume')).text();
+ assert.match(response,/CONTRATO-401/);assert.doesNotMatch(response,/secret|provider123|fake/);
+ assert.ok(calls.every(([method,url])=>method==='GET'&&!url.includes('authorized_payments')));
+ assert.equal(db.prepare('SELECT until_ms FROM test_subscriptions').get().until_ms,0);
+ assert.equal(db.prepare('SELECT count(*) n FROM test_subscriptions').get().n,1);
+});

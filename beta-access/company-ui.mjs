@@ -222,24 +222,25 @@ function dashboardUI(){
  }
  async function load(body){
   if(busy)return;
-  clearLink();busy=true;$('main').inert=true;status.textContent='Actualizando…';
+  let message='';clearLink();busy=true;$('main').inert=true;status.textContent='Actualizando…';
   try{
    if(body){
     const res=await fetch('/members/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     checkSession(res);
     const result=await res.json();
     if(!res.ok)throw Error(result.error);
+    if(body.action==='test-payment')message=result.message||'Estado actualizado.';
     if(result.url&&body.action==='test-payment')checkoutLink=result.url;
    }
    const res=await fetch('/members/admin',{cache:'no-store'});
    checkSession(res);
    if(res.status===403){location.replace('/admin');return}
    if(!res.ok)throw Error('No se pudo consultar el panel. Vuelve a iniciar sesión.');
-   data=await res.json();draw();status.textContent=body?'Cambio guardado.':'';
+   data=await res.json();draw();status.textContent=message||(body?'Cambio guardado.':'');
    if(checkoutLink){
     $('#handover').hidden=false;$('#handover').scrollIntoView({block:'center'});status.textContent='';
    }
-  }catch(e){status.textContent=e.message+' Actualiza antes de repetir.'}
+  }catch(e){status.textContent=e.message;status.scrollIntoView({block:'center'})}
   finally{busy=false;$('main').inert=false}
  }
  $('nav').onclick=e=>{if(e.target.dataset.tab){clearLink();tab=Number(e.target.dataset.tab);search.value='';status.textContent='';draw()}};

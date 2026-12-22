@@ -12,17 +12,34 @@ const rows=async stmt=>(await stmt.all()).results;
 const table=env=>env.testOnly===true?'test_subscriptions':'memberships';
 const enabled=e=>!!(e.SALEGO_DB&&e.MP_ACCESS_TOKEN&&e.MP_SUBSCRIPTIONS==='enabled');
 const idOK=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{8,100}$/.test(id);
+class PaymentError extends Error {}
 async function mp(env,path,method='GET',body){
+ const stage=path==='/users/me'?'VENDEDOR':path.startsWith('/authorized_payments/')?'FACTURAS':method==='POST'?'CREAR':method==='PUT'?'CANCELAR':'CONTRATO';
+ try{
  const res=await fetch('https://api.mercadopago.com'+path,{
   method,redirect:'manual',headers:{Authorization:'Bearer '+env.MP_ACCESS_TOKEN,'Content-Type':'application/json'},
   body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(9000)
  });
- if(!res.ok)throw Error('provider');
- return res.json();
+ if(!res.ok)throw new PaymentError(stage+'-'+res.status);
+ const data=await res.json();
+ if(!data||typeof data!=='object'||Array.isArray(data))throw new PaymentError(stage+'-FORMATO');
+ return data;
+ }catch(e){
+  if(e instanceof PaymentError)throw e;
+  throw new PaymentError(stage+(e instanceof SyntaxError?'-FORMATO':'-RED'));
+ }
 }
-function checkout(value){
+function checkout(value,provider){
+ const base='https://www.mercadopago.cl/subscriptions/checkout';
+ if(provider&&idOK(provider)&&(value==null||value===''))value=base+'?preapproval_id='+provider;
+ if(typeof value!=='string'||!URL.canParse(value))throw new PaymentError('ENLACE-FORMATO');
  const url=new URL(value);
- if(url.origin!=='https://www.mercadopago.cl'||url.pathname!=='/subscriptions/checkout'||url.username||url.password)throw Error('checkout');
+ if(url.origin!=='https://www.mercadopago.cl'||url.pathname!=='/subscriptions/checkout'||url.username||url.password)throw new PaymentError('ENLACE-ORIGEN');
+ if(provider){
+  const ids=url.searchParams.getAll('preapproval_id');
+  if(ids.length!==1||ids[0]!==provider)throw new PaymentError('ENLACE-ID');
+  return base+'?preapproval_id='+provider;
+ }
  return url.href;
 }
 export function entitlement(invoices,sub){
@@ -44,17 +61,25 @@ function verify(r,sub){
  const a=r.auto_recurring;
  if(!idOK(r.id)||r.id!==sub.provider||r.external_reference!==sub.ref||
     a?.currency_id!=='CLP'||Number(a.transaction_amount)!==tiers[sub.plan].amount||
-    a.frequency_type!=='months'||Number(a.frequency)!==1)throw Error('mismatch');
+    a.frequency_type!=='months'||Number(a.frequency)!==1)throw new PaymentError('CONTRATO-DATOS');
 }
 async function refresh(env,sub,cancel=false){
  const path='/preapproval/'+sub.provider;
  let info=await mp(env,path);
  verify(info,sub);
+ if(env.testOnly&&info.status==='pending'&&!cancel){
+  // A pending contract has no confirmed entitlement. Do not depend on invoice search to resume.
+  const saved=await sql(env.SALEGO_DB,`UPDATE test_subscriptions SET checked=? WHERE ref=? AND provider=? AND state='pending'`,
+    Date.now(),sub.ref,sub.provider).run();
+  if(!saved.meta.changes)throw new PaymentError('CONTRATO-CAMBIO');
+  return info;
+ }
  if(cancel&&info.status!=='cancelled'){
   info=await mp(env,path,'PUT',{status:'cancelled'});
   if(info.status!=='cancelled'||info.id!==sub.provider)throw Error('cancel');
  }
- const payments=await mp(env,'/authorized_payments/search?preapproval_id='+sub.provider+'&limit=100');
+ const payments=await mp(env,'/authorized_payments/search?preapproval_id='+sub.provider+(env.testOnly?'':'&limit=100'));
+ if(!Array.isArray(payments.results))throw new PaymentError('FACTURAS-FORMATO');
  const until=entitlement(payments.results,sub);
  await sql(env.SALEGO_DB,`UPDATE ${table(env)} SET state=?,until_ms=?,checked=? WHERE ref=? AND (state<>? OR ?=?)`,
   info.status,until,Date.now(),sub.ref,'cancelled',info.status,'cancelled').run();
@@ -137,7 +162,13 @@ export async function members(req,env,owner,moderator,admin=false){
   if(raw.length>(panel?80000:4000))return fail('Formulario demasiado extenso.');
   const b=JSON.parse(raw);
   if(panel&&b.action==='register')return await panel.register(db,b,owner);
-  if(panel&&b.action==='test-payment')return admin?await paymentTest(env,owner,b):fail('Sin acceso.',403);
+  if(panel&&b.action==='test-payment'){
+   if(!admin)return fail('Sin acceso.',403);
+   try{return await paymentTest(env,owner,b)}catch(e){
+    const code=e instanceof PaymentError?e.message:'LOCAL';
+    return fail('No se confirmó la operación de prueba ('+code+'). Actualiza el panel antes de repetir. No crees otra suscripción.',502);
+   }
+  }
   if(panel&&b.action==='report')return await panel.report(db,b,owner,day());
   if(panel&&b.action==='manage')return admin?await panel.manage(db,b,owner,day()):fail('Sin acceso.',403);
   if(panel&&['approve','reject'].includes(b.action)){
@@ -213,5 +244,9 @@ async function paymentTest(env,owner,b){
  const sub=await sql(env.SALEGO_DB,'SELECT * FROM test_subscriptions WHERE owner=? AND plan=?',owner,b.plan).first();
  if(!idOK(sub?.provider))return fail('Revisa el estado antes de repetir.',409);
  const info=await refresh(test,sub,b.op==='cancel');
- return reply(b.op==='resume'&&info.status==='pending'?{url:checkout(info.init_point)}:{ok:true});
+ if(info.status==='pending'){
+  if(b.op==='resume')return reply({url:checkout(info.init_point,sub.provider)});
+  return reply({ok:true,message:'Pendiente de autorización. Pulsa Continuar para recuperar el enlace de prueba.'});
+ }
+ return reply({ok:true});
 }
