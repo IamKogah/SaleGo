@@ -127,13 +127,13 @@ async function githubUser(code, verifier, cfg, env) {
 }
 
 async function googleUser(code,verifier,cfg,env){
-  const token=await fetch('https://oauth2.googleapis.com/token',{method:'POST',redirect:'error',signal:AbortSignal.timeout(9000),
+  const token=await fetch('https://oauth2.googleapis.com/token',{method:'POST',redirect:'manual',signal:AbortSignal.timeout(9000),
     body:new URLSearchParams({grant_type:'authorization_code',client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,
       redirect_uri:cfg.origin+'/_beta/google/callback',code,code_verifier:verifier})});
   if(!token.ok)return '';
   const result=await token.json();
   if(!result.access_token||result.token_type?.toLowerCase()!=='bearer')return '';
-  const res=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{redirect:'error',signal:AbortSignal.timeout(9000),
+  const res=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{redirect:'manual',signal:AbortSignal.timeout(9000),
     headers:{Authorization:'Bearer '+result.access_token}});
   if(!res.ok)return '';
   const user=await res.json();

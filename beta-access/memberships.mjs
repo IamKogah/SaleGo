@@ -14,7 +14,7 @@ const enabled=e=>!!(e.SALEGO_DB&&e.MP_ACCESS_TOKEN&&e.MP_SUBSCRIPTIONS==='enable
 const idOK=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{8,100}$/.test(id);
 async function mp(env,path,method='GET',body){
  const res=await fetch('https://api.mercadopago.com'+path,{
-  method,redirect:'error',headers:{Authorization:'Bearer '+env.MP_ACCESS_TOKEN,'Content-Type':'application/json'},
+  method,redirect:'manual',headers:{Authorization:'Bearer '+env.MP_ACCESS_TOKEN,'Content-Type':'application/json'},
   body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(9000)
  });
  if(!res.ok)throw Error('provider');

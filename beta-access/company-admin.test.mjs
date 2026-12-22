@@ -114,6 +114,7 @@ test('Google accepts any verified address and isolates Google from admin and Git
  let verified=false,hits=0;
  t.mock.method(globalThis,'fetch',async(url,options)=>{
   hits++;
+  assert.equal(options.redirect,'manual');
   if(url==='https://oauth2.googleapis.com/token'){
    assert.equal(options.body.get('code_verifier').length,43);
    return Response.json({access_token:'mock',token_type:'Bearer'});
@@ -165,7 +166,8 @@ test('Test checkout only for admin and two test accounts, fixed amount, cancella
  const start={action:'test-payment',op:'start',plan:'premium',amount:19990,accept:true};
  assert.equal((await account(admin,start)).status,503);
  env.MP_TEST_SELLER_TOKEN='fake';env.MP_TEST_BUYER_EMAIL='test_user_11@testuser.com';
- t.mock.method(globalThis,'fetch',async(url,{method,body})=>{
+ t.mock.method(globalThis,'fetch',async(url,{method,body,redirect})=>{
+  assert.equal(redirect,'manual');
   if(url.endsWith('/users/me'))return Response.json({tags:test?['test_user']:[],email:'test_user_22@testuser.com',site_id:'MLC'});
   if(method==='POST'){
    posts++;const b=JSON.parse(body);
@@ -189,4 +191,25 @@ test('Test checkout only for admin and two test accounts, fixed amount, cancella
  assert.equal((await account(admin,{...start,op:'cancel'})).status,200);
  assert.equal((await dashboard()).tests[0].state,'cancelled');
  assert.equal(db.prepare('SELECT COUNT(*) n FROM memberships').get().n,0);
+});
+test('Google callback stops on upstream redirects without issuing a session',async t=>{
+ const {env}=setup(t);
+ Object.assign(env,{GOOGLE_CLIENT_ID:'test.apps.googleusercontent.com',GOOGLE_CLIENT_SECRET:'fixture'});
+ let step=0,hits=0;
+ t.mock.method(globalThis,'fetch',async(url,init)=>{
+  assert.equal(init.redirect,'manual');
+  hits++;
+  if(step===1&&url.endsWith('/token'))return Response.json({token_type:'Bearer',access_token:'fixture'});
+  return Response.redirect('https://example.invalid/unexpected',302);
+ });
+ for(step=0;step<2;step++){
+  hits=0;
+  const start=await companies.fetch(new Request(origin+'/_beta/google'),env);
+  const state=new URL(start.headers.get('location')).searchParams.get('state');
+  const cookie=start.headers.get('set-cookie').split(';')[0];
+  const res=await companies.fetch(new Request(origin+'/_beta/google/callback?code=demo&state='+state,{headers:{cookie}}),env);
+  assert.equal(hits,step+1);
+  assert.equal(res.status,403);
+  assert.doesNotMatch(res.headers.get('set-cookie')||'',/salego-beta-session/);
+ }
 });
