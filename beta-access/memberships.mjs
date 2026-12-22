@@ -98,7 +98,8 @@ export async function members(req,env,owner,moderator){
  try{
   if(req.method==='GET'&&path==='/members/feed'){
    if(!db)return reply([]);
-   return reply(await rows(sql(db,`SELECT ${fields} ${join} WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? ORDER BY p.created DESC`,day(),day(),Date.now())));
+   return reply(await rows(sql(db,`SELECT ${fields},a.saved,a.redeemed ${join}
+    LEFT JOIN promo_activity a ON a.promo=p.id AND a.viewer=? WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? ORDER BY p.created DESC`,owner,day(),day(),Date.now())));
   }
   if(path!=='/members/account')return fail('Ruta no disponible.',404);
   if(req.method==='GET'){
@@ -107,7 +108,11 @@ export async function members(req,env,owner,moderator){
     (SELECT COUNT(*) FROM promotions p WHERE p.owner=m.owner AND p.membership_ref=m.ref
      AND p.state IN ('pending','published') AND p.ends>=?) AS used
     FROM memberships m WHERE owner=?`,day(),owner));
-   const mine=await rows(sql(db,'SELECT '+fields+` FROM promotions p WHERE owner=? AND membership_ref IN (SELECT ref FROM memberships) ORDER BY CASE WHEN state IN ('pending','published') AND ends>=? THEN 0 ELSE 1 END,created DESC LIMIT 50`,owner,day()));
+   const mine=await rows(sql(db,'SELECT '+fields+`,
+    (SELECT count(*) FROM promo_activity a WHERE a.promo=p.id) AS views,
+    (SELECT count(*) FROM promo_activity a WHERE a.promo=p.id AND saved=1) AS saves,
+    (SELECT count(*) FROM promo_activity a WHERE a.promo=p.id AND redeemed IS NOT NULL) AS redemptions
+    FROM promotions p WHERE owner=? AND membership_ref IN (SELECT ref FROM memberships) ORDER BY CASE WHEN state IN ('pending','published') AND ends>=? THEN 0 ELSE 1 END,created DESC LIMIT 50`,owner,day()));
    const queue=moderator?await rows(sql(db,`SELECT ${fields} ${join} WHERE p.state='pending' AND p.owner<>? AND p.ends>=? AND m.until_ms>? ORDER BY p.created LIMIT 50`,owner,day(),Date.now())):[];
    return reply({enabled:enabled(env),subs:subs.map(s=>({...s,active:s.until_ms>Date.now()})),mine,queue});
   }
@@ -116,6 +121,30 @@ export async function members(req,env,owner,moderator){
   const raw=await req.text();
   if(raw.length>4000)return fail('Formulario demasiado extenso.');
   const b=JSON.parse(raw);
+  if(b.action==='redeem'){
+   const code=String(b.code||'').trim().toUpperCase();
+   if(!/^[A-F0-9]{10}$/.test(code))return fail('Revisa los 10 caracteres del código.');
+   const now=Date.now();
+   const result=await sql(db,`UPDATE promo_activity SET redeemed=?,code=NULL,expires=NULL
+    WHERE code=? AND expires>? AND redeemed IS NULL AND promo IN
+    (SELECT p.id ${join} WHERE p.owner=? AND p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>?)`,
+    now,code,now,owner,day(),day(),now).run();
+   return result.meta.changes?reply({ok:true}):fail('Código inválido, vencido o ya utilizado.',409);
+  }
+  if(['view','save','unsave','issue'].includes(b.action)&&typeof b.id==='string'){
+   const code=crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase();
+   const expires=Date.now()+600000;
+   const issue=b.action==='issue';
+   const update=issue?'code=excluded.code,expires=excluded.expires WHERE redeemed IS NULL':
+    b.action==='view'?'saved=promo_activity.saved':'saved=excluded.saved';
+   const result=await sql(db,`INSERT INTO promo_activity(promo,viewer,saved,code,expires)
+    SELECT p.id,?,?,?,? ${join} WHERE p.id=? AND p.owner<>? AND p.state='published'
+    AND p.starts<=? AND p.ends>=? AND m.until_ms>?
+    ON CONFLICT(promo,viewer) DO UPDATE SET ${update}`,
+    owner,Number(b.action==='save'),issue?code:null,issue?expires:null,b.id,owner,day(),day(),Date.now()).run();
+   if(!result.meta.changes)return fail('Este beneficio ya se usó o no está disponible.',409);
+   return reply(issue?{code,expires}:{ok:true});
+  }
   if(b.action==='subscribe')return await subscribe(env,owner,b);
   if(['sync','cancel','resume'].includes(b.action)&&Object.hasOwn(tiers,b.plan)&&enabled(env)){
    const sub=await sql(db,'SELECT * FROM memberships WHERE owner=? AND plan=?',owner,b.plan).first();

@@ -40,7 +40,7 @@ const SalegoPlans=(()=>{
   const summary=active?`<article><b>Mis descuentos</b><strong>${used} de ${limit} cupos usados</strong>
    <progress style="width:100%;accent-color:#d99d39" aria-label="Cupos usados" max="${limit}" value="${used}"></progress>
    <small>Los descuentos en revisión y publicados ocupan un cupo hasta su vencimiento o retiro.</small></article>`:'';
-  const status=p=>p.ends<today()&&['published','pending'].includes(p.state)?'Vencido':p.state==='published'&&p.starts>today()?'Programado':labels[p.state];
+  const status=p=>!active&&p.state==='published'?'Sin cobertura':p.ends<today()&&['published','pending'].includes(p.state)?'Vencido':p.state==='published'&&p.starts>today()?'Programado':labels[p.state];
   function field(name,title,type,max){
    return `<label>${title}<input required type="${type}" name="${name}" value="${E(d[name]??'')}" ${type==='number'?'min="1" max="100"':type==='text'?'minlength="2" maxlength="'+max+'"':''}></label>`;
   }
@@ -53,11 +53,70 @@ const SalegoPlans=(()=>{
   ${active&&used>=limit?'Sin cupos disponibles. Puedes guardar el borrador.':active?'<button class="btn sgGold" value="submit">Enviar a revisión</button>':'El borrador queda en este navegador. Para enviarlo necesitas un plan de negocio activo.'}</form></details>
   ${data.mine.map(p=>coupon(p)+status(p)+(['pending','published'].includes(p.state)?btn('withdraw','Retirar',p.id):'')).join('')}`;
  }
+ function company(root){
+  const data=root.info,sub=data.subs.find(x=>x.plan!=='personal'&&(x.active||x.state!=='cancelled'));
+  const tabs={offers:'Promociones',stats:'Estadísticas',plan:'Suscripción'};
+  const tab=root.section||'offers';
+  const total=field=>data.mine.reduce((sum,p)=>sum+(p[field]||0),0);
+  const metrics=[['views','Aperturas'],['saves','Guardados'],['redemptions','Canjes']];
+  const cards=metrics.map(([key,name])=>`<div><strong>${total(key)}</strong>${name}</div>`).join('');
+  const stats=`<div class="sgStats">${cards}</div>
+   <p>Últimas 50 promociones del contrato actual. Cada perfil cuenta una vez por cupón abierto. Los guardados son actuales y los canjes requieren validación.</p>
+   ${data.mine.map(p=>`<article><b>${E(p.merchant)} · ${p.discount}%</b><small>${E(p.starts)} — ${E(p.ends)}</small>
+    ${metrics.map(([key,name])=>`<div class="sgMetric"><span>${name}</span><progress max="${Math.max(1,p.views)}" value="${p[key]}"></progress><b>${p[key]}</b></div>`).join('')}</article>`).join('')||'Aquí aparecerán los resultados de tu primera promoción.'}`;
+  const collect=`<details class="sgCollect"><summary>Validar canje</summary>
+   <form data-redeem><label>Código del cliente<input required name="code" autocomplete="off" maxlength="10" pattern="[a-fA-F0-9]{10}" placeholder="10 caracteres"></label>
+   <button class="btn sgGold">Confirmar canje</button></form></details>`;
+  root.querySelector('div').innerHTML=`<div class="sgHead"><div><b>SaleGo <em>Empresas</em></b><small>${sub?plans[sub.plan][0]+(sub.active?' · Activo':' · Pendiente'):'Sin plan activo'}</small></div><a href="/">Volver a SaleGo</a></div>
+   <div class="sgMenu">${Object.entries(tabs).map(([k,v])=>btn('section',v,k,k===tab)).join('')}</div>
+   <section class="panel"><h2>${tabs[tab]}</h2>
+   ${tab==='stats'?stats:tab==='plan'?(data.enabled?'Renovación mensual con Mercado Pago.':'Vista previa · Pagos aún no habilitados.')+tier('business',data)+tier('premium',data):
+    (sub?.active?collect:'<p>Prepara tu primer descuento. Activa un plan en Suscripción para enviarlo a revisión.</p>')+editor(data)}</section>`;
+ }
+ function customer(p){
+  return `<details class="sgTicket" data-offer="${E(p.id)}"><summary><strong>${p.discount}%</strong><span>${E(p.merchant)}<small>${E(p.place)}</small></span></summary>
+   <p>${E(p.terms)}</p><small>Del ${E(p.starts)} al ${E(p.ends)}</small>
+   <div>${btn(p.saved?'unsave':'save',p.saved?'♥ Guardado':'♡ Guardar',p.id)}
+   ${p.redeemed?'Canje realizado':btn('issue','Obtener código',p.id,true)}</div><output></output></details>`;
+ }
+ document.addEventListener('toggle',e=>{
+  const ticket=e.target;
+  if(ticket.open&&ticket.matches('#sgFeed [data-offer]'))api({action:'view',id:ticket.dataset.offer}).catch(()=>{});
+ },true);
+ document.addEventListener('click',async e=>{
+  const b=e.target.closest('#sgFeed [data-sg]');
+  if(!b||b.disabled)return;
+  const out=b.closest('details').querySelector('output'),action=b.dataset.sg;
+  b.disabled=true;
+  try{
+   const result=await api({action,id:b.dataset.key});
+   if(action==='issue'){
+    out.textContent='Muestra este código en caja · '+result.code+' · Hasta las '+new Date(result.expires).toLocaleTimeString('es-CL')+'. Un canje por perfil. Un código nuevo invalida el anterior.';
+    b.textContent='Renovar código';
+   }else{
+    b.dataset.sg=action==='save'?'unsave':'save';
+    b.textContent=action==='save'?'♥ Guardado':'♡ Guardar';
+   }
+  }catch(err){out.textContent=err.message}
+  finally{b.disabled=false}
+ });
+ function openCompany(returnPlan){
+  document.body.classList.add('sgBusiness');
+  document.title='SaleGo Empresas';
+  const root=document.createElement('section');
+  root.id='sgCompany';
+  root.className='sg';
+  root.innerHTML='<p role="status" aria-live="polite"></p><div></div>';
+  document.body.append(root);
+  if(returnPlan){root.returnPlan=returnPlan;root.section='plan';history.replaceState(null,'','/?empresas')}
+  run(root);
+ }
  function draw(root){
+  if(root.id==='sgCompany')return company(root);
   const data=root.info,biz=root.biz;
   root.querySelector('div').innerHTML=`<div class="sgTabs">${btn('person','Personas','',!biz)}${btn('biz','Pymes y empresas','',biz)}</div>
   ${data.enabled?'Renovación mensual con Mercado Pago.':'Vista previa · Pagos aún no habilitados.'}
-  ${biz?tier('business',data)+tier('premium',data)+editor(data):
+  ${biz?(betaSandbox?'<a class="btn sgGold" href="/?empresas">Abrir SaleGo Empresas</a>':tier('business',data)+tier('premium',data)):
   '<article><b>Personas Free · $0</b>Beneficios, billetera, favoritos y ahorro.</article>'+tier('personal',data)+(data.subs.some(s=>s.plan==='personal'&&s.active)?week():'')}
   ${data.queue.length?'<h3>Revisión de comercios</h3>'+data.queue.map(p=>coupon(p)+btn('approve','Publicar',p.id)+btn('reject','Rechazar',p.id)).join(''):''}`;
  }
@@ -76,7 +135,7 @@ const SalegoPlans=(()=>{
   status.textContent='Consultando…';
   try{
    if(root.id==='sgFeed'){
-    content.innerHTML=(await api(null,'feed')).map(coupon).join('')||'Sin descuentos directos vigentes.';
+    content.innerHTML=(await api(null,'feed')).map(customer).join('')||'Sin descuentos directos vigentes.';
    }else{
     if(body){
      const result=await api(body);
@@ -92,7 +151,7 @@ const SalegoPlans=(()=>{
     }
     if(root.isConnected)draw(root);
    }
-   status.textContent=body?.action==='submit'?'Enviado a revisión.':'';
+   status.textContent=body?.action==='submit'?'Enviado a revisión.':body?.action==='redeem'?'Canje confirmado.':'';
   }catch(err){status.textContent=err.message}
   finally{root.busy=content.inert=false}
  }
@@ -100,19 +159,21 @@ const SalegoPlans=(()=>{
   if(e.target.open&&['sgPlans','sgFeed'].includes(e.target.id))run(e.target);
  },true);
  document.addEventListener('click',e=>{
-  const button=e.target.closest('#sgPlans [data-sg]');
+  const button=e.target.closest('#sgPlans [data-sg],#sgCompany [data-sg]');
   if(!button)return;
-  const root=button.closest('#sgPlans'),{sg:action,key}=button.dataset;
+  const root=button.closest('#sgPlans,#sgCompany'),{sg:action,key}=button.dataset;
+  if(action==='section'){root.section=key;draw(root);root.querySelector('[role=status]').textContent='';return}
   if(['biz','person'].includes(action)){root.biz=action==='biz';draw(root);return}
   if(action==='cancel'&&!confirm('¿Cancelar la renovación de '+plans[key][0]+'? Mantendrás el acceso por el período pagado.'))return;
   if(action==='withdraw'&&!confirm('¿Retirar este descuento?'))return;
   run(root,{action,...(['resume','cancel','sync'].includes(action)?{plan:key}:{id:key})});
  });
  document.addEventListener('submit',e=>{
-  const f=e.target,root=f.closest('#sgPlans');
+  const f=e.target,root=f.closest('#sgPlans,#sgCompany');
   if(!root)return;
   e.preventDefault();
   const b=Object.fromEntries(new FormData(f)),plan=f.dataset.plan;
+  if(f.hasAttribute('data-redeem'))return run(root,{action:'redeem',code:b.code});
   if(plan)return run(root,{action:'subscribe',email:b.email.trim(),amount:plans[plan][1],plan,accept:true});
   b.discount=Number(b.discount);
   const preview=f.querySelector('[data-preview]');
@@ -121,6 +182,9 @@ const SalegoPlans=(()=>{
   preview.innerHTML=(save('merchant-draft',b)?'Borrador guardado en este navegador.':'No se pudo guardar.')+coupon(b);
  });
  window.addEventListener('load',()=>{
+  const params=new URLSearchParams(location.search);
+  if(betaSandbox&&params.has('empresas'))return openCompany();
+  if(betaSandbox&&params.get('membership')==='return'&&['business','premium'].includes(params.get('tier')))return openCompany(params.get('tier'));
   if(betaSandbox&&new URLSearchParams(location.search).get('membership')==='return'){
    go('account');
    const root=document.getElementById('sgPlans');

@@ -11,3 +11,8 @@ CREATE TABLE IF NOT EXISTS promotions (
 );
 CREATE INDEX IF NOT EXISTS promotion_owner ON promotions(owner,state);
 CREATE INDEX IF NOT EXISTS promotion_feed ON promotions(state,ends);
+CREATE TABLE IF NOT EXISTS promo_activity (
+ promo TEXT NOT NULL, viewer TEXT NOT NULL, saved INTEGER NOT NULL DEFAULT 0,
+ code TEXT UNIQUE, expires INTEGER, redeemed INTEGER,
+ PRIMARY KEY(promo,viewer)
+);

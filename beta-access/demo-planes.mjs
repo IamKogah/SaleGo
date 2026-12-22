@@ -58,7 +58,7 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
 const profiles={'/':'A'.repeat(43),'/revision':'B'.repeat(43),'/cliente':'C'.repeat(43)};
 const style=`<style>#lab{background:#221e19;color:#ffdc81;font:600 15px system-ui;text-align:center;padding:12px;position:relative;z-index:99}
 #lab a,.choice{display:inline-block;background:#ffda68;color:#241909;padding:12px;border-radius:14px;margin:4px;text-decoration:none;border:0;font:600 15px system-ui;cursor:pointer}</style>`;
-const nav=`<div id="lab">DEMO LOCAL · Sin cobros · ${keep?'Guardado local':'Temporal'}<br><a href="/">Mi negocio</a><a href="/revision">Revisión</a><a href="/cliente">Cliente</a></div>`;
+const nav=`<div id="lab">DEMO LOCAL · Sin cobros · ${keep?'Guardado local':'Temporal'}<br><a href="/?empresas">Empresas</a><a href="/revision">Revisión</a><a href="/cliente">Cliente</a></div>`;
 function html(path){
  const profile=profiles[path];
  return asset('/index.html').toString().replace('<head>',`<head><meta name="beta-profile" content="${profile}">${style}`)
@@ -71,7 +71,7 @@ function html(path){
   if(!location.search && !document.querySelector('#sgPlans[open]')){
    go(role==='/cliente'?'brands':'account');
    const root=document.querySelector(role==='/cliente'?'#sgFeed':'#sgPlans');
-   if(root){root.biz=role==='/';root.open=true}
+   if(root){root.biz=false;root.open=true}
   }
  });
  </script></body>`);
@@ -133,7 +133,7 @@ server.on('error',error=>{
 });
 server.listen(keep&&!process.argv.includes('--puerto-libre')?48731:0,'127.0.0.1',()=>{
  const origin=env.BETA_ORIGIN='http://127.0.0.1:'+server.address().port;
- console.log('SaleGo | DEMO LOCAL | '+origin+'/');
+ console.log('SaleGo | DEMO LOCAL | '+origin+'/?empresas');
  console.log(keep?'Ctrl+C para terminar. Datos simulados guardados en '+storage:'Ctrl+C para terminar. Los contratos y descuentos de prueba se borran al cerrar.');
- if(process.platform==='win32'&&process.argv.includes('--open'))spawn('explorer.exe',[origin],{stdio:'ignore'}).on('error',()=>console.log('Abre el enlace en tu navegador.'));
+ if(process.platform==='win32'&&process.argv.includes('--open'))spawn('explorer.exe',[origin+'/?empresas'],{stdio:'ignore'}).on('error',()=>console.log('Abre el enlace en tu navegador.'));
 });

@@ -6,13 +6,19 @@ Candidata sobre #77, sin cobros por defecto. Mi cuenta → Planes y suscripcione
 
 Con Git y Node.js 24 o superior, ejecutar `probar-planes.cmd` desde la raíz de esta rama. También se puede usar `node beta-access/demo-planes.mjs` en Windows, macOS o Linux y abrir la dirección que imprime. No requiere npm, Wrangler, cuenta externa ni claves. Usa solo datos ficticios.
 
-1. En **Mi negocio**, elegir Negocios Plus o Premium y simular la suscripción. Probar primero **Dejar pendiente**, luego **Continuar simulación** y **Aprobar pago simulado**.
-2. Abrir **Crear descuento**, completar un beneficio vigente hoy y enviarlo a revisión. Comprobar que ocupa un cupo.
+1. En **Empresas → Suscripción**, elegir Negocios Plus o Premium y simular la suscripción. Probar primero **Dejar pendiente**, luego **Continuar simulación** y **Aprobar pago simulado**.
+2. Abrir **Promociones → Crear descuento**, completar un beneficio vigente hoy y enviarlo a revisión. Comprobar que ocupa un cupo.
 3. Cambiar a **Cliente** y confirmar que todavía no aparece. En **Revisión**, publicar o rechazar la solicitud. Volver a **Cliente** para ver el resultado.
-4. Volver a **Mi negocio** y retirar la promoción. Comprobar que el contador baja. Cancelar la renovación para verificar que el acceso cubre el período pagado.
+4. En **Cliente**, abrir un cupón, guardarlo y pulsar **Obtener código**. En **Empresas → Promociones → Validar canje**, introducir los 10 caracteres y confirmar. Revisar **Estadísticas** y retirar la promoción desde **Promociones**. Comprobar que el contador baja. Cancelar la renovación para verificar que el acceso cubre el período pagado.
 5. Detener con Ctrl+C. Por defecto, la demo es temporal. Para conservar suscripciones, cupos y promociones entre sesiones, usar `probar-planes.cmd guardar` desde el inicio de cada sesión o `node beta-access/demo-planes.mjs --guardar`. En Windows usa `%LOCALAPPDATA%\SaleGo-Demo\planes.sqlite` y el puerto local 48731. En macOS y Linux usa `~/SaleGo-Demo/planes.sqlite`. Los datos son ficticios y locales. La demo temporal no modifica la base persistente. Los borradores pueden quedar guardados en el navegador. El servidor solo escucha en 127.0.0.1 y no debe exponerse mediante túneles.
 
 La demo utiliza el código de membresías con SQLite local y respuestas simuladas del proveedor. Los perfiles de demostración no prueban el inicio de sesión de GitHub. La siguiente etapa sí requiere un entorno independiente.
+
+## Portal de empresas
+
+El portal se abre en `/?empresas` dentro de la beta y mantiene el perfil existente. Los recuentos de las últimas 50 promociones del contrato se calculan en el servidor. Una apertura se cuenta por perfil y promoción. Guardar o solicitar código también implica abrir el cupón. Guardados refleja los actuales dentro de los cupones de negocios. El código dura diez minutos y reemplaza al anterior. Se permite un canje por perfil y promoción, solo para el comercio propietario y con descuento y plan vigentes.
+
+La demo añade la tabla `promo_activity` al iniciar sin borrar el historial previo. Antes de desplegar en D1 aplicar de nuevo `beta-access/memberships.sql` para crearla. Para una beta con terceros falta definir conservación de datos y límites de intentos. Las estadísticas comienzan con el uso de esta versión.
 
 ## Preparación en un entorno aislado
 
