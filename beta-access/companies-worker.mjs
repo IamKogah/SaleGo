@@ -1,3 +1,4 @@
+import * as companyPanel from './company-admin.mjs';
 import beta from './integration.mjs';
 
 // Dedicated beta. No scheduled billing or production credentials.
@@ -12,7 +13,7 @@ export default {
    ASSETS:env.ASSETS,SALEGO_DB:env.SALEGO_DB,BETA_ORIGIN:companyOrigin,
    BETA_SESSION_KEY:env.BETA_SESSION_KEY,BETA_ALLOWED_GITHUB_IDS:env.BETA_ALLOWED_GITHUB_IDS,
    GITHUB_CLIENT_ID:env.GITHUB_CLIENT_ID,GITHUB_CLIENT_SECRET:env.GITHUB_CLIENT_SECRET,
-   SALEGO_REVIEWER_ID:env.SALEGO_REVIEWER_ID,MP_SUBSCRIPTIONS:'disabled',PRIVATE_COMPANIES:true
+   SALEGO_REVIEWER_ID:env.SALEGO_REVIEWER_ID,MP_SUBSCRIPTIONS:'disabled',PRIVATE_COMPANIES:true,companyPanel,companyAdminId:'367581084'
   });
   if(url.pathname==='/_beta/callback'&&response.headers.get('location')==='/')
    response.headers.set('location','/?empresas');

@@ -49,7 +49,7 @@ function lookup(run){
  if(found.length!==1||!(/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(found[0].uuid)))throw Error('No se pudo identificar la base de pruebas.');
  return found[0].uuid;
 }
-export function remote(mode,run,configure,expected,onVerified=()=>{}){
+export function remote(mode,run,configure,expected,onVerified=()=>{},extended=expected){
  if(!['revisar','crear'].includes(mode))throw Error('Modo inválido.');
  let id=lookup(run);
  if(!id&&mode==='crear'){
@@ -65,9 +65,9 @@ export function remote(mode,run,configure,expected,onVerified=()=>{}){
   current=inspect(run,'--remote');
  }
  if(!current.length&&mode==='revisar')return 'Base de pruebas vacía. Para inicializarla usa preparar-beta.cmd crear';
- if(JSON.stringify(current)!==JSON.stringify(expected))throw Error('La estructura remota no coincide. No se intentará reemplazar ni eliminar tablas.');
+ if(JSON.stringify(current)!==JSON.stringify(expected)&&JSON.stringify(current)!==JSON.stringify(extended))throw Error('La estructura remota no coincide. No se intentará reemplazar ni eliminar tablas.');
  onVerified(id);
- return 'D1 remota verificada · '+name+' · 3 tablas y 2 índices. Sin despliegue.';
+ return 'D1 remota verificada · '+name+' · '+(current.length-2)+' tablas y 2 índices. Sin despliegue.';
 }
 export async function prepare(mode,afterChecks){
  if(!['local','revisar','crear','conectar'].includes(mode))throw Error('Usa local, revisar, crear o conectar.');
@@ -84,7 +84,7 @@ export async function prepare(mode,afterChecks){
   }
   configure(localId);
   writeFileSync(join(dir,'schema.sql'),schema);
-  for(const f of ['check-binding','integration','memberships','worker','release-check','e11-hashes']){
+  for(const f of ['company-admin','company-ui','check-binding','integration','memberships','worker','release-check','e11-hashes']){
    writeFileSync(join(dir,f+'.mjs'),readFileSync(join(here,f+'.mjs')));
   }
   for(const [path,hash] of Object.entries(hashes)){
@@ -98,6 +98,20 @@ export async function prepare(mode,afterChecks){
   run('d1','execute','SALEGO_DB','--local','--file','schema.sql','--yes');
   const expected=inspect(run,'--local');
   if(expected.length!==5)throw Error('Esquema local incompleto.');
+  const extension=readFileSync(join(here,'admin.sql'),'utf8').replaceAll('\r\n','\n');
+  if(digest(extension)!=='ebd2b17c71436550f5cbaa2ca0a5c359faac87685737ee66749356a5b13cda21')throw Error('Extensión sin verificar.');
+  writeFileSync(join(dir,'admin.sql'),extension);
+  run('d1','execute','SALEGO_DB','--local','--file','admin.sql','--yes');
+  const extended=inspect(run,'--local');
+  if(extended.length!==6)throw Error('Esquema de administración incompleto.');
+  function migrate(){
+   if(mode!=='conectar'||!verifiedId)throw Error('Se requiere conexión verificada.');
+   const before=JSON.stringify(inspect(run,'--remote'));
+   if(before===JSON.stringify(extended))return;
+   if(before!==JSON.stringify(expected))throw Error('Base modificada. Actualización detenida.');
+   run('d1','execute','SALEGO_DB','--remote','--file','admin.sql','--yes');
+   if(JSON.stringify(inspect(run,'--remote'))!==JSON.stringify(extended))throw Error('No se confirmó la tabla de administración.');
+  }
   run('deploy','--dry-run');
   console.log('Worker y D1 local verificados. Pagos deshabilitados.');
   if(mode==='local'||mode==='conectar'){
@@ -105,7 +119,7 @@ export async function prepare(mode,afterChecks){
    console.log('Cuenta y catálogo locales verificados. Acceso anónimo bloqueado.');
   }
   if(mode!=='local'){
-   const result=remote(mode==='conectar'?'revisar':mode,run,configure,expected,id=>{verifiedId=id});
+   const result=remote(mode==='conectar'?'revisar':mode,run,configure,expected,id=>{verifiedId=id},extended);
    console.log(result);
    if(mode==='conectar'){
     if(!verifiedId||verifiedId===localId)throw Error('No se confirmó la base de pruebas.');
@@ -114,7 +128,7 @@ export async function prepare(mode,afterChecks){
     console.log('Conexión temporal Worker local → D1 remota verificada. Sin despliegue ni cobros.');
    }
   }
-  if(afterChecks)await afterChecks({dir,run,config,database_id:verifiedId||localId});
+  if(afterChecks)await afterChecks({dir,run,config,migrate,database_id:verifiedId||localId});
  }finally{rmSync(dir,{recursive:true,force:true,maxRetries:3})}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

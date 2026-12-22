@@ -1,0 +1,159 @@
+// The browser functions are self-contained. No user inputs are interpolated in executable code.
+export function enhance(admin){
+ return '<script>('+attach.toString()+')('+Boolean(admin)+')</script>';
+}
+function attach(admin){
+ function refresh(){
+  const root=document.querySelector('#sgCompany'),head=root?.querySelector('.sgHead');
+  if(head&&!head.dataset.tools){
+   head.dataset.tools='1';
+   const box=document.createElement('div');
+   if(admin)box.innerHTML='<a class="btn sgGold" href="/admin">Administración →</a>';
+   if(root.info?.suspended)box.append(' Publicaciones suspendidas. Contacta a SaleGo.');
+   for(const item of root.info?.notes||[]){
+    const p=document.createElement('p');
+    p.textContent=item.merchant+' · Corrección solicitada: '+item.note+' · Envía una nueva versión en Crear descuento.';
+    box.append(p);
+   }
+   head.after(box);
+  }
+  for(const el of document.querySelectorAll('#sgFeed [data-offer]:not([data-report])')){
+   el.dataset.report='1';
+   const box=document.createElement('details');
+   box.innerHTML='<summary>Reportar cambio</summary><select aria-label="Motivo"><option>Vigencia</option><option>Tope</option><option>Condiciones</option><option>Otro</option></select> <button type="button" class="btn">Enviar reporte</button><p role="status"></p>';
+   el.append(box);
+   const button=box.querySelector('button');
+   button.onclick=async()=>{
+    button.disabled=true;
+    try{
+     const res=await fetch('/members/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'report',id:el.dataset.offer,reason:box.querySelector('select').value})});
+     box.querySelector('p').textContent=res.ok?'Reporte recibido.':res.status===409?'Ya existe un reporte o el cupón no admite reportes.':'Vuelve a iniciar sesión.';
+    }catch{button.disabled=false;box.querySelector('p').textContent='Revisa tu conexión.'}
+   };
+  }
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  new MutationObserver(refresh).observe(document.body,{subtree:true,childList:true});
+  refresh();
+ });
+}
+export function page(admin){
+ if(!admin)return new Response('Sin acceso.',{status:403});
+ return new Response(`<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Administración · SaleGo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141310;color:#fcf7ee;font:16px/1.45 system-ui;color-scheme:dark;--gold:#ffd36d;--line:#433c31}
+main{max-width:1050px;margin:auto;padding:22px clamp(16px,4vw,42px) calc(50px + env(safe-area-inset-bottom))}
+header,nav,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}header b{font-size:23px;letter-spacing:-1px}
+em,a,small,output{color:var(--gold);font-style:normal}a{padding:10px 0;text-decoration:none}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,40px);letter-spacing:-1.4px}h2{font-size:21px}h3{font-size:18px}p,span,time{color:#cec6b9;font-size:14px}
+button,input,textarea{font:inherit;background:#26231e;color:inherit;border:1px solid var(--line);border-radius:13px;padding:10px 14px;min-height:44px;cursor:pointer}
+button{font-size:14px;font-weight:600}button:hover,:focus-visible{outline:2px solid var(--gold)}[aria-current=true],.primary{background:var(--gold);color:#211804;border-color:transparent}
+nav,.actions{justify-content:flex-start}nav{margin:23px 0}nav button{flex:1}
+.row{margin:20px 0}#metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}
+article,.tile,dialog{padding:18px;border-radius:19px;background:#221f1b;border:1px solid var(--line);overflow-wrap:anywhere}
+.tile{display:grid;gap:6px}.tile:first-child{background:linear-gradient(115deg,#48351b,#2d261c);border-color:#75542a}
+strong{font-size:30px;letter-spacing:-1px}article{display:grid;gap:9px;margin-top:12px}article b{color:var(--gold)}.actions{margin-top:6px}
+small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#000a}textarea,input{width:100%;cursor:text}textarea{margin:12px 0}output{display:block;margin:8px 0}
+@media(max-width:960px){#metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){nav button{flex:1 1 42%}.tile{padding:10px;gap:3px}.tile span{font-size:13px}strong{font-size:24px}#metrics{gap:6px}article{padding:15px}nav{margin:16px 0}.row{margin:14px 0}}
+@media(max-width:355px){.tile{padding:8px}.tile span{font-size:12px}}
+</style>
+<main><header><b>Sale<em>Go</em> <span> / Administración</span></b><a href="/?empresas">Volver a Empresas</a></header>
+<div class="row"><div><small>BETA PRIVADA</small><h1>Resumen general</h1></div><button id="reload">Actualizar</button></div>
+<section id="metrics"></section><p>Perfiles con actividad registrada · Ingresos de la beta en CLP · Cobros deshabilitados</p>
+<nav aria-label="Administración"></nav><div class="row"><h2></h2><span id="count"></span></div>
+<input id="search" type="search" placeholder="Buscar por comercio o comuna" aria-label="Buscar"><output role="status"></output><section id="list"></section></main>
+<dialog><form method="dialog"><h3></h3><p></p><textarea maxlength="300" minlength="3" aria-label="Cambio solicitado" placeholder="Explica qué debe corregir el negocio"></textarea><div class="actions"><button value="cancel" formnovalidate>Cancelar</button><button class="primary" value="yes">Confirmar</button></div></form></dialog>
+<script>(${dashboardUI.toString()})()</script></html>`,{headers:{'Content-Type':'text/html; charset=utf-8'}});
+}
+function dashboardUI(){
+ const $=s=>document.querySelector(s),status=$('output'),search=$('#search'),dialog=$('dialog'),note=$('textarea');
+ const tabs=['Promociones','Empresas','Suscripciones','Reportes'];
+ const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const date=n=>new Date(n).toLocaleDateString('es-CL',{timeZone:'America/Santiago'});
+ let data,tab=0,commands=[],busy=false;
+ function button(label,op,item,primary=false){
+  const i=commands.push({label,op,item})-1;
+  return '<button data-action="'+i+'" class="'+(primary?'primary':'')+'">'+label+'</button>';
+ }
+ function draw(){
+  if(!data)return;
+  commands=[];
+  const {metrics:m,offers,companies,reports,now,today}=data;
+  const pending=offers.filter(p=>p.state==='pending'&&p.ends>=today).length;
+  const open=reports.filter(r=>r.value==='open').length;
+  $('#metrics').innerHTML=[['Pendientes',pending],['Perfiles',m.profiles],['Empresas',m.companies],['En prueba',m.trials],['Pagados',m.paid],['Ingresos','$0']].map(([k,v])=>'<div class="tile"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
+  $('nav').innerHTML=tabs.map((t,i)=>'<button aria-current="'+(i===tab)+'" data-tab="'+i+'">'+t+(i===3&&open?' · '+open:'')+'</button>').join('');
+  $('h2').textContent=tabs[tab];
+  const map=new Map(companies.map(c=>[c.id,c]));
+  const promo=new Map(offers.map(o=>[o.id,o]));
+  search.placeholder=tab===1||tab===2?'Buscar por comercio':'Buscar por comercio o comuna';
+  const rows=tab===0?[...offers].sort((a,b)=>Number(b.state==='pending')-Number(a.state==='pending')):tab===3?[...reports].sort((a,b)=>Number(b.value==='open')-Number(a.value==='open')):companies;
+  const cards=[];
+  for(const r of rows){
+   const p=tab===3?promo.get(r.id):tab===0?r:null;
+   const c=p?map.get(p.company):r;
+   const title=p?p.merchant:c.merchant||'Empresa '+c.id.slice(0,6);
+   if(!(title+' '+(p?.place||'')).toLowerCase().includes(search.value.trim().toLowerCase()))continue;
+   const paused=c?.access==='suspend',verified=c?.verified==='verify';
+   let actions='',info='',tag='';
+   if(p){
+    tag=({pending:'En revisión',rejected:'Rechazada',withdrawn:'Retirada',published:'Publicada'})[p.state]||'';
+    if(['published','pending'].includes(p.state)){
+     if(p.ends<today)tag='Vencida';
+     else if(paused||!p.covered)tag='Sin cobertura';
+     else if(p.state==='published'&&p.starts>today)tag='Programada';
+    }
+    info='<p>'+esc(p.place)+' · '+esc(p.starts)+' al '+esc(p.ends)+'</p><div>'+esc(p.terms)+'</div>';
+    if(tab===3){
+     tag=(r.value==='open'?'Abierto':'Resuelto')+' · '+esc(r.note)+' · '+date(r.stamp);
+     if(r.value==='open')actions=button('Resolver','resolve',r,true);
+    }else if(p.state==='pending'&&!p.mine){
+     if(!paused&&p.covered&&p.ends>=today)actions=button('Aprobar','approve',p,true);
+     actions+=button('Pedir corrección','correct',p)+button('Rechazar','reject',p);
+    }
+    if(!p.mine&&p.state==='published')actions+=button('Retirar publicación','remove',p);
+    if(p.mine&&p.state==='pending')info+='<p>Tu promoción necesita otro revisor.</p>';
+   }else{
+    tag=(paused?'Suspendida':verified?'Verificada':'Sin verificar')+' · '+esc(c.id.slice(0,6));
+    info='<p>'+(c.plan==='premium'?'Premium':'Negocios Plus')+' · '+(c.state==='trial'?'Prueba':'Contrato')+' · '+(c.until_ms>now?'Hasta ':'Finalizó el ')+date(c.until_ms)+'</p>';
+    if(!c.mine&&tab===1)actions=button(verified?'Quitar verificación':'Verificar',verified?'unverify':'verify',c)+button(paused?'Reactivar':'Suspender',paused?'restore':'suspend',c);
+    if(!c.mine&&tab===2&&c.state==='trial'){
+     actions=button('Extender 7 días','extend',c);
+     if(c.until_ms>now)actions+=button(c.plan==='premium'?'Pasar a Plus':'Pasar a Premium',c.plan==='premium'?'business':'premium',c)+button('Finalizar prueba','stop',c);
+    }
+   }
+   cards.push('<article><small>'+tag+(c?.mine?' · Tu cuenta':'')+'</small><h3>'+(p?'<b>'+esc(p.discount)+'%</b> · ':'')+esc(title)+'</h3>'+info+(actions?'<div class="actions">'+actions+'</div>':'')+'</article>');
+  }
+  $('#count').textContent=cards.length+(cards.length===1?' resultado':' resultados');
+  $('#list').innerHTML=cards.join('')||'<article>'+(search.value?'No hay coincidencias.':tab===3?'Sin reportes por ahora.':'Sin registros por ahora.')+'</article>';
+ }
+ async function load(body){
+  if(busy)return;
+  busy=true;$('main').inert=true;status.textContent='Actualizando…';
+  try{
+   if(body){
+    const res=await fetch('/members/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!res.ok)throw Error((await res.json()).error);
+   }
+   const res=await fetch('/members/admin',{cache:'no-store'});
+   if(!res.ok)throw Error('No se pudo consultar el panel. Vuelve a iniciar sesión.');
+   data=await res.json();draw();status.textContent=body?'Cambio guardado.':'';
+  }catch(e){status.textContent=e.message+' Actualiza antes de repetir.'}
+  finally{busy=false;$('main').inert=false}
+ }
+ $('nav').onclick=e=>{if(e.target.dataset.tab){tab=Number(e.target.dataset.tab);search.value='';status.textContent='';draw()}};
+ $('#list').onclick=e=>{
+  const cmd=commands[e.target.dataset.action];
+  if(!cmd||busy)return;
+  const {label,op,item}=cmd;
+  $('dialog h3').textContent=label;
+  $('dialog p').textContent=item.merchant||'Confirma el cambio seleccionado.';
+  note.hidden=note.disabled=op!=='correct';note.required=!note.hidden;note.value='';
+  dialog.returnValue='';
+  dialog.onclose=()=>{if(dialog.returnValue==='yes')load({action:'manage',op,id:item.id,stamp:item.stamp,until_ms:item.until_ms,plan:item.plan,note:note.value})};
+  dialog.showModal();
+ };
+ search.oninput=draw;$('#reload').onclick=()=>load();load();
+}

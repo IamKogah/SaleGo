@@ -91,11 +91,14 @@ export function validPromo(b){
  Number.isInteger(b.discount)&&b.discount>=1&&b.discount<=100&&dateOK(b.starts)&&dateOK(b.ends)&&b.starts<=b.ends&&b.ends>=day();
 }
 const fields='p.id,p.merchant,p.discount,p.place,p.terms,p.starts,p.ends,p.state';
-const join=" FROM promotions p JOIN memberships m ON p.owner=m.owner AND p.membership_ref=m.ref AND m.audience='business' ";
-export async function members(req,env,owner,moderator){
+const baseJoin=" FROM promotions p JOIN memberships m ON p.owner=m.owner AND p.membership_ref=m.ref AND m.audience='business' ";
+export async function members(req,env,owner,moderator,admin=false){
  const db=env.SALEGO_DB;
+ const panel=env.PRIVATE_COMPANIES===true?env.companyPanel:null;
+ const join=baseJoin+(panel?panel.active:'');
  const path=new URL(req.url).pathname;
  try{
+  if(panel&&req.method==='GET'&&path==='/members/admin')return admin?await panel.dashboard(db,owner,day()):fail('Sin acceso.',403);
   if(req.method==='GET'&&path==='/members/feed'){
    if(!db)return reply([]);
    return reply(await rows(sql(db,`SELECT ${fields},a.saved,a.redeemed ${join}
@@ -114,13 +117,19 @@ export async function members(req,env,owner,moderator){
     (SELECT count(*) FROM promo_activity a WHERE a.promo=p.id AND redeemed IS NOT NULL) AS redemptions
     FROM promotions p WHERE owner=? AND membership_ref IN (SELECT ref FROM memberships) ORDER BY CASE WHEN state IN ('pending','published') AND ends>=? THEN 0 ELSE 1 END,created DESC LIMIT 50`,owner,day()));
    const queue=moderator?await rows(sql(db,`SELECT ${fields} ${join} WHERE p.state='pending' AND p.owner<>? AND p.ends>=? AND m.until_ms>? ORDER BY p.created LIMIT 50`,owner,day(),Date.now())):[];
-   return reply({trial:env.PRIVATE_COMPANIES===true,enabled:enabled(env),subs:subs.map(s=>({...s,active:s.until_ms>Date.now()})),mine,queue});
+   const extra=panel?await panel.feedback(db,owner):{};
+   return reply({...extra,trial:env.PRIVATE_COMPANIES===true,enabled:enabled(env),subs:subs.map(s=>({...s,active:s.until_ms>Date.now()&&!(extra.suspended&&s.plan!=='personal')})),mine,queue});
   }
   if(req.method!=='POST'||req.headers.get('origin')!==env.BETA_ORIGIN||req.headers.get('content-type')!=='application/json')return fail('Solicitud inválida.',403);
   if(!db)return fail('Servicio no configurado.',503);
   const raw=await req.text();
   if(raw.length>4000)return fail('Formulario demasiado extenso.');
   const b=JSON.parse(raw);
+  if(panel&&b.action==='report')return await panel.report(db,b,owner,day());
+  if(panel&&b.action==='manage')return admin?await panel.manage(db,b,owner,day()):fail('Sin acceso.',403);
+  if(panel&&['approve','reject'].includes(b.action)){
+   return moderator||admin?await panel.manage(db,{op:b.action,id:b.id},owner,day()):fail('Sin acceso.',403);
+  }
   if(b.action==='redeem'){
    const code=String(b.code||'').trim().toUpperCase();
    if(!/^[A-F0-9]{10}$/.test(code))return fail('Revisa los 10 caracteres del código.');
@@ -161,7 +170,7 @@ export async function members(req,env,owner,moderator){
   }
   if(b.action==='submit'&&validPromo(b)){
    const res=await sql(db,`INSERT INTO promotions SELECT ?,?,m.ref,?,?,?,?,?,?,'pending',?
-    FROM memberships m WHERE m.owner=? AND m.audience='business' AND m.until_ms>?
+    FROM memberships m WHERE m.owner=? AND m.audience='business' ${panel?panel.active:''} AND m.until_ms>?
     AND (SELECT count(*) FROM promotions WHERE owner=m.owner AND membership_ref=m.ref AND state IN ('pending','published') AND ends>=?) <
     CASE m.plan WHEN 'premium' THEN 10 WHEN 'business' THEN 3 ELSE 0 END`,
     crypto.randomUUID(),owner,b.merchant.trim(),b.discount,b.terms.trim(),b.place.trim(),b.starts,b.ends,Date.now(),owner,Date.now(),day()).run();

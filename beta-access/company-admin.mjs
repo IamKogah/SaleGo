@@ -1,0 +1,71 @@
+export {page,enhance} from './company-ui.mjs';
+const reply=data=>Response.json(data);
+const error=(msg='La información cambió o la operación no está permitida.',status=409)=>Response.json({error:msg},{status});
+const stmt=(db,sql,...args)=>db.prepare(sql).bind(...args);
+const list=async(...args)=>(await stmt(...args).all()).results;
+export const active=" AND NOT EXISTS(SELECT 1 FROM company_records s WHERE s.kind='access' AND s.target=m.owner AND s.value='suspend') ";
+const business=" FROM promotions p JOIN memberships m ON p.owner=m.owner AND p.membership_ref=m.ref AND m.audience='business' ";
+const live=business+" WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? "+active;
+
+export async function feedback(db,owner){
+ const notes=await list(db,`SELECT p.id,p.merchant,r.note FROM company_records r JOIN promotions p ON p.id=r.target
+  WHERE p.owner=? AND p.state='rejected' AND r.kind='decision' AND r.value='correct' ORDER BY r.stamp DESC LIMIT 20`,owner);
+ const suspended=!!await stmt(db,"SELECT 1 FROM company_records WHERE kind='access' AND target=? AND value='suspend'",owner).first();
+ return {notes,suspended};
+}
+export async function dashboard(db,owner,today){
+ const now=Date.now();
+ const metrics=await stmt(db,`SELECT
+  (SELECT count(*) FROM (SELECT owner FROM memberships UNION SELECT viewer FROM promo_activity UNION SELECT actor FROM company_records)) profiles,
+  (SELECT count(*) FROM memberships WHERE audience='business') companies,
+  (SELECT count(*) FROM memberships m WHERE audience='business' AND state='trial' AND until_ms>? ${active}) trials,
+  (SELECT count(*) FROM memberships WHERE provider IS NOT NULL AND until_ms>?) paid,
+  (SELECT count(*) ${live}) live`,now,now,today,today,now).first();
+ const companies=await list(db,`SELECT m.ref id,m.plan,m.state,m.until_ms,m.owner=? mine,
+  (SELECT merchant FROM promotions WHERE owner=m.owner ORDER BY created DESC LIMIT 1) merchant,
+  (SELECT value FROM company_records WHERE kind='access' AND target=m.owner) access,
+  (SELECT value FROM company_records WHERE kind='identity' AND target=m.owner) verified
+  FROM memberships m WHERE audience='business' ORDER BY m.until_ms DESC`,owner);
+ const offers=await list(db,`SELECT p.id,p.merchant,p.place,p.terms,p.starts,p.ends,p.state,p.discount,m.ref company,
+  p.owner=? mine,m.until_ms>? covered ${business} ORDER BY p.created DESC`,owner,now);
+ const reports=await list(db,`SELECT target id,note,stamp,value FROM company_records WHERE kind='report' ORDER BY stamp DESC`);
+ return reply({metrics,companies,offers,reports,today,now});
+}
+const upsert=' ON CONFLICT(kind,target) DO UPDATE SET actor=excluded.actor,value=excluded.value,note=excluded.note,stamp=excluded.stamp';
+const result=r=>r.meta.changes?reply({ok:true}):error();
+export async function report(db,b,owner,today){
+ if(!['Vigencia','Tope','Condiciones','Otro'].includes(b.reason)||typeof b.id!=='string')return error('Revisa el motivo.',400);
+ const now=Date.now();
+ return result(await stmt(db,`INSERT INTO company_records SELECT 'report',p.id,?,'open',?,? ${live}
+  AND p.id=? AND p.owner<>? ${upsert} WHERE company_records.value='closed'`,owner,b.reason,now,today,today,now,b.id,owner).run());
+}
+export async function manage(db,b,owner,today){
+ const {op,id}=b, now=Date.now();
+ if(typeof id!=='string'||!id||id.length>100)return error();
+ if(['approve','reject','correct','remove'].includes(op)){
+  const note=op==='correct'&&typeof b.note==='string'?b.note.trim():'';
+  if(op==='correct'&&(note.length<3||note.length>300))return error('Indica la corrección en 3 a 300 caracteres.',400);
+  const guard="id=? AND owner<>? AND state=?"+(op==='approve'?
+   " AND ends>=? AND EXISTS(SELECT 1 FROM memberships m WHERE m.ref=promotions.membership_ref AND m.owner=promotions.owner AND m.audience='business' AND m.until_ms>? "+active+")":'');
+  const args=[id,owner,op==='remove'?'published':'pending',...(op==='approve'?[today,now]:[])];
+  const update=stmt(db,'UPDATE promotions SET state=? WHERE '+guard,op==='approve'?'published':'rejected',...args);
+  if(op!=='correct')return result(await update.run());
+  const log=stmt(db,`INSERT INTO company_records SELECT 'decision',id,?,'correct',?,? FROM promotions WHERE ${guard} ${upsert}`,owner,note,now,...args);
+  return result((await db.batch([log,update]))[1]);
+ }
+ if(op==='resolve'&&Number.isSafeInteger(b.stamp))return result(await stmt(db,
+  "UPDATE company_records SET value='closed' WHERE kind='report' AND target=? AND stamp=? AND value='open'",id,b.stamp).run());
+ if(['suspend','restore','verify','unverify'].includes(op)){
+  const kind=['verify','unverify'].includes(op)?'identity':'access';
+  return result(await stmt(db,`INSERT INTO company_records SELECT ?,owner,?,?,?,? FROM memberships
+   WHERE audience='business' AND ref=? AND owner<>? ${upsert}`,kind,owner,op,'',now,id,owner).run());
+ }
+ if(['extend','stop','business','premium'].includes(op)){
+  const change=op==='extend'?'until_ms=max(until_ms,?)+604800000':op==='stop'?'until_ms=?':'plan=?';
+  const restriction=op==='business'?" AND (SELECT count(*) FROM promotions WHERE membership_ref=memberships.ref AND state IN ('pending','published') AND ends>=?)<=3":"";
+  return result(await stmt(db,`UPDATE memberships SET ${change} WHERE ref=? AND owner<>? AND audience='business'
+   AND state='trial' AND provider IS NULL AND until_ms=? AND plan=? ${restriction}`,
+   ['extend','stop'].includes(op)?now:op,id,owner,b.until_ms,b.plan,...(restriction?[today]:[])).run());
+ }
+ return error();
+}

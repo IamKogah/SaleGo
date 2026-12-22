@@ -180,7 +180,7 @@ async function handle(request, env) {
   if (typeof env.serveBeta === 'function') {
     const id = readCookie(request, sessionCookie).split('.')[0];
     const tag = await crypto.subtle.sign('HMAC', await cfg.key, encoder.encode('local-profile:' + cfg.origin + '/' + id));
-    return env.serveBeta(request, base64url(new Uint8Array(tag)), id === env.BETA_LEGACY_OWNER, id === env.SALEGO_REVIEWER_ID);
+    return env.serveBeta(request, base64url(new Uint8Array(tag)), id === env.BETA_LEGACY_OWNER, id === env.SALEGO_REVIEWER_ID, id === env.companyAdminId);
   }
   return dashboardAssets(request);
 }

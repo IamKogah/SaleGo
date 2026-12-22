@@ -15,7 +15,7 @@ export function configuration(database_id,client,reviewer=''){
  if(reviewer&&(!/^[1-9][0-9]{0,15}$/.test(reviewer)||reviewer===owner))throw Error('Usa otro ID numérico de GitHub para la revisión o deja el campo vacío.');
  return {
   name:companyName,main:'companies-worker.mjs',compatibility_date:'2026-12-16',
-  workers_dev:true,preview_urls:false,keep_vars:false,observability:{enabled:false},
+  workers_dev:true,preview_urls:false,keep_names:false,keep_vars:false,observability:{enabled:false},
   assets:{directory:'./.private-e11',binding:'ASSETS',run_worker_first:true},
   d1_databases:[{binding:'SALEGO_DB',database_name:'salego-empresas-pruebas',database_id}],
   vars:{GITHUB_CLIENT_ID:client,BETA_ORIGIN:companyOrigin,MP_SUBSCRIPTIONS:'disabled',
@@ -58,7 +58,44 @@ export async function verifyLogin(request){
     !r.headers.get('set-cookie')?.includes('__Host-salego-beta-oauth='))
   throw Error('No se pudo confirmar la redirección de acceso a GitHub.');
 }
-export async function launch({dir,run,database_id},publish,input=ask){
+export async function updatePanel({dir,run,database_id,migrate},publish){
+ copyFileSync(new URL('./companies-worker.mjs',import.meta.url),join(dir,'companies-worker.mjs'));
+ const config=configuration(database_id,'localfixture00000001');
+ delete config.vars;
+ config.keep_vars=true;
+ writeFileSync(join(dir,'wrangler.jsonc'),JSON.stringify(config));
+ run('deploy','--dry-run');
+ if(!publish)return console.log('Panel preparado localmente. Sin publicación.');
+ if(database_id==='00000000-0000-4000-8000-000000000001')throw Error('Falta la base remota.');
+ const current=()=>{
+  const {versions}=JSON.parse(run('deployments','status','--json'));
+  if(versions?.length!==1||versions[0].percentage!==100||!(/^[a-f0-9-]{36}$/i.test(versions[0].version_id)))throw Error('Despliegue no reconocido.');
+  return versions[0].version_id;
+ };
+ const previous=current();
+ const keys=JSON.parse(run('secret','list','--format','json')).map(s=>s.name);
+ if(!['BETA_SESSION_KEY','GITHUB_CLIENT_SECRET'].every(k=>keys.includes(k)))throw Error('Faltan claves en Empresas.');
+ await verifyPrivate(fetch);
+ await verifyLogin(fetch);
+ console.log('Versión anterior de Empresas: '+previous);
+ migrate();
+ if(previous!==current())throw Error('La versión cambió. Actualización detenida.');
+ run('deploy','--keep-vars','--no-autoconfig');
+ for(let i=0;i<6;i++){
+  try{
+   if(current()===previous)throw Error();
+   await verifyPrivate(fetch);
+   await verifyLogin(fetch);
+   for(const path of ['/admin','/members/admin']){
+    const r=await fetch(companyOrigin+path,{redirect:'manual',signal:AbortSignal.timeout(10000)});
+    if(r.status!==401)throw Error();
+   }
+   return console.log('Panel privado actualizado. Abre '+companyOrigin+'/?empresas y elige Administración.');
+  }catch{if(i<5)await new Promise(r=>setTimeout(r,3000))}
+ }
+ throw Error('Actualización enviada sin confirmar. Comprueba Cloudflare antes de repetir.');
+}
+export async function launch({dir,run,database_id,migrate},publish,input=ask){
  copyFileSync(new URL('./companies-worker.mjs',import.meta.url),join(dir,'companies-worker.mjs'));
  const config=(id,reviewer)=>writeFileSync(join(dir,'wrangler.jsonc'),JSON.stringify(configuration(database_id,id,reviewer)));
  config('localfixture00000001');
@@ -72,6 +109,7 @@ export async function launch({dir,run,database_id},publish,input=ask){
  if(dialog)console.log('Completa la ventana de SaleGo Empresas Beta. Si no aparece delante, usa Alt+Tab.');
  const {id,reviewer}=dialog?await readRegistration(windowsInput(),()=>{}):await readRegistration(input);
  config(id,reviewer);
+ migrate();
  const file=join(dir,'private.json');
  writeFileSync(file,JSON.stringify({BETA_SESSION_KEY:randomBytes(32).toString('base64url')}),{mode:0o600,flag:'wx'});
  try{
@@ -90,7 +128,9 @@ export async function launch({dir,run,database_id},publish,input=ask){
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{
   const mode=process.argv[2]||'local';
-  if(mode==='verificar'){
+  if(mode==='panel'||mode==='actualizar'){
+   await prepare(mode==='panel'?'local':'conectar',params=>updatePanel(params,mode==='actualizar'));
+  }else if(mode==='verificar'){
    await verifyPrivate(fetch);
    await verifyLogin(fetch);
    console.log('Redirección a GitHub verificada. Falta probar el inicio de sesión en el navegador.');

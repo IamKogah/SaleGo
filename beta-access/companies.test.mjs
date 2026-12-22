@@ -27,6 +27,7 @@ test('Independent Worker refuses deployment over an existing Worker',async t=>{
 test('Private company beta requires approved GitHub identity, no billing even with stale credentials',async t=>{
  const db=new DatabaseSync(':memory:');
  db.exec(readFileSync(new URL('./memberships.sql',import.meta.url),'utf8'));
+ db.exec(readFileSync(new URL('./admin.sql',import.meta.url),'utf8'));
  t.after(()=>db.close());
  const key=randomBytes(32);
  const env={...configuration('test',client,'456').vars,BETA_SESSION_KEY:key.toString('base64url'),
@@ -102,7 +103,7 @@ test('First launch delegates OAuth secret to Wrangler, never to the launcher or 
   }
   if(args[0]==='secret')throw Error('Cancelled');
  };
- await assert.rejects(launch({dir,run,database_id:'test'},true,async()=>{
+ await assert.rejects(launch({dir,run,migrate(){},database_id:'test'},true,async()=>{
   assert.ok(answers.length);
   return answers.shift();
  }),/Worker creado sin confirmar/);
