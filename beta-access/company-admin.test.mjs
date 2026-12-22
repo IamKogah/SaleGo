@@ -351,3 +351,21 @@ for(const [plan,limit] of [['business',3],['premium',10]])test('Private drafts o
  db.exec("DELETE FROM company_records; UPDATE test_subscriptions SET until_ms=1");
  assert.equal((await account(admin,draft)).status,409);
 });
+
+test('Monthly test value stays separate from trials, live subscriptions and expired periods',async t=>{
+ const {admin,db,account,dashboard}=setup(t);
+ await account(admin,{action:'trial'});
+ const owner=db.prepare('SELECT owner FROM memberships').get().owner;
+ const insert=db.prepare('INSERT INTO test_subscriptions(owner,audience,plan,ref,state,until_ms) VALUES(?,?,?,?,?,?)');
+ insert.run(owner,'person','personal','one','authorized',Date.now()+3600000);
+ insert.run(owner,'business','business','two','cancelled',Date.now()+3600000);
+ const {metrics}=await dashboard();
+ assert.equal(metrics.testValue,12980);
+ assert.equal(metrics.testCount,2);
+ assert.equal(metrics.trials,1);
+ assert.equal(metrics.paid,0);
+ db.exec("UPDATE test_subscriptions SET state='pending' WHERE ref='one'; UPDATE test_subscriptions SET until_ms=1 WHERE ref='two'");
+ assert.equal((await dashboard()).metrics.testValue,0);
+ db.exec("UPDATE test_subscriptions SET state='authorized',plan='premium',until_ms=9999999999999 WHERE ref='two'");
+ assert.equal((await dashboard()).metrics.testValue,19990);
+});

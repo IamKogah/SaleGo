@@ -1,3 +1,4 @@
+import {tiers} from './memberships.mjs';
 export {registration,register} from './business.mjs';
 export {page,enhance} from './company-ui.mjs';
 const reply=data=>Response.json(data);
@@ -34,6 +35,10 @@ export async function dashboard(db,owner,today,configured=false){
   p.owner=? mine,m.until_ms>? covered ${business} ORDER BY p.created DESC`,owner,now);
  const reports=await list(db,`SELECT target id,note,stamp,value FROM company_records WHERE kind='report' ORDER BY stamp DESC`);
  const tests=await list(db,'SELECT plan,state,until_ms,checked FROM test_subscriptions WHERE owner=?',owner);
+ // Current coverage at list price, independent of revenue and free trials.
+ const covered=tests.filter(t=>Object.hasOwn(tiers,t.plan)&&['authorized','paused','cancelled'].includes(t.state)&&t.until_ms>now);
+ metrics.testCount=covered.length;
+ metrics.testValue=covered.reduce((sum,t)=>sum+tiers[t.plan].amount,0);
  const activity=await list(db,"SELECT created FROM promotions WHERE state!='sandbox' AND created>=?",now-31*86400000);
  return reply({metrics,companies,offers,reports,today,now,tests,configured,activity});
 }

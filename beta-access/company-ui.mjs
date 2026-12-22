@@ -4,12 +4,12 @@ export function enhance(admin){
 }
 function attach(admin){
  function refresh(){
-  const root=document.querySelector('#sgCompany'),head=root?.querySelector('.sgHead');
+  const root=document.querySelector('#sgCompany'),head=root?.querySelector('.sgCompanyHead');
   if(head&&!head.dataset.tools){
    head.dataset.tools='1';
    const box=document.createElement('div');
    if(admin)box.innerHTML='<a class="btn sgGold" href="/admin">Administración →</a>';
-   else box.innerHTML='<a class="btn" href="/admin/entrar">Acceso administrador · GitHub</a>';
+   else box.innerHTML='<a href="/admin/entrar" style="font-size:13px;color:inherit">Acceso administrador</a>';
    const link=document.createElement('a');
    link.href='/registro';link.className='btn';link.textContent=root.info?.profile?'Editar empresa':'Registrar empresa';
    box.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block:12px';
@@ -59,14 +59,20 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,40px);letter-spacing:-1.4px}h2{f
 button,input,textarea{font:inherit;background:#26231e;color:inherit;border:1px solid var(--line);border-radius:13px;padding:10px 14px;min-height:44px;cursor:pointer}
 button{font-size:14px;font-weight:600}button:hover,:focus-visible{outline:2px solid var(--gold)}[aria-current=true],.primary{background:var(--gold);color:#211804;border-color:transparent}
 nav,.actions{justify-content:flex-start}nav{margin:23px 0}nav button{flex:1}
-.row{margin:20px 0}#metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}
+.row{margin:20px 0}#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
 article,.tile,dialog{padding:18px;border-radius:19px;background:#221f1b;border:1px solid var(--line);overflow-wrap:anywhere}
 .tile{display:grid;gap:6px}.tile:first-child{background:linear-gradient(115deg,#48351b,#2d261c);border-color:#75542a}
 strong{font-size:30px;letter-spacing:-1px}article{display:grid;gap:9px;margin-top:12px}article b{color:var(--gold)}.actions{margin-top:6px}
 small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#000a}textarea,input{width:100%;cursor:text}textarea{margin:12px 0}output{display:block;margin:8px 0}
-@media(max-width:960px){#metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 @media(max-width:550px){nav button{flex:1 1 42%}.tile{padding:10px;gap:3px}.tile span{font-size:13px}strong{font-size:24px}#metrics{gap:6px}article{padding:15px}nav{margin:16px 0}.row{margin:14px 0}}
 @media(max-width:355px){.tile{padding:8px}.tile span{font-size:12px}}
+#finance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;margin:12px 0 18px}
+#finance article{margin:0;gap:5px}#finance article:nth-child(2){border-color:#68512a;background:linear-gradient(125deg,#372c1a,#221f1b)}
+#finance article:nth-child(2) strong{color:var(--gold)}
+#finance small{color:#e0d7c9}#finance strong{font-variant-numeric:tabular-nums}
+#testing .pay{display:grid;gap:5px}#testing small{color:#c7bca9}
+@media(max-width:620px){#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
 #charts article{margin:0;min-width:0}.bars,.mix,.bar{display:flex;align-items:center;gap:10px}.mix{justify-content:space-evenly}.bars{height:120px;align-items:end;justify-content:space-between;gap:2px}
 .bar{flex:1;flex-direction:column;gap:4px}.bar span{font-size:12px}.bar i{width:65%;border-radius:6px 6px 2px 2px;background:linear-gradient(#ffda7b,#b58238)}
@@ -77,7 +83,7 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 </style>
 <main><header><b>Sale<em>Go</em> <span> / Administración</span></b><a href="/?empresas">Volver a Empresas</a></header>
 <div class="row"><div><small>BETA PRIVADA</small><h1>Resumen general</h1></div><button id="reload">Actualizar</button></div>
-<section id="metrics"></section><p>Perfiles con actividad registrada · Ingresos de la beta en CLP · Cobros deshabilitados</p>
+<section id="metrics"></section><section id="finance" aria-label="Suscripciones y simulaciones"></section>
 <section id="charts"></section><nav aria-label="Administración"></nav><div class="row"><h2></h2><span id="count"></span></div>
 <article id="handover" hidden style="margin-bottom:16px"><h3>Pago de prueba pendiente</h3>
 <p>Abre Mercado Pago en otro navegador con el comprador ficticio. Copia el enlace y pégalo allí. Si aparecen tus tarjetas personales, detente.</p>
@@ -108,9 +114,16 @@ function dashboardUI(){
   const plus=active.filter(c=>c.plan==='business').length;
   const pct=active.length?100*plus/active.length:0;
   $('#charts').innerHTML='<article><small>Últimos 7 días · Chile</small><h3>Promociones enviadas</h3><div class="bars">'+bars+'</div></article>'+
-   '<article><small>'+m.live+(m.live===1?' promoción vigente':' promociones vigentes')+'</small><h3>Planes de negocios activos</h3><div class="mix"><div class="ring" style="--pct:'+pct+'%;--rest:'+(active.length?'#af9aff':'#4c4439')+'"><b>'+active.length+'</b></div><div><p><b>●</b> Plus · '+plus+'</p><p><b style="color:#af9aff">●</b> Premium · '+(active.length-plus)+'</p><p>Incluye pruebas</p></div></div></article>';
+   '<article><small>'+m.live+(m.live===1?' promoción vigente':' promociones vigentes')+'</small><h3>Planes de empresas en la beta</h3><div class="mix"><div class="ring" style="--pct:'+pct+'%;--rest:'+(active.length?'#af9aff':'#4c4439')+'"><b>'+active.length+'</b></div><div><p><b>●</b> Plus · '+plus+'</p><p><b style="color:#af9aff">●</b> Premium · '+(active.length-plus)+'</p><p>Incluye pruebas gratuitas · Excluye simulaciones</p></div></div></article>';
  }
  const plans={personal:['Personas Plus',2990],business:['Negocios Plus',9990],premium:['Negocios Premium',19990]};
+ function finance(){
+  const {testCount=0,testValue=0,...m}=data.metrics;
+  const cash=n=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n);
+  $('#finance').innerHTML='<article><small>Ingresos reales</small><strong>'+cash(0)+'</strong><p>Cobros deshabilitados · '+m.paid+' planes pagados</p></article>'+
+   '<article><small>Valor mensual simulado</small><strong>'+cash(testValue)+'</strong><p>'+testCount+(testCount===1?' plan vigente':' planes vigentes')+' · Mercado Pago de prueba</p></article>'+
+   '<article><small>Pruebas gratuitas activas</small><strong>'+m.trials+'</strong><p>Empresas · Sin renovación</p></article>';
+ }
  function paymentUI(){
   const box=$('#testing');box.hidden=tab!==2;
   if(box.hidden)return;
@@ -154,11 +167,11 @@ function dashboardUI(){
  };
  function draw(){
   if(!data)return;
-  commands=[];charts();paymentUI();
+  commands=[];charts();finance();paymentUI();
   const {metrics:m,offers,companies,reports,now,today}=data;
   const pending=offers.filter(p=>p.state==='pending'&&p.ends>=today).length;
   const open=reports.filter(r=>r.value==='open').length;
-  $('#metrics').innerHTML=[['Pendientes',pending],['Perfiles',m.profiles],['Empresas',m.companies],['En prueba',m.trials],['Pagados',m.paid],['Ingresos','$0']].map(([k,v])=>'<div class="tile"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
+  $('#metrics').innerHTML=[['Pendientes',pending],['Perfiles',m.profiles],['Empresas',m.companies],['Vigentes',m.live]].map(([k,v])=>'<div class="tile"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
   $('nav').innerHTML=tabs.map((t,i)=>'<button aria-current="'+(i===tab)+'" data-tab="'+i+'">'+t+(i===3&&open?' · '+open:'')+'</button>').join('');
   $('h2').textContent=tabs[tab];
   const map=new Map(companies.map(c=>[c.id,c]));
@@ -192,7 +205,7 @@ function dashboardUI(){
     if(p.mine&&p.state==='pending')info+='<p>Tu promoción necesita otro revisor.</p>';
    }else{
     tag=(paused?'Suspendida':verified?'Verificada':'Sin verificar')+' · '+esc(c.id.slice(0,6));
-    info='<p>'+(c.plan==='premium'?'Premium':'Negocios Plus')+' · '+(c.state==='trial'?'Prueba':'Contrato')+' · '+(c.until_ms>now?'Hasta ':'Finalizó el ')+date(c.until_ms)+'</p>';
+    info='<p>'+(c.plan==='premium'?'Premium':'Negocios Plus')+' · '+(c.state==='trial'?'Prueba gratuita':'Contrato')+' · '+(c.until_ms>now?'Hasta ':'Finalizó el ')+date(c.until_ms)+'</p>';
     if(!c.plan)info='<p>Empresa registrada · Sin plan</p>';
     if(tab===1&&c.logoId)info+='<img width="58" height="58" style="border-radius:12px" loading="lazy" alt="Logo" src="/members/logo?id='+encodeURIComponent(c.logoId)+'">';
     if(tab===1&&c.rut)info+='<p>RUT '+esc(c.rut)+' · '+esc(c.address)+'</p><p>'+esc(c.contact)+' · '+esc(c.email)+' · '+esc(c.phone)+'</p>';
@@ -204,8 +217,8 @@ function dashboardUI(){
    }
    cards.push('<article><small>'+tag+(c?.mine?' · Tu cuenta':'')+'</small><h3>'+(p?'<b>'+esc(p.discount)+'%</b> · ':'')+esc(title)+'</h3>'+info+(actions?'<div class="actions">'+actions+'</div>':'')+'</article>');
   }
-  $('#count').textContent=cards.length+(cards.length===1?' resultado':' resultados');
-  $('#list').innerHTML=cards.join('')||'<article>'+(search.value?'No hay coincidencias.':tab===3?'Sin reportes por ahora.':'Sin registros por ahora.')+'</article>';
+  $('#count').textContent=(tab===2?'Empresas · ':'')+cards.length+(cards.length===1?' resultado':' resultados');
+  $('#list').innerHTML=(tab===2?'<h3>Planes de empresas y pruebas gratuitas</h3>':'')+(cards.join('')||'<article>'+(search.value?'No hay coincidencias.':tab===3?'Sin reportes por ahora.':'Sin registros por ahora.')+'</article>');
  }
  let checkoutLink='';
  function clearLink(){
@@ -249,7 +262,7 @@ function dashboardUI(){
    if(!res.ok)throw Error();
    const latest=await res.json();
    if(snapshot!==data||busy||tab!==2)return;
-   data=latest;paymentUI();
+   data=latest;finance();paymentUI();
    report(errors.length?errors.join(' '):'Consulta automática finalizada. Si sigue pendiente, evita repetir el pago.');
   }catch{if(snapshot===data)report('No se pudo actualizar. Usa Consultar pago.')}
   finally{checking=false}

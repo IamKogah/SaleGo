@@ -117,3 +117,10 @@ En Suscripciones, si ya existe una solicitud pendiente, pulsar Continuar y luego
 El servidor comprueba la firma y admite cinco minutos de diferencia de reloj. Lee el estado desde Mercado Pago y recalcula la fecha con facturas aprobadas. No acumula meses por avisos repetidos. Un rechazo no extiende el período. Cancelar la renovación conserva el período aprobado hasta su vencimiento. Las consultas son independientes de la sesión web del comprador.
 
 Solo el administrador prueba la agenda semanal de Personas Plus y los borradores privados de Empresas (3 en Plus o 10 en Premium, un plan empresarial a la vez). En Empresas → Promociones → Crear descuento usar Guardar en prueba privada. Los borradores se excluyen de revisión, catálogo y métricas. La acción Enviar a revisión del plan de 30 días es independiente. Los demás perfiles no comparten las credenciales ni las compras del administrador.
+
+### Comparación y gestión en la beta
+
+- Mi cuenta → Planes y suscripciones compara Free y Plus para personas, y Plus y Premium para negocios. El período ya cubierto y el estado de renovación se muestran por separado. El administrador puede consultar o cancelar la renovación de prueba. Las cuentas sin contrato ven los precios sin un botón de cobro real.
+- Empresas → Promociones permite guardar un borrador local, previsualizar el cupón mientras se escribe y reutilizar una promoción con nueva vigencia. Enviar a revisión requiere confirmación. Los borradores privados de Mercado Pago son independientes de los cupos de publicación de la prueba gratuita.
+- Estadísticas ordena las promociones por canjes y después por aperturas. Las barras comparten escala. El resumen cubre hasta 50 promociones y cada perfil cuenta una vez por cupón.
+- Administración separa pruebas gratuitas, ingresos reales deshabilitados y valor mensual simulado de los contratos del administrador. Este valor suma los precios de los períodos de prueba con cobertura vigente, incluso después de detener una renovación. Excluye pendientes y vencidos. El simulador local tampoco se agrega al total.
