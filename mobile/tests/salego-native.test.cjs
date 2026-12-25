@@ -251,7 +251,7 @@ test('calendarios de Falabella y límites de Scotiabank se mantienen restrictivo
  assert.equal(byId['multi696-185'].cap_clp,20000);
 });
 test('12 nuevas fichas de 2027 aparecen tanto en el catálogo móvil como en diagnóstico',()=>{
- const ds2=combined.dataset, rows=core.merged(ds2,'2026-12-25');
+ const ds2=combined.withMobileOffers(ds), rows=core.merged(ds2,'2026-12-25');
  assert.equal(mobileAdditions.entries.length,12);
  assert.equal(ds2.base.length,ds.base.length+12);
  assert.deepEqual(ds2.base.slice(0,ds.base.length),ds.base);
@@ -312,4 +312,62 @@ test('la fecha observada avanza solo cuando el inicio comercial sigue desconocid
  for(const altered of [{...unknown,commercial_start:'2026-12-01'},{...unknown,dates:['2026-12-27']},{...unknown,start:'2026-12-01'}]){
    assert.deepEqual(core.merged(healthData([altered]),'2026-12-25'),[altered]);
  }
+});
+
+
+const fifthBatch = require('../src/salego/reviews-2026-12-25-e.json');
+const januaryAdditions = require('../src/salego/offers-2026-12-25-b.json');
+test('quinta revisión conserva Piwén, añade exclusiones y no extiende campaña',()=>{
+ const r=fifthBatch.entries[0], old=ds.base.find(o=>o.id===r.id);
+ assert.deepEqual(old,r.expected);
+ assert.equal(new Set([...reviewBatch.entries,...secondBatch.entries,...thirdBatch.entries,...fourthBatch.entries,...fifthBatch.entries].map(r=>r.id)).size,78);
+ const updated=core.merged(ds,'2026-12-25').find(o=>o.id===r.id);
+ assert.equal(core.merged(ds,'2026-12-24').find(o=>o.id===r.id).checked,old.checked);
+ assert.equal(updated.start,'2026-12-25');
+ assert.equal(updated.end,old.end);
+ assert.equal(updated.discount,'25%');
+ assert.ok(updated.terms.startsWith(old.terms+' '));
+ assert.match(updated.terms,/peluche Many/);
+ assert.equal(core.availability(updated,'2026-12-30').today,true);
+ assert.equal(core.availability(updated,'2026-12-31').today,false);
+ assert.equal(core.eligible(updated,'2027-01-01'),true);
+ assert.equal(core.eligible(updated,'2027-01-02'),false);
+ assert.deepEqual(core.merged(healthData([{...old,terms:old.terms+' Cambio'}]),'2026-12-25'),[{...old,terms:old.terms+' Cambio'}]);
+});
+test('el catálogo efectivo incorpora los dos lotes sin alterar el snapshot ni duplicar ID',()=>{
+ const effective=combined.dataset, initial=combined.withMobileOffers(ds);
+ const rows=core.merged(effective,'2026-12-25');
+ assert.equal(januaryAdditions.entries.length,5);
+ assert.equal(effective.base.length,ds.base.length+17);
+ assert.deepEqual(effective.base.slice(0,ds.base.length),ds.base);
+ assert.equal(effective.hash,ds.hash);
+ assert.equal(rows.length,new Set(rows.map(o=>o.id)).size);
+ for(const o of januaryAdditions.entries){
+   assert.equal(rows.filter(r=>r.id===o.id).length,1);
+   assert.equal(core.eligible(o,'2026-12-24'),false);
+   assert.equal(core.eligible(o,'2026-12-25'),true);
+   assert.equal(core.eligible(o,'2027-01-01'),o.id!=='mob70-chile-natura');
+   assert.equal(core.eligible(o,'2027-01-02'),false);
+ }
+ const report=health.catalogReport(effective,'2026-12-25'), prev=health.catalogReport(initial,'2026-12-25');
+ assert.equal(report.raw,prev.raw+5);
+ assert.equal(report.visible,prev.visible+5);
+ assert.equal(report.projection[2].visible,prev.projection[2].visible+4);
+ assert.equal(combined.withMobileOffers(effective,januaryAdditions).base.length,effective.base.length);
+});
+test('nuevas fichas no presentan precio especial o suscripción como ahorro calculable',()=>{
+ const byId=Object.fromEntries(januaryAdditions.entries.map(o=>[o.id,o]));
+ const samsung=byId['mob70-security-samsung'], tinta=byId['mob70-security-tinta'], liquo=byId['mob70-itau-liquo'], herreria=byId['mob70-security-la-herreria'], natura=byId['mob70-chile-natura'];
+ assert.equal(core.percent(samsung),null);
+ assert.match(samsung.terms,/no indica porcentaje/);
+ assert.equal(core.percent(tinta),null);
+ assert.match(tinta.terms,/primer mes/);
+ assert.equal(liquo.cap_clp,100000);
+ assert.equal(liquo.cap_period,'purchase');
+ assert.equal(core.availability(liquo,'2026-12-26').today,true);
+ assert.equal(core.availability(liquo,'2026-12-27').today,false);
+ assert.equal(core.availability(herreria,'2026-12-30').today,true);
+ assert.equal(core.availability(herreria,'2026-12-28').today,false);
+ assert.equal(core.availability(natura,'2026-12-29').today,true);
+ assert.equal(core.eligible(natura,'2027-01-01'),false);
 });

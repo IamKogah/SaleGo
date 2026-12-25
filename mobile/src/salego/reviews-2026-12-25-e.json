@@ -1,0 +1,47 @@
+{
+  "reviewedOn": "2026-12-25",
+  "scope": "Contraste directo de condiciones Banco de Chile y Piwén indexadas hoy. Conserva condiciones previas, agrega exclusión explícita del comercio y renueva únicamente ocurrencia en ventana observada.",
+  "entries": [
+    {
+      "id": "chile69-piwen",
+      "expected": {
+        "id": "chile69-piwen",
+        "name": "Piwén",
+        "bank": "Banco de Chile",
+        "category": "Supermercado",
+        "discount": "25%",
+        "card": "Tarjetas Banco de Chile (incluye Banco Edwards)",
+        "commercial_start": null,
+        "start": "2026-12-14",
+        "end": "2027-05-31",
+        "checked": "2026-12-14",
+        "days": [
+          3
+        ],
+        "channels": [
+          "online",
+          "presencial"
+        ],
+        "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen",
+        "terms": "Miércoles. Solicita el descuento en caja. Para web, genera el cupón en la app Travel del banco y úsalo en el sitio oficial. Sin tope según Piwén. No incluye despacho ni se acumula con Club Piwén.",
+        "reviewed672": true,
+        "reviewed69": true,
+        "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen",
+        "review_note": "14-12-2026: ficha individual abierta y contrastada con listado oficial del banco (categorías/panoramas). Porcentaje y días del anuncio indexado, vigencia y canal de condiciones de ficha. Ventana máxima de siete días. Tope desconocido no implica ilimitado; no asimilar tope por viaje a compra.",
+        "dates": [
+          "2026-12-16"
+        ]
+      },
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/piwen",
+        "https://www.piwen.cl/pages/promociones"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-30"
+        ],
+        "terms": "Miércoles. Solicita el descuento en caja. Para web, genera el cupón en la app Travel del banco y úsalo en el sitio oficial. Sin tope según Piwén. No incluye despacho ni se acumula con Club Piwén. No se acumula con ninguna otra promoción y excluye el peluche Many según las condiciones del comercio."
+      }
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "reviewedOn": "2026-12-25",
+  "scope": "Fichas móviles nuevas con detalle oficial consultado el 25/12/2026; cuatro vigencias cruzan a 2027 y Natura vence en diciembre. Samsung no tiene porcentaje confirmado y Tinta es solo el primer mes de suscripción. No confirma disponibilidad, cupos ni elegibilidad individual.",
+  "entries": [
+    {
+      "id": "mob70-security-samsung",
+      "name": "Samsung",
+      "bank": "Banco Security",
+      "category": "Tecnología",
+      "discount": "Precios especiales",
+      "card": "Tarjetas Debit u One Banco Security (Banco BICE, continuador legal).",
+      "terms": "Ingresa al portal exclusivo de Samsung para clientes, usa los primeros seis dígitos de tu tarjeta Debit u One como código de validación en ese sitio y paga con la tarjeta elegible. Solo en samsung.com/cl/multistore/cl_bice/. Excluye despacho y acumulación con otras promociones. La fuente actual no indica porcentaje, monto de ahorro ni tope; confirma precio y condiciones antes de pagar.",
+      "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/samsung",
+      "start": "2026-12-25",
+      "end": "2027-03-31",
+      "checked": "2026-12-25",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "channels": [
+        "online"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "evidence": [
+        "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/samsung"
+      ],
+      "card_types": [
+        "Débito",
+        "Crédito"
+      ],
+      "card_products": [
+        "Debit",
+        "One"
+      ],
+      "issuer_legal": "Banco BICE",
+      "commercial_start": null,
+      "commercial_start_verified": false,
+      "dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ]
+    },
+    {
+      "id": "mob70-security-tinta",
+      "name": "Tinta Club del Libro",
+      "bank": "Banco Security",
+      "category": "Compras",
+      "discount": "Hasta 30%",
+      "card": "Tarjetas de crédito y débito Banco Security.",
+      "terms": "Solo el primer mes de la suscripción en tintaclubdellibro.cl. Usa los primeros seis dígitos de tu tarjeta elegible como cupón en el comercio. No acumulable. El precio y las condiciones de renovación de meses posteriores no están incluidos en el descuento anunciado; revísalos antes de contratar. El encabezado oficial dice hasta 30%; no se confirma el porcentaje individual.",
+      "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/tinta-club-del-libro",
+      "start": "2026-12-25",
+      "end": "2027-01-20",
+      "checked": "2026-12-25",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "channels": [
+        "online"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "evidence": [
+        "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/tinta-club-del-libro"
+      ],
+      "card_types": [
+        "Crédito",
+        "Débito"
+      ],
+      "issuer_legal": "Banco BICE",
+      "commercial_start": null,
+      "commercial_start_verified": false,
+      "dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ]
+    },
+    {
+      "id": "mob70-security-la-herreria",
+      "name": "La Herrería",
+      "bank": "Banco Security",
+      "category": "Gastronomía",
+      "discount": "20%",
+      "card": "Tarjetas Debit u One Banco Security (Banco BICE, continuador legal).",
+      "terms": "Miércoles, jueves y viernes en Pedro de Valdivia 1892, Providencia, en horario de atención. Pide el beneficio al pagar; excluye propina, no acumulable, sujeto a disponibilidad. Lleva la tarjeta física porque el comercio puede no admitir billeteras digitales. Confirma horario y operación en festivos.",
+      "url": "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/la-herreria",
+      "start": "2026-12-25",
+      "end": "2027-02-28",
+      "checked": "2026-12-25",
+      "days": [
+        3,
+        4,
+        5
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "evidence": [
+        "https://personas.bancosecurity.cl/beneficios/shopping-y-servicios/la-herreria"
+      ],
+      "card_types": [
+        "Débito",
+        "Crédito"
+      ],
+      "card_products": [
+        "Debit",
+        "One"
+      ],
+      "issuer_legal": "Banco BICE",
+      "geography": {
+        "regions": [
+          "Región Metropolitana"
+        ],
+        "branches": [
+          "Pedro de Valdivia 1892, Providencia"
+        ],
+        "status": "explicit"
+      },
+      "commercial_start": null,
+      "commercial_start_verified": false,
+      "dates": [
+        "2026-12-25",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ]
+    },
+    {
+      "id": "mob70-itau-liquo",
+      "name": "LIQUO",
+      "bank": "Itaú",
+      "category": "Belleza y bienestar",
+      "discount": "20%",
+      "card": "Crédito Itaú Legend o Black emitido en Chile; persona natural sin giro comercial.",
+      "terms": "Sábados, exclusivamente en Alonso de Córdova 2377, Vitacura. Descarga el cupón en itaubeneficios.cl, preséntalo en tienda y paga con crédito Legend o Black. Tope $100.000 por compra. Excluye Condell, Blue, Gold, Platinum, Mastercard Business, Visa Business y Rappi Card by Itaú. No acumulable. Confirma apertura y condiciones del comercio.",
+      "url": "https://itaubeneficios.cl/de-compras/liquo/",
+      "start": "2026-12-19",
+      "end": "2027-02-28",
+      "checked": "2026-12-25",
+      "days": [
+        6
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "evidence": [
+        "https://itaubeneficios.cl/de-compras/liquo/"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "Legend",
+        "Black"
+      ],
+      "cap_clp": 100000,
+      "cap_period": "purchase",
+      "geography": {
+        "regions": [
+          "Región Metropolitana"
+        ],
+        "branches": [
+          "Alonso de Córdova 2377, Vitacura"
+        ],
+        "status": "explicit"
+      }
+    },
+    {
+      "id": "mob70-chile-natura",
+      "name": "Natura",
+      "bank": "Banco de Chile",
+      "category": "Belleza y bienestar",
+      "discount": "10% adicional",
+      "card": "Tarjetas emitidas por Banco de Chile y Banco Edwards.",
+      "terms": "Martes y jueves, compra presencial, natura.cl o App Natura. Solicita el beneficio en caja o usa NATURABCH online. Excluye Bothanica, alta perfumería, kits Outlet, estuches, consultores de belleza, despacho y fechas Cyber o Black Friday. Revisa cobertura de despacho en el comercio. Vigencia legal solo hasta diciembre de 2026; no se confirma 2027.",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-dto",
+      "start": "2026-12-25",
+      "end": "2026-12-31",
+      "checked": "2026-12-25",
+      "days": [
+        2,
+        4
+      ],
+      "channels": [
+        "presencial",
+        "online"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/natura-dto"
+      ],
+      "commercial_start": null,
+      "commercial_start_verified": false,
+      "dates": [
+        "2026-12-29",
+        "2026-12-31"
+      ]
+    }
+  ]
+}

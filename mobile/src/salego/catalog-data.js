@@ -2,6 +2,7 @@
 const core = require('./core');
 const generated = require('./generated/catalog.json');
 const additions = require('./offers-2026-12-25.json');
+const januaryAdditions = require('./offers-2026-12-25-b.json');
 
 // A verified mobile-only layer; never write into the generated web snapshot.
 // On a later sync, defer a matching store to the generated source until its
@@ -22,4 +23,4 @@ function withMobileOffers(snapshot, batch = additions) {
   }
   return {...snapshot, base:[...snapshot.base,...extra]};
 }
-module.exports = {withMobileOffers, dataset:withMobileOffers(generated)};
+module.exports = {withMobileOffers, dataset:withMobileOffers(withMobileOffers(generated),januaryAdditions)};

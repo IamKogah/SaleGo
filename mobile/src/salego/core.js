@@ -1,5 +1,5 @@
 const life = require('./generated/lifecycle696');
-const batches = [require('./reviews-2026-12-25.json'), require('./reviews-2026-12-25-b.json'), require('./reviews-2026-12-25-c.json'), require('./reviews-2026-12-25-d.json')];
+const batches = [require('./reviews-2026-12-25.json'), require('./reviews-2026-12-25-b.json'), require('./reviews-2026-12-25-c.json'), require('./reviews-2026-12-25-d.json'), require('./reviews-2026-12-25-e.json')];
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const day = life.today;
 const add = (date,n) => new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10);
@@ -25,7 +25,9 @@ function applyReview(o, today) {
      !Array.isArray(r.evidence)||!r.evidence.length||!r.evidence.every(safeURL)||
      JSON.stringify(canonical(o))!==JSON.stringify(canonical(r.expected)))return o;
   const c=r.changes||{};
-  if(Object.keys(c).some(k=>!['end','dates','review_note'].includes(k)))return o;
+  if(Object.keys(c).some(k=>!['end','dates','review_note','terms'].includes(k)))return o;
+  // Exact-source reviews may append explicit restrictions, never replace or remove prior terms.
+  if(c.terms!==undefined&&(typeof c.terms!=='string'||!c.terms.startsWith(o.terms+' ')||!c.terms.slice(o.terms.length).trim()))return o;
   const end=c.end??o.end;
   if(!life.valid(end)||end>o.end||end<checked||end<o.start)return o;
   if(c.dates!==undefined&&(!Array.isArray(o.dates)||!Array.isArray(c.dates)||!c.dates.length||
