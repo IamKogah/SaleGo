@@ -1,0 +1,69 @@
+const life = require('./generated/lifecycle696');
+const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const day = life.today;
+const add = (date,n) => new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10);
+const weekday = date => new Date(date+'T12:00:00Z').getUTCDay();
+const money = value => '$'+Math.round(value).toLocaleString('es-CL');
+const excluded = new Set(['chile69-dunkin-dto','chile69-bioparque-buinzoo','itau696-tololo-beach']);
+function safeURL(url) { return typeof url==='string' && /^https:\/\/[a-z0-9.-]+(?::443)?(?:[/?#]|$)/i.test(url); }
+function validOffer(o) {
+  return o && ['id','name','bank','category','discount','card','terms'].every(k=>typeof o[k]==='string'&&o[k].trim()) &&
+    safeURL(o.url) && !excluded.has(o.id) && !(o.coupon_group&&o.usage_scope==='customer');
+}
+function merged(data, today=day()) {
+  const out = []; const ids = new Set();const urls=new Set();const keys=new Set();
+  const key=o=>[o.bank,o.name,o.discount].map(norm).join('|');
+  const url=o=>o.url.replace(/\/$/,'');
+  function push(o) {out.push(o);ids.add(o.id);urls.add(url(o));keys.add(key(o));}
+  for (const o of data.base) if(validOffer(o)&&!ids.has(o.id)) push(o);
+  for(const o of [...data.itau,...data.tenpo]) {
+    if(!validOffer(o)||ids.has(o.id)||urls.has(url(o))||keys.has(key(o))||o.end<today)continue;
+    if(o.bank==='Itaú'&&o.reviewed_precision || o.bank==='Tenpo'&&o.reviewed59&&['fixed_price','coupon','cashback','percent'].includes(o.kind59)) push(o);
+  }
+  return out;
+}
+function eligible(o,t=day()) {
+  if(!validOffer(o)||!life.valid(t)||!life.valid(o.checked)||o.checked>t||Date.parse(t)-Date.parse(o.checked)>7*86400000)return false;
+  if(o.required_plan||o.plan_required||o.paid_only===true||o.private===true)return false;
+  return ['active','expiring','future'].includes(life.classify(o,t));
+}
+function availability(o,t=day()) {
+  if(!eligible(o,t))return {label:'Por verificar',today:false};
+  if(o.start>t)return {label:'Desde '+o.start.slice(8)+'/'+o.start.slice(5,7),today:false};
+  const hasDays=Array.isArray(o.days)&&o.days.length>0&&o.days.every(d=>Number.isInteger(d)&&d>=0&&d<=6);
+  const hasDates=Array.isArray(o.dates)&&o.dates.length>0&&o.dates.every(life.valid);
+  if(o.day_unknown59||(!hasDays&&!hasDates))return {label:'Confirma día',today:false};
+  const applies = date => date>=o.start&&date<=o.end&&(!hasDays||o.days.includes(weekday(date)))&&(!Array.isArray(o.dates)||o.dates.includes(date))&&(!Array.isArray(o.excluded_dates)||!o.excluded_dates.includes(date));
+  if(applies(t))return Array.isArray(o.hours)&&o.hours.length?{label:'Horario limitado',today:false}:{label:'Hoy',today:true};
+  for(let i=1;i<=7;i++){const next=add(t,i);if(applies(next))return {label:i===1?'Mañana':'Próx. '+next.slice(8)+'/'+next.slice(5,7),today:false};}
+  return {label:'Confirma fecha',today:false};
+}
+function percent(o) {
+  if(o.reviewed59||['delivery_percent','variable_percent'].includes(o.discount_kind)||life.rewardKind(o)!=='direct')return null;
+  const match=String(o.discount).trim().match(/^(\d+(?:[.,]\d+)?)%$/);
+  const value=match?Number(match[1].replace(',','.')):NaN;
+  return Number.isFinite(value)&&value>0&&value<=100?value:null;
+}
+function coupon(o) {
+  const value=o.kind59==='fixed_price'&&Number.isFinite(o.price59)?money(o.price59):o.discount.trim();
+  const points=value.match(/^(Hasta )?([\d.]+) Tenpesos( por litro)?$/i);
+  if(points)return {prefix:points[1]||'',amount:points[2],label:points[3]?'Tenpesos/L':'Tenpesos'};
+  const installments=value.match(/^(Hasta )?([0-9 ,yoa]+) cuotas sin interés$/i);
+  if(installments)return {prefix:installments[1]||'',amount:installments[2],label:'Cuotas sin interés'};
+  const found=value.match(/^(Hasta |Desde )?(\$[\d.]+|\d+(?:[.,]\d+)?%)(?: (.*))?$/i);
+  const type=life.rewardKind(o)==='cashback'?'Devolución':o.kind59==='fixed_price'||o.benefit_type==='precio_fijo'?'Precio fijo':'Descuento';
+  return found?{prefix:found[1]||'',amount:found[2],label:found[3]&&!/^(de descuento|de devolución|cashback|precio fijo)$/i.test(found[3])?found[3]:type}:{prefix:'',amount:value,label:''};
+}
+function select(rows, f, t=day()) {
+  const q=norm(f.q);
+  return rows.filter(o=>eligible(o,t)&&(!q||norm([o.name,o.bank,o.category,o.discount].join(' ')).includes(q))&&
+    (!f.bank||o.bank===f.bank)&&(!f.categories?.length||f.categories.includes(o.category))&&
+    (!f.mine||f.banks.includes(o.bank))&&(!f.onlyToday||availability(o,t).today)&&
+    (!f.ranking||percent(o)!==null)&&(!f.card||norm(o.card).includes(norm(f.card))))
+    .sort((a,b)=>f.ranking?percent(b)-percent(a)||a.name.localeCompare(b.name,'es'):Number(availability(b,t).today)-Number(availability(a,t).today));
+}
+function locations(o, locales) {
+  const url=o.url.replace(/\/$/,'');
+  return locales.filter(l=> typeof l.benefitSource==='string'&&l.benefitSource.replace(/\/$/,'')===url && typeof l.address==='string'&&l.address.trim());
+}
+module.exports={day,eligible,availability,merged,select,coupon,percent,money,norm,safeURL,locations,capLabel:life.capLabel,eventLabels:life.eventLabels};
