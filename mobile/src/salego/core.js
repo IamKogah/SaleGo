@@ -1,4 +1,5 @@
 const life = require('./generated/lifecycle696');
+const batch = require('./reviews-2026-12-25.json');
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const day = life.today;
 const add = (date,n) => new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10);
@@ -10,12 +11,33 @@ function validOffer(o) {
   return o && ['id','name','bank','category','discount','card','terms'].every(k=>typeof o[k]==='string'&&o[k].trim()) &&
     safeURL(o.url) && !excluded.has(o.id) && !(o.coupon_group&&o.usage_scope==='customer');
 }
+// Review evidence is mobile-only. Apply only to the exact previously observed
+// record, without mutating the source snapshot or extending campaign validity.
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])]));
+  return value;
+}
+const reviewById = new Map(batch.entries.map(r=>[r.id,r]));
+function applyReview(o, today) {
+  const r=reviewById.get(o.id), checked=batch.reviewedOn;
+  if(!r||!life.valid(today)||!life.valid(checked)||checked>today||!life.valid(o.checked)||checked<=o.checked||
+     !Array.isArray(r.evidence)||!r.evidence.length||!r.evidence.every(safeURL)||
+     JSON.stringify(canonical(o))!==JSON.stringify(canonical(r.expected)))return o;
+  const c=r.changes||{};
+  if(Object.keys(c).some(k=>!['end','dates','review_note'].includes(k)))return o;
+  const end=c.end??o.end;
+  if(!life.valid(end)||end>o.end||end<checked||end<o.start)return o;
+  if(c.dates!==undefined&&(!Array.isArray(o.dates)||!Array.isArray(c.dates)||!c.dates.length||
+     c.dates.some(d=>!life.valid(d)||d<checked||d>end||d>add(checked,7)||!o.days?.includes(weekday(d)))))return o;
+  return {...o,...c,checked};
+}
 function merged(data, today=day()) {
   const out = []; const ids = new Set();const urls=new Set();const keys=new Set();
   const key=o=>[o.bank,o.name,o.discount].map(norm).join('|');
   const url=o=>o.url.replace(/\/$/,'');
   function push(o) {out.push(o);ids.add(o.id);urls.add(url(o));keys.add(key(o));}
-  for (const o of data.base) if(validOffer(o)&&!ids.has(o.id)) push(o);
+  for (const o of data.base) if(validOffer(o)&&!ids.has(o.id)) push(applyReview(o,today));
   for(const o of [...data.itau,...data.tenpo]) {
     if(!validOffer(o)||ids.has(o.id)||urls.has(url(o))||keys.has(key(o))||o.end<today)continue;
     if(o.bank==='Itaú'&&o.reviewed_precision || o.bank==='Tenpo'&&o.reviewed59&&['fixed_price','coupon','cashback','percent'].includes(o.kind59)) push(o);
