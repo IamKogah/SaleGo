@@ -1,5 +1,5 @@
 const life = require('./generated/lifecycle696');
-const batch = require('./reviews-2026-12-25.json');
+const batches = [require('./reviews-2026-12-25.json'), require('./reviews-2026-12-25-b.json')];
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const day = life.today;
 const add = (date,n) => new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10);
@@ -18,9 +18,9 @@ function canonical(value) {
   if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])]));
   return value;
 }
-const reviewById = new Map(batch.entries.map(r=>[r.id,r]));
+const reviewById = new Map(batches.flatMap(batch=>batch.entries.map(r=>[r.id,{...r,checked:batch.reviewedOn}])));
 function applyReview(o, today) {
-  const r=reviewById.get(o.id), checked=batch.reviewedOn;
+  const r=reviewById.get(o.id), checked=r?.checked;
   if(!r||!life.valid(today)||!life.valid(checked)||checked>today||!life.valid(o.checked)||checked<=o.checked||
      !Array.isArray(r.evidence)||!r.evidence.length||!r.evidence.every(safeURL)||
      JSON.stringify(canonical(o))!==JSON.stringify(canonical(r.expected)))return o;
@@ -40,7 +40,7 @@ function merged(data, today=day()) {
   for (const o of data.base) if(validOffer(o)&&!ids.has(o.id)) push(applyReview(o,today));
   for(const o of [...data.itau,...data.tenpo]) {
     if(!validOffer(o)||ids.has(o.id)||urls.has(url(o))||keys.has(key(o))||o.end<today)continue;
-    if(o.bank==='Itaú'&&o.reviewed_precision || o.bank==='Tenpo'&&o.reviewed59&&['fixed_price','coupon','cashback','percent'].includes(o.kind59)) push(o);
+    if(o.bank==='Itaú'&&o.reviewed_precision || o.bank==='Tenpo'&&o.reviewed59&&['fixed_price','coupon','cashback','percent'].includes(o.kind59)) push(applyReview(o,today));
   }
   return out;
 }
