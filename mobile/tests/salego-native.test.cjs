@@ -174,3 +174,43 @@ test('segunda revisión no altera deduplicación ni reemplaza suplemento modific
  assert.deepEqual(core.merged(data,'2026-12-25'),[changed]);
  assert.equal(core.merged({base:[old],itau:[old],tenpo:[]},'2026-12-25').length,1);
 });
+
+const thirdBatch = require('../src/salego/reviews-2026-12-25-c.json');
+test('tercera revisión conserva seis fichas exactas y no duplica lotes anteriores',()=>{
+ const all=[...ds.base,...ds.itau,...ds.tenpo];
+ const before=core.merged(ds,'2026-12-24'), after=core.merged(ds,'2026-12-25');
+ assert.equal(thirdBatch.entries.length,6);
+ assert.equal(new Set([...reviewBatch.entries,...secondBatch.entries,...thirdBatch.entries].map(r=>r.id)).size,58);
+ assert.equal(thirdBatch.entries.filter(r=>r.expected.bank==='Itaú').length,5);
+ for(const r of thirdBatch.entries){
+   const old=all.find(o=>o.id===r.id);
+   assert.deepEqual(old,r.expected);
+   assert.equal(before.find(o=>o.id===r.id).checked,old.checked);
+   const updated=after.find(o=>o.id===r.id);
+   assert.deepEqual(updated,{...old,checked:'2026-12-25'});
+   assert.equal(core.eligible(updated,'2026-12-25'),true);
+   assert.equal(core.eligible(updated,'2027-01-01'),true);
+   assert.equal(core.eligible(updated,'2027-01-02'),false);
+ }
+});
+test('tercera revisión preserva calendario, topes, crédito y la naturaleza de cuotas',()=>{
+ const byId=Object.fromEntries(core.merged(ds,'2026-12-25').map(o=>[o.id,o]));
+ const puppies=byId['itau696-puppies-and-kittens'], wanting=byId['itau696-wanting-chile'], tineco=byId['reg70-8bdd63d282341a'];
+ assert.equal(core.availability(puppies,'2026-12-26').today,true);
+ assert.equal(core.availability(puppies,'2026-12-25').today,false);
+ assert.equal(puppies.cap_clp,13000);
+ assert.equal(puppies.cap_period,'purchase');
+ assert.deepEqual(wanting.card_types,['Crédito']);
+ assert.equal(core.availability(wanting,'2026-12-30').today,true);
+ assert.equal(core.availability(wanting,'2026-12-29').today,false);
+ assert.equal(core.availability(byId['itau696-rhenania'],'2027-01-01').today,true);
+ assert.equal(core.percent(tineco),null);
+ assert.equal(core.coupon(tineco).label,'Cuotas sin interés');
+ assert.equal(core.availability(tineco,'2026-12-25').today,false);
+});
+test('tercera revisión no sobreescribe fichas modificadas',()=>{
+ for(const r of thirdBatch.entries){
+   const changed={...r.expected,terms:r.expected.terms+' Cambio de fuente.'};
+   assert.deepEqual(core.merged(healthData([changed]),'2026-12-25'),[changed]);
+ }
+});
