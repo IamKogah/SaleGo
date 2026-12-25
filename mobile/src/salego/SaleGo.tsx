@@ -7,7 +7,7 @@ import { SvgXml } from 'react-native-svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Benefit, brand, core, dataset } from './types';
 import WalletScreen from './Wallet';
-import { wallet, programs, WalletCard } from './wallet-types';
+import { wallet, programs, programCampaigns, WalletCard } from './wallet-types';
 import { darkPalette, lightPalette, Palette, RefIcon, RefIconName } from './ReferenceUI';
 import { FavoritesScreen, SavingsScreen, AccountScreen } from './ReferenceScreens';
 import { Entry, Extra, screenCore } from './screens-types';
@@ -81,7 +81,7 @@ export default function SaleGo(){
  const [extra,setExtra]=useState<Extra>(()=>screenCore.cleanExtra(null,core.day())),[planSeed,setPlanSeed]=useState('');
  const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null);
  const [walletCards,setWalletCards]=useState<WalletCard[]>([]),[walletStar,setWalletStar]=useState(''),[selectedPrograms,setSelectedPrograms]=useState<string[]>([]);
- const [walletScreen,setWalletScreen]=useState<'cards'|'programs'>('cards');
+ const [walletScreen,setWalletScreen]=useState<'cards'|'programs'|'campaigns'>('cards');
  useEffect(()=>{let active=true;AsyncStorage.getItem(key).then(raw=>{
    if(!active||!raw)return;const data=JSON.parse(raw);
    if(Array.isArray(data.saved))setSaved(data.saved.filter((x:unknown)=>typeof x==='string'));
@@ -109,6 +109,7 @@ export default function SaleGo(){
  const filterBank=(b:string)=>{setBank(v=>v===b?'':b);setTab('Inicio')};
  const goTab=(t:Tab)=>{setTab(t);setSheet(null);setPlanSeed('');if(t==='Billetera')setWalletScreen('cards')};
  const openPrograms=()=>{setTab('Billetera');setSheet(null);setWalletScreen('programs')};
+ const openCampaigns=()=>{setTab('Billetera');setSheet(null);setWalletScreen('campaigns')};
  const addWalletCard=(c:WalletCard)=>{
    setBanks(v=>v.includes(c.bank)?v:[...v,c.bank]);
    if(c.type){setWalletCards(v=>wallet.cleanCards([...v,c],banksAll));if(walletStar===wallet.key({...c,type:'',network:'',tier:'',plan:''}))setWalletStar(wallet.key(c));}
@@ -156,6 +157,7 @@ export default function SaleGo(){
     </View>
     <View style={[styles.row,{gap:9}]}><Button p={p} title="Para ti" active={mine} style={{flex:1}} onPress={()=>{if(!banks.length){goTab('Billetera');return}setMine(!mine);setRanking(false);setBank('')}}/><Button p={p} title="Ver ranking" icon="pricetag-outline" active={ranking} style={{flex:1}} onPress={()=>{setRanking(!ranking);setMine(false)}}/></View>
     {(!!bank||cats.length>0||onlyToday||!!card||mine||ranking)&&<View style={[styles.row,{justifyContent:'space-between',flexWrap:'wrap'}]}><Label p={p} style={{color:p.gold,flex:1}}>{[bank,...cats,onlyToday?'Hoy':'',card,mine?'Mis bancos':'',ranking?'Ranking':''].filter(Boolean).join(' · ')}</Label><Pressable accessibilityRole="button" onPress={reset}><Label p={p} style={{color:p.muted}}>Limpiar ×</Label></Pressable></View>}
+    {wallet.campaignNotices(programCampaigns,today).length>0&&<Button p={p} title="Campañas con requisitos" icon="pricetag-outline" onPress={openCampaigns}/>}
     <View style={[styles.row,{justifyContent:'space-between',gap:8,marginTop:4}]}><Label p={p} style={styles.heading}>Explorar beneficios</Label><Label p={p} style={{color:p.muted,fontSize:12}}>{rows.length} beneficios</Label></View>
     {rows.slice(0,limit).map(renderCoupon)}
     {!rows.length&&section('Sin beneficios disponibles',hint('Prueba otros filtros. El catálogo local solo muestra promociones con vigencia y revisión reciente.'))}

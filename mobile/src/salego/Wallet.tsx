@@ -5,14 +5,14 @@ import {LinearGradient} from 'expo-linear-gradient';
 import Svg,{Path,SvgXml} from 'react-native-svg';
 import type {Benefit} from './types';
 import {core} from './types';
-import {wallet,programs,WalletCard,CardType,Program} from './wallet-types';
+import {wallet,programs,programCampaigns,WalletCard,CardType,Program,CampaignNotice} from './wallet-types';
 
 type Palette={bg:string;surface:string;stub:string;ink:string;muted:string;line:string;gold:string;active:string;input:string;green:string;glow:string};
 type Props={
  p:Palette; banks:string[]; allBanks:string[]; cards:WalletCard[]; star:string; selectedPrograms:string[]; day:string; rows:Benefit[];
  onAdd:(c:WalletCard)=>void; onRemove:(c:WalletCard)=>void; onStar:(id:string)=>void; onToggleProgram:(id:string)=>void;
  onBrowse:(bank:string)=>void; onMove:(card:WalletCard,delta:number)=>void; renderCoupon:(o:Benefit)=>React.ReactNode;
- BankMark:React.ComponentType<{bank:string;size?:number;p:Palette}>; initialScreen?:'cards'|'programs'; ready:boolean;
+ BankMark:React.ComponentType<{bank:string;size?:number;p:Palette}>; initialScreen?:'cards'|'programs'|'campaigns'; ready:boolean;
 };
 const colors:Record<string,string>={'Santander':'#DB071B','BancoEstado':'#D94D00','Bci':'#0051C4','Banco Falabella':'#008346','MACHBANK':'#7026BC','Mercado Pago':'#0086BD','Banco de Chile':'#103371','Itaú':'#D76000','Scotiabank':'#B41538','Tenpo':'#00685F','Banco BICE':'#204E92','Banco Security':'#503B85'};
 const label=(c:WalletCard)=>[c.type,c.network,c.tier,c.plan].filter(Boolean).join(' · ')||'Banco';
@@ -34,13 +34,50 @@ function Face({card,star}:{card:WalletCard;p:Palette;Mark:Props['BankMark'];star
   <View style={[rowsStyle,{justifyContent:'space-between'}]}><Text style={{color:'#FFF',fontSize:13,fontWeight:'700'}}>{card.type||''}{card.plan?' · '+card.plan:''}</Text><Text style={{color:'#FFF',fontWeight:'800',fontSize:15}}>{card.network}</Text></View>
  </View>;
 }
+// SaleGo illustrations of memberships, not representations of official cards.
+// Distinct icons, original color treatments, no account number, chip or barcode.
+const programTones:Record<string,readonly [string,string]>={
+ 'las-condes':['#28474B','#14282D'],providencia:['#893F45','#46282F'],nunoa:['#366857','#1B3B36'],
+ vitacura:['#4B5B82','#29354D'],entel:['#244F88','#192E51'],wom:['#674079','#362548'],claro:['#8B3944','#4B2631']
+};
+const programIcon=(item:Program):React.ComponentProps<typeof Ionicons>['name']=>item.kind==='municipal'?'location-outline':'phone-portrait-outline';
+function ProgramFace({item,saved}:{item:Program;saved:boolean}){
+ const tone=programTones[item.id]||(['#42464B','#25282A'] as const);
+ return <View style={[s.face,{backgroundColor:tone[1],borderColor:'#E9BD7066',padding:16}]}>
+  <LinearGradient colors={[tone[0],tone[1]]} start={{x:0,y:0}} end={{x:1,y:1}} style={StyleSheet.absoluteFill}/>
+  <View pointerEvents="none" style={StyleSheet.absoluteFill}><Svg width="100%" height="100%" viewBox="0 0 360 215" preserveAspectRatio="none">
+   {Array.from({length:9},(_,i)=><Path key={i} d={item.kind==='municipal'?`M170 ${225+i*8} Q${244+i*7} ${20+i*12} 360 ${30+i*15}`:`M118 ${230+i*10} C220 ${220-i*4} 275 ${55+i*6} 385 ${22+i*11}`} stroke="#E9BD70" strokeWidth="1" opacity={.28} fill="none"/>)}
+  </Svg></View>
+  <View style={[rowsStyle,{justifyContent:'space-between',gap:8}]}>
+   <Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:18,fontWeight:'800',color:'#FAF6EE',flex:1}}>{item.name}</Text>
+   <View style={[rowsStyle,{gap:4}]}>{saved&&<Ionicons name="checkmark-circle" size={19} color="#E9BD70"/>}<Ionicons name={programIcon(item)} size={21} color="#E9BD70"/></View>
+  </View>
+  <View style={{gap:4,maxWidth:'90%'}}>
+   <Text style={{fontSize:12,fontWeight:'700',color:'#E9BD70'}}>{item.kind==='municipal'?'MUNICIPALIDAD':'TELECOMUNICACIONES'}</Text>
+   <Text numberOfLines={2} style={{fontSize:22,fontWeight:'800',letterSpacing:-.6,color:'#FAF6EE'}}>{item.program}</Text>
+  </View>
+  <View style={[rowsStyle,{justifyContent:'space-between',gap:4}]}>
+   <Text numberOfLines={1} style={{color:'#FAF6EE',fontSize:12,fontWeight:'700',flex:1}}>{saved?'Guardada en SaleGo':item.status==='unconfirmed'?'Portal por confirmar':'Ver convenios'}</Text>
+   <Ionicons name="chevron-forward" color="#E9BD70" size={17}/>
+  </View>
+ </View>;
+}
 export default function WalletScreen(props:Props){
  const {p,banks,allBanks,cards,star,selectedPrograms,day,rows,onAdd,onRemove,onStar,onToggleProgram,onBrowse,onMove,renderCoupon,BankMark,ready}=props;
- const [screen,setScreen]=useState<'cards'|'programs'|'add'>(props.initialScreen||'cards');
+ const [screen,setScreen]=useState<'cards'|'programs'|'add'|'campaigns'>(props.initialScreen||'cards');
  const [chosen,setChosen]=useState<string>(''),[query,setQuery]=useState(''),[type,setType]=useState<CardType|''>(''),[network,setNetwork]=useState(''),[tier,setTier]=useState(''),[plan,setPlan]=useState('');
  const [opened,setOpened]=useState(''),[showAll,setShowAll]=useState(false);
+ const [programOpened,setProgramOpened]=useState('');
  const deck=wallet.deck(cards,banks,star);
  const active=deck.find(c=>wallet.key(c)===opened);
+ const activeProgram=programs.find(item=>item.id===programOpened);
+ const municipal=wallet.programDeck(programs,selectedPrograms,'municipal');
+ const telecom=wallet.programDeck(programs,selectedPrograms,'telefonia');
+ const campaigns=wallet.campaignNotices(programCampaigns,day);
+ const goPrograms=()=>{setProgramOpened('');setScreen('programs');};
+ const openProgram=(id:string)=>{setProgramOpened(id);setScreen('programs');};
+ const openCampaigns=()=>setScreen('campaigns');
+ const toSource=(url:string)=>{if(core.safeURL(url))Linking.openURL(url).catch(()=>Alert.alert('No se pudo abrir el sitio'));};
  const hint=(v:string)=><Text style={{color:p.muted,fontSize:13,lineHeight:19}}>{v}</Text>;
  const header=(v:string)=><Text style={{color:p.ink,fontSize:18,fontWeight:'800',letterSpacing:-.4}}>{v}</Text>;
  const panel=(children:React.ReactNode)=><View style={[s.panel,{borderColor:p.line,backgroundColor:p.surface}]}>{children}</View>;
@@ -55,17 +92,29 @@ export default function WalletScreen(props:Props){
   if(type&&cards.length>=30){Alert.alert('Límite de tarjetas','Puedes guardar hasta 30 tarjetas declaradas.');return;}
   onAdd(c);setScreen('cards');setOpened(wallet.key(c));setShowAll(false);
  };
- const programRow=(item:Program)=><View key={item.id} style={{borderTopWidth:1,borderColor:p.line,paddingTop:12,gap:8}}>
-  <View style={rowsStyle}><View style={{width:43,height:43,borderRadius:13,backgroundColor:p.active,alignItems:'center',justifyContent:'center'}}><Ionicons name={item.kind==='municipal'?'location-outline':'phone-portrait-outline'} color={p.gold} size={23}/></View><View style={{flex:1}}><Text style={{color:p.ink,fontSize:15,fontWeight:'800'}}>{item.name}</Text><Text style={{color:p.muted,fontSize:12}}>{item.program}</Text></View><Pressable accessibilityRole="checkbox" accessibilityLabel={'Guardar '+item.program+' '+item.name} accessibilityState={{checked:selectedPrograms.includes(item.id)}} onPress={()=>ready&&onToggleProgram(item.id)} hitSlop={8}><Ionicons name={selectedPrograms.includes(item.id)?'checkmark-circle':'add-circle-outline'} size={27} color={selectedPrograms.includes(item.id)?p.gold:p.muted}/></Pressable></View>
-  {hint(item.note)}<Action text={item.status==='unconfirmed'?'Abrir enlace por confirmar':'Consultar fuente oficial'} icon="open-outline" p={p} onPress={()=>{if(core.safeURL(item.url))Linking.openURL(item.url).catch(()=>Alert.alert('No se pudo abrir el sitio'));}}/>
+ const programStack=(items:Program[])=><View style={{overflow:'visible'}}>{items.map((item,i)=><Pressable key={item.id} accessibilityRole="button" accessibilityLabel={item.name+' · '+item.program+(selectedPrograms.includes(item.id)?' · Guardada':' · Consultar')} onPress={()=>openProgram(item.id)} style={{height:i===items.length-1?undefined:57,zIndex:i,overflow:'visible'}}><ProgramFace item={item} saved={selectedPrograms.includes(item.id)}/></Pressable>)}</View>;
+ const campaignCard=(item:CampaignNotice)=><View key={item.id} style={[s.panel,{backgroundColor:p.surface,borderColor:p.line}]}>
+  <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><Text style={{color:p.muted,fontSize:12,fontWeight:'700'}}>{item.category} · {item.provider}</Text><View style={{borderRadius:10,backgroundColor:p.active,paddingHorizontal:8,paddingVertical:4}}><Text style={{color:p.ink,fontSize:11,fontWeight:'700'}}>{item.status==='announcement'?'Anuncio · confirma':'Requiere acceso'}</Text></View></View>
+  {header(item.name)}<Text style={{color:p.ink,fontSize:25,fontWeight:'800',letterSpacing:-.5}}>{item.discount}</Text>
+  <Text style={{color:p.ink,fontSize:13,fontWeight:'700'}}>{item.requirement}</Text>
+  {hint(item.windowLabel)}{hint(item.terms)}
+  <Action text="Ver fuente oficial" p={p} icon="open-outline" onPress={()=>toSource(item.url)}/>
  </View>;
  if(!ready)return <>{hint('Cargando tu billetera…')}</>;
  return <>
-  {screen==='programs'&&<View style={rowsStyle}><Action text="Volver a mis tarjetas" icon="arrow-back" p={p} onPress={()=>setScreen('cards')}/></View>}
+  {screen==='programs'&&<View style={rowsStyle}><Action text={activeProgram?'Volver a convenios':'Volver a mis tarjetas'} icon="arrow-back" p={p} onPress={()=>{if(activeProgram)setProgramOpened('');else setScreen('cards')}}/></View>}
+  {screen==='campaigns'&&<><Action text="Volver a mi billetera" icon="arrow-back" p={p} onPress={()=>{setOpened('');setScreen('cards')}}/>{header('Campañas con requisitos')}{hint('Avisos separados de los beneficios bancarios. No acreditan inscripción, membresía, cupón, stock ni elegibilidad; no se cuentan como ahorro disponible.')}
+   {campaigns.length?campaigns.map(campaignCard):panel(hint('No hay campañas especiales revisadas recientemente. Consulta las fuentes de tus programas.'))}
+  </>}
   {screen==='cards'&&!active&&<>
    <View style={[rowsStyle,{justifyContent:'space-between'}]}><Text style={{color:p.ink,fontSize:14,fontWeight:'700'}}>Mis tarjetas</Text><Action text="+ Agregar" p={p} onPress={begin}/></View>
    {deck.length?<View style={{overflow:'visible'}}>{deck.map((c,i)=><Pressable key={wallet.key(c)} accessibilityRole="button" accessibilityLabel={c.bank+' '+label(c)} onPress={()=>{setOpened(wallet.key(c));setShowAll(false)}} style={{height:i===deck.length-1?undefined:55,zIndex:i,overflow:'visible'}}><Face card={c} p={p} Mark={BankMark} star={star===wallet.key(c)}/></Pressable>)}</View>:panel(<>{header('Agrega tu primer banco')}{hint('Registra tus tarjetas sin número, CVV ni claves.')}<Action p={p} text="Agregar banco o tarjeta" onPress={begin} icon="add-circle-outline" active/></>)}
-   {hint('Selecciona una tarjeta para ver beneficios o cambiar su posición.')}<Action text="Municipalidades y telefonía" icon="ticket-outline" p={p} onPress={()=>setScreen('programs')}/>
+   {hint('Selecciona una tarjeta para ver beneficios o cambiar su posición.')}
+   <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap',marginTop:8}]}>{header('Tarjetas vecinales y clubes')}<Action text="Explorar" icon="add-circle-outline" p={p} onPress={goPrograms}/></View>
+   {!!municipal.saved.length&&<>{header('Municipalidades')}{programStack(municipal.saved)}</>}
+   {!!telecom.saved.length&&<>{header('Telecomunicaciones')}{programStack(telecom.saved)}</>}
+   {!municipal.saved.length&&!telecom.saved.length&&hint('Guarda tu tarjeta vecinal o tu club de telefonía para consultar los convenios desde la billetera.')}
+   <Action text="Campañas con requisitos" icon="pricetag-outline" p={p} onPress={openCampaigns}/>
   </>}
   {screen==='cards'&&active&&<>
    <View style={[rowsStyle,{justifyContent:'space-between'}]}><Action text="Volver" icon="arrow-back" p={p} onPress={()=>setOpened('')}/><Action text={star===opened?'Favorita':'Marcar favorita'} icon={star===opened?'star':'star-outline'} active={star===opened} p={p} onPress={()=>onStar(star===opened?'':opened)}/></View>
@@ -74,6 +123,7 @@ export default function WalletScreen(props:Props){
     {wallet.walletDeals(rows,active,day).length?wallet.walletDeals(rows,active,day).slice(0,showAll?undefined:3).map(renderCoupon):hint('No hay beneficios verificados para hoy con esta selección.')}
     {wallet.walletDeals(rows,active,day).length>3&&!showAll&&<Action p={p} text={'Ver todos ('+wallet.walletDeals(rows,active,day).length+')'} onPress={()=>setShowAll(true)}/>}
     <Action p={p} text="Explorar beneficios de este banco" onPress={()=>onBrowse(active.bank)} icon="search-outline"/>
+    {active.bank==='Scotiabank'&&campaigns.some(x=>x.id==='scotia-jumbo-enero')&&<Action p={p} text="Jumbo enero · revisar inscripción" onPress={openCampaigns} icon="pricetag-outline"/>}
    </>)}
    <Action p={p} text="Quitar de mi billetera" icon="trash-outline" onPress={()=>Alert.alert('Quitar selección',active.type?'¿Quitar esta tarjeta declarada?':'¿Quitar este banco?', [{text:'Cancelar',style:'cancel'},{text:'Quitar',style:'destructive',onPress:()=>{onRemove(active);setOpened('')}}])}/>
   </>}
@@ -87,10 +137,25 @@ export default function WalletScreen(props:Props){
    </>}
    <Action p={p} text="Cancelar" onPress={()=>setScreen('cards')}/>
   </>)}
-  {screen==='programs'&&<>
-   {panel(<>{header('Tarjetas municipales')}{hint('Guarda las credenciales que ya tienes. La municipalidad confirma los requisitos y convenios vigentes.')}{programs.filter(x=>x.kind==='municipal').sort((a,b)=>Number(selectedPrograms.includes(b.id))-Number(selectedPrograms.includes(a.id))).map(programRow)}</>)}
-   {panel(<>{header('Telefonía')}{hint('Accede a los programas de fidelización de tu compañía.')}{programs.filter(x=>x.kind==='telefonia').sort((a,b)=>Number(selectedPrograms.includes(b.id))-Number(selectedPrograms.includes(a.id))).map(programRow)}</>)}
-   {hint('Estos accesos abren los portales originales. Los descuentos individuales todavía no se incorporan al contador ni al ranking de SaleGo. Guardar una membresía no acredita que eres cliente o vecino.')}
+  {screen==='programs'&&!activeProgram&&<>
+   {header('Tarjetas vecinales')}{hint('Consulta convenios publicados por tu comuna. El municipio determina quién puede usar la credencial.')}
+   {programStack([...municipal.saved,...municipal.available])}
+   {header('Clubes de telecomunicaciones')}{hint('Consulta los beneficios de tu compañía; las condiciones dependen de tu cuenta.')}
+   {programStack([...telecom.saved,...telecom.available])}
+   {hint('Toca cualquier tarjeta para ver sus convenios y guardarla. Las tarjetas son accesos de SaleGo, no credenciales oficiales ni medios de pago.')}
+   <Action text="Campañas con requisitos" icon="pricetag-outline" p={p} onPress={openCampaigns}/>
+  </>}
+  {screen==='programs'&&activeProgram&&<>
+   <ProgramFace item={activeProgram} saved={selectedPrograms.includes(activeProgram.id)}/>
+   {panel(<>{header(activeProgram.program+' · '+activeProgram.name)}
+    {hint(activeProgram.note)}
+    {hint(activeProgram.status==='unconfirmed'?'Portal pendiente de confirmar. No se verificaron descuentos individuales.':'La fuente oficial confirma los requisitos y convenios, no SaleGo.')}
+    <Action p={p} text={selectedPrograms.includes(activeProgram.id)?'Quitar de mi billetera':'Guardar en mi billetera'} active={!selectedPrograms.includes(activeProgram.id)} icon={selectedPrograms.includes(activeProgram.id)?'remove-circle-outline':'add-circle-outline'} onPress={()=>onToggleProgram(activeProgram.id)}/>
+    <Action p={p} text={activeProgram.status==='unconfirmed'?'Abrir enlace por confirmar':'Consultar beneficios oficiales'} icon="open-outline" onPress={()=>toSource(activeProgram.url)}/>
+   </>)}
+   {!!activeProgram.links?.length&&panel(<>{header('Accesos a convenios')}{activeProgram.links.filter(link=>core.safeURL(link.url)).map(link=><View key={link.url} style={{gap:7,borderTopWidth:1,borderColor:p.line,paddingTop:10}}><Text style={{color:p.ink,fontSize:14,fontWeight:'700'}}>{link.label}</Text>{hint(link.note)}<Action text="Consultar convenio" p={p} icon="open-outline" onPress={()=>toSource(link.url)}/></View>)}</>)}
+   {wallet.campaignNotices(programCampaigns,day,activeProgram.id).map(campaignCard)}
+   {hint('Guardar una membresía no demuestra que seas vecino o cliente. No pedimos RUT, códigos privados, credenciales ni números de tarjeta.')}
   </>}
  </>;
 }

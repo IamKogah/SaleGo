@@ -1,5 +1,6 @@
 'use strict';
 const core=require('./core');
+const life=require('./generated/lifecycle696');
 const TYPES=['Crédito','Débito','Prepago'];
 const NETWORKS=['','Visa','Mastercard','Otra'];
 const TIERS=['','Classic','Gold','Platinum','Signature','Infinite','Black','Otra'];
@@ -58,4 +59,29 @@ function deck(cards,banks,star){
 function walletDeals(rows,c,today){
  return rows.filter(o=>core.eligible(o,today)&&core.availability(o,today).today&&match(o,c)!=='mismatch');
 }
-module.exports={TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals};
+// Membership decks are directory entries, never inferred bank cards or proof of membership.
+function programDeck(programs,selected,kind){
+ const seen=new Set(), saved=[],available=[],ids=new Set(Array.isArray(selected)?selected:[]);
+ for(const program of Array.isArray(programs)?programs:[]){
+  if(!program||program.kind!==kind||typeof program.id!=='string'||seen.has(program.id)||!core.safeURL(program.url)||
+     !['portal','unconfirmed'].includes(program.status))continue;
+  seen.add(program.id);
+  (ids.has(program.id)?saved:available).push(program);
+ }
+ return {saved,available};
+}
+// These notices are intentionally not Benefit objects: no calendar-of-today,
+// ranking, wallet compatibility, calculator or savings ledger integration.
+function campaignNotices(items,date,programId=''){
+ if(!life.valid(date))return [];
+ const seen=new Set();
+ return (Array.isArray(items)?items:[]).filter(item=>{
+  if(!item||item.scope!=='conditional'||!['announcement','verified'].includes(item.status)||typeof item.id!=='string'||seen.has(item.id)||
+     (item.programId||'')!==programId||!core.safeURL(item.url)||!life.valid(item.start)||!life.valid(item.end)||!life.valid(item.checked)||
+     item.start>item.end||item.checked>date||date>item.end||Date.parse(date)-Date.parse(item.checked)>7*86400000||
+     Date.parse(item.start)-Date.parse(date)>7*86400000||
+     !['name','provider','category','discount','windowLabel','requirement','terms'].every(k=>typeof item[k]==='string'&&item[k].trim()))return false;
+  seen.add(item.id);return true;
+ });
+}
+module.exports={TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,campaignNotices};
