@@ -127,3 +127,50 @@ test('revalidación no prorroga promociones en enero',()=>{
  const rows=core.merged(ds,'2027-01-01');
  for(const r of reviewBatch.entries)assert.equal(core.eligible(rows.find(o=>o.id===r.id),'2027-01-01'),false);
 });
+
+const secondBatch = require('../src/salego/reviews-2026-12-25-b.json');
+test('segunda revisión oficial reactiva 21 fichas base y suplementos sin cambiar sus condiciones',()=>{
+ const all=[...ds.base,...ds.itau,...ds.tenpo];
+ const before=core.merged(ds,'2026-12-24'), after=core.merged(ds,'2026-12-25');
+ assert.equal(secondBatch.entries.length,21);
+ assert.equal(new Set([...reviewBatch.entries,...secondBatch.entries].map(r=>r.id)).size,52);
+ for(const r of secondBatch.entries){
+   const old=all.find(o=>o.id===r.id);
+   assert.deepEqual(old,r.expected);
+   assert.equal(before.find(o=>o.id===r.id).checked,old.checked);
+   const updated=after.find(o=>o.id===r.id);
+   assert.deepEqual(updated,{...old,checked:'2026-12-25'});
+   assert.equal(core.eligible(updated,'2026-12-25'),true);
+ }
+});
+test('BancoEstado conserva exclusividad Rutpay, días especiales y tope de campaña',()=>{
+ const byId=Object.fromEntries(core.merged(ds,'2026-12-25').map(o=>[o.id,o]));
+ const ahumada=byId['multi696-202'],rutpay=byId['multi696-203'];
+ assert.equal(core.availability(ahumada,'2026-12-30').today,false);
+ assert.equal(core.availability(rutpay,'2026-12-30').today,true);
+ assert.equal(core.availability(ahumada,'2026-12-31').today,true);
+ assert.equal(core.eligible(byId['multi696-248'],'2026-12-28'),false);
+ assert.match(byId['multi696-200'].card,/exclusivamente por Rutpay/);
+ assert.match(byId['multi696-247'].card,/excepto CuentaRUT/);
+ assert.equal(core.availability(byId['multi696-245'],'2026-12-29').today,true);
+});
+test('Itaú respeta exclusión 31/12, vigencias de 2027 y próxima revisión obligatoria',()=>{
+ const rows=core.merged(ds,'2027-01-01');
+ const byId=Object.fromEntries(rows.map(o=>[o.id,o]));
+ assert.equal(secondBatch.entries.filter(r=>r.expected.bank==='Itaú').length,11);
+ for(const r of secondBatch.entries.filter(r=>r.expected.bank==='Itaú')){
+   const o=byId[r.id];
+   assert.equal(core.eligible(o,'2027-01-01'),true);
+   assert.equal(core.eligible(o,'2027-01-02'),false);
+ }
+ assert.equal(core.availability(byId['itau-ficha-4104bc6bbbd0c0d28bee'],'2026-12-31').today,false);
+ assert.equal(core.availability(byId['itau-ficha-58ce83dc822dbb005556'],'2026-12-31').today,false);
+ assert.equal(core.availability(byId['itau673-unno-underwea'],'2027-01-01').today,true);
+});
+test('segunda revisión no altera deduplicación ni reemplaza suplemento modificado',()=>{
+ const old=secondBatch.entries.find(r=>r.id==='itau-ficha-4104bc6bbbd0c0d28bee').expected;
+ const changed={...old,terms:old.terms+' Cambio de fuente.'};
+ const data={base:[],itau:[changed],tenpo:[]};
+ assert.deepEqual(core.merged(data,'2026-12-25'),[changed]);
+ assert.equal(core.merged({base:[old],itau:[old],tenpo:[]},'2026-12-25').length,1);
+});
