@@ -5,7 +5,7 @@ import {LinearGradient} from 'expo-linear-gradient';
 import Svg,{Path,SvgXml} from 'react-native-svg';
 import type {Benefit} from './types';
 import {core} from './types';
-import {wallet,programs,programCampaigns,WalletCard,CardType,Program,CampaignNotice} from './wallet-types';
+import {wallet,programs,programCampaigns,publishedConvenios,WalletCard,CardType,Program,CampaignNotice,ProgramConvenio} from './wallet-types';
 
 type Palette={bg:string;surface:string;stub:string;ink:string;muted:string;line:string;gold:string;active:string;input:string;green:string;glow:string};
 type Props={
@@ -38,7 +38,8 @@ function Face({card,star}:{card:WalletCard;p:Palette;Mark:Props['BankMark'];star
 // Distinct icons, original color treatments, no account number, chip or barcode.
 const programTones:Record<string,readonly [string,string]>={
  'las-condes':['#28474B','#14282D'],providencia:['#893F45','#46282F'],nunoa:['#366857','#1B3B36'],
- vitacura:['#4B5B82','#29354D'],entel:['#244F88','#192E51'],wom:['#674079','#362548'],claro:['#8B3944','#4B2631']
+ vitacura:['#4B5B82','#29354D'],huechuraba:['#5A6139','#303A25'],
+ 'lo-barnechea':['#6E563D','#3C2D25'],'la-florida':['#315F72','#1D3847'],entel:['#244F88','#192E51'],wom:['#674079','#362548'],claro:['#8B3944','#4B2631']
 };
 const programIcon=(item:Program):React.ComponentProps<typeof Ionicons>['name']=>item.kind==='municipal'?'location-outline':'phone-portrait-outline';
 function ProgramFace({item,saved}:{item:Program;saved:boolean}){
@@ -74,6 +75,9 @@ export default function WalletScreen(props:Props){
  const municipal=wallet.programDeck(programs,selectedPrograms,'municipal');
  const telecom=wallet.programDeck(programs,selectedPrograms,'telefonia');
  const campaigns=wallet.campaignNotices(programCampaigns,day);
+ const datedProgram=activeProgram?wallet.campaignNotices(programCampaigns,day,activeProgram.id):[];
+ const undatedProgram=activeProgram?wallet.programConvenios(publishedConvenios,day,activeProgram.id):[];
+ const programLinks=(activeProgram?.links||[]).filter(link=>core.safeURL(link.url)&&!undatedProgram.some(item=>item.url===link.url));
  const goPrograms=()=>{setProgramOpened('');setScreen('programs');};
  const openProgram=(id:string)=>{setProgramOpened(id);setScreen('programs');};
  const openCampaigns=()=>setScreen('campaigns');
@@ -99,6 +103,13 @@ export default function WalletScreen(props:Props){
   <Text style={{color:p.ink,fontSize:13,fontWeight:'700'}}>{item.requirement}</Text>
   {hint(item.windowLabel)}{hint(item.terms)}
   <Action text="Ver fuente oficial" p={p} icon="open-outline" onPress={()=>toSource(item.url)}/>
+ </View>;
+ const convenioCard=(item:ProgramConvenio)=><View key={item.id} style={[s.panel,{backgroundColor:p.surface,borderColor:p.line}]}>
+  <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><Text style={{color:p.muted,fontSize:12,fontWeight:'700'}}>{item.category}</Text><View style={{borderRadius:10,backgroundColor:p.active,paddingHorizontal:8,paddingVertical:4}}><Text style={{color:p.ink,fontSize:11,fontWeight:'700'}}>Vigencia sin confirmar</Text></View></View>
+  {header(item.name)}<Text style={{color:p.ink,fontSize:21,fontWeight:'800',letterSpacing:-.4}}>{item.offerLabel}</Text>
+  <Text style={{color:p.ink,fontSize:13,fontWeight:'700'}}>{item.requirement}</Text>
+  {hint(item.terms)}
+  <Action text="Consultar condiciones oficiales" p={p} icon="open-outline" onPress={()=>toSource(item.url)}/>
  </View>;
  if(!ready)return <>{hint('Cargando tu billetera…')}</>;
  return <>
@@ -149,12 +160,14 @@ export default function WalletScreen(props:Props){
    <ProgramFace item={activeProgram} saved={selectedPrograms.includes(activeProgram.id)}/>
    {panel(<>{header(activeProgram.program+' · '+activeProgram.name)}
     {hint(activeProgram.note)}
-    {hint(activeProgram.status==='unconfirmed'?'Portal pendiente de confirmar. No se verificaron descuentos individuales.':'La fuente oficial confirma los requisitos y convenios, no SaleGo.')}
+    {hint(activeProgram.status==='unconfirmed'?'Portal pendiente de confirmar. No se verificaron descuentos individuales.':'Consulta las condiciones de cada convenio en la fuente oficial.')}
     <Action p={p} text={selectedPrograms.includes(activeProgram.id)?'Quitar de mi billetera':'Guardar en mi billetera'} active={!selectedPrograms.includes(activeProgram.id)} icon={selectedPrograms.includes(activeProgram.id)?'remove-circle-outline':'add-circle-outline'} onPress={()=>onToggleProgram(activeProgram.id)}/>
     <Action p={p} text={activeProgram.status==='unconfirmed'?'Abrir enlace por confirmar':'Consultar beneficios oficiales'} icon="open-outline" onPress={()=>toSource(activeProgram.url)}/>
    </>)}
-   {!!activeProgram.links?.length&&panel(<>{header('Accesos a convenios')}{activeProgram.links.filter(link=>core.safeURL(link.url)).map(link=><View key={link.url} style={{gap:7,borderTopWidth:1,borderColor:p.line,paddingTop:10}}><Text style={{color:p.ink,fontSize:14,fontWeight:'700'}}>{link.label}</Text>{hint(link.note)}<Action text="Consultar convenio" p={p} icon="open-outline" onPress={()=>toSource(link.url)}/></View>)}</>)}
-   {wallet.campaignNotices(programCampaigns,day,activeProgram.id).map(campaignCard)}
+   {!!programLinks.length&&panel(<>{header('Accesos a convenios')}{programLinks.map(link=><View key={link.url} style={{gap:7,borderTopWidth:1,borderColor:p.line,paddingTop:10}}><Text style={{color:p.ink,fontSize:14,fontWeight:'700'}}>{link.label}</Text>{hint(link.note)}<Action text="Consultar convenio" p={p} icon="open-outline" onPress={()=>toSource(link.url)}/></View>)}</>)}
+   {!!datedProgram.length&&<>{header('Campañas con fecha ('+datedProgram.length+')')}{hint('Revisa días de canje, plan, requisitos y disponibilidad; la fecha no garantiza cupo ni elegibilidad.')}{datedProgram.map(campaignCard)}</>}
+   {!!undatedProgram.length&&<>{header('Convenios publicados ('+undatedProgram.length+')')}{hint('La fuente no informa fecha final. Confirma vigencia antes de comprar; no se cuentan como descuentos activos ni de enero.')}{undatedProgram.map(convenioCard)}</>}
+   {!datedProgram.length&&!undatedProgram.length&&hint('No hay fichas revisadas recientemente. Consulta el portal oficial; no se confirma vigencia de promociones.')}
    {hint('Guardar una membresía no demuestra que seas vecino o cliente. No pedimos RUT, códigos privados, credenciales ni números de tarjeta.')}
   </>}
  </>;

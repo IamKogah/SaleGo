@@ -50,7 +50,7 @@ test('MX-10 ordena membresías guardadas por tipo, no inventa tarjetas de pago',
  const telecom=w.programDeck(programs,saved,'telefonia');
  assert.deepEqual(municipal.saved.map(x=>x.id),['nunoa']);
  assert.deepEqual(telecom.saved.map(x=>x.id),['wom']);
- assert.equal(municipal.available.length,3);
+ assert.equal(municipal.available.length,6);
  assert.equal(telecom.available.length,2);
  assert.equal(telecom.available.find(x=>x.id==='claro').status,'unconfirmed');
  assert.deepEqual(w.programDeck([...programs,programs[0],{...programs[0],id:'unsafe',url:'http://foo'}],[],'municipal').available,programs.filter(x=>x.kind==='municipal'));
@@ -65,8 +65,8 @@ test('MX-10 campañas con requisitos de enero separadas de WOM diciembre y del c
  assert.equal(w.campaignNotices(campaigns,january).length,3);
  assert.equal(w.campaignNotices(campaigns,'2027-01-02').length,0);
  assert.equal(w.campaignNotices(campaigns,'2026-12-24').length,0);
- assert.equal(w.campaignNotices(campaigns,day,'wom').length,1);
- assert.equal(w.campaignNotices(campaigns,january,'wom').length,0);
+ assert.equal(w.campaignNotices(campaigns.slice(0,4),day,'wom').length,1);
+ assert.equal(w.campaignNotices(campaigns.slice(0,4),january,'wom').length,0);
  assert.equal(w.campaignNotices(campaigns,day,'claro').length,0);
  const {dataset}=require('../src/salego/catalog-data'),core=require('../src/salego/core');
  const raw=[...dataset.base,...dataset.itau,...dataset.tenpo];
@@ -86,4 +86,53 @@ test('MX-10 condiciones conservadoras, sin falsos cupos, renovación o habilitac
  const invalid=[{...jumbo,url:'http://bad'},{...ahumada,scope:'general'},{...copec,checked:'2026-12-26'},{...wom,id:'bad',programId:'',end:'2026-12-24'}];
  assert.deepEqual(w.campaignNotices(invalid,'2026-12-25'),[]);
  assert.equal(w.campaignNotices([jumbo,jumbo], '2026-12-25').length,1);
+});
+
+const convenios=require('../src/salego/program-convenios.json');
+test('MX-11 conserva IDs por comuna y separa campañas y convenios publicados',()=>{
+ const ids=new Set(programs.map(p=>p.id)), all=[...campaigns,...convenios];
+ assert.equal(programs.filter(x=>x.kind==='municipal').length,7);
+ assert.equal(programs.filter(x=>x.kind==='telefonia').length,3);
+ assert.equal(new Set(all.map(x=>x.id)).size,all.length);
+ assert.ok(all.every(x=>!x.programId||ids.has(x.programId)));
+ const day='2026-12-25',core=require('../src/salego/core');
+ const {dataset}=require('../src/salego/catalog-data');
+ const raw=[...dataset.base,...dataset.itau,...dataset.tenpo];
+ assert.ok(convenios.every(x=>!raw.some(o=>o.id===x.id)&&!core.eligible(x,day)&&!('bank' in x)&&!('card' in x)&&!('discount' in x)&&!('start' in x)&&!('end' in x)));
+ assert.deepEqual(w.programConvenios(convenios,day,''),[]);
+ assert.equal(w.campaignNotices(convenios,day,'providencia').length,0);
+ assert.equal(w.programConvenios(campaigns,day,'entel').length,0);
+});
+test('MX-11 WOM enero y diciembre; Entel variantes, sin prórroga ni fecha de lanzamiento inventada',()=>{
+ const day='2026-12-25', jan='2027-01-01';
+ const wom=w.campaignNotices(campaigns,day,'wom');
+ assert.equal(wom.length,11);
+ assert.equal(w.campaignNotices(campaigns,day,'entel').length,3);
+ assert.deepEqual(w.campaignNotices(campaigns,jan,'wom').map(x=>x.id),['wom-cinepolis-entradas','wom-cinepolis-combo']);
+ assert.ok(w.campaignNotices(campaigns,jan,'wom').every(x=>x.end==='2027-03-31'&&x.requirement.includes('$10.990')));
+ assert.equal(w.campaignNotices(campaigns,jan,'entel').length,0);
+ assert.equal(w.campaignNotices(campaigns,'2027-01-02','wom').length,0);
+ assert.equal(w.campaignNotices(campaigns,'2026-12-24','entel').length,0);
+ const entel=w.campaignNotices(campaigns,day,'entel');
+ assert.ok(entel.every(x=>x.start===day&&x.terms.includes('Inicio comercial no informado')));
+ assert.match(entel.find(x=>x.id==='entel-ahumada-mayores-diciembre').requirement,/70 años/);
+});
+test('MX-11 convenios sin fecha: vigencia desconocida, revisión fresca, aislamiento y rechazo de datos inválidos',()=>{
+ const day='2026-12-25',jan='2027-01-01';
+ const [first]=convenios;
+ assert.equal(convenios.length,11);
+ assert.equal(w.programConvenios(convenios,day,'las-condes').length,3);
+ assert.equal(w.programConvenios(convenios,day,'providencia').length,2);
+ assert.equal(w.programConvenios(convenios,day,'entel').length,2);
+ for(const id of ['huechuraba','lo-barnechea','la-florida']){
+  const list=w.programConvenios(convenios,day,id);
+  assert.equal(list.length,1);
+  assert.equal(list[0].offerLabel,'Descuentos por convenio');
+ }
+ assert.equal(w.programConvenios(convenios,jan,first.programId).length,1);
+ assert.equal(w.programConvenios(convenios,'2027-01-02',first.programId).length,0);
+ assert.equal(w.programConvenios(convenios,'2026-12-24',first.programId).length,0);
+ assert.deepEqual(w.programConvenios([first,first],day,first.programId),[first]);
+ const invalid=[{...first,url:'http://bad'},{...first,end:'2027-12-30'},{...first,discount:'50%'},{...first,status:'verified'},{...first,bank:'Bci'},{...first,terms:''},{...first,programId:'other'},{...first,checked:'2026-12-26'}];
+ assert.deepEqual(w.programConvenios(invalid,day,first.programId),[]);
 });

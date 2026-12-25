@@ -84,4 +84,18 @@ function campaignNotices(items,date,programId=''){
   seen.add(item.id);return true;
  });
 }
-module.exports={TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,campaignNotices};
+// Published directory entries without a documented ending date are not dated
+// campaigns or Benefit objects; they cannot imply eligibility or current validity.
+function programConvenios(items,date,programId){
+ if(!life.valid(date)||typeof programId!=='string'||!programId.trim())return [];
+ const seen=new Set();
+ return (Array.isArray(items)?items:[]).filter(item=>{
+  if(!item||item.status!=='published'||item.programId!==programId||
+     ['bank','card','discount','start','end','scope'].some(k=>Object.prototype.hasOwnProperty.call(item,k))||
+     !['id','name','category','offerLabel','requirement','terms'].every(k=>typeof item[k]==='string'&&item[k].trim())||
+     seen.has(item.id)||!core.safeURL(item.url)||!life.valid(item.checked)||
+     item.checked>date||Date.parse(date)-Date.parse(item.checked)>7*86400000)return false;
+  seen.add(item.id);return true;
+ });
+}
+module.exports={TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,campaignNotices,programConvenios};
