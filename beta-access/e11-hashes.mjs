@@ -1,6 +1,6 @@
-export const build = "7.0.0-planes.1";
+export const build = "7.0.0-planes.2";
 export const hashes = Object.freeze({
-  "/memberships.js": "a415590dfb83909fa099b1abe4771e819fa381483dca751f8616ea1867c3ffe0",
+  "/memberships.js": "0790b1075d70b55882e9c6d38625c22d95c96c09feab78d4de286350bf12f4d4",
   "/merchant-media.js": "1c499a0640779da223e084ff257dceaafbd111df800dedd6df1080b73babf141",
   "/cartola.js": "367f6152003fbb196f6e7339fb4537a249d756bd75bada36bd0d163e5907f6ba",
   "/vendor/cartola/excel.mjs": "18f5f722eeee533bb0bcc4c9fc95f3db990bbb504d72422f02ed050b919e6e6f",
@@ -22,7 +22,7 @@ export const hashes = Object.freeze({
   "/health68.js": "2aa368ce69cbb0418f59d8a47510b6d93926b79277adfc968f5b2ddddf6dc13e",
   "/icon-192.png": "50794f7a1134c2a40c573854bc36e38fee38c450f6ae59bf039be00d401ae27e",
   "/icon-512.png": "f6afcb2133915b2d57f37e9dde4c3eb59b4258533b73fe4fe37e38c61232f9ff",
-  "/index.html": "b350811d47b71b8314c61463e6a5870c3dde69843fe875e5ad5f3231c64d13cd",
+  "/index.html": "4a0c5b4683f7c866565890f69b660ed107231b598c8e0c1b124dd061558d388b",
   "/itau_expansion.json": "10227050d2a3c952a87a57dcc06218357d7594e3f870635fca3e8037ac3c7631",
   "/itau_precision.json": "c713b32096c3f23d9748d219b77c3975013051667c4fe3ad08d326cbd285da3e",
   "/lifecycle696.js": "76350d0520a4d64ec475ec8951a73f23ccb71feb0cc68d1ba28aa6141da69278",
@@ -38,5 +38,5 @@ export const hashes = Object.freeze({
   "/vendor/leaflet/images/marker-shadow.png": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
   "/vendor/leaflet/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
   "/vendor/leaflet/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
-  "/version.json": "4e6840f193bb2db5a716844091c2007c0742e6b38d7968732a865df150c15302"
+  "/version.json": "22bbbc6d66be0380ebe4058728c6a552a24e65293149ff1e8ac8c978a6492680"
 });

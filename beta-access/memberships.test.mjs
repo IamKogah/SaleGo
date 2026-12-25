@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
-import {members,entitlement,reconcile} from './memberships.mjs';
+import {members,entitlement,reconcile,tiers} from './memberships.mjs';
 
 const origin='https://example.invalid';
 const sub={action:'subscribe',email:'test@example.invalid',plan:'business',amount:9990,accept:true};
@@ -105,4 +105,38 @@ test('Payment and moderation lifecycle with simulated Mercado Pago',async t=>{
  paid=false;
  await reconcile(env);
  assert.deepEqual(await feed(),[]);
+});
+
+test('Approved personal price is consistent; old quote cannot create or validate a payment',async t=>{
+ assert.equal(tiers.personal.amount,1990);
+ assert.equal(tiers.business.amount,9990);
+ assert.equal(tiers.premium.amount,19990);
+ for(const path of ['../site/memberships.js','./company-ui.mjs']){
+  const source=readFileSync(new URL(path,import.meta.url),'utf8');
+  assert.match(source,/personal:\['Personas Plus',1990\]/);
+  assert.doesNotMatch(source,/personal:\['Personas Plus',2990\]/);
+ }
+ const personal={...sub,plan:'personal',amount:1990};
+ const env={BETA_ORIGIN:origin,SALEGO_DB:await database(t)};
+ const mock=t.mock.method(globalThis,'fetch',async(url,{method,body})=>{
+  assert.equal(url,'https://api.mercadopago.com/preapproval');
+  assert.equal(method,'POST');
+  const b=JSON.parse(body);
+  assert.deepEqual(b.auto_recurring,{frequency:1,frequency_type:'months',currency_id:'CLP',transaction_amount:1990});
+  return Response.json({...b,id:'provider123',init_point:'https://www.mercadopago.cl/subscriptions/checkout?preapproval_id=provider123'});
+ });
+ const call=body=>members(new Request(origin+'/members/account',{
+  method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)
+ }),env,'alice',false);
+ assert.equal((await call(personal)).status,503);
+ assert.equal(mock.mock.callCount(),0);
+ Object.assign(env,{MP_ACCESS_TOKEN:'fixture',MP_SUBSCRIPTIONS:'enabled'});
+ assert.equal((await call({...personal,amount:2990})).status,400);
+ assert.equal((await call({...personal,amount:19104})).status,400);
+ assert.equal(mock.mock.callCount(),0);
+ assert.equal((await call(personal)).status,200);
+ assert.equal(mock.mock.callCount(),1);
+ const covered={plan:'personal',provider:'provider123'};
+ assert.equal(entitlement([{...invoice,transaction_amount:1990}],covered),Date.parse('2024-02-29T12:00:00Z'));
+ assert.equal(entitlement([{...invoice,transaction_amount:2990}],covered),0);
 });

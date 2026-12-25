@@ -94,6 +94,7 @@ jobs:
           print(report)
           PY
       - name: Instalar navegador de prueba móvil
+        id: browser_setup
         run: |
           python -m pip install playwright==1.57.0
           python -m playwright install --with-deps webkit
@@ -104,7 +105,7 @@ jobs:
       - name: Consentimiento y panel privado con datos sintéticos
         run: python security68/analytics694.py --webkit
       - name: Visual Refresh · WebKit claro y oscuro
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
         run: python security68/visual_refresh.test.py
       - name: Verificar versión, pantallas y preferencias
         run: python security68/beta10.py
