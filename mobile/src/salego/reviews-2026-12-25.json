@@ -1,0 +1,890 @@
+{
+  "reviewedOn": "2026-12-25",
+  "scope": "Coincidencias de ficha existente con tabla pública Bci; Big 5 y ficha individual Banco de Chile. No amplía vigencia, condiciones ni canales; no certifica cupos o stock.",
+  "entries": [
+    {
+      "id": "bci-tabla-c9b4811d43bb1450b709",
+      "expected": {
+        "name": "Trauko ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "15%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          1,
+          2
+        ],
+        "terms": "Trauko : Conoce el beneficio — Crédito y Débito Online y presencial Sin tope — Lunes y Martes. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/lunes-y-martes-xmltlhe",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-c9b4811d43bb1450b709"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-c84648fa5b888f4152aa",
+      "expected": {
+        "name": "Paula Benitez ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "30%",
+        "card": "Crédito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          2
+        ],
+        "terms": "Paula Benitez : Conoce el beneficio — Crédito Online y presencial Tope $ 30.000 — Martes. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/tortas-y-barritas-para-disfrutar-en-celebraciones-o-antojos.-7wckxt4",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-c84648fa5b888f4152aa"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-5026cc1e4c1ab8e32b18",
+      "expected": {
+        "name": "Descorcha ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "40%",
+        "card": "Crédito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          3
+        ],
+        "terms": "Descorcha : Conoce el beneficio — Crédito Online Sin tope — Miércoles. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/el-brindis-perfecto-esta-en-bci.-descubre-la-mejor-seleccion-de-vinos-en-casa.-usz2tr",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-5026cc1e4c1ab8e32b18"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-39a99de8b540dae6e1f1",
+      "expected": {
+        "name": "Juan Valdés ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "40%",
+        "card": "Crédito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          3
+        ],
+        "terms": "Juan Valdés : Conoce el beneficio — Bebidas preparadas en barra Crédito Presencial Sin tope — Miércoles. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/40-por-ciento-de-descuento-en-bebidas-preparadas-en-barra-5h1tty",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-39a99de8b540dae6e1f1"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-14ebe8d5b3f3c7631721",
+      "expected": {
+        "name": "Flores ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "30%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          3
+        ],
+        "terms": "Flores : Conoce el beneficio — Crédito y Débito Presencial Sin tope — Miércoles. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/revisa-el-dia-de-tu-descuento-73n82ln",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-14ebe8d5b3f3c7631721"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-e78d8964cddefe5180b3",
+      "expected": {
+        "name": "Tessa ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "15%",
+        "card": "Crédito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          3
+        ],
+        "terms": "Tessa : Conoce el beneficio — Crédito Online y presencial Sin tope — Miércoles. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/transforma-tu-rutina-en-un-ritual-con-tessa-8uieuw7",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-e78d8964cddefe5180b3"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-016ce0cdc7ec41656358",
+      "expected": {
+        "name": "La Papelaria ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          3
+        ],
+        "terms": "La Papelaria : Conoce el beneficio — Crédito y Débito Online y presencial Sin tope — Miércoles. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-miercoles-r4xdtgl5",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-016ce0cdc7ec41656358"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-977c1d59dba41960a0ca",
+      "expected": {
+        "name": "Carnes Premium ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "30%",
+        "card": "Crédito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          3
+        ],
+        "terms": "Carnes Premium : Conoce el beneficio — Crédito Online y presencial Sin tope — Miércoles. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-miercoles-w0ilsy",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-977c1d59dba41960a0ca"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-12fc5d2e9c1cc08a366b",
+      "expected": {
+        "name": "Mamut ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "40%",
+        "card": "Crédito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          5
+        ],
+        "terms": "Mamut : Conoce el beneficio — Crédito Presencial Tope $ 30.000 — Viernes. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/viernes-presencial-v5scbgu",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-12fc5d2e9c1cc08a366b"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-2f4399c1d533f0819f22",
+      "expected": {
+        "name": "Andesland ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "30%",
+        "card": "Crédito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          5,
+          6
+        ],
+        "terms": "Andesland : Conoce el beneficio — Crédito Presencial Tope $ 30.000 — Viernes y sábado. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-este-descuento-todos-los-viernes-y-sabados-en-compras-presenciales-0ms8b0e",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-2f4399c1d533f0819f22"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-4d99893419ce1f0898e3",
+      "expected": {
+        "name": "Blackdrop Coffee ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Blackdrop Coffee : Conoce el beneficio — Crédito y Débito Online y presencial Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-este-increible-beneficio-todos-los-dias-wydngj",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-4d99893419ce1f0898e3"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-df43b860708ace71aeca",
+      "expected": {
+        "name": "Natura ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Natura : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/regalate-un-momento-natura-4t010xl",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-df43b860708ace71aeca"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-4b67387d94c077ea31d8",
+      "expected": {
+        "name": "Figurella ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "30%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Figurella : Conoce el beneficio — Crédito y Débito Presencial Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-este-increible-descuento-todos-los-dias-0qzd63e",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-4b67387d94c077ea31d8"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-a98bef14816796cae1a7",
+      "expected": {
+        "name": "Mizos ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "25%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Mizos : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-vgo8nm",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-a98bef14816796cae1a7"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-aae1e4e503521ee770da",
+      "expected": {
+        "name": "Extra Life ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Extra Life : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/tu-boost-de-hidratacion-sejccg",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-aae1e4e503521ee770da"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-ec080da5d0c3cdd487cd",
+      "expected": {
+        "name": "Bebesit ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "10%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Bebesit : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/disfruta-10-por-ciento-de-desc.-adicional-todos-los-dias-di0y1o5",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-ec080da5d0c3cdd487cd"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-81cd4544b3501d3baf04",
+      "expected": {
+        "name": "Yukids ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Yukids : Conoce el beneficio — Crédito y Débito Presencial Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/descuentos-para-disfrutar-con-los-ninos-kilz87i",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-81cd4544b3501d3baf04"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-05a6b7a44b6a79cd8cfe",
+      "expected": {
+        "name": "E Mobility ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "E Mobility : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/electromovilidad-liviana-i3iyikg",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-05a6b7a44b6a79cd8cfe"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-fa0e8acfb60390ad4b27",
+      "expected": {
+        "name": "Green Glass ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "15%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Green Glass : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/vasos-reciclados-con-tematicas-divertidas-para-tu-hogar-o-empresas.-94cyu4p",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-fa0e8acfb60390ad4b27"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-01ae82e5a0418badd4f7",
+      "expected": {
+        "name": "Karun ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Karun : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-cmj58wp",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-01ae82e5a0418badd4f7"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-5ce9b517ee62cba78db7",
+      "expected": {
+        "name": "Simplit ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Simplit : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-online-lkj4xmc",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-5ce9b517ee62cba78db7"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-1f1b296c38ae38d35108",
+      "expected": {
+        "name": "Tribus Home ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Tribus Home : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-este-descuento-para-decorar-tu-hogar-3ztgo1j",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-1f1b296c38ae38d35108"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-79fffb9f36ce6adb4142",
+      "expected": {
+        "name": "Tribus Rugs ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Tribus Rugs : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/aprovecha-este-descuento-para-decorar-tu-hogar-xgsa1fo",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-79fffb9f36ce6adb4142"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-4f9688c334df482ddd0c",
+      "expected": {
+        "name": "Zig Zag ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "20%",
+        "card": "Crédito y débito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Zig Zag : Conoce el beneficio — Crédito y Débito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-x2fax8",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-4f9688c334df482ddd0c"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "bci-tabla-6de77f1e675a8e0e2e6d",
+      "expected": {
+        "name": "Teatro Zoco ",
+        "bank": "Bci",
+        "category": "Otros",
+        "discount": "30%",
+        "card": "Crédito",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "terms": "Teatro Zoco : Conoce el beneficio — En entradas Crédito Online Sin tope — Todos los días. Consulta las condiciones oficiales.",
+        "url": "https://www.bci.cl/beneficios/beneficios-bci/detalle/todos-los-dias-3rmlz1",
+        "checked": "2026-12-15",
+        "id": "bci-tabla-6de77f1e675a8e0e2e6d"
+      },
+      "evidence": [
+        "https://www.bci.cl/beneficios/beneficios-del-mes"
+      ]
+    },
+    {
+      "id": "chile69-la-fete",
+      "expected": {
+        "id": "chile69-la-fete",
+        "name": "La Fête Chocolat",
+        "bank": "Banco de Chile",
+        "category": "Gastronomía",
+        "discount": "20%",
+        "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+        "start": "2026-12-14",
+        "end": "2026-12-31",
+        "checked": "2026-12-14",
+        "days": [
+          1
+        ],
+        "channels": [
+          "online",
+          "presencial"
+        ],
+        "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-fete",
+        "terms": "En tienda o web, usa el mecanismo de los seis primeros dígitos de la tarjeta. Tope $20.000 por compra. Solo compras con boleta; excluye despacho, Clínica Las Condes, Puerto Natales y códigos de gift cards. No acumulable.",
+        "reviewed672": true,
+        "reviewed69": true,
+        "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+        "cap_clp": 20000,
+        "cap_period": "purchase",
+        "dates": [
+          "2026-12-14",
+          "2026-12-21"
+        ]
+      },
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/la-fete"
+      ],
+      "changes": {
+        "end": "2026-12-30",
+        "dates": [
+          "2026-12-28"
+        ],
+        "review_note": "25-12-2026: Big 5 y ficha oficial revisadas. Fin de vigencia más restrictivo (30/12); se conserva solo lunes por diferencia entre cabecera y condiciones. Tope por compra confirmado."
+      }
+    },
+    {
+      "id": "chile69-wendy-dto",
+      "expected": {
+        "id": "chile69-wendy-dto",
+        "name": "Wendy’s",
+        "bank": "Banco de Chile",
+        "category": "Gastronomía",
+        "discount": "30%",
+        "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+        "start": "2026-12-14",
+        "end": "2026-12-31",
+        "checked": "2026-12-14",
+        "days": [
+          1
+        ],
+        "channels": [
+          "presencial"
+        ],
+        "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wendy-dto",
+        "terms": "Descarga el cupón en el banco o App Mi Banco y preséntalo en el local antes de pagar. No aplica en módulos de autoatención.",
+        "reviewed672": true,
+        "reviewed69": true,
+        "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+        "dates": [
+          "2026-12-14",
+          "2026-12-21"
+        ]
+      },
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/wendy-dto"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-28"
+        ],
+        "review_note": "25-12-2026: campaña y detalle confirman lunes, cupón y pago presencial. Tope no confirmado."
+      }
+    },
+    {
+      "id": "chile69-dominos-pizza",
+      "expected": {
+        "id": "chile69-dominos-pizza",
+        "name": "Domino’s Pizza",
+        "bank": "Banco de Chile",
+        "category": "Gastronomía",
+        "discount": "40%",
+        "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+        "start": "2026-12-14",
+        "end": "2026-12-31",
+        "checked": "2026-12-14",
+        "days": [
+          2
+        ],
+        "channels": [
+          "online",
+          "presencial"
+        ],
+        "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dominos-pizza",
+        "terms": "40% los martes en local, teléfono, app o dominospizza.cl. Solicita descuento al pagar; online usa los seis primeros dígitos como código en el comercio. No acumulable con otros descuentos, combos ni códigos; excluye despacho. SaleGo no solicita datos de tarjeta.",
+        "reviewed672": true,
+        "reviewed69": true,
+        "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "review_note": "14-12-2026: anuncio Big 5 y condiciones de ficha Domino’s indexados hoy, martes hasta 31-12-2026. Ventana de siete días sin ampliar; tope no confirmado.",
+        "dates": [
+          "2026-12-15"
+        ]
+      },
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/dominos-pizza"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-29"
+        ],
+        "review_note": "25-12-2026: campaña y detalle confirman martes, canales y vigencia hasta 31/12; se mantienen restricciones previas. Tope no confirmado."
+      }
+    },
+    {
+      "id": "chile69-juan-maestro",
+      "expected": {
+        "id": "chile69-juan-maestro",
+        "name": "Juan Maestro",
+        "bank": "Banco de Chile",
+        "category": "Gastronomía",
+        "discount": "40%",
+        "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+        "start": "2026-12-14",
+        "end": "2026-12-31",
+        "checked": "2026-12-14",
+        "days": [
+          3
+        ],
+        "channels": [
+          "presencial"
+        ],
+        "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/juan-maestro",
+        "terms": "Válido en tótem de autoatención del local. La ficha y la campaña difieren en el nombre de la app; no se incorpora el canal online hasta aclararlo.",
+        "reviewed672": true,
+        "reviewed69": true,
+        "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+        "dates": [
+          "2026-12-16"
+        ]
+      },
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/juan-maestro"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-30"
+        ],
+        "review_note": "25-12-2026: campaña y detalle confirman miércoles y tótem. La ficha identifica otra app; se conserva solo el canal presencial. Tope no confirmado."
+      }
+    },
+    {
+      "id": "chile69-doggis",
+      "expected": {
+        "id": "chile69-doggis",
+        "name": "Doggis",
+        "bank": "Banco de Chile",
+        "category": "Gastronomía",
+        "discount": "40%",
+        "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+        "start": "2026-12-14",
+        "end": "2026-12-31",
+        "checked": "2026-12-14",
+        "days": [
+          3
+        ],
+        "channels": [
+          "online",
+          "presencial"
+        ],
+        "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/doggis",
+        "terms": "Compra en tótem de autoatención o app Doggis con el código de los seis primeros dígitos de la tarjeta.",
+        "reviewed672": true,
+        "reviewed69": true,
+        "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+        "dates": [
+          "2026-12-16"
+        ]
+      },
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/doggis"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-30"
+        ],
+        "review_note": "25-12-2026: campaña y detalle confirman miércoles, app y tótem. Tope no confirmado."
+      }
+    },
+    {
+      "id": "chile69-tommy-beans",
+      "expected": {
+        "id": "chile69-tommy-beans",
+        "name": "Tommy Beans",
+        "bank": "Banco de Chile",
+        "category": "Gastronomía",
+        "discount": "40%",
+        "card": "Crédito o débito Banco de Chile (incluye Banco Edwards)",
+        "start": "2026-12-14",
+        "end": "2026-12-31",
+        "checked": "2026-12-14",
+        "days": [
+          3
+        ],
+        "channels": [
+          "presencial"
+        ],
+        "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tommy-beans",
+        "terms": "Válido en tótem de autoatención del local. La ficha y la campaña difieren en el nombre de la app; no se incorpora el canal online hasta aclararlo.",
+        "reviewed672": true,
+        "reviewed69": true,
+        "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "review_note": "Campaña Big 5 y ficha individual verificadas el 14-12-2026. Inicio de ventana comprobada, no contractual. Solo fechas en los siguientes 7 días; renovar revisión antes de ampliar. Si no se conoce tope, no asumir ilimitado.",
+        "dates": [
+          "2026-12-16"
+        ]
+      },
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/campanas/big5-dto",
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tommy-beans"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-30"
+        ],
+        "review_note": "25-12-2026: campaña y detalle confirman miércoles y tótem. La ficha identifica otra app; se conserva solo el canal presencial. Tope no confirmado."
+      }
+    }
+  ]
+}
