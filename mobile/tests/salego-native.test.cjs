@@ -80,3 +80,50 @@ test('diagnóstico valida la estructura, el día y opciones de simulación',()=>
  assert.throws(()=>health.parseArgs(['--bad']),/Opción no reconocida/);
  assert.deepEqual(health.parseArgs(['--date=2026-12-25','--strict','--json']),{date:'2026-12-25',simulated:true,json:true,strict:true,help:false});
 });
+
+const reviewBatch = require('../src/salego/reviews-2026-12-25.json');
+test('revalidación oficial solo en el corte documentado y sobre fichas exactas',()=>{
+ const before=core.merged(ds,'2026-12-24'), after=core.merged(ds,'2026-12-25');
+ assert.equal(reviewBatch.entries.length,31);
+ assert.equal(new Set(reviewBatch.entries.map(r=>r.id)).size,31);
+ for(const r of reviewBatch.entries){
+   const old=ds.base.find(o=>o.id===r.id);
+   assert.deepEqual(old,r.expected);
+   assert.equal(before.find(o=>o.id===r.id).checked,old.checked);
+   const updated=after.find(o=>o.id===r.id);
+   assert.equal(updated.checked,reviewBatch.reviewedOn);
+   assert.equal(core.eligible(updated,'2026-12-25'),true);
+   assert.equal(updated.discount,old.discount);
+   assert.equal(updated.card,old.card);
+   assert.deepEqual(updated.days,old.days);
+   assert.deepEqual(updated.channels,old.channels);
+   assert.equal(updated.terms,old.terms);
+   assert.equal(updated.url,old.url);
+   assert.ok(updated.end<=old.end);
+ }
+});
+test('revalidación no sobreescribe fichas modificadas ni revisiones más recientes',()=>{
+ const old=reviewBatch.entries[0].expected;
+ for(const changed of [{...old,terms:'Condiciones modificadas'},{...old,checked:'2026-12-26'},{...old,private:true},{...old,days:[5]}]){
+   assert.deepEqual(core.merged(healthData([changed]),'2026-12-26')[0],changed);
+ }
+ assert.equal(core.merged(healthData([{...old}]),'2026-12-25')[0].checked,'2026-12-25');
+ assert.equal(old.checked,'2026-12-15');
+});
+test('revisión Banco de Chile conserva calendario restrictivo y no publica canales ambiguos',()=>{
+ const byId=Object.fromEntries(core.merged(ds,'2026-12-25').map(o=>[o.id,o]));
+ const fete=byId['chile69-la-fete'];
+ assert.equal(fete.end,'2026-12-30');
+ assert.deepEqual(fete.dates,['2026-12-28']);
+ assert.equal(core.availability(fete,'2026-12-28').today,true);
+ assert.equal(core.availability(fete,'2026-12-29').today,false);
+ assert.equal(core.eligible(fete,'2026-12-31'),false);
+ assert.deepEqual(byId['chile69-juan-maestro'].channels,['presencial']);
+ assert.deepEqual(byId['chile69-tommy-beans'].channels,['presencial']);
+ assert.equal(core.availability(byId['chile69-dominos-pizza'],'2026-12-29').today,true);
+ assert.equal(core.availability(byId['chile69-doggis'],'2026-12-30').today,true);
+});
+test('revalidación no prorroga promociones en enero',()=>{
+ const rows=core.merged(ds,'2027-01-01');
+ for(const r of reviewBatch.entries)assert.equal(core.eligible(rows.find(o=>o.id===r.id),'2027-01-01'),false);
+});
