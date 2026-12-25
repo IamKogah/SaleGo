@@ -1,0 +1,521 @@
+{
+  "reviewedOn": "2026-12-25",
+  "scope": "Lote móvil de fichas nuevas con fuente bancaria individual o listado oficial de campaña, condiciones, vigencia, días y canal verificados. No certifica stock/cupo, apertura efectiva ni elegibilidad. La instantánea generada de web no se modifica.",
+  "entries": [
+    {
+      "id": "mob70-sant-amex-vinolia",
+      "name": "Vinolia",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "Alonso de Monroy 2869, local 5, Vitacura (Región Metropolitana). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "checked": "2026-12-25",
+      "days": [
+        1
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región Metropolitana"
+        ],
+        "branches": [
+          "Alonso de Monroy 2869, local 5, Vitacura"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-sant-amex-cnit",
+      "name": "Cnit",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "El Mañío 1632, Vitacura (Región Metropolitana). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "checked": "2026-12-25",
+      "days": [
+        2
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región Metropolitana"
+        ],
+        "branches": [
+          "El Mañío 1632, Vitacura"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-sant-amex-la-mesa",
+      "name": "La Mesa",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "Alonso de Córdova 2767, Vitacura (Región Metropolitana). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "checked": "2026-12-25",
+      "days": [
+        3
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región Metropolitana"
+        ],
+        "branches": [
+          "Alonso de Córdova 2767, Vitacura"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-sant-amex-la-dicha",
+      "name": "La Dicha",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "Alonso de Córdova 4355, local 202, Vitacura (Región Metropolitana). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "checked": "2026-12-25",
+      "days": [
+        4
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región Metropolitana"
+        ],
+        "branches": [
+          "Alonso de Córdova 4355, local 202, Vitacura"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-sant-amex-kato",
+      "name": "KATŌ",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "Isidora Goyenechea 3275, local 2, Las Condes (Región Metropolitana). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "checked": "2026-12-25",
+      "days": [
+        5
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región Metropolitana"
+        ],
+        "branches": [
+          "Isidora Goyenechea 3275, local 2, Las Condes"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-sant-amex-ronda",
+      "name": "Ronda",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "Av. Nueva Costanera 3950, Vitacura (Región Metropolitana). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "checked": "2026-12-25",
+      "days": [
+        6
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región Metropolitana"
+        ],
+        "branches": [
+          "Av. Nueva Costanera 3950, Vitacura"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-sant-amex-sicily",
+      "name": "Sicily",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "Alonso de Córdova 4226, Vitacura (Región Metropolitana). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-02-28",
+      "checked": "2026-12-25",
+      "days": [
+        0
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región Metropolitana"
+        ],
+        "branches": [
+          "Alonso de Córdova 4226, Vitacura"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-sant-amex-jero-bistro",
+      "name": "Jeró Bistro de Mar",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "Av. del Mar 995, Maitencillo (Región de Valparaíso). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "checked": "2026-12-25",
+      "days": [
+        1
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región de Valparaíso"
+        ],
+        "branches": [
+          "Av. del Mar 995, Maitencillo"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-sant-amex-winecaina",
+      "name": "Winecaina",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "Av. Borgoño 22900, Concón (Región de Valparaíso). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "checked": "2026-12-25",
+      "days": [
+        2
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región de Valparaíso"
+        ],
+        "branches": [
+          "Av. Borgoño 22900, Concón"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-sant-amex-mirazu",
+      "name": "Mirazú",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "Av. Borgoño 15460, Reñaca, Viña del Mar (Región de Valparaíso). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "checked": "2026-12-25",
+      "days": [
+        3
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región de Valparaíso"
+        ],
+        "branches": [
+          "Av. Borgoño 15460, Reñaca, Viña del Mar"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-sant-amex-la-pesca",
+      "name": "La Pescá",
+      "bank": "Santander",
+      "category": "Gastronomía",
+      "discount": "50%",
+      "card": "Crédito Santander American Express: The Platinum Card, WorldMember Limited ECO, WorldMember ECO o Platinum LATAM Pass ECO (nueva generación, no horizontal).",
+      "terms": "Av. del Mar 4420, Aguas Blancas, Maitencillo (Región de Valparaíso). Solicita el beneficio al pagar en el restaurante, en horario de atención. Solo consumo en el local: no incluye propina, vino por botella, productos de tienda, tabaco, cuenta fraccionada por grupo/mesa, retiro, delivery ni plataformas externas. No transferible ni acumulable. El banco publica $50.000 de tope diario por tarjeta; las bases describen límite por cuenta y mes: confirma saldo y alcance con Santander, sin sumar topes ni estimar automáticamente. El local decide si aplica en feriados/fechas especiales. No admite tarjetas horizontales.",
+      "url": "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "checked": "2026-12-25",
+      "days": [
+        4
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "The Platinum Card",
+        "WorldMember Limited ECO",
+        "WorldMember ECO",
+        "Platinum LATAM Pass ECO"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "geography": {
+        "regions": [
+          "Región de Valparaíso"
+        ],
+        "branches": [
+          "Av. del Mar 4420, Aguas Blancas, Maitencillo"
+        ],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://banco.santander.cl/personas/tarjetas-de-credito/promociones/amexforfoodies"
+      ]
+    },
+    {
+      "id": "mob70-falabella-eliseo-ekarts",
+      "name": "Eliseo e-Karts",
+      "bank": "Banco Falabella",
+      "category": "Panoramas",
+      "discount": "20%",
+      "card": "Crédito CMR Mastercard (incluye Premium y Elite) o débito Banco Falabella.",
+      "terms": "Entradas en línea desde el enlace oficial del banco, sobre precio normal. Válido hasta el 31/12/2027 o hasta agotarse el cupo total de 5.000 tickets; no acumulable. La fecha de inicio comercial no figura: se registra la fecha de observación. Tope individual no informado; confirma precio, stock y requisitos de cada pista antes de comprar.",
+      "url": "https://www.bancofalabella.cl/descuentos/detalle/e-kart",
+      "start": "2026-12-25",
+      "end": "2027-12-31",
+      "checked": "2026-12-25",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "channels": [
+        "online"
+      ],
+      "card_types": [
+        "Crédito",
+        "Débito"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "commercial_start_verified": false,
+      "geography": {
+        "regions": [
+          "Región Metropolitana"
+        ],
+        "branches": [],
+        "status": "explicit"
+      },
+      "evidence": [
+        "https://www.bancofalabella.cl/descuentos/detalle/e-kart"
+      ],
+      "commercial_start": null,
+      "dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ]
+    }
+  ]
+}

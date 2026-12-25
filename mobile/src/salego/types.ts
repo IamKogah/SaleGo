@@ -7,7 +7,7 @@ export type Location = {name:string;address:string;commune?:string;region?:strin
 export type BankAsset = {uri?:string;svg?:string};
 export type Catalog = {base:Benefit[];itau:Benefit[];tenpo:Benefit[];locales:Location[];build:string;hash:string};
 export type Filters = {q:string;bank:string;categories:string[];mine:boolean;banks:string[];onlyToday:boolean;ranking:boolean;card:string};
-export const dataset:Catalog = require('./generated/catalog.json');
+export const dataset:Catalog = require('./catalog-data').dataset;
 export const brand:{dark:string;light:string;banks:Record<string,BankAsset>} = require('./generated/brand.json');
 export const core: {
  norm:(value:unknown)=>string; day:()=>string; merged:(data:Catalog,t?:string)=>Benefit[]; eligible:(o:Benefit,t?:string)=>boolean;

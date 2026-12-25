@@ -70,13 +70,13 @@ function run(args = process.argv.slice(2)) {
     console.log('--date es una simulación; nunca cambia la fecha de verificación real.');
     return 0;
   }
-  const data = require('../src/salego/generated/catalog.json');
+  const data = require('../src/salego/catalog-data').dataset;
   const report = catalogReport(data, options.date);
   if (options.json) console.log(JSON.stringify({ ...report, simulated: options.simulated }, null, 2));
   else {
     console.log('SaleGo Mobile · diagnóstico del catálogo ' + report.build);
     console.log((options.simulated ? 'Fecha simulada: ' : 'Fecha de Chile: ') + report.date);
-    console.log('Registros originales: ' + report.raw + ' | Normalizados: ' + report.normalized);
+    console.log('Registros de catálogo: ' + report.raw + ' | Normalizados: ' + report.normalized);
     console.log('Visibles: ' + report.visible + ' | Disponibilidad de calendario hoy: ' + report.availableToday + ' | Ocultos: ' + report.hidden);
     console.log('Última revisión documentada al corte: ' + (report.latestReview || 'sin revisión válida'));
     console.log('Revisión inválida o posterior al corte: ' + report.invalidOrFutureReview);

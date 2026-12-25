@@ -1,5 +1,5 @@
 const life = require('./generated/lifecycle696');
-const batches = [require('./reviews-2026-12-25.json'), require('./reviews-2026-12-25-b.json'), require('./reviews-2026-12-25-c.json')];
+const batches = [require('./reviews-2026-12-25.json'), require('./reviews-2026-12-25-b.json'), require('./reviews-2026-12-25-c.json'), require('./reviews-2026-12-25-d.json')];
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const day = life.today;
 const add = (date,n) => new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10);
@@ -30,7 +30,11 @@ function applyReview(o, today) {
   if(!life.valid(end)||end>o.end||end<checked||end<o.start)return o;
   if(c.dates!==undefined&&(!Array.isArray(o.dates)||!Array.isArray(c.dates)||!c.dates.length||
      c.dates.some(d=>!life.valid(d)||d<checked||d>end||d>add(checked,7)||!o.days?.includes(weekday(d)))))return o;
-  return {...o,...c,checked};
+  // When the commercial start is unknown, start is the observation date, not
+  // a claimed campaign start. Move only that placeholder forward, and only
+  // after validating a new explicit calendar inside the reviewed window.
+  const observedStart = o.commercial_start === null && o.start === o.checked && c.dates !== undefined;
+  return {...o,...c,...(observedStart?{start:checked}:{}),checked};
 }
 function merged(data, today=day()) {
   const out = []; const ids = new Set();const urls=new Set();const keys=new Set();

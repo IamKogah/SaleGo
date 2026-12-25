@@ -214,3 +214,102 @@ test('tercera revisión no sobreescribe fichas modificadas',()=>{
    assert.deepEqual(core.merged(healthData([changed]),'2026-12-25'),[changed]);
  }
 });
+
+const fourthBatch = require('../src/salego/reviews-2026-12-25-d.json');
+const mobileAdditions = require('../src/salego/offers-2026-12-25.json');
+const combined = require('../src/salego/catalog-data');
+test('cuarta revisión conserva condiciones de 19 fichas existentes, sin prorrogarlas',()=>{
+ const all=[...ds.base,...ds.itau,...ds.tenpo];
+ assert.equal(fourthBatch.entries.length,19);
+ assert.equal(new Set([...reviewBatch.entries,...secondBatch.entries,...thirdBatch.entries,...fourthBatch.entries].map(r=>r.id)).size,77);
+ const before=core.merged(ds,'2026-12-24'), after=core.merged(ds,'2026-12-25');
+ for(const r of fourthBatch.entries){
+   const old=all.find(o=>o.id===r.id);
+   assert.deepEqual(old,r.expected);
+   assert.equal(before.find(o=>o.id===r.id).checked,old.checked);
+   const updated=after.find(o=>o.id===r.id);
+   assert.deepEqual(updated,{...old,...r.changes,...(old.commercial_start===null&&r.changes?.dates?{start:'2026-12-25'}:{}),checked:'2026-12-25'});
+   assert.ok(core.eligible(updated,'2026-12-25'));
+   assert.equal(core.eligible(updated,'2027-01-01'),false);
+ }
+ assert.equal(fourthBatch.entries.filter(r=>r.expected.bank==='Scotiabank').length,14);
+ assert.equal(fourthBatch.entries.filter(r=>r.expected.bank==='Banco Falabella').length,5);
+});
+test('calendarios de Falabella y límites de Scotiabank se mantienen restrictivos',()=>{
+ const byId=Object.fromEntries(core.merged(ds,'2026-12-25').map(o=>[o.id,o]));
+ const ahumada=byId['multi696-212'], sushi=byId['multi696-213'], kento=byId['multi696-311'];
+ assert.deepEqual(ahumada.dates,['2026-12-26','2026-12-27','2026-12-28']);
+ assert.equal(core.availability(ahumada,'2026-12-26').today,true);
+ assert.equal(core.availability(ahumada,'2026-12-29').today,false);
+ assert.equal(core.availability(sushi,'2026-12-26').today,true);
+ assert.equal(core.availability(byId['multi696-290'],'2026-12-29').today,true);
+ assert.equal(core.availability(byId['multi696-291'],'2026-12-28').today,true);
+ assert.equal(core.availability(kento,'2026-12-31').today,true);
+ assert.equal(core.percent(kento),null);
+ assert.match(byId['multi696-185'].terms,/un uso de cupón mensual por cliente titular/i);
+ assert.deepEqual(byId['multi696-185'].channels,['online']);
+ assert.equal(byId['multi696-185'].cap_clp,20000);
+});
+test('12 nuevas fichas de 2027 aparecen tanto en el catálogo móvil como en diagnóstico',()=>{
+ const ds2=combined.dataset, rows=core.merged(ds2,'2026-12-25');
+ assert.equal(mobileAdditions.entries.length,12);
+ assert.equal(ds2.base.length,ds.base.length+12);
+ assert.deepEqual(ds2.base.slice(0,ds.base.length),ds.base);
+ assert.equal(ds2.hash,ds.hash);
+ assert.equal(rows.length,new Set(rows.map(o=>o.id)).size);
+ for(const o of mobileAdditions.entries){
+   assert.equal(rows.filter(r=>r.id===o.id).length,1);
+   assert.equal(core.eligible(o,'2026-12-24'),false);
+   assert.equal(core.eligible(o,'2026-12-25'),true);
+   assert.equal(core.eligible(o,'2027-01-01'),true);
+   assert.equal(core.eligible(o,'2027-01-02'),false);
+ }
+ const report=health.catalogReport(ds2,'2026-12-25');
+ const old=health.catalogReport(ds,'2026-12-25');
+ assert.equal(report.raw,old.raw+12);
+ assert.equal(report.visible,old.visible+12);
+ assert.equal(report.projection[2].visible,old.projection[2].visible+12);
+});
+test('campaña AMEX mantiene locales separados, fechas regionales y ambigüedad del tope',()=>{
+ const rows=mobileAdditions.entries.filter(o=>o.bank==='Santander');
+ assert.equal(rows.length,11);
+ assert.equal(rows.filter(o=>o.end==='2027-02-28').length,7);
+ assert.equal(rows.filter(o=>o.end==='2027-05-31').length,4);
+ for(const o of rows){
+   assert.equal(o.discount,'50%');assert.deepEqual(o.channels,['presencial']);
+   assert.equal(o.cap_clp,undefined);
+   assert.match(o.card,/American Express/);
+   assert.match(o.terms,/sin sumar topes/);
+   assert.equal(o.geography.branches.length,1);
+ }
+ assert.equal(core.availability(rows.find(o=>o.name==='KATŌ'),'2027-01-01').today,true);
+ assert.equal(core.availability(rows.find(o=>o.name==='Vinolia'),'2027-01-01').today,false);
+ const ek=mobileAdditions.entries.find(o=>o.bank==='Banco Falabella');
+ assert.equal(ek.commercial_start_verified,false);
+ assert.match(ek.terms,/5\.000 tickets/);
+ assert.equal(ek.cap_clp,undefined);
+ assert.deepEqual(ek.channels,['online']);
+});
+test('al sincronizar, fuentes existentes ganan y no se aceptan adiciones sin evidencia',()=>{
+ const first=mobileAdditions.entries[0], renamed={...first,id:'sync-example',name:' VINOLIA '};
+ const snapshot=healthData([renamed]);
+ const batch={...mobileAdditions,entries:[first,{...mobileAdditions.entries[1],evidence:[]},{...mobileAdditions.entries[2],checked:'2026-12-24'},{...mobileAdditions.entries[3],url:'http://example.com',evidence:['http://example.com']}]};
+ const effective=combined.withMobileOffers(snapshot,batch);
+ assert.deepEqual(effective.base,[renamed]);
+ assert.deepEqual(snapshot.base,[renamed]);
+});
+
+test('la fecha observada avanza solo cuando el inicio comercial sigue desconocido',()=>{
+ const rows=core.merged(ds,'2026-12-25'), byId=Object.fromEntries(rows.map(o=>[o.id,o]));
+ for(const id of ['multi696-212','multi696-290','multi696-291','multi696-311']){
+   assert.equal(byId[id].commercial_start,null);
+   assert.equal(byId[id].start,byId[id].checked);
+   assert.equal(byId[id].end,'2026-12-31');
+   assert.ok(byId[id].dates.every(d=>d>=byId[id].checked&&d<=byId[id].end));
+ }
+ assert.equal(byId['multi696-213'].start,'2026-12-01');
+ const unknown=fourthBatch.entries.find(r=>r.id==='multi696-212').expected;
+ for(const altered of [{...unknown,commercial_start:'2026-12-01'},{...unknown,dates:['2026-12-27']},{...unknown,start:'2026-12-01'}]){
+   assert.deepEqual(core.merged(healthData([altered]),'2026-12-25'),[altered]);
+ }
+});
