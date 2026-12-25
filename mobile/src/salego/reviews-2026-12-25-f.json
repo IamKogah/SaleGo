@@ -1,0 +1,412 @@
+{
+  "reviewedOn": "2026-12-25",
+  "scope": "Cinco fichas con vigencias oficiales de 2027 y cinco de diciembre sin renovación de enero. Fichas completas Banco de Chile/Edwards consultadas en navegador; bases vigentes de Itaú, MACHBANK y comercio Copec. La revalidación mantiene canal restrictivo previo, vigencia, descuentos y elegibilidad, sin inferir stock ni extender fechas.",
+  "entries": [
+    {
+      "id": "multi696-227",
+      "expected": {
+        "bank": "Banco de Chile",
+        "discount": "15%",
+        "days": [
+          3
+        ],
+        "end": "2027-01-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": null,
+        "minimum_clp": null,
+        "category": "Farmacias",
+        "id": "multi696-227",
+        "name": "Farmacias La Botika",
+        "card": "Tarjetas emitidas por Banco de Chile o Edwards",
+        "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-la-botika",
+        "start": "2026-12-15",
+        "manual696": true,
+        "reward_kind": "direct",
+        "commercial_start": null,
+        "dates": [
+          "2026-12-16"
+        ],
+        "terms": "Tope monetario no informado. Directo en local; solo en días habilitados. Sucursales adheridas de la RM; no inferir cantidad de locales de la lista de comunas. Solicitar al pagar; no acumulable. Sin inicio original, tope ni mínimo documentados. Excluye pañales, anticonceptivos, leches, fórmulas lácteas, CENABAST y delivery."
+      },
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmacias-la-botika"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-30"
+        ]
+      }
+    },
+    {
+      "id": "multi696-230",
+      "expected": {
+        "bank": "Banco de Chile",
+        "discount": "10% en web o 15% en vitaminas, minerales y suplementos",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "end": "2027-02-28",
+        "checked": "2026-12-15",
+        "channels": [
+          "online"
+        ],
+        "cap_clp": null,
+        "minimum_clp": null,
+        "category": "Farmacias",
+        "id": "multi696-230",
+        "name": "Farmex — ficha de farmacia",
+        "card": "Tarjetas emitidas por Banco de Chile o Banco Edwards.",
+        "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmex-dto",
+        "start": "2026-12-15",
+        "commercial_start": null,
+        "manual696": true,
+        "reward_kind": "direct",
+        "dates": [
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22"
+        ],
+        "terms": "Solo farmex.cl. CHILE10 para 10% web o CHILE15 para 15% en vitaminas, minerales y suplementos. No combinables entre sí ni con otras promociones. Excluye despacho. Tope y mínimo no informados."
+      },
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/farmex-dto"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31",
+          "2027-01-01"
+        ]
+      }
+    },
+    {
+      "id": "multi696-224",
+      "expected": {
+        "bank": "Banco de Chile",
+        "discount": "25% total en medicamentos y vitaminas seleccionados (20% Club + 5% banco)",
+        "days": [
+          1
+        ],
+        "end": "2027-02-15",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial",
+          "online"
+        ],
+        "cap_clp": null,
+        "minimum_clp": null,
+        "category": "Farmacias",
+        "id": "multi696-224",
+        "name": "Cruz Verde — 25% estructural Banco de Chile",
+        "card": "Crédito o débito Banco de Chile/Edwards, personas naturales",
+        "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/farmacias-cruz-verde",
+        "start": "2026-11-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Tope monetario no informado. Descuento directo condicionado a Club Cruz Verde. Locales en Chile excepto Isla de Pascua y Cerro Sombrero; web y app. Registrar compra como socio; máximo 4 unidades del mismo SKU por día y boleta. No acumulable aparte del 20% Club incluido. Excluye vacunas, oncológicos, inmunológicos, medicina reproductiva, GLP-1, dispositivos/accesorios, recetarios, veterinarios y Centro de Especialidades. No aplicar el hasta 40% de otras categorías de diciembre."
+      },
+      "evidence": [
+        "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/farmacias-cruz-verde"
+      ],
+      "changes": {
+        "review_note": "25/12/2026: ficha oficial completa; solo 25% de lunes (20% Club + 5% pago), hasta 15/02/2027. Otras campañas de diciembre no renovadas."
+      }
+    },
+    {
+      "id": "multi696-259",
+      "expected": {
+        "bank": "Banco de Chile",
+        "discount": "20%",
+        "days": [
+          4
+        ],
+        "end": "2027-03-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": null,
+        "minimum_clp": null,
+        "category": "Alimentos",
+        "id": "multi696-259",
+        "name": "AquaChile",
+        "card": "Tarjetas emitidas por Banco de Chile o Edwards",
+        "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/aquachile",
+        "start": "2026-12-15",
+        "manual696": true,
+        "reward_kind": "direct",
+        "commercial_start": null,
+        "dates": [
+          "2026-12-17"
+        ],
+        "terms": "Tope monetario no informado. Directo presencial verificado; pedir descuento en caja, no acumulable. El banco también anuncia canal online, pero no se verificó allí el mecanismo de canje en fuente oficial; confirma el local antes de pagar. Inicio, tope y compra mínima no informados."
+      },
+      "evidence": [
+        "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/aquachile"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-31"
+        ]
+      }
+    },
+    {
+      "id": "multi696-260",
+      "expected": {
+        "bank": "Banco de Chile",
+        "discount": "25%",
+        "days": [
+          4
+        ],
+        "end": "2027-03-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": null,
+        "minimum_clp": null,
+        "category": "Alimentos",
+        "id": "multi696-260",
+        "name": "Fundo Sofruco",
+        "card": "Tarjetas emitidas por Banco de Chile o Edwards",
+        "url": "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/fundo-sofruco",
+        "start": "2026-12-15",
+        "manual696": true,
+        "reward_kind": "direct",
+        "commercial_start": null,
+        "dates": [
+          "2026-12-17"
+        ],
+        "terms": "Tope monetario no informado. Directo presencial verificado; pedir descuento en caja, no acumulable. El banco también anuncia canal online, pero no se verificó allí el mecanismo de canje en fuente oficial; confirma el local antes de pagar. Inicio, tope y compra mínima no informados."
+      },
+      "evidence": [
+        "https://sitiospublicos.bancoedwards.cl/personas/beneficios/detalle/fundo-sofruco"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-31"
+        ]
+      }
+    },
+    {
+      "id": "mach696-copec-credito",
+      "expected": {
+        "id": "mach696-copec-credito",
+        "name": "Copec — sábados MACHBANK crédito",
+        "bank": "MACHBANK",
+        "category": "Combustible",
+        "discount": "$100 por litro",
+        "card": "Crédito virtual MACHBANK en App Copec, no débito ni prepago.",
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "days": [
+          6
+        ],
+        "channels": [
+          "presencial"
+        ],
+        "terms": "Paga con la tarjeta de crédito virtual en App Copec. Un uso por sábado, sin tope según bases. No incluye débito ni prepago. La rebaja depende de los litros elegibles.",
+        "url": "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+        "reward_kind": "direct",
+        "reviewed_58": true,
+        "reviewed672": true,
+        "review_note": "Bases MACHBANK de diciembre de 2026, PR 44 de Dot 9455f12. Descuento por litro, no por boleta.",
+        "discount_kind": "per_litre",
+        "clp_per_litre": 100,
+        "usage_limit": 1,
+        "usage_period": "saturday"
+      },
+      "evidence": [
+        "https://bases.somosmach.com/hc/es/articles/51064002363277-Legales-Promociones-Tarjeta-de-Cr%C3%A9dito-MACHBANK-Diciembre-2026",
+        "https://ww2.copec.cl/personas/promociones/mach"
+      ],
+      "changes": {
+        "terms": "Paga con la tarjeta de crédito virtual en App Copec. Un uso por sábado, sin tope según bases. No incluye débito ni prepago. La rebaja depende de los litros elegibles. Solo gasolinas 93, 95, 97 o diésel. Vigencia hasta 31/12/2026; enero no confirmado."
+      }
+    },
+    {
+      "id": "multi696-214",
+      "expected": {
+        "bank": "MACHBANK",
+        "discount": "20% en primera unidad elegible",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": null,
+        "minimum_clp": null,
+        "id": "multi696-214",
+        "name": "Salcobrand — primera unidad MiSalcobrand MACHBANK",
+        "category": "Farmacias",
+        "card": "Tarjetas MACHBANK sin billetera digital.",
+        "url": "https://bases.somosmach.com/hc/es/articles/51063926904973-Legales-Campa%C3%B1as-y-promociones-Vigentes-Diciembre-2026",
+        "start": "2026-03-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Registro MiSalcobrand y uso de App Salcobrand. Obtener código en la app Salcobrand; no recopilar códigos personales. Tope no informado. Descuento directo recurrente dentro de su edición, no permanente. Solo primera unidad de productos seleccionados del programa. Sin web, teléfono, apps de compra ni factura; no acumulable con ofertas, seguros complementarios o convenios excluidos. Sigue reglas de dispensación. No se confirmó enero."
+      },
+      "evidence": [
+        "https://bases.somosmach.com/hc/es/articles/51063926904973-Legales-Campa%C3%B1as-y-promociones-Vigentes-Diciembre-2026"
+      ]
+    },
+    {
+      "id": "multi696-300",
+      "expected": {
+        "bank": "Itaú",
+        "discount": "30%",
+        "days": [
+          2
+        ],
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": 30000,
+        "minimum_clp": null,
+        "category": "Alimentos",
+        "id": "multi696-300",
+        "name": "Corralosorno — Itaú Legend y Black",
+        "card": "Crédito Itaú Legend o Black emitido en Chile para personas naturales sin giro; no Gold, Platinum, Business, Condell ni RappiCard; incluye Mastercard Black y Visa Signature según emisor.",
+        "url": "https://itaubeneficios.cl/de-compras/corralosorno/",
+        "start": "2026-12-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Descarga el cupón del enlace oficial Itaú y muéstralo en caja. Solo cecinas Fundosorno, vacuno al vacío Corral Osorno y hamburguesas Elaborados Corral Osorno. Tope de $30.000 por transacción del titular. Un uso por titular durante la campaña. No acumulable."
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/de-compras/corralosorno/"
+      ]
+    },
+    {
+      "id": "chile69-pedidosya",
+      "expected": {
+        "bank": "Banco de Chile",
+        "category": "Delivery",
+        "discount": "30% adicional",
+        "card": "Crédito o débito Banco de Chile o Banco Edwards",
+        "start": "2026-12-14",
+        "end": "2026-12-31",
+        "checked": "2026-12-14",
+        "channels": [
+          "online"
+        ],
+        "reviewed672": true,
+        "reviewed69": true,
+        "discount_kind": "additional_percent",
+        "rate_percent": 30,
+        "cap_period": "purchase",
+        "usage_limit": 1,
+        "id": "chile69-pedidosya",
+        "name": "PedidosYa Market",
+        "delivery_app": "PedidosYa",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "dates": [
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21"
+        ],
+        "cap_clp": 5000,
+        "minimum_clp": 0,
+        "usage_period": "monthly",
+        "coupon": "BCHPEYA1226",
+        "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pedidosya",
+        "review_source": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pedidosya",
+        "terms": "30% adicional en PedidosYa Market todos los días, sin mínimo, máximo $5.000 y un uso mensual por usuario. Cupón BCHPEYA1226. Tarjeta crédito o débito del Chile o Edwards enrolada, pago en la aplicación; no aplica mediante botón Webpay. Comprueba disponibilidad del cupón y qué cargos quedan fuera en la app.",
+        "review_note": "14-12-2026: anuncio indexado hoy y bases de ficha oficial abierta (vigencia hasta 31-12). Ventana de siete días; no aplicar a restaurantes ni a gastos no confirmados como elegibles."
+      },
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/pedidosya"
+      ],
+      "changes": {
+        "dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ]
+      }
+    },
+    {
+      "id": "multi696-249",
+      "expected": {
+        "bank": "MACHBANK",
+        "discount": "40%",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "online"
+        ],
+        "cap_clp": 3000,
+        "minimum_clp": null,
+        "category": "Supermercados",
+        "id": "multi696-249",
+        "name": "PedidosYa Market — MACHBANK",
+        "card": "Tarjetas MACHBANK enroladas en la app PedidosYa; excluye Líder Bci",
+        "url": "https://bases.somosmach.com/hc/es/articles/51063971022861-Legales-Promociones-PedidosYa-Diciembre-2026",
+        "start": "2026-12-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Cupón público MACHMARKET12. Tope $3.000 por uso; dos usos mensuales por usuario. Directo, máximo dos usos por usuario en diciembre. Distinto de PedidosYa tiendas, Unimarc y BancoEstado. No usar botón MACHBANK, solo tarjeta enrolada."
+      },
+      "evidence": [
+        "https://bases.somosmach.com/hc/es/articles/51063971022861-Legales-Promociones-PedidosYa-Diciembre-2026"
+      ]
+    }
+  ]
+}

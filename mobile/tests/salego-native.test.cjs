@@ -335,7 +335,7 @@ test('quinta revisión conserva Piwén, añade exclusiones y no extiende campañ
  assert.deepEqual(core.merged(healthData([{...old,terms:old.terms+' Cambio'}]),'2026-12-25'),[{...old,terms:old.terms+' Cambio'}]);
 });
 test('el catálogo efectivo incorpora los dos lotes sin alterar el snapshot ni duplicar ID',()=>{
- const effective=combined.dataset, initial=combined.withMobileOffers(ds);
+ const initial=combined.withMobileOffers(ds), effective=combined.withMobileOffers(initial,januaryAdditions);
  const rows=core.merged(effective,'2026-12-25');
  assert.equal(januaryAdditions.entries.length,5);
  assert.equal(effective.base.length,ds.base.length+17);
@@ -370,4 +370,68 @@ test('nuevas fichas no presentan precio especial o suscripción como ahorro calc
  assert.equal(core.availability(herreria,'2026-12-28').today,false);
  assert.equal(core.availability(natura,'2026-12-29').today,true);
  assert.equal(core.eligible(natura,'2027-01-01'),false);
+});
+
+const sixthBatch = require('../src/salego/reviews-2026-12-25-f.json');
+const essentialsAdditions = require('../src/salego/offers-2026-12-25-c.json');
+test('MX-09 revisa diez fichas sin duplicar ni extender vigencias comerciales',()=>{
+ const all=[...reviewBatch.entries,...secondBatch.entries,...thirdBatch.entries,...fourthBatch.entries,...fifthBatch.entries,...sixthBatch.entries];
+ assert.equal(all.length,88);
+ assert.equal(new Set(all.map(r=>r.id)).size,88);
+ const prev=core.merged(ds,'2026-12-24'), now=core.merged(ds,'2026-12-25');
+ for (const r of sixthBatch.entries){
+   const old=prev.find(o=>o.id===r.id), fresh=now.find(o=>o.id===r.id);
+   assert.deepEqual(old,r.expected);
+   assert.equal(fresh.checked,'2026-12-25');
+   for (const k of ['end','discount','bank','card','channels','days']) assert.deepEqual(fresh[k],old[k],r.id+' '+k);
+   assert.ok(fresh.terms.startsWith(old.terms));
+   assert.equal(core.eligible(fresh,'2027-01-01'),old.end>='2027-01-01');
+   assert.equal(core.eligible(fresh,'2027-01-02'),false);
+   const changed={...old,terms:old.terms+' Cambio de fuente.'};
+   assert.deepEqual(core.merged(healthData([changed]),'2026-12-25'),[changed]);
+ }
+});
+test('MX-09 distingue calendario observado, condiciones de farmacia y combustible de diciembre',()=>{
+ const byId=Object.fromEntries(core.merged(ds,'2026-12-25').map(o=>[o.id,o]));
+ assert.equal(core.availability(byId['multi696-227'],'2026-12-30').today,true);
+ assert.equal(core.availability(byId['multi696-230'],'2027-01-01').today,true);
+ assert.equal(core.availability(byId['multi696-224'],'2026-12-28').today,true);
+ assert.match(byId['multi696-224'].discount,/25%/);
+ assert.match(byId['multi696-224'].terms,/No aplicar el hasta 40%/);
+ for (const id of ['multi696-259','multi696-260']){
+   assert.equal(byId[id].commercial_start,null);
+   assert.equal(core.availability(byId[id],'2026-12-31').today,true);
+   assert.equal(core.availability(byId[id],'2027-01-01').today,false);
+ }
+ assert.equal(core.availability(byId['mach696-copec-credito'],'2026-12-26').today,true);
+ assert.match(byId['mach696-copec-credito'].terms,/93, 95, 97 o diésel/);
+ assert.equal(core.eligible(byId['mach696-copec-credito'],'2027-01-01'),false);
+});
+test('MX-09 integra dos fichas nuevas, una de enero y otra de día único en diciembre',()=>{
+ const effective=combined.dataset, prev=combined.withMobileOffers(combined.withMobileOffers(ds),januaryAdditions);
+ assert.equal(effective.base.length,ds.base.length+19);
+ assert.deepEqual(effective.base.slice(0,ds.base.length),ds.base);
+ assert.equal(effective.hash,ds.hash);
+ const all=core.merged(effective,'2026-12-25');
+ assert.equal(all.length,new Set(all.map(o=>o.id)).size);
+ assert.equal(combined.withMobileOffers(effective,essentialsAdditions).base.length,effective.base.length);
+ const [tika,copec]=essentialsAdditions.entries;
+ for (const o of [tika,copec]){
+   assert.equal(all.filter(r=>r.id===o.id).length,1);
+   assert.equal(core.eligible(o,'2026-12-24'),false);
+   assert.equal(core.eligible(o,'2026-12-25'),true);
+   assert.equal(core.eligible(o,'2027-01-02'),false);
+ }
+ assert.equal(tika.commercial_start,null);
+ assert.equal(core.availability(tika,'2027-01-01').today,true);
+ assert.match(tika.terms,/BCHILETIKA/);
+ assert.equal(core.availability(copec,'2026-12-28').today,false);
+ assert.equal(core.availability(copec,'2026-12-29').today,true);
+ assert.equal(core.eligible(copec,'2026-12-30'),false);
+ assert.equal(core.percent(copec),null);
+ assert.equal(copec.clp_per_litre,100);
+ const report=health.catalogReport(effective,'2026-12-25'), before=health.catalogReport(prev,'2026-12-25');
+ assert.equal(report.raw,before.raw+2);
+ assert.equal(report.visible,before.visible+2);
+ assert.equal(report.projection[2].visible,before.projection[2].visible+1);
 });

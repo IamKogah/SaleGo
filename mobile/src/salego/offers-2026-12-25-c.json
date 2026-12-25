@@ -1,0 +1,87 @@
+{
+  "reviewedOn": "2026-12-25",
+  "scope": "Una ficha nueva de alimentos con vigencia 2027 y una de combustible exclusivamente 29/12. Consultas oficiales individuales. No presume renovación, disponibilidad ni elegibilidad.",
+  "entries": [
+    {
+      "id": "mob70-chile-tika",
+      "name": "Tika",
+      "bank": "Banco de Chile",
+      "category": "Alimentos",
+      "discount": "30%",
+      "card": "Tarjetas emitidas por Banco de Chile (incluye Banco Edwards).",
+      "terms": "Todos los días en tikafoods.com con cupón BCHILETIKA y pago con tarjeta elegible. No acumulable con otras promociones; excluye despacho. Tope y compra mínima no informados. Inicio comercial desconocido; confirma condiciones y disponibilidad antes de pagar.",
+      "url": "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tika-dto",
+      "start": "2026-12-25",
+      "end": "2027-04-30",
+      "checked": "2026-12-25",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "channels": [
+        "online"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "evidence": [
+        "https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/tika-dto"
+      ],
+      "commercial_start": null,
+      "commercial_start_verified": false,
+      "dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ]
+    },
+    {
+      "id": "mob70-itau-copec-2912",
+      "name": "Copec — martes 29 Itaú Legend",
+      "bank": "Itaú",
+      "category": "Combustible",
+      "discount": "$100 por litro",
+      "card": "Crédito Itaú Legend emitido en Chile, personas naturales sin giro comercial. Excluye débito Condell, Black, Blue, Gold, Platinum, Business y RappiCard.",
+      "terms": "Solo el martes 29/12/2026: descarga el cupón desde la ficha oficial Itaú e ingrésalo ese mismo día en Canjes Full de la app Copec. Paga en la app con la tarjeta Legend enrolada y marcada como favorita. Un cupón por cliente, sin tope según la ficha bancaria; no acumulable. No hay renovación de enero confirmada.",
+      "url": "https://itaubeneficios.cl/viajes/copec-martes-29/",
+      "start": "2026-12-29",
+      "end": "2026-12-29",
+      "checked": "2026-12-25",
+      "days": [
+        2
+      ],
+      "channels": [
+        "presencial"
+      ],
+      "reward_kind": "direct",
+      "manual696": true,
+      "evidence": [
+        "https://itaubeneficios.cl/viajes/copec-martes-29/"
+      ],
+      "card_types": [
+        "Crédito"
+      ],
+      "card_products": [
+        "Legend"
+      ],
+      "commercial_start": "2026-12-29",
+      "commercial_start_verified": true,
+      "dates": [
+        "2026-12-29"
+      ],
+      "discount_kind": "per_litre",
+      "clp_per_litre": 100,
+      "usage_limit": 1,
+      "usage_period": "campaign"
+    }
+  ]
+}
