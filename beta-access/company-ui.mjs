@@ -126,7 +126,7 @@ function dashboardUI(){
   $('#charts').innerHTML='<article><small>Últimos 7 días · Chile</small><h3>Promociones enviadas</h3><div class="bars">'+bars+'</div></article>'+
    '<article><small>'+m.live+(m.live===1?' promoción vigente':' promociones vigentes')+'</small><h3>Planes de empresas en la beta</h3><div class="mix"><div class="ring" style="--pct:'+pct+'%;--rest:'+(active.length?'#af9aff':'#4c4439')+'"><b>'+active.length+'</b></div><div><p><b>●</b> Plus · '+plus+'</p><p><b style="color:#af9aff">●</b> Premium · '+(active.length-plus)+'</p><p>Incluye pruebas gratuitas · Excluye simulaciones</p></div></div></article>';
  }
- const plans={personal:['Personas Plus',2990],business:['Negocios Plus',9990],premium:['Negocios Premium',19990]};
+ const plans={personal:['Personas Plus',1990],business:['Negocios Plus',9990],premium:['Negocios Premium',19990]};
  function finance(){
   const {testCount=0,testValue=0,...m}=data.metrics;
   const cash=n=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n);

@@ -1,6 +1,6 @@
 # SaleGo · Membresías de la beta privada
 
-Candidata sobre #77, sin cobros por defecto. Mi cuenta → Planes y suscripciones. Free conserva todas las funciones actuales. Personas Plus agrega la agenda semanal de favoritos por $2.990 CLP al mes. Negocios Plus permite 3 descuentos simultáneos por $9.990 y Premium 10 por $19.990. Los cupos son de prueba e incluyen solicitudes pendientes y publicaciones sin vencer. El piloto Firebase permanece independiente.
+Candidata sobre #77, sin cobros por defecto. Mi cuenta → Planes y suscripciones. Free conserva todas las funciones actuales. Personas Plus agrega la agenda semanal de favoritos por $1.990 CLP al mes. El precio anual aprobado es $19.104 CLP, todavía no disponible para contratación: esta candidata solo admite la periodicidad mensual. Negocios Plus permite 3 descuentos simultáneos por $9.990 y Premium 10 por $19.990. Los cupos son de prueba e incluyen solicitudes pendientes y publicaciones sin vencer. El piloto Firebase permanece independiente.
 
 ## Demo desde CMD en Windows
 
@@ -175,3 +175,9 @@ Esta distribución sustituye los accesos repetidos de las secciones anteriores. 
 - Mi cuenta reúne perfil, intereses, planes personales, Críticas y mejoras, Conocer la beta y cierre de sesión. Los enlaces `/?opinion` y `/?beta` abren la sección correspondiente sobre Mi cuenta.
 - Empresas → Suscripción reúne la prueba y los planes comerciales. Se puede acceder directamente mediante `/?empresas&plan`.
 - Ajustes reúne el tema y el diagnóstico técnico. Los filtros que se aplican a listas distintas permanecen en su propio contexto.
+
+## Corrección comercial · 7.0.0-planes.2
+
+El precio mensual de Personas Plus queda en $1.990 CLP. No habilitar pagos reales. Las simulaciones anteriores de $2.990 no deben reactivarse ni migrarse automáticamente: revisar y cerrar el contrato de prueba previo por el procedimiento de conciliación correspondiente antes de crear otro. La tarifa de negocios, la prueba de 30 días y el piloto Founding Partners son independientes y no cambian en este parche.
+
+Validación local de la candidata: 36 pruebas de membresías, administración, empresas, integración y demo local aprobadas; 39 activos con SHA-256 comprobado y árbol fijado. La regresión comercial general sigue condicionada a la revalidación de fichas; la prueba visual solo se intenta cuando la instalación de WebKit y Playwright se completó correctamente, sin ocultar el fallo de instalación o de catálogo. Sin publicación, cambios al catálogo ni acceso a servicios remotos.

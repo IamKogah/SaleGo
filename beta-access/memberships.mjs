@@ -1,6 +1,6 @@
 // One independent subscription per audience and signed beta profile.
 export const tiers={
- personal:{audience:'person',title:'Personas Plus',amount:2990},
+ personal:{audience:'person',title:'Personas Plus',amount:1990},
  business:{audience:'business',title:'Negocios Plus',amount:9990,limit:3},
  premium:{audience:'business',title:'Negocios Premium',amount:19990,limit:10}
 };
