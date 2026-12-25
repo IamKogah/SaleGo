@@ -37,3 +37,46 @@ test('búsqueda normalizada y filtros combinables',()=>{
 test('locales por vínculo oficial exacto, sin inferir sucursales por nombre',()=>{
  assert.equal(core.locations(promo,[{benefitSource:'https://example.com',address:'A'},{name:promo.name,address:'B'}]).length,1);
 });
+
+const health = require('../scripts/check-catalog.cjs');
+const healthData = base => ({build:'prueba',base,itau:[],tenpo:[]});
+test('diagnóstico separa fichas visibles, futuras y disponibles hoy',()=>{
+ const future={...promo,id:'future',start:'2026-12-24',days:[4]};
+ const invalid={...promo,id:'future-review',checked:'2026-12-23'};
+ const expired={...promo,id:'expired',end:'2026-12-21'};
+ const report=health.catalogReport(healthData([promo,future,invalid,expired]),t);
+ assert.equal(report.raw,4);
+ assert.equal(report.visible,2);
+ assert.equal(report.availableToday,1);
+ assert.equal(report.hidden,2);
+ assert.equal(report.invalidOrFutureReview,1);
+ assert.equal(report.latestReview,t);
+ assert.equal(report.banks[0].visible,2);
+ assert.equal(report.state,'available');
+});
+test('diagnóstico anticipa el agotamiento sin adelantar futuras revisiones',()=>{
+ const old={...promo,checked:'2026-12-19'};
+ const futureReview={...promo,id:'future-review',checked:'2026-12-26'};
+ const report=health.catalogReport(healthData([old,futureReview]),'2026-12-25');
+ assert.equal(report.visible,1);
+ assert.equal(report.invalidOrFutureReview,1);
+ assert.equal(report.latestReview,'2026-12-19');
+ assert.equal(report.state,'at-risk');
+ assert.deepEqual(report.projection.map(d=>[d.date,d.visible]),[['2026-12-26',1],['2026-12-27',0],['2027-01-01',0]]);
+});
+test('diagnóstico bloquea un catálogo sin beneficios visibles y no modifica registros',()=>{
+ const data=healthData([{...promo,checked:'2026-12-19'}]);
+ const original=JSON.stringify(data);
+ const report=health.catalogReport(data,'2026-12-27');
+ assert.equal(report.visible,0);
+ assert.equal(report.state,'blocked');
+ assert.equal(JSON.stringify(data),original);
+ assert.equal(health.catalogReport(healthData([]),t).state,'blocked');
+});
+test('diagnóstico valida la estructura, el día y opciones de simulación',()=>{
+ assert.throws(()=>health.catalogReport({},t),/Snapshot inválido/);
+ assert.throws(()=>health.catalogReport(healthData([]),'2026-02-30'),/Fecha inválida/);
+ assert.throws(()=>health.parseArgs(['--date=2026-12-01','--date=2026-12-02']),/Solo se admite/);
+ assert.throws(()=>health.parseArgs(['--bad']),/Opción no reconocida/);
+ assert.deepEqual(health.parseArgs(['--date=2026-12-25','--strict','--json']),{date:'2026-12-25',simulated:true,json:true,strict:true,help:false});
+});
