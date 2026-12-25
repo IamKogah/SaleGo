@@ -1,0 +1,749 @@
+{
+  "reviewedOn": "2026-12-25",
+  "scope": "BancoEstado: fichas y bases oficiales; Itaú: ficha individual, con vencimiento original posterior a diciembre. Se conservan condiciones restrictivas, calendario, topes y exclusiones; no certifica stock ni saldo de cupos.",
+  "entries": [
+    {
+      "id": "estado672-ansaldo",
+      "expected": {
+        "id": "estado672-ansaldo",
+        "name": "Ansaldo",
+        "bank": "BancoEstado",
+        "category": "Otros",
+        "discount": "40%",
+        "card": "Crédito o débito BancoEstado o BE Pay",
+        "start": "2026-12-03",
+        "end": "2026-12-31",
+        "days": [
+          0,
+          4,
+          5,
+          6
+        ],
+        "checked": "2026-12-13",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/ansaldo---bancoestado--bieeeneficios-que-te-vienen-bien.html",
+        "terms": "Tope $40.000 por compra; hasta completar 100.000 transacciones o fin de vigencia. Personas naturales; no acumulable ni sobre precios rebajados. En tienda mencionar promoción y pagar con tarjeta BancoEstado o BE Pay; en ansaldo.cl y buildabear.cl usar los seis primeros números como cupón y pagar con tarjeta BancoEstado. Verificar disponibilidad.",
+        "channels": [
+          "online",
+          "presencial"
+        ],
+        "reviewed672": true,
+        "review_note": "Revisión manual de página oficial, beneficio y restricciones, 2026-12-13. Sin tope monetario explícito cuando no se indica; no implica sin tope."
+      },
+      "evidence": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/ansaldo---bancoestado--bieeeneficios-que-te-vienen-bien.html"
+      ]
+    },
+    {
+      "id": "multi696-199",
+      "expected": {
+        "bank": "BancoEstado",
+        "discount": "30%",
+        "days": [
+          1
+        ],
+        "end": "2026-12-28",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": 24000,
+        "minimum_clp": null,
+        "id": "multi696-199",
+        "name": "Farmacias del Dr. Simi — lunes BancoEstado",
+        "category": "Farmacias",
+        "card": "Crédito o débito BancoEstado, o Rutpay.",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-del-dr--simi---bancoestado--bieeeneficios-que-te-viene.html",
+        "start": "2026-12-14",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Pedir el descuento al pagar. Tope $24.000 por transacción; se calcula sobre hasta $80.000 de la compra con IVA. Descuento directo. Solo compras presenciales de personas naturales en sucursales y franquicias los lunes 14, 21 y 28/12, o hasta 600.000 transacciones. $80.000 no es mínimo: el descuento se limita al primer tramo. No web ni acumulación. Sin renovación de enero confirmada."
+      },
+      "evidence": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-del-dr--simi---bancoestado--bieeeneficios-que-te-viene.html"
+      ]
+    },
+    {
+      "id": "multi696-200",
+      "expected": {
+        "bank": "BancoEstado",
+        "discount": "40% en medicamentos y vitaminas seleccionados",
+        "days": [
+          3
+        ],
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": 25000,
+        "minimum_clp": null,
+        "id": "multi696-200",
+        "name": "Cruz Verde — miércoles Rutpay BancoEstado",
+        "category": "Farmacias",
+        "card": "Pago exclusivamente por Rutpay; no habilitar tarjeta directa.",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-cruz-verde-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html",
+        "start": "2026-12-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Club Cruz Verde; personas naturales consumidoras finales. Identificarse en caja y pagar por Rutpay sin recopilar RUT ni datos de tarjeta. Tope $25.000 por transacción. Descuento directo. Miércoles 2, 9, 16, 23 y 30/12, hasta agotar fondo. Excluye Isla de Pascua y Cerro Sombrero. Productos elegibles definidos por farmacia, no acumula; aplica normativa de dispensación. Las bases especifican Rutpay frente a la mención más amplia del resumen."
+      },
+      "evidence": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-cruz-verde-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html"
+      ]
+    },
+    {
+      "id": "multi696-201",
+      "expected": {
+        "bank": "BancoEstado",
+        "discount": "20% en la boleta elegible",
+        "days": [
+          2
+        ],
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": 20000,
+        "minimum_clp": null,
+        "id": "multi696-201",
+        "name": "Farmacias Knop — martes Rutpay BancoEstado",
+        "category": "Farmacias",
+        "card": "Pago exclusivamente por Rutpay en el alcance verificado.",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-knop-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html",
+        "start": "2026-12-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Club de Beneficios Farmacias Knop (o registro al comprar). Identificarse en caja y pagar con Rutpay; no registrar RUT. Tope $20.000 por transacción. Descuento directo. Solo martes de diciembre en locales adheridos o hasta agotar fondo. Excluye recetarios magistrales de fitocanabinoides y Epiless. No acumulable. La mención publicitaria a tarjetas no cambia el legal Rutpay."
+      },
+      "evidence": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-knop-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html"
+      ]
+    },
+    {
+      "id": "multi696-202",
+      "expected": {
+        "bank": "BancoEstado",
+        "discount": "30% en productos seleccionados",
+        "days": [
+          4,
+          5
+        ],
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": 25000,
+        "minimum_clp": null,
+        "id": "multi696-202",
+        "name": "Farmacias Ahumada — 30% con tarjetas BancoEstado",
+        "category": "Farmacias",
+        "card": "Tarjetas de débito o crédito BancoEstado; variante separada de Rutpay.",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-ahumada---bancoestado--bieeeneficios-que-te-vienen-bie.html",
+        "start": "2026-12-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "dates": [
+          "2026-12-04",
+          "2026-12-11",
+          "2026-12-18",
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-31"
+        ],
+        "terms": "Informar y pagar con tarjeta bancaria en caja. Tope $25.000 por transacción. Descuento directo; solo 04, 11, 18, 24, 25 y 31/12, o agotar 1.000 unidades por producto. Jueves solo el 24 y 31. Medicamentos, vitaminas, dermocosmética y mundo bebé seleccionados; no web ni acumulación. No habilitar todos los jueves ni equiparar ambos métodos de pago."
+      },
+      "evidence": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-ahumada---bancoestado--bieeeneficios-que-te-vienen-bie.html"
+      ]
+    },
+    {
+      "id": "multi696-203",
+      "expected": {
+        "bank": "BancoEstado",
+        "discount": "40% en categorías que varían por fecha",
+        "days": [
+          3,
+          4,
+          5
+        ],
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": 25000,
+        "minimum_clp": null,
+        "id": "multi696-203",
+        "name": "Farmacias Ahumada — 40% con Rutpay BancoEstado",
+        "category": "Farmacias",
+        "card": "Rutpay; no tarjeta directa en esta variante.",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-ahumada---bancoestado--bieeeneficios-que-te-vienen-bie.html",
+        "start": "2026-12-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "dates": [
+          "2026-12-02",
+          "2026-12-04",
+          "2026-12-09",
+          "2026-12-11",
+          "2026-12-16",
+          "2026-12-18",
+          "2026-12-23",
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "terms": "Pagar presencialmente con Rutpay. Tope $25.000 por cliente y día de campaña. Descuento directo con regla por fecha/producto. 02, 09, 16, 23 y 30/12: solo dermocosmética seleccionada. 04, 11, 18, 24, 25 y 31/12: medicamentos y vitaminas, dermocosmética y mundo bebé según legal. Hasta 1.000 unidades por producto; no acumulable. No presentar calendario semanal genérico ni usar el tope de la variante 30% con tarjeta."
+      },
+      "evidence": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/farmacias-ahumada---bancoestado--bieeeneficios-que-te-vienen-bie.html"
+      ]
+    },
+    {
+      "id": "multi696-245",
+      "expected": {
+        "bank": "BancoEstado",
+        "discount": "$50 por litro",
+        "days": [
+          2
+        ],
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": null,
+        "minimum_clp": null,
+        "category": "Combustible",
+        "id": "multi696-245",
+        "name": "Copec — Rutpay BancoEstado",
+        "card": "Pago vía Rutpay BancoEstado; no tarjeta directa",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/copec---bancoestado--bieeeneficios-que-te-vienen-bien.html",
+        "start": "2026-12-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Directo los martes 1, 8, 15, 22, 29/12 en estaciones que aceptan Rutpay y con stock. Hasta 50 L por carga ($2.500 matemáticos por carga, no cap bancario en pesos); gasolina/diésel y kerosene según legal, que prevalece sobre el titular."
+      },
+      "evidence": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/copec---bancoestado--bieeeneficios-que-te-vienen-bien.html"
+      ]
+    },
+    {
+      "id": "multi696-246",
+      "expected": {
+        "bank": "BancoEstado",
+        "discount": "30%",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "online"
+        ],
+        "cap_clp": 5000,
+        "minimum_clp": null,
+        "category": "Supermercados",
+        "id": "multi696-246",
+        "name": "PedidosYa Market",
+        "card": "Débito, crédito o CuentaRUT BancoEstado",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pedidosya.html",
+        "start": "2026-12-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Cupón público BEPEYADIC26 en la app. Tope $5.000 por uso; máximo dos usos mensuales en la categoría. Directo en aplicación PedidosYa, activar el cupón en la sección del perfil. Dos usos al mes para esta categoría; no acumulable y sujeto a fondo de cada categoría. No usar códigos históricos que aparecen en la misma página. No hay enero confirmado."
+      },
+      "evidence": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pedidosya.html"
+      ]
+    },
+    {
+      "id": "multi696-247",
+      "expected": {
+        "bank": "BancoEstado",
+        "discount": "30%",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "end": "2026-12-31",
+        "checked": "2026-12-15",
+        "channels": [
+          "online"
+        ],
+        "cap_clp": 5000,
+        "minimum_clp": null,
+        "category": "Gastronomía",
+        "id": "multi696-247",
+        "name": "PedidosYa — Restaurantes BancoEstado",
+        "card": "Débito o crédito BancoEstado, excepto CuentaRUT",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pedidosya.html",
+        "start": "2026-12-01",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Cupón público BEPEYA1226 en la app. Tope $5.000 por uso; máximo dos usos mensuales en la categoría. Directo en aplicación PedidosYa, activar el cupón en la sección del perfil. Dos usos al mes para esta categoría; no acumulable y sujeto a fondo de cada categoría. No usar códigos históricos que aparecen en la misma página. No hay enero confirmado."
+      },
+      "evidence": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/todos-beneficios/pedidosya.html"
+      ]
+    },
+    {
+      "id": "multi696-248",
+      "expected": {
+        "bank": "BancoEstado",
+        "discount": "40%",
+        "days": [
+          0
+        ],
+        "end": "2026-12-27",
+        "checked": "2026-12-15",
+        "channels": [
+          "presencial"
+        ],
+        "cap_clp": 10000,
+        "minimum_clp": null,
+        "category": "Gastronomía",
+        "id": "multi696-248",
+        "name": "Burger King — BancoEstado",
+        "card": "Tarjetas físicas de débito o crédito BancoEstado según legal",
+        "url": "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/burger-king-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html",
+        "start": "2026-12-06",
+        "manual696": true,
+        "reward_kind": "direct",
+        "terms": "Tope $10.000 por compra. Directo en mesón/AutoKing, productos desde $3.000 (criterio por producto, no compra mínima global); tope $10.000 por compra. Solicitar antes de pagar; primeras 15.000 compras. No acumulable; excluye NFC, billeteras virtuales y tarjetas digitales, tótem, app y delivery. BE Pay no confirmado."
+      },
+      "evidence": [
+        "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/burger-king-bieneeeneficios-que-te-vienen-bien---bancoestado-personas.html"
+      ]
+    },
+    {
+      "id": "itau673-unno-underwea",
+      "expected": {
+        "id": "itau673-unno-underwea",
+        "name": "UNNO Underwear",
+        "bank": "Itaú",
+        "category": "Moda",
+        "discount": "40%",
+        "card": "Crédito Legend, Black, Signature, Platinum, Blue, Gold o débito Itaú",
+        "start": "2026-10-29",
+        "end": "2027-08-01",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "checked": "2026-12-13",
+        "url": "https://itaubeneficios.cl/de-compras/unno-underwea/",
+        "terms": "Colección UNNO en su web; cupón ITAU12. Acumulable con descuentos vigentes de la web. Personas naturales sin giro comercial; excluye Condell, Amex, Mastercard Business, Visa Business y RappiCard.",
+        "channels": [
+          "online"
+        ],
+        "reviewed672": true,
+        "reviewed673": true,
+        "review_note": "Fuente oficial contrastada el 13-12-2026 con informe 6.7.2. Sin tope explícito no equivale a sin tope."
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/de-compras/unno-underwea/"
+      ]
+    },
+    {
+      "id": "itau-ficha-4104bc6bbbd0c0d28bee",
+      "expected": {
+        "name": "Entre Ríeles",
+        "bank": "Itaú",
+        "category": "Gastronomía",
+        "discount": "40%",
+        "card": "Crédito Legend Itaú",
+        "start": "2026-12-01",
+        "end": "2027-02-28",
+        "days": [
+          4
+        ],
+        "terms": "Consumo presencial; avisa antes de pagar con crédito Legend Itaú o billetera digital de esa tarjeta. Titular persona natural sin giro comercial; tarjeta emitida en Chile. Excluye propinas y acumulación con otras promociones. Tope mensual $100.000 por cliente titular; confirma saldo disponible y si se comparte con otros beneficios. No aplica el 31/12/2026. Confirma sucursal y condiciones en la fuente oficial.",
+        "url": "https://itaubeneficios.cl/jueves-gourmet/entre-rieles-2/",
+        "checked": "2026-12-11",
+        "id": "itau-ficha-4104bc6bbbd0c0d28bee",
+        "excluded_dates": [
+          "2026-12-31"
+        ],
+        "cap_clp": 100000,
+        "cap_period": "monthly",
+        "cap_scope": "holder",
+        "card_products": [
+          "Legend"
+        ],
+        "reviewed_precision": true,
+        "reviewed_58": true,
+        "card_types": [
+          "Crédito"
+        ],
+        "channels": [
+          "presencial"
+        ]
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/jueves-gourmet/entre-rieles-2/"
+      ]
+    },
+    {
+      "id": "itau-ficha-7c8f55f59b14805c4d6b",
+      "expected": {
+        "name": "Happy Point",
+        "bank": "Itaú",
+        "category": "Gastronomía",
+        "discount": "25%",
+        "card": "Crédito Itaú",
+        "start": "2026-11-01",
+        "end": "2027-01-31",
+        "days": [
+          1,
+          4
+        ],
+        "terms": "Consumo en el local, avisa antes de pagar. Titular persona natural sin giro comercial, tarjeta emitida en Chile. Excluye propinas y acumulación con otras promociones. Tope mensual $100.000 por titular; confirma saldo disponible y si se comparte con otros beneficios. No se combina con menú de almuerzo ni Happy Hour. Se publica solo crédito por diferencia en instrucciones de pago.",
+        "url": "https://itaubeneficios.cl/restaurantes/happy-point/",
+        "checked": "2026-12-11",
+        "id": "itau-ficha-7c8f55f59b14805c4d6b",
+        "cap_clp": 100000,
+        "cap_period": "monthly",
+        "cap_scope": "holder",
+        "card_products": [],
+        "channels": [
+          "presencial"
+        ],
+        "card_types": [
+          "Crédito"
+        ],
+        "excluded_dates": [],
+        "reviewed_precision": true,
+        "reviewed_58": true
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/restaurantes/happy-point/"
+      ]
+    },
+    {
+      "id": "itau-ficha-34b4938103790ac7e071",
+      "expected": {
+        "name": "Laika Mascotas",
+        "bank": "Itaú",
+        "category": "Otros",
+        "discount": "35%",
+        "card": "Crédito Black, Blue, Legend Itaú",
+        "start": "2026-12-01",
+        "end": "2027-02-28",
+        "days": [
+          4
+        ],
+        "terms": "Compra presencial; descuento automático, tope $20.000 por compra. Titular persona natural sin giro comercial. No acumulable. Solo tarjetas de crédito indicadas en la sección principal del beneficio.",
+        "url": "https://itaubeneficios.cl/mascotas/laika/",
+        "checked": "2026-12-11",
+        "id": "itau-ficha-34b4938103790ac7e071",
+        "cap_clp": 20000,
+        "cap_period": "purchase",
+        "card_products": [
+          "Black",
+          "Blue",
+          "Legend"
+        ],
+        "channels": [
+          "presencial"
+        ],
+        "card_types": [
+          "Crédito"
+        ],
+        "excluded_dates": [],
+        "reviewed_precision": true,
+        "reviewed_58": true
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/mascotas/laika/"
+      ]
+    },
+    {
+      "id": "itau-ficha-58ce83dc822dbb005556",
+      "expected": {
+        "name": "Piso 28",
+        "bank": "Itaú",
+        "category": "Gastronomía",
+        "discount": "40%",
+        "card": "Crédito Legend Itaú",
+        "start": "2026-12-01",
+        "end": "2027-01-31",
+        "days": [
+          4
+        ],
+        "terms": "Consumo en el local, avisa antes de pagar. Titular persona natural sin giro comercial, tarjeta emitida en Chile. Excluye propinas y acumulación con otras promociones. Tope mensual $100.000 por titular; confirma saldo disponible y si se comparte con otros beneficios. Confirma sucursal y horario de atención. No aplica el 31/12/2026.",
+        "url": "https://itaubeneficios.cl/jueves-gourmet/piso-28/",
+        "checked": "2026-12-11",
+        "id": "itau-ficha-58ce83dc822dbb005556",
+        "cap_clp": 100000,
+        "cap_period": "monthly",
+        "cap_scope": "holder",
+        "card_products": [
+          "Legend"
+        ],
+        "channels": [
+          "presencial"
+        ],
+        "card_types": [
+          "Crédito"
+        ],
+        "excluded_dates": [
+          "2026-12-31"
+        ],
+        "reviewed_precision": true,
+        "reviewed_58": true
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/jueves-gourmet/piso-28/"
+      ]
+    },
+    {
+      "id": "itau696-fuente-peruana",
+      "expected": {
+        "name": "Fuente Peruana",
+        "bank": "Itaú",
+        "category": "Gastronomía",
+        "discount": "30%",
+        "card": "Crédito Itaú Blue, Gold o Platinum o débito Itaú",
+        "start": "2026-12-01",
+        "end": "2027-01-31",
+        "days": [
+          2
+        ],
+        "terms": "Consumo presencial. Solicita al pagar. Excluye propinas. No acumulable. Excluye Condell, Business y Rappi Card. Tope mensual de $100.000 por cliente titular. Confirma saldo disponible y si el límite se comparte con otros beneficios.",
+        "url": "https://itaubeneficios.cl/restaurantes/fuente-peruana/",
+        "checked": "2026-12-15",
+        "id": "itau696-fuente-peruana",
+        "cap_clp": 100000,
+        "cap_period": "monthly",
+        "cap_scope": "holder",
+        "card_products": [],
+        "card_types": [
+          "Crédito",
+          "Débito"
+        ],
+        "channels": [
+          "presencial"
+        ],
+        "reviewed_precision": true,
+        "reviewed_58": true,
+        "products_by_type": {
+          "Crédito": [
+            "Blue",
+            "Gold",
+            "Platinum"
+          ],
+          "Débito": []
+        }
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/restaurantes/fuente-peruana/"
+      ]
+    },
+    {
+      "id": "itau696-otto-cafe",
+      "expected": {
+        "name": "Otto Cocina & Café — lunes",
+        "bank": "Itaú",
+        "category": "Gastronomía",
+        "discount": "40%",
+        "card": "Crédito Itaú Legend o Black",
+        "start": "2026-12-01",
+        "end": "2027-01-31",
+        "days": [
+          1
+        ],
+        "terms": "Consumo presencial. Solicita al pagar. Excluye propinas. No acumulable. Solo se considera Legend o Black. No se incluye Business ni la campaña de martes. Tope mensual de $20.000 por cliente titular. Confirma saldo disponible y si el límite se comparte con otros beneficios.",
+        "url": "https://itaubeneficios.cl/restaurantes/otto-cafe/",
+        "checked": "2026-12-15",
+        "id": "itau696-otto-cafe",
+        "cap_clp": 20000,
+        "cap_period": "monthly",
+        "cap_scope": "holder",
+        "card_products": [
+          "Legend",
+          "Black"
+        ],
+        "card_types": [
+          "Crédito"
+        ],
+        "channels": [
+          "presencial"
+        ],
+        "reviewed_precision": true,
+        "reviewed_58": true
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/restaurantes/otto-cafe/"
+      ]
+    },
+    {
+      "id": "itau696-vina-santa-cruz",
+      "expected": {
+        "name": "Viña Santa Cruz — tours y experiencias",
+        "bank": "Itaú",
+        "category": "Turismo",
+        "discount": "20%",
+        "card": "Crédito Itaú Legend, Black (Mastercard Black o Visa Signature) o Blue emitido en Chile; titular persona natural sin giro comercial.",
+        "start": "2026-07-01",
+        "end": "2027-05-23",
+        "days": [
+          2,
+          3,
+          4
+        ],
+        "terms": "Solo tours y experiencias seleccionados; no eventos privados, programas especiales, actividades corporativas ni productos externos. Sujeto a reserva/disponibilidad. No acumulable. Pagar con tarjeta elegible; reserva previa donde corresponda. Tope no informado. Confirma productos y disponibilidad con el establecimiento.",
+        "url": "https://itaubeneficios.cl/viajes/vina-santa-cruz/",
+        "checked": "2026-12-15",
+        "id": "itau696-vina-santa-cruz",
+        "card_products": [
+          "Legend",
+          "Black",
+          "Signature",
+          "Blue"
+        ],
+        "card_types": [
+          "Crédito"
+        ],
+        "channels": [
+          "online",
+          "presencial"
+        ],
+        "reviewed_precision": true,
+        "reviewed_58": true
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/viajes/vina-santa-cruz/"
+      ]
+    },
+    {
+      "id": "itau696-viceverza-2",
+      "expected": {
+        "name": "Viceverza",
+        "bank": "Itaú",
+        "category": "Gastronomía",
+        "discount": "40%",
+        "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro.",
+        "start": "2026-12-01",
+        "end": "2027-02-28",
+        "days": [
+          2
+        ],
+        "terms": "Consumo presencial, excluye propinas; no acumulable. Avisar al pedir la cuenta y pagar con crédito elegible. Tope mensual de $100.000 por titular. Confirma saldo y si se comparte con otras promociones.",
+        "url": "https://itaubeneficios.cl/martes-gourmet/viceverza-2/",
+        "checked": "2026-12-15",
+        "id": "itau696-viceverza-2",
+        "card_products": [
+          "Black",
+          "Signature"
+        ],
+        "card_types": [
+          "Crédito"
+        ],
+        "channels": [
+          "presencial"
+        ],
+        "reviewed_precision": true,
+        "reviewed_58": true,
+        "cap_clp": 100000,
+        "cap_scope": "holder",
+        "cap_period": "monthly"
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/martes-gourmet/viceverza-2/"
+      ]
+    },
+    {
+      "id": "itau696-nikkei-419-2",
+      "expected": {
+        "name": "Nikkei 419",
+        "bank": "Itaú",
+        "category": "Gastronomía",
+        "discount": "40%",
+        "card": "Crédito Itaú Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro.",
+        "start": "2026-12-01",
+        "end": "2027-02-28",
+        "days": [
+          3
+        ],
+        "terms": "Consumo presencial, excluye propinas; no acumulable. Avisar al pedir la cuenta y pagar con crédito elegible. Tope mensual de $100.000 por titular. Confirma saldo y si se comparte con otras promociones.",
+        "url": "https://itaubeneficios.cl/miercoles-gourmet/nikkei-419-2/",
+        "checked": "2026-12-15",
+        "id": "itau696-nikkei-419-2",
+        "card_products": [
+          "Black",
+          "Signature"
+        ],
+        "card_types": [
+          "Crédito"
+        ],
+        "channels": [
+          "presencial"
+        ],
+        "reviewed_precision": true,
+        "reviewed_58": true,
+        "cap_clp": 100000,
+        "cap_scope": "holder",
+        "cap_period": "monthly"
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/miercoles-gourmet/nikkei-419-2/"
+      ]
+    },
+    {
+      "id": "itau696-sir-fausto",
+      "expected": {
+        "name": "Sir Fausto",
+        "bank": "Itaú",
+        "category": "Cuidado personal",
+        "discount": "30%",
+        "card": "Crédito Itaú Legend o Black (Mastercard Black o Visa Signature) emitido en Chile, titular persona natural sin giro comercial.",
+        "start": "2026-12-01",
+        "end": "2027-02-28",
+        "days": [
+          3
+        ],
+        "terms": "Usa el mecanismo de cupón de la ficha oficial. Excluye tónicos de barba y anticaída y los packs que los incluyen. No admite Condell, Blue, Gold, Platinum, Business ni Rappi. Tope $15.000 sin periodicidad confirmada. Consulta el saldo con Itaú.",
+        "url": "https://itaubeneficios.cl/de-compras/sir-fausto/",
+        "checked": "2026-12-15",
+        "id": "itau696-sir-fausto",
+        "card_products": [
+          "Legend",
+          "Black",
+          "Signature"
+        ],
+        "card_types": [
+          "Crédito"
+        ],
+        "channels": [
+          "online"
+        ],
+        "reviewed_precision": true,
+        "reviewed_58": true,
+        "cap_clp": 15000
+      },
+      "evidence": [
+        "https://itaubeneficios.cl/de-compras/sir-fausto/"
+      ]
+    }
+  ]
+}
