@@ -44,6 +44,13 @@ function cleanFeed(value,today){
 }
 const REASONS=[{id:'Vigencia',label:'Ya no está vigente'},{id:'Tope',label:'El tope o descuento no coincide'},{id:'Condiciones',label:'No respetaron las condiciones'},{id:'Falsa',label:'Es falsa o engañosa'},{id:'Ofensiva',label:'Es ofensiva o ilegal'},{id:'Otro',label:'Otro problema'}];
 const STATES=['pending','published','rejected','withdrawn'];
+const prettyCode=v=>typeof v==='string'&&v.length===10?v.slice(0,5)+' '+v.slice(5):'';
+const cleanCode=v=>String(v||'').replace(/[^a-f0-9]/gi,'').slice(0,10).toUpperCase();
+function codeView(v,now){
+ if(v?.status==='used')return {status:'used'};
+ return v?.status==='active'&&/^[A-F0-9]{10}$/.test(v.code)&&Number.isFinite(v.expires)&&v.expires>now?{status:'active',code:v.code,expires:v.expires}:{status:'none'};
+}
+const timeLeft=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function cleanState(v){
  if(!v||typeof v!=='object'||!Array.isArray(v.promotions))fail('UNAVAILABLE');
  const p=v.profile;
@@ -51,7 +58,7 @@ function cleanState(v){
   company:p&&typeof p==='object'?{name:text(p.name,70),rut:text(p.rut,12),address:text(p.address,160),contact:text(p.contact,80),email:text(p.email,150),phone:text(p.phone,22),updated:count(p.updated)}:null,
   suspended:v.suspended===true,used:count(v.used),limit:count(v.limit)||3,founderSlots:count(v.founderSlots),
   plan:v.plan?{founder:v.plan.founder===true,approved:v.plan.approved===true,active:v.plan.active===true,until:count(v.plan.until)}:null,
-  promotions:v.promotions.slice(0,30).map(x=>{const c=cleanPromo(x);return c&&STATES.includes(x.state)?{...c,state:x.state,note:text(x.note,300)}:null}).filter(Boolean)
+  promotions:v.promotions.slice(0,30).map(x=>{const c=cleanPromo(x);return c&&STATES.includes(x.state)?{...c,state:x.state,note:text(x.note,300),redeemed:count(x.redeemed)}:null}).filter(Boolean)
  };
 }
 function stateLabel(item,today){
@@ -74,9 +81,13 @@ async function call(fetcher,path,{token,body,timeoutMs=12000}={}){
  }finally{clearTimeout(timer)}
 }
 function createRemote({fetcher,token}){
+ const codes=async(query,body)=>call(fetcher,'/mobile/v1/codes'+query,{token:await token(),body});
  const business=async body=>call(fetcher,'/mobile/v1/business',{token:await token(),body});
  return {
   feed:async today=>cleanFeed(await call(fetcher,'/mobile/v1/promotions'),today),
+  code:async id=>codeView(await codes('?promo='+encodeURIComponent(id)),Date.now()),
+  issue:async id=>codeView(await codes('',{action:'issue',id}),Date.now()),
+  redeem:async value=>{const v=await codes('',{action:'redeem',code:cleanCode(value)});return {discount:count(v.discount),title:split(v.terms).title}},
   // Sin sesión ni identidad: solo la promoción y el motivo.
   report:(id,reason)=>call(fetcher,'/mobile/v1/promotions',{body:{action:'report',id,reason}}),
   state:async()=>cleanState(await business()),
@@ -90,4 +101,4 @@ const eraser=fetcher=>async idToken=>{
  try{await call(fetcher,'/mobile/v1/business',{token:idToken,body:{action:'erase'}})}
  catch(e){if(e.code!=='UNAVAILABLE')throw e}
 };
-module.exports={ORIGIN,REASONS,percent,payload,cleanFeed,cleanState,stateLabel,createRemote,eraser};
+module.exports={ORIGIN,REASONS,prettyCode,cleanCode,codeView,timeLeft,percent,payload,cleanFeed,cleanState,stateLabel,createRemote,eraser};

@@ -8,7 +8,7 @@ export const project='salego-beta';
 export const keysUrl='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 export const founderSlots=10;
 export const founderMs=90*86400000;
-export const termsVersion='borrador-1';
+export const termsVersion='borrador-2';
 const limits={business:3,premium:10};
 const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago'}).format(new Date());
 const reply=(data,status=200,cache='private, no-store')=>Response.json(data,{status,headers:{'Cache-Control':cache,'X-Content-Type-Options':'nosniff'}});
@@ -82,12 +82,42 @@ async function state(db,owner){
  const used=await sql(db,"SELECT count(*) n FROM promotions WHERE owner=? AND state IN ('pending','published') AND ends>=?",owner,day()).first();
  const taken=await sql(db,'SELECT '+slots+' n').first();
  const promotions=await rows(sql(db,`SELECT p.id,p.discount,p.place,p.terms,p.starts,p.ends,p.state,
-  CASE WHEN p.state='rejected' THEN r.note END note FROM promotions p
+  CASE WHEN p.state='rejected' THEN r.note END note,
+  (SELECT count(*) FROM promo_activity a WHERE a.promo=p.id AND a.redeemed IS NOT NULL) redeemed FROM promotions p
   LEFT JOIN company_records r ON r.kind='decision' AND r.target=p.id WHERE p.owner=? AND p.state<>'sandbox' ORDER BY p.created DESC LIMIT 30`,owner));
  const founder=!!plan?.ref.startsWith('founder-');
  return reply({profile,suspended,promotions,used:used.n,limit:limits[plan?.plan]||limits.business,
   founderSlots:Math.max(0,founderSlots-taken.n),
   plan:plan?{founder,approved:!founder||plan.checked>0,active:plan.until_ms>Date.now(),until:plan.until_ms}:null});
+}
+// Redemption codes: ten characters, ten minutes, one use per person and promotion.
+const codeMs=600000;
+const livePromo=`FROM promotions p JOIN memberships m ON p.owner=m.owner AND p.membership_ref=m.ref AND m.audience='business' ${active}
+ WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>?`;
+async function codeState(db,viewer,id){
+ const row=await sql(db,'SELECT code,expires,redeemed FROM promo_activity WHERE promo=? AND viewer=?',id,viewer).first();
+ if(row?.redeemed)return {status:'used',redeemed:row.redeemed};
+ return row?.code&&row.expires>Date.now()?{status:'active',code:row.code,expires:row.expires}:{status:'none'};
+}
+async function issue(db,viewer,b){
+ if(typeof b.id!=='string'||b.id.length>100)return fail('Promoción inválida.');
+ const before=await codeState(db,viewer,b.id);
+ if(before.status!=='none')return reply(before);
+ const now=Date.now(),today=day();
+ const code=[...crypto.getRandomValues(new Uint8Array(5))].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+ const done=await sql(db,`INSERT INTO promo_activity(promo,viewer,saved,code,expires) SELECT p.id,?,0,?,? ${livePromo} AND p.id=? AND p.owner<>?
+  ON CONFLICT(promo,viewer) DO UPDATE SET code=excluded.code,expires=excluded.expires WHERE redeemed IS NULL AND coalesce(promo_activity.expires,0)<=?`,
+  viewer,code,now+codeMs,today,today,now,b.id,viewer,now).run();
+ const after=await codeState(db,viewer,b.id);
+ return done.meta.changes||after.status!=='none'?reply(after):fail('Esta promoción no está disponible para ti. No puedes canjear las de tu propia empresa.',409);
+}
+async function redeem(db,owner,b){
+ const code=typeof b.code==='string'?b.code.replace(/[\s-]/g,'').toUpperCase():'';
+ if(!/^[A-F0-9]{10}$/.test(code))return fail('Revisa los 10 caracteres del código.');
+ const now=Date.now(),today=day();
+ const promo=await sql(db,`SELECT p.id,p.discount,p.terms ${livePromo} AND p.owner=? AND p.id=(SELECT promo FROM promo_activity WHERE code=?)`,today,today,now,owner,code).first();
+ const done=promo?await sql(db,'UPDATE promo_activity SET redeemed=?,code=NULL,expires=NULL WHERE code=? AND promo=? AND expires>? AND redeemed IS NULL',now,code,promo.id,now).run():null;
+ return done?.meta.changes?reply({ok:true,discount:promo.discount,terms:promo.terms}):fail('Código inválido, vencido, ya usado o de otro comercio.',409);
 }
 async function submit(env,db,owner,b){
  const profile=await sql(db,'SELECT name FROM business_profiles WHERE owner=?',owner).first();
@@ -142,14 +172,16 @@ export async function mobile(req,env){
    const b=await body(req);
    return b?await flag(db,b):fail('Solicitud inválida.');
   }
-  if(path!=='/mobile/v1/business')return fail('Ruta no disponible.',404);
+  if(!['/mobile/v1/business','/mobile/v1/codes'].includes(path))return fail('Ruta no disponible.',404);
   if(!['GET','POST'].includes(req.method))return fail('Método no permitido.',405);
   const uid=await identify(req.headers.get('authorization'));
   if(!uid)return fail('Tu sesión ya no es válida. Vuelve a iniciar sesión.',401);
   const owner=await sign(env,'mobile-profile:'+project+'/'+uid);
-  if(req.method==='GET')return await state(db,owner);
+  const codes=path==='/mobile/v1/codes';
+  if(req.method==='GET')return codes?reply(await codeState(db,owner,(new URL(req.url).searchParams.get('promo')||'').slice(0,100))):await state(db,owner);
   const b=await body(req);
   if(!b)return fail('Solicitud inválida.');
+  if(codes)return b.action==='issue'?await issue(db,owner,b):b.action==='redeem'?await redeem(db,owner,b):fail('Operación no disponible.');
   if(b.action==='register'){
    if(b.adult!==true||b.terms!==termsVersion)return fail('Confirma que eres mayor de 18 años y acepta las condiciones vigentes. Si no aparecen, actualiza la app.');
    const res=await register(db,{...b,logo:''},owner);

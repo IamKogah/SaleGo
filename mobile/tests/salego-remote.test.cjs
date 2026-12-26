@@ -71,3 +71,13 @@ test('MX-33 los textos legales están completos y se declaran preliminares mient
  const text=JSON.stringify(legal.DOCS);
  assert.equal(legal.ready,!text.includes('[pendiente]'));
 });
+test('MX-35 códigos: formato, vencimiento y envío limpio',async()=>{
+ assert.equal(r.prettyCode('A1B2C3D4E5'),'A1B2C 3D4E5');assert.equal(r.cleanCode(' a1b2c-3d4e5 '),'A1B2C3D4E5');
+ assert.equal(r.timeLeft(600000),'10:00');assert.equal(r.timeLeft(61000),'1:01');assert.equal(r.timeLeft(-5),'0:00');
+ assert.deepEqual(r.codeView({status:'active',code:'A1B2C3D4E5',expires:5},10),{status:'none'});
+ assert.deepEqual(r.codeView({status:'active',code:'<b>',expires:50},10),{status:'none'});
+ assert.deepEqual(r.codeView({status:'used',redeemed:1},10),{status:'used'});
+ const sent=[];const c=r.createRemote({token:async()=>'t',fetcher:async(url,init)=>{sent.push([url,init]);return json({ok:true,discount:20,terms:'Almuerzo\nTope'})}});
+ assert.deepEqual(await c.redeem('a1b2c 3d4e5'),{discount:20,title:'Almuerzo'});
+ assert.equal(JSON.parse(sent[0][1].body).code,'A1B2C3D4E5');assert.equal(sent[0][1].headers.Authorization,'Bearer t');
+});

@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-35 · Códigos de canje
+
+- Cliente: «Obtener código» en una promoción de comercio, con sesión iniciada. Diez caracteres, 10 minutos y un uso por persona; la pantalla cambia sola cuando el comercio confirma.
+- Comercio: «Validar un código» en Empresas → Promociones y total de canjes por promoción. No ve quién canjeó. No puede canjear sus propias promociones ni códigos de otro comercio.
+- Servidor: `/mobile/v1/codes`, sobre la tabla `promo_activity` existente: sin migración ni cobros. Textos legales actualizados a `borrador-2` en la app y el servidor.
+- App 212/212 (1 nueva) y beta 62 aprobadas (1 nueva), 2 omitidas; typecheck, exportación web/iOS y revisión en navegador con respuestas simuladas correctos. Pendiente: actualizar el servidor beta y probar con dos cuentas reales.
+
 ## 26/12/2026 — MX-32 y MX-33 probados
 
 - El fundador actualizó `salego-empresas-beta` y confirmó que funciona todo el recorrido de prueba: registro de empresa, envío, aprobación en el panel, publicación en Inicio, reporte y retiro. Ensayo previo en su equipo: 37/37 pruebas y paquete verificado. Datos de prueba; cobros desactivados.

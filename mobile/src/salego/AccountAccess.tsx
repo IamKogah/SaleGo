@@ -93,7 +93,7 @@ export default function AccountAccess({p,profile,onProfile,compact=false,restori
    {profile.provider!=='google.com'&&!busy&&<Pressable accessibilityRole="button" onPress={()=>{setMessage('');setPassword('');setDeleting(true)}} style={{minHeight:44,alignItems:'center',justifyContent:'center'}}><RText p={p} style={{fontSize:13,fontWeight:'700',color:p.muted}}>Eliminar mi cuenta</RText></Pressable>}</>
   :<View style={{gap:11,borderTopWidth:1,borderColor:p.line,paddingTop:13}}>
    <Head p={p}>Eliminar mi cuenta</Head>
-   <Hint p={p}>Se borran de forma permanente tu correo, tu acceso y, si tienes una empresa, sus datos y promociones en SaleGo. Tu billetera, favoritos, ahorro y borradores no se borran, porque solo están en este teléfono.</Hint>
+   <Hint p={p}>Se borran de forma permanente tu correo, tu acceso, tus canjes y, si tienes una empresa, sus datos y promociones en SaleGo. Tu billetera, favoritos, ahorro y borradores no se borran, porque solo están en este teléfono.</Hint>
    <TextInput accessibilityLabel="Contraseña para eliminar la cuenta" placeholder="Tu contraseña" placeholderTextColor={p.muted} value={password} onChangeText={setPassword} editable={!busy} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" maxLength={128} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink}]}/>
    {!!message&&<Text accessibilityLiveRegion="polite" style={{color:p.ink,lineHeight:19,fontSize:13}}>{message}</Text>}
    {busy?<Hint p={p}>Eliminando cuenta…</Hint>:<><RButton p={p} title="Eliminar cuenta definitivamente" primary onPress={confirmRemoval}/><RButton p={p} title="Cancelar" onPress={()=>{setDeleting(false);setPassword('');setMessage('')}}/></>}

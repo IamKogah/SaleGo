@@ -171,3 +171,34 @@ test('A company needs an adult, the current terms, and the acceptance is recorde
  assert.equal((await s.biz('u1',company())).status,200);
  assert.equal(s.db.prepare("SELECT value FROM company_records WHERE kind='terms'").get().value,termsVersion);
 });
+test('Codes work once per person, only at the right merchant, and both sides see the result',async t=>{
+ const s=setup(t);
+ const codes=(uid,body,q='')=>s.send('/mobile/v1/codes'+q,uid&&token(uid),body);
+ for(const n of [1,2]){await s.biz('m'+n,company(n));await s.biz('m'+n,promo())}
+ const list=await pending(s),id=list.find(p=>p.merchant==='Café Demo 1').id;
+ assert.equal((await codes('c1',{action:'issue',id})).status,409);
+ for(const p of list)await s.admin({action:'manage',op:'approve',id:p.id});
+ assert.equal((await codes(null,{action:'issue',id})).status,401);
+ assert.equal((await codes('m1',{action:'issue',id})).status,409);
+ const first=await (await codes('c1',{action:'issue',id})).json();
+ assert.match(first.code,/^[A-F0-9]{10}$/);
+ assert.equal((await (await codes('c1',{action:'issue',id})).json()).code,first.code);
+ assert.equal((await (await codes('c2',undefined,'?promo='+id)).json()).status,'none');
+ for(const [who,code] of [['m2',first.code],['c1',first.code],['m1','0000000000'],['m1',"' OR 1=1"]])assert.ok((await codes(who,{action:'redeem',code})).status>=400);
+ const ok=await codes('m1',{action:'redeem',code:first.code.toLowerCase().replace(/^(.{5})/,'$1 - ')});
+ assert.equal(ok.status,200);assert.equal((await ok.json()).discount,20);
+ assert.equal((await codes('m1',{action:'redeem',code:first.code})).status,409);
+ assert.equal((await (await codes('c1',undefined,'?promo='+id)).json()).status,'used');
+ assert.equal((await (await codes('c1',{action:'issue',id})).json()).status,'used');
+ const mine=await (await s.biz('m1')).json();
+ assert.equal(mine.promotions[0].redeemed,1);assert.ok(!JSON.stringify(mine).includes('viewer'));
+ const late=(await (await codes('c2',{action:'issue',id})).json()).code;
+ s.db.exec('UPDATE promo_activity SET expires=1 WHERE redeemed IS NULL');
+ assert.equal((await codes('m1',{action:'redeem',code:late})).status,409);
+ const again=(await (await codes('c2',{action:'issue',id})).json()).code;
+ assert.notEqual(again,late);
+ await s.biz('m1',{action:'withdraw',id});
+ assert.equal((await codes('m1',{action:'redeem',code:again})).status,409);
+ await s.biz('c1',{action:'erase'});
+ assert.equal(s.db.prepare('SELECT count(*) n FROM promo_activity').get().n,1);
+});

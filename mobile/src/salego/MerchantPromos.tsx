@@ -1,15 +1,57 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
-import {Alert,AppState,Pressable,View} from 'react-native';
-import {Head,Hint,Input,Palette,Panel,RButton,RefIcon,Row,RText} from './ReferenceUI';
+import {Alert,AppState,Pressable,TextInput,View} from 'react-native';
+import {Head,Hint,Input,Palette,Panel,RButton,RefIcon,Row,RText,ui} from './ReferenceUI';
 import {Check,LegalLink} from './LegalTexts';
 import type {AuthProfile} from './auth-types';
 import type {BusinessProfile,PromotionDraft} from './business-types';
-import {Company,FeedPromo,OwnPromo,RemoteState,remoteCore} from './remote-types';
+import {CodeView,Company,FeedPromo,OwnPromo,RemoteState,remoteCore} from './remote-types';
 import {remote} from './auth-runtime';
 
 const dateLabel=(value:string)=>value.split('-').reverse().join('/');
 const errorOf=(e:unknown)=>e instanceof Error&&e.message?e.message:'No pudimos completar la operación.';
 
+// El código se pide al momento de pagar. Mientras está activo se comprueba solo si el comercio ya lo confirmó.
+function RedeemCode({p,id,uid,onLogin}:{p:Palette;id:string;uid:string;onLogin:()=>void}){
+ const [view,setView]=useState<CodeView|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now());
+ const live=useRef(true);
+ useEffect(()=>{live.current=true;return()=>{live.current=false}},[]);
+ useEffect(()=>{let on=true;setView(null);setMessage('');if(uid)remote.code(id).then(v=>{if(on)setView(v)}).catch(()=>{if(on)setView({status:'none'})});return()=>{on=false}},[id,uid]);
+ const expires=view?.status==='active'?view.expires:0;
+ useEffect(()=>{
+  if(!expires)return;
+  let on=true;setNow(Date.now());
+  const clock=setInterval(()=>setNow(Date.now()),1000);
+  const poll=setInterval(()=>{const ended=Date.now()>=expires;
+   remote.code(id).then(v=>{if(!on)return;if(v.status==='used')setView(v);else if(ended){setView({status:'none'});setMessage('El código venció. Puedes pedir otro.')}}).catch(()=>{if(on&&ended)setView({status:'none'})})},6000);
+  return()=>{on=false;clearInterval(clock);clearInterval(poll)};
+ },[expires,id]);
+ const ask=()=>{
+  if(busy)return;
+  setBusy(true);setMessage('');
+  remote.issue(id).then(v=>{if(live.current)setView(v)}).catch(e=>{if(live.current)setMessage(errorOf(e))}).finally(()=>{if(live.current)setBusy(false)});
+ };
+ const box={borderRadius:14,borderWidth:1,borderColor:p.gold,backgroundColor:p.active,padding:14,gap:6} as const;
+ if(!uid)return <RButton p={p} title="Inicia sesión para usar este descuento" onPress={onLogin}/>;
+ if(view?.status==='used')return <View style={box}><RText p={p} style={{fontWeight:'800',color:p.gold}}>Descuento usado</RText><Hint p={p}>El comercio confirmó tu canje. Es un uso por persona.</Hint></View>;
+ if(view?.status==='active'&&view.expires>now)return <View accessibilityLiveRegion="polite" style={box}><Hint p={p}>Muestra este código en el comercio</Hint><RText p={p} style={{fontSize:32,fontWeight:'800',letterSpacing:3,color:p.gold}}>{remoteCore.prettyCode(view.code)}</RText><Hint p={p}>Vence en {remoteCore.timeLeft(view.expires-now)} · un uso por persona</Hint></View>;
+ return <View style={{gap:6}}><RButton p={p} primary title={busy?'Creando código…':'Obtener código'} onPress={ask}/><Hint p={p}>Pídelo cuando estés por pagar: dura 10 minutos.</Hint>{!!message&&<RText p={p} style={{fontSize:13,fontWeight:'700',color:p.gold}}>{message}</RText>}</View>;
+}
+// Para el comercio: confirma el código que muestra el cliente.
+function RedeemPanel({p,onDone}:{p:Palette;onDone:()=>void}){
+ const [code,setCode]=useState(''),[busy,setBusy]=useState(false),[result,setResult]=useState<{ok:boolean;text:string}|null>(null);
+ const send=()=>{
+  if(busy)return;
+  if(remoteCore.cleanCode(code).length!==10){setResult({ok:false,text:'El código tiene 10 letras y números.'});return}
+  setBusy(true);setResult(null);
+  remote.redeem(code).then(v=>{setCode('');setResult({ok:true,text:'Canje confirmado: aplica '+v.discount+'%'+(v.title?' en «'+v.title+'»':'')+'.'});onDone()}).catch(e=>setResult({ok:false,text:errorOf(e)})).finally(()=>setBusy(false));
+ };
+ return <View style={{gap:9,borderTopWidth:1,borderColor:p.line,paddingTop:12}}>
+  <RText p={p} style={{fontWeight:'700'}}>Validar un código</RText>
+  <TextInput accessibilityLabel="Código del cliente" placeholder="A1B2C 3D4E5" placeholderTextColor={p.muted} value={code} onChangeText={v=>{setCode(v);setResult(null)}} autoCapitalize="characters" autoCorrect={false} autoComplete="off" maxLength={13} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink,fontSize:20,letterSpacing:2}]}/>
+  <RButton p={p} primary title={busy?'Comprobando…':'Confirmar canje'} onPress={send}/>
+  {!!result&&<RText p={p} style={{fontWeight:'700',color:result.ok?p.green:p.gold,lineHeight:20}}>{result.text}</RText>}
+ </View>;
+}
 function ReportPromo({p,id}:{p:Palette;id:string}){
  const [open,setOpen]=useState(false),[status,setStatus]=useState<'idle'|'busy'|'sent'>('idle'),[message,setMessage]=useState('');
  const send=(reason:string)=>{
@@ -24,7 +66,7 @@ function ReportPromo({p,id}:{p:Palette;id:string}){
  </View>;
 }
 // Descuentos aprobados de comercios. Si no hay o no se pudo consultar, no ocupa espacio.
-export function MerchantFeed({p,today}:{p:Palette;today:string}){
+export function MerchantFeed({p,today,uid,onLogin}:{p:Palette;today:string;uid:string;onLogin:()=>void}){
  const [items,setItems]=useState<FeedPromo[]>([]),[open,setOpen]=useState(''),[all,setAll]=useState(false);
  useEffect(()=>{
   let live=true;
@@ -43,7 +85,7 @@ export function MerchantFeed({p,today}:{p:Palette;today:string}){
     <Row style={{justifyContent:'space-between',gap:10}}><View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800',fontSize:15}}>{v.merchant}</RText>{!!v.title&&<RText p={p} style={{fontSize:13}}>{v.title}</RText>}</View><RText p={p} style={{fontWeight:'800',fontSize:24,color:p.gold}}>{v.discount}%</RText></Row>
     <Hint p={p}>{v.place} · hasta el {dateLabel(v.end)}</Hint>
     {active?<RText p={p} style={{fontSize:13,lineHeight:20}}>{v.terms||'Consulta las condiciones en el comercio.'}</RText>:<RText p={p} style={{fontSize:12,fontWeight:'700',color:p.gold}}>Ver condiciones</RText>}
-   </Pressable>{active&&<ReportPromo p={p} id={v.id}/>}</View>;
+   </Pressable>{active&&<View style={{paddingTop:8,gap:4}}><RedeemCode p={p} id={v.id} uid={uid} onLogin={onLogin}/><ReportPromo p={p} id={v.id}/></View>}</View>;
   })}
   {shown.length>3&&<RButton p={p} title={all?'Ver menos':'Ver las '+shown.length} onPress={()=>setAll(v=>!v)}/>}
  </Panel>;
@@ -103,9 +145,11 @@ export function PublishPanel({p,today,publisher,profile,business}:{p:Palette;tod
     <RButton p={p} primary title={busy?'Guardando…':'Guardar datos'} onPress={()=>{if(!accepted){Alert.alert('Falta tu confirmación','Marca la casilla para guardar los datos de la empresa.');return}void publisher.register(form).then(ok=>{if(ok)setForm(null)})}}/>
     <RButton p={p} title="Cancelar" onPress={()=>setForm(null)}/>
    </View>:<RButton p={p} primary={!state.company} title={state.company?'Editar datos de la empresa':'Completar datos de la empresa'} onPress={start}/>}
+   {state.promotions.some(v=>v.state==='published'&&v.start<=today&&v.end>=today)&&!state.suspended&&<RedeemPanel p={p} onDone={publisher.refresh}/>}
+   {state.promotions.some(v=>v.redeemed>0)&&<View style={{borderRadius:14,backgroundColor:p.active,padding:13,gap:3}}><RText p={p} style={{fontSize:28,fontWeight:'800',color:p.gold}}>{state.promotions.reduce((n,v)=>n+v.redeemed,0)}</RText><Hint p={p}>canjes confirmados en tus últimas promociones</Hint></View>}
    {state.promotions.map(v=><View key={v.id} style={{borderTopWidth:1,borderColor:p.line,paddingTop:11,gap:5}}>
     <Row style={{justifyContent:'space-between',gap:8}}><RText p={p} style={{flex:1,fontWeight:'700'}}>{v.title||'Promoción'} · {v.discount}%</RText><RText p={p} style={{fontSize:12,fontWeight:'800',color:p.gold}}>{remoteCore.stateLabel(v,today)}</RText></Row>
-    <Hint p={p}>{dateLabel(v.start)} – {dateLabel(v.end)}</Hint>
+    <Hint p={p}>{dateLabel(v.start)} – {dateLabel(v.end)}{['published','withdrawn'].includes(v.state)?' · '+v.redeemed+(v.redeemed===1?' canje':' canjes'):''}</Hint>
     {!!v.note&&<RText p={p} style={{fontSize:13,lineHeight:19}}>Corrección pedida: {v.note}</RText>}
     {['pending','published'].includes(v.state)&&v.end>=today&&<RButton p={p} title="Retirar" onPress={()=>publisher.withdraw(v)}/>}
    </View>)}

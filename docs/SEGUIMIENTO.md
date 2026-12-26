@@ -20,11 +20,12 @@
 - [x] MX-32: código para publicar promociones de comercios con revisión. Servidor beta actualizado y recorrido completo probado por el fundador.
 - [x] MX-33: reportar promociones, confirmación de edad y textos legales preliminares en la app. Probado.
 - [x] MX-34: modo tienda, ícono de 1024 px y revisión automática (`npm run check:store` en `mobile`).
+- [x] MX-35: códigos de canje. Falta actualizar el servidor beta y probar con dos cuentas.
 
 ## Siguiente
 
 1. [ ] Probar MX-30 en iPhone: eliminación de una cuenta de prueba.
-2. [ ] Agregar códigos de canje y ofertas 2x1 a las promociones de comercios. Antes del lanzamiento, borrar la empresa de prueba para no ocupar un cupo gratuito.
+2. [ ] Agregar ofertas 2x1 a las promociones de comercios. Antes del lanzamiento, borrar la empresa de prueba para no ocupar un cupo gratuito.
 3. [ ] Definir los planes de comercios como compras de Apple y Google. El modo tienda ya oculta el portal externo y los planes simulados.
 4. [ ] Decidir el nombre en las tiendas: ya existen otras apps llamadas «Salego». Revisar la marca antes de invertir en publicidad. Identificador elegido: `app.salego.mobile`.
 5. [ ] Pagar la cuenta de Apple e inscribirse en su programa para pequeños negocios.
