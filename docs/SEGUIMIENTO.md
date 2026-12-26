@@ -26,7 +26,7 @@
 1. [ ] Probar MX-30 en iPhone: eliminación de una cuenta de prueba.
 2. [ ] Actualizar el servidor beta (`panel-empresas.cmd actualizar`) y probar MX-32 y MX-33 con una empresa de prueba. Agregar después: códigos de canje y ofertas 2x1.
 3. [ ] Definir los planes de comercios como compras de Apple y Google. El modo tienda ya oculta el portal externo y los planes simulados.
-4. [ ] Definir el identificador de la app para App Store y Google Play.
+4. [ ] Decidir el nombre en las tiendas: ya existen otras apps llamadas «Salego». Revisar la marca antes de invertir en publicidad. Identificador elegido: `app.salego.mobile`.
 5. [ ] Pagar la cuenta de Apple e inscribirse en su programa para pequeños negocios.
 6. [ ] Integrar los pagos de Apple y Google para SaleGo Plus.
 7. [ ] Completar los datos del responsable, revisar con un abogado y publicar la política de privacidad y los términos de uso. Necesario antes de recibir datos de comercios reales.
