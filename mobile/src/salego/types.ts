@@ -3,7 +3,7 @@ export type Benefit = {
   terms: string; url: string; start: string; end: string; checked: string; days?: number[];
   coupon59?: string; coupon_code?: string; promo_code?: string; minimum_clp?: number; channels?: string[]; variant59?: string; hours?: {start:string;end:string}[];
 };
-export type Location = {name:string;address:string;commune?:string;region?:string;benefitSource?:string};
+export type Location = {name:string;address:string;commune?:string;region?:string;benefitSource?:string;id?:string;lat?:number|null;lon?:number|null;geo?:string|null};
 export type BankAsset = {uri?:string;svg?:string};
 export type Catalog = {base:Benefit[];itau:Benefit[];tenpo:Benefit[];locales:Location[];build:string;hash:string};
 export type Filters = {q:string;bank:string;categories:string[];mine:boolean;banks:string[];onlyToday:boolean;ranking:boolean;card:string};

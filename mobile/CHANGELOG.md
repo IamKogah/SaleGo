@@ -2,6 +2,94 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-40 · Gogo Experience 1.0 (candidata)
+
+- El fundador eligió Gogo 2.5 B como mascota y aprobó los cuatro estilos: Claro (gorra, bolso y café), Oscuro (audífonos y lentes), Navidad (gorrito, bufanda y regalo), Año Nuevo (sombrero de fiesta, corbatín y estrella). Identidad oficial SaleGo e isotipos intactos; Sistema toma Claro/Oscuro. Implementación vectorial original basada en las ilustraciones aprobadas, utilizando exactamente los roles cromáticos de los temas.
+- Gogo aparece en Tu día y Mi ahorro, y acompaña el asistente local existente con mensajes según agenda, lista pendiente y meta de ahorro registrada; no usa IA externa, no estima ni garantiza ahorros, ni recomienda comprar más.
+- Expresiones de saludo, descubrimiento, reflexión y celebración; animación breve, desactivable, respeta movimiento reducido. Colección local persistente: aspecto del tema y versión clásica gratuitos; Explorador (3 favoritos distintos), Organizador (1 artículo programado), Estrella (meta de ahorro definida). No hay compras, cobros ni recompensas monetarias. Desbloqueos no se pierden al editar listas; equipo y movimiento se guardan localmente.
+- Pruebas: 9 nuevas aprobadas; suite local 227 aprobadas, 0 fallidas, 1 omitida (paridad web de cartolas requiere los fuentes web completos, no materializados aquí). Sintaxis JS y tipo TS puro comprobados, render SVG de cuatro temas comprobado. Validación TSX/typecheck/lint/Expo e iPhone pendiente por CLI y dependencias de Expo ausentes en este entorno. No desplegar sin pruebas en dispositivo.
+- Sin nuevas dependencias, cambios de catálogo, precios (Plus $1.990/mes), autenticación, permisos, Firebase, Sync, producción ni gasto. Preparado sobre feat/publicar-promociones, base MX-39 cd43721. Notion no permite añadir bloques; bitácora de respaldo.
+- Validación posterior: se instalaron las herramientas y dependencias localmente con Expo CLI. Corregida la importación de NavigationRow, la inicialización del valor animado y la reconciliación de accesorios antes de guardar. Typecheck sin errores; exportación iOS local correcta (1.507 módulos); 227 pruebas aprobadas, 1 omitida. Lint global no pasa por incidencias previas (incluido código de cartolas generado); archivos nuevos de Gogo sin errores de lint, dos advertencias CommonJS conforme al patrón existente. No se suben los cambios de dependencias/configuración de lint creados localmente. Falta probar en iPhone físico; no se publica ni despliega.
+
+## 26/12/2026 — MX-39 · Revisión de diseño
+
+- Inicio: destacado más simple, cuatro accesos rápidos y descuentos más arriba (seis a la vista y «Ver los N descuentos»). «Tu día» y «Para ti» quedan después.
+- Ficha: datos en tabla, acciones con íconos, un solo botón principal y el resto en «Más opciones». Menú agrupado, sin repetir las pestañas de abajo.
+- Mi ahorro: el mes primero, con ingresos, gastos y saldo alineados; gasto por rubro con barras; las opciones de cada compra aparecen al tocarla.
+- Formularios: calendario propio (`DateField.tsx`), montos con puntos mientras se escriben y opciones en fichas. Sin dependencias nuevas.
+- Corregidos: logo de Itaú en blanco (el SVG no traía `viewBox`), logo de Banco de Chile cortado, textos cortados en categorías y «Telefonía». Fechas legibles, botón volver único y respuesta visual al tocar.
+- Mi cuenta: sin avisos técnicos de Expo Go ni de Google mientras no esté disponible.
+- App 219/219 (1 nueva), tipos y compilación web e iPhone correctas. Revisado en temas oscuro, claro y Navidad, en teléfono y computador, y repetidos los recorridos de cartolas, mapa y comercios. Pendiente: probar en iPhone y publicar la web.
+
+## 26/12/2026 — MX-38.1 · Entrada directa a la web nueva
+
+- Abrir `/app/` sin sesión mostraba «Sin acceso.». Ahora lleva a la pantalla de entrada y, al iniciar sesión, vuelve a `/app/`. El acceso sigue siendo privado y los permisos no cambian.
+- Beta 66 aprobadas (1 nueva), 2 omitidas; el conjunto del panel pasa a 42. Pendiente: publicar.
+
+## 26/12/2026 — MX-38 · Diseño de la web para computador
+
+- Desde 1.000 px de ancho, la web usa menú lateral, descuentos en dos o tres columnas, mapa con la lista al lado, y compras e ingresos en columnas. Las fichas se abren en una ventana centrada.
+- Solo cambia la web en pantallas grandes (`src/salego/layout.tsx`). En la app y en teléfonos se mantiene una columna, en el mismo orden.
+- App 218/218, tipos y compilación web e iPhone correctas. Revisado en navegador a 393, 1.000, 1.366 y 1.920 px, sin errores ni desborde lateral, y repetidos los recorridos de cartolas, mapa y comercios. Pendiente: publicar.
+
+## 26/12/2026 — MX-37 · Mapa y cartolas en la app
+
+- «Cerca de ti»: mapa con los locales de beneficios vigentes, filtros por día, bancos, región, comuna y distancia, y lista con «Cómo llegar». Apple Maps en iPhone, Google Maps en Android y OpenStreetMap en la web. La ubicación es opcional, se pide al tocar el botón y no se guarda.
+- «Subir cartola»: CSV, Excel (.xlsx) y PDF con texto, también con clave. Se lee en el dispositivo, se revisa antes de anotar y se puede deshacer por cartola. No se guardan el archivo, su clave ni el número de cuenta. PDF.js funciona en un WebView oculto y sin red.
+- El lector es el mismo de la web: `npm run sync:cartola` lo copia desde `site/`. Una prueba avisa si se separan.
+- Dependencias nuevas, todas incluidas en Expo Go: `react-native-maps`, `expo-location`, `expo-document-picker`, `expo-file-system`, `react-native-webview`. Se declaran también `expo-secure-store`, `react-dom` y `react-native-web`; esta última faltaba y podía impedir la compilación web de MX-36.
+- Privacidad: se agregan cartolas y ubicación al texto preliminar. `VERSION` sigue en `borrador-2` porque las condiciones de comercios no cambiaron.
+- `panel-empresas.cmd` instala solo las piezas nuevas de la app si faltan en el equipo.
+- App 218/218 (6 nuevas), beta 65 aprobadas y 2 omitidas; tipos, instalación limpia y compilación web, iPhone y Android correctas. Recorrido en navegador con cartolas ficticias y el servidor real en local. Expo Go compatible según `agent-cli status`. Lint sin ejecutar por falta de red. Pendiente: probar en iPhone con cartolas reales.
+- Antes de publicar en Google Play, el mapa de Android necesita una clave propia de Google Maps.
+
+## 26/12/2026 — MX-36 · La app en la web beta
+
+- La web beta ofrece la app completa en `/app/`, con el mismo código y servidor, detrás del mismo acceso privado. La web anterior se mantiene y muestra un aviso para abrir la nueva. La web pública (`main`) no cambia.
+- `panel-empresas.cmd` compila la versión web en el equipo del fundador; el resultado no se guarda en el repositorio. Sin esa compilación, la web queda como antes.
+- Los avisos de confirmación ahora funcionan en el navegador. Al marcar un borrador como listo, la lista muestra enseguida «Enviar a revisión». Barra inferior centrada en pantallas grandes.
+- En la web la sesión de la app no se recuerda al recargar y los datos locales son de cada navegador.
+- App 212/212 y beta 65 aprobadas (3 nuevas), 2 omitidas. Recorrido completo en navegador contra el código real del servidor, con base local y acceso de Firebase simulado: registro, envío, aprobación, código y canje. Pendiente: publicar y probar en Cloudflare.
+
+## 26/12/2026 — MX-35 · Códigos de canje
+
+- Cliente: «Obtener código» en una promoción de comercio, con sesión iniciada. Diez caracteres, 10 minutos y un uso por persona; la pantalla cambia sola cuando el comercio confirma.
+- Comercio: «Validar un código» en Empresas → Promociones y total de canjes por promoción. No ve quién canjeó. No puede canjear sus propias promociones ni códigos de otro comercio.
+- Servidor: `/mobile/v1/codes`, sobre la tabla `promo_activity` existente: sin migración ni cobros. Textos legales actualizados a `borrador-2` en la app y el servidor.
+- App 212/212 (1 nueva) y beta 62 aprobadas (1 nueva), 2 omitidas; typecheck, exportación web/iOS y revisión en navegador con respuestas simuladas correctos. Pendiente: actualizar el servidor beta y probar con dos cuentas reales.
+
+## 26/12/2026 — MX-32 y MX-33 probados
+
+- El fundador actualizó `salego-empresas-beta` y confirmó que funciona todo el recorrido de prueba: registro de empresa, envío, aprobación en el panel, publicación en Inicio, reporte y retiro. Ensayo previo en su equipo: 37/37 pruebas y paquete verificado. Datos de prueba; cobros desactivados.
+
+## 26/12/2026 — Identificador de la app
+
+- `app.salego.mobile` en iPhone y Android, sin país, a pedido del fundador. Se evita `com.salego`, que ya usa otra app en Google Play. Se puede cambiar hasta la primera publicación. Sin registrar en Apple ni Google.
+
+## 26/12/2026 — MX-34 · Preparación para las tiendas
+
+- Modo tienda (`EXPO_PUBLIC_SALEGO_STORE=true` al compilar): sin planes ni compras simuladas, enlaces a la beta web o al portal, diagnósticos ni textos de prueba. Apagado por defecto: la versión de prueba conserva todo.
+- `npm run check:store`: revisa ocho requisitos locales antes de publicar. No compila ni envía. Hoy cumple uno: el ícono.
+- Ícono rehecho a 1024 px desde el logo vectorial, sin transparencia; mismo diseño.
+- 211/211 pruebas (2 nuevas), typecheck y exportación web/iOS correctos; ambas versiones revisadas en navegador. Lint no ejecutado por falta de red. Sin compilación nativa, cuenta de Apple, despliegue ni gasto.
+- Pendiente antes de publicar: recordar la sesión al cerrar la app, que requiere expo-secure-store y una compilación propia.
+
+## 26/12/2026 — MX-33 · Reportes, edad y textos legales
+
+- «Reportar promoción» en cada promoción de comercio, con seis motivos y sin cuenta. No guarda quién reporta; hay un solo reporte abierto por promoción y aparece en Reportes del panel actual.
+- Crear cuenta pide indicar 14 años o más, o menor de 14 con autorización de un adulto. Es una declaración, no una verificación de identidad.
+- Datos de empresa: exige declarar mayoría de edad y representación, y aceptar los textos. El servidor lo valida y guarda la versión aceptada.
+- «Privacidad y términos» en Mi cuenta, en el registro y en Empresas. Marcados como versión preliminar hasta completar `RESPONSABLE` y `FECHA` en `mobile/src/salego/legal-core.js`. Al cambiar la versión, repetirla en `beta-access/mobile-api.mjs`; una prueba comprueba que coincidan.
+- App 209/209 (2 nuevas) y beta 61 aprobadas (2 nuevas), 2 omitidas; typecheck, exportación iOS/Android/web y revisión en navegador con respuestas simuladas correctos. Sin merge, despliegue ni cobros.
+
+## 26/12/2026 — MX-32 · Publicar promociones de comercios
+
+- Fundador confirmó MX-31 en iPhone y pidió seguir. Empresas → Promociones suma «Publicación en SaleGo»: datos de la empresa, envío a revisión, estado, corrección pedida y retiro. Inicio muestra «Promociones de comercios» solo si hay aprobadas y vigentes.
+- Servidor: entrada `/mobile/v1/` en `beta-access/mobile-api.mjs`. Valida la firma del token de Firebase de salego-beta, con correo verificado. Usa las tablas existentes: sin migración. El listado de aprobadas es público y no incluye RUT ni contacto; todo lo demás exige sesión.
+- Revisión en el panel de administración actual. Oferta de lanzamiento: 10 comercios y 90 días contados desde la primera aprobación; hasta 3 promociones a la vez y 10 envíos por día. Sin cobros.
+- Por ahora solo porcentajes exactos: 2x1 y «hasta 30%» quedan como borrador. Eliminar la cuenta borra antes los datos de empresa y se detiene si no lo confirma; se conserva una suspensión, sin datos de la empresa.
+- App 207/207 (6 nuevas) y beta 59 aprobadas (6 nuevas), 2 omitidas; typecheck y exportación iOS/Android/web correctos; pantallas revisadas en navegador con respuestas simuladas. Pendiente: ensayo del paquete con Wrangler, actualizar el servidor beta y probar con cuentas reales. Sin merge ni despliegue.
+
 ## 26/12/2026 — MX-31 · Barra de pestañas nativa de Apple
 
 - Con la referencia del fundador, el iPhone con iOS 26 o superior pasa de una barra propia con fondo de vidrio (MX-30) a la barra nativa de Apple: cápsula flotante y burbuja que se arrastra entre pestañas. Usa `Tabs` de react-native-screens, que ya es dependencia: sin instalaciones ni cambios en package.json.

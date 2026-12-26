@@ -13,8 +13,8 @@ function recordOf(result){
 }
 function display(result,remembered){return {...result.profile,provider:result.provider,remembered};}
 function error(code){const e=new Error(code);e.code=code;return e;}
-function createSession({client,storage=null}){
- let memory=null,remembered=false,signedOut=false,epoch=0,tail=Promise.resolve();
+function createSession({client,storage=null,now=Date.now}){
+ let memory=null,bearer=null,remembered=false,signedOut=false,epoch=0,tail=Promise.resolve();
  const run=fn=>{const next=tail.then(fn,fn);tail=next.catch(()=>{});return next};
  const usable=async()=>!!storage&&await storage.available();
  const clear=async()=>{if(storage){if(!await usable())throw error('SESSION_STORAGE');await storage.remove(SLOT)}};
@@ -31,7 +31,7 @@ function createSession({client,storage=null}){
    }else if(wantsRemember||storage)throw error('SESSION_STORAGE');
   }catch{throw error('SESSION_STORAGE')}
   if(version!==epoch){return {status:'cancelled'}}
-  memory=record;remembered=saved;signedOut=false;
+  memory=record;bearer=null;remembered=saved;signedOut=false;
   return {status:'verified',profile:display(result,saved)};
  }
  function login(email,password,resend=false,wantsRemember=false){
@@ -81,8 +81,26 @@ function createSession({client,storage=null}){
   });
  }
  function logout(){
-  ++epoch;memory=null;remembered=false;signedOut=true;
+  ++epoch;memory=null;bearer=null;remembered=false;signedOut=true;
   return run(async()=>{try{await clear()}catch{throw error('SESSION_STORAGE')}});
+ }
+ // Token para el servidor SaleGo: vive solo en memoria y se renueva dos minutos antes de vencer.
+ function token(){
+  const version=epoch;
+  return run(async()=>{
+   if(version!==epoch||!memory)throw error('INVALID_REFRESH_TOKEN');
+   if(bearer&&bearer.expiresAt-120000>now())return bearer.token;
+   const next=await client.sessionToken(memory);
+   if(version!==epoch||!memory)throw error('INVALID_REFRESH_TOKEN');
+   if(next.refreshToken!==memory.refreshToken){
+    const record=cleanRecord({...memory,refreshToken:next.refreshToken});
+    if(!record)throw error('INVALID_RESPONSE');
+    memory=record;
+    if(remembered)try{await storage.write(SLOT,JSON.stringify(record))}catch{throw error('SESSION_STORAGE')}
+   }
+   bearer={token:next.token,expiresAt:next.expiresAt};
+   return bearer.token;
+  });
  }
  // La identidad se elimina primero; solo después se cierra la sesión local.
  function deleteAccount(email,password){
@@ -91,11 +109,11 @@ function createSession({client,storage=null}){
    if(version!==epoch||!memory)throw error('INVALID_REFRESH_TOKEN');
    if(memory.provider!=='password')throw error('OPERATION_NOT_ALLOWED');
    await client.deleteAccount(memory.uid,email,password);
-   ++epoch;memory=null;remembered=false;signedOut=true;
+   ++epoch;memory=null;bearer=null;remembered=false;signedOut=true;
    try{await clear();return {status:'deleted',cleared:true}}
    catch{return {status:'deleted',cleared:!storage}}
   });
  }
- return {available:async()=>{try{return await usable()}catch{return false}},login,google,restore,logout,deleteAccount};
+ return {available:async()=>{try{return await usable()}catch{return false}},login,google,restore,logout,token,deleteAccount};
 }
 module.exports={SLOT,cleanRecord,createSession};

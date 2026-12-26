@@ -24,5 +24,5 @@ export function NativeTabBar({p,tabs,active,onSelect,background,children}:{p:Pal
 }
 
 export default function TabBarSurface({p,style,children}:{p:Palette;style:StyleProp<ViewStyle>;children:React.ReactNode}){
- return <View style={[style,{backgroundColor:p.surface,borderColor:p.line}]}>{children}</View>;
+ return <View style={[style,{backgroundColor:p.surface,borderColor:p.line},Platform.OS==='web'&&{marginHorizontal:'auto'}]}>{children}</View>;
 }

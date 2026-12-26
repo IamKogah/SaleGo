@@ -1,5 +1,6 @@
 import React,{useState} from 'react';
-import {Alert,Linking,Pressable,StyleSheet,Text,TextInput,View} from 'react-native';
+import {Linking,Pressable,StyleSheet,Text,TextInput,View} from 'react-native';
+import {Alert} from './alert';
 import {Ionicons} from '@expo/vector-icons';
 import {LinearGradient} from 'expo-linear-gradient';
 import Svg,{Path,SvgXml} from 'react-native-svg';
@@ -127,7 +128,7 @@ export default function WalletScreen(props:Props){
     {municipal.saved.length?programStack(municipal.saved):hint('Encuentra convenios de tu comuna o región.')}
    </Panel>
    <Panel p={p} style={{gap:12}}>
-    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="phone-portrait-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Telecomunicaciones')}{hint(copy.plural(telecom.saved.length,'guardada','guardadas'))}</View></View><Action text="Agregar compañía" icon="add" p={p} onPress={()=>goPrograms('telefonia')}/></View>
+    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="phone-portrait-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Telefonía')}{hint(copy.plural(telecom.saved.length,'guardada','guardadas'))}</View></View><Action text="Agregar compañía" icon="add" p={p} onPress={()=>goPrograms('telefonia')}/></View>
     {telecom.saved.length?programStack(telecom.saved):hint('Encuentra beneficios de tus servicios de telefonía e internet.')}
    </Panel>
    <Action text="Campañas con requisitos" icon="pricetag-outline" p={p} onPress={openCampaigns}/>

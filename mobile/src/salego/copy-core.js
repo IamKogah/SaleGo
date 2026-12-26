@@ -2,14 +2,29 @@
 // Textos visibles de MX-29. Solo formatea datos existentes; nunca inventa topes ni fechas.
 const core=require('./core');
 const plural=(n,one,many)=>n+' '+(n===1?one:many);
-const dateLabel=value=>/^\d{4}-\d\d-\d\d$/.test(value||'')?value.split('-').reverse().join('/'):'';
+const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DAYS=['dom','lun','mar','mié','jue','vie','sáb'];
+const isDate=value=>/^\d{4}-(0[1-9]|1[0-2])-\d\d$/.test(value||'');
+// 26 dic. El año aparece solo si es distinto al de hoy.
+const date=(value,today=core.day())=>isDate(value)?Number(value.slice(8))+' '+MONTHS[Number(value.slice(5,7))-1].slice(0,3)+(value.slice(0,4)===today.slice(0,4)?'':' '+value.slice(0,4)):'';
+const longDate=(value,today=core.day())=>isDate(value)?(value===today?'Hoy, ':DAYS[new Date(value+'T12:00:00Z').getUTCDay()]+' ')+date(value,today):'';
+const monthName=value=>MONTHS[Number(value.slice(5,7))-1]+' '+value.slice(0,4);
+// Semanas de lunes a domingo; '' en los espacios vacíos.
+function monthGrid(month){
+ const first=new Date(month+'-01T12:00:00Z'),lead=(first.getUTCDay()+6)%7,total=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+ const cells=[...Array(lead).fill(''),...Array.from({length:total},(_,i)=>month+'-'+String(i+1).padStart(2,'0'))];
+ while(cells.length%7)cells.push('');
+ return Array.from({length:cells.length/7},(_,i)=>cells.slice(i*7,i*7+7));
+}
+// 1500000 -> 1.500.000 mientras se escribe.
+const groupDigits=value=>String(value||'').replace(/\D/g,'').replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+$)/g,'.');
 const todayCount=n=>n>0?plural(n,'descuento para hoy','descuentos para hoy'):'Sin descuentos confirmados para hoy';
 const mineCount=n=>n>0?plural(n,'es de tus bancos.','son de tus bancos.'):'Hoy no hay descuentos confirmados de tus bancos.';
 function limits(offer){
- const cap=core.capLabel(offer).replace(' · período sin confirmar',''),end=dateLabel(offer.end);
+ const cap=core.capLabel(offer).replace(' · período sin confirmar',''),end=date(offer.end);
  const minimum=Number.isSafeInteger(offer.minimum_clp)&&offer.minimum_clp>0?'Compra mínima '+core.money(offer.minimum_clp):'';
  return [cap?'Tope '+cap:'Tope: revisa las condiciones',minimum,end?'Hasta el '+end:''].filter(Boolean).join(' · ');
 }
 // El tipo ya aparece arriba cuando la tarjeta no tiene categoría.
 const cardFooter=card=>[card.tier?card.type:'',card.plan].filter(Boolean).join(' · ');
-module.exports={plural,todayCount,mineCount,limits,cardFooter};
+module.exports={date,longDate,monthName,monthGrid,groupDigits,plural,todayCount,mineCount,limits,cardFooter};

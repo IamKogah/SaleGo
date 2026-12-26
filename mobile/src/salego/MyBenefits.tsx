@@ -1,5 +1,7 @@
 import React,{useMemo,useState} from 'react';
-import {Alert,Linking,View} from 'react-native';
+import {Linking,View} from 'react-native';
+import {Alert} from './alert';
+import {Grid} from './layout';
 import {core,Benefit} from './types';
 import {programs,programCampaigns,publishedConvenios,WalletCard,CampaignNotice,ProgramConvenio} from './wallet-types';
 import {myBenefits,MyKind,MemberItem} from './my-benefits-types';
@@ -40,7 +42,7 @@ export default function MyBenefits({initialQuery,goAgenda,p,day,rows,banks,cards
     <Hint p={p}>{view.count} fichas encontradas</Hint>
     {(!!query||!!category||kind!=='all')&&<RButton p={p} title="Limpiar filtros" onPress={reset}/>}
    </Panel>
-   {view.bankRows.length>0&&<><Head p={p}>Descuentos bancarios</Head>{view.bankRows.slice(0,limit).map(renderCoupon)}{view.bankRows.length>limit&&<RButton p={p} title="Mostrar más descuentos" onPress={()=>setLimit(v=>v+15)}/>}</>}
+   {view.bankRows.length>0&&<><Head p={p}>Descuentos bancarios</Head><Grid>{view.bankRows.slice(0,limit).map(renderCoupon)}</Grid>{view.bankRows.length>limit&&<RButton p={p} title="Mostrar más descuentos" onPress={()=>setLimit(v=>v+15)}/>}</>}
    {sections.map(({label,items})=>items.length>0?<View key={label} style={{gap:10}}><Head p={p}>{label}</Head>{items.slice(0,sectionLimits[label]||6).map(row=>{const key=experience.memberKey(row.program.id,row.item.id);return <MemberBenefitCard key={key} p={p} day={day} program={row.program} item={row.item} saved={memberSaved.includes(key)} onSave={()=>toggleMember(key)}/>})}{items.length>(sectionLimits[label]||6)&&<RButton p={p} title={'Mostrar más ('+items.length+')'} onPress={()=>setSectionLimits(v=>({...v,[label]:(v[label]||6)+6}))}/>}</View>:null)}
    {!view.count&&<Panel p={p}><Head p={p}>Sin fichas para mostrar</Head><Hint p={p}>{query||category?'Prueba otros filtros.':'No hay fichas recientes para esta selección. Consulta el portal del proveedor.'}</Hint>{(!!query||!!category)&&<RButton p={p} title="Limpiar filtros" onPress={reset}/>}</Panel>}
    {!query&&!category&&view.emptyPrograms.length>0&&<Panel p={p}><Head p={p}>Otros programas guardados</Head><Hint p={p}>Sin fichas recientes en este momento. Puedes consultar sus portales.</Hint>{view.emptyPrograms.map(program=><RButton p={p} key={program.id} title={program.name+' · fuente oficial'} onPress={()=>openOfficial(program.url)}/>)}</Panel>}

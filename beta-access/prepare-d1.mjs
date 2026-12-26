@@ -1,7 +1,7 @@
 // Isolated database preparation. Never deploy or copy demo data.
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {cpSync,existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -84,7 +84,7 @@ export async function prepare(mode,afterChecks){
   }
   configure(localId);
   writeFileSync(join(dir,'schema.sql'),schema);
-  for(const f of ['company-admin','company-ui','business','check-binding','integration','memberships','worker','release-check','e11-hashes']){
+  for(const f of ['mobile-api','company-admin','company-ui','business','check-binding','integration','memberships','worker','release-check','e11-hashes']){
    writeFileSync(join(dir,f+'.mjs'),readFileSync(join(here,f+'.mjs')));
   }
   for(const [path,hash] of Object.entries(hashes)){
@@ -95,6 +95,9 @@ export async function prepare(mode,afterChecks){
    mkdirSync(dirname(dest),{recursive:true});
    writeFileSync(dest,bytes);
   }
+  // Built on this computer by mobile/scripts/build-web.cjs; never stored in the public repository.
+  const web=join(here,'../mobile/dist');
+  if(existsSync(join(web,'index.html'))&&readFileSync(join(web,'index.html'),'utf8').includes('src="/app/'))cpSync(web,join(dir,'.private-e11','app'),{recursive:true});
   run('d1','execute','SALEGO_DB','--local','--file','schema.sql','--yes');
   const expected=inspect(run,'--local');
   if(expected.length!==5)throw Error('Esquema local incompleto.');

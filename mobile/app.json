@@ -7,9 +7,11 @@
     "icon": "./assets/salego-icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "app.salego.mobile",
       "supportsTablet": true
     },
     "android": {
+      "package": "app.salego.mobile",
       "predictiveBackGestureEnabled": false,
       "icon": "./assets/salego-icon.png"
     },
@@ -20,7 +22,15 @@
     "plugins": [
       "expo-router",
       "expo-status-bar",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "SaleGo usa tu ubicación para mostrarte los locales con beneficios más cercanos.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

@@ -28,17 +28,17 @@ function favoriteOrder(rows,period,now){
 }
 function cleanExtra(value,now){
  const x=value&&typeof value==='object'?value:{};
- const arr=k=>Array.isArray(x[k])?x[k].slice(0,500):[];
+ const arr=(k,max=500)=>Array.isArray(x[k])?x[k].slice(0,max):[];
  return {plans:arr('plans').filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&validDate(p.date)&&Array.isArray(p.offerIds)).map(p=>({id:p.id,name:p.name.slice(0,60),date:p.date,offerIds:[...new Set(p.offerIds.filter(v=>typeof v==='string'))]})),
  budgets:arr('budgets').filter(b=>b&&/^\d{4}-\d{2}$/.test(b.month)&&CATEGORIES.includes(b.category)&&money(b.limit)&&b.limit>0),
- incomes:arr('incomes').filter(i=>i&&typeof i.id==='string'&&typeof i.name==='string'&&validDate(i.date)&&money(i.amount)&&i.amount>0),
+ incomes:arr('incomes',10000).filter(i=>i&&typeof i.id==='string'&&typeof i.name==='string'&&validDate(i.date)&&money(i.amount)&&i.amount>0),
  name:typeof x.name==='string'?x.name.slice(0,60):'',feedback:typeof x.feedback==='string'?x.feedback.slice(0,800):'',interests:arr('interests').filter(i=>CATEGORIES.includes(i))};
 }
 // Preserve the original storage shape and optional metadata across versions.
 // Estimates never populate the actual payment/savings fields.
 function cleanEntries(value){
  if(!Array.isArray(value))return [];
- return value.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&money(x.amount)&&validDate(x.date)).map(x=>({id:x.id,name:x.name,amount:x.amount,date:x.date,...(money(x.paid)?{paid:x.paid}:{}),...(money(x.estimate)?{estimate:x.estimate}:{}),...(typeof x.category==='string'?{category:x.category}:{}),...(typeof x.offerId==='string'?{offerId:x.offerId}:{})}));
+ return value.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&money(x.amount)&&validDate(x.date)).map(x=>({id:x.id,name:x.name,amount:x.amount,date:x.date,...(money(x.paid)?{paid:x.paid}:{}),...(money(x.estimate)?{estimate:x.estimate}:{}),...(typeof x.category==='string'?{category:x.category}:{}),...(typeof x.offerId==='string'?{offerId:x.offerId}:{}),...(typeof x.batchId==='string'?{batchId:x.batchId}:{})}));
 }
 function purchaseEntry(input,id,today){
  if(!input||typeof id!=='string'||!id||typeof input.name!=='string'||!input.name.trim()||!validDate(input.date)||!validDate(today)||input.date>today)return null;
@@ -49,7 +49,8 @@ function purchaseEntry(input,id,today){
 // A correction is a replacement with the same identity and original provenance.
 function revisePurchase(entry,input,today){
  if(!entry||!input||!money(entry.amount)||typeof entry.id!=='string'||!entry.id)return null;
- return purchaseEntry({...input,estimate:entry.estimate,offerId:entry.offerId},entry.id,today);
+ const next=purchaseEntry({...input,estimate:entry.estimate,offerId:entry.offerId},entry.id,today);
+ return next&&typeof entry.batchId==='string'?{...next,batchId:entry.batchId}:next;
 }
 function smartDiscount69(x){
  const fail=reason=>({reason});

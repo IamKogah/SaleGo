@@ -761,10 +761,20 @@ test('MX-29 contadores en singular, plural y sin resultados',()=>{
  assert.equal(copy29.plural(1,'guardada','guardadas'),'1 guardada');
 });
 test('MX-29 tope y vigencia del destacado sin inventar un tope ausente',()=>{
- assert.equal(copy29.limits({cap_clp:3000,end:'2026-12-31'}),'Tope $3.000 · Hasta el 31/12/2026');
- assert.equal(copy29.limits({end:'2026-12-31'}),'Tope: revisa las condiciones · Hasta el 31/12/2026');
+ assert.equal(copy29.limits({cap_clp:3000,end:'2026-12-31'}),'Tope $3.000 · Hasta el '+copy29.date('2026-12-31'));
+ assert.equal(copy29.limits({end:'2026-12-31'}),'Tope: revisa las condiciones · Hasta el '+copy29.date('2026-12-31'));
  assert.match(copy29.limits({cap_clp:5000,minimum_clp:15000,end:'2026-12-31'}),/Compra mínima \$15\.000/);
 });
 test('MX-29 tarjeta no repite su tipo',()=>{
  assert.equal(copy29.cardFooter({type:'Prepago'}),'');assert.equal(copy29.cardFooter({type:'Crédito',tier:'Gold'}),'Crédito');assert.equal(copy29.cardFooter({type:'Débito',plan:'Joven'}),'Joven');
+});
+
+test('MX-39 fechas legibles, calendario y montos con puntos',()=>{
+ const c=require('../src/salego/copy-core'),t='2026-12-26';
+ assert.equal(c.date('2026-12-09',t),'9 dic');assert.equal(c.date('2027-08-01',t),'1 ago 2027');assert.equal(c.date('01/02/2026',t),'');
+ assert.equal(c.longDate(t,t),'Hoy, 26 dic');assert.equal(c.longDate('2026-12-24',t),'jue 24 dic');assert.equal(c.monthName('2027-01'),'enero 2027');
+ for(const [month,days,first] of [['2026-12',31,1],['2027-02',28,0],['2028-02',29,1],['2026-11',30,6]]){
+  const grid=c.monthGrid(month),cells=grid.flat();assert.ok(grid.every(w=>w.length===7));assert.equal(cells.filter(Boolean).length,days);assert.equal(cells.findIndex(Boolean),first);
+ }
+ for(const [raw,shown] of [['','']  ,['0','0'],['950','950'],['1500000','1.500.000'],['0012000','12.000'],['12a34','1.234']])assert.equal(c.groupDigits(raw),shown);
 });

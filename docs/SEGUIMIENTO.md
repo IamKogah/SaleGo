@@ -16,20 +16,33 @@
 - [x] MX-29: Inicio más claro, favoritos vacíos, billetera y portada de Empresas. Probado en iPhone.
 - [x] SaleGo Plus a $1.990 en servidor, web y panel de la beta.
 - [x] MX-30: eliminar cuenta. Falta probar en iPhone.
-- [x] MX-31: barra de pestañas nativa de Apple con Liquid Glass. Falta probar en iPhone.
+- [x] MX-31: barra de pestañas nativa de Apple con Liquid Glass. Probado en iPhone.
+- [x] MX-32: código para publicar promociones de comercios con revisión. Servidor beta actualizado y recorrido completo probado por el fundador.
+- [x] MX-33: reportar promociones, confirmación de edad y textos legales preliminares en la app. Probado.
+- [x] MX-34: modo tienda, ícono de 1024 px y revisión automática (`npm run check:store` en `mobile`).
+- [x] MX-35: códigos de canje. Prueba con dos cuentas pospuesta por el fundador.
+- [x] MX-36: la app completa en la web beta, en `/app/`. Publicada.
+- [x] MX-37: mapa «Cerca de ti» y subida de cartolas en la app. Falta probar en iPhone.
+- [x] MX-38: diseño de la web para computador. Publicado y revisado por el fundador.
+- [x] MX-39: revisión de diseño de Inicio, fichas, menú, Mi ahorro y formularios. Falta probar en iPhone y publicar la web.
+- [x] MX-40: Gogo Experience 1.0, asistente temático y colección local de accesorios. Candidata validada: 227 pruebas aprobadas, 1 omitida; TypeScript y exportación iOS local correctas. Corregidos import y animación; lint global con incidencias anteriores. Pendiente prueba visual/funcional en iPhone; sin despliegue.
 
 ## Siguiente
 
-1. [ ] Probar MX-30 y MX-31 en iPhone, incluida la eliminación de una cuenta de prueba.
-2. [ ] Publicar de verdad las promociones de comercios. Hoy se guardan solo en el teléfono.
-3. [ ] Resolver planes de comercios y el botón al portal externo según las reglas de Apple.
-4. [ ] Definir el identificador de la app para App Store y Google Play.
+**Urgente:** renovar los descuentos antes del 2/01/2027. Ese día ninguna ficha tiene revisión de los últimos 7 días y el catálogo queda vacío.
+
+1. [ ] Probar MX-30 en iPhone: eliminación de una cuenta de prueba.
+2. [ ] Agregar ofertas 2x1 a las promociones de comercios. Antes del lanzamiento, borrar la empresa de prueba para no ocupar un cupo gratuito.
+3. [ ] Definir los planes de comercios como compras de Apple y Google. El modo tienda ya oculta el portal externo y los planes simulados.
+4. [ ] Decidir el nombre en las tiendas: ya existen otras apps llamadas «Salego». Revisar la marca antes de invertir en publicidad. Identificador elegido: `app.salego.mobile`.
 5. [ ] Pagar la cuenta de Apple e inscribirse en su programa para pequeños negocios.
 6. [ ] Integrar los pagos de Apple y Google para SaleGo Plus.
-7. [ ] Publicar la política de privacidad y los términos de uso.
+7. [ ] Completar los datos del responsable, revisar con un abogado y publicar la política de privacidad y los términos de uso. Necesario antes de recibir datos de comercios reales.
 8. [ ] Agregar eliminación de cuenta para Google cuando se habilite ese acceso.
+9. [ ] Crear una clave de Google Maps para Android antes de publicar en Google Play.
 
 ## Atención
 
 - `fix/salego70-plus-1990` todavía muestra $2.990 en `site/analytics694.js`. Corregirlo antes de publicar desde esa rama.
 - No registrar claves ni contraseñas en este repositorio: es público.
+
