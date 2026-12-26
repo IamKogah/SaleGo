@@ -97,7 +97,7 @@ export function CompareScreen({p,rows,today,ids,details,onToggle,onOpen,onClear}
 }
 
 export function WeeklyLink({p,week,onPress}:{p:Palette;week:Weekly|null;onPress:()=>void}){
- return <Panel p={p} style={{gap:0}}><NavigationRow p={p} icon="calendar" title="Resumen semanal" subtitle={week?.count?money(week.saved)+' de ahorro registrado · '+week.count+' compras':'Consulta tus compras de la semana'} onPress={onPress}/></Panel>;
+ return <NavigationRow p={p} icon="calendar" title="Resumen semanal" subtitle={week?.count?money(week.saved)+' de ahorro registrado · '+week.count+' compras':'Consulta tus compras de la semana'} onPress={onPress}/>;
 }
 export function WeeklyScreen({p,today,entries,onSavings,onPurchase}:{p:Palette;today:string;entries:Entry[];onSavings:()=>void;onPurchase:()=>void}){
  const [offset,setOffset]=useState<WeekOffset>(0);

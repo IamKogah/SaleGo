@@ -4,6 +4,7 @@ import {LinearGradient} from 'expo-linear-gradient';
 import {SvgXml} from 'react-native-svg';
 
 import type {Palette} from './theme-types';
+import {copy} from './copy-types';
 export type {Palette} from './theme-types';
 const shapes={
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/>',
@@ -30,41 +31,53 @@ const shapes={
  ranking:'<path d="M3 13 13 3h7v7L10 20a2 2 0 0 1-3 0l-4-4a2 2 0 0 1 0-3Z" fill="#F2D36B"/><circle cx="16.5" cy="6.5" r="1.4" fill="currentColor"/><path d="M3 7 1 5M7 3 6 1"/>',
  pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
  upload:'<path d="M12 16V4m-4 4 4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
- check:'<path d="m5 12 4 4 10-10"/>',down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',
+ check:'<path d="m5 12 4 4 10-10"/>',down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',left:'<path d="m15 6-6 6 6 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
 };
 export type RefIconName=keyof typeof shapes;
 export function RefIcon({name,color,size=22,filled=false}:{name:RefIconName;color:string;size?:number;filled?:boolean}){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="'+(filled?color:'none')+'" stroke="'+color+'" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+shapes[name].replace(/currentColor/g,color)+'</svg>';
  return <SvgXml xml={svg} width={size} height={size}/>;
 }
+// Respuesta visual al tocar, igual en toda la app.
+export const pressed=(style:any,scale=.98)=>(state:{pressed:boolean})=>[style,state.pressed&&{opacity:.72,transform:[{scale}]}];
 export function RText({p,children,style}:{p:Palette;children:React.ReactNode;style?:any}){return <Text style={[{color:p.ink,fontSize:14},style]}>{children}</Text>}
 export const Head=({p,children}:{p:Palette;children:React.ReactNode})=><RText p={p} style={{fontSize:18,fontWeight:'800',letterSpacing:-.5}}>{children}</RText>;
 export const Hint=({p,children}:{p:Palette;children:React.ReactNode})=><RText p={p} style={{fontSize:12.5,lineHeight:18,color:p.muted}}>{children}</RText>;
 export const Row=({children,style}:{children:React.ReactNode;style?:any})=><View style={[ui.row,style]}>{children}</View>;
 export const Panel=({p,children,style}:{p:Palette;children:React.ReactNode;style?:any})=><View style={[ui.panel,{backgroundColor:p.surface,borderColor:p.line},style]}>{children}</View>;
 export function RButton({p,title,onPress,primary=false,active=false,style,icon}:{p:Palette;title:string;onPress:()=>void;primary?:boolean;active?:boolean;style?:any;icon?:RefIconName}){
- return <Pressable accessibilityRole="button" accessibilityState={{selected:active}} onPress={onPress} style={[ui.button,{backgroundColor:primary?p.primaryGradient[0]:active?p.active:p.surface,borderColor:primary?'transparent':active?p.gold:p.line},style]}>
+ return <Pressable accessibilityRole="button" accessibilityState={{selected:active}} onPress={onPress} style={pressed([ui.button,{backgroundColor:primary?p.primaryGradient[0]:active?p.active:p.surface,borderColor:primary?'transparent':active?p.gold:p.line},style])}>
   {primary&&<LinearGradient pointerEvents="none" colors={p.primaryGradient} start={{x:0,y:.1}} end={{x:1,y:.9}} style={StyleSheet.absoluteFill}/>}
   {icon&&<View><RefIcon name={icon} color={primary?p.onPrimary:active?p.gold:p.ink} size={17}/></View>}<Text style={{flexShrink:1,fontSize:13,fontWeight:'700',textAlign:'center',color:primary?p.onPrimary:active?p.gold:p.ink}}>{title}</Text>
  </Pressable>;
 }
-export function Input({p,label,value,onChange,placeholder='',numeric=false,maxLength}:{p:Palette;label?:string;value:string;onChange:(s:string)=>void;placeholder?:string;numeric?:boolean;maxLength?:number}){
- return <View style={{gap:7}}>{label&&<RText p={p} style={{fontWeight:'600'}}>{label}</RText>}<TextInput accessibilityLabel={label||placeholder} value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={p.muted} keyboardType={numeric?'decimal-pad':'default'} maxLength={maxLength} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink}]}/></View>
+export function Input({p,label,value,onChange,placeholder='',numeric=false,money=false,maxLength}:{money?:boolean;p:Palette;label?:string;value:string;onChange:(s:string)=>void;placeholder?:string;numeric?:boolean;maxLength?:number}){
+ return <View style={{gap:7}}>{label&&<RText p={p} style={{fontWeight:'600'}}>{label}</RText>}<TextInput accessibilityLabel={label||placeholder} value={money?(value?'$'+copy.groupDigits(value):''):value} onChangeText={money?v=>onChange(v.replace(/\D/g,'').slice(0,10)):onChange} placeholder={money&&!placeholder?'$0':placeholder} placeholderTextColor={p.muted} keyboardType={money?'number-pad':numeric?'decimal-pad':'default'} maxLength={money?undefined:maxLength} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink}]}/></View>
 }
 export function Choice({p,label,options,value,onChange}:{p:Palette;label:string;options:{id:string;label:string}[];value:string;onChange:(v:string)=>void}){
  const [open,setOpen]=React.useState(false);
- return <View style={{gap:7}}><RText p={p} style={{fontWeight:'600'}}>{label}</RText><Pressable onPress={()=>setOpen(v=>!v)} accessibilityRole="button" accessibilityState={{expanded:open}} style={[ui.input,ui.row,{borderColor:p.line,backgroundColor:p.bg}]}><RText p={p} style={{flex:1}}>{options.find(o=>o.id===value)?.label||'Seleccionar'}</RText><RefIcon name="down" color={p.muted} size={18}/></Pressable>{open&&options.map(o=><RButton p={p} key={o.id} title={o.label} active={o.id===value} onPress={()=>{onChange(o.id);setOpen(false)}}/>)}</View>;
+ return <View style={{gap:7}}><RText p={p} style={{fontWeight:'600'}}>{label}</RText><Pressable onPress={()=>setOpen(v=>!v)} accessibilityRole="button" accessibilityState={{expanded:open}} style={[ui.input,ui.row,{borderColor:p.line,backgroundColor:p.bg}]}><RText p={p} style={{flex:1}}>{options.find(o=>o.id===value)?.label||'Seleccionar'}</RText><RefIcon name="down" color={p.muted} size={18}/></Pressable>{open&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{options.map(o=><RButton p={p} key={o.id} title={o.label} active={o.id===value} onPress={()=>{onChange(o.id);setOpen(false)}}/>)}</View>}</View>;
 }
 export const ui=StyleSheet.create({row:{flexDirection:'row',alignItems:'center',gap:8},panel:{padding:15,borderRadius:20,borderWidth:1,gap:13},button:{minHeight:44,borderWidth:1,borderRadius:13,paddingHorizontal:12,paddingVertical:9,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6,overflow:'hidden'},input:{minHeight:44,borderWidth:1,borderRadius:12,paddingHorizontal:12,paddingVertical:11,fontSize:15}});
 
 // Common navigation cells and segment controls for all five sections.
+export function Back({p,to,onPress}:{p:Palette;to:string;onPress:()=>void}){
+ return <Pressable accessibilityRole="button" accessibilityLabel={'Volver a '+to} onPress={onPress} hitSlop={6} style={pressed({alignSelf:'flex-start',flexDirection:'row',alignItems:'center',gap:4,minHeight:44,paddingRight:12,marginLeft:-5,marginBottom:-8})}><RefIcon name="left" size={20} color={p.gold}/><RText p={p} style={{color:p.gold,fontWeight:'700',fontSize:15}}>{to}</RText></Pressable>;
+}
+// Fila compacta para listas de opciones.
+export function ListRow({p,icon,title,detail,first=false,onPress}:{p:Palette;icon:RefIconName;title:string;detail?:string;first?:boolean;onPress:()=>void}){
+ return <Pressable accessibilityRole="button" onPress={onPress} style={pressed({flexDirection:'row',alignItems:'center',gap:13,minHeight:52})}><RefIcon name={icon} size={21} color={p.gold}/><View style={{flex:1,alignSelf:'stretch',flexDirection:'row',alignItems:'center',gap:8,borderTopWidth:first?0:1,borderColor:p.line}}><RText p={p} style={{flex:1,fontSize:15,fontWeight:'600'}}>{title}</RText>{!!detail&&<Hint p={p}>{detail}</Hint>}<RefIcon name="right" size={17} color={p.muted}/></View></Pressable>;
+}
+export function IconAction({p,icon,title,active=false,onPress}:{p:Palette;icon:RefIconName;title:string;active?:boolean;onPress:()=>void}){
+ return <Pressable accessibilityRole="button" accessibilityState={{selected:active}} onPress={onPress} style={pressed({flex:1,minWidth:0,alignItems:'center',gap:7,paddingVertical:4},.94)}><View style={{width:50,height:50,borderRadius:25,alignItems:'center',justifyContent:'center',backgroundColor:active?p.gold:p.active}}><RefIcon name={icon} filled={active&&icon==='heart'} color={active?p.onAccent:p.gold} size={22}/></View><Text numberOfLines={1} style={{fontSize:12,fontWeight:'600',color:p.ink}}>{title}</Text></Pressable>;
+}
 export function Segments({p,options,value,onChange}:{p:Palette;options:{id:string;label:string}[];value:string;onChange:(v:string)=>void}){
  return <View style={{flexDirection:'row',backgroundColor:p.input,borderColor:p.line,borderWidth:1,borderRadius:15,padding:4,gap:4}}>
   {options.map(o=><Pressable key={o.id} accessibilityRole="tab" accessibilityState={{selected:value===o.id}} onPress={()=>onChange(o.id)} style={{flex:1,minWidth:0,minHeight:44,borderRadius:11,backgroundColor:value===o.id?p.gold:'transparent',justifyContent:'center',alignItems:'center',paddingHorizontal:5,paddingVertical:7}}><Text style={{fontWeight:'700',fontSize:12,textAlign:'center',color:value===o.id?p.onAccent:p.ink}}>{o.label}</Text></Pressable>)}
  </View>;
 }
 export function NavigationRow({p,icon,title,subtitle,onPress}:{p:Palette;icon:RefIconName;title:string;subtitle?:string;onPress:()=>void}){
- return <Pressable accessibilityRole="button" onPress={onPress} style={{flexDirection:'row',alignItems:'center',minHeight:55,gap:11,paddingVertical:7}}>
+ return <Pressable accessibilityRole="button" onPress={onPress} style={pressed({flexDirection:'row',alignItems:'center',minHeight:55,gap:11,paddingVertical:7})}>
   <View style={{width:40,height:40,borderRadius:13,alignItems:'center',justifyContent:'center',backgroundColor:p.active}}><RefIcon name={icon} size={21} color={p.gold}/></View>
   <View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800',fontSize:14}}>{title}</RText>{!!subtitle&&<Hint p={p}>{subtitle}</Hint>}</View><RefIcon name="right" size={19} color={p.muted}/>
  </Pressable>;

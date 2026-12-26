@@ -2,6 +2,16 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-39 · Revisión de diseño
+
+- Inicio: destacado más simple, cuatro accesos rápidos y descuentos más arriba (seis a la vista y «Ver los N descuentos»). «Tu día» y «Para ti» quedan después.
+- Ficha: datos en tabla, acciones con íconos, un solo botón principal y el resto en «Más opciones». Menú agrupado, sin repetir las pestañas de abajo.
+- Mi ahorro: el mes primero, con ingresos, gastos y saldo alineados; gasto por rubro con barras; las opciones de cada compra aparecen al tocarla.
+- Formularios: calendario propio (`DateField.tsx`), montos con puntos mientras se escriben y opciones en fichas. Sin dependencias nuevas.
+- Corregidos: logo de Itaú en blanco (el SVG no traía `viewBox`), logo de Banco de Chile cortado, textos cortados en categorías y «Telefonía». Fechas legibles, botón volver único y respuesta visual al tocar.
+- Mi cuenta: sin avisos técnicos de Expo Go ni de Google mientras no esté disponible.
+- App 219/219 (1 nueva), tipos y compilación web e iPhone correctas. Revisado en temas oscuro, claro y Navidad, en teléfono y computador, y repetidos los recorridos de cartolas, mapa y comercios. Pendiente: probar en iPhone y publicar la web.
+
 ## 26/12/2026 — MX-38.1 · Entrada directa a la web nueva
 
 - Abrir `/app/` sin sesión mostraba «Sin acceso.». Ahora lleva a la pantalla de entrada y, al iniciar sesión, vuelve a `/app/`. El acceso sigue siendo privado y los permisos no cambian.

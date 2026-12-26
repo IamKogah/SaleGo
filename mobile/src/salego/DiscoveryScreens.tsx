@@ -4,44 +4,24 @@ import {core,Benefit} from './types';
 import {discovery,AgendaDay,AgendaItem,AgendaScope} from './discovery-types';
 import {copy} from './copy-types';
 import {Grid} from './layout';
-import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,RefIconName,Segments} from './ReferenceUI';
+import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,RefIconName,Segments,IconAction,pressed} from './ReferenceUI';
 
-function Shortcut({p,icon,title,subtitle,onPress}:{p:Palette;icon:RefIconName;title:string;subtitle:string;onPress:()=>void}){
- return <Pressable accessibilityRole="button" onPress={onPress} style={{flex:1,minWidth:0,minHeight:94,borderRadius:17,borderWidth:1,borderColor:p.line,backgroundColor:p.surface,padding:12,gap:5}}>
-  <RefIcon name={icon} color={p.gold} size={21}/>
-  <RText p={p} style={{fontSize:14,fontWeight:'800'}}>{title}</RText>
-  <Hint p={p}>{subtitle}</Hint>
- </Pressable>;
-}
-export function HomeDiscovery({p,day,personalCount,hasWallet,hasBanks,saving,onOpen,onToday,onAgenda,onBenefits,onSavings,onPurchase,onNearby,onStatement}:{onNearby:()=>void;onStatement:()=>void;p:Palette;day?:AgendaDay;personalCount:number;hasWallet:boolean;hasBanks:boolean;saving:number;onOpen:(o:Benefit)=>void;onToday:()=>void;onAgenda:()=>void;onBenefits:()=>void;onSavings:()=>void;onPurchase:()=>void}){
+export function HomeDiscovery({p,day,hasBanks,mark,onOpen,onToday}:{p:Palette;day?:AgendaDay;hasBanks:boolean;mark:(bank:string)=>React.ReactNode;onOpen:(o:Benefit)=>void;onToday:()=>void}){
  const featured=day?.items[0],count=day?.items.length||0;
  const mine=day?discovery.scopeItems(day.items,'wallet').length:0;
- return <>
-  <Panel p={p} style={{backgroundColor:p.active,borderColor:p.gold,gap:12}}>
-   <Row style={{justifyContent:'space-between',alignItems:'center'}}><View style={{flex:1}}><Head p={p}>Mejores descuentos del día</Head><Hint p={p}>{copy.todayCount(count)}{count>0&&hasBanks?' · '+copy.mineCount(mine):''}</Hint></View><RefIcon name="ranking" color={p.gold} size={27}/></Row>
-   {featured?<><View style={{backgroundColor:p.surface,borderRadius:15,padding:13,gap:9,borderWidth:1,borderColor:p.line}}>
-    <Hint p={p}>{featured.offer.bank}{featured.wallet?' · Banco en tu billetera':''}{featured.interest?' · Tu interés':''}</Hint>
-    <RText p={p} style={{fontSize:19,fontWeight:'800'}}>{featured.offer.name.trim()}</RText>
-    <RText p={p} style={{fontSize:29,fontWeight:'800',color:p.gold,letterSpacing:-.7}}>{featured.offer.discount}</RText>
-    <RText p={p} style={{fontSize:13,fontWeight:'700',lineHeight:19}}>{copy.limits(featured.offer)}</RText>
-    <Hint p={p}>{featured.offer.card}</Hint>
-    <RButton p={p} title="Ver beneficio" primary onPress={()=>onOpen(featured.offer)}/>
-   </View><RButton p={p} title="Ver todos los descuentos de hoy" onPress={onToday}/></>:<Hint p={p}>Puedes consultar otros días en la agenda o revisar el catálogo y las fuentes oficiales.</Hint>}
-   {!!featured&&<Hint p={p}>Elegido según tus bancos e intereses. Confirma las condiciones antes de pagar.</Hint>}
-  </Panel>
-  <Row style={{alignItems:'stretch',gap:8}}>
-   <Shortcut p={p} icon="calendar" title="Agenda" subtitle="Próximos 7 días" onPress={onAgenda}/>
-   <Shortcut p={p} icon="benefits" title="Mis beneficios" subtitle={hasWallet?copy.plural(personalCount,'beneficio','beneficios')+' de tu billetera':'Configura tus programas'} onPress={onBenefits}/>
-  </Row>
-  <Row style={{alignItems:'stretch',gap:8}}>
-   <Shortcut p={p} icon="wallet" title="Mi ahorro" subtitle={core.money(saving)+' registrado este mes'} onPress={onSavings}/>
-   <Shortcut p={p} icon="cart" title="Registrar compra" subtitle="Anota lo que pagaste" onPress={onPurchase}/>
-  </Row>
-  <Row style={{alignItems:'stretch',gap:8}}>
-   <Shortcut p={p} icon="pin" title="Cerca de ti" subtitle="Locales con beneficio en el mapa" onPress={onNearby}/>
-   <Shortcut p={p} icon="upload" title="Subir cartola" subtitle="Anota ingresos y gastos" onPress={onStatement}/>
-  </Row>
- </>;
+ return <Panel p={p} style={{backgroundColor:p.active,borderColor:p.gold,gap:14}}>
+  <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:2}}><Head p={p}>{featured?'Lo mejor de hoy':'Descuentos de hoy'}</Head><Hint p={p}>{copy.todayCount(count)}{count>0&&hasBanks?' · '+copy.mineCount(mine):''}</Hint></View><RefIcon name="ranking" color={p.gold} size={26}/></Row>
+  {featured?<>
+   <Pressable accessibilityRole="button" accessibilityLabel={featured.offer.name.trim()+', '+featured.offer.discount+', '+featured.offer.bank} onPress={()=>onOpen(featured.offer)} style={pressed({gap:10})}>
+    <Row style={{gap:12}}><View style={{flex:1,gap:6}}><RText p={p} style={{fontSize:21,lineHeight:26,fontWeight:'800',letterSpacing:-.5}}>{featured.offer.name.trim()}</RText><Row style={{gap:7}}>{mark(featured.offer.bank)}<RText p={p} style={{flex:1,fontSize:13.5}}>{featured.offer.bank}{featured.wallet?' · Está en tu billetera':''}</RText></Row></View><RText p={p} style={{maxWidth:'46%',fontSize:featured.offer.discount.length>6?22:46,lineHeight:featured.offer.discount.length>6?27:50,fontWeight:'800',color:p.gold,letterSpacing:-1.5,textAlign:'right'}}>{featured.offer.discount}</RText></Row>
+    <RText p={p} style={{fontSize:13,lineHeight:19}}>{copy.limits(featured.offer)}</RText>
+   </Pressable>
+   <Row><RButton p={p} title="Ver beneficio" primary onPress={()=>onOpen(featured.offer)} style={{flex:1}}/><RButton p={p} title={'Ver los '+count+' de hoy'} onPress={onToday} style={{flex:1}}/></Row>
+  </>:<Hint p={p}>Puedes consultar otros días en la agenda o revisar el catálogo y las fuentes oficiales.</Hint>}
+ </Panel>;
+}
+export function QuickActions({p,items}:{p:Palette;items:{icon:RefIconName;title:string;onPress:()=>void}[]}){
+ return <Row style={{gap:4,alignItems:'flex-start'}}>{items.map(x=><IconAction key={x.title} p={p} {...x}/>)}</Row>;
 }
 
 const weekday=(date:string)=>['dom','lun','mar','mié','jue','vie','sáb'][new Date(date+'T12:00:00Z').getUTCDay()];

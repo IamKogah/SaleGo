@@ -1,6 +1,7 @@
 import React,{useMemo,useRef,useState} from 'react';
 import {Pressable,Share,View} from 'react-native';
 import {Alert} from './alert';
+import {DateField} from './DateField';
 import {LinearGradient} from 'expo-linear-gradient';
 import {Head,Hint,Input,NavigationRow,Palette,Panel,RButton,RefIcon,Row,RText,Segments} from './ReferenceUI';
 import {BusinessProfile,BusinessWorkspace,PromotionDraft,LocalStage,businessCore} from './business-types';
@@ -69,7 +70,7 @@ export default function BusinessAccount({p,today,authProfile,workspace,update,su
   if(!draft)return;
   const cleaned=businessCore.cleanDraft(draft);
   const existing=workspace.drafts.some(item=>item.id===draft.id);
-  if(!cleaned||cleaned.end<today){setMessage('Completa todos los campos. Usa fechas AAAA-MM-DD y una fecha de término vigente, igual o posterior al inicio.');return}
+  if(!cleaned||cleaned.end<today){setMessage('Completa todos los campos. Elige una fecha de término vigente, igual o posterior al inicio.');return}
   if(!workspace.profile||!existing&&workspace.drafts.length>=businessCore.LIMIT){setMessage('No hay espacio para guardar. Edita o elimina otro borrador.');return}
   update(v=>businessCore.saveDraft(v,cleaned));setDraft(null);setPreview(null);setFilter('draft');setQuery('');setMessage('Borrador guardado en preparación. No se publicó ni se envió.');jump();
  };
@@ -138,8 +139,8 @@ export default function BusinessAccount({p,today,authProfile,workspace,update,su
     <Hint p={p}>Completa los datos y revisa cómo se verá la ficha. Guardar no la publica: después puedes enviarla a revisión.</Hint>
     <Input p={p} label="Nombre de la promoción" value={draft.title} maxLength={80} onChange={title=>setDraft(v=>v&&({...v,title}))}/>
     <Input p={p} label="Descuento u oferta" placeholder="20% de descuento" value={draft.offer} maxLength={80} onChange={offer=>setDraft(v=>v&&({...v,offer}))}/>
-    <Input p={p} label="Inicio · AAAA-MM-DD" value={draft.start} maxLength={10} onChange={start=>setDraft(v=>v&&({...v,start}))}/>
-    <Input p={p} label="Término · AAAA-MM-DD" value={draft.end} maxLength={10} onChange={end=>setDraft(v=>v&&({...v,end}))}/>
+    <DateField p={p} label="Inicio" value={draft.start} today={today} onChange={start=>setDraft(v=>v&&({...v,start}))}/>
+    <DateField p={p} label="Término" value={draft.end} today={today} min={draft.start||today} onChange={end=>setDraft(v=>v&&({...v,end}))}/>
     <Input p={p} label="Condiciones, restricciones y topes" value={draft.terms} maxLength={650} onChange={terms=>setDraft(v=>v&&({...v,terms}))}/>
     <PromotionPreview p={p} item={draft} profile={workspace.profile} today={today}/>
     {!!message&&<RText p={p} style={{fontWeight:'700',color:p.gold}}>{message}</RText>}

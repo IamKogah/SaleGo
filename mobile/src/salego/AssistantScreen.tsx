@@ -15,7 +15,7 @@ const why=(ids:AssistantReason[])=>ids.map(x=>reasons[x]).join(' · ');
 type Open=(o:Benefit,date?:string)=>void;
 
 export function AssistantLink({p,pending,onPress}:{p:Palette;pending:number;onPress:()=>void}){
- return <Panel p={p} style={{gap:0}}><NavigationRow p={p} icon="assistant" title="Asistente de ahorro" subtitle={pending?pending+' artículos planificados pendientes':'Organiza tus compras y revisa tu ahorro'} onPress={onPress}/></Panel>;
+ return <NavigationRow p={p} icon="assistant" title="Asistente de ahorro" subtitle={pending?pending+' artículos planificados pendientes':'Organiza tus compras y revisa tu ahorro'} onPress={onPress}/>;
 }
 
 type Props={p:Palette;today:string;items:ShoppingItem[];schedule:ScheduledPurchase[];calendar:PersonalDay[];habits:Habit[];entries:Entry[];plans:Plan[];onSchedule:(id:string,date:string)=>void;onUnschedule:(id:string)=>void;onToggle:(id:string)=>void;onList:()=>void;onPlans:()=>void;onOpen:Open;onPurchase:()=>void;onBenefits:()=>void};

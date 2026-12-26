@@ -21,11 +21,14 @@
 - [x] MX-33: reportar promociones, confirmación de edad y textos legales preliminares en la app. Probado.
 - [x] MX-34: modo tienda, ícono de 1024 px y revisión automática (`npm run check:store` en `mobile`).
 - [x] MX-35: códigos de canje. Prueba con dos cuentas pospuesta por el fundador.
-- [x] MX-36: la app completa en la web beta, en `/app/`. Falta publicar y probar.
+- [x] MX-36: la app completa en la web beta, en `/app/`. Publicada.
 - [x] MX-37: mapa «Cerca de ti» y subida de cartolas en la app. Falta probar en iPhone.
-- [x] MX-38: diseño de la web para computador. Falta publicar.
+- [x] MX-38: diseño de la web para computador. Publicado y revisado por el fundador.
+- [x] MX-39: revisión de diseño de Inicio, fichas, menú, Mi ahorro y formularios. Falta probar en iPhone y publicar la web.
 
 ## Siguiente
+
+**Urgente:** renovar los descuentos antes del 2/01/2027. Ese día ninguna ficha tiene revisión de los últimos 7 días y el catálogo queda vacío.
 
 1. [ ] Probar MX-30 en iPhone: eliminación de una cuenta de prueba.
 2. [ ] Agregar ofertas 2x1 a las promociones de comercios. Antes del lanzamiento, borrar la empresa de prueba para no ocupar un cupo gratuito.
