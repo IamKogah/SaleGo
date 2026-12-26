@@ -5,7 +5,7 @@ const money=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e9;
 const parseMoney=s=>typeof s==='string'&&/^\d{1,10}$/.test(s.trim())&&money(Number(s))?Number(s):null;
 function validDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s;}
 function monthShift(month,delta){const d=new Date(month+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+delta);return d.toISOString().slice(0,7);}
-function bucket(c){return CATEGORIES.includes(c)?c:['Alimentos','Supermercados','Supermercado'].includes(c)?'Súper':['Restaurantes','Cafetería'].includes(c)?'Gastronomía':c==='Entretenimiento'?'Panoramas':'Otros';}
+function bucket(c){return CATEGORIES.includes(c)?c:['Alimentos','Supermercados','Supermercado'].includes(c)?'Súper':['Restaurantes','Cafetería'].includes(c)?'Gastronomía':['Entretenimiento','Deportes'].includes(c)?'Panoramas':['Turismo','Turismo / transporte'].includes(c)?'Viajes':['Moda','Vestuario','Tecnología','Belleza','Belleza y bienestar','Cuidado personal','Mascotas'].includes(c)?'Compras':c==='Energía / hogar'?'Hogar':c==='Automotriz'?'Transporte':'Otros';}
 function summarize(entries,budgets,incomes,month){
  const groups=new Map(); const row=c=>{if(!groups.has(c))groups.set(c,{category:c,paid:0,saved:0,limit:null});return groups.get(c)};
  let paid=0,saved=0,estimate=0,paired=0,count=0,missing=0,income=0;
@@ -34,6 +34,18 @@ function cleanExtra(value,now){
  incomes:arr('incomes').filter(i=>i&&typeof i.id==='string'&&typeof i.name==='string'&&validDate(i.date)&&money(i.amount)&&i.amount>0),
  name:typeof x.name==='string'?x.name.slice(0,60):'',feedback:typeof x.feedback==='string'?x.feedback.slice(0,800):'',interests:arr('interests').filter(i=>CATEGORIES.includes(i))};
 }
+// Preserve the original storage shape and optional metadata across versions.
+// Estimates never populate the actual payment/savings fields.
+function cleanEntries(value){
+ if(!Array.isArray(value))return [];
+ return value.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&money(x.amount)&&validDate(x.date)).map(x=>({id:x.id,name:x.name,amount:x.amount,date:x.date,...(money(x.paid)?{paid:x.paid}:{}),...(money(x.estimate)?{estimate:x.estimate}:{}),...(typeof x.category==='string'?{category:x.category}:{}),...(typeof x.offerId==='string'?{offerId:x.offerId}:{})}));
+}
+function purchaseEntry(input,id,today){
+ if(!input||typeof id!=='string'||!id||typeof input.name!=='string'||!input.name.trim()||!validDate(input.date)||!validDate(today)||input.date>today)return null;
+ const paid=parseMoney(input.paid),amount=parseMoney(input.saved);
+ if(paid===null||amount===null||!CATEGORIES.includes(input.category))return null;
+ return {id,name:input.name.trim().slice(0,100),amount,paid,category:input.category,date:input.date,...(money(input.estimate)?{estimate:input.estimate}:{}),...(typeof input.offerId==='string'&&input.offerId?{offerId:input.offerId}:{})};
+}
 function smartDiscount69(x){
  const fail=reason=>({reason});
  const money=v=>typeof v==='string'&&/^\d{1,10}$/.test(v.trim())&&Number.isSafeInteger(Number(v))&&Number(v)<=1e9?Number(v):null;
@@ -57,4 +69,4 @@ function smartDiscount69(x){
  return {base,prior,saving,totalSaving:prior+saving,final:base-saving};
 }
 
-module.exports={CATEGORIES,money,parseMoney,validDate,monthShift,bucket,summarize,planChoices,favoriteOrder,cleanExtra,smartDiscount69};
+module.exports={CATEGORIES,money,parseMoney,validDate,monthShift,bucket,summarize,planChoices,favoriteOrder,cleanExtra,cleanEntries,purchaseEntry,smartDiscount69};

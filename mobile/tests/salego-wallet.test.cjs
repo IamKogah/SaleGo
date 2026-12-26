@@ -290,3 +290,19 @@ test('MX-14 Mis beneficios: solo bancos y programas guardados, separa tipos y co
  assert.equal(get([],[],['movistar'],{},'2027-01-02').emptyPrograms[0].id,'movistar');
  assert.equal(get([B],[c],selected,{},'bad').count,0);
 });
+
+test('MX-15 favoritos de membresías guardados, deduplicados y archivados sin confundir con campañas bancarias',()=>{
+ const ux=require('../src/salego/experience-core');
+ const keys=['movistar:movistar-tv-free','wom:wom-cinepolis-entradas','movistar:movistar-tv-free','other:no','scotia-jumbo-enero','entel:movistar-tv-free'];
+ const saved=ux.cleanMemberFavorites(keys,programs,campaigns,convenios);
+ assert.deepEqual(saved,keys.slice(0,2));
+ const live=ux.memberFavorites(saved,programs,campaigns,convenios,'2026-12-25');
+ assert.equal(live.live.length,2);
+ assert.equal(live.archived.length,0);
+ assert.ok(live.live.every(x=>!('bank' in x.item)));
+ const jan=ux.memberFavorites(saved,programs,campaigns,convenios,'2027-01-02');
+ assert.equal(jan.live.length,0);
+ assert.equal(jan.archived.length,2);
+ assert.ok(jan.archived.every(x=>!('discount' in x)&&!('offerLabel' in x)));
+ assert.deepEqual(ux.cleanMemberFavorites(null,programs,campaigns,convenios),[]);
+});

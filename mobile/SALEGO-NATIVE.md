@@ -16,13 +16,13 @@ npx.cmd @expo/agent-cli status
 npm.cmd run test:native
 ```
 
-Para iniciar Expo Go, PC y teléfono deben poder comunicarse por red:
+Para iniciar Expo Go, PC y teléfono deben estar en la misma red Wi-Fi; activa Red local para Expo Go en iOS. Si el iPhone muestra 5G y el proyecto se queda en Opening project, vuelve a conectarlo al Wi-Fi y escanea el QR actual:
 
 ```powershell
-npx.cmd expo start --clear
+npx.cmd expo start --go --lan --clear
 ```
 
-Si no funciona la red local, el túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
+Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
 ## Validación antes de la beta
 
@@ -35,12 +35,11 @@ Si no funciona la red local, el túnel oficial de SDK 58 requiere una cuenta Exp
 
 ## Funciones implementadas
 
-- **Inicio:** identidad Ink & Butter, modos visuales, cupones, búsqueda, bancos, categorías, filtros, ranking, ofertas según billetera, favoritos y detalles con condiciones y locales vinculados.
-- **Billetera:** bancos y tarjetas de crédito, débito y prepago; orden y preferida; directorios de tarjetas municipales y programas de telefonía. Los directorios no son promociones verificadas ni garantizan elegibilidad. No se guardan números de tarjeta.
-- **Favoritos:** cupones guardados, filtros de período, planes locales y acceso a condiciones.
-- **Mi ahorro:** simulador manual con condiciones y topes confirmados, registro de compras, historial mensual y presupuestos por rubro. La simulación no certifica el beneficio.
-- **Mi cuenta:** perfil local, borrador de críticas y mejoras (compartir de forma manual), intereses, resumen financiero con ingresos registrados y enlaces al piloto web de Empresas.
-
+- **Inicio:** identidad Ink & Butter, resumen del ahorro registrado, entrada a Mis beneficios, buscador, categorías, filtros Todos/Hoy/Mis bancos/Ranking y prioridades por intereses; cupones y ficha de condiciones oficiales.
+- **Billetera / Mis beneficios:** bancos, tarjetas, municipalidades y telefonía; selección, orden y favorita de tarjetas; catálogo personal con filtros por tipo y estado, condiciones, fuente oficial y guardado de fichas. No se almacenan números de tarjeta ni se afirma elegibilidad individual.
+- **Favoritos:** listas separadas de bancos y membresías, períodos de calendario confirmados, archivo de fichas por verificar, planes de beneficios bancarios.
+- **Mi ahorro:** registro real centralizado de compras e ingresos, presupuestos y saldo de registros, simulador manual. Desde la ficha bancaria se transfiere contexto y, cuando es un porcentaje directo verificable, una tasa de referencia. No se infieren tope, mínimo ni condiciones; los montos reales se rellenan por separado y solo se registran explícitamente.
+- **Mi cuenta:** perfil local, preferencias, apariencia, privacidad, acceso a billetera y ahorro, suscripciones y Empresas; borrador de sugerencias compartible. Compras de planes simuladas y no otorgan acceso de pago.
 ## Límites actuales
 
 Las preferencias, planes, compras, ingresos y favoritos se guardan exclusivamente en AsyncStorage en el dispositivo. Los avisos son locales, no push. No hay autenticación nativa, sincronización entre dispositivos, cobros, mapas ni importación automática de cartolas. Los enlaces al piloto web requieren acceso independiente.

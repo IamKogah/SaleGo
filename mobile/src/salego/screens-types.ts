@@ -1,5 +1,5 @@
 import type {Benefit} from './types';
-export type Entry={id:string;name:string;amount:number;date:string;paid?:number;category?:string;estimate?:number};
+export type Entry={id:string;name:string;amount:number;date:string;paid?:number;category?:string;estimate?:number;offerId?:string};
 export type Budget={month:string;category:string;limit:number};
 export type Plan={id:string;name:string;date:string;offerIds:string[]};
 export type Income={id:string;name:string;date:string;amount:number};
@@ -11,5 +11,7 @@ export const screenCore:{
  planChoices:(rows:Benefit[],ids:string[],day:string,now:string)=>Benefit[];
  favoriteOrder:(rows:Benefit[],period:string,now:string)=>Benefit[];
  cleanExtra:(value:unknown,now:string)=>Extra;
+ cleanEntries:(value:unknown)=>Entry[];
+ purchaseEntry:(input:{name:string;date:string;paid:string;saved:string;category:string;estimate?:number;offerId?:string},id:string,today:string)=>Entry|null;
  smartDiscount69:(input:Record<string,string|boolean>)=>{reason:string}|{base:number;prior:number;saving:number;totalSaving:number;final:number};
 }=require('./screens-core');

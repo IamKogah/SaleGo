@@ -38,7 +38,7 @@ export const Panel=({p,children,style}:{p:Palette;children:React.ReactNode;style
 export function RButton({p,title,onPress,primary=false,active=false,style,icon}:{p:Palette;title:string;onPress:()=>void;primary?:boolean;active?:boolean;style?:any;icon?:RefIconName}){
  return <Pressable accessibilityRole="button" accessibilityState={{selected:active}} onPress={onPress} style={[ui.button,{backgroundColor:active?p.active:p.surface,borderColor:primary?'transparent':active?p.gold:p.line},style]}>
   {primary&&<LinearGradient pointerEvents="none" colors={['#FFE77F','#FFC247']} start={{x:0,y:.1}} end={{x:1,y:.9}} style={StyleSheet.absoluteFill}/>}
-  {icon&&<RefIcon name={icon} color={primary?'#261B07':active?p.gold:p.ink} size={17}/>}<Text style={{fontSize:13,fontWeight:'700',textAlign:'center',color:primary?'#261B07':active?p.gold:p.ink}}>{title}</Text>
+  {icon&&<RefIcon name={icon} color={primary?'#261B07':active?p.gold:p.ink} size={17}/>}<Text style={{flexShrink:1,fontSize:13,fontWeight:'700',textAlign:'center',color:primary?'#261B07':active?p.gold:p.ink}}>{title}</Text>
  </Pressable>;
 }
 export function Input({p,label,value,onChange,placeholder='',numeric=false,maxLength}:{p:Palette;label?:string;value:string;onChange:(s:string)=>void;placeholder?:string;numeric?:boolean;maxLength?:number}){
@@ -48,4 +48,17 @@ export function Choice({p,label,options,value,onChange}:{p:Palette;label:string;
  const [open,setOpen]=React.useState(false);
  return <View style={{gap:7}}><RText p={p} style={{fontWeight:'600'}}>{label}</RText><Pressable onPress={()=>setOpen(v=>!v)} accessibilityRole="button" accessibilityState={{expanded:open}} style={[ui.input,ui.row,{borderColor:p.line,backgroundColor:p.bg}]}><RText p={p} style={{flex:1}}>{options.find(o=>o.id===value)?.label||'Seleccionar'}</RText><RefIcon name="down" color={p.muted} size={18}/></Pressable>{open&&options.map(o=><RButton p={p} key={o.id} title={o.label} active={o.id===value} onPress={()=>{onChange(o.id);setOpen(false)}}/>)}</View>;
 }
-export const ui=StyleSheet.create({row:{flexDirection:'row',alignItems:'center',gap:8},panel:{padding:15,borderRadius:20,borderWidth:1,gap:13},button:{minHeight:39,borderWidth:1,borderRadius:13,paddingHorizontal:12,paddingVertical:9,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6,overflow:'hidden'},input:{minHeight:44,borderWidth:1,borderRadius:12,paddingHorizontal:12,paddingVertical:11,fontSize:15}});
+export const ui=StyleSheet.create({row:{flexDirection:'row',alignItems:'center',gap:8},panel:{padding:15,borderRadius:20,borderWidth:1,gap:13},button:{minHeight:44,borderWidth:1,borderRadius:13,paddingHorizontal:12,paddingVertical:9,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6,overflow:'hidden'},input:{minHeight:44,borderWidth:1,borderRadius:12,paddingHorizontal:12,paddingVertical:11,fontSize:15}});
+
+// Common navigation cells and segment controls for all five sections.
+export function Segments({p,options,value,onChange}:{p:Palette;options:{id:string;label:string}[];value:string;onChange:(v:string)=>void}){
+ return <View style={{flexDirection:'row',backgroundColor:p.input,borderColor:p.line,borderWidth:1,borderRadius:15,padding:4,gap:4}}>
+  {options.map(o=><Pressable key={o.id} accessibilityRole="tab" accessibilityState={{selected:value===o.id}} onPress={()=>onChange(o.id)} style={{flex:1,minWidth:0,minHeight:44,borderRadius:11,backgroundColor:value===o.id?p.gold:'transparent',justifyContent:'center',alignItems:'center',paddingHorizontal:5,paddingVertical:7}}><Text style={{fontWeight:'700',fontSize:12,textAlign:'center',color:value===o.id?(p.bg===darkPalette.bg?'#241A0D':'#FFFFFF'):p.ink}}>{o.label}</Text></Pressable>)}
+ </View>;
+}
+export function NavigationRow({p,icon,title,subtitle,onPress}:{p:Palette;icon:RefIconName;title:string;subtitle?:string;onPress:()=>void}){
+ return <Pressable accessibilityRole="button" onPress={onPress} style={{flexDirection:'row',alignItems:'center',minHeight:55,gap:11,paddingVertical:7}}>
+  <View style={{width:40,height:40,borderRadius:13,alignItems:'center',justifyContent:'center',backgroundColor:p.active}}><RefIcon name={icon} size={21} color={p.gold}/></View>
+  <View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800',fontSize:14}}>{title}</RText>{!!subtitle&&<Hint p={p}>{subtitle}</Hint>}</View><RefIcon name="right" size={19} color={p.muted}/>
+ </Pressable>;
+}

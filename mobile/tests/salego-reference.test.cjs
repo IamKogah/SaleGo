@@ -66,3 +66,57 @@ test('MX-14 precios aprobados y simulación sin facturación ni permisos',()=>{
  assert.equal(subs.cleanSubscriptions({personas:{...monthly,started:'2027-02-01'}},day).personas,null);
  assert.equal(subs.cleanSubscriptions({negocios:monthly},day).negocios,null);
 });
+
+const ux=require('../src/salego/experience-core');
+test('MX-15 períodos de favoritos filtran calendarios, los archivos quedan en Todos y Por verificar',()=>{
+ const day='2026-12-25';
+ const base={id:'ux-a',name:'A',bank:'Bci',category:'Farmacias',discount:'20%',card:'Crédito',terms:'Condiciones',url:'https://example.com/a',start:day,end:'2027-01-01',checked:day,days:[5],benefit_type:'porcentaje'};
+ const next={...base,id:'ux-b',name:'B',days:[6]}, expired={...base,id:'ux-c',name:'C',start:'2026-12-20',end:'2026-12-24'}, unknown={...base,id:'ux-d',name:'D',days:[],day_unknown59:true};
+ const rows=[expired,next,unknown,base];
+ assert.deepEqual(ux.favoriteView(rows,'today',day).map(o=>o.id),['ux-a']);
+ assert.deepEqual(ux.favoriteView(rows,'week',day).map(o=>o.id),['ux-a','ux-b']);
+ assert.deepEqual(ux.favoriteView(rows,'archived',day).map(o=>o.id),['ux-c']);
+ assert.equal(ux.favoriteView(rows,'all',day).length,4);
+ assert.deepEqual(ux.favoriteView(rows,'month','2027-01-01').map(o=>o.id),['ux-a']);
+ assert.equal(ux.favoriteView(rows,'today','2027-01-02').length,0);
+});
+test('MX-15 intereses personalizan orden después de calendario y sin ocultar fichas',()=>{
+ const day='2026-12-25';
+ const a={id:'a',bank:'Bci',name:'A',category:'Farmacias',discount:'20%',card:'Crédito',terms:'Condiciones',url:'https://example.com/a',start:day,end:'2027-01-01',checked:day,days:[5]};
+ const b={...a,id:'b',name:'B',category:'Supermercados'}, c={...a,id:'c',category:'Alimentos',days:[6]};
+ assert.deepEqual(ux.orderDiscovery([a,c,b],['Súper'],day).map(o=>o.id),['b','a','c']);
+ assert.deepEqual(ux.orderDiscovery([a,c,b],[],day).map(o=>o.id),['a','b','c']);
+});
+test('MX-15 origen de compra y simulación no rellena datos reales, tasa solo si es porcentaje directo revisado',()=>{
+ const day='2026-12-25';
+ const o={id:'ux-buy',bank:'Bci',name:'Comercio',category:'Supermercados',discount:'20%',card:'Crédito',terms:'Condiciones',url:'https://example.com/buy',start:day,end:'2027-01-01',checked:day,days:[5],benefit_type:'porcentaje'};
+ const purchase=ux.offerContext(o,day,'purchase');
+ assert.equal(purchase.category,'Súper');
+ assert.equal(purchase.offerId,o.id);
+ assert.equal(purchase.name,'Comercio');
+ assert.ok(!('paid' in purchase)&&!('amount' in purchase)&&!('confirm' in purchase)&&!('capMode' in purchase));
+ const simulation=ux.offerContext(o,day,'simulate');
+ assert.equal(simulation.rate,'20');
+ assert.equal(ux.offerContext({...o,discount:'Hasta 20%'},day,'simulate'),null);
+ assert.equal(ux.offerContext({...o,discount:'$100/litro'},day,'simulate'),null);
+ assert.equal(ux.offerContext(o,'2027-01-02','simulate'),null);
+ assert.equal(ux.offerContext(o,'2027-01-02','purchase').mode,'purchase');
+});
+
+test('MX-15 registro de compra requiere montos reales incluso cuando hay una estimación, conserva origen y datos previos',()=>{
+ const core=require('../src/salego/screens-core');
+ const today='2026-12-25',input={name:'Comercio',date:today,category:'Súper',paid:'',saved:'',estimate:2000,offerId:'ux-a'};
+ assert.equal(core.purchaseEntry(input,'record',today),null);
+ assert.equal(core.purchaseEntry({...input,paid:'8000',saved:''},'record',today),null);
+ const record=core.purchaseEntry({...input,paid:'8500',saved:'1500'},'record',today);
+ assert.equal(record.paid,8500);
+ assert.equal(record.amount,1500);
+ assert.equal(record.estimate,2000);
+ assert.equal(record.offerId,'ux-a');
+ assert.equal(core.purchaseEntry({...input,paid:'8000',saved:'0',date:'2026-12-26'},'record',today),null);
+ assert.equal(core.purchaseEntry({...input,paid:'0',saved:'0'},'record',today).amount,0);
+ const legacy={id:'old',name:'Compra antigua',amount:300,date:today};
+ assert.deepEqual(core.cleanEntries(JSON.parse(JSON.stringify([legacy,record]))),[legacy,record]);
+ const summary=core.summarize([legacy,record],[],[],today.slice(0,7));
+ assert.equal(summary.saved,1800);assert.equal(summary.paid,8500);assert.equal(summary.estimate,2000);assert.equal(summary.paired,1500);assert.equal(summary.missing,1);
+});
