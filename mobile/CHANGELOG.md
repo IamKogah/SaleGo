@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-33 · Reportes, edad y textos legales
+
+- «Reportar promoción» en cada promoción de comercio, con seis motivos y sin cuenta. No guarda quién reporta; hay un solo reporte abierto por promoción y aparece en Reportes del panel actual.
+- Crear cuenta pide indicar 14 años o más, o menor de 14 con autorización de un adulto. Es una declaración, no una verificación de identidad.
+- Datos de empresa: exige declarar mayoría de edad y representación, y aceptar los textos. El servidor lo valida y guarda la versión aceptada.
+- «Privacidad y términos» en Mi cuenta, en el registro y en Empresas. Marcados como versión preliminar hasta completar `RESPONSABLE` y `FECHA` en `mobile/src/salego/legal-core.js`. Al cambiar la versión, repetirla en `beta-access/mobile-api.mjs`; una prueba comprueba que coincidan.
+- App 209/209 (2 nuevas) y beta 61 aprobadas (2 nuevas), 2 omitidas; typecheck, exportación iOS/Android/web y revisión en navegador con respuestas simuladas correctos. Sin merge, despliegue ni cobros.
+
 ## 26/12/2026 — MX-32 · Publicar promociones de comercios
 
 - Fundador confirmó MX-31 en iPhone y pidió seguir. Empresas → Promociones suma «Publicación en SaleGo»: datos de la empresa, envío a revisión, estado, corrección pedida y retiro. Inicio muestra «Promociones de comercios» solo si hay aprobadas y vigentes.

@@ -45,7 +45,7 @@ export async function dashboard(db,owner,today,configured=false){
 const upsert=' ON CONFLICT(kind,target) DO UPDATE SET actor=excluded.actor,value=excluded.value,note=excluded.note,stamp=excluded.stamp';
 const result=r=>r.meta.changes?reply({ok:true}):error();
 export async function report(db,b,owner,today){
- if(!['Vigencia','Tope','Condiciones','Otro'].includes(b.reason)||typeof b.id!=='string')return error('Revisa el motivo.',400);
+ if(!['Vigencia','Tope','Condiciones','Falsa','Ofensiva','Otro'].includes(b.reason)||typeof b.id!=='string')return error('Revisa el motivo.',400);
  const now=Date.now();
  return result(await stmt(db,`INSERT INTO company_records SELECT 'report',p.id,?,'open',?,? ${live}
   AND p.id=? AND p.owner<>? ${upsert} WHERE company_records.value='closed'`,owner,b.reason,now,today,today,now,b.id,owner).run());

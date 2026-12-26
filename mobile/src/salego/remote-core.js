@@ -1,6 +1,7 @@
 'use strict';
 // Conexión con el servidor beta de comercios. Solo HTTPS a un origen fijo; sin cobros.
 const {validDate}=require('./screens-core');
+const {VERSION}=require('./legal-core');
 const ORIGIN='https://salego-empresas-beta.matiasmonza-m21.workers.dev';
 const MESSAGES={
  OFFLINE:'No se pudo conectar. Revisa tu internet e inténtalo de nuevo.',
@@ -41,6 +42,7 @@ function cleanFeed(value,today){
   return promo&&merchant&&!seen.has(promo.id)&&promo.start<=today&&promo.end>=today?(seen.add(promo.id),{...promo,merchant}):null;
  }).filter(Boolean);
 }
+const REASONS=[{id:'Vigencia',label:'Ya no está vigente'},{id:'Tope',label:'El tope o descuento no coincide'},{id:'Condiciones',label:'No respetaron las condiciones'},{id:'Falsa',label:'Es falsa o engañosa'},{id:'Ofensiva',label:'Es ofensiva o ilegal'},{id:'Otro',label:'Otro problema'}];
 const STATES=['pending','published','rejected','withdrawn'];
 function cleanState(v){
  if(!v||typeof v!=='object'||!Array.isArray(v.promotions))fail('UNAVAILABLE');
@@ -75,8 +77,10 @@ function createRemote({fetcher,token}){
  const business=async body=>call(fetcher,'/mobile/v1/business',{token:await token(),body});
  return {
   feed:async today=>cleanFeed(await call(fetcher,'/mobile/v1/promotions'),today),
+  // Sin sesión ni identidad: solo la promoción y el motivo.
+  report:(id,reason)=>call(fetcher,'/mobile/v1/promotions',{body:{action:'report',id,reason}}),
   state:async()=>cleanState(await business()),
-  register:company=>business({action:'register',...company}),
+  register:company=>business({action:'register',...company,adult:true,terms:VERSION}),
   submit:body=>business(body),
   withdraw:id=>business({action:'withdraw',id})
  };
@@ -86,4 +90,4 @@ const eraser=fetcher=>async idToken=>{
  try{await call(fetcher,'/mobile/v1/business',{token:idToken,body:{action:'erase'}})}
  catch(e){if(e.code!=='UNAVAILABLE')throw e}
 };
-module.exports={ORIGIN,percent,payload,cleanFeed,cleanState,stateLabel,createRemote,eraser};
+module.exports={ORIGIN,REASONS,percent,payload,cleanFeed,cleanState,stateLabel,createRemote,eraser};

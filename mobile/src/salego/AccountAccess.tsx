@@ -2,17 +2,19 @@ import React,{useEffect,useRef,useState} from 'react';
 import {Alert,Pressable,Text,TextInput,View} from 'react-native';
 import {Ionicons} from '@expo/vector-icons';
 import {Head,Hint,Palette,Panel,RButton,RText,Segments,NavigationRow,ui} from './ReferenceUI';
+import {Check,LegalLink} from './LegalTexts';
 import {AuthProfile,authCore} from './auth-types';
 import {authClient as client,authConfigured as configured,configStatus,authSession,googleNative} from './auth-runtime';
 
 type Mode='register'|'login'|'reset';
+type Age='own'|'guardian'|null;
 export default function AccountAccess({p,profile,onProfile,compact=false,restoring,restoreIssue,retryRestore}:{p:Palette;profile:AuthProfile|null;onProfile:(v:AuthProfile|null)=>void;compact?:boolean;restoring:boolean;restoreIssue:string;retryRestore:()=>void}){
- const [mode,setMode]=useState<Mode|null>(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[resend,setResend]=useState(false);
+ const [mode,setMode]=useState<Mode|null>(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[resend,setResend]=useState(false),[age,setAge]=useState<Age>(null);
  const [expanded,setExpanded]=useState(false),[connection,setConnection]=useState('');
  const [storageAvailable,setStorageAvailable]=useState(false),[remember,setRemember]=useState(false),[clearFailed,setClearFailed]=useState(false),[deleting,setDeleting]=useState(false);
  const mounted=useRef(true),locked=useRef(false);
  useEffect(()=>{mounted.current=true;void authSession.available().then(v=>{if(mounted.current)setStorageAvailable(v)});return()=>{mounted.current=false}},[]);
- const choose=(next:Mode|null)=>{if(locked.current||clearFailed)return;setMode(next);setPassword('');setMessage('');setResend(false)};
+ const choose=(next:Mode|null)=>{if(locked.current||clearFailed)return;setMode(next);setPassword('');setMessage('');setResend(false);setAge(null)};
  const checkConnection=async()=>{
   if(locked.current)return;
   if(!configured){setConnection(authCore.errorText(configStatus));return}
@@ -26,6 +28,7 @@ export default function AccountAccess({p,profile,onProfile,compact=false,restori
   const address=email.trim();
   if(!authCore.validEmail(address)){setMessage('Escribe un correo válido.');return}
   if(mode!=='reset'&&(!password||mode==='register'&&password.length<8)){setMessage(mode==='register'?'Usa al menos 8 caracteres.':'Escribe tu contraseña.');return}
+  if(mode==='register'&&!age){setMessage('Indica tu edad para continuar.');return}
   locked.current=true;setBusy(true);setMessage('');setResend(false);
   try{
    if(mode==='reset'){await client.reset(address);if(mounted.current){setMessage('Si existe una cuenta, recibirás las instrucciones para recuperar tu acceso.');setMode('login')}}
@@ -78,7 +81,7 @@ export default function AccountAccess({p,profile,onProfile,compact=false,restori
   Alert.alert('¿Eliminar tu cuenta?','Se borrará de forma permanente. No se puede deshacer.',[{text:'Cancelar',style:'cancel'},{text:'Eliminar cuenta',style:'destructive',onPress:()=>void removeAccount()}]);
  };
  const rememberOption=storageAvailable?<Pressable accessibilityRole="checkbox" accessibilityState={{checked:remember}} onPress={()=>{if(!busy)setRemember(v=>!v)}} style={{flexDirection:'row',alignItems:'center',gap:9,minHeight:44}}><Ionicons name={remember?'checkbox-outline':'square-outline'} color={p.gold} size={22}/><RText p={p} style={{flex:1}}>Recordar sesión en este dispositivo</RText></Pressable>:<Hint p={p}>La sesión se renueva mientras usas la app. Para recordar el acceso después de cerrarla, activa el almacenamiento seguro en el PC.</Hint>;
- const confirm=()=>{if(mode==='register')Alert.alert('Crear cuenta beta','Tu correo y contraseña se enviarán a Firebase de pruebas. No se vincularán a tus datos locales ni a un plan de pago.',[{text:'Cancelar',style:'cancel'},{text:'Crear cuenta',onPress:()=>void submit()}]);else void submit()};
+ const confirm=()=>{if(mode==='register'&&!age)setMessage('Indica tu edad para continuar.');else if(mode==='register')Alert.alert('Crear cuenta beta','Tu correo y contraseña se enviarán a Firebase de pruebas. No se vincularán a tus datos locales ni a un plan de pago. Al continuar aceptas los términos de uso y la política de privacidad.',[{text:'Cancelar',style:'cancel'},{text:'Crear cuenta',onPress:()=>void submit()}]);else void submit()};
  if(restoring)return <Panel p={p}><Head p={p}>Comprobando sesión</Head><Hint p={p}>Verificando la identidad con SaleGo Beta. Puedes seguir explorando los beneficios.</Hint></Panel>;
  if(compact&&!expanded&&!mode&&!profile&&!busy&&!restoreIssue&&!clearFailed)return <Panel p={p} style={{paddingVertical:3}}><NavigationRow p={p} icon="user" title="Cuenta de acceso" subtitle={configured?"Iniciar sesión o registrarse por correo":"Configurar acceso por correo"} onPress={()=>setExpanded(true)}/></Panel>;
  if(profile)return <Panel p={p} style={{borderColor:p.gold}}><Head p={p}>Cuenta beta</Head><View style={{flexDirection:'row',alignItems:'center',gap:8}}><Ionicons name="checkmark-circle" color={p.green} size={22}/><View style={{flex:1}}><RText p={p} style={{fontWeight:'800'}}>{profile.provider==='google.com'?'Google verificado':'Correo verificado'}</RText><Hint p={p}>{profile.email}</Hint></View></View><Hint p={p}>{profile.remembered?'Sesión recordada en almacenamiento seguro.':'Sesión en memoria, no se conserva al cerrar la app.'} Se comprueba con Firebase al renovar. No acredita admisión a la beta. Tu billetera, ahorro, borradores y planes siguen siendo locales.</Hint>
@@ -97,7 +100,7 @@ export default function AccountAccess({p,profile,onProfile,compact=false,restori
   {!!restoreIssue&&<Panel p={p} style={{gap:6}}><Hint p={p}>{restoreIssue}</Hint><RButton p={p} title="Reintentar sesión guardada" onPress={retryRestore}/><RButton p={p} title="Borrar sesión guardada" onPress={()=>void logout()}/></Panel>}
   {clearFailed&&<Panel p={p}><Hint p={p}>{message}</Hint><RButton p={p} title="Reintentar cerrar sesión" onPress={()=>void logout()}/></Panel>}
   {!clearFailed&&!!message&&!mode&&<RText p={p}>{message}</RText>}
-  <Hint p={p}>Puedes usar tu dirección Gmail u otro correo con una contraseña propia de SaleGo; no uses tu contraseña de Google. Tus datos personales y comerciales siguen siendo locales.</Hint>
+  <Hint p={p}>Puedes usar tu dirección Gmail u otro correo con una contraseña propia de SaleGo; no uses tu contraseña de Google. Tu billetera, ahorro y borradores siguen solo en este teléfono.</Hint>
   {!configured&&<Panel p={p} style={{gap:7,backgroundColor:p.bg}}><RText p={p} style={{fontWeight:'800',color:p.gold}}>Acceso por correo sin configurar</RText><Hint p={p}>En el PC ejecuta node scripts/setup-beta-auth.cjs dentro de mobile y reinicia Expo. Solo pide la API key pública de salego-beta.</Hint><Hint p={p}>Diagnóstico: {configStatus}</Hint></Panel>}
   {!!connection&&<Text accessibilityLiveRegion="polite" style={{color:p.muted,fontSize:13,lineHeight:19}}>{connection}</Text>}
   {configured&&!busy&&<RButton p={p} title="Comprobar conexión beta" onPress={()=>void checkConnection()}/>}
@@ -108,12 +111,17 @@ export default function AccountAccess({p,profile,onProfile,compact=false,restori
     <TextInput accessibilityLabel="Correo electrónico" placeholder="Correo electrónico" placeholderTextColor={p.muted} value={email} onChangeText={setEmail} editable={!busy} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" maxLength={254} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink}]}/>
     {mode!=='reset'&&<TextInput accessibilityLabel="Contraseña" placeholder={mode==='register'?'Contraseña (mín. 8 caracteres)':'Contraseña'} placeholderTextColor={p.muted} value={password} onChangeText={setPassword} editable={!busy} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete={mode==='register'?'new-password':'current-password'} maxLength={128} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink}]}/>}
     {mode==='login'&&rememberOption}
+    {mode==='register'&&<View style={{gap:2}}>
+     <Check p={p} radio checked={age==='own'} label="Tengo 14 años o más" onPress={()=>{if(!busy){setAge('own');setMessage('')}}}/>
+     <Check p={p} radio checked={age==='guardian'} label="Tengo menos de 14 años y mi madre, padre o representante legal autoriza esta cuenta" onPress={()=>{if(!busy){setAge('guardian');setMessage('')}}}/>
+     <LegalLink p={p} title="Leer privacidad y términos" start="privacy"/>
+    </View>}
     {message!==''&&<Text accessibilityLiveRegion="polite" style={{color:p.ink,lineHeight:19,fontSize:13}}>{message}</Text>}
     {busy?<Hint p={p}>Procesando solicitud…</Hint>:<><RButton p={p} primary title={mode==='register'?'Crear cuenta beta':mode==='reset'?'Enviar instrucciones':'Iniciar sesión'} onPress={confirm}/>
     {mode==='login'&&<><RButton p={p} title="Olvidé mi contraseña" onPress={()=>choose('reset')}/>{resend&&<RButton p={p} title="Reenviar verificación" onPress={()=>void submit(true)}/>}</>}</>}
    </>}
    {!busy&&<RButton p={p} title="Seguir como invitado" onPress={()=>{choose(null);setEmail('');setExpanded(false)}}/>}
   </>}
-  {!mode&&(googleNative.available&&configured?<RButton p={p} title={busy?'Abriendo Google…':'Continuar con Google'} onPress={()=>void loginGoogle()}/>:<><View accessibilityLabel="Google no disponible en Expo Go" style={[ui.button,{backgroundColor:p.bg,borderColor:p.line,opacity:.75}]}><Ionicons name="logo-google" size={21} color={p.muted}/><Text style={{fontWeight:'700',color:p.muted,flexShrink:1}}>Google · No disponible en Expo Go</Text></View><Hint p={p}>Google no está disponible en Expo Go. Necesita una compilación de desarrollo firmada y el proveedor configurado. Puedes usar correo con una contraseña propia de SaleGo.</Hint></>)}
+  {!mode&&(googleNative.available&&configured?<RButton p={p} title={busy?'Abriendo Google…':'Continuar con Google'} onPress={()=>Alert.alert('Continuar con Google','Si es tu primera vez, se creará una cuenta. Confirmas que tienes 14 años o más, o que tu madre, padre o representante legal lo autoriza, y aceptas los términos de uso y la política de privacidad.',[{text:'Cancelar',style:'cancel'},{text:'Continuar',onPress:()=>void loginGoogle()}])}/>:<><View accessibilityLabel="Google no disponible en Expo Go" style={[ui.button,{backgroundColor:p.bg,borderColor:p.line,opacity:.75}]}><Ionicons name="logo-google" size={21} color={p.muted}/><Text style={{fontWeight:'700',color:p.muted,flexShrink:1}}>Google · No disponible en Expo Go</Text></View><Hint p={p}>Google no está disponible en Expo Go. Necesita una compilación de desarrollo firmada y el proveedor configurado. Puedes usar correo con una contraseña propia de SaleGo.</Hint></>)}
  </Panel>
 }

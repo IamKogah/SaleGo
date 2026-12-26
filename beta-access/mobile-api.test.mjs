@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import {randomBytes,createHmac,generateKeyPairSync,sign as rsa} from 'node:crypto';
 import companies,{companyOrigin as origin} from './companies-worker.mjs';
 import {configuration} from './launch-companies.mjs';
-import {forgetKeys,keysUrl} from './mobile-api.mjs';
+import {forgetKeys,keysUrl,termsVersion} from './mobile-api.mjs';
 
 const pair=generateKeyPairSync('rsa',{modulusLength:2048}),other=generateKeyPairSync('rsa',{modulusLength:2048});
 const enc=v=>Buffer.from(JSON.stringify(v)).toString('base64url');
@@ -37,7 +37,7 @@ function setup(t){
  return {db,send,biz,feed,admin,raw};
 }
 const check=n=>{const s=String(n),sum=[...s].reverse().reduce((a,d,i)=>a+Number(d)*(2+i%6),0);return s+'-'+'0K987654321'[sum%11]};
-const company=(n=0)=>({action:'register',name:'Café Demo '+n,rut:check(76000000+n),address:'Calle 1, Santiago',contact:'Ana Pérez',email:'ana@example.invalid',phone:'+56 9 1234 5678',updated:0});
+const company=(n=0)=>({action:'register',name:'Café Demo '+n,rut:check(76000000+n),address:'Calle 1, Santiago',contact:'Ana Pérez',email:'ana@example.invalid',phone:'+56 9 1234 5678',updated:0,adult:true,terms:termsVersion});
 const promo=(draft='d-1',extra={})=>({action:'submit',draft,discount:20,place:'Santiago',terms:'Almuerzos\nTope $5.000 por persona',starts:'2025-01-01',ends:'2099-01-01',...extra});
 const pending=async s=>(await (await s.admin()).json()).offers.filter(o=>o.state==='pending');
 
@@ -119,7 +119,7 @@ test('Suspension and withdrawal hide offers; erasing removes every row of that m
  assert.equal((await s.admin({action:'manage',op:'suspend',id:c.id})).status,200);
  assert.equal((await s.feed()).length,1);assert.equal((await s.biz('u1',promo('x'))).status,403);
  assert.equal((await s.biz('u1',{action:'erase'})).status,200);
- for(const [table,n] of [['business_profiles',1],['memberships',1],['promotions',1],['company_records',1]])
+ for(const [table,n] of [['business_profiles',1],['memberships',1],['promotions',1],['company_records',2]])
   assert.equal(s.db.prepare('SELECT count(*) n FROM '+table).get().n,n,table);
  assert.equal((await s.feed()).length,1);
  await s.biz('u1',company(1));assert.equal((await s.biz('u1',promo('y'))).status,403);
@@ -145,4 +145,29 @@ test('The real app client completes the whole journey against this server',async
  await assert.rejects(client.submit(body),/misma versión/);
  await eraser(s.raw)(token('app'));
  assert.equal((await client.state()).company,null);
+});
+test('Anyone can report a live promotion, without identity and without duplicates',async t=>{
+ const s=setup(t);
+ const flag=(id,reason='Falsa',auth)=>s.send('/mobile/v1/promotions',auth,{action:'report',id,reason});
+ await s.biz('u1',company());await s.biz('u1',promo());
+ const [p]=await pending(s);
+ assert.equal((await flag(p.id)).status,409);
+ await s.admin({action:'manage',op:'approve',id:p.id});
+ assert.equal((await flag(p.id,'Inventado')).status,400);
+ assert.equal((await flag(p.id,'Ofensiva',token('u9'))).status,200);assert.equal((await flag(p.id)).status,200);
+ const rows=s.db.prepare("SELECT actor,note FROM company_records WHERE kind='report'").all().map(r=>({...r}));
+ assert.deepEqual(rows,[{actor:'anonymous',note:'Ofensiva'}]);
+ const [r]=(await (await s.admin()).json()).reports;
+ assert.equal((await s.admin({action:'manage',op:'resolve',id:p.id,stamp:r.stamp})).status,200);
+ assert.equal((await flag(p.id,'Tope')).status,200);
+ assert.equal((await flag('no-existe')).status,409);
+ assert.equal((await s.send('/mobile/v1/promotions',null,{action:'approve',id:p.id})).status,400);
+});
+test('A company needs an adult, the current terms, and the acceptance is recorded',async t=>{
+ const s=setup(t),{VERSION}=createRequire(import.meta.url)('../mobile/src/salego/legal-core.js');
+ assert.equal(VERSION,termsVersion);
+ for(const bad of [{adult:false},{adult:undefined},{terms:'vieja'},{terms:undefined}])assert.equal((await s.biz('u1',{...company(),...bad})).status,400);
+ assert.equal((await (await s.biz('u1')).json()).profile,null);
+ assert.equal((await s.biz('u1',company())).status,200);
+ assert.equal(s.db.prepare("SELECT value FROM company_records WHERE kind='terms'").get().value,termsVersion);
 });

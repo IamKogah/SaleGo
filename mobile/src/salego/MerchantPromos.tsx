@@ -1,6 +1,7 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {Alert,AppState,Pressable,View} from 'react-native';
 import {Head,Hint,Input,Palette,Panel,RButton,RefIcon,Row,RText} from './ReferenceUI';
+import {Check,LegalLink} from './LegalTexts';
 import type {AuthProfile} from './auth-types';
 import type {BusinessProfile,PromotionDraft} from './business-types';
 import {Company,FeedPromo,OwnPromo,RemoteState,remoteCore} from './remote-types';
@@ -9,6 +10,19 @@ import {remote} from './auth-runtime';
 const dateLabel=(value:string)=>value.split('-').reverse().join('/');
 const errorOf=(e:unknown)=>e instanceof Error&&e.message?e.message:'No pudimos completar la operación.';
 
+function ReportPromo({p,id}:{p:Palette;id:string}){
+ const [open,setOpen]=useState(false),[status,setStatus]=useState<'idle'|'busy'|'sent'>('idle'),[message,setMessage]=useState('');
+ const send=(reason:string)=>{
+  if(status!=='idle')return;
+  setStatus('busy');setMessage('');
+  remote.report(id,reason).then(()=>{setStatus('sent');setOpen(false);setMessage('Gracias. SaleGo revisará esta promoción.')}).catch(e=>{setStatus('idle');setMessage(errorOf(e))});
+ };
+ return <View style={{gap:7}}>
+  {status!=='sent'&&<Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>{setOpen(v=>!v);setMessage('')}} style={{minHeight:44,justifyContent:'center'}}><RText p={p} style={{fontSize:12,fontWeight:'700',color:p.muted}}>{open?'Cancelar reporte':'Reportar promoción'}</RText></Pressable>}
+  {open&&(status==='busy'?<Hint p={p}>Enviando reporte…</Hint>:<><Hint p={p}>¿Qué problema tiene? El reporte es anónimo.</Hint>{remoteCore.REASONS.map(v=><RButton key={v.id} p={p} title={v.label} onPress={()=>send(v.id)}/>)}</>)}
+  {!!message&&<RText p={p} style={{fontSize:13,fontWeight:'700',color:p.gold}}>{message}</RText>}
+ </View>;
+}
 // Descuentos aprobados de comercios. Si no hay o no se pudo consultar, no ocupa espacio.
 export function MerchantFeed({p,today}:{p:Palette;today:string}){
  const [items,setItems]=useState<FeedPromo[]>([]),[open,setOpen]=useState(''),[all,setAll]=useState(false);
@@ -25,11 +39,11 @@ export function MerchantFeed({p,today}:{p:Palette;today:string}){
   <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>Promociones de comercios</Head><Hint p={p}>Publicadas por cada comercio y revisadas por SaleGo</Hint></View><RefIcon name="store" color={p.gold} size={25}/></Row>
   {(all?shown:shown.slice(0,3)).map(v=>{
    const active=open===v.id;
-   return <Pressable key={v.id} accessibilityRole="button" accessibilityState={{expanded:active}} accessibilityLabel={v.merchant+', '+v.discount+'% de descuento'} onPress={()=>setOpen(active?'':v.id)} style={{borderRadius:16,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:p.bg,padding:13,gap:6}}>
+   return <View key={v.id} style={{gap:2}}><Pressable accessibilityRole="button" accessibilityState={{expanded:active}} accessibilityLabel={v.merchant+', '+v.discount+'% de descuento'} onPress={()=>setOpen(active?'':v.id)} style={{borderRadius:16,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:p.bg,padding:13,gap:6}}>
     <Row style={{justifyContent:'space-between',gap:10}}><View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800',fontSize:15}}>{v.merchant}</RText>{!!v.title&&<RText p={p} style={{fontSize:13}}>{v.title}</RText>}</View><RText p={p} style={{fontWeight:'800',fontSize:24,color:p.gold}}>{v.discount}%</RText></Row>
     <Hint p={p}>{v.place} · hasta el {dateLabel(v.end)}</Hint>
     {active?<RText p={p} style={{fontSize:13,lineHeight:20}}>{v.terms||'Consulta las condiciones en el comercio.'}</RText>:<RText p={p} style={{fontSize:12,fontWeight:'700',color:p.gold}}>Ver condiciones</RText>}
-   </Pressable>;
+   </Pressable>{active&&<ReportPromo p={p} id={v.id}/>}</View>;
   })}
   {shown.length>3&&<RButton p={p} title={all?'Ver menos':'Ver las '+shown.length} onPress={()=>setAll(v=>!v)}/>}
  </Panel>;
@@ -69,9 +83,9 @@ const fields:{key:Exclude<keyof Company,'updated'>;label:string;max:number;hint?
  {key:'contact',label:'Persona de contacto',max:80},{key:'email',label:'Correo de contacto',max:150},{key:'phone',label:'Teléfono',max:22,hint:'+56 9 1234 5678'}];
 export function PublishPanel({p,today,publisher,profile,business}:{p:Palette;today:string;publisher:Publisher;profile:AuthProfile|null;business:BusinessProfile|null}){
  const {signedIn,state,busy,message}=publisher;
- const [form,setForm]=useState<Company|null>(null);
+ const [form,setForm]=useState<Company|null>(null),[accepted,setAccepted]=useState(false);
  useEffect(()=>setForm(null),[profile?.uid]);
- const start=()=>setForm(state?.company||{name:business?.name.slice(0,70)||'',rut:'',address:business?.commune||'',contact:'',email:profile?.email||'',phone:'',updated:0});
+ const start=()=>{setAccepted(false);setForm(state?.company||{name:business?.name.slice(0,70)||'',rut:'',address:business?.commune||'',contact:'',email:profile?.email||'',phone:'',updated:0})};
  const plan=state?.plan;
  return <Panel p={p} style={{gap:12,borderColor:p.gold}}>
   <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>Publicación en SaleGo</Head><Hint p={p}>SaleGo revisa cada promoción antes de mostrarla</Hint></View><RefIcon name="store" color={p.gold} size={25}/></Row>
@@ -84,7 +98,9 @@ export function PublishPanel({p,today,publisher,profile,business}:{p:Palette;tod
    {form?<View style={{gap:10}}>
     {fields.map(f=>f.key==='rut'&&state.company?<Hint key={f.key} p={p}>RUT {state.company.rut} · no se puede modificar</Hint>:<Input key={f.key} p={p} label={f.label} value={form[f.key]} maxLength={f.max} placeholder={f.hint} onChange={v=>setForm(x=>x&&({...x,[f.key]:v}))}/>)}
     <Hint p={p}>Estos datos se envían a SaleGo para comprobar que la empresa existe y contactarte. No se muestran al público, salvo el nombre comercial.</Hint>
-    <RButton p={p} primary title={busy?'Guardando…':'Guardar datos'} onPress={()=>{void publisher.register(form).then(ok=>{if(ok)setForm(null)})}}/>
+    <Check p={p} checked={accepted} label="Soy mayor de 18 años, puedo representar a esta empresa y acepto la política de privacidad, los términos y las condiciones para comercios" onPress={()=>setAccepted(v=>!v)}/>
+    <LegalLink p={p} title="Leer condiciones para comercios" start="merchants"/>
+    <RButton p={p} primary title={busy?'Guardando…':'Guardar datos'} onPress={()=>{if(!accepted){Alert.alert('Falta tu confirmación','Marca la casilla para guardar los datos de la empresa.');return}void publisher.register(form).then(ok=>{if(ok)setForm(null)})}}/>
     <RButton p={p} title="Cancelar" onPress={()=>setForm(null)}/>
    </View>:<RButton p={p} primary={!state.company} title={state.company?'Editar datos de la empresa':'Completar datos de la empresa'} onPress={start}/>}
    {state.promotions.map(v=><View key={v.id} style={{borderTopWidth:1,borderColor:p.line,paddingTop:11,gap:5}}>

@@ -1,6 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const r=require('../src/salego/remote-core');
+const legal=require('../src/salego/legal-core');
 const {createSession}=require('../src/salego/auth-session-core');
 const {createAuth}=require('../src/salego/auth-core');
 const today='2026-12-26';
@@ -57,4 +58,16 @@ test('MX-32 el token del servidor queda en memoria, se renueva y termina al cerr
  time=3500000;assert.equal(await s.token(),'t2');
  assert.ok(written.at(-1).includes('"r2"')&&!written.join().includes('"t'));
  await s.logout();await assert.rejects(s.token(),{code:'INVALID_REFRESH_TOKEN'});
+});
+test('MX-33 reportar es anónimo y registrar declara mayoría de edad y versión aceptada',async()=>{
+ const sent=[];const c=r.createRemote({fetcher:async(url,init)=>{sent.push([url,init]);return json({ok:true})},token:async()=>'t'});
+ await c.report('p1',r.REASONS[0].id);
+ assert.equal(sent[0][0],r.ORIGIN+'/mobile/v1/promotions');assert.equal(sent[0][1].headers.Authorization,undefined);
+ assert.deepEqual(JSON.parse(sent[0][1].body),{action:'report',id:'p1',reason:'Vigencia'});
+ await c.register({name:'x'});assert.deepEqual(JSON.parse(sent[1][1].body),{action:'register',name:'x',adult:true,terms:legal.VERSION});
+});
+test('MX-33 los textos legales están completos y se declaran preliminares mientras falten datos',()=>{
+ for(const id of ['privacy','terms','merchants']){const d=legal.DOCS[id];assert.ok(d.title&&d.sections.length>5);for(const [,...lines] of d.sections)assert.ok(lines.length&&lines.every(Boolean))}
+ const text=JSON.stringify(legal.DOCS);
+ assert.equal(legal.ready,!text.includes('[pendiente]'));
 });

@@ -4,6 +4,7 @@ import {core,Benefit} from './types';
 import {wallet,WalletCard,programs,programCampaigns,publishedConvenios} from './wallet-types';
 import {Extra,Entry,Plan,screenCore} from './screens-types';
 import SubscriptionPanel from './SubscriptionPanel';
+import {LegalRow} from './LegalTexts';
 import AccountAccess from './AccountAccess';
 import type {Audience} from './onboarding-types';
 import BusinessAccount from './BusinessAccount';
@@ -210,6 +211,7 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
   <Panel p={p} style={{gap:10}}>
    <Head p={p}>Ayuda y más</Head>
    <NavigationRow p={p} icon="arrow" title="Abrir beta web" subtitle="Acceso independiente" onPress={()=>web()}/>
+   {divide}<LegalRow p={p}/>
    {divide}<NavigationRow p={p} icon="settings" title="Críticas y mejoras" onPress={()=>setFeedback(v=>!v)}/>
    {feedback&&<><Hint p={p}>Tu opinión se guarda como borrador local. Puedes compartirla manualmente.</Hint><Input p={p} label="Tu sugerencia" value={extra.feedback} onChange={v=>patch(x=>({...x,feedback:v}))} maxLength={800}/><RButton p={p} title="Compartir borrador" onPress={()=>extra.feedback.trim()?Share.share({message:extra.feedback}).catch(()=>{}):Alert.alert('Escribe tu sugerencia')}/></>}
   </Panel>

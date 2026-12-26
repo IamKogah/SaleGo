@@ -2,12 +2,13 @@
 // Never accepts web cookies, never charges and never publishes without a separate reviewer.
 import {validPromo} from './memberships.mjs';
 import {register} from './business.mjs';
-import {active} from './company-admin.mjs';
+import {active,report} from './company-admin.mjs';
 
 export const project='salego-beta';
 export const keysUrl='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 export const founderSlots=10;
 export const founderMs=90*86400000;
+export const termsVersion='borrador-1';
 const limits={business:3,premium:10};
 const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago'}).format(new Date());
 const reply=(data,status=200,cache='private, no-store')=>Response.json(data,{status,headers:{'Cache-Control':cache,'X-Content-Type-Options':'nosniff'}});
@@ -59,6 +60,20 @@ async function feed(db){
   JOIN memberships m ON p.owner=m.owner AND p.membership_ref=m.ref AND m.audience='business' ${active}
   WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? ORDER BY p.created DESC LIMIT 50`,today,today,Date.now()));
  return reply({today,promotions:found},200,'public, max-age=60');
+}
+// Reports need no account and store no reporter. One open report per promotion keeps abuse bounded.
+async function flag(db,b){
+ if(b.action!=='report'||typeof b.id!=='string'||b.id.length>100)return fail('Solicitud inválida.');
+ const res=await report(db,{id:b.id,reason:b.reason},'anonymous',day());
+ if(res.status!==409)return reply(await res.json(),res.status);
+ const open=await sql(db,"SELECT 1 FROM company_records WHERE kind='report' AND target=? AND value='open'",b.id).first();
+ return open?reply({ok:true}):fail('Esta promoción ya no está disponible.',409);
+}
+async function body(req){
+ if(req.headers.get('content-type')!=='application/json')return null;
+ const raw=await req.text();
+ if(raw.length>6000)return null;
+ try{const b=JSON.parse(raw);return b&&typeof b==='object'?b:null}catch{return null}
 }
 async function state(db,owner){
  const profile=await sql(db,'SELECT name,rut,address,contact,email,phone,updated FROM business_profiles WHERE owner=?',owner).first()||null;
@@ -121,20 +136,25 @@ async function erase(db,owner){
 export async function mobile(req,env){
  const db=env.SALEGO_DB,path=new URL(req.url).pathname;
  try{
-  if(path==='/mobile/v1/promotions')return req.method==='GET'?await feed(db):fail('Método no permitido.',405);
+  if(path==='/mobile/v1/promotions'){
+   if(req.method==='GET')return await feed(db);
+   if(req.method!=='POST')return fail('Método no permitido.',405);
+   const b=await body(req);
+   return b?await flag(db,b):fail('Solicitud inválida.');
+  }
   if(path!=='/mobile/v1/business')return fail('Ruta no disponible.',404);
   if(!['GET','POST'].includes(req.method))return fail('Método no permitido.',405);
   const uid=await identify(req.headers.get('authorization'));
   if(!uid)return fail('Tu sesión ya no es válida. Vuelve a iniciar sesión.',401);
   const owner=await sign(env,'mobile-profile:'+project+'/'+uid);
   if(req.method==='GET')return await state(db,owner);
-  if(req.headers.get('content-type')!=='application/json')return fail('Solicitud inválida.',403);
-  const raw=await req.text();
-  if(raw.length>6000)return fail('Formulario demasiado extenso.');
-  let b;try{b=JSON.parse(raw)}catch{}
-  if(!b||typeof b!=='object')return fail('Solicitud inválida.');
+  const b=await body(req);
+  if(!b)return fail('Solicitud inválida.');
   if(b.action==='register'){
+   if(b.adult!==true||b.terms!==termsVersion)return fail('Confirma que eres mayor de 18 años y acepta las condiciones vigentes. Si no aparecen, actualiza la app.');
    const res=await register(db,{...b,logo:''},owner);
+   if(res.ok)await sql(db,`INSERT INTO company_records(kind,target,actor,value,note,stamp) VALUES('terms',?,?,?,'',?)
+    ON CONFLICT(kind,target) DO UPDATE SET value=excluded.value,stamp=excluded.stamp WHERE company_records.value<>excluded.value`,owner,owner,termsVersion,Date.now()).run();
    return new Response(res.body,{status:res.status,headers:{'Content-Type':'application/json','Cache-Control':'private, no-store'}});
   }
   if(b.action==='submit')return await submit(env,db,owner,b);
