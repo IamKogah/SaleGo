@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-45 · Bienvenida, billetera y Empresas
+
+- Bienvenida: se abre sola una vez y solo si la app está vacía (`shouldWelcome`). Cuatro pasos: Gogo saluda, bancos por logo con el conteo de descuentos de hoy, intereses y tarjetas vecinales o telefonía. Al terminar muestra los descuentos de hoy de los bancos elegidos. Se puede omitir en cualquier paso; quien ya usa la app conserva la tarjeta de Inicio.
+- Billetera: cada tarjeta muestra cuántos descuentos tiene hoy, en vez de la palabra «Banco». Los bancos se agregan desde una cuadrícula de logos (`BankGrid.tsx`). Sin tarjetas hay un estado inicial con un solo botón, y las secciones vacías pasan a una lista compacta.
+- Empresas: guía de tres pasos (comercio, promoción, envío a revisión) hasta el primer envío. Porcentajes de un toque, fechas legibles y acciones secundarias de cada borrador bajo «Más opciones». Suscripción, rendimiento y portal quedan en una sola lista. Los ajustes personales van al final.
+- Otros: nombres de banco sin cortes en Inicio e íconos propios para transporte, delivery, panoramas y teléfono.
+- App 263/263 (1 nueva), tipos sin errores, compilación web e iPhone correctas. Recorridos en navegador: bienvenida, billetera, comercio completo hasta el canje, cartolas y mapa; oscuro, claro y computador sin desborde. Falta verlo en un iPhone real. Lint no se ejecutó por falta de red. Sin dependencias nuevas, sin cobros y sin despliegue.
+
 ## 26/12/2026 — MX-44 · Descuentos al día y ajustes de Gogo
 
 - Problema: el catálogo de la app era una copia fija. Las fichas se ocultan 7 días después de su revisión, así que el 2/01/2027 no quedaba ninguna.

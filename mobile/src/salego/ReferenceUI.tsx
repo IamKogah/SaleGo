@@ -29,6 +29,10 @@ const shapes={
  gogo:'<path d="M13 13a6 6 0 1 0-7 1l-3 3 5-1a6 6 0 0 0 5-3M12 12a5.5 5.5 0 1 1 6 7l3 2-1-4"/><path d="M19 2v5m-2.5-2.5h5"/>',
  assistant:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 14v6m-3-3h6M5 16v4m-2-2h4"/>',
  benefits:'<path d="M13 5H5a2 2 0 0 0-2 2v2a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V8"/><path d="M16 2l1.2 3.3L20.5 6.5l-3.3 1.2L16 11l-1.2-3.3-3.3-1.2 3.3-1.2L16 2ZM10 11v5m0-10v1"/>',
+ bus:'<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M7 17v3M17 17v3M8 14h.01M16 14h.01"/>',
+ bag:'<path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>',
+ ticket:'<path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3V7Z"/><path d="M14 7v2M14 11v2M14 15v2"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
  ranking:'<path d="M3 13 13 3h7v7L10 20a2 2 0 0 1-3 0l-4-4a2 2 0 0 1 0-3Z" fill="#F2D36B"/><circle cx="16.5" cy="6.5" r="1.4" fill="currentColor"/><path d="M3 7 1 5M7 3 6 1"/>',
  pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
  upload:'<path d="M12 16V4m-4 4 4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
@@ -41,7 +45,7 @@ export function RefIcon({name,color,size=22,filled=false}:{name:RefIconName;colo
 }
 // Respuesta visual al tocar, igual en toda la app.
 export const pressed=(style:any,scale=.98)=>(state:{pressed:boolean})=>[style,state.pressed&&{opacity:.72,transform:[{scale}]}];
-export function RText({p,children,style}:{p:Palette;children:React.ReactNode;style?:any}){return <Text style={[{color:p.ink,fontSize:14},style]}>{children}</Text>}
+export function RText({p,children,style,...rest}:{p:Palette;children:React.ReactNode;style?:any}&Pick<React.ComponentProps<typeof Text>,'numberOfLines'|'accessibilityRole'>){return <Text {...rest} style={[{color:p.ink,fontSize:14},style]}>{children}</Text>}
 export const Head=({p,children}:{p:Palette;children:React.ReactNode})=><RText p={p} style={{fontSize:18,fontWeight:'800',letterSpacing:-.5}}>{children}</RText>;
 export const Hint=({p,children}:{p:Palette;children:React.ReactNode})=><RText p={p} style={{fontSize:12.5,lineHeight:18,color:p.muted}}>{children}</RText>;
 export const Row=({children,style}:{children:React.ReactNode;style?:any})=><View style={[ui.row,style]}>{children}</View>;

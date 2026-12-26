@@ -50,3 +50,11 @@ test('option search handles accents, casing, whitespace and empty searches',()=>
  assert.equal(onboarding.matches('Entel','movi'),false);
  assert.equal(onboarding.matches('WOM',''),true);
 });
+
+test('the welcome opens by itself only for a new and empty app',()=>{
+ const empty=[[],[],[],[],[]];
+ assert.equal(onboarding.shouldWelcome({status:'pending',audience:'personas'},empty),true);
+ assert.equal(onboarding.shouldWelcome(null,empty),true);
+ for(const status of ['skipped','completed'])assert.equal(onboarding.shouldWelcome({status,audience:'personas'},empty),false);
+ for(let n=0;n<5;n++)assert.equal(onboarding.shouldWelcome({status:'pending'},empty.map((x,i)=>i===n?['algo']:x)),false);
+});

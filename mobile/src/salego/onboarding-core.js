@@ -19,4 +19,6 @@ function matches(label,query){
  const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  return normalize(label).includes(normalize(query));
 }
-module.exports={clean,mergeIds,finish,skip,matches};
+// La bienvenida se muestra sola una vez y solo si la app está vacía.
+function shouldWelcome(current,lists){return clean(current).status==='pending'&&(Array.isArray(lists)?lists:[]).every(list=>!Array.isArray(list)||!list.length)}
+module.exports={shouldWelcome,clean,mergeIds,finish,skip,matches};

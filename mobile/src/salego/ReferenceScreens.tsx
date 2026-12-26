@@ -188,13 +188,14 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7));
  const person=subscriptionCore.subscriptionView(subscriptions,'personas',today);
  const divide=<View style={{height:1,backgroundColor:p.line}}/>;
- return <>
-  <Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false);setEditingName(false)}}/>
-  <Panel p={p} style={{paddingVertical:3,gap:3}}>
-   {!!openOnboarding&&<><NavigationRow p={p} icon="user" title="Personalizar mi espacio" subtitle="Bancos, membresías e intereses" onPress={openOnboarding}/>{divide}</>}
+ const setup=<Panel p={p} style={{paddingVertical:3,gap:3}}>
+   {!!openOnboarding&&<><NavigationRow p={p} icon="user" title="Personalizar SaleGo" subtitle="Bancos, intereses y membresías" onPress={openOnboarding}/>{divide}</>}
    <NavigationRow p={p} icon="settings" title="Apariencia" subtitle={themeCore.themeLabel(theme)} onPress={openAppearance}/>
    {openGogo&&<NavigationRow p={p} icon="gogo" title="Gogo" subtitle="Mascota flotante y animaciones" onPress={openGogo}/>}
-  </Panel>
+  </Panel>;
+ return <>
+  <Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false);setEditingName(false)}}/>
+  {audience==='personas'&&setup}
   <AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile} restoring={authRestoring} restoreIssue={authIssue} retryRestore={retryAuth} compact={audience==='negocios'}/>
   {audience==='negocios'?<BusinessAccount p={p} today={today} authProfile={authProfile} workspace={businessWorkspace} update={updateBusiness} subscriptions={subscriptions} updateSubscriptions={updateSubscriptions} openWeb={()=>web('?empresas')} onJump={onBusinessJump}/>:<>
   <Panel p={p} style={{gap:14}}>
@@ -221,6 +222,7 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
   </Panel>}
   {!store&&showPlans&&<SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={()=>web()} audience="personas"/>}
   </>}
+  {audience==='negocios'&&setup}
   <Panel p={p} style={{gap:14}}>
    <Head p={p}>Preferencias</Head>
    {audience==='personas'&&<><Disclosure p={p} title="Intereses" sub="Personaliza el orden de tus beneficios"><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></Disclosure>{divide}</>}

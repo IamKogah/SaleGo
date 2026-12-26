@@ -269,6 +269,14 @@ export default function SaleGo(){
  const goStatement=(origin:'Inicio'|'Mi ahorro')=>{setStatementOrigin(origin);goTab('Subir cartola')};
  const goImported=(month:string)=>{goTab('Mi ahorro');setSavingsMonth(month);setSavingsVisit(v=>v+1)};
  const goToday=()=>{reset();setOnlyToday(true);goTab('Inicio');scroll.current?.scrollTo({y:0,animated:false})};
+ // La bienvenida se abre sola una vez, solo si la app está vacía. Quien ya la usa conserva la tarjeta de Inicio.
+ const welcomed=useRef(false);
+ useEffect(()=>{
+  if(!ready||storageError||welcomed.current)return;
+  welcomed.current=true;
+  if(onboardingCore.shouldWelcome(onboarding,[banks,saved,entries,extra.incomes,selectedPrograms]))setOnboardingOpen(true);
+ },[ready]);
+ const countToday=React.useCallback((names:string[])=>{const set=new Set(names);return live.filter(o=>set.has(o.bank)&&core.availability(o,today).today).length},[live,today]);
  const openOnboarding=()=>{if(ready&&!storageError){setSheet(null);setOnboardingOpen(true)}};
  const chooseAudience=(audience:Audience)=>setOnboarding(v=>({...v,audience}));
  const finishOnboarding=(draft:OnboardingDraft)=>{
@@ -279,7 +287,7 @@ export default function SaleGo(){
      setExtra(v=>({...v,interests:onboardingCore.mergeIds(v.interests,draft.interests,screenCore.CATEGORIES)}));
    }
    setOnboarding(v=>onboardingCore.finish(v,draft.audience));setOnboardingOpen(false);
-   goTab(draft.audience==='negocios'?'Mi cuenta':'Mis beneficios');
+   reset();goTab(draft.audience==='negocios'?'Mi cuenta':'Inicio');if(draft.audience==='personas'&&countToday([...banks,...draft.banks])){setMine(true);setOnlyToday(true)}
    scroll.current?.scrollTo({y:0,animated:false});
  };
  const skipOnboarding=()=>{if(ready&&!storageError)setOnboarding(v=>onboardingCore.skip(v));setOnboardingOpen(false)};
@@ -352,7 +360,7 @@ export default function SaleGo(){
     {!filtered&&<View style={[styles.panel,{backgroundColor:p.surface,borderColor:p.surface,gap:12}]}>
      <View style={[styles.row,{justifyContent:'space-between'}]}><Label p={p} style={styles.heading}>{banks.length?'Tus bancos':'Explora por banco'}</Label><Pressable onPress={()=>setSheet('filters')} accessibilityRole="button"><Label p={p} style={{color:p.gold,fontWeight:'700'}}>Todos →</Label></Pressable></View>
      <View style={{flexDirection:'row',justifyContent:'space-between',gap:6}}>{visibleBanks.map(b=><Pressable key={b} accessibilityRole="button" accessibilityState={{selected:bank===b}} onPress={()=>filterBank(b)} style={{flex:1,minWidth:0,alignItems:'center',gap:7}}>
-      <View style={{borderRadius:13,borderWidth:1,borderColor:bank===b?p.gold:'transparent',padding:2}}><BankMark bank={b} size={34} p={p}/></View><Text numberOfLines={2} style={{color:bank===b?p.gold:p.ink,fontSize:10.3,textAlign:'center',minHeight:24}}>{b}</Text>
+      <View style={{borderRadius:13,borderWidth:1,borderColor:bank===b?p.gold:'transparent',padding:2}}><BankMark bank={b} size={34} p={p}/></View><Text numberOfLines={1} style={{color:bank===b?p.gold:p.ink,fontSize:10.5,letterSpacing:-.2,textAlign:'center',marginHorizontal:-6}}>{b.replace('Banco de Chile','B. de Chile').replace(/^Banco /,'')}</Text>
      </Pressable>)}</View>
     </View>}
     </>}/>
@@ -441,7 +449,7 @@ export default function SaleGo(){
   {nativeTabBar?<NativeTabBar p={p} tabs={nativeTabs} active={activeTab} onSelect={key=>{const t=tabs.find(x=>x.label===key);if(t)goTab(t.label)}} background={background}>{content}</NativeTabBar>:<><View style={{flex:1,flexDirection:'row'}}>{sidebar}<View style={{flex:1,minWidth:0}}>{background}{content}</View></View>
   {!wide&&<TabBarSurface p={p} style={[styles.nav,{bottom:Math.max(9,insets.bottom)}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===activeTab}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===activeTab?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===activeTab?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===activeTab?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</TabBarSurface>}</>}
   {gogoCore.showFloating({screen:tab,enabled:gogoActive.floating,ready:ready&&!storageError,blocked:sheet!==null||onboardingOpen||(tab==='Mi ahorro'&&savingsStartPurchase)})&&<GogoFloating key={tab} tuck={gogoTuck} p={p} state={gogoActive} today={today} tips={tab==='Inicio'&&!filtered?smartTips:[]} onTipShown={markGogoTip} onTip={openGogoTip} margins={{top:insets.top+8,bottom:wide?16:Math.max(9,insets.bottom)+72,left:wide?248:insets.left+8,right:insets.right+8}} onMove={moveGogo} onOpen={()=>goTab('Asistente de ahorro')} onOptions={()=>setSheet('gogo')}/>}
-  {onboardingOpen&&<Onboarding p={p} top={insets.top} bottom={insets.bottom} audience={onboarding.audience} allBanks={banksAll} banks={banks} programs={programs} selectedPrograms={selectedPrograms} allInterests={screenCore.CATEGORIES} interests={extra.interests} onFinish={finishOnboarding} onSkip={skipOnboarding} onClose={()=>setOnboardingOpen(false)}/>}
+  {onboardingOpen&&<Onboarding p={p} Mark={BankMark} motion={gogoActive.motion} countToday={countToday} top={insets.top} bottom={insets.bottom} allBanks={banksAll} banks={banks} programs={programs} selectedPrograms={selectedPrograms} allInterests={screenCore.CATEGORIES} interests={extra.interests} onFinish={finishOnboarding} onSkip={skipOnboarding} onClose={skipOnboarding}/>}
   <Modal transparent visible={sheet!==null} animationType="slide" onRequestClose={()=>setSheet(null)}>
    <View style={{flex:1,justifyContent:wide?'center':'flex-end',backgroundColor:'#0008'}}><Pressable accessibilityLabel="Cerrar ventana" style={wide?StyleSheet.absoluteFill:{flex:1}} onPress={()=>setSheet(null)}/>
     <View style={{...(wide?{width:620,alignSelf:'center',borderBottomLeftRadius:26,borderBottomRightRadius:26}:{}),backgroundColor:p.bg,borderTopLeftRadius:26,borderTopRightRadius:26,borderColor:p.line,borderWidth:1,maxHeight:'83%',paddingBottom:Math.max(insets.bottom,16)}}>
