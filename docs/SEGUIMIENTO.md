@@ -16,17 +16,18 @@
 - [x] MX-29: Inicio más claro, favoritos vacíos, billetera y portada de Empresas. Probado en iPhone.
 - [x] SaleGo Plus a $1.990 en servidor, web y panel de la beta.
 - [x] MX-30: eliminar cuenta. Falta probar en iPhone.
-- [x] MX-31: barra de pestañas nativa de Apple con Liquid Glass. Falta probar en iPhone.
+- [x] MX-31: barra de pestañas nativa de Apple con Liquid Glass. Probado en iPhone.
+- [x] MX-32: código para publicar promociones de comercios con revisión. Falta actualizar el servidor beta y probar.
 
 ## Siguiente
 
-1. [ ] Probar MX-30 y MX-31 en iPhone, incluida la eliminación de una cuenta de prueba.
-2. [ ] Publicar de verdad las promociones de comercios. Hoy se guardan solo en el teléfono.
+1. [ ] Probar MX-30 en iPhone: eliminación de una cuenta de prueba.
+2. [ ] Actualizar el servidor beta (`panel-empresas.cmd actualizar`) y probar MX-32 con una empresa de prueba. Agregar después: reportar una promoción, códigos de canje y ofertas 2x1.
 3. [ ] Resolver planes de comercios y el botón al portal externo según las reglas de Apple.
 4. [ ] Definir el identificador de la app para App Store y Google Play.
 5. [ ] Pagar la cuenta de Apple e inscribirse en su programa para pequeños negocios.
 6. [ ] Integrar los pagos de Apple y Google para SaleGo Plus.
-7. [ ] Publicar la política de privacidad y los términos de uso.
+7. [ ] Publicar la política de privacidad y los términos de uso. Necesario antes de recibir datos de comercios reales.
 8. [ ] Agregar eliminación de cuenta para Google cuando se habilite ese acceso.
 
 ## Atención

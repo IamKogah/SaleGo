@@ -177,7 +177,7 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
    <NavigationRow p={p} icon="settings" title="Apariencia" subtitle={themeCore.themeLabel(theme)} onPress={openAppearance}/>
   </Panel>
   <AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile} restoring={authRestoring} restoreIssue={authIssue} retryRestore={retryAuth} compact={audience==='negocios'}/>
-  {audience==='negocios'?<BusinessAccount p={p} today={today} workspace={businessWorkspace} update={updateBusiness} subscriptions={subscriptions} updateSubscriptions={updateSubscriptions} openWeb={()=>web('?empresas')} onJump={onBusinessJump}/>:<>
+  {audience==='negocios'?<BusinessAccount p={p} today={today} authProfile={authProfile} workspace={businessWorkspace} update={updateBusiness} subscriptions={subscriptions} updateSubscriptions={updateSubscriptions} openWeb={()=>web('?empresas')} onJump={onBusinessJump}/>:<>
   <Panel p={p} style={{gap:14}}>
    <Row style={{gap:13}}><View style={{width:58,height:58,borderRadius:20,backgroundColor:p.active,alignItems:'center',justifyContent:'center'}}><Text style={{fontSize:25,fontWeight:'800',color:p.gold}}>{extra.name.trim().slice(0,1).toUpperCase()||'S'}</Text></View><View style={{flex:1,gap:4}}><RText p={p} style={{fontSize:22,fontWeight:'800'}}>{extra.name||'Tu perfil'}</RText><Hint p={p}>Perfil de este dispositivo</Hint></View></Row>
    {divide}

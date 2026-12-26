@@ -1,0 +1,145 @@
+// Mobile entry for merchants. Identity: Firebase ID token of the isolated beta project.
+// Never accepts web cookies, never charges and never publishes without a separate reviewer.
+import {validPromo} from './memberships.mjs';
+import {register} from './business.mjs';
+import {active} from './company-admin.mjs';
+
+export const project='salego-beta';
+export const keysUrl='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+export const founderSlots=10;
+export const founderMs=90*86400000;
+const limits={business:3,premium:10};
+const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago'}).format(new Date());
+const reply=(data,status=200,cache='private, no-store')=>Response.json(data,{status,headers:{'Cache-Control':cache,'X-Content-Type-Options':'nosniff'}});
+const fail=(error,status=400)=>reply({error},status);
+const sql=(db,q,...args)=>db.prepare(q).bind(...args);
+const rows=async s=>(await s.all()).results;
+const encoder=new TextEncoder();
+const bytes=v=>Uint8Array.from(atob(v.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+const base64url=v=>btoa(String.fromCharCode(...v)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+
+let cached={until:0,keys:[]};
+export function forgetKeys(){cached={until:0,keys:[]}}
+async function publicKey(kid){
+ if(cached.until<Date.now()){
+  const res=await fetch(keysUrl,{redirect:'manual',signal:AbortSignal.timeout(6000)});
+  if(!res.ok)throw Error('keys');
+  const {keys}=await res.json();
+  if(!Array.isArray(keys))throw Error('keys');
+  const age=Number(/max-age=(\d+)/.exec(res.headers.get('cache-control')||'')?.[1]||0);
+  cached={keys,until:Date.now()+Math.min(age,21600)*1000};
+ }
+ return cached.keys.find(k=>k.kid===kid&&k.kty==='RSA');
+}
+// Returns the verified uid, or '' for any token that is not a current, verified-email beta identity.
+export async function identify(header){
+ const token=/^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(header||'')?.[1];
+ if(!token||token.length>4096)return '';
+ const [head,body,signature]=token.split('.');
+ let h,c,mac;
+ try{const text=new TextDecoder();h=JSON.parse(text.decode(bytes(head)));c=JSON.parse(text.decode(bytes(body)));mac=bytes(signature)}catch{return ''}
+ const now=Math.floor(Date.now()/1000);
+ if(h?.alg!=='RS256'||typeof h.kid!=='string'||c?.aud!==project||c.iss!=='https://securetoken.google.com/'+project||
+  typeof c.sub!=='string'||!c.sub||c.sub.length>128||c.email_verified!==true||
+  !(c.exp>now)||!(c.iat<=now+60)||!(c.auth_time<=now+60))return '';
+ const jwk=await publicKey(h.kid);
+ if(!jwk)return '';
+ const key=await crypto.subtle.importKey('jwk',{kty:'RSA',n:jwk.n,e:jwk.e},{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+ return await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,mac,encoder.encode(head+'.'+body))?c.sub:'';
+}
+async function sign(env,value){
+ const key=await crypto.subtle.importKey('raw',bytes(env.BETA_SESSION_KEY),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return base64url(new Uint8Array(await crypto.subtle.sign('HMAC',key,encoder.encode(value))));
+}
+const slots="(SELECT count(*) FROM memberships WHERE ref LIKE 'founder-%' AND checked>0)";
+
+async function feed(db){
+ const today=day();
+ const found=await rows(sql(db,`SELECT p.id,p.merchant,p.discount,p.place,p.terms,p.starts,p.ends FROM promotions p
+  JOIN memberships m ON p.owner=m.owner AND p.membership_ref=m.ref AND m.audience='business' ${active}
+  WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? ORDER BY p.created DESC LIMIT 50`,today,today,Date.now()));
+ return reply({today,promotions:found},200,'public, max-age=60');
+}
+async function state(db,owner){
+ const profile=await sql(db,'SELECT name,rut,address,contact,email,phone,updated FROM business_profiles WHERE owner=?',owner).first()||null;
+ const plan=await sql(db,"SELECT plan,ref,state,until_ms,checked FROM memberships WHERE owner=? AND audience='business'",owner).first();
+ const suspended=!!await sql(db,"SELECT 1 FROM company_records WHERE kind='access' AND target=? AND value='suspend'",owner).first();
+ const used=await sql(db,"SELECT count(*) n FROM promotions WHERE owner=? AND state IN ('pending','published') AND ends>=?",owner,day()).first();
+ const taken=await sql(db,'SELECT '+slots+' n').first();
+ const promotions=await rows(sql(db,`SELECT p.id,p.discount,p.place,p.terms,p.starts,p.ends,p.state,
+  CASE WHEN p.state='rejected' THEN r.note END note FROM promotions p
+  LEFT JOIN company_records r ON r.kind='decision' AND r.target=p.id WHERE p.owner=? AND p.state<>'sandbox' ORDER BY p.created DESC LIMIT 30`,owner));
+ const founder=!!plan?.ref.startsWith('founder-');
+ return reply({profile,suspended,promotions,used:used.n,limit:limits[plan?.plan]||limits.business,
+  founderSlots:Math.max(0,founderSlots-taken.n),
+  plan:plan?{founder,approved:!founder||plan.checked>0,active:plan.until_ms>Date.now(),until:plan.until_ms}:null});
+}
+async function submit(env,db,owner,b){
+ const profile=await sql(db,'SELECT name FROM business_profiles WHERE owner=?',owner).first();
+ if(!profile)return fail('Completa los datos de tu empresa antes de enviar.',409);
+ if(typeof b.draft!=='string'||!/^[a-z0-9-]{1,64}$/i.test(b.draft))return fail('Borrador inválido.');
+ const promo={merchant:profile.name,discount:b.discount,terms:b.terms,place:b.place,starts:b.starts,ends:b.ends};
+ if(!validPromo(promo))return fail('Revisa el descuento, las condiciones y las fechas.');
+ if(await sql(db,"SELECT 1 FROM company_records WHERE kind='access' AND target=? AND value='suspend'",owner).first())return fail('Tu empresa está suspendida. Contacta a SaleGo.',403);
+ // The same draft with the same content always gets the same id, so a retry never duplicates it.
+ const id='m-'+(await sign(env,JSON.stringify(['mobile-promo',owner,b.draft,b.discount,b.terms.trim(),b.place.trim(),b.starts,b.ends])));
+ const before=await sql(db,'SELECT state FROM promotions WHERE id=? AND owner=?',id,owner).first();
+ if(before)return ['pending','published'].includes(before.state)?reply({ok:true,id}):fail('Ya enviaste esta misma versión. Corrígela o duplícala antes de reenviar.',409);
+ const now=Date.now(),today=day();
+ const recent=await sql(db,'SELECT count(*) n FROM promotions WHERE owner=? AND created>?',owner,now-86400000).first();
+ if(recent.n>=10)return fail('Alcanzaste el máximo de envíos por hoy. Intenta mañana.',429);
+ // A founder place is only used on the first approval; the 90 days are counted from there.
+ await sql(db,`INSERT INTO memberships(owner,audience,plan,ref,state,until_ms) SELECT ?,'business','business',?,'trial',?
+  WHERE ${slots}<? ON CONFLICT(owner,audience) DO NOTHING`,owner,'founder-'+crypto.randomUUID(),now+founderMs,founderSlots).run();
+ const plan=await sql(db,"SELECT until_ms FROM memberships WHERE owner=? AND audience='business'",owner).first();
+ if(!plan)return fail('Los 10 cupos gratuitos ya fueron asignados. Los planes pagados aún no están disponibles.',409);
+ if(plan.until_ms<=now)return fail('Tu período gratuito terminó. Los planes pagados aún no están disponibles.',403);
+ const done=await sql(db,`INSERT INTO promotions SELECT ?,?,m.ref,?,?,?,?,?,?,'pending',? FROM memberships m
+  WHERE m.owner=? AND m.audience='business' ${active} AND m.until_ms>?
+  AND (SELECT count(*) FROM promotions WHERE owner=m.owner AND state IN ('pending','published') AND ends>=?) <
+  CASE m.plan WHEN 'premium' THEN 10 WHEN 'business' THEN 3 ELSE 0 END ON CONFLICT(id) DO NOTHING`,
+  id,owner,promo.merchant.trim(),b.discount,b.terms.trim(),b.place.trim(),b.starts,b.ends,now,owner,now,today).run();
+ return done.meta.changes?reply({ok:true,id}):fail('Ya usaste todos tus cupos. Retira una promoción para enviar otra.',409);
+}
+async function withdraw(db,owner,b){
+ if(typeof b.id!=='string')return fail('Promoción inválida.');
+ const done=await sql(db,"UPDATE promotions SET state='withdrawn' WHERE id=? AND owner=? AND state IN ('pending','published')",b.id,owner).run();
+ return done.meta.changes?reply({ok:true}):fail('La promoción ya no está activa.',409);
+}
+// Called before deleting the Firebase account. Removes every row tied to this profile,
+// except a suspension mark, which holds no company data and stops a blocked merchant from returning.
+async function erase(db,owner){
+ await db.batch([
+  sql(db,"DELETE FROM promo_activity WHERE viewer=? OR promo IN (SELECT id FROM promotions WHERE owner=?)",owner,owner),
+  sql(db,"DELETE FROM company_records WHERE NOT(kind='access' AND value='suspend') AND (target=? OR actor=? OR target IN (SELECT id FROM promotions WHERE owner=?))",owner,owner,owner),
+  sql(db,'DELETE FROM promotions WHERE owner=?',owner),
+  sql(db,"DELETE FROM memberships WHERE owner=? AND provider IS NULL",owner),
+  sql(db,'DELETE FROM business_profiles WHERE owner=?',owner)
+ ]);
+ return reply({ok:true});
+}
+export async function mobile(req,env){
+ const db=env.SALEGO_DB,path=new URL(req.url).pathname;
+ try{
+  if(path==='/mobile/v1/promotions')return req.method==='GET'?await feed(db):fail('Método no permitido.',405);
+  if(path!=='/mobile/v1/business')return fail('Ruta no disponible.',404);
+  if(!['GET','POST'].includes(req.method))return fail('Método no permitido.',405);
+  const uid=await identify(req.headers.get('authorization'));
+  if(!uid)return fail('Tu sesión ya no es válida. Vuelve a iniciar sesión.',401);
+  const owner=await sign(env,'mobile-profile:'+project+'/'+uid);
+  if(req.method==='GET')return await state(db,owner);
+  if(req.headers.get('content-type')!=='application/json')return fail('Solicitud inválida.',403);
+  const raw=await req.text();
+  if(raw.length>6000)return fail('Formulario demasiado extenso.');
+  let b;try{b=JSON.parse(raw)}catch{}
+  if(!b||typeof b!=='object')return fail('Solicitud inválida.');
+  if(b.action==='register'){
+   const res=await register(db,{...b,logo:''},owner);
+   return new Response(res.body,{status:res.status,headers:{'Content-Type':'application/json','Cache-Control':'private, no-store'}});
+  }
+  if(b.action==='submit')return await submit(env,db,owner,b);
+  if(b.action==='withdraw')return await withdraw(db,owner,b);
+  if(b.action==='erase')return await erase(db,owner);
+  return fail('Operación no disponible.');
+ }catch{return fail('No pudimos confirmar la operación. Revisa el estado antes de repetir.',503)}
+}

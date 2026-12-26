@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-32 · Publicar promociones de comercios
+
+- Fundador confirmó MX-31 en iPhone y pidió seguir. Empresas → Promociones suma «Publicación en SaleGo»: datos de la empresa, envío a revisión, estado, corrección pedida y retiro. Inicio muestra «Promociones de comercios» solo si hay aprobadas y vigentes.
+- Servidor: entrada `/mobile/v1/` en `beta-access/mobile-api.mjs`. Valida la firma del token de Firebase de salego-beta, con correo verificado. Usa las tablas existentes: sin migración. El listado de aprobadas es público y no incluye RUT ni contacto; todo lo demás exige sesión.
+- Revisión en el panel de administración actual. Oferta de lanzamiento: 10 comercios y 90 días contados desde la primera aprobación; hasta 3 promociones a la vez y 10 envíos por día. Sin cobros.
+- Por ahora solo porcentajes exactos: 2x1 y «hasta 30%» quedan como borrador. Eliminar la cuenta borra antes los datos de empresa y se detiene si no lo confirma; se conserva una suspensión, sin datos de la empresa.
+- App 207/207 (6 nuevas) y beta 59 aprobadas (6 nuevas), 2 omitidas; typecheck y exportación iOS/Android/web correctos; pantallas revisadas en navegador con respuestas simuladas. Pendiente: ensayo del paquete con Wrangler, actualizar el servidor beta y probar con cuentas reales. Sin merge ni despliegue.
+
 ## 26/12/2026 — MX-31 · Barra de pestañas nativa de Apple
 
 - Con la referencia del fundador, el iPhone con iOS 26 o superior pasa de una barra propia con fondo de vidrio (MX-30) a la barra nativa de Apple: cápsula flotante y burbuja que se arrastra entre pestañas. Usa `Tabs` de react-native-screens, que ya es dependencia: sin instalaciones ni cambios en package.json.

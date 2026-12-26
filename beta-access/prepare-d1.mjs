@@ -84,7 +84,7 @@ export async function prepare(mode,afterChecks){
   }
   configure(localId);
   writeFileSync(join(dir,'schema.sql'),schema);
-  for(const f of ['company-admin','company-ui','business','check-binding','integration','memberships','worker','release-check','e11-hashes']){
+  for(const f of ['mobile-api','company-admin','company-ui','business','check-binding','integration','memberships','worker','release-check','e11-hashes']){
    writeFileSync(join(dir,f+'.mjs'),readFileSync(join(here,f+'.mjs')));
   }
   for(const [path,hash] of Object.entries(hashes)){

@@ -60,6 +60,18 @@ export async function manage(db,b,owner,today){
    " AND ends>=? AND EXISTS(SELECT 1 FROM memberships m WHERE m.ref=promotions.membership_ref AND m.owner=promotions.owner AND m.audience='business' AND m.until_ms>? "+active+")":'');
   const args=[id,owner,op==='remove'?'published':'pending',...(op==='approve'?[today,now]:[])];
   const update=stmt(db,'UPDATE promotions SET state=? WHERE '+guard,op==='approve'?'published':'rejected',...args);
+  if(op==='approve'){
+   // Launch offer: ten approved merchants, 90 days from the first approval.
+   const fresh="ref=(SELECT membership_ref FROM promotions WHERE id=?) AND ref LIKE 'founder-%' AND checked=0";
+   const waiting=await stmt(db,'SELECT 1 FROM memberships WHERE '+fresh,id).first();
+   if(!waiting)return result(await update.run());
+   const claim=stmt(db,`UPDATE memberships SET checked=?,until_ms=? WHERE ${fresh}
+    AND (SELECT count(*) FROM memberships WHERE ref LIKE 'founder-%' AND checked>0)<10
+    AND EXISTS(SELECT 1 FROM promotions WHERE ${guard})`,now,now+90*86400000,id,...args);
+   const publish=stmt(db,'UPDATE promotions SET state=? WHERE '+guard+' AND EXISTS(SELECT 1 FROM memberships f WHERE f.ref=promotions.membership_ref AND f.checked>0)','published',...args);
+   const done=(await db.batch([claim,publish]))[1];
+   return done.meta.changes?reply({ok:true}):error('No se pudo aprobar. Revisa la vigencia o si ya se asignaron los 10 cupos gratuitos.');
+  }
   if(op!=='correct')return result(await update.run());
   const log=stmt(db,`INSERT INTO company_records SELECT 'decision',id,?,'correct',?,? FROM promotions WHERE ${guard} ${upsert}`,owner,note,now,...args);
   return result((await db.batch([log,update]))[1]);
