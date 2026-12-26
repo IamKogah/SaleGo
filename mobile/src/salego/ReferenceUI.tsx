@@ -1,5 +1,5 @@
 import React from 'react';
-import {Pressable,StyleSheet,Text,TextInput,View} from 'react-native';
+import {Platform,Pressable,StyleSheet,Text,TextInput,View} from 'react-native';
 import {LinearGradient} from 'expo-linear-gradient';
 import {SvgXml} from 'react-native-svg';
 
@@ -33,6 +33,7 @@ const shapes={
  bag:'<path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>',
  ticket:'<path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3V7Z"/><path d="M14 7v2M14 11v2M14 15v2"/>',
  phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
  ranking:'<path d="M3 13 13 3h7v7L10 20a2 2 0 0 1-3 0l-4-4a2 2 0 0 1 0-3Z" fill="#F2D36B"/><circle cx="16.5" cy="6.5" r="1.4" fill="currentColor"/><path d="M3 7 1 5M7 3 6 1"/>',
  pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
  upload:'<path d="M12 16V4m-4 4 4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
@@ -80,6 +81,13 @@ export function Segments({p,options,value,onChange}:{p:Palette;options:{id:strin
  return <View style={{flexDirection:'row',backgroundColor:p.input,borderColor:p.line,borderWidth:1,borderRadius:15,padding:4,gap:4}}>
   {options.map(o=><Pressable key={o.id} accessibilityRole="tab" accessibilityState={{selected:value===o.id}} onPress={()=>onChange(o.id)} style={{flex:1,minWidth:0,minHeight:44,borderRadius:11,backgroundColor:value===o.id?p.gold:'transparent',justifyContent:'center',alignItems:'center',paddingHorizontal:5,paddingVertical:7}}><Text style={{fontWeight:'700',fontSize:12,textAlign:'center',color:value===o.id?p.onAccent:p.ink}}>{o.label}</Text></Pressable>)}
  </View>;
+}
+export function Empty({p,icon,title,text,action,onPress}:{p:Palette;icon:RefIconName;title:string;text:string;action?:string;onPress?:()=>void}){
+ return <Panel p={p} style={{alignItems:'center',gap:12,paddingVertical:28}}><RefIcon name={icon} color={p.gold} size={36}/><RText p={p} accessibilityRole="header" style={{fontSize:20,lineHeight:25,fontWeight:'800',letterSpacing:-.5,textAlign:'center'}}>{title}</RText><RText p={p} style={{fontSize:14,lineHeight:21,color:p.muted,textAlign:'center',maxWidth:300}}>{text}</RText>{!!action&&!!onPress&&<RButton p={p} title={action} primary onPress={onPress}/>}</Panel>;
+}
+export function SearchField({p,label,value,placeholder,onChange,onSubmit}:{p:Palette;label:string;value:string;placeholder:string;onChange:(v:string)=>void;onSubmit?:()=>void}){
+ const [focus,setFocus]=React.useState(false);
+ return <View style={{flexDirection:'row',alignItems:'center',gap:9,minHeight:48,borderRadius:24,borderWidth:1,borderColor:focus?p.gold:p.line,backgroundColor:p.input,paddingLeft:15,paddingRight:5}}><RefIcon name="search" size={20} color={p.muted}/><TextInput accessibilityLabel={label} value={value} onChangeText={onChange} onSubmitEditing={onSubmit} onFocus={()=>setFocus(true)} onBlur={()=>setFocus(false)} returnKeyType="search" placeholder={placeholder} placeholderTextColor={p.muted} maxLength={100} autoCorrect={false} style={[{flex:1,minWidth:0,color:p.ink,fontSize:15,paddingVertical:10},Platform.OS==='web'&&{outlineStyle:'none'} as any]}/>{!!value&&<Pressable accessibilityRole="button" accessibilityLabel="Borrar búsqueda" onPress={()=>onChange('')} style={pressed({width:40,height:44,alignItems:'center',justifyContent:'center'})}><RText p={p} style={{fontSize:22,color:p.muted}}>×</RText></Pressable>}</View>;
 }
 export function NavigationRow({p,icon,title,subtitle,onPress}:{p:Palette;icon:RefIconName;title:string;subtitle?:string;onPress:()=>void}){
  return <Pressable accessibilityRole="button" onPress={onPress} style={pressed({flexDirection:'row',alignItems:'center',minHeight:55,gap:11,paddingVertical:7})}>

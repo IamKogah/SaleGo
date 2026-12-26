@@ -43,7 +43,7 @@ test('an empty agenda never invents a discount; pending plans have priority',()=
  assert.equal(gogo.message().action,'list');
  assert.equal(gogo.message({pending:1,opportunities:5}).mood,'think');
  assert.equal(gogo.message({opportunities:5}).action,'benefits');
- assert.equal(gogo.message({opportunities:1}).message.includes('1 ficha'),true);
+ assert.equal(gogo.message({opportunities:1}).message.includes('1 descuento'),true);
 });
 const art=require('../src/salego/gogo-art'),theme=require('../src/salego/theme-core');
 test('Gogo palette uses the exact existing mascot/logo roles in all four themes and system mode',()=>{

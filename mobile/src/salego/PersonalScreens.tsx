@@ -44,7 +44,7 @@ export function RecommendationsScreen({p,today,items,hasPreferences,membershipCo
   </Panel>)}
   {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+10)}/>}
   {!rows.length&&<Panel p={p}><Head p={p}>{hasPreferences?'Sin coincidencias con este filtro':'Personaliza tus recomendaciones'}</Head><Hint p={p}>{hasPreferences?'Prueba otro filtro o revisa beneficios sin calendario confirmado en el catálogo.':'Selecciona bancos e intereses, guarda favoritos o crea tu lista de compras.'}</Hint><RButton p={p} title="Explorar beneficios" primary onPress={onExplore}/></Panel>}
-  <Panel p={p}><Head p={p}>Tus otras membresías</Head><Hint p={p}>{membershipCount?membershipCount+' fichas vecinales o de telefonía en tus programas guardados.':'Agrega tus tarjetas vecinales y telecomunicaciones desde la billetera.'} Sus requisitos y calendarios se consultan por separado.</Hint><RButton p={p} title="Ver mis beneficios" icon="benefits" onPress={onBenefits}/></Panel>
+  <Panel p={p}><Head p={p}>Tus otras membresías</Head><Hint p={p}>{membershipCount?membershipCount+' beneficios vecinales o de telefonía guardados.':'Agrega tus tarjetas vecinales y telecomunicaciones desde la billetera.'} Sus requisitos y calendarios se consultan por separado.</Hint><RButton p={p} title="Ver mis beneficios" icon="benefits" onPress={onBenefits}/></Panel>
   <Hint p={p}>Las fechas futuras son proyecciones de la revisión local. No confirman stock, cupos ni elegibilidad individual.</Hint>
  </>;
 }
@@ -82,7 +82,7 @@ export function CompareScreen({p,rows,today,ids,details,onToggle,onOpen,onClear}
    <Hint p={p}>Condiciones de la ficha</Hint><RText p={p} style={{fontSize:13,lineHeight:19}}>{d.offer.terms}</RText>
    <RButton p={p} title="Ver ficha y fuente oficial" icon="arrow" onPress={()=>onOpen(d.offer)}/>
   </Panel>)}
-  {details.length>1&&<Panel p={p} style={{backgroundColor:p.active}}><Head p={p}>Antes de elegir</Head><Hint p={p}>{details.some(d=>!d.fresh)?'Hay fichas por verificar. ':''}{new Set(details.map(d=>core.norm(d.offer.name))).size>1?'Los comercios pueden ser distintos. ':''}{details.some(d=>d.directPercent===null)?'Hay formatos de beneficio que no se comparan como porcentajes directos. ':''}Verifica producto, precio base, tarjeta, canal, vigencia y cupos. Un tope o mínimo no precisado no significa que no exista.</Hint></Panel>}
+  {details.length>1&&<Panel p={p} style={{backgroundColor:p.active}}><Head p={p}>Antes de elegir</Head><Hint p={p}>{details.some(d=>!d.fresh)?'Hay descuentos por verificar. ':''}{new Set(details.map(d=>core.norm(d.offer.name))).size>1?'Los comercios pueden ser distintos. ':''}{details.some(d=>d.directPercent===null)?'Hay formatos de beneficio que no se comparan como porcentajes directos. ':''}Verifica producto, precio base, tarjeta, canal, vigencia y cupos. Un tope o mínimo no precisado no significa que no exista.</Hint></Panel>}
   {ids.length<personalCore.MAX_COMPARE&&<Panel p={p}>
    <Head p={p}>{ids.length?'Añadir otra ficha':'Seleccionar beneficios'}</Head>
    <Input p={p} label="Buscar comercio, banco o rubro" value={q} onChange={v=>{setQ(v);setLimit(10)}} placeholder="Ej. supermercado Bci" maxLength={100}/>
@@ -90,7 +90,7 @@ export function CompareScreen({p,rows,today,ids,details,onToggle,onOpen,onClear}
    {candidates.slice(0,limit).map(o=><Row key={o.id} style={{borderTopWidth:1,borderColor:p.line,paddingTop:9,alignItems:'center'}}>
     <View style={{flex:1,gap:4}}><RText p={p} style={{fontWeight:'700'}}>{o.name.trim()}</RText><Hint p={p}>{o.bank} · {o.discount} · {o.card}</Hint></View><RButton p={p} title="Añadir" onPress={()=>onToggle(o.id)}/>
    </Row>)}
-   {!candidates.length&&<Hint p={p}>No hay fichas recientes con estos filtros. Prueba otra búsqueda.</Hint>}
+   {!candidates.length&&<Hint p={p}>No hay descuentos recientes con estos filtros. Prueba otra búsqueda.</Hint>}
    {candidates.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+10)}/>}
   </Panel>}
  </>;

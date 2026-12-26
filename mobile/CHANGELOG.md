@@ -2,6 +2,16 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-46 · Favoritos, beneficios, agenda, lista, buscador y avisos
+
+- Lista de compras: se anota en una línea. «2 kg de arroz» separa cantidad, nombre y rubro sugerido (`shopping-core.js`); hay sugerencias de un toque y el rubro se puede editar.
+- Favoritos: el buscador y los filtros aparecen desde seis favoritos; los períodos sin resultados no se muestran. Agenda y comercios seguidos pasan a una lista al final.
+- Mis beneficios: buscador y rubros a la vista, y primero lo que se puede usar hoy.
+- Agenda, buscador y avisos: menos paneles, los filtros aparecen cuando hacen falta y hay un estado vacío común (`Empty`) con una sola acción.
+- Textos: «fichas», «evidencia» y «proyección» pasan a palabras corrientes. Se conservan los avisos de requisitos, cupos y vigencia sin confirmar; se quitaron los repetidos en una misma pantalla.
+- Dos pruebas existentes actualizadas por el cambio de texto (MX-28 y Gogo); la regla que comprueban es la misma.
+- App 264/264 (1 nueva), tipos sin errores, compilación web e iPhone correctas. Revisado en navegador en oscuro, claro y computador; recorrido del comercio hasta el canje correcto. Falta verlo en un iPhone real. Sin dependencias nuevas, cobros ni despliegue.
+
 ## 26/12/2026 — MX-45 · Bienvenida, billetera y Empresas
 
 - Bienvenida: se abre sola una vez y solo si la app está vacía (`shouldWelcome`). Cuatro pasos: Gogo saluda, bancos por logo con el conteo de descuentos de hoy, intereses y tarjetas vecinales o telefonía. Al terminar muestra los descuentos de hoy de los bancos elegidos. Se puede omitir en cualquier paso; quien ya usa la app conserva la tarjeta de Inicio.

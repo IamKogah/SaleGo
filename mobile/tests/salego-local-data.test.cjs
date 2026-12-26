@@ -59,3 +59,16 @@ test('MX-37 la compilación web detecta piezas sin instalar',()=>{
   assert.deepEqual(missing(dir),['falta']);
  }finally{fs.rmSync(dir,{recursive:true,force:true})}
 });
+test('MX-46 anotar rápido separa cantidad, nombre y rubro',()=>{
+ const {parse}=require('../src/salego/shopping-core'),{CATEGORIES}=require('../src/salego/screens-core');
+ assert.deepEqual(parse('2 kg de arroz'),{name:'Arroz',quantity:'2 kg',category:'Súper'});
+ assert.deepEqual(parse('  3 x  yogur '),{name:'Yogur',quantity:'3',category:'Súper'});
+ assert.deepEqual(parse('1,5 l leche'),{name:'Leche',quantity:'1,5 l',category:'Súper'});
+ assert.deepEqual(parse('pan'),{name:'Pan',quantity:'',category:'Súper'});
+ assert.deepEqual(parse('2 lechugas'),{name:'Lechugas',quantity:'2',category:'Súper'});
+ assert.equal(parse('Paracetamol 500').category,'Farmacias');
+ assert.equal(parse('mesada').category,'Súper');
+ assert.equal(parse('7up').name,'7up');
+ assert.equal(parse('   '),null);
+ for(const x of ['bencina','zapatillas','sartén','jarabe','té'])assert.ok(CATEGORIES.includes(parse(x).category),x);
+});

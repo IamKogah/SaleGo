@@ -28,7 +28,7 @@ const weekRewards=[
 ];
 const weeklyMissions=[
  {id:'list',label:'Organiza tu lista',description:'Abre tu lista de compras y revisa qué necesitas.',action:'Ver lista'},
- {id:'conditions',label:'Compra con información',description:'Consulta una ficha vigente y revisa sus condiciones.',action:'Ver beneficios'},
+ {id:'conditions',label:'Compra con información',description:'Abre un descuento vigente y revisa sus condiciones.',action:'Ver beneficios'},
  {id:'weekly',label:'Revisa tu semana',description:'Abre tu resumen semanal, incluso si no registraste compras.',action:'Ver resumen'},
 ];
 const legacyKnown=new Set(unlocks.map(x=>x.id));
@@ -115,7 +115,7 @@ function choose(value,outfit){
 function message({pending,opportunities,goal,actual}={}){
  if(positive(goal)&&Number.isSafeInteger(actual)&&actual>=goal)return {mood:'celebrate',message:'¡Alcanzaste tu meta con el ahorro que registraste! Sigue cuidando tu presupuesto.',action:'savings'};
  if(count(pending))return {mood:'think',message:pending===1?'Tienes un artículo programado pendiente. Revisa tu plan antes de comprar.':'Tienes '+pending+' artículos programados pendientes. Revisa tu plan antes de comprar.',action:'list'};
- if(count(opportunities))return {mood:'discover',message:'Hay '+opportunities+' '+(opportunities===1?'ficha de tu agenda personal para hoy':'fichas de tu agenda personal para hoy')+'. Revisa las condiciones antes de usar un beneficio.',action:'benefits'};
+ if(count(opportunities))return {mood:'discover',message:'Hay '+opportunities+' '+(opportunities===1?'descuento para ti hoy':'descuentos para ti hoy')+'. Revisa las condiciones antes de usar un beneficio.',action:'benefits'};
  return {mood:'wave',message:'¡Hola! Organiza lo que necesitas, revisa las condiciones y evita comprar solo porque hay un descuento.',action:'list'};
 }
 
@@ -144,7 +144,7 @@ function smartTips({today,schedule=[],items=[],offers=[],saved=[],recommendation
   if(!r||r.date!==today||!Array.isArray(r.reasons)||!r.reasons.includes('wallet')||!r.reasons.includes('list'))continue;
   const o=byId.get(r.offer?.id);
   if(!o||!items.some(i=>i&&i.done===false&&i.category===screen.bucket(o.category)))continue;
-  addOffer(o,'Una opción para tu lista',o.name+' · Una ficha de tu billetera coincide con tu lista. Revisa las condiciones.');
+  addOffer(o,'Una opción para tu lista',o.name+' · Un descuento de tu billetera coincide con tu lista. Revisa las condiciones.');
  }
  return result;
 }

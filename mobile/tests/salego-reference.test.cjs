@@ -725,7 +725,7 @@ test('MX-28 nuevas fichas detectadas solo tras baseline, conserva lecturas del d
  assert.deepEqual(watch28.observe(state,next,'2026-12-30').added,[]);
  const r=watch28.personalized({...input28,rows:next,state});
  assert.deepEqual(r.new.map(x=>x.offer.id),['new28']);assert.equal(r.today.some(x=>x.offer.id==='new28'),false);
- const combined=watch28.combine([],r,state,agendaToday);assert.ok(combined[0].description.includes('no confirma fecha de lanzamiento'));
+ const combined=watch28.combine([],r,state,agendaToday);assert.ok(combined[0].description.includes('no necesariamente en el banco'));
  assert.equal(watch28.personalized({...input28,rows:next,state,today:'2026-12-30'}).new.length,0);
 });
 test('MX-28 campana integra avisos existentes y pausa sin borrar preferencias',()=>{

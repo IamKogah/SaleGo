@@ -4,7 +4,7 @@ import {core,Benefit} from './types';
 import {discovery,AgendaDay,AgendaItem,AgendaScope} from './discovery-types';
 import {copy} from './copy-types';
 import {Grid} from './layout';
-import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,RefIconName,Segments,IconAction,pressed} from './ReferenceUI';
+import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,RefIconName,Segments,IconAction,Empty,ListRow,pressed} from './ReferenceUI';
 
 export function HomeDiscovery({p,day,hasBanks,mark,onOpen,onToday}:{p:Palette;day?:AgendaDay;hasBanks:boolean;mark:(bank:string)=>React.ReactNode;onOpen:(o:Benefit)=>void;onToday:()=>void}){
  const featured=day?.items[0],count=day?.items.length||0;
@@ -25,7 +25,7 @@ export function QuickActions({p,items}:{p:Palette;items:{icon:RefIconName;title:
 }
 
 const weekday=(date:string)=>['dom','lun','mar','mié','jue','vie','sáb'][new Date(date+'T12:00:00Z').getUTCDay()];
-const fullDate=(date:string)=>new Date(date+'T12:00:00Z').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+const fullDate=(date:string)=>{const v=new Date(date+'T12:00:00Z').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).replace(',','');return v[0].toUpperCase()+v.slice(1)};
 export function AgendaScreen({p,week,initialScope,renderItem,onWallet,onBenefits,onExplore}:{p:Palette;week:AgendaDay[];initialScope:AgendaScope;renderItem:(item:AgendaItem,date:string)=>React.ReactNode;onWallet:()=>void;onBenefits:()=>void;onExplore:()=>void}){
  const [scope,setScope]=useState<AgendaScope>(initialScope),[selected,setSelected]=useState(week[0]?.date||''),[limit,setLimit]=useState(12);
  const day=week.find(d=>d.date===selected)||week[0];
@@ -33,21 +33,21 @@ export function AgendaScreen({p,week,initialScope,renderItem,onWallet,onBenefits
  const items=discovery.scopeItems(day?.items||[],scope);
  useEffect(()=>setLimit(12),[date,scope]);
  return <>
-  <Panel p={p} style={{gap:12}}>
+  <View style={{gap:12}}>
    <Segments p={p} value={scope} options={[{id:'all',label:'Todos'},{id:'wallet',label:'Mis bancos'},{id:'favorites',label:'Favoritos'}]} onChange={v=>setScope(v as AgendaScope)}/>
    <Row style={{gap:3,alignItems:'stretch'}}>
-    {week.map((d,i)=>{const active=d.date===date,count=discovery.scopeItems(d.items,scope).length;return <Pressable key={d.date} accessibilityRole="button" accessibilityState={{selected:active}} accessibilityLabel={fullDate(d.date)+', '+count+' fichas'} onPress={()=>setSelected(d.date)} style={{flex:1,minWidth:0,minHeight:66,borderRadius:12,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:active?p.gold:p.surface,alignItems:'center',justifyContent:'center',gap:3,paddingVertical:5}}>
+    {week.map((d,i)=>{const active=d.date===date,count=discovery.scopeItems(d.items,scope).length;return <Pressable key={d.date} accessibilityRole="button" accessibilityState={{selected:active}} accessibilityLabel={fullDate(d.date)+', '+copy.plural(count,'descuento','descuentos')} onPress={()=>setSelected(d.date)} style={{flex:1,minWidth:0,minHeight:66,borderRadius:12,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:active?p.gold:p.surface,alignItems:'center',justifyContent:'center',gap:3,paddingVertical:5}}>
      <RText p={p} style={{fontSize:10,fontWeight:'700',color:active?p.onAccent:p.muted}}>{i===0?'Hoy':weekday(d.date)}</RText>
      <RText p={p} style={{fontSize:16,fontWeight:'800',color:active?p.onAccent:p.ink}}>{Number(d.date.slice(8))}</RText>
      <RText p={p} style={{fontSize:10,color:active?p.onAccent:p.gold}}>{count}</RText>
     </Pressable>})}
    </Row>
-   <Hint p={p}>Días bancarios respaldados por las fichas y fechas de revisión del catálogo local. Excluye días u horarios sin confirmar.</Hint>
-  </Panel>
-  <Row style={{justifyContent:'space-between',alignItems:'flex-start'}}><View style={{flex:1}}><Head p={p}>{date?fullDate(date):'Calendario'}</Head><Hint p={p}>{date===week[0]?.date?'Calendario de hoy':'Proyección con la evidencia disponible actualmente'}</Hint></View><RText p={p} style={{color:p.gold,fontWeight:'800'}}>{items.length} fichas</RText></Row>
+  </View>
+  <Row style={{justifyContent:'space-between',alignItems:'flex-start'}}><View style={{flex:1}}><Head p={p}>{date?fullDate(date):'Calendario'}</Head></View><Hint p={p}>{copy.plural(items.length,'descuento','descuentos')}</Hint></Row>
   <Grid>{items.slice(0,limit).map(item=>renderItem(item,date))}</Grid>
   {items.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+12)}/>}
-  {!items.length&&<Panel p={p} style={{gap:10}}><Head p={p}>Sin fichas confirmadas para este día</Head><Hint p={p}>Prueba otra fecha o consulta el catálogo. No se asume que no existan descuentos fuera de las fichas revisadas.</Hint>{scope!=='all'&&<RButton p={p} title="Ver todos los bancos" primary onPress={()=>setScope('all')}/>}<RButton p={p} title={scope==='wallet'?'Editar billetera':'Explorar catálogo'} onPress={scope==='wallet'?onWallet:onExplore}/></Panel>}
-  <Panel p={p}><Head p={p}>Tarjetas vecinales y telefonía</Head><Hint p={p}>Sus campañas y convenios tienen requisitos propios y no se contabilizan como días bancarios confirmados.</Hint><RButton p={p} title="Ver mis beneficios" icon="benefits" onPress={onBenefits}/></Panel>
+  {!items.length&&(scope==='wallet'?<Empty p={p} icon="card" title="Nada de tus bancos este día" text="Prueba otro día o agrega más bancos a tu billetera." action="Ir a mi billetera" onPress={onWallet}/>:scope==='favorites'?<Empty p={p} icon="heart" title="Sin favoritos para este día" text="Prueba otro día o mira los descuentos de todos los bancos." action="Ver todos" onPress={()=>setScope('all')}/>:<Empty p={p} icon="calendar" title="Sin descuentos confirmados" text="No encontramos descuentos revisados para este día. Prueba con otro." action="Ir a Inicio" onPress={onExplore}/>)}
+  <Panel p={p} style={{paddingVertical:3}}><ListRow p={p} first icon="benefits" title="Vecinales y telefonía" detail="Con requisitos" onPress={onBenefits}/></Panel>
+  <Hint p={p}>Solo mostramos días que el banco publicó. Los próximos días pueden cambiar.</Hint>
  </>;
 }

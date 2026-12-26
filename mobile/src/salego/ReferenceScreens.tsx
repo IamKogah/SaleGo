@@ -21,7 +21,7 @@ import {experience,OfferContext} from './experience-types';
 import type {PlanSeed} from './discovery-types';
 import type {FavoriteView} from './daily-types';
 import MemberBenefitCard from './MemberBenefitCard';
-import {pressed,Palette,RefIcon,RText,Head,Hint,Row,Panel,RButton,Input,Choice,ui,Segments,NavigationRow} from './ReferenceUI';
+import {pressed,Palette,RefIcon,RText,Head,Hint,Row,Panel,RButton,Input,Choice,ui,Segments,NavigationRow,Empty,ListRow,SearchField} from './ReferenceUI';
 const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
 const monthLabel=(m:string)=>new Date(m+'-01T12:00:00Z').toLocaleDateString('es-CL',{month:'long',year:'numeric',timeZone:'UTC'});
 const opts=(a:string[])=>a.map(v=>({id:v,label:v}));
@@ -33,7 +33,7 @@ function Check({p,checked,onPress,label}:{p:Palette;checked:boolean;onPress:()=>
   <View style={{width:17,height:17,borderRadius:6,borderWidth:1,borderColor:checked?p.gold:p.line,backgroundColor:checked?p.gold:p.bg,alignItems:'center',justifyContent:'center'}}>{checked&&<RefIcon name="check" color={p.onAccent} size={15}/>}</View><RText p={p} style={{fontSize:13,flexShrink:1}}>{label}</RText>
  </Pressable>
 }
-export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,renderCoupon,seed,clearSeed,openOffer,memberSaved,toggleMember,goDiscover,goBenefits,goAgenda,initialView='bank'}:{initialView?:FavoriteView;p:Palette;all:Benefit[];saved:string[];banks:string[];cards:WalletCard[];today:string;extra:Extra;patch:Patch;renderCoupon:(o:Benefit)=>React.ReactNode;seed:PlanSeed|null;clearSeed:()=>void;openOffer:(o:Benefit,date?:string)=>void;goAgenda:()=>void;memberSaved:string[];toggleMember:(id:string)=>void;goDiscover:()=>void;goBenefits:()=>void}){
+export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,renderCoupon,seed,clearSeed,openOffer,memberSaved,toggleMember,goDiscover,goBenefits,goAgenda,initialView='bank',follows,goFollows}:{follows?:number;goFollows:()=>void;initialView?:FavoriteView;p:Palette;all:Benefit[];saved:string[];banks:string[];cards:WalletCard[];today:string;extra:Extra;patch:Patch;renderCoupon:(o:Benefit)=>React.ReactNode;seed:PlanSeed|null;clearSeed:()=>void;openOffer:(o:Benefit,date?:string)=>void;goAgenda:()=>void;memberSaved:string[];toggleMember:(id:string)=>void;goDiscover:()=>void;goBenefits:()=>void}){
  const [q,setQ]=useState(''),[period,setPeriod]=useState('all'),[only,setOnly]=useState(false),[filters,setFilters]=useState(false),[bank,setBank]=useState(''),[cat,setCat]=useState('');
  const [view,setView]=useState<string>(seed?'plans':initialView),[limit,setLimit]=useState(15);
  const [editor,setEditor]=useState(!!seed),[editing,setEditing]=useState(''),[name,setName]=useState(seed?all.find(o=>o.id===seed.offerId)?.name.trim().slice(0,60)||'':''),[date,setDate]=useState(seed?.date||today),[chosen,setChosen]=useState<string[]>(seed?[seed.offerId]:[]);
@@ -49,11 +49,11 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
  const savePlan=()=>{
   if(!name.trim()||!screenCore.validDate(date)||date<today){Alert.alert('Revisa el nombre y la fecha','Elige una fecha desde hoy.');return}
   const offerIds=candidates.filter(o=>chosen.includes(o.id)).map(o=>o.id);
-  if(!offerIds.length){Alert.alert('Agrega beneficios con fecha confirmada','Selecciona al menos una ficha con calendario respaldado para la fecha.');return}
+  if(!offerIds.length){Alert.alert('Agrega beneficios con fecha confirmada','Elige al menos un descuento confirmado para ese día.');return}
   patch(x=>({...x,plans:[...x.plans.filter(v=>v.id!==editing),{id:editing||id(),name:name.trim().slice(0,60),date,offerIds}]}));setEditor(false);clearSeed();
  };
  return <>
-  <Segments p={p} value={view} options={[{id:'bank',label:'Bancos ('+favs.length+')'},{id:'municipal',label:'Vecinales'},{id:'telefonia',label:'Telefonía'},{id:'plans',label:'Mis planes'}]} onChange={setView}/>
+  <Segments p={p} value={view} options={[{id:'bank',label:'Bancos'},{id:'municipal',label:'Vecinales'},{id:'telefonia',label:'Telefonía'},{id:'plans',label:'Mis planes'}]} onChange={setView}/>
   {view==='plans'&&<Panel p={p} style={{gap:14}}>
    <Row style={{justifyContent:'space-between'}}><Head p={p}>Mis planes</Head><RButton p={p} title="Crear plan" primary onPress={()=>edit()}/></Row>
    <Hint p={p}>Agrupa favoritos por ocasión o agrega beneficios desde su ficha. Revisa las condiciones antes de pagar.</Hint>
@@ -68,24 +68,21 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
   </Panel>}
   {(view==='municipal'||view==='telefonia')&&<>
    {memberLive.map(({program,item})=>{const k=experience.memberKey(program.id,item.id);return <MemberBenefitCard p={p} day={today} key={k} program={program} item={item} saved onSave={()=>toggleMember(k)}/>})}
-   {!!memberArchived.length&&<Panel p={p}><Head p={p}>Por verificar</Head><Hint p={p}>Estas fichas guardadas ya no tienen una revisión reciente o publicada.</Hint>{memberArchived.map(item=><Row key={item.key}><View style={{flex:1}}><RText p={p}>{item.name}</RText><Hint p={p}>{item.provider}</Hint></View><RButton p={p} title="Quitar" onPress={()=>toggleMember(item.key)}/></Row>)}</Panel>}
-   {!memberLive.length&&!memberArchived.length&&<Panel p={p}><Head p={p}>Guarda tus convenios favoritos</Head><Hint p={p}>{view==='municipal'?'Toca el corazón de una ficha vecinal.':'Toca el corazón de una ficha de telecomunicaciones.'}</Hint><RButton p={p} title="Ver mis beneficios" primary onPress={goBenefits}/></Panel>}
+   {!!memberArchived.length&&<Panel p={p}><Head p={p}>Por verificar</Head><Hint p={p}>Los guardaste, pero no los hemos podido revisar esta semana.</Hint>{memberArchived.map(item=><Row key={item.key}><View style={{flex:1}}><RText p={p}>{item.name}</RText><Hint p={p}>{item.provider}</Hint></View><RButton p={p} title="Quitar" onPress={()=>toggleMember(item.key)}/></Row>)}</Panel>}
+   {!memberLive.length&&!memberArchived.length&&<Empty p={p} icon="heart" title={view==='municipal'?'Sin favoritos vecinales':'Sin favoritos de telefonía'} text="Toca el corazón en un beneficio para guardarlo aquí." action="Ver mis beneficios" onPress={goBenefits}/>}
   </>}
-  {view==='bank'&&!favs.length&&<Panel p={p} style={{borderStyle:'dashed',alignItems:'center',paddingVertical:29,gap:14}}><RefIcon name="heart" color={p.gold} size={33}/><Head p={p}>Aún no tienes favoritos</Head><RText p={p} style={{fontSize:13,lineHeight:19,color:p.muted,textAlign:'center'}}>Toca el corazón en un descuento para guardarlo aquí.</RText><RButton p={p} title="Explorar beneficios" primary onPress={goDiscover}/></Panel>}
+  {view==='bank'&&!favs.length&&<Empty p={p} icon="heart" title="Aún no tienes favoritos" text="Toca el corazón en un descuento para guardarlo aquí." action="Explorar descuentos" onPress={goDiscover}/>}
   {view==='bank'&&favs.length>0&&<>
-  <RButton p={p} title="Agenda de mis favoritos" icon="calendar" onPress={goAgenda}/>
-  <Row style={{justifyContent:'space-between',marginTop:4}}><Head p={p}>Tu lista de beneficios</Head><Hint p={p}>{rows.length} {rows.length===1?'beneficio':'beneficios'}</Hint></Row>
-  <Panel p={p} style={{gap:12,padding:10}}>
-   <Row style={{paddingHorizontal:10,minHeight:47}}><RefIcon name="search" color={p.muted} size={20}/><TextInput accessibilityLabel="Buscar favoritos" value={q} onChangeText={setQ} placeholder="Buscar beneficios" placeholderTextColor={p.muted} style={{flex:1,color:p.ink,fontSize:13.5}}/></Row>
-   <View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{[['all','Todos'],['today','Hoy'],['week','7 días'],['month','Este mes'],['archived','Por verificar']].map(([v,t])=><RButton key={v} p={p} title={t} active={period===v} onPress={()=>setPeriod(v)}/>)}</View>
-   <Hint p={p}>Los períodos muestran días de calendario confirmados; «Todos» conserva también fichas por verificar.</Hint>
-   <Row style={{justifyContent:'space-between',gap:5,flexWrap:'wrap'}}><Check p={p} label={'Solo mis bancos ('+banks.length+')'} checked={only} onPress={()=>setOnly(!only)}/><Row style={{gap:5}}><RButton p={p} title={'Filtros'+(only||bank||cat||period!=='all'?' · activos':'')} icon="filter" onPress={()=>setFilters(!filters)}/><Pressable onPress={reset}><RText p={p} style={{fontSize:13,color:p.gold,fontWeight:'700'}}>Limpiar</RText></Pressable></Row></Row>
-   {filters&&<><Choice p={p} label="Banco" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.bank))])]} value={bank} onChange={setBank}/><Choice p={p} label="Rubro" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.category))])]} value={cat} onChange={setCat}/></>}
-  </Panel>
-  {rows.length?<Grid>{rows.slice(0,limit).map(renderCoupon)}</Grid>:<Panel p={p} style={{borderStyle:'dashed',alignItems:'center',paddingVertical:29,gap:14}}><RefIcon name="search" color={p.muted} size={33}/><Head p={p}>Sin beneficios para mostrar</Head><Hint p={p}>Prueba otro período o cambia los filtros.</Hint><RButton p={p} title="Restablecer filtros" primary onPress={reset}/></Panel>}
+  {favs.length>5&&<>
+   <Row><View style={{flex:1}}><SearchField p={p} label="Buscar favoritos" placeholder="Buscar en favoritos" value={q} onChange={setQ}/></View><Pressable accessibilityRole="button" accessibilityLabel="Filtrar favoritos" accessibilityState={{expanded:filters}} onPress={()=>setFilters(!filters)} style={pressed({width:48,height:48,borderRadius:24,borderWidth:1,borderColor:only||bank||cat?p.gold:p.line,backgroundColor:p.surface,alignItems:'center',justifyContent:'center'})}><RefIcon name="filter" color={only||bank||cat?p.gold:p.ink} size={20}/></Pressable></Row>
+   {filters&&<Panel p={p}><Check p={p} label="Solo mis bancos" checked={only} onPress={()=>setOnly(!only)}/><Choice p={p} label="Banco" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.bank))])]} value={bank} onChange={setBank}/><Choice p={p} label="Rubro" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.category))])]} value={cat} onChange={setCat}/></Panel>}
+  </>}
+  {favs.length>1&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{[['all','Todos'],['today','Hoy'],['week','7 días'],['month','Este mes'],['archived','Por verificar']].filter(([v])=>v==='all'||v===period||experience.favoriteView(favs,v,today).length>0).map(([v,t])=><RButton key={v} p={p} title={t} active={period===v} onPress={()=>setPeriod(v)}/>)}</View>}
+  {rows.length?<Grid>{rows.slice(0,limit).map(renderCoupon)}</Grid>:<Empty p={p} icon="search" title="Nada por aquí" text="Prueba otro período o quita los filtros." action="Quitar filtros" onPress={reset}/>}
   {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+15)}/>}
   </>}
-  {saved.length>favs.length&&<Hint p={p}>Algunos favoritos ya no están presentes en el catálogo local.</Hint>}
+  {view==='bank'&&<Panel p={p} style={{gap:0,paddingVertical:3}}>{favs.length>0&&<ListRow p={p} first icon="calendar" title="Agenda de mis favoritos" onPress={goAgenda}/>}{follows!==undefined&&<ListRow p={p} first={!favs.length} icon="store" title="Comercios que sigo" detail={follows?String(follows):'Ninguno'} onPress={goFollows}/>}</Panel>}
+  {saved.length>favs.length&&<Hint p={p}>Algunos de tus favoritos ya terminaron.</Hint>}
  </>
 }
 export function SavingsScreen({initialMonth,importLink,p,today,entries,setEntries,extra,patch,onJump,seed,startPurchase,openOffer,all,goalCard,weeklyLink,assistantLink}:{initialMonth?:string;importLink?:React.ReactNode;assistantLink?:React.ReactNode;weeklyLink?:React.ReactNode;goalCard?:React.ReactNode;p:Palette;today:string;entries:Entry[];startPurchase?:boolean;setEntries:React.Dispatch<React.SetStateAction<Entry[]>>;extra:Extra;patch:Patch;onJump:(y:number)=>void;seed:OfferContext|null;openOffer:(o:Benefit)=>void;all:Benefit[]}){

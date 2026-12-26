@@ -28,7 +28,7 @@ export default function WatchScreen({p,today,state,rows,buckets,initialMode,even
  </Panel>;
  if(mode==='alert'&&event){
   const items=buckets[event];
-  return <><Panel p={p}><Head p={p}>{watchCore.eventTitle[event]}</Head><Hint p={p}>{items.length} fichas según tus preferencias actuales. {event==='new'?'Fichas detectadas al cargar el catálogo local, no fecha de lanzamiento.':event==='ending'?'Vigencia publicada hasta hoy o los próximos tres días.':'Calendario publicado para hoy.'}</Hint></Panel>
+  return <><Panel p={p}><Head p={p}>{watchCore.eventTitle[event]}</Head><Hint p={p}>{items.length} descuentos según tus preferencias actuales. {event==='new'?'Descuentos detectados al cargar el catálogo local, no fecha de lanzamiento.':event==='ending'?'Vigencia publicada hasta hoy o los próximos tres días.':'Calendario publicado para hoy.'}</Hint></Panel>
    {items.slice(0,limit).map(x=><View key={x.offer.id} style={{gap:5}}><Hint p={p}>{x.reasons.join(' · ')}</Hint>{renderCoupon(x.offer)}</View>)}
    {items.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+12)}/>}
    {!items.length&&<Panel p={p}><Head p={p}>No quedan coincidencias</Head><Hint p={p}>La fecha o tus preferencias pudieron cambiar.</Hint></Panel>}
@@ -54,7 +54,7 @@ export default function WatchScreen({p,today,state,rows,buckets,initialMode,even
    <RButton p={p} title="Ver mis avisos" icon="bell" primary onPress={onNotices}/>
   </>:<>
    {active?<><RButton p={p} title="‹ Comercios" onPress={()=>{setOpened('');setLimit(12)}}/>{card(active)}<Hint p={p}>Variantes de la ficha bancaria por nombre publicado. Revisa la fuente oficial antes de usar un beneficio.</Hint>{active.rows.slice(0,limit).map(renderCoupon)}{active.rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+12)}/>}</>:<>
-    <Panel p={p}><Head p={p}>{mode==='following'?following.length+' / '+watchCore.MAX_FOLLOWS+' comercios seguidos':'Encuentra tus comercios'}</Head><Hint p={p}>{mode==='following'?'El comercio permanece en tu lista aunque no tenga fichas recientes.':'Agrupados por nombre publicado; conserva cada ficha y sus requisitos.'}</Hint><Input p={p} label="Buscar comercio" value={query} onChange={v=>{setQuery(v);setLimit(12)}} placeholder="Ej. Copec o Cruz Verde" maxLength={100}/></Panel>
+    <Panel p={p}><Head p={p}>{mode==='following'?following.length+' / '+watchCore.MAX_FOLLOWS+' comercios seguidos':'Encuentra tus comercios'}</Head><Hint p={p}>{mode==='following'?'El comercio permanece en tu lista aunque no tenga descuentos recientes.':'Agrupados por nombre publicado; conserva cada ficha y sus requisitos.'}</Hint><Input p={p} label="Buscar comercio" value={query} onChange={v=>{setQuery(v);setLimit(12)}} placeholder="Ej. Copec o Cruz Verde" maxLength={100}/></Panel>
     {mode==='following'&&!following.length&&<Panel p={p}><Head p={p}>Aún no sigues comercios</Head><Hint p={p}>Sigue tus tiendas habituales para consultar sus descuentos y recibir avisos dentro de SaleGo.</Hint><RButton p={p} title="Explorar comercios" primary onPress={()=>change('explore')}/></Panel>}
     {shown.slice(0,limit).map(card)}
     {shown.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+12)}/>}

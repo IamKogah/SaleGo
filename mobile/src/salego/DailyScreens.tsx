@@ -1,11 +1,13 @@
 import React,{useState} from 'react';
-import {Pressable,View} from 'react-native';
+import {Pressable,TextInput,View} from 'react-native';
 import {Alert} from './alert';
-import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Input,Choice,Segments,NavigationRow} from './ReferenceUI';
+import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Input,Choice,Segments,NavigationRow,Empty,pressed} from './ReferenceUI';
 import {core} from './types';
 import {screenCore} from './screens-types';
 import {dailyCore,DailyState,ShoppingItem,Notice} from './daily-types';
 import {GogoLink} from './Gogo';
+import {copy} from './copy-types';
+import {shoppingCore} from './shopping-types';
 
 type Patch=React.Dispatch<React.SetStateAction<DailyState>>;
 const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
@@ -25,7 +27,7 @@ export function DailyOverview({p,daily,unread,actual,onList,onNotices,onSavings,
  </Panel>;
 }
 export function ShoppingScreen({p,daily,patch,onBrowse,onEdit}:{p:Palette;daily:DailyState;patch:Patch;onBrowse:(category:string)=>void;onEdit:()=>void}){
- const [filter,setFilter]=useState('pending'),[editing,setEditing]=useState<string|null>(null);
+ const [filter,setFilter]=useState('all'),[quick,setQuick]=useState(''),[editing,setEditing]=useState<string|null>(null);
  const [name,setName]=useState(''),[quantity,setQuantity]=useState(''),[category,setCategory]=useState('Súper');
  const items=daily.items,pending=items.filter(x=>!x.done).length;
  const shown=items.filter(x=>filter==='all'||(filter==='pending'?!x.done:x.done));
@@ -36,10 +38,19 @@ export function ShoppingScreen({p,daily,patch,onBrowse,onEdit}:{p:Palette;daily:
   if(!dailyCore.upsert(items,input,id)){Alert.alert('Revisa el artículo','Ingresa un nombre o elimina algún artículo si la lista está llena.');return}
   patch(v=>({...v,items:dailyCore.upsert(v.items,input,id)||v.items}));setEditing(null);setFilter('all');
  };
+ const add=(text:string)=>{
+  const input=shoppingCore.parse(text);if(!input)return;
+  const id=newId();
+  if(!dailyCore.upsert(items,input,id)){Alert.alert('Tu lista está llena','Quita algún artículo para agregar otro.');return}
+  patch(v=>({...v,items:dailyCore.upsert(v.items,input,id)||v.items}));setQuick('');if(filter==='done')setFilter('all');
+ };
+ const ideas=['Pan','Leche','Huevos','Arroz','Detergente','Papel higiénico'].filter(x=>!items.some(y=>core.norm(y.name)===core.norm(x)));
  return <>
   <Panel p={p}>
-   <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>{pending} pendientes</Head><Hint p={p}>{items.length-pending} de {items.length} completados</Hint></View><RButton p={p} title="Añadir" primary icon="cart" onPress={()=>begin()}/></Row>
-   <Progress p={p} percent={items.length?Math.round((items.length-pending)/items.length*100):0}/>
+   <Row style={{gap:8}}><TextInput accessibilityLabel="Agregar a la lista" value={quick} onChangeText={setQuick} onSubmitEditing={()=>add(quick)} submitBehavior="submit" returnKeyType="done" placeholder="Agrega algo. Ej.: 2 kg de arroz" placeholderTextColor={p.muted} maxLength={130} style={{flex:1,minWidth:0,minHeight:48,borderRadius:14,borderWidth:1,borderColor:p.line,backgroundColor:p.input,color:p.ink,fontSize:15,paddingHorizontal:14}}/><Pressable accessibilityRole="button" accessibilityLabel="Agregar" accessibilityState={{disabled:!quick.trim()}} disabled={!quick.trim()} onPress={()=>add(quick)} style={pressed({width:48,height:48,borderRadius:24,alignItems:'center',justifyContent:'center',backgroundColor:p.gold,opacity:quick.trim()?1:.45})}><RefIcon name="plus" size={22} color={p.onAccent}/></Pressable></Row>
+   {items.length<3&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{ideas.map(x=><RButton key={x} p={p} title={x} icon="plus" onPress={()=>add(x)}/>)}</View>}
+   {items.length>0&&<Row style={{justifyContent:'space-between'}}><Head p={p}>{pending?copy.plural(pending,'pendiente','pendientes'):'¡Lista completa!'}</Head><Hint p={p}>{items.length-pending} de {items.length}</Hint></Row>}
+   {items.length>0&&<Progress p={p} percent={items.length?Math.round((items.length-pending)/items.length*100):0}/>}
    {editing!==null&&<View style={{gap:10,borderTopWidth:1,borderColor:p.line,paddingTop:12}}>
     <Head p={p}>{editing?'Editar artículo':'Nuevo artículo'}</Head>
     <Input p={p} label="¿Qué necesitas?" value={name} onChange={setName} placeholder="Ej. detergente" maxLength={100}/>
@@ -47,7 +58,7 @@ export function ShoppingScreen({p,daily,patch,onBrowse,onEdit}:{p:Palette;daily:
     <Choice p={p} label="Rubro" options={options} value={category} onChange={setCategory}/>
     <Row><RButton p={p} primary title="Guardar" style={{flex:1}} onPress={store}/><RButton p={p} title="Cancelar" style={{flex:1}} onPress={()=>setEditing(null)}/></Row>
    </View>}
-   <Segments p={p} value={filter} options={[{id:'pending',label:'Pendientes'},{id:'all',label:'Todos'},{id:'done',label:'Listos'}]} onChange={setFilter}/>
+   {items.length>4&&<Segments p={p} value={filter} options={[{id:'all',label:'Todos'},{id:'pending',label:'Pendientes'},{id:'done',label:'Listos'}]} onChange={setFilter}/>}
   </Panel>
   {options.map(({id:cat})=>{
    const group=shown.filter(x=>x.category===cat);if(!group.length)return null;
@@ -59,13 +70,13 @@ export function ShoppingScreen({p,daily,patch,onBrowse,onEdit}:{p:Palette;daily:
       <View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'700',color:x.done?p.muted:p.ink,textDecorationLine:x.done?'line-through':'none'}}>{x.name}</RText>{!!x.quantity&&<Hint p={p}>{x.quantity}</Hint>}</View>
      </Pressable>
      <RButton p={p} title="Editar" onPress={()=>begin(x)}/>
-     <Pressable accessibilityRole="button" accessibilityLabel={'Eliminar '+x.name} onPress={()=>Alert.alert('Eliminar artículo',x.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>{patch(v=>({...v,items:v.items.filter(y=>y.id!==x.id)}));if(editing===x.id)setEditing(null)}}])} style={{minWidth:44,minHeight:44,alignItems:'center',justifyContent:'center'}}><RText p={p} style={{fontSize:22,color:p.muted}}>×</RText></Pressable>
+     <Pressable accessibilityRole="button" accessibilityLabel={'Eliminar '+x.name} onPress={()=>Alert.alert('Eliminar artículo',x.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>{patch(v=>({...v,items:v.items.filter(y=>y.id!==x.id)}));if(editing===x.id)setEditing(null)}}])} style={{minWidth:44,minHeight:44,alignItems:'center',justifyContent:'center'}}><RefIcon name="trash" size={20} color={p.muted}/></Pressable>
     </Row>)}
    </Panel>
   })}
-  {!shown.length&&<Panel p={p}><Head p={p}>{items.length?'No hay artículos en esta vista':'Tu lista está vacía'}</Head><Hint p={p}>{items.length?'Cambia el filtro para consultar tus artículos.':'Añade lo que necesitas y consulta las ofertas de cada rubro.'}</Hint></Panel>}
+  {!shown.length&&(items.length?<Empty p={p} icon="check" title={filter==='pending'?'No te falta nada':'Aún no marcas nada'} text="Mira todos los artículos de tu lista." action="Ver todos" onPress={()=>setFilter('all')}/>:<Empty p={p} icon="cart" title="Tu lista está vacía" text="Escribe lo que necesitas y te mostramos los descuentos de ese rubro."/>)}
   {!!items.length&&pending<items.length&&<RButton p={p} title="Reutilizar lista" icon="check" onPress={()=>Alert.alert('Reutilizar lista','Conserva todos los artículos y vuelve a marcarlos como pendientes.',[{text:'Cancelar',style:'cancel'},{text:'Reutilizar',onPress:()=>{patch(v=>({...v,items:dailyCore.reuse(v.items)}));setFilter('pending')}}])}/>}
-  <Hint p={p}>La lista se guarda en este dispositivo. Los descuentos corresponden al rubro, no necesariamente al artículo anotado.</Hint>
+  <Hint p={p}>Se guarda en este dispositivo. Los descuentos son del rubro, no de cada artículo.</Hint>
  </>;
 }
 function Progress({p,percent}:{p:Palette;percent:number}){
@@ -84,15 +95,15 @@ export function NoticeCenter({p,alerts,unreadIds,paused,onSettings,onReadAll,onO
  const [filter,setFilter]=useState('all'),[limit,setLimit]=useState(15);
  const visible=alerts.filter(n=>filter==='all'||(filter==='personal'?n.kind==='watch':n.kind!=='watch'));
  return <>
-  <Hint p={p}>Avisos locales de SaleGo. No son notificaciones push.</Hint>
-  {onSettings&&<RButton p={p} title="Configurar avisos" icon="settings" onPress={onSettings}/>}
   {paused?<Panel p={p}><Head p={p}>Avisos en pausa</Head><Hint p={p}>Puedes reactivarlos desde Configurar avisos.</Hint></Panel>:<>
-   <Segments p={p} options={[{id:'all',label:'Todos'},{id:'personal',label:'Para ti'},{id:'other',label:'Guardados y planes'}]} value={filter} onChange={v=>{setFilter(v);setLimit(15)}}/>
-   <Row style={{justifyContent:'space-between',flexWrap:'wrap'}}><Head p={p}>{unreadIds.length} sin leer</Head>{!!unreadIds.length&&<RButton p={p} title="Marcar todo como leído" icon="check" onPress={onReadAll}/>}</Row>
+   {alerts.length>3&&<Segments p={p} options={[{id:'all',label:'Todos'},{id:'personal',label:'Para ti'},{id:'other',label:'Guardados'}]} value={filter} onChange={v=>{setFilter(v);setLimit(15)}}/>}
+   {!!alerts.length&&<Row style={{justifyContent:'space-between',flexWrap:'wrap'}}><Head p={p}>{unreadIds.length?unreadIds.length+' sin leer':'Todo leído'}</Head>{!!unreadIds.length&&<RButton p={p} title="Marcar como leído" icon="check" onPress={onReadAll}/>}</Row>}
    {visible.length?visible.slice(0,limit).map(n=><Panel p={p} key={n.id} style={{paddingVertical:5,borderColor:unreadIds.includes(n.id)?p.gold:p.line}}>
     <NavigationRow p={p} icon={n.kind==='watch'?'bell':n.kind==='plans'||n.kind==='agenda'?'calendar':n.kind==='offer'?'heart':'card'} title={n.title} subtitle={n.description} onPress={()=>onOpen(n)}/>
-   </Panel>):<Panel p={p}><Head p={p}>Estás al día</Head><Hint p={p}>{filter==='personal'?'Sigue comercios o activa rubros de interés para recibir avisos de fichas revisadas.':'No tienes avisos en esta vista.'}</Hint></Panel>}
+   </Panel>):<Empty p={p} icon="bell" title="Estás al día" text="Sigue comercios o guarda favoritos y te avisamos aquí cuando tengan descuento o estén por terminar."/>}
    {visible.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+15)}/>}
   </>}
+  {onSettings&&<RButton p={p} title="Configurar avisos" icon="settings" onPress={onSettings}/>}
+  <Hint p={p}>Los avisos aparecen dentro de la app, no como notificaciones del teléfono.</Hint>
  </>;
 }
