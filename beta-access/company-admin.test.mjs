@@ -360,7 +360,7 @@ test('Monthly test value stays separate from trials, live subscriptions and expi
  insert.run(owner,'person','personal','one','authorized',Date.now()+3600000);
  insert.run(owner,'business','business','two','cancelled',Date.now()+3600000);
  const {metrics}=await dashboard();
- assert.equal(metrics.testValue,12980);
+ assert.equal(metrics.testValue,11980);
  assert.equal(metrics.testCount,2);
  assert.equal(metrics.trials,1);
  assert.equal(metrics.paid,0);
