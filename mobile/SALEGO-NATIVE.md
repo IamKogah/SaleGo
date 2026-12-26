@@ -25,6 +25,17 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-24 · Smart Daily
+
+Actualiza con Metro detenido; conserva manifiestos y adaptador SecureStore locales. Desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`, y si pasan, `npx.cmd expo start --go --lan --clear`. 150/150 pruebas de lógica (8 nuevas); sintaxis TSX/typecheck/lint/smoke no disponibles aquí, prueba física pendiente.
+
+Recorrido de prueba en iPhone:
+1. Inicio → Tu día → Lista de compras (también desde Menú). Añade artículos en dos rubros con cantidades, edita uno, marca listo, filtra pendientes/listos y reutiliza. Verifica que no se pierdan al volver a abrir Expo Go.
+2. Ver descuentos en el encabezado de un rubro abre Inicio filtrado; consulta condiciones. Regresa con Volver a mi lista. No se afirma un descuento sobre un artículo concreto.
+3. Campana/Tus avisos: guarda un beneficio con calendario confirmado hoy o próximo término y crea un plan hoy/mañana; comprueba avisos y acceso al destino. Marca todo leído, confirma que sigue la lista y desaparece el punto de la campana. Los avisos de campañas vecinales/telefonía no confirman elegibilidad. Solo dentro de la app.
+4. Mi ahorro → Mi meta mensual: define un monto de prueba y registra una compra con ahorro real; verifica progreso, edita/quita meta y elimina registros de prueba. El progreso corresponde al mes actual aunque explores otro mes; simulaciones no suman.
+5. Cierra/reabre, cambia apariencias y comprueba las funciones previas de cuenta, empresas, favoritos y billetera. No hay nuevos permisos, pagos, dependencias ni publicación.
+
 ## MX-23 · Smart Discovery & Purchase Journey
 
 Actualiza con Metro detenido y mantén los manifiestos y adaptador SecureStore locales. Desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`, y si los controles pasan, `npx.cmd expo start --go --lan --clear`. Pruebas en ingeniería: 142/142, 11 nuevas. No se realizaron sintaxis TSX, typecheck/lint/smoke ni ejecución física en este entorno.

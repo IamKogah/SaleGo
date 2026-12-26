@@ -328,3 +328,71 @@ test('MX-23 no acepta editar compras con montos inválidos o fecha futura',()=>{
  for(const override of [{date:'2027-01-01'},{saved:'-500'},{paid:'abc'},{name:''},{category:'Inválida'}])assert.equal(screen23.revisePurchase(old,{...good,...override},agendaToday),null);
  assert.equal(screen23.revisePurchase(null,good,agendaToday),null);
 });
+
+const daily24=require('../src/salego/daily-core');
+const day24='2026-12-26';
+const favorite24={...promo,id:'fav24',name:'Mercado',checked:day24,start:day24,end:'2026-12-29',days:[0,1,2,3,4,5,6]};
+const item24={id:'x',name:' Arroz ',category:'Súper',quantity:' 2 kg ',done:false};
+test('MX-24 migra datos ausentes y depura lista, meta y avisos sin mutar originales',()=>{
+ assert.deepEqual(daily24.clean(null),{items:[],goal:null,readDay:'',readIds:[]});
+ const raw={items:[item24,{...item24,name:'Duplicado'},{...item24,id:'bad',category:'incorrecta'},null],goal:-1,readDay:'2026-02-30',readIds:['x']};
+ const before=JSON.stringify(raw),cleaned=daily24.clean(raw);
+ assert.deepEqual(cleaned.items,[{...item24,name:'Arroz',quantity:'2 kg'}]);
+ assert.equal(cleaned.goal,null);assert.equal(cleaned.readDay,'');assert.deepEqual(cleaned.readIds,[]);assert.equal(JSON.stringify(raw),before);
+});
+test('MX-24 lista crea, edita en el mismo ID, completa, elimina y reutiliza',()=>{
+ const first=daily24.upsert([],item24,'x'),checked=daily24.toggle(first,'x');
+ assert.equal(checked[0].done,true);assert.equal(first[0].done,false);
+ const edited=daily24.upsert(checked,{name:'Pasta',category:'Súper',quantity:'1'},'x');
+ assert.deepEqual(edited,[{id:'x',name:'Pasta',category:'Súper',quantity:'1',done:true}]);
+ assert.deepEqual(daily24.reuse(edited),[{...edited[0],done:false}]);
+ assert.deepEqual(edited.filter(x=>x.id!=='x'),[]);
+ assert.equal(daily24.upsert(first,{...item24,name:'   '},'b'),null);
+});
+test('MX-24 límite de lista no elimina artículos ni impide editar al alcanzar capacidad',()=>{
+ const all=Array.from({length:daily24.MAX_ITEMS},(_,i)=>({...item24,id:String(i)}));
+ assert.equal(daily24.upsert(all,item24,'new'),null);
+ assert.equal(daily24.upsert(all,{...item24,name:'Editado'},'0').length,all.length);
+ assert.equal(daily24.clean({items:[...all,item24]}).items.length,all.length);
+});
+test('MX-24 agenda del día y término de vigencia se distinguen, no notifica ofertas no guardadas, vencidas o sin revisión',()=>{
+ const rows=[favorite24,{...favorite24,id:'unknown',days:[]},{...favorite24,id:'private',paid_only:true},
+  {...favorite24,id:'old',checked:'2026-12-01'},{...favorite24,id:'expired',end:'2026-12-25'},
+  {...favorite24,id:'unsaved'}];
+ const a=daily24.notices(rows,rows.slice(0,-1).map(o=>o.id),[],[],[],[],[],day24);
+ assert.equal(a.filter(n=>n.kind==='agenda').length,1);
+ assert.match(a.find(n=>n.kind==='agenda').title,/^1 favorito /);
+ assert.deepEqual(a.filter(n=>n.kind==='offer').map(n=>n.offerId),['fav24','unknown']);
+ assert.equal(daily24.notices(rows,[],[],[],[],[],[],day24).length,0);
+});
+test('MX-24 planes de hoy o mañana conservan recordatorio cuando falta un calendario confirmado',()=>{
+ const plans=[{id:'today',name:'Compra',date:day24,offerIds:['fav24']},{id:'tomorrow',name:'Salida',date:'2026-12-27',offerIds:['missing']},{id:'old',name:'Anterior',date:'2026-12-25',offerIds:[]},{id:'later',name:'Próximo',date:'2027-01-01',offerIds:[]}];
+ const a=daily24.notices([favorite24],[],plans,[],[],[],[],day24);
+ assert.deepEqual(a.map(n=>n.kind),['plans','plans']);
+ assert.match(a[0].description,/1 de 1/);assert.match(a[1].description,/0 de 1/);
+});
+test('MX-24 membresías solo avisan campañas guardadas, fechadas y recientes sin afirmar elegibilidad',()=>{
+ const program={id:'tel',kind:'telefonia',name:'Telco'};
+ const campaign={id:'campaign',programId:program.id,name:'Prueba',provider:'Telco',category:'Compras',discount:'25%',start:day24,end:'2026-12-28',checked:day24,windowLabel:'diciembre',requirement:'clientes',terms:'términos',url:'https://example.com',scope:'conditional',status:'verified'};
+ const undated={id:'directory',programId:program.id,name:'Directorio',category:'Compras',offerLabel:'beneficio',checked:day24,requirement:'clientes',terms:'términos',url:'https://example.com',status:'published'};
+ const a=daily24.notices([],[],[],['tel:campaign','tel:directory','tel:old'],[program],[campaign,{...campaign,id:'old',checked:'2026-12-01'}],[undated],day24);
+ assert.equal(a.length,1);assert.equal(a[0].kind,'telefonia');assert.match(a[0].description,/requisitos/);
+});
+test('MX-24 lecturas conservan avisos accesibles, distinguen nuevos y reinician al siguiente día',()=>{
+ const base=daily24.clean({items:[item24],goal:10000}),a=[{id:'a'},{id:'b'}];
+ const state=daily24.read(base,['a'],day24);
+ assert.deepEqual(daily24.unread(state,a,day24),[{id:'b'}]);
+ const done=daily24.read(state,['b','a'],day24);
+ assert.deepEqual(done.readIds,['a','b']);assert.equal(daily24.unread(done,a,day24).length,0);
+ assert.deepEqual(daily24.unread(done,a,'2026-12-27'),a);
+ assert.deepEqual(daily24.read(done,['b'],'2026-12-27').readIds,['b']);
+ assert.deepEqual(daily24.clean(JSON.parse(JSON.stringify(done))),done);
+ assert.equal(done.goal,base.goal);assert.deepEqual(done.items,base.items);
+});
+test('MX-24 meta de mes actual usa ahorro registrado y no estimado ni de otro mes',()=>{
+ const summary=c.summarize([{date:day24,amount:3000,paid:5000,estimate:10000},{date:'2026-11-30',amount:9000,paid:10000}],[],[],'2026-12');
+ assert.deepEqual(daily24.goalProgress(10000,summary.saved),{target:10000,saved:3000,remaining:7000,percent:30,reached:false});
+ assert.deepEqual(daily24.goalProgress(1000,3000),{target:1000,saved:3000,remaining:0,percent:100,reached:true});
+ for(const g of [null,0,-1,Infinity,1.5,'1000'])assert.equal(daily24.goalProgress(g,1000).target,null);
+ assert.equal(daily24.goalProgress(1000,NaN).saved,0);
+});

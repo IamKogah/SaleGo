@@ -13,6 +13,7 @@ import {ThemeId,themeCore} from './theme-types';
 import {Subscriptions,subscriptionCore} from './subscription-types';
 import {experience,OfferContext} from './experience-types';
 import type {PlanSeed} from './discovery-types';
+import type {FavoriteView} from './daily-types';
 import MemberBenefitCard from './MemberBenefitCard';
 import {Palette,RefIcon,RText,Head,Hint,Row,Panel,RButton,Input,Choice,ui,Segments,NavigationRow} from './ReferenceUI';
 const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
@@ -26,9 +27,9 @@ function Check({p,checked,onPress,label}:{p:Palette;checked:boolean;onPress:()=>
   <View style={{width:17,height:17,borderRadius:6,borderWidth:1,borderColor:checked?p.gold:p.line,backgroundColor:checked?p.gold:p.bg,alignItems:'center',justifyContent:'center'}}>{checked&&<RefIcon name="check" color={p.onAccent} size={15}/>}</View><RText p={p} style={{fontSize:13,flexShrink:1}}>{label}</RText>
  </Pressable>
 }
-export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,renderCoupon,seed,clearSeed,openOffer,memberSaved,toggleMember,goDiscover,goBenefits,goAgenda}:{p:Palette;all:Benefit[];saved:string[];banks:string[];cards:WalletCard[];today:string;extra:Extra;patch:Patch;renderCoupon:(o:Benefit)=>React.ReactNode;seed:PlanSeed|null;clearSeed:()=>void;openOffer:(o:Benefit,date?:string)=>void;goAgenda:()=>void;memberSaved:string[];toggleMember:(id:string)=>void;goDiscover:()=>void;goBenefits:()=>void}){
+export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,renderCoupon,seed,clearSeed,openOffer,memberSaved,toggleMember,goDiscover,goBenefits,goAgenda,initialView='bank'}:{initialView?:FavoriteView;p:Palette;all:Benefit[];saved:string[];banks:string[];cards:WalletCard[];today:string;extra:Extra;patch:Patch;renderCoupon:(o:Benefit)=>React.ReactNode;seed:PlanSeed|null;clearSeed:()=>void;openOffer:(o:Benefit,date?:string)=>void;goAgenda:()=>void;memberSaved:string[];toggleMember:(id:string)=>void;goDiscover:()=>void;goBenefits:()=>void}){
  const [q,setQ]=useState(''),[period,setPeriod]=useState('all'),[only,setOnly]=useState(false),[filters,setFilters]=useState(false),[bank,setBank]=useState(''),[cat,setCat]=useState('');
- const [view,setView]=useState(seed?'plans':'bank'),[limit,setLimit]=useState(15);
+ const [view,setView]=useState<string>(seed?'plans':initialView),[limit,setLimit]=useState(15);
  const [editor,setEditor]=useState(!!seed),[editing,setEditing]=useState(''),[name,setName]=useState(seed?all.find(o=>o.id===seed.offerId)?.name.trim().slice(0,60)||'':''),[date,setDate]=useState(seed?.date||today),[chosen,setChosen]=useState<string[]>(seed?[seed.offerId]:[]);
  const reset=()=>{setQ('');setPeriod('all');setOnly(false);setBank('');setCat('');setFilters(false)};
  const favs=all.filter(o=>saved.includes(o.id));
@@ -80,7 +81,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
   {saved.length>favs.length&&<Hint p={p}>Algunos favoritos ya no están presentes en el catálogo local.</Hint>}
  </>
 }
-export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,seed,startPurchase,openOffer,all}:{p:Palette;today:string;entries:Entry[];startPurchase?:boolean;setEntries:React.Dispatch<React.SetStateAction<Entry[]>>;extra:Extra;patch:Patch;onJump:(y:number)=>void;seed:OfferContext|null;openOffer:(o:Benefit)=>void;all:Benefit[]}){
+export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,seed,startPurchase,openOffer,all,goalCard}:{goalCard?:React.ReactNode;p:Palette;today:string;entries:Entry[];startPurchase?:boolean;setEntries:React.Dispatch<React.SetStateAction<Entry[]>>;extra:Extra;patch:Patch;onJump:(y:number)=>void;seed:OfferContext|null;openOffer:(o:Benefit)=>void;all:Benefit[]}){
  const [view,setView]=useState(seed?.mode==='simulate'?'simulator':'summary');
  const [context,setContext]=useState<OfferContext|null>(seed);
  const [month,setMonth]=useState(today.slice(0,7)),[editor,setEditor]=useState<'purchase'|'budget'|'income'|null>(seed?.mode==='purchase'||startPurchase?'purchase':null);
@@ -115,6 +116,7 @@ export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,see
     {editor==='income'?<><Input p={p} label="Descripción del ingreso" value={incomeName} onChange={setIncomeName} maxLength={100}/><Input p={p} label="Monto ($)" value={income} onChange={setIncome} numeric/><Input p={p} label="Fecha (AAAA-MM-DD)" value={date} onChange={setDate} maxLength={10}/></>:<Choice p={p} label="Rubro" options={opts(screenCore.CATEGORIES)} value={category} onChange={setCategory}/>}
     {editor==='budget'&&<><Hint p={p}>{monthLabel(month)}</Hint><Input p={p} label="Límite mensual ($)" value={budget} onChange={setBudget} numeric/></>}
     <RButton p={p} title="Guardar" primary onPress={editor==='budget'?saveLimit:editor==='income'?addIncome:record}/><RButton p={p} title="Cancelar" onPress={()=>{setEditor(null);setContext(null);setEditingEntryId('');setEstimate(undefined);setSuggestedPaid(undefined)}}/></Panel>}
+  {!editor&&goalCard}
   <Panel p={p} style={{gap:15}}>
    <Head p={p}>Tu mes</Head>
    <Row style={{justifyContent:'space-between'}}><RButton p={p} title="Anterior" onPress={()=>setMonth(v=>screenCore.monthShift(v,-1))}/><RText p={p} style={{fontWeight:'700',fontSize:14.5}}>{monthLabel(month)}</RText>{month<today.slice(0,7)&&<RButton p={p} title="Siguiente" onPress={()=>setMonth(v=>screenCore.monthShift(v,1))}/>}</Row>
