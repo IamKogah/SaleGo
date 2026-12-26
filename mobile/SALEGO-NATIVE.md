@@ -14,6 +14,7 @@ Set-Location mobile
 npm.cmd ci
 npx.cmd @expo/agent-cli status
 npm.cmd run test:native
+node scripts/check-syntax.cjs
 ```
 
 Para iniciar Expo Go, PC y teléfono deben estar en la misma red Wi-Fi; activa Red local para Expo Go en iOS. Si el iPhone muestra 5G y el proyecto se queda en Opening project, vuelve a conectarlo al Wi-Fi y escanea el QR actual:
@@ -28,6 +29,7 @@ Si no funciona la red local, el túnel publica una URL accesible desde Internet 
 
 - `npm run sync:native`: importa catálogo, suplementos, locales, SVG, iconos bancarios y reglas lifecycle696 de la web local; no modifica la web.
 - `npm run test:native`: pruebas de catálogo, membresías, billetera, planes y ahorro.
+- `node scripts/check-syntax.cjs`: comprobación de sintaxis de TypeScript/TSX con la dependencia de desarrollo ya instalada. No sustituye typecheck/lint ni la prueba real en Expo Go.
 - `npx @expo/agent-cli typecheck` y `npx @expo/agent-cli lint`: validaciones de código.
 - Probar las cinco pantallas en un dispositivo iOS y Android, con modo claro y oscuro, teclado, zona segura, listas largas y persistencia al cerrar y reabrir.
 - Confirmar el icono de la app en los dispositivos. El icono oficial existente se usa para iOS, Android y favicon; queda pendiente preparar un icono adaptativo Android y revisar el arranque en una compilación nativa.

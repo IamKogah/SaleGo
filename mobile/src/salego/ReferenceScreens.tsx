@@ -65,7 +65,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
    {filters&&<><Choice p={p} label="Banco" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.bank))])]} value={bank} onChange={setBank}/><Choice p={p} label="Rubro" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.category))])]} value={cat} onChange={setCat}/></>}
   </Panel>
   {rows.length?rows.slice(0,limit).map(renderCoupon):<Panel p={p} style={{borderStyle:'dashed',alignItems:'center',paddingVertical:29,gap:14}}><RefIcon name="search" color={p.muted} size={33}/><Head p={p}>Sin beneficios para mostrar</Head><Hint p={p}>Prueba otro período, cambia los filtros o actualiza el catálogo.</Hint><RButton p={p} title={favs.length?'Restablecer filtros':'Explorar beneficios'} primary onPress={favs.length?reset:goDiscover}/></Panel>}
-  {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+15)}/>
+  {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+15)}/>}
   </>}
   {saved.length>favs.length&&<Hint p={p}>Algunos favoritos ya no están presentes en el catálogo local.</Hint>}
  </>

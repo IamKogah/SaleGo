@@ -2,6 +2,11 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 25/12/2026 — MX-15.1 · Corrección de sintaxis de Favoritos
+
+- El fundador reportó una pantalla roja de Expo Go: Metro indicó SyntaxError de JSX en ReferenceScreens.tsx (69:2). Se corrigió el carácter de cierre `}` faltante en la condición del botón Mostrar más de favoritos bancarios. Se conservan funcionalidades, datos, precios, catálogo, dependencias y almacenamiento.
+- 68/68 pruebas de lógica siguen aprobadas. Se añade una comprobación de sintaxis para todos los archivos TypeScript/TSX de la app mediante TypeScript ya declarado como dependencia de desarrollo; desde Windows: `node scripts/check-syntax.cjs`. Este entorno no dispone de TypeScript instalado ni de acceso al registro npm; la verificación de sintaxis completa y el arranque real deben ejecutarse en el equipo del fundador. No se declara validación nativa aprobada. Sin cambios web, despliegue, cobros ni gastos.
+
 ## 25/12/2026 — MX-15 · Pure Experience móvil: navegación y recorridos unificados
 
 - El fundador confirmó MX-14 funcionando en Expo Go tras volver a conectar el iPhone a Wi-Fi. Se mantienen las cinco secciones y la identidad Ink & Butter. Inicio más compacto: resumen de ahorro manual del mes, acceso a Mis beneficios con contador de fichas declaradas, buscador compacto, categorías, filtros segmentados Todos/Hoy/Mis bancos/Ranking, limpieza y estados vacíos. Los intereses de Mi cuenta ahora priorizan resultados dentro del mismo estado de calendario, sin ocultar descuentos ni modificar el ranking de porcentajes. Se conservan filtros de banco, categoría y tarjetas, avisos y campañas con requisitos.
