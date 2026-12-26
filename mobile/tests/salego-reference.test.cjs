@@ -655,3 +655,102 @@ test('MX-27 catálogo real conserva gates y muestra Movistar como directorio sep
  const grocery=search27.searchCatalog({...input,query:'súper'});
  assert.ok(grocery.bank.length>0);assert.ok(grocery.bank.every(x=>catalogCore23.eligible(x,today)));
 });
+
+const watch28=require('../src/salego/watch-core');
+const shop28={...agendaOffer,id:'shop28',name:'Cruz Verde — miércoles',category:'Farmacias'};
+const shopOther28={...shop28,id:'shopOther28',name:'Cruz Verde — pago Bci',card:'Débito',end:'2027-01-01'};
+const near28={...shop28,id:'near28',end:'2026-12-31',days:[]};
+const other28={...agendaOffer,id:'other28',name:'Otra farmacia',category:'Farmacias'};
+const stale28={...shop28,id:'stale28',checked:'2026-12-01'};
+const private28={...shop28,id:'private28',paid_only:true};
+const rows28=[shop28,shopOther28,near28,other28,stale28,private28];
+const initial28=watch28.observe(watch28.clean(null),rows28,agendaToday);
+const followed28=watch28.toggle(initial28,'cruz verde',rows28,agendaToday).state;
+const input28={rows:rows28,state:followed28,today:agendaToday,banks:['Bci'],cards:[],interests:[],saved:[]};
+const pick28=(p,patch={})=>watch28.personalized({...input28,...patch,state:{...followed28,...patch.state,prefs:{...followed28.prefs,...p}}});
+test('MX-28 migración conserva recordatorios existentes y no crea novedades al instalar',()=>{
+ assert.deepEqual(initial28.added,[]);assert.equal(initial28.prefs.favorites,true);assert.equal(initial28.prefs.plans,true);assert.equal(initial28.prefs.interests,false);assert.equal(initial28.prefs.paused,false);
+ assert.equal(watch28.personalized({...input28,state:initial28}).today.length,0);
+ const baseline=watch28.clean({follows:[{key:'cruz verde',label:'Cruz Verde'},{key:'cruz verde',label:'Cruz Verde'},{key:'bad',label:'wrong'}],prefs:{interests:'true',paused:true}});
+ assert.equal(baseline.follows.length,1);assert.equal(baseline.prefs.interests,false);assert.equal(baseline.prefs.paused,true);
+});
+test('MX-28 agrupa variantes explícitas por nombre normalizado sin mezclar marcas parecidas',()=>{
+ assert.equal(watch28.merchantKey({name:' Crúz  Verde — Otra campaña'}),'cruz verde');
+ assert.notEqual(watch28.merchantKey({name:'Cruz Verde Express'}),'cruz verde');
+ const group=watch28.directory([...rows28,shop28],followed28,agendaToday).find(g=>g.key==='cruz verde');
+ assert.equal(group.followed,true);assert.deepEqual(group.rows.map(x=>x.id),['shop28','shopOther28','near28']);assert.equal(watch28.directory(rows28,followed28,agendaToday).length,2);
+});
+test('MX-28 seguir y dejar de seguir no altera favoritos ni depende de que continúe el beneficio',()=>{
+ const absent=watch28.directory([],followed28,agendaToday)[0];assert.equal(absent.key,'cruz verde');assert.equal(absent.rows.length,0);
+ assert.equal(watch28.toggle(followed28,'cruz verde',[],agendaToday).status,'removed');
+ assert.equal(watch28.toggle(initial28,'cruz verde',[stale28],agendaToday).status,'unavailable');
+ assert.equal(watch28.toggle(initial28,'unknown',rows28,agendaToday).state,initial28);
+ assert.equal(watch28.clean(JSON.parse(JSON.stringify(followed28))).follows[0].label,'Cruz Verde');
+});
+test('MX-28 límite de 50 no elimina seguimiento previo y conserva la acción de quitar',()=>{
+ const state={...initial28,follows:Array.from({length:watch28.MAX_FOLLOWS},(_,i)=>({key:'merchant'+i,label:'merchant'+i}))};
+ assert.equal(watch28.toggle(state,'cruz verde',rows28,agendaToday).status,'full');
+ assert.equal(watch28.toggle(state,'merchant0',rows28,agendaToday).state.follows.length,49);
+});
+test('MX-28 personaliza por comercio y separa vencimiento de hoy sin incluir privadas ni obsoletas',()=>{
+ const r=pick28({});
+ assert.deepEqual(r.ending.map(x=>x.offer.id).sort(),['near28','shopOther28']);
+ assert.deepEqual(r.today.map(x=>x.offer.id),['shop28']);
+ assert.deepEqual(r.today[0].reasons,['Comercio seguido']);assert.equal(r.new.length,0);
+});
+test('MX-28 si solo activa hoy, omite fechas sin calendario y horario limitado',()=>{
+ const r=pick28({ending:false},{rows:[...rows28,{...shop28,id:'hours28',hours:[{start:'10:00',end:'11:00'}]}]});
+ assert.deepEqual(r.today.map(x=>x.offer.id).sort(),['shop28','shopOther28']);assert.equal(r.ending.length,0);
+});
+test('MX-28 rubros son voluntarios, usan la misma configuración y combinan razones sin duplicar',()=>{
+ assert.equal(pick28({},{interests:['Farmacias']}).today.some(x=>x.offer.id===other28.id),false);
+ const r=pick28({interests:true},{interests:['Farmacias']});
+ assert.ok(r.today.find(x=>x.offer.id===other28.id));assert.deepEqual(r.today.find(x=>x.offer.id===shop28.id).reasons,['Comercio seguido','Rubro de interés']);
+ assert.deepEqual(pick28({followed:false,interests:true},{interests:['Farmacias']}).today.find(x=>x.offer.id===shop28.id).reasons,['Rubro de interés']);
+});
+test('MX-28 filtro billetera descarta incompatibilidades conocidas y no presupone tarjeta',()=>{
+ const result=pick28({mine:true},{cards:[{bank:'Bci',type:'Crédito',network:'',tier:'',plan:''}]});
+ assert.ok(!result.ending.some(x=>x.offer.id===shopOther28.id));
+ assert.deepEqual(pick28({mine:true},{banks:[],cards:[]}),{new:[],ending:[],today:[]});
+});
+test('MX-28 no duplica calendario/vencimiento de favoritos ya notificados, respeta su ajuste',()=>{
+ assert.equal(pick28({},{saved:[shop28.id,near28.id]}).today.length,0);
+ assert.equal(pick28({},{saved:[shop28.id,near28.id]}).ending.some(x=>x.offer.id===near28.id),false);
+ assert.equal(pick28({favorites:false},{saved:[shop28.id]}).today.length,1);
+});
+test('MX-28 nuevas fichas detectadas solo tras baseline, conserva lecturas del día y no anuncia revisión como lanzamiento',()=>{
+ const fresh={...shop28,id:'new28'},next=[...rows28,fresh];
+ const state=watch28.observe(followed28,next,agendaToday);
+ assert.deepEqual(state.added,['new28']);assert.deepEqual(watch28.observe(state,next,agendaToday).added,['new28']);
+ assert.deepEqual(watch28.observe(state,next,'2026-12-30').added,[]);
+ const r=watch28.personalized({...input28,rows:next,state});
+ assert.deepEqual(r.new.map(x=>x.offer.id),['new28']);assert.equal(r.today.some(x=>x.offer.id==='new28'),false);
+ const combined=watch28.combine([],r,state,agendaToday);assert.ok(combined[0].description.includes('no confirma fecha de lanzamiento'));
+ assert.equal(watch28.personalized({...input28,rows:next,state,today:'2026-12-30'}).new.length,0);
+});
+test('MX-28 campana integra avisos existentes y pausa sin borrar preferencias',()=>{
+ const base=[{kind:'agenda',id:'a'},{kind:'plans',id:'p'},{kind:'municipal',id:'m'},{kind:'offer',id:'o'}];
+ const r=pick28({});
+ const alerts=watch28.combine(base,r,followed28,agendaToday);
+ assert.equal(alerts.filter(n=>n.kind==='watch').length,2);assert.deepEqual(alerts.filter(n=>n.kind!=='watch'),base);
+ assert.deepEqual(watch28.combine(base,r,{...followed28,prefs:{...followed28.prefs,favorites:false,plans:false}},agendaToday).filter(x=>x.kind!=='watch'),[]);
+ assert.deepEqual(watch28.combine(base,r,{...followed28,prefs:{...followed28.prefs,paused:true}},agendaToday),[]);
+ assert.deepEqual(pick28({paused:true}),{new:[],ending:[],today:[]});
+});
+test('MX-28 lectura estable ante reordenamiento y nuevo conjunto cambia el ID de aviso',()=>{
+ const first=watch28.combine([],pick28({}),followed28,agendaToday);
+ const same=watch28.combine([],pick28({},{rows:[...rows28].reverse()}),followed28,agendaToday);
+ assert.deepEqual(first.map(n=>n.id),same.map(n=>n.id));
+ const read=daily24.read(daily24.clean(null),first.map(n=>n.id),agendaToday);
+ assert.equal(daily24.unread(read,same,agendaToday).length,0);
+ const changed=watch28.combine([],pick28({},{rows:[...rows28,{...shop28,id:'new-calendar'}]}),followed28,agendaToday);
+ assert.equal(daily24.unread(read,changed,agendaToday).length,1);
+});
+test('MX-28 catálogo real identifica variantes de Copec sin inventar fechas o agrupar Pronto Copec',()=>{
+ const date='2026-12-26',rows=catalogCore23.merged(require('../src/salego/catalog-data').dataset,date);
+ const state=watch28.toggle(watch28.observe(watch28.clean(null),rows,date),'copec',rows,date).state;
+ const group=watch28.directory(rows,state,date).find(g=>g.key==='copec');
+ assert.ok(group.followed);assert.ok(group.rows.length>=2);assert.ok(group.rows.every(o=>catalogCore23.eligible(o,date)&&!o.name.startsWith('Pronto')));
+ const b=watch28.personalized({rows,state,today:date,banks:[],cards:[],interests:[],saved:[]});
+ assert.ok(Object.values(b).flat().every(x=>catalogCore23.eligible(x.offer,date)&&watch28.merchantKey(x.offer)==='copec'));
+});

@@ -79,12 +79,19 @@ export function GoalCard({p,target,actual,setGoal}:{p:Palette;target:number|null
   <Hint p={p}>Mes actual · solo ahorro real registrado, no estimaciones. No necesitas comprar para cumplirla.</Hint>
  </Panel>;
 }
-export function NoticeCenter({p,alerts,unreadIds,onReadAll,onOpen}:{p:Palette;alerts:Notice[];unreadIds:string[];onReadAll:()=>void;onOpen:(n:Notice)=>void}){
+export function NoticeCenter({p,alerts,unreadIds,paused,onSettings,onReadAll,onOpen}:{p:Palette;alerts:Notice[];unreadIds:string[];paused:boolean;onSettings?:()=>void;onReadAll:()=>void;onOpen:(n:Notice)=>void}){
+ const [filter,setFilter]=useState('all'),[limit,setLimit]=useState(15);
+ const visible=alerts.filter(n=>filter==='all'||(filter==='personal'?n.kind==='watch':n.kind!=='watch'));
  return <>
-  <Hint p={p}>Avisos dentro de SaleGo, basados en tus favoritos y planes. No son notificaciones push.</Hint>
-  <Row style={{justifyContent:'space-between',flexWrap:'wrap'}}><Head p={p}>{unreadIds.length} sin leer</Head>{!!unreadIds.length&&<RButton p={p} title="Marcar todo como leído" icon="check" onPress={onReadAll}/>}</Row>
-  {alerts.length?alerts.map(n=><Panel p={p} key={n.id} style={{paddingVertical:5,borderColor:unreadIds.includes(n.id)?p.gold:p.line}}>
-   <NavigationRow p={p} icon={n.kind==='plans'||n.kind==='agenda'?'calendar':n.kind==='offer'?'heart':'card'} title={n.title} subtitle={n.description} onPress={()=>onOpen(n)}/>
-  </Panel>):<Panel p={p}><Head p={p}>Estás al día</Head><Hint p={p}>Cuando guardes beneficios o crees planes, aquí verás avisos útiles de su calendario y vigencia.</Hint></Panel>}
+  <Hint p={p}>Avisos locales de SaleGo. No son notificaciones push.</Hint>
+  {onSettings&&<RButton p={p} title="Configurar avisos" icon="settings" onPress={onSettings}/>}
+  {paused?<Panel p={p}><Head p={p}>Avisos en pausa</Head><Hint p={p}>Puedes reactivarlos desde Configurar avisos.</Hint></Panel>:<>
+   <Segments p={p} options={[{id:'all',label:'Todos'},{id:'personal',label:'Para ti'},{id:'other',label:'Guardados y planes'}]} value={filter} onChange={v=>{setFilter(v);setLimit(15)}}/>
+   <Row style={{justifyContent:'space-between',flexWrap:'wrap'}}><Head p={p}>{unreadIds.length} sin leer</Head>{!!unreadIds.length&&<RButton p={p} title="Marcar todo como leído" icon="check" onPress={onReadAll}/>}</Row>
+   {visible.length?visible.slice(0,limit).map(n=><Panel p={p} key={n.id} style={{paddingVertical:5,borderColor:unreadIds.includes(n.id)?p.gold:p.line}}>
+    <NavigationRow p={p} icon={n.kind==='watch'?'bell':n.kind==='plans'||n.kind==='agenda'?'calendar':n.kind==='offer'?'heart':'card'} title={n.title} subtitle={n.description} onPress={()=>onOpen(n)}/>
+   </Panel>):<Panel p={p}><Head p={p}>Estás al día</Head><Hint p={p}>{filter==='personal'?'Sigue comercios o activa rubros de interés para recibir avisos de fichas revisadas.':'No tienes avisos en esta vista.'}</Hint></Panel>}
+   {visible.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+15)}/>}
+  </>}
  </>;
 }

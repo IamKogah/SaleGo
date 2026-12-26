@@ -25,6 +25,16 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-28 · Smart Follow & Avisos
+
+Actualizar con Metro detenido y sin revertir manifiestos/adaptador SecureStore locales, desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`; si pasan, `npx.cmd expo start --go --lan --clear`. Ingeniería: 194/194 pruebas de lógica (13 nuevas), JS comprobada; sintaxis TSX/typecheck/lint/smoke y prueba física pendientes.
+
+Recorrido de prueba en iPhone:
+1. Menú → Comercios y avisos → Explorar (o Buscar → Seguir comercios). Busca Copec o Cruz Verde. Sigue, abre Ver beneficios, confirma que conserva variantes bancarias con sus fuentes, guarda una ficha y vuelve a Favoritos → Comercios que sigo. Quitar seguimiento no elimina el corazón ni otros datos. También se puede seguir desde el detalle bancario. Si no hay fichas revisadas hoy, el comercio ya seguido queda disponible para quitarlo, sin mostrar una vigencia falsa.
+2. Campana → Configurar avisos. Activa rubros y prueba Farmacias/Combustible (intereses compartidos con Para ti); alterna solo mi billetera y avisos de comercio, hoy, vencimientos, nuevos y recordatorios previos. No afirma compatibilidad individual, cupos o stock. Si no hay fichas con revisión reciente, la campana puede quedar vacía.
+3. Campana → Para ti. Abre un aviso y valida el filtro de fichas y razones; marca todo leído, vuelve a abrir y revisa que no se duplique el mismo conjunto del día. Las fichas nuevas solo se detectan tras una carga posterior con nuevos IDs, no en la primera instalación MX-28. No son alertas de actualización remota. Comprueba también Guardados y planes.
+4. Pausa todos los avisos y confirma que desaparecen de la campana; reactiva. Cierra y abre Expo Go para comprobar seguimiento, intereses y preferencias. El catálogo, temas, precio, autenticación y permisos no cambian; no se necesitan dependencias nuevas ni push, ni se requiere iniciar sesión.
+
 ## MX-27 · Smart Search & Quick Actions
 
 Actualizar con Metro detenido sin revertir manifiestos/adaptador SecureStore locales. Desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`, y si pasan, `npx.cmd expo start --go --lan --clear`. Ingeniería: 181/181 pruebas de lógica (10 nuevas), JS comprobada; sintaxis TSX/typecheck/lint/smoke y prueba física pendientes.

@@ -1,0 +1,21 @@
+import type {Benefit} from './types';
+import type {WalletCard} from './wallet-types';
+import type {Notice,WatchEvent} from './daily-types';
+export type Follow={key:string;label:string};
+export type WatchPrefs={paused:boolean;followed:boolean;interests:boolean;mine:boolean;today:boolean;ending:boolean;new:boolean;favorites:boolean;plans:boolean};
+export type WatchState={follows:Follow[];prefs:WatchPrefs;known:string[];newDay:string;added:string[]};
+export type MerchantGroup=Follow&{followed:boolean;rows:Benefit[]};
+export type WatchMatch={offer:Benefit;reasons:string[]};
+export type WatchBuckets=Record<WatchEvent,WatchMatch[]>;
+export const watchCore:{
+ MAX_FOLLOWS:number;
+ eventTitle:Record<WatchEvent,string>;
+ merchantKey:(o:Benefit)=>string;
+ merchantName:(o:Benefit)=>string;
+ clean:(value:unknown)=>WatchState;
+ observe:(state:WatchState,rows:Benefit[],today:string)=>WatchState;
+ toggle:(state:WatchState,key:string,rows:Benefit[],today:string)=>{state:WatchState;status:'added'|'removed'|'unavailable'|'full'};
+ directory:(rows:Benefit[],state:WatchState,today:string)=>MerchantGroup[];
+ personalized:(input:{rows:Benefit[];state:WatchState;today:string;banks:string[];cards:WalletCard[];interests:string[];saved:string[]})=>WatchBuckets;
+ combine:(base:Notice[],buckets:WatchBuckets,state:WatchState,today:string)=>Notice[];
+}=require('./watch-core');
