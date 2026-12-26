@@ -44,7 +44,7 @@ export function RecommendationsScreen({p,today,items,hasPreferences,membershipCo
   </Panel>)}
   {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+10)}/>}
   {!rows.length&&<Panel p={p}><Head p={p}>{hasPreferences?'Sin coincidencias con este filtro':'Personaliza tus recomendaciones'}</Head><Hint p={p}>{hasPreferences?'Prueba otro filtro o revisa beneficios sin calendario confirmado en el catálogo.':'Selecciona bancos e intereses, guarda favoritos o crea tu lista de compras.'}</Hint><RButton p={p} title="Explorar beneficios" primary onPress={onExplore}/></Panel>}
-  <Panel p={p}><Head p={p}>Tus otras membresías</Head><Hint p={p}>{membershipCount?membershipCount+' fichas vecinales o de telefonía en tus programas guardados.':'Agrega tus tarjetas vecinales y telecomunicaciones desde la billetera.'} Sus requisitos y calendarios se consultan por separado.</Hint><RButton p={p} title="Ver mis beneficios" onPress={onBenefits}/></Panel>
+  <Panel p={p}><Head p={p}>Tus otras membresías</Head><Hint p={p}>{membershipCount?membershipCount+' fichas vecinales o de telefonía en tus programas guardados.':'Agrega tus tarjetas vecinales y telecomunicaciones desde la billetera.'} Sus requisitos y calendarios se consultan por separado.</Hint><RButton p={p} title="Ver mis beneficios" icon="benefits" onPress={onBenefits}/></Panel>
   <Hint p={p}>Las fechas futuras son proyecciones de la revisión local. No confirman stock, cupos ni elegibilidad individual.</Hint>
  </>;
 }

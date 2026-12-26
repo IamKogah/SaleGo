@@ -29,7 +29,7 @@ export function HomeDiscovery({p,day,personalCount,hasWallet,hasBanks,saving,onO
   </Panel>
   <Row style={{alignItems:'stretch',gap:8}}>
    <Shortcut p={p} icon="calendar" title="Agenda" subtitle="Próximos 7 días" onPress={onAgenda}/>
-   <Shortcut p={p} icon="ranking" title="Mis beneficios" subtitle={hasWallet?personalCount+' fichas de tu billetera':'Configura tus programas'} onPress={onBenefits}/>
+   <Shortcut p={p} icon="benefits" title="Mis beneficios" subtitle={hasWallet?personalCount+' fichas de tu billetera':'Configura tus programas'} onPress={onBenefits}/>
   </Row>
   <Row style={{alignItems:'stretch',gap:8}}>
    <Shortcut p={p} icon="wallet" title="Mi ahorro" subtitle={core.money(saving)+' registrado este mes'} onPress={onSavings}/>
@@ -62,6 +62,6 @@ export function AgendaScreen({p,week,initialScope,renderItem,onWallet,onBenefits
   {items.slice(0,limit).map(item=>renderItem(item,date))}
   {items.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+12)}/>}
   {!items.length&&<Panel p={p} style={{gap:10}}><Head p={p}>Sin fichas confirmadas para este día</Head><Hint p={p}>Prueba otra fecha o consulta el catálogo. No se asume que no existan descuentos fuera de las fichas revisadas.</Hint>{scope!=='all'&&<RButton p={p} title="Ver todos los bancos" primary onPress={()=>setScope('all')}/>}<RButton p={p} title={scope==='wallet'?'Editar billetera':'Explorar catálogo'} onPress={scope==='wallet'?onWallet:onExplore}/></Panel>}
-  <Panel p={p}><Head p={p}>Tarjetas vecinales y telefonía</Head><Hint p={p}>Sus campañas y convenios tienen requisitos propios y no se contabilizan como días bancarios confirmados.</Hint><RButton p={p} title="Ver mis beneficios" onPress={onBenefits}/></Panel>
+  <Panel p={p}><Head p={p}>Tarjetas vecinales y telefonía</Head><Hint p={p}>Sus campañas y convenios tienen requisitos propios y no se contabilizan como días bancarios confirmados.</Hint><RButton p={p} title="Ver mis beneficios" icon="benefits" onPress={onBenefits}/></Panel>
  </>;
 }

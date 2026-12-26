@@ -25,6 +25,17 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-26 · Smart Savings Assistant
+
+Actualizar con Metro detenido y sin revertir manifiestos/adaptador SecureStore locales. Desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`, y si pasan, `npx.cmd expo start --go --lan --clear`. Ingeniería: 171/171 pruebas de lógica (10 nuevas), JS verificada, iconos revisados de forma independiente; sintaxis TSX/typecheck/lint/smoke y prueba en iPhone pendientes.
+
+Recorrido de prueba:
+1. Inicio → Tu día → Asistente de ahorro (también en Mi ahorro y Menú). Plan semanal: crea artículos desde Editar lista, vuelve al asistente, escoge día, artículo y programa. Reprograma al siguiente día, marca listo y desmarca, quita fecha y comprueba que no se elimina el artículo ni se crea un registro de compra. Reabre Expo Go y valida persistencia; fechas anteriores pendientes permiten reprogramar/quitar fecha.
+2. Selecciona fechas del calendario personal, abre fichas y comprueba Planificar con la fecha consultada. Mis planes muestra registros previos del día y permite abrir el gestor. No se cuentan membresías como fichas bancarias con calendario.
+3. Oportunidades: registra compras de prueba del mismo rubro en dos fechas distintas de los últimos 28 días; comprueba razón de hábito, ahorro registrado y fechas coincidentes. Verifica beneficios con varias fechas y abre una fecha concreta; no presume compras o cupos. Elimina registros de prueba al terminar.
+4. Estadísticas: alterna Mensual/Anual y períodos anterior/actual; registra/edita/elimina una compra de prueba y comprueba totales, tramos y rubros, junto con MX-25 Resumen semanal. No deben sumar simulaciones ni fechas futuras.
+5. Billetera: comprueba el nuevo contenedor Mis bancos, apilado, apertura, agregar, marcar favorita, ordenar y eliminar selección de prueba. Revisa el icono de Mis beneficios en Inicio/Billetera/Mi cuenta/Menú y las cinco apariencias. No hubo cambios de marca, manifiestos, cuenta, permisos, catálogo ni precios.
+
 ## MX-25 · Smart Personalization
 
 Actualiza con Metro detenido, sin revertir manifiestos ni adaptador SecureStore locales. Desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`, y si pasan, `npx.cmd expo start --go --lan --clear`. Ingeniería: 161/161 pruebas de lógica (11 nuevas), sintaxis JS comprobada; sintaxis TSX/typecheck/lint/smoke no disponibles aquí y prueba física pendiente.

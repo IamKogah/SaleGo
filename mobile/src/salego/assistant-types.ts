@@ -1,0 +1,21 @@
+import type {ShoppingItem} from './daily-types';
+import type {Entry} from './screens-types';
+import type {Benefit} from './types';
+import type {AgendaDay} from './discovery-types';
+import type {Reason} from './personal-types';
+export type ScheduledPurchase={itemId:string;date:string};
+export type Habit={category:string;count:number;saved:number;days:number};
+export type AssistantReason=Reason|'habit';
+export type PersonalDay={date:string;items:{offer:Benefit;date:string;reasons:AssistantReason[];score:number}[]};
+export type RecurringOffer={offer:Benefit;dates:string[];reasons:AssistantReason[];score:number};
+export type StatsMode='month'|'year';
+export type SavingStats={start:string;end:string;through:string;saved:number;paid:number;count:number;missing:number;bins:{start:string;end:string;saved:number|null}[];groups:{category:string;saved:number;count:number}[]};
+export const assistantCore:{
+ cleanSchedule:(value:unknown,items:ShoppingItem[])=>ScheduledPurchase[];
+ scheduleFor:(value:unknown,items:ShoppingItem[],itemId:string,date:string,today:string)=>ScheduledPurchase[]|null;
+ habits:(entries:Entry[],today:string)=>Habit[];
+ calendar:(week:AgendaDay[],today:string,shopping:ShoppingItem[],habits:Habit[])=>PersonalDay[];
+ recurring:(days:PersonalDay[])=>RecurringOffer[];
+ bounds:(today:string,mode:StatsMode,offset:number)=>{start:string;end:string;through:string}|null;
+ statistics:(entries:Entry[],today:string,mode:StatsMode,offset?:number)=>SavingStats|null;
+}=require('./assistant-core');

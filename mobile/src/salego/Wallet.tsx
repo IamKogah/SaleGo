@@ -116,10 +116,11 @@ export default function WalletScreen(props:Props){
    {campaigns.length?campaigns.map(benefitCard):panel(hint('No hay campañas especiales revisadas recientemente. Consulta las fuentes de tus programas.'))}
   </>}
   {screen==='cards'&&!active&&<>
-   <Panel p={p} style={{gap:5}}><NavigationRow p={p} icon="ranking" title="Mis beneficios" subtitle={banks.length+' bancos · '+municipal.saved.length+' vecinales · '+telecom.saved.length+' telefonía'} onPress={goBenefits}/></Panel>
-   <View style={[rowsStyle,{justifyContent:'space-between'}]}><Text style={{color:p.ink,fontSize:18,fontWeight:'800'}}>Mis bancos</Text><Action text="+ Agregar" p={p} onPress={begin}/></View>
-   {deck.length?<View style={{overflow:'visible'}}>{deck.map((c,i)=><Pressable key={wallet.key(c)} accessibilityRole="button" accessibilityLabel={c.bank+' '+label(c)} onPress={()=>{setOpened(wallet.key(c));setShowAll(false)}} style={{height:i===deck.length-1?undefined:55,zIndex:i,overflow:'visible'}}><Face card={c} p={p} Mark={BankMark} star={star===wallet.key(c)}/></Pressable>)}</View>:panel(<>{header('Agrega tu primer banco')}{hint('Registra tus tarjetas sin número, CVV ni claves.')}<Action p={p} text="Agregar banco o tarjeta" onPress={begin} icon="add-circle-outline" active/></>)}
-   {deck.length>0&&hint('Toca una tarjeta para consultar sus beneficios.')}
+   <Panel p={p} style={{gap:5}}><NavigationRow p={p} icon="benefits" title="Mis beneficios" subtitle={banks.length+' bancos · '+municipal.saved.length+' vecinales · '+telecom.saved.length+' telefonía'} onPress={goBenefits}/></Panel>
+   <Panel p={p} style={{gap:12}}>
+    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="card-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Mis bancos')}{hint(banks.length+' bancos guardados')}</View></View><Action text="Agregar banco" icon="add" p={p} onPress={begin}/></View>
+    {deck.length?<><View style={{overflow:'visible'}}>{deck.map((c,i)=><Pressable key={wallet.key(c)} accessibilityRole="button" accessibilityLabel={c.bank+' '+label(c)} onPress={()=>{setOpened(wallet.key(c));setShowAll(false)}} style={{height:i===deck.length-1?undefined:55,zIndex:i,overflow:'visible'}}><Face card={c} p={p} Mark={BankMark} star={star===wallet.key(c)}/></Pressable>)}</View>{hint('Toca una tarjeta para consultar sus beneficios.')}</>:hint('Agrega tus bancos o tarjetas sin ingresar números, CVV ni claves.')}
+   </Panel>
    <Panel p={p} style={{gap:12}}>
     <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="location-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Tarjetas vecinales')}{hint(municipal.saved.length+' guardadas')}</View></View><Action text="Agregar comuna" icon="add" p={p} onPress={()=>goPrograms('municipal')}/></View>
     {municipal.saved.length?programStack(municipal.saved):hint('Encuentra convenios de tu comuna o región.')}

@@ -493,3 +493,93 @@ test('MX-25 datos reales del catálogo: solo recomendaciones recientes, respalda
   assert.ok(r.reasons.length>0);
  }
 });
+
+const assistant26=require('../src/salego/assistant-core');
+const shop26=[{id:'rice',name:'Arroz',category:'Súper',quantity:'2 kg',done:false},{id:'soap',name:'Jabón',category:'Compras',quantity:'',done:false},{id:'done',name:'Pan',category:'Súper',quantity:'',done:true}];
+test('MX-26 restaura fechas por ID, conserva un único plan por artículo y elimina referencias huérfanas',()=>{
+ const raw=[{itemId:'rice',date:'2026-12-29'},{itemId:'rice',date:'2026-12-30'},{itemId:'missing',date:'2026-12-29'},{itemId:'soap',date:'2026-02-30'},null];
+ const before=JSON.stringify(raw);
+ assert.deepEqual(assistant26.cleanSchedule(null,shop26),[]);
+ assert.deepEqual(assistant26.cleanSchedule(raw,shop26),[{itemId:'rice',date:'2026-12-29'}]);
+ assert.deepEqual(assistant26.cleanSchedule(raw,shop26.filter(x=>x.id!=='rice')),[]);
+ assert.equal(JSON.stringify(raw),before);
+});
+test('MX-26 planifica y reprograma lista sin crear duplicados ni registrar compras',()=>{
+ const scheduled=assistant26.scheduleFor([],shop26,'rice','2026-12-29','2026-12-29');
+ assert.deepEqual(scheduled,[{itemId:'rice',date:'2026-12-29'}]);
+ const moved=assistant26.scheduleFor(scheduled,shop26,'rice','2027-01-03','2026-12-29');
+ assert.deepEqual(moved,[{itemId:'rice',date:'2027-01-03'}]);assert.equal(scheduled[0].date,'2026-12-29');
+ assert.equal(shop26[0].done,false);
+ for(const [id,date] of [['rice','2026-12-28'],['rice','2027-01-05'],['rice','2027-02-30'],['done','2026-12-30'],['missing','2026-12-30']])assert.equal(assistant26.scheduleFor(moved,shop26,id,date,'2026-12-29'),null);
+});
+test('MX-26 conserva programación anterior para reprogramar, incluso si el artículo se completó',()=>{
+ const old=[{itemId:'done',date:'2026-12-25'},{itemId:'rice',date:'2026-12-20'}];
+ assert.deepEqual(assistant26.cleanSchedule(old,shop26),old);
+ assert.deepEqual(assistant26.scheduleFor(old,shop26,'rice','2026-12-30','2026-12-29'),[{itemId:'done',date:'2026-12-25'},{itemId:'rice',date:'2026-12-30'}]);
+});
+test('MX-26 hábitos son registros reales en días distintos y ventana de 28 días, no simulaciones',()=>{
+ const records=[
+  {date:'2026-12-02',category:'Supermercado',amount:100,paid:400},
+  {date:'2026-12-29',category:'Súper',amount:300,paid:500,estimate:99999},
+  {date:'2026-12-01',category:'Súper',amount:5000},
+  {date:'2026-12-30',category:'Súper',amount:4000},
+  {date:'2026-12-29',category:'Farmacias',amount:30},
+  {date:'2026-12-29',category:'Farmacias',amount:50},
+  {date:'2026-12-12',category:'Súper',amount:-50},
+  {date:'2026-12-20',category:'Súper',estimate:8000}
+ ];
+ assert.deepEqual(assistant26.habits(records,'2026-12-29'),[{category:'Súper',count:2,saved:400,days:2}]);
+});
+test('MX-26 calendario combina señales y rubros habituales, con fechas únicas y cruce de año',()=>{
+ const week=fixtureWeek([agendaOffer,{...agendaOffer,id:'variant26',card:'Débito',category:'Farmacias'}],['Bci'],[{bank:'Bci',type:'Crédito',network:'',tier:'',plan:''}],[agendaOffer.id],['Súper']);
+ const days=assistant26.calendar(week,agendaToday,[{...shop26[0]}],[{category:'Farmacias'}]);
+ assert.equal(days.length,7);assert.equal(days[6].date,'2027-01-04');
+ assert.deepEqual(days[0].items[0].reasons,['wallet','list','favorite','interest']);
+ assert.deepEqual(days[0].items[1].reasons,['habit']);
+ const repeats=assistant26.recurring(days);
+ assert.equal(repeats.length,2);assert.equal(repeats[0].dates.length,7);
+ assert.equal(new Set(repeats[0].dates).size,repeats[0].dates.length);
+});
+test('MX-26 calendario excluye revisiones obsoletas, horarios limitados, fecha futura sin respaldo y ofertas sin señales',()=>{
+ const rows=[agendaOffer,{...agendaOffer,id:'stale26',checked:'2026-12-01'}, {...agendaOffer,id:'hours26',hours:[{start:'10:00',end:'11:00'}]}, {...agendaOffer,id:'unknown26',days:[]}, {...agendaOffer,id:'future26',checked:'2027-01-01'}, {...agendaOffer,id:'unrelated26',category:'Transporte'}];
+ const synthetic=[{date:agendaToday,items:rows.map(offer=>({offer,wallet:false,favorite:false,interest:false}))},{date:'2027-01-04',items:[{offer:{...agendaOffer,id:'end26',checked:'2026-12-24'},wallet:true,favorite:false,interest:false}]}];
+ const days=assistant26.calendar(synthetic,agendaToday,shop26,[]);
+ assert.deepEqual(days[0].items.map(x=>x.offer.id),[agendaOffer.id]);
+ assert.ok(days.slice(1).every(d=>d.items.length===0));
+ assert.deepEqual(assistant26.recurring(days),[]);
+});
+test('MX-26 estadísticas actuales cortan fechas futuras y periodos anteriores incluyen su cierre calendario',()=>{
+ assert.deepEqual(assistant26.bounds('2027-01-01','month',0),{start:'2027-01-01',end:'2027-01-31',through:'2027-01-01'});
+ assert.deepEqual(assistant26.bounds('2027-01-01','month',-1),{start:'2026-12-01',end:'2026-12-31',through:'2026-12-31'});
+ assert.deepEqual(assistant26.bounds('2024-03-01','month',-1),{start:'2024-02-01',end:'2024-02-29',through:'2024-02-29'});
+ assert.deepEqual(assistant26.bounds('2027-01-01','year',-1),{start:'2026-01-01',end:'2026-12-31',through:'2026-12-31'});
+ assert.equal(assistant26.bounds('2027-02-30','month',0),null);
+ assert.equal(assistant26.bounds('2027-01-01','year',1),null);
+});
+test('MX-26 estadísticas mensuales agregan tramos, montos reales y pagos faltantes sin inferencias',()=>{
+ const e=[{date:'2026-12-01',amount:100,paid:500,category:'Súper',estimate:9000},{date:'2026-12-07',amount:200,paid:600,category:'Compras'},{date:'2026-12-08',amount:300,category:'Súper'},{date:'2026-12-27',amount:10000,paid:10000},{date:'2026-11-30',amount:10000,paid:10000},{date:'2026-12-10',amount:-10},{date:'2026-12-10',estimate:2500}];
+ const before=JSON.stringify(e),s=assistant26.statistics(e,'2026-12-26','month');
+ assert.equal(s.saved,600);assert.equal(s.paid,1100);assert.equal(s.count,3);assert.equal(s.missing,1);
+ assert.deepEqual(s.bins.map(b=>b.saved),[300,300,0,0,null]);
+ assert.deepEqual(s.groups.map(g=>[g.category,g.saved]),[['Súper',400],['Compras',200]]);
+ assert.equal(JSON.stringify(e),before);
+});
+test('MX-26 estadísticas anuales contabilizan solo meses transcurridos y reaccionan a correcciones',()=>{
+ const e=[{id:'x',date:'2026-01-15',amount:400,paid:2000},{id:'y',date:'2026-02-15',amount:500,paid:3000},{id:'z',date:'2026-04-01',amount:4000},{id:'old',date:'2025-12-31',amount:999}];
+ const s=assistant26.statistics(e,'2026-03-01','year');
+ assert.equal(s.saved,900);assert.equal(s.paid,5000);assert.equal(s.bins.length,12);
+ assert.deepEqual(s.bins.map(b=>b.saved),[400,500,0,null,null,null,null,null,null,null,null,null]);
+ assert.equal(assistant26.statistics(e.map(x=>x.id==='x'?{...x,amount:50}:x),'2026-03-01','year').saved,550);
+ assert.equal(assistant26.statistics(e,'2026-03-01','year',-1).saved,999);
+});
+test('MX-26 calendario sobre catálogo móvil real respeta todas las puertas de evidencia',()=>{
+ const date='2026-12-26',rows=catalogCore23.merged(require('../src/salego/catalog-data').dataset,date);
+ const days=assistant26.calendar(discovery23.buildWeek(rows,date,['Bci'],[],[],['Súper']),date,shop26,[{category:'Farmacias'}]);
+ assert.ok(days.some(d=>d.items.length>0));
+ for(const d of days)for(const x of d.items){
+  assert.ok(x.reasons.length);
+  assert.ok(catalogCore23.eligible(x.offer,date));
+  assert.ok(catalogCore23.availability(x.offer,d.date).today);
+ }
+ for(const x of assistant26.recurring(days))assert.ok(x.dates.length>=2&&x.dates.every(date=>days.find(d=>d.date===date).items.some(i=>i.offer.id===x.offer.id)));
+});
