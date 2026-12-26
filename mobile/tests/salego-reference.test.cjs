@@ -754,3 +754,17 @@ test('MX-28 catálogo real identifica variantes de Copec sin inventar fechas o a
  const b=watch28.personalized({rows,state,today:date,banks:[],cards:[],interests:[],saved:[]});
  assert.ok(Object.values(b).flat().every(x=>catalogCore23.eligible(x.offer,date)&&watch28.merchantKey(x.offer)==='copec'));
 });
+const copy29=require('../src/salego/copy-core');
+test('MX-29 contadores en singular, plural y sin resultados',()=>{
+ assert.equal(copy29.todayCount(36),'36 descuentos para hoy');assert.equal(copy29.todayCount(1),'1 descuento para hoy');assert.equal(copy29.todayCount(0),'Sin descuentos confirmados para hoy');
+ assert.equal(copy29.mineCount(5),'5 son de tus bancos.');assert.equal(copy29.mineCount(1),'1 es de tus bancos.');assert.equal(copy29.mineCount(0),'Hoy no hay descuentos confirmados de tus bancos.');
+ assert.equal(copy29.plural(1,'guardada','guardadas'),'1 guardada');
+});
+test('MX-29 tope y vigencia del destacado sin inventar un tope ausente',()=>{
+ assert.equal(copy29.limits({cap_clp:3000,end:'2026-12-31'}),'Tope $3.000 · Hasta el 31/12/2026');
+ assert.equal(copy29.limits({end:'2026-12-31'}),'Tope: revisa las condiciones · Hasta el 31/12/2026');
+ assert.match(copy29.limits({cap_clp:5000,minimum_clp:15000,end:'2026-12-31'}),/Compra mínima \$15\.000/);
+});
+test('MX-29 tarjeta no repite su tipo',()=>{
+ assert.equal(copy29.cardFooter({type:'Prepago'}),'');assert.equal(copy29.cardFooter({type:'Crédito',tier:'Gold'}),'Crédito');assert.equal(copy29.cardFooter({type:'Débito',plan:'Joven'}),'Joven');
+});

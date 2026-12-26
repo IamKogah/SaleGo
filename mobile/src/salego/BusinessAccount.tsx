@@ -39,6 +39,7 @@ export default function BusinessAccount({p,today,workspace,update,subscriptions,
  const subs=subscriptionCore.subscriptionView(subscriptions,'negocios',today);
  const demo=subs?.demo?subscriptionCore.plan(subs.demo.planId):undefined;
  const stats=useMemo(()=>businessCore.overview(workspace,today),[workspace,today]);
+ const firstUse=stats.total===0;
  const items=useMemo(()=>businessCore.selectDrafts(workspace,today,filter,query),[workspace,today,filter,query]);
  const switchTo=(next:Section,nextFilter:Filter='all')=>{setDraft(null);setPreview(null);setEditingProfile(false);setMessage('');setSection(next);setFilter(nextFilter);setQuery('');jump()};
  const navigate=(next:Section,nextFilter:Filter='all')=>{
@@ -82,11 +83,18 @@ export default function BusinessAccount({p,today,workspace,update,subscriptions,
     <View style={{backgroundColor:p.surface,borderColor:p.gold,borderWidth:1,borderRadius:16,width:54,height:54,alignItems:'center',justifyContent:'center'}}><RefIcon name="grid" color={p.gold} size={27}/></View>
     <View style={{flex:1,gap:4}}><RText p={p} style={{fontWeight:'800',fontSize:23}}>{workspace.profile?.name||'SaleGo Empresas'}</RText><Hint p={p}>{workspace.profile?workspace.profile.category+' · '+workspace.profile.commune:'Tu espacio comercial'}</Hint></View>
    </Row>
-   <Hint p={p}>Espacio local · comercio sin verificar · sin cobros activos</Hint>
+   {!firstUse&&<Hint p={p}>Espacio local · comercio sin verificar · sin cobros activos</Hint>}
   </Panel>
-  <Segments p={p} value={section} options={[{id:'overview',label:'Dashboard'},{id:'promotions',label:'Promociones'},{id:'plans',label:'Planes'}]} onChange={v=>{if(v!==section)navigate(v as Section)}}/>
+  <Segments p={p} value={section} options={[{id:'overview',label:'Resumen'},{id:'promotions',label:'Promociones'},{id:'plans',label:'Planes'}]} onChange={v=>{if(v!==section)navigate(v as Section)}}/>
   {!!message&&!draft&&!editingProfile&&<Panel p={p} style={{gap:4}}><RText p={p}>{message}</RText></Panel>}
   {section==='overview'&&<>
+   {firstUse&&!editingProfile&&<Panel p={p} style={{gap:12,backgroundColor:p.active,borderColor:p.gold}}>
+    <RText p={p} style={{fontSize:21,fontWeight:'800',letterSpacing:-.5,lineHeight:27}}>Publica tu primer descuento gratis por 90 días</RText>
+    <RText p={p} style={{fontSize:13.5,lineHeight:20}}>Llega a personas que buscan dónde ahorrar. Tú eliges la oferta, las fechas y las condiciones.</RText>
+    <RButton p={p} primary title="Crear promoción" icon="ranking" onPress={()=>startDraft()}/>
+    <Hint p={p}>Para los primeros 10 comercios aprobados por SaleGo. Después, 30% de descuento en tu plan. Primero guardas un borrador: no se publica ni se cobra.</Hint>
+   </Panel>}
+   {!firstUse&&<>
    <Panel p={p}>
     <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>Gestión de promociones</Head><Hint p={p}>{stats.total} de {businessCore.LIMIT} borradores locales</Hint></View><RefIcon name="ranking" color={p.gold} size={26}/></Row>
     <Row style={{alignItems:'stretch',gap:8}}><Metric p={p} label="En preparación" value={stats.draft} onPress={()=>navigate('promotions','draft')}/><Metric p={p} label="Listos para revisar" value={stats.ready} onPress={()=>navigate('promotions','ready')}/><Metric p={p} label="Archivados" value={stats.archived} onPress={()=>navigate('promotions','archived')}/></Row>
@@ -100,6 +108,7 @@ export default function BusinessAccount({p,today,workspace,update,subscriptions,
     {stats.expiring.slice(0,3).map(item=><NavigationRow key={item.id} p={p} icon="bell" title={item.title} subtitle={'Termina el '+dateLabel(item.end)} onPress={()=>{if(editingProfile){Alert.alert('Guarda o cancela tu perfil.');return}enterDraft(item)}}/>)}
     {stats.expiring.length>3&&<RButton p={p} title="Ver todas las promociones" onPress={()=>navigate('promotions')}/>}
    </Panel>
+   </>}
    <Panel p={p}>
     <Head p={p}>Perfil comercial</Head>
     {editingProfile?<View style={{gap:10}}>
