@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-41 · Gogo Floating Experience
+
+- El fundador verificó que Gogo aparece en la app y propuso separarlo de los íconos de navegación para que sea una mascota flotante y movible. El acceso de Tu día usa ahora un ícono de conversación y destello de línea dorada, coherente con Ink & Butter.
+- Gogo conserva el aspecto y accesorios seleccionados; flota inicialmente en la esquina inferior derecha, por encima de la navegación. Tocar abre el asistente, arrastrar cambia la posición y mantener pulsado abre los ajustes. Guarda la posición normalizada y la visibilidad localmente, también al cambiar tamaño o tema.
+- El contenedor transparente deja pasar las pulsaciones fuera de la mascota; se respeta el área segura, se oculta en pantallas delicadas, modales y teclado nativo, y no invade la barra de navegación. La mascota puede cubrir parte del contenido mientras está visible; se puede arrastrar u ocultar. Animación breve opcional, compatible con movimiento reducido. Mi cuenta → Gogo permite ocultar/mostrar, desactivar animaciones, restablecer posición y acceder al asistente; las opciones y accesorios previos se conservan.
+- Validación: 234 pruebas aprobadas, 0 fallidas, 1 omitida (paridad de cartolas con los fuentes web no materializados); TypeScript sin errores y exportaciones locales iOS, Android y web correctas. Prueba táctil simulada en navegador a 393×852: arrastre sin abrir el asistente, persistencia al recargar, toque, pulsación larga, ocultar, recuperar desde Mi cuenta y navegación correctos, sin excepciones JS. Lint del nuevo componente sin errores; lint global conserva incidencias preexistentes. La prueba automatizada iOS no pudo arrancar el servidor; pendiente confirmar gestos en un iPhone físico.
+- Sin dependencias nuevas, cambios de catálogo, precios, autenticación, permisos ni servicios de pago. Sin despliegue. Notion sigue sin espacio para añadir bloques; bitácora y seguimiento en GitHub como respaldo.
+
 ## 26/12/2026 — MX-40 · Gogo Experience 1.0 (candidata)
 
 - El fundador eligió Gogo 2.5 B como mascota y aprobó los cuatro estilos: Claro (gorra, bolso y café), Oscuro (audífonos y lentes), Navidad (gorrito, bufanda y regalo), Año Nuevo (sombrero de fiesta, corbatín y estrella). Identidad oficial SaleGo e isotipos intactos; Sistema toma Claro/Oscuro. Implementación vectorial original basada en las ilustraciones aprobadas, utilizando exactamente los roles cromáticos de los temas.

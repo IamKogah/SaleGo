@@ -2,7 +2,9 @@ import type {ScheduledPurchase} from './assistant-types';
 export type GogoReward='explorer'|'planner'|'star';
 export type GogoOutfit='theme'|'classic'|GogoReward;
 export type GogoMood='wave'|'celebrate'|'think'|'discover';
-export type GogoState={outfit:GogoOutfit;unlocked:GogoReward[];motion:boolean};
+export type GogoPosition={x:number;y:number};
+export type GogoBounds={minX:number;maxX:number;minY:number;maxY:number};
+export type GogoState={outfit:GogoOutfit;unlocked:GogoReward[];motion:boolean;floating:boolean;position:GogoPosition};
 export type GogoAchievement={id:GogoReward;label:string;description:string;target:number;current:number;achieved:boolean};
 export type GogoMessage={mood:GogoMood;message:string;action:'list'|'benefits'|'savings'};
 export const gogoCore:{
@@ -10,5 +12,11 @@ export const gogoCore:{
  achievements:(input:{saved:string[];schedule:ScheduledPurchase[];goal:number|null})=>GogoAchievement[];
  reconcile:(state:unknown,achievements:GogoAchievement[])=>GogoState;
  choose:(state:unknown,outfit:GogoOutfit)=>GogoState;
+ cleanPosition:(value:unknown)=>GogoPosition;
+ floatBounds:(input:{width:number;height:number;left?:number;right?:number;top?:number;bottom?:number;size?:number})=>GogoBounds|null;
+ floatPoint:(position:GogoPosition,bounds:GogoBounds)=>GogoPosition;
+ clampPoint:(point:GogoPosition,bounds:GogoBounds)=>GogoPosition;
+ floatPosition:(point:GogoPosition,bounds:GogoBounds)=>GogoPosition;
+ showFloating:(input:{screen:string;enabled:boolean;ready:boolean;blocked:boolean})=>boolean;
  message:(input:{pending:number;opportunities:number;goal:number|null;actual:number})=>GogoMessage;
 }=require('./gogo-core');

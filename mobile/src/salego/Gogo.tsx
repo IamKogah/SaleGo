@@ -1,11 +1,11 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform,Pressable,View} from 'react-native';
 import {SvgXml} from 'react-native-svg';
-import {Head,Hint,Palette,Panel,RefIcon,Row,RText,RButton,pressed} from './ReferenceUI';
+import {Head,Hint,Palette,Panel,RefIcon,Row,RText,RButton,pressed,NavigationRow} from './ReferenceUI';
 import {gogoCore,GogoAchievement,GogoMessage,GogoMood,GogoOutfit,GogoState} from './gogo-types';
 
 const art:{svg:(p:Palette,outfit:GogoOutfit,mood:GogoMood)=>string}=require('./gogo-art');
-export function GogoMascot({p,size=116,outfit='theme',mood='wave',animate=false}:{p:Palette;size?:number;outfit?:GogoOutfit;mood?:GogoMood;animate?:boolean}){
+export function GogoMascot({p,size=116,outfit='theme',mood='wave',animate=false,idle=false}:{p:Palette;size?:number;outfit?:GogoOutfit;mood?:GogoMood;animate?:boolean;idle?:boolean}){
  const xml=useMemo(()=>art.svg(p,outfit,mood),[p,outfit,mood]);
  const [bounce]=useState(()=>new Animated.Value(0));
  const [reduce,setReduce]=useState(true);
@@ -24,17 +24,27 @@ export function GogoMascot({p,size=116,outfit='theme',mood='wave',animate=false}
   if(!animate||reduce)return;
   const options={duration:220,useNativeDriver:Platform.OS!=='web',isInteraction:false};
   // A short entrance/reaction, no continuous motion, no interaction blocking.
-  const sequence=Animated.sequence([Animated.timing(bounce,{...options,toValue:1}),Animated.timing(bounce,{...options,toValue:0})]);
-  sequence.start();
-  return()=>{sequence.stop();bounce.setValue(0)};
- },[bounce,animate,reduce,mood,outfit]);
+  let sequence:Animated.CompositeAnimation|undefined;
+  const react=()=>{sequence?.stop();bounce.setValue(0);sequence=Animated.sequence([Animated.timing(bounce,{...options,toValue:1}),Animated.timing(bounce,{...options,toValue:0})]);sequence.start()};
+  react();
+  // Occasional brief greeting, not an attention-demanding continuous loop.
+  const timer=idle?setInterval(react,45000):undefined;
+  return()=>{if(timer!==undefined)clearInterval(timer);sequence?.stop();bounce.setValue(0)};
+ },[bounce,animate,reduce,mood,outfit,idle]);
  return <Animated.View pointerEvents="none" style={{width:size,height:size,transform:[{translateY:bounce.interpolate({inputRange:[0,1],outputRange:[0,-5]})},{scale:bounce.interpolate({inputRange:[0,1],outputRange:[1,1.04]})}]}}><SvgXml xml={xml} width={size} height={size}/></Animated.View>;
 }
-export function GogoLink({p,pending,onPress,outfit='theme'}:{p:Palette;pending:number;onPress:()=>void;outfit?:GogoOutfit}){
- return <Pressable accessibilityRole="button" accessibilityLabel="Gogo, asistente de ahorro" onPress={onPress} style={pressed({flexDirection:'row',alignItems:'center',minHeight:58,gap:10,paddingVertical:5})}>
-  <View style={{width:44,height:44,borderRadius:13,backgroundColor:p.active,justifyContent:'center',alignItems:'center'}}><GogoMascot p={p} size={42} outfit={outfit}/></View>
-  <View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800'}}>Gogo · Asistente de ahorro</RText><Hint p={p}>{pending?pending+' artículos programados pendientes':'Planifica compras y revisa tus hábitos'}</Hint></View><RefIcon name="right" color={p.muted} size={19}/>
- </Pressable>;
+export function GogoLink({p,pending,onPress}:{p:Palette;pending:number;onPress:()=>void}){
+ return <NavigationRow p={p} icon="gogo" title="Gogo · Asistente de ahorro" subtitle={pending?pending+' artículos programados pendientes':'Planifica compras y revisa tus hábitos'} onPress={onPress}/>;
+}
+export function GogoSettings({p,state,onChange,onOpen,compact=false}:{p:Palette;state:GogoState;onChange:(state:GogoState)=>void;onOpen?:()=>void;compact?:boolean}){
+ return <View style={{gap:10}}>
+  {!compact&&<Row style={{gap:10}}><GogoMascot p={p} size={66} outfit={state.outfit}/><View style={{flex:1,gap:3}}><Head p={p}>Gogo flotante</Head><Hint p={p}>Toca a Gogo para abrir el asistente o arrástralo a otra posición.</Hint></View></Row>}
+  <Pressable accessibilityRole="switch" accessibilityState={{checked:state.floating}} onPress={()=>onChange({...state,floating:!state.floating})} style={pressed({minHeight:44,flexDirection:'row',alignItems:'center',gap:9})}><RefIcon name={state.floating?'check':'gogo'} color={p.gold} size={21}/><RText p={p} style={{flex:1,fontWeight:'700'}}>Mostrar a Gogo sobre la app</RText><Hint p={p}>{state.floating?'Sí':'No'}</Hint></Pressable>
+  <Pressable accessibilityRole="switch" accessibilityState={{checked:state.motion}} onPress={()=>onChange({...state,motion:!state.motion})} style={pressed({minHeight:44,flexDirection:'row',alignItems:'center',gap:9})}><RefIcon name={state.motion?'check':'settings'} color={p.gold} size={21}/><RText p={p} style={{flex:1,fontWeight:'700'}}>Animaciones de Gogo</RText><Hint p={p}>{state.motion?'Activadas':'Desactivadas'}</Hint></Pressable>
+  <RButton p={p} title="Restablecer posición" onPress={()=>onChange({...state,position:{x:1,y:1}})}/>
+  {onOpen&&<RButton p={p} title="Abrir asistente y colección" onPress={onOpen} primary/>}
+  <Hint p={p}>Puedes ocultarlo sin perder tus accesorios. Respeta el movimiento reducido del dispositivo.</Hint>
+ </View>;
 }
 export function GogoPanel({p,state,progress,tip,onChange,onList,onBenefits,onSavings}:{p:Palette;state:GogoState;progress:GogoAchievement[];tip:GogoMessage;onChange:(state:GogoState)=>void;onList:()=>void;onBenefits:()=>void;onSavings:()=>void}){
  const [collection,setCollection]=useState(false);
@@ -64,8 +74,8 @@ export function GogoPanel({p,state,progress,tip,onChange,onList,onBenefits,onSav
      {available&&<RButton p={p} title={active?'Equipado':'Equipar'} active={active} onPress={()=>equip(a.id)}/>}
     </View>;
    })}
-   <Pressable accessibilityRole="checkbox" accessibilityState={{checked:unlocked.motion}} onPress={()=>onChange({...unlocked,motion:!unlocked.motion})} style={pressed({minHeight:44,flexDirection:'row',alignItems:'center',gap:8})}><RefIcon name={unlocked.motion?'check':'settings'} color={p.gold} size={20}/><RText p={p} style={{flex:1}}>Animaciones de Gogo</RText><Hint p={p}>{unlocked.motion?'Activadas':'Desactivadas'}</Hint></Pressable>
-   <Hint p={p}>Gogo respeta el ajuste de movimiento reducido del dispositivo. La colección se recuerda en este dispositivo.</Hint>
+   <GogoSettings p={p} state={unlocked} onChange={onChange} compact/>
+   <Hint p={p}>La colección y la posición se recuerdan en este dispositivo.</Hint>
   </View>}
   <Hint p={p}>Consejos basados en tu lista y registros locales. No garantiza descuentos ni te recomienda gastar más.</Hint>
  </Panel>;

@@ -6,7 +6,7 @@ import {ShoppingItem} from './daily-types';
 import {assistantCore,AssistantReason,Habit,PersonalDay,ScheduledPurchase,StatsMode} from './assistant-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,Choice,Segments,NavigationRow} from './ReferenceUI';
 import {GogoLink,GogoPanel} from './Gogo';
-import type {GogoAchievement,GogoMessage,GogoState,GogoOutfit} from './gogo-types';
+import type {GogoAchievement,GogoMessage,GogoState} from './gogo-types';
 
 const short=(date:string)=>date.slice(8)+'/'+date.slice(5,7);
 const reasons:Record<AssistantReason,string>={wallet:'Tu billetera',list:'Tu lista',favorite:'Tu favorito',interest:'Tu interés',habit:'Rubro habitual'};
@@ -16,8 +16,8 @@ const weekDay=(day:string)=>weekdays[new Date(day+'T12:00:00Z').getUTCDay()];
 const why=(ids:AssistantReason[])=>ids.map(x=>reasons[x]).join(' · ');
 type Open=(o:Benefit,date?:string)=>void;
 
-export function AssistantLink({p,pending,onPress,outfit}:{p:Palette;pending:number;onPress:()=>void;outfit?:GogoOutfit}){
- return <GogoLink p={p} pending={pending} onPress={onPress} outfit={outfit}/>;
+export function AssistantLink({p,pending,onPress}:{p:Palette;pending:number;onPress:()=>void}){
+ return <GogoLink p={p} pending={pending} onPress={onPress}/>;
 }
 
 type Props={p:Palette;gogo:GogoState;gogoProgress:GogoAchievement[];gogoTip:GogoMessage;onGogo:(state:GogoState)=>void;onSavings:()=>void;today:string;items:ShoppingItem[];schedule:ScheduledPurchase[];calendar:PersonalDay[];habits:Habit[];entries:Entry[];plans:Plan[];onSchedule:(id:string,date:string)=>void;onUnschedule:(id:string)=>void;onToggle:(id:string)=>void;onList:()=>void;onPlans:()=>void;onOpen:Open;onPurchase:()=>void;onBenefits:()=>void};

@@ -27,6 +27,8 @@
 - [x] MX-39: revisión de diseño de Inicio, fichas, menú, Mi ahorro y formularios. Falta probar en iPhone y publicar la web.
 - [x] MX-40: Gogo Experience 1.0, asistente temático y colección local de accesorios. Candidata validada: 227 pruebas aprobadas, 1 omitida; TypeScript y exportación iOS local correctas. Corregidos import y animación; lint global con incidencias anteriores. Pendiente prueba visual/funcional en iPhone; sin despliegue.
 
+- [x] MX-41: Gogo flotante y movible, acceso a asistente con toque, opciones con pulsación larga, posición y visibilidad persistentes; ícono de Tu día unificado. 234 pruebas aprobadas y 1 omitida; TypeScript y exportación local iOS/Android/web correctos; gestos y ajustes probados en navegador móvil simulado. Pendiente confirmación en iPhone físico; sin despliegue.
+
 ## Siguiente
 
 **Urgente:** renovar los descuentos antes del 2/01/2027. Ese día ninguna ficha tiene revisión de los últimos 7 días y el catálogo queda vacío.

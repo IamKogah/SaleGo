@@ -4,12 +4,12 @@ const assert=require('node:assert/strict');
 const gogo=require('../src/salego/gogo-core');
 const neutral={saved:[],schedule:[],goal:null};
 test('Gogo defaults are local, classic and current appearance free',()=>{
- assert.deepEqual(gogo.clean(null),{outfit:'theme',unlocked:[],motion:true});
+ assert.deepEqual(gogo.clean(null),{outfit:'theme',unlocked:[],motion:true,floating:true,position:{x:1,y:1}});
  assert.equal(gogo.choose(null,'classic').outfit,'classic');
  assert.equal(gogo.choose(null,'explorer').outfit,'theme');
 });
 test('restoration rejects unknown outfits and rewards, and preserves motion preference',()=>{
- assert.deepEqual(gogo.clean({outfit:'bogus',unlocked:['unknown','star','star'],motion:false}),{outfit:'theme',unlocked:['star'],motion:false});
+ assert.deepEqual(gogo.clean({outfit:'bogus',unlocked:['unknown','star','star'],motion:false}),{outfit:'theme',unlocked:['star'],motion:false,floating:true,position:{x:1,y:1}});
  assert.equal(gogo.clean({outfit:'planner',unlocked:[]}).outfit,'theme');
  assert.equal(gogo.clean({outfit:'star',unlocked:['star']}).outfit,'star');
 });
@@ -62,4 +62,50 @@ test('Gogo mood and unlocked accessory are independent and printable SVG is self
  for(const mood of ['celebrate','think','discover'])assert.notEqual(base,art.svg(p,'classic',mood));
  const svg=art.svg({...p,logo:{foreground:'" onload="evil',ribbon:'#E9BD70'}});
  assert.ok(!/onload|https?:\/\/[^"]+(?![^<])/.test(svg.replace('http://www.w3.org/2000/svg','')));
+});
+
+// MX-41: saved normalized positions, safe geometry and visibility policy.
+test('floating preference migrates MX-40 without losing collection or outfit',()=>{
+ const restored=gogo.clean({outfit:'star',unlocked:['star'],motion:false});
+ assert.deepEqual(restored,{outfit:'star',unlocked:['star'],motion:false,floating:true,position:{x:1,y:1}});
+});
+test('floating choice and position survive unlock reconciliation and equipping',()=>{
+ let s=gogo.clean({outfit:'classic',unlocked:[],motion:false,floating:false,position:{x:.2,y:.8}});
+ s=gogo.reconcile(s,gogo.achievements({...neutral,saved:['a','b','c']}));
+ s=gogo.choose(s,'explorer');
+ assert.deepEqual(s,{outfit:'explorer',unlocked:['explorer'],motion:false,floating:false,position:{x:.2,y:.8}});
+ assert.deepEqual(gogo.clean(JSON.parse(JSON.stringify(s))),s);
+});
+test('invalid position values normalize safely, reset defaults to lower right',()=>{
+ assert.deepEqual(gogo.clean({position:{x:-6,y:5}}).position,{x:0,y:1});
+ assert.deepEqual(gogo.cleanPosition({x:Infinity,y:'0.4'}),{x:1,y:1});
+ assert.deepEqual(gogo.cleanPosition(null),{x:1,y:1});
+});
+test('safe bounds keep the whole mascot below status bar and above navigation',()=>{
+ const b=gogo.floatBounds({width:393,height:852,left:8,right:8,top:70,bottom:106,size:64});
+ assert.deepEqual(b,{minX:8,maxX:321,minY:70,maxY:682});
+ assert.deepEqual(gogo.floatPoint({x:1,y:1},b),{x:321,y:682});
+ assert.deepEqual(gogo.clampPoint({x:-10,y:900},b),{x:8,y:682});
+ assert.equal(gogo.floatBounds({width:60,height:80,size:64}),null);
+ assert.equal(gogo.floatBounds({width:900,height:100,top:30,bottom:30,size:64}),null);
+});
+test('drag stores normalized position and recalculates after orientation changes',()=>{
+ const b=gogo.floatBounds({width:400,height:800,top:50,bottom:100,left:10,right:10,size:60});
+ const p=gogo.floatPosition({x:150,y:250},b);
+ assert.deepEqual(gogo.floatPoint(p,b),{x:150,y:250});
+ const landscape=gogo.floatBounds({width:800,height:400,top:20,bottom:70,left:30,right:30,size:60});
+ const rotated=gogo.floatPoint(p,landscape);
+ assert.deepEqual(gogo.clampPoint(rotated,landscape),rotated);
+ assert.deepEqual(gogo.floatPosition({x:10000,y:-100},b),{x:1,y:0});
+});
+test('degenerate bounds avoid division by zero and keep a valid persisted position',()=>{
+ const b=gogo.floatBounds({width:84,height:84,left:10,right:10,top:10,bottom:10});
+ assert.deepEqual(gogo.floatPoint({x:0,y:0},b),{x:10,y:10});
+ assert.deepEqual(gogo.floatPosition({x:10,y:10},b),{x:1,y:1});
+});
+test('floating companion stays on browsing tabs but not forms, assistant or blocked UI',()=>{
+ const input={enabled:true,ready:true,blocked:false};
+ for(const screen of ['Inicio','Billetera','Favoritos','Mi ahorro','Agenda','Para ti']) assert.equal(gogo.showFloating({...input,screen}),true);
+ for(const screen of ['Asistente de ahorro','Buscar','Subir cartola','Cerca de ti','Mi cuenta','Lista de compras','unknown']) assert.equal(gogo.showFloating({...input,screen}),false);
+ for(const change of [{enabled:false},{ready:false},{blocked:true}])assert.equal(gogo.showFloating({...input,screen:'Inicio',...change}),false);
 });
