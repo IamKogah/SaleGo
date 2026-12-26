@@ -25,6 +25,17 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-23 · Smart Discovery & Purchase Journey
+
+Actualiza con Metro detenido y mantén los manifiestos y adaptador SecureStore locales. Desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`, y si los controles pasan, `npx.cmd expo start --go --lan --clear`. Pruebas en ingeniería: 142/142, 11 nuevas. No se realizaron sintaxis TSX, typecheck/lint/smoke ni ejecución física en este entorno.
+
+Recorrido a validar en iPhone:
+1. Inicio muestra un destacado de hoy si existe una ficha con calendario confirmado, ordenada por banco/interés y porcentaje directo; no afirma ahorro garantizado. Comprueba accesos Agenda, Mis beneficios, Mi ahorro y Registrar compra, filtros y búsqueda de varias palabras, incluidas palabras en distinto orden.
+2. Agenda: selecciona fecha y filtra Todos, Mis bancos o Favoritos. Guarda una ficha y verifica la vista Favoritos; entra también desde Mis beneficios y Favoritos. Las fechas posteriores son proyecciones de la evidencia local sometidas a la ventana de revisión, no promete stock ni cupos. Los convenios vecinales/telco se consultan en Mis beneficios, no se cuentan como fichas bancarias con día confirmado.
+3. Abre una ficha de la agenda y pulsa Planificar DD/MM. Verifica que Mis planes abre con fecha y beneficio preseleccionados. Guarda, vuelve a abrir el plan, confirma la fuente y prueba un día sin calendario (no permite afirmar una disponibilidad desconocida). Revisa también que la ficha puede guardarse o abrir el simulador manual existente.
+4. Desde Inicio → Registrar compra, guarda una compra de prueba con montos de prueba explícitos. En Mi ahorro → Historial → Editar, corrige sus montos, confirma que se reemplaza el mismo registro sin duplicar y que Cancelar no cambia valores; luego elimina tu registro de prueba si corresponde. El origen y estimación anterior se conservan en una corrección. No se vincula al saldo bancario.
+5. Cambia Navidad, Año Nuevo, Claro, Oscuro y Sistema; revisa contraste, navegación, cuenta Personas y Empresas, catálogo y persistencia de datos. Sin cambios de dependencias, catálogo, reglas, autenticación ni pagos.
+
 ## MX-22 · Seasonal Brand & New Year
 
 Mi cuenta → Apariencia (o Menú … → Apariencia) incluye ahora cinco opciones. Año Nuevo usa azul medianoche, champaña y plata y añade un saludo con destellos estáticos en Inicio. Sigue siendo manual y persistente; no depende del día ni se activa sin escogerlo.

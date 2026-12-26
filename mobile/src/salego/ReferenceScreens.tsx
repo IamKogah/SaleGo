@@ -12,6 +12,7 @@ import type {AuthProfile} from './auth-types';
 import {ThemeId,themeCore} from './theme-types';
 import {Subscriptions,subscriptionCore} from './subscription-types';
 import {experience,OfferContext} from './experience-types';
+import type {PlanSeed} from './discovery-types';
 import MemberBenefitCard from './MemberBenefitCard';
 import {Palette,RefIcon,RText,Head,Hint,Row,Panel,RButton,Input,Choice,ui,Segments,NavigationRow} from './ReferenceUI';
 const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
@@ -25,13 +26,13 @@ function Check({p,checked,onPress,label}:{p:Palette;checked:boolean;onPress:()=>
   <View style={{width:17,height:17,borderRadius:6,borderWidth:1,borderColor:checked?p.gold:p.line,backgroundColor:checked?p.gold:p.bg,alignItems:'center',justifyContent:'center'}}>{checked&&<RefIcon name="check" color={p.onAccent} size={15}/>}</View><RText p={p} style={{fontSize:13,flexShrink:1}}>{label}</RText>
  </Pressable>
 }
-export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,renderCoupon,seed,clearSeed,openOffer,memberSaved,toggleMember,goDiscover,goBenefits}:{p:Palette;all:Benefit[];saved:string[];banks:string[];cards:WalletCard[];today:string;extra:Extra;patch:Patch;renderCoupon:(o:Benefit)=>React.ReactNode;seed:string;clearSeed:()=>void;openOffer:(o:Benefit)=>void;memberSaved:string[];toggleMember:(id:string)=>void;goDiscover:()=>void;goBenefits:()=>void}){
+export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,renderCoupon,seed,clearSeed,openOffer,memberSaved,toggleMember,goDiscover,goBenefits,goAgenda}:{p:Palette;all:Benefit[];saved:string[];banks:string[];cards:WalletCard[];today:string;extra:Extra;patch:Patch;renderCoupon:(o:Benefit)=>React.ReactNode;seed:PlanSeed|null;clearSeed:()=>void;openOffer:(o:Benefit,date?:string)=>void;goAgenda:()=>void;memberSaved:string[];toggleMember:(id:string)=>void;goDiscover:()=>void;goBenefits:()=>void}){
  const [q,setQ]=useState(''),[period,setPeriod]=useState('all'),[only,setOnly]=useState(false),[filters,setFilters]=useState(false),[bank,setBank]=useState(''),[cat,setCat]=useState('');
  const [view,setView]=useState(seed?'plans':'bank'),[limit,setLimit]=useState(15);
- const [editor,setEditor]=useState(!!seed),[editing,setEditing]=useState(''),[name,setName]=useState(''),[date,setDate]=useState(today),[chosen,setChosen]=useState<string[]>(seed?[seed]:[]);
+ const [editor,setEditor]=useState(!!seed),[editing,setEditing]=useState(''),[name,setName]=useState(seed?all.find(o=>o.id===seed.offerId)?.name.trim().slice(0,60)||'':''),[date,setDate]=useState(seed?.date||today),[chosen,setChosen]=useState<string[]>(seed?[seed.offerId]:[]);
  const reset=()=>{setQ('');setPeriod('all');setOnly(false);setBank('');setCat('');setFilters(false)};
  const favs=all.filter(o=>saved.includes(o.id));
- const rows=experience.favoriteView(favs.filter(o=>(!q||core.norm([o.name,o.bank,o.category].join(' ')).includes(core.norm(q)))&&(!only||wallet.matchesWallet(o,banks,cards))&&(!bank||o.bank===bank)&&(!cat||o.category===cat)),period,today);
+ const rows=experience.favoriteView(favs.filter(o=>core.norm(q).split(/\s+/).filter(Boolean).every(token=>core.norm([o.name,o.bank,o.category,o.discount,o.card].join(' ')).includes(token))&&(!only||wallet.matchesWallet(o,banks,cards))&&(!bank||o.bank===bank)&&(!cat||o.category===cat)),period,today);
  const memberships=experience.memberFavorites(memberSaved,programs,programCampaigns,publishedConvenios,today);
  const memberKind=view==='municipal'?'municipal':'telefonia';
  const memberLive=memberships.live.filter(x=>x.program.kind===memberKind),memberArchived=memberships.archived.filter(x=>x.kind===memberKind);
@@ -41,7 +42,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
  const savePlan=()=>{
   if(!name.trim()||!screenCore.validDate(date)||date<today){Alert.alert('Revisa el nombre y la fecha','Usa AAAA-MM-DD y una fecha desde hoy.');return}
   const offerIds=candidates.filter(o=>chosen.includes(o.id)).map(o=>o.id);
-  if(!offerIds.length){Alert.alert('Agrega beneficios disponibles','Selecciona al menos un beneficio vigente para la fecha.');return}
+  if(!offerIds.length){Alert.alert('Agrega beneficios con fecha confirmada','Selecciona al menos una ficha con calendario respaldado para la fecha.');return}
   patch(x=>({...x,plans:[...x.plans.filter(v=>v.id!==editing),{id:editing||id(),name:name.trim().slice(0,60),date,offerIds}]}));setEditor(false);clearSeed();
  };
  return <>
@@ -52,8 +53,8 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
    <Row style={{flexWrap:'wrap'}}><RButton p={p} title="Reposición mensual" onPress={()=>edit(undefined,'Reposición mensual')}/><RButton p={p} title="Salida rápida" onPress={()=>edit(undefined,'Salida rápida')}/></Row>
    {!extra.plans.length&&!editor&&<Hint p={p}>Todavía no tienes planes. Crea uno con tus favoritos bancarios.</Hint>}
    {extra.plans.map(plan=><View key={plan.id} style={{borderTopWidth:1,borderColor:p.line,paddingTop:10,gap:8}}>
-    <Head p={p}>{plan.name}</Head><Hint p={p}>{plan.date} · {screenCore.planChoices(all,plan.offerIds,plan.date,today).length} de {plan.offerIds.length} disponibles</Hint>
-    {screenCore.planChoices(all,plan.offerIds,plan.date,today).map(o=><RButton key={o.id} p={p} title={o.name+' · '+o.discount} onPress={()=>openOffer(o)}/>)}
+    <Head p={p}>{plan.name}</Head><Hint p={p}>{plan.date} · {screenCore.planChoices(all,plan.offerIds,plan.date,today).length} de {plan.offerIds.length} con calendario confirmado</Hint>
+    {screenCore.planChoices(all,plan.offerIds,plan.date,today).map(o=><RButton key={o.id} p={p} title={o.name+' · '+o.discount} onPress={()=>openOffer(o,plan.date)}/>)}
     <Row style={{flexWrap:'wrap'}}><RButton p={p} title="Editar" onPress={()=>edit(plan)}/><RButton p={p} title="Compartir" onPress={()=>Share.share({message:plan.name+' · '+plan.date+'\n'+screenCore.planChoices(all,plan.offerIds,plan.date,today).map(o=>o.name+' · '+o.discount+' · '+o.bank).join('\n')}).catch(()=>{})}/><RButton p={p} title="Eliminar" onPress={()=>Alert.alert('Eliminar plan',plan.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>patch(x=>({...x,plans:x.plans.filter(v=>v.id!==plan.id)}))}])}/></Row>
    </View>)}
    {editor&&<View style={{gap:10,borderTopWidth:1,borderColor:p.line,paddingTop:12}}><Head p={p}>Organizar plan</Head><Input p={p} label="Nombre" value={name} onChange={setName} maxLength={60}/><Input p={p} label="Fecha (AAAA-MM-DD)" value={date} onChange={setDate} maxLength={10}/><Hint p={p}>Elige beneficios confirmados para ese día. Los requisitos y cupos se verifican en la fuente.</Hint>{candidates.length?candidates.map(o=><Check key={o.id} p={p} label={o.name+' · '+o.discount} checked={chosen.includes(o.id)} onPress={()=>setChosen(v=>v.includes(o.id)?v.filter(x=>x!==o.id):[...v,o.id])}/>):<Hint p={p}>No hay favoritos disponibles para esta fecha.</Hint>}<RButton p={p} title="Guardar plan" primary onPress={savePlan}/><RButton p={p} title="Cancelar" onPress={()=>{setEditor(false);clearSeed()}}/></View>}
@@ -64,6 +65,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
    {!memberLive.length&&!memberArchived.length&&<Panel p={p}><Head p={p}>Guarda tus convenios favoritos</Head><Hint p={p}>{view==='municipal'?'Toca el corazón de una ficha vecinal.':'Toca el corazón de una ficha de telecomunicaciones.'}</Hint><RButton p={p} title="Ver mis beneficios" primary onPress={goBenefits}/></Panel>}
   </>}
   {view==='bank'&&<>
+  <RButton p={p} title="Agenda de mis favoritos" icon="calendar" onPress={goAgenda}/>
   <Row style={{justifyContent:'space-between',marginTop:4}}><Head p={p}>Tu lista de beneficios</Head><Hint p={p}>{rows.length} beneficios</Hint></Row>
   <Panel p={p} style={{gap:12,padding:10}}>
    <Row style={{paddingHorizontal:10,minHeight:47}}><RefIcon name="search" color={p.muted} size={20}/><TextInput accessibilityLabel="Buscar favoritos" value={q} onChangeText={setQ} placeholder="Buscar beneficios" placeholderTextColor={p.muted} style={{flex:1,color:p.ink,fontSize:13.5}}/></Row>
@@ -78,18 +80,26 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
   {saved.length>favs.length&&<Hint p={p}>Algunos favoritos ya no están presentes en el catálogo local.</Hint>}
  </>
 }
-export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,seed,openOffer,all}:{p:Palette;today:string;entries:Entry[];setEntries:React.Dispatch<React.SetStateAction<Entry[]>>;extra:Extra;patch:Patch;onJump:(y:number)=>void;seed:OfferContext|null;openOffer:(o:Benefit)=>void;all:Benefit[]}){
+export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,seed,startPurchase,openOffer,all}:{p:Palette;today:string;entries:Entry[];startPurchase?:boolean;setEntries:React.Dispatch<React.SetStateAction<Entry[]>>;extra:Extra;patch:Patch;onJump:(y:number)=>void;seed:OfferContext|null;openOffer:(o:Benefit)=>void;all:Benefit[]}){
  const [view,setView]=useState(seed?.mode==='simulate'?'simulator':'summary');
  const [context,setContext]=useState<OfferContext|null>(seed);
- const [month,setMonth]=useState(today.slice(0,7)),[editor,setEditor]=useState<'purchase'|'budget'|'income'|null>(seed?.mode==='purchase'?'purchase':null);
+ const [month,setMonth]=useState(today.slice(0,7)),[editor,setEditor]=useState<'purchase'|'budget'|'income'|null>(seed?.mode==='purchase'||startPurchase?'purchase':null);
  const [name,setName]=useState(seed?.mode==='purchase'?seed.name:''),[date,setDate]=useState(today),[category,setCategory]=useState(seed?.category||'Otros'),[paid,setPaid]=useState(''),[saved,setSaved]=useState(''),[budget,setBudget]=useState(''),[estimate,setEstimate]=useState<number|undefined>();
+ const [editingEntryId,setEditingEntryId]=useState('');
  const [suggestedPaid,setSuggestedPaid]=useState<number|undefined>(),[income,setIncome]=useState(''),[incomeName,setIncomeName]=useState('');
  const [kind,setKind]=useState('direct'),[amount,setAmount]=useState(''),[prior,setPrior]=useState('0'),[rate,setRate]=useState(seed?.mode==='simulate'?seed.rate:''),[minimum,setMinimum]=useState(''),[mode,setMode]=useState('unknown'),[scope,setScope]=useState(''),[capPeriod,setCapPeriod]=useState(''),[cap,setCap]=useState(''),[confirm,setConfirm]=useState(false);
  const [result,setResult]=useState<ReturnType<typeof screenCore.smartDiscount69>|null>(null);
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,month);
  const money=core.money;
- const begin=(est?:number,final?:number,fromOffer=false)=>{if(!fromOffer)setContext(null);setName(fromOffer?context?.name||'':'');setDate(today);setCategory(fromOffer?context?.category||'Otros':'Otros');setPaid('');setSaved('');setEstimate(est);setSuggestedPaid(final);setView('summary');setEditor('purchase');onJump(0)};
- const record=()=>{const entry=screenCore.purchaseEntry({name,date,paid,saved,category,estimate,offerId:context?.offerId},id(),today);if(!entry){Alert.alert('Revisa los datos','Confirma comercio, montos reales y fecha no futura.');return}setEntries(v=>[entry,...v]);setMonth(date.slice(0,7));setEditor(null);setEstimate(undefined);setSuggestedPaid(undefined);setContext(null)};
+ const begin=(est?:number,final?:number,fromOffer=false)=>{setEditingEntryId('');if(!fromOffer)setContext(null);setName(fromOffer?context?.name||'':'');setDate(today);setCategory(fromOffer?context?.category||'Otros':'Otros');setPaid('');setSaved('');setEstimate(est);setSuggestedPaid(final);setView('summary');setEditor('purchase');onJump(0)};
+ const editPurchase=(entry:Entry)=>{setContext(null);setEditingEntryId(entry.id);setName(entry.name);setDate(entry.date);setCategory(screenCore.bucket(entry.category||'Otros'));setPaid(entry.paid===undefined?'':String(entry.paid));setSaved(String(entry.amount));setEstimate(entry.estimate);setSuggestedPaid(undefined);setView('summary');setEditor('purchase');onJump(0)};
+ const record=()=>{
+  const input={name,date,paid,saved,category};
+  const previous=editingEntryId?entries.find(e=>e.id===editingEntryId):undefined;
+  const entry=editingEntryId?(previous?screenCore.revisePurchase(previous,input,today):null):screenCore.purchaseEntry({...input,estimate,offerId:context?.offerId},id(),today);
+  if(!entry){Alert.alert('Revisa los datos','Confirma comercio, montos reales y fecha no futura.');return}
+  setEntries(v=>editingEntryId?v.map(e=>e.id===editingEntryId?entry:e):[entry,...v]);setMonth(date.slice(0,7));setEditor(null);setEditingEntryId('');setEstimate(undefined);setSuggestedPaid(undefined);setContext(null)
+ };
  const addIncome=()=>{const value=screenCore.parseMoney(income);if(!value||!incomeName.trim()||!screenCore.validDate(date)||date>today){Alert.alert('Revisa descripción, monto y fecha');return}patch(x=>({...x,incomes:[{id:id(),name:incomeName.trim().slice(0,100),amount:value,date},...x.incomes]}));setMonth(date.slice(0,7));setEditor(null);setIncome('');setIncomeName('')};
  const saveLimit=()=>{const v=screenCore.parseMoney(budget);if(v===null||v<=0){Alert.alert('Ingresa un límite superior a cero');return}patch(x=>({...x,budgets:[...x.budgets.filter(b=>b.month!==month||b.category!==category),{month,category,limit:v}]}));setEditor(null)};
  const simInput={kind,amount,prior,rate,minimum,capMode:mode,scope,period:capPeriod,cap,confirm};
@@ -101,10 +111,10 @@ export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,see
  return <>
   <Segments p={p} value={view} options={[{id:'summary',label:'Mi registro'},{id:'simulator',label:'Simulador'}]} onChange={v=>{if(v==='simulator'&&context?.mode==='purchase'){setContext(null);setRate('');setConfirm(false)}setView(v);onJump(0)}}/>
   {view==='summary'&&<>
-   {!!editor&&<Panel p={p} style={{gap:12,borderColor:p.gold}}><Head p={p}>{editor==='budget'?'Definir límite':editor==='income'?'Registrar ingreso':'Registrar compra real'}</Head>{editor==='purchase'&&<>{context&&<Hint p={p}>Beneficio de origen: {context.name} · {context.bank}. Completa los montos reales; no se presupone el descuento.</Hint>}<Input p={p} label="Comercio o descripción" value={name} onChange={setName} maxLength={100}/><Input p={p} label="Fecha (AAAA-MM-DD)" value={date} onChange={setDate} maxLength={10}/><Input p={p} label="Total pagado ($)" value={paid} onChange={setPaid} numeric/><Input p={p} label="Ahorro real ($)" value={saved} onChange={setSaved} numeric/>{estimate!==undefined&&<Hint p={p}>Estimación previa: {money(estimate)} de ahorro{suggestedPaid!==undefined?' · '+money(suggestedPaid)+' a pagar':''}. Ingresa los montos reales de tu compra.</Hint>}</>}
+   {!!editor&&<Panel p={p} style={{gap:12,borderColor:p.gold}}><Head p={p}>{editor==='budget'?'Definir límite':editor==='income'?'Registrar ingreso':editingEntryId?'Editar compra real':'Registrar compra real'}</Head>{editor==='purchase'&&<>{context&&<Hint p={p}>Beneficio de origen: {context.name} · {context.bank}. Completa los montos reales; no se presupone el descuento.</Hint>}{editingEntryId&&<Hint p={p}>Corrige los montos de esta compra. Al guardar, se actualiza el mismo registro y se conserva su origen.</Hint>}<Input p={p} label="Comercio o descripción" value={name} onChange={setName} maxLength={100}/><Input p={p} label="Fecha (AAAA-MM-DD)" value={date} onChange={setDate} maxLength={10}/><Input p={p} label="Total pagado ($)" value={paid} onChange={setPaid} numeric/><Input p={p} label="Ahorro real ($)" value={saved} onChange={setSaved} numeric/>{estimate!==undefined&&<Hint p={p}>Estimación previa: {money(estimate)} de ahorro{suggestedPaid!==undefined?' · '+money(suggestedPaid)+' a pagar':''}. Ingresa los montos reales de tu compra.</Hint>}</>}
     {editor==='income'?<><Input p={p} label="Descripción del ingreso" value={incomeName} onChange={setIncomeName} maxLength={100}/><Input p={p} label="Monto ($)" value={income} onChange={setIncome} numeric/><Input p={p} label="Fecha (AAAA-MM-DD)" value={date} onChange={setDate} maxLength={10}/></>:<Choice p={p} label="Rubro" options={opts(screenCore.CATEGORIES)} value={category} onChange={setCategory}/>}
     {editor==='budget'&&<><Hint p={p}>{monthLabel(month)}</Hint><Input p={p} label="Límite mensual ($)" value={budget} onChange={setBudget} numeric/></>}
-    <RButton p={p} title="Guardar" primary onPress={editor==='budget'?saveLimit:editor==='income'?addIncome:record}/><RButton p={p} title="Cancelar" onPress={()=>{setEditor(null);setContext(null)}}/></Panel>}
+    <RButton p={p} title="Guardar" primary onPress={editor==='budget'?saveLimit:editor==='income'?addIncome:record}/><RButton p={p} title="Cancelar" onPress={()=>{setEditor(null);setContext(null);setEditingEntryId('');setEstimate(undefined);setSuggestedPaid(undefined)}}/></Panel>}
   <Panel p={p} style={{gap:15}}>
    <Head p={p}>Tu mes</Head>
    <Row style={{justifyContent:'space-between'}}><RButton p={p} title="Anterior" onPress={()=>setMonth(v=>screenCore.monthShift(v,-1))}/><RText p={p} style={{fontWeight:'700',fontSize:14.5}}>{monthLabel(month)}</RText>{month<today.slice(0,7)&&<RButton p={p} title="Siguiente" onPress={()=>setMonth(v=>screenCore.monthShift(v,1))}/>}</Row>
@@ -113,14 +123,20 @@ export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,see
    <Hint p={p}>Solo registros manuales, no saldo bancario.</Hint>
    {summary.missing>0&&<Hint p={p}>El gasto excluye registros anteriores sin monto pagado.</Hint>}
    <View style={{borderLeftColor:p.gold,borderLeftWidth:4,borderRadius:10,backgroundColor:p.active,padding:12,gap:4}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>Real vs. simulador</RText><RText p={p} style={{fontSize:12,lineHeight:18}}>{summary.count?('Ahorraste '+money(summary.paired)+' de '+money(summary.estimate)+' estimados en '+summary.count+' compras.'): 'Simula una compra y registra los montos reales para comparar.'}</RText></View>
-   <Row style={{justifyContent:'space-between'}}><View style={{flex:1}}><Head p={p}>Presupuesto por rubro</Head></View><RButton p={p} title="Definir límite" onPress={()=>{setContext(null);setCategory('Otros');setBudget('');setEditor('budget');onJump(0)}}/></Row>
+   <Row style={{justifyContent:'space-between'}}><View style={{flex:1}}><Head p={p}>Presupuesto por rubro</Head></View><RButton p={p} title="Definir límite" onPress={()=>{setContext(null);setEditingEntryId('');setEstimate(undefined);setCategory('Otros');setBudget('');setEditor('budget');onJump(0)}}/></Row>
    <Hint p={p}>El límite mensual se aplica a lo que pagaste. El ahorro ya está descontado.</Hint>
    {summary.groups.length?summary.groups.map(g=><View key={g.category} style={{gap:5}}><Row style={{justifyContent:'space-between'}}><RText p={p} style={{fontWeight:'600'}}>{g.category}</RText><RText p={p}>{money(g.paid)}{g.limit?' / '+money(g.limit):''}</RText></Row>{g.limit&&<View style={{height:7,borderRadius:5,backgroundColor:p.bg,overflow:'hidden'}}><View style={{width:(Math.min(100,g.paid/g.limit*100)+'%') as `${number}%`,height:7,backgroundColor:g.paid>g.limit?'#EA886A':p.gold}}/></View>}</View>):<RText p={p} style={{fontSize:14}}>Aún no hay compras ni límites este mes.</RText>}
-   <Row style={{gap:7,flexWrap:'wrap'}}><RButton p={p} primary title="Registrar compra" onPress={()=>begin()} style={{flex:1}}/><RButton p={p} title="Registrar ingreso" onPress={()=>{setContext(null);setDate(today);setIncome('');setIncomeName('');setEditor('income');onJump(0)}} style={{flex:1}}/></Row>
+   <Row style={{gap:7,flexWrap:'wrap'}}><RButton p={p} primary title="Registrar compra" onPress={()=>begin()} style={{flex:1}}/><RButton p={p} title="Registrar ingreso" onPress={()=>{setContext(null);setEditingEntryId('');setEstimate(undefined);setDate(today);setIncome('');setIncomeName('');setEditor('income');onJump(0)}} style={{flex:1}}/></Row>
    <Hint p={p}>Compras, límites y planes se guardan solo en este dispositivo.</Hint>
 
   </Panel>
-  <Panel p={p}><Head p={p}>Historial de compras</Head>{entries.filter(e=>e.date.slice(0,7)===month).length?entries.filter(e=>e.date.slice(0,7)===month).map(e=><Row key={e.id}><View style={{flex:1}}><RText p={p}>{e.name}</RText><Hint p={p}>{e.date}{e.paid===undefined?' · Sin monto pagado':' · Pagaste '+money(e.paid)}</Hint>{e.offerId&&all.some(o=>o.id===e.offerId)&&<Pressable accessibilityRole="button" onPress={()=>{const offer=all.find(o=>o.id===e.offerId);if(offer)openOffer(offer)}}><RText p={p} style={{fontSize:12,color:p.gold}}>Ver beneficio</RText></Pressable>}</View><RText p={p} style={{color:p.gold}}>{money(e.amount)}</RText><Pressable onPress={()=>Alert.alert('Eliminar compra',e.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>setEntries(v=>v.filter(x=>x.id!==e.id))}])}><RText p={p} style={{color:p.muted}}>Quitar</RText></Pressable></Row>):<Hint p={p}>Todavía no hay compras registradas este mes.</Hint>}</Panel>
+  <Panel p={p}><Head p={p}>Historial de compras</Head>
+   {entries.filter(e=>e.date.slice(0,7)===month).length?entries.filter(e=>e.date.slice(0,7)===month).map(e=><View key={e.id} style={{gap:8,borderTopWidth:1,borderColor:p.line,paddingTop:10}}>
+    <Row style={{alignItems:'flex-start'}}><View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'700'}}>{e.name}</RText><Hint p={p}>{e.date} · {screenCore.bucket(e.category||'Otros')}</Hint><Hint p={p}>{e.paid===undefined?'Sin monto pagado registrado':'Pagaste '+money(e.paid)}</Hint></View><View style={{alignItems:'flex-end',gap:3}}><RText p={p} style={{color:p.gold,fontWeight:'800'}}>{money(e.amount)}</RText><Hint p={p}>Ahorro real</Hint></View></Row>
+    {e.offerId&&all.some(o=>o.id===e.offerId)&&<RButton p={p} title="Ver beneficio original" onPress={()=>{const offer=all.find(o=>o.id===e.offerId);if(offer)openOffer(offer)}}/>}
+    <Row><RButton p={p} title="Editar" onPress={()=>editPurchase(e)} style={{flex:1}}/><RButton p={p} title="Quitar" onPress={()=>Alert.alert('Eliminar compra',e.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>{setEntries(v=>v.filter(x=>x.id!==e.id));if(editingEntryId===e.id){setEditor(null);setEditingEntryId('');setEstimate(undefined);setSuggestedPaid(undefined)}}}])} style={{flex:1}}/></Row>
+   </View>):<Hint p={p}>Todavía no hay compras registradas este mes.</Hint>}
+  </Panel>
   <Panel p={p}><Head p={p}>Ingresos del mes</Head>{extra.incomes.filter(x=>x.date.slice(0,7)===month).length?extra.incomes.filter(x=>x.date.slice(0,7)===month).map(x=><Row key={x.id}><View style={{flex:1}}><RText p={p}>{x.name}</RText><Hint p={p}>{x.date}</Hint></View><RText p={p} style={{fontWeight:'700'}}>{money(x.amount)}</RText><RButton p={p} title="Quitar" onPress={()=>Alert.alert('Eliminar ingreso',x.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>patch(v=>({...v,incomes:v.incomes.filter(i=>i.id!==x.id)}))}])}/></Row>):<Hint p={p}>No hay ingresos registrados este mes.</Hint>}</Panel>
   </>}
   {view==='simulator'&&<View>

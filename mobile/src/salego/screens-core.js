@@ -46,6 +46,11 @@ function purchaseEntry(input,id,today){
  if(paid===null||amount===null||!CATEGORIES.includes(input.category))return null;
  return {id,name:input.name.trim().slice(0,100),amount,paid,category:input.category,date:input.date,...(money(input.estimate)?{estimate:input.estimate}:{}),...(typeof input.offerId==='string'&&input.offerId?{offerId:input.offerId}:{})};
 }
+// A correction is a replacement with the same identity and original provenance.
+function revisePurchase(entry,input,today){
+ if(!entry||!input||!money(entry.amount)||typeof entry.id!=='string'||!entry.id)return null;
+ return purchaseEntry({...input,estimate:entry.estimate,offerId:entry.offerId},entry.id,today);
+}
 function smartDiscount69(x){
  const fail=reason=>({reason});
  const money=v=>typeof v==='string'&&/^\d{1,10}$/.test(v.trim())&&Number.isSafeInteger(Number(v))&&Number(v)<=1e9?Number(v):null;
@@ -69,4 +74,4 @@ function smartDiscount69(x){
  return {base,prior,saving,totalSaving:prior+saving,final:base-saving};
 }
 
-module.exports={CATEGORIES,money,parseMoney,validDate,monthShift,bucket,summarize,planChoices,favoriteOrder,cleanExtra,cleanEntries,purchaseEntry,smartDiscount69};
+module.exports={CATEGORIES,money,parseMoney,validDate,monthShift,bucket,summarize,planChoices,favoriteOrder,cleanExtra,cleanEntries,purchaseEntry,revisePurchase,smartDiscount69};

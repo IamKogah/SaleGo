@@ -222,3 +222,109 @@ test('si un logo sincronizado cambia sus roles conocidos, conserva el vector ofi
  assert.equal(theme.logoSvg(brand,theme.resolveTheme('christmas')),brand.light);
  assert.equal(theme.logoSvg(brand,theme.resolveTheme('new-year')),brand.dark);
 });
+
+// MX-23: a single conservative discovery/agenda gate and editable real purchases.
+const discovery23=require('../src/salego/discovery-core');
+const catalogCore23=require('../src/salego/core');
+const screen23=require('../src/salego/screens-core');
+const agendaToday='2026-12-29';
+const agendaOffer={id:'agenda-a',name:'Mercado Ñandú',bank:'Bci',category:'Supermercados',discount:'20%',card:'Crédito',terms:'Confirma condiciones oficiales',url:'https://example.com/a',checked:agendaToday,start:'2026-12-29',end:'2027-01-04',days:[0,1,2,3,4,5,6]};
+const fixtureWeek=(rows,banks=[],cards=[],saved=[],interests=[])=>discovery23.buildWeek(rows,agendaToday,banks,cards,saved,interests);
+test('MX-23 agenda cruza año/mes con siete fechas exactas y no inventa calendario',()=>{
+ const dates={...agendaOffer,dates:['2026-12-29','2027-01-01']};
+ const w=fixtureWeek([dates]);
+ assert.deepEqual(w.map(d=>d.date),['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04']);
+ assert.deepEqual(w.map(d=>d.items.length),[1,0,0,1,0,0,0]);
+ assert.deepEqual(discovery23.buildWeek([agendaOffer],'2026-02-30'),[]);
+});
+test('MX-23 excluye vencidas, privadas, revisiones futuras y stale, horas o días sin confirmar',()=>{
+ const bad=[
+  {...agendaOffer,id:'expired',end:'2026-12-28',start:'2026-12-20'},
+  {...agendaOffer,id:'stale',checked:'2026-12-21'},
+  {...agendaOffer,id:'future-review',checked:'2026-12-30'},
+  {...agendaOffer,id:'required',required_plan:'Plan X'},
+  {...agendaOffer,id:'private',private:true},
+  {...agendaOffer,id:'pending',status:'pending'},
+  {...agendaOffer,id:'no-schedule',days:undefined},
+  {...agendaOffer,id:'unknown',day_unknown59:true},
+  {...agendaOffer,id:'limited',hours:[{start:'18:00',end:'19:00'}]},
+  {id:'conditional-membership',name:'Member',scope:'conditional',checked:agendaToday,start:agendaToday,end:'2027-01-04'}
+ ];
+ const w=fixtureWeek(bad);
+ assert.ok(w.every(d=>d.items.length===0));
+});
+test('MX-23 agenda usa evidencia de hoy y también la ventana de revisión de cada fecha futura',()=>{
+ const w=fixtureWeek([{...agendaOffer,checked:'2026-12-23',excluded_dates:['2026-12-30']},{...agendaOffer,id:'starts',start:'2027-01-01'}]);
+ assert.deepEqual(w.map(d=>d.items.map(i=>i.offer.id)),[['agenda-a'],[],[],['starts'],['starts'],['starts'],['starts']]);
+});
+test('MX-23 personaliza por banco compatible e interés antes de porcentaje, no mezcla porcentajes variables',()=>{
+ const rows=[
+  {...agendaOffer,id:'other-bank',bank:'Santander',discount:'70%'},
+  {...agendaOffer,id:'restaurant',category:'Gastronomía',discount:'50%'},
+  {...agendaOffer,id:'variable',discount:'Hasta 90%'},
+  {...agendaOffer,id:'preferred',discount:'30%'},
+  {...agendaOffer,id:'mismatch',card:'Débito',discount:'80%'}
+ ];
+ const card={bank:'Bci',type:'Crédito',network:'',tier:'',plan:''};
+ const items=fixtureWeek(rows,['Bci'],[card],['other-bank'],['Súper'])[0].items;
+ assert.deepEqual(items.map(x=>x.offer.id).slice(0,3),['preferred','variable','restaurant']);
+ assert.equal(items.find(x=>x.offer.id==='mismatch').wallet,false);
+ assert.equal(items.find(x=>x.offer.id==='other-bank').favorite,true);
+ assert.deepEqual(discovery23.scopeItems(items,'wallet').map(x=>x.offer.id),['preferred','variable','restaurant']);
+ assert.deepEqual(discovery23.scopeItems(items,'favorites').map(x=>x.offer.id),['other-bank']);
+ assert.equal(discovery23.scopeItems(items,'all').length,5);
+});
+test('MX-23 planes reciben el día elegido si está confirmado y nunca inventan fechas',()=>{
+ const w=fixtureWeek([{...agendaOffer,dates:['2026-12-30','2027-01-02']}]);
+ assert.equal(discovery23.planDate(w,agendaOffer.id,'2027-01-02'),'2027-01-02');
+ assert.equal(discovery23.planDate(w,agendaOffer.id,'2027-01-03'),'2026-12-30');
+ assert.equal(discovery23.planDate(w,'unavailable'),null);
+ assert.equal(screen23.planChoices([agendaOffer],[agendaOffer.id],'2027-01-02',agendaToday).length,1);
+});
+test('MX-23 no duplica identificadores y mantiene variantes con IDs distintos, no modifica el catálogo',()=>{
+ const rows=[agendaOffer,{...agendaOffer},{...agendaOffer,id:'variant',discount:'40%',card:'Débito'}];
+ const before=JSON.stringify(rows);
+ assert.equal(fixtureWeek(rows)[0].items.length,2);
+ assert.equal(JSON.stringify(rows),before);
+});
+test('MX-23 catálogo real: calendario de hoy coincide con filtro confirmado y proyección no pasa ningún gate',()=>{
+ const data=require('../src/salego/catalog-data').dataset,cut='2026-12-26';
+ const rows=catalogCore23.merged(data,cut),week=discovery23.buildWeek(rows,cut);
+ assert.equal(week[0].items.length,catalogCore23.select(rows,{q:'',onlyToday:true,banks:[]},cut).length);
+ assert.ok(week[0].items.length>0);
+ for(const d of week)for(const item of d.items){
+  assert.ok(catalogCore23.eligible(item.offer,cut));
+  assert.ok(catalogCore23.availability(item.offer,d.date).today);
+  assert.ok(screen23.planChoices(rows,[item.offer.id],d.date,cut).some(x=>x.id===item.offer.id));
+ }
+});
+test('MX-23 búsqueda por varias palabras independiente del orden y de acentos',()=>{
+ const row={...agendaOffer,category:'Supermercados'};
+ for(const q of ['BCI ñandú','CRéDITO mercado 20%','súper bci mercado','20% bci crédito'])
+  assert.equal(catalogCore23.select([row],{q,banks:[]},agendaToday).length,1);
+ assert.equal(catalogCore23.select([row],{q:'bci inventado',banks:[]},agendaToday).length,0);
+});
+test('MX-23 editar una compra mantiene ID, origen y estimación, no suma dos veces',()=>{
+ const old={id:'purchase23',name:'Mercado',date:'2026-12-22',amount:1000,paid:5000,category:'Súper',estimate:1200,offerId:'original'};
+ const updated=screen23.revisePurchase(old,{name:'Mercado corregido',date:'2026-12-22',paid:'6000',saved:'2000',category:'Súper'},agendaToday);
+ assert.deepEqual(updated,{id:old.id,name:'Mercado corregido',date:old.date,amount:2000,paid:6000,category:'Súper',estimate:1200,offerId:'original'});
+ const ledger=[old].map(e=>e.id===old.id?updated:e);
+ const summary=screen23.summarize(ledger,[],[],'2026-12');
+ assert.equal(ledger.length,1);assert.equal(summary.saved,2000);assert.equal(summary.paid,6000);
+ assert.equal(old.paid,5000);
+});
+test('MX-23 corrige un registro antiguo sin inventar pago ni origen',()=>{
+ const legacy={id:'legacy23',name:'Mercado',date:'2026-12-20',amount:500};
+ const input={name:'Mercado',date:legacy.date,paid:'',saved:'500',category:'Súper'};
+ assert.equal(screen23.revisePurchase(legacy,input,agendaToday),null);
+ const revised=screen23.revisePurchase(legacy,{...input,paid:'10000'},agendaToday);
+ assert.equal(revised.id,legacy.id);
+ assert.equal(revised.paid,10000);
+ assert.ok(!('estimate' in revised)&&!('offerId' in revised));
+});
+test('MX-23 no acepta editar compras con montos inválidos o fecha futura',()=>{
+ const old={id:'r23',name:'Mercado',date:'2026-12-20',amount:500,paid:10000};
+ const good={name:old.name,date:old.date,paid:'10000',saved:'500',category:'Súper'};
+ for(const override of [{date:'2027-01-01'},{saved:'-500'},{paid:'abc'},{name:''},{category:'Inválida'}])assert.equal(screen23.revisePurchase(old,{...good,...override},agendaToday),null);
+ assert.equal(screen23.revisePurchase(null,good,agendaToday),null);
+});

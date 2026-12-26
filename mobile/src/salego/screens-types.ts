@@ -13,5 +13,6 @@ export const screenCore:{
  cleanExtra:(value:unknown,now:string)=>Extra;
  cleanEntries:(value:unknown)=>Entry[];
  purchaseEntry:(input:{name:string;date:string;paid:string;saved:string;category:string;estimate?:number;offerId?:string},id:string,today:string)=>Entry|null;
+ revisePurchase:(entry:Entry,input:{name:string;date:string;paid:string;saved:string;category:string},today:string)=>Entry|null;
  smartDiscount69:(input:Record<string,string|boolean>)=>{reason:string}|{base:number;prior:number;saving:number;totalSaving:number;final:number};
 }=require('./screens-core');

@@ -6,6 +6,7 @@ import {SvgXml} from 'react-native-svg';
 import type {Palette} from './theme-types';
 export type {Palette} from './theme-types';
 const shapes={
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/>',
  user:'<circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/>',
  home:'<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/>',
  heart:'<path d="M20.8 8.6c0 4.2-8.8 9.6-8.8 9.6S3.2 12.8 3.2 8.6A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.2Z"/>',

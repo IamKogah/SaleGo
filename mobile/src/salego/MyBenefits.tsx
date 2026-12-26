@@ -7,11 +7,11 @@ import {Palette,Panel,Head,Hint,RText,Row,RButton,Input,Choice,Segments} from '.
 import MemberBenefitCard from './MemberBenefitCard';
 import {experience} from './experience-types';
 
-type Props={p:Palette;day:string;rows:Benefit[];banks:string[];cards:WalletCard[];selectedPrograms:string[];renderCoupon:(o:Benefit)=>React.ReactNode;goWallet:()=>void;memberSaved:string[];toggleMember:(id:string)=>void};
+type Props={initialQuery?:string;goAgenda:()=>void;p:Palette;day:string;rows:Benefit[];banks:string[];cards:WalletCard[];selectedPrograms:string[];renderCoupon:(o:Benefit)=>React.ReactNode;goWallet:()=>void;memberSaved:string[];toggleMember:(id:string)=>void};
 const openOfficial=(url:string)=>{if(core.safeURL(url))Linking.openURL(url).catch(()=>Alert.alert('No se pudo abrir el enlace'));};
 
-export default function MyBenefits({p,day,rows,banks,cards,selectedPrograms,renderCoupon,goWallet,memberSaved,toggleMember}:Props){
- const [kind,setKind]=useState<MyKind>('all'),[category,setCategory]=useState(''),[query,setQuery]=useState(''),[limit,setLimit]=useState(12);
+export default function MyBenefits({initialQuery,goAgenda,p,day,rows,banks,cards,selectedPrograms,renderCoupon,goWallet,memberSaved,toggleMember}:Props){
+ const [kind,setKind]=useState<MyKind>('all'),[category,setCategory]=useState(''),[query,setQuery]=useState(initialQuery||''),[limit,setLimit]=useState(12);
  const [sectionLimits,setSectionLimits]=useState<Record<string,number>>({});
  const view=useMemo(()=>myBenefits(rows,programs,programCampaigns,publishedConvenios,banks,cards,selectedPrograms,day,{kind,category,query}),[rows,banks,cards,selectedPrograms,day,kind,category,query]);
  const changeKind=(next:MyKind)=>{setKind(next);setCategory('');setLimit(12);setSectionLimits({})};
@@ -30,6 +30,7 @@ export default function MyBenefits({p,day,rows,banks,cards,selectedPrograms,rend
    </Row>
    <Hint p={p}>{view.bankCount} {view.bankCount===1?'banco':'bancos'} · {view.programCount} {view.programCount===1?'membresía':'membresías'} guardadas</Hint>
    <Hint p={p}>Basadas en lo que declaraste en tu billetera. No confirman elegibilidad, vigencia de convenios sin fecha, ni disponibilidad de cupos.</Hint>
+   {view.bankCount>0&&<RButton p={p} title="Agenda de mis bancos" icon="calendar" onPress={goAgenda}/>}
   </Panel>
   {!view.bankCount&&!view.programCount?<Panel p={p}><Head p={p}>Arma tu billetera</Head><Hint p={p}>Guarda tus bancos, tarjetas vecinales o compañías para encontrar sus beneficios en un solo lugar.</Hint><RButton p={p} title="Agregar tarjetas y membresías" primary onPress={goWallet}/></Panel>:<>
    <Panel p={p}>

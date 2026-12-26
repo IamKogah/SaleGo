@@ -83,8 +83,8 @@ function coupon(o) {
   return found?{prefix:found[1]||'',amount:found[2],label:found[3]&&!/^(de descuento|de devolución|cashback|precio fijo)$/i.test(found[3])?found[3]:type}:{prefix:'',amount:value,label:''};
 }
 function select(rows, f, t=day()) {
-  const q=norm(f.q);
-  return rows.filter(o=>eligible(o,t)&&(!q||norm([o.name,o.bank,o.category,o.discount].join(' ')).includes(q))&&
+  const tokens=norm(f.q).split(/\s+/).filter(Boolean);
+  return rows.filter(o=>eligible(o,t)&&tokens.every(q=>norm([o.name,o.bank,o.category,o.discount,o.card].join(' ')).includes(q))&&
     (!f.bank||o.bank===f.bank)&&(!f.categories?.length||f.categories.includes(o.category))&&
     (!f.mine||f.banks.includes(o.bank))&&(!f.onlyToday||availability(o,t).today)&&
     (!f.ranking||percent(o)!==null)&&(!f.card||norm(o.card).includes(norm(f.card))))
