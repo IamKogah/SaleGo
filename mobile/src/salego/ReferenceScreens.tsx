@@ -81,7 +81,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
   {saved.length>favs.length&&<Hint p={p}>Algunos favoritos ya no están presentes en el catálogo local.</Hint>}
  </>
 }
-export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,seed,startPurchase,openOffer,all,goalCard}:{goalCard?:React.ReactNode;p:Palette;today:string;entries:Entry[];startPurchase?:boolean;setEntries:React.Dispatch<React.SetStateAction<Entry[]>>;extra:Extra;patch:Patch;onJump:(y:number)=>void;seed:OfferContext|null;openOffer:(o:Benefit)=>void;all:Benefit[]}){
+export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,seed,startPurchase,openOffer,all,goalCard,weeklyLink}:{weeklyLink?:React.ReactNode;goalCard?:React.ReactNode;p:Palette;today:string;entries:Entry[];startPurchase?:boolean;setEntries:React.Dispatch<React.SetStateAction<Entry[]>>;extra:Extra;patch:Patch;onJump:(y:number)=>void;seed:OfferContext|null;openOffer:(o:Benefit)=>void;all:Benefit[]}){
  const [view,setView]=useState(seed?.mode==='simulate'?'simulator':'summary');
  const [context,setContext]=useState<OfferContext|null>(seed);
  const [month,setMonth]=useState(today.slice(0,7)),[editor,setEditor]=useState<'purchase'|'budget'|'income'|null>(seed?.mode==='purchase'||startPurchase?'purchase':null);
@@ -116,6 +116,7 @@ export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,see
     {editor==='income'?<><Input p={p} label="Descripción del ingreso" value={incomeName} onChange={setIncomeName} maxLength={100}/><Input p={p} label="Monto ($)" value={income} onChange={setIncome} numeric/><Input p={p} label="Fecha (AAAA-MM-DD)" value={date} onChange={setDate} maxLength={10}/></>:<Choice p={p} label="Rubro" options={opts(screenCore.CATEGORIES)} value={category} onChange={setCategory}/>}
     {editor==='budget'&&<><Hint p={p}>{monthLabel(month)}</Hint><Input p={p} label="Límite mensual ($)" value={budget} onChange={setBudget} numeric/></>}
     <RButton p={p} title="Guardar" primary onPress={editor==='budget'?saveLimit:editor==='income'?addIncome:record}/><RButton p={p} title="Cancelar" onPress={()=>{setEditor(null);setContext(null);setEditingEntryId('');setEstimate(undefined);setSuggestedPaid(undefined)}}/></Panel>}
+  {!editor&&weeklyLink}
   {!editor&&goalCard}
   <Panel p={p} style={{gap:15}}>
    <Head p={p}>Tu mes</Head>

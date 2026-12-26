@@ -27,9 +27,11 @@ import {HomeDiscovery,AgendaScreen} from './DiscoveryScreens';
 import {discovery,AgendaOrigin,AgendaScope,AgendaItem,PlanSeed} from './discovery-types';
 import {dailyCore,DailyState,Notice,FavoriteView} from './daily-types';
 import {DailyOverview,ShoppingScreen,GoalCard,NoticeCenter} from './DailyScreens';
+import {personalCore} from './personal-types';
+import {PersonalOverview,RecommendationsScreen,CompareScreen,WeeklyLink,WeeklyScreen} from './PersonalScreens';
 
 type IconName=React.ComponentProps<typeof Ionicons>['name'];
-type Tab='Inicio'|'Billetera'|'Favoritos'|'Mi ahorro'|'Mi cuenta'|'Mis beneficios'|'Agenda'|'Lista de compras';
+type Tab='Inicio'|'Billetera'|'Favoritos'|'Mi ahorro'|'Mi cuenta'|'Mis beneficios'|'Agenda'|'Lista de compras'|'Para ti'|'Comparador'|'Resumen semanal';
 type Sheet='filters'|'categories'|'menu'|'notices'|'detail'|'appearance'|null;
 const categories:{label:string;values:string[];icon:RefIconName}[]=[
  {label:'Súper',values:['Supermercado','Supermercados'],icon:'cart'},
@@ -93,6 +95,7 @@ export default function SaleGo(){
  const [tab,setTab]=useState<Tab>('Inicio'),[sheet,setSheet]=useState<Sheet>(null),[detail,setDetail]=useState<Benefit|null>(null),[detailDate,setDetailDate]=useState('');
  const [agendaScope,setAgendaScope]=useState<AgendaScope>('all'),[agendaOrigin,setAgendaOrigin]=useState<AgendaOrigin>('Inicio'),[agendaVisit,setAgendaVisit]=useState(0);
  const [daily,setDaily]=useState<DailyState>(()=>dailyCore.clean(null)),[favoriteView,setFavoriteView]=useState<FavoriteView>('bank'),[shoppingCategory,setShoppingCategory]=useState('');
+ const [compareIds,setCompareIds]=useState<string[]>([]),[compareOrigin,setCompareOrigin]=useState<'Inicio'|'Para ti'>('Inicio');
  const [benefitsQuery,setBenefitsQuery]=useState(''),[benefitsVisit,setBenefitsVisit]=useState(0);
  const [q,setQ]=useState(''),[bank,setBank]=useState(''),[cats,setCats]=useState<string[]>([]),[mine,setMine]=useState(false),[ranking,setRanking]=useState(false),[onlyToday,setOnlyToday]=useState(false),[card,setCard]=useState('');
  const [memberSaved,setMemberSaved]=useState<string[]>([]),[savingsSeed,setSavingsSeed]=useState<OfferContext|null>(null),[savingsVisit,setSavingsVisit]=useState(0),[savingsStartPurchase,setSavingsStartPurchase]=useState(false);
@@ -140,16 +143,20 @@ export default function SaleGo(){
    setEntries(screenCore.cleanEntries(data.entries));
    setExtra(screenCore.cleanExtra(data.extra,core.day()));
    setDaily(dailyCore.clean(data.daily));
+   setCompareIds(personalCore.cleanCompare(data.compareIds,all));
    setSubscriptions(subscriptionCore.cleanSubscriptions(data.subscriptions,core.day()));
    setBusinessWorkspace(businessCore.cleanWorkspace(data.businessWorkspace));
    setOnboarding(onboardingCore.clean(data.onboarding));
  }).catch(()=>{if(active)setStorageError(true)}).finally(()=>{if(active)setReady(true)});return()=>{active=false};},[]);
- useEffect(()=>{if(ready&&!storageError)AsyncStorage.setItem(key,JSON.stringify({theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,businessWorkspace,onboarding,daily})).catch(()=>setStorageError(true));},[ready,theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,businessWorkspace,onboarding,daily,storageError]);
+ useEffect(()=>{if(ready&&!storageError)AsyncStorage.setItem(key,JSON.stringify({theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,businessWorkspace,onboarding,daily,compareIds})).catch(()=>setStorageError(true));},[ready,theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,businessWorkspace,onboarding,daily,compareIds,storageError]);
  useEffect(()=>{const timer=setInterval(()=>setToday(core.day()),15000);return()=>clearInterval(timer)},[]);
  useEffect(()=>setLimit(15),[q,bank,cats,mine,ranking,onlyToday,card,tab]);
  const live=useMemo(()=>all.filter(o=>core.eligible(o,today)),[today]);
  const rows=useMemo(()=>{if(shoppingCategory&&!cats.length)return [];const selected=core.select(all,{q,bank,categories:cats,mine,banks,onlyToday,ranking,card},today).filter(o=>!mine||wallet.matchesWallet(o,banks,walletCards));return ranking?selected:experience.orderDiscovery(selected,extra.interests,today)},[q,bank,cats,mine,banks,onlyToday,ranking,card,today,walletCards,extra.interests,shoppingCategory]);
  const week=useMemo(()=>discovery.buildWeek(all,today,banks,walletCards,saved,extra.interests),[today,banks,walletCards,saved,extra.interests]);
+ const recommendations=useMemo(()=>personalCore.recommendations(week,today,daily.items),[week,today,daily.items]);
+ const comparisons=useMemo(()=>personalCore.comparison(all,compareIds,today),[compareIds,today]);
+ const currentWeek=useMemo(()=>personalCore.weekly(entries,today),[entries,today]);
  const nextPlanDate=detail?discovery.planDate(week,detail.id,detailDate):null;
  const personal=useMemo(()=>myBenefits(live,programs,programCampaigns,publishedConvenios,banks,walletCards,selectedPrograms,today),[live,banks,walletCards,selectedPrograms,today]);
  const monthSummary=useMemo(()=>screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7)),[entries,extra.budgets,extra.incomes,today]);
@@ -164,6 +171,14 @@ export default function SaleGo(){
  const reset=()=>{setShoppingCategory('');setQ('');setBank('');setCats([]);setMine(false);setRanking(false);setOnlyToday(false);setCard('')};
  const filterBank=(b:string)=>{setBank(v=>v===b?'':b);setTab('Inicio');setMine(false)};
  const goTab=(t:Tab)=>{setTab(t);setSheet(null);setShoppingCategory('');if(t!=='Favoritos')setPlanSeed(null);if(t==='Favoritos'&&tab!=='Favoritos'){setFavoriteView('bank');setPlanSeed(null)};if(t==='Billetera'){setWalletScreen('cards');setWalletVisit(v=>v+1);scroll.current?.scrollTo({y:0,animated:false})}if(t==='Mis beneficios'){setBenefitsQuery('');setBenefitsVisit(v=>v+1)}if(t==='Mi ahorro'&&tab!=='Mi ahorro'){setSavingsSeed(null);setSavingsStartPurchase(false)}};
+ const goCompare=()=>{if(tab!=='Comparador'){setCompareOrigin(tab==='Para ti'?'Para ti':'Inicio')}goTab('Comparador')};
+ const toggleCompare=(id:string)=>{
+  if(!ready||storageError)return;
+  const change=personalCore.toggleCompare(compareIds,id,all,today);
+  if(change.status==='full'){Alert.alert('Comparador completo','Quita una ficha para comparar otra.',[{text:'Cancelar',style:'cancel'},{text:'Ver comparador',onPress:goCompare}]);return}
+  if(change.status==='unavailable'){Alert.alert('Ficha por verificar','Elige una ficha con revisión reciente para añadirla.');return}
+  setCompareIds(v=>personalCore.toggleCompare(v,id,all,today).ids);
+ };
  const goAgenda=(scope:AgendaScope,origin:AgendaOrigin)=>{setAgendaScope(scope);setAgendaOrigin(origin);setAgendaVisit(v=>v+1);goTab('Agenda')};
  const goShopping=()=>{reset();goTab('Lista de compras')};
  const browseShopping=(category:string)=>{reset();goTab('Inicio');setCats(catsAll.filter(c=>screenCore.bucket(c)===category));setShoppingCategory(category);scroll.current?.scrollTo({y:0,animated:false})};
@@ -206,7 +221,7 @@ export default function SaleGo(){
  const moveWalletCard=(c:WalletCard,delta:number)=>{setWalletCards(v=>{const i=v.findIndex(x=>wallet.key(x)===wallet.key(c));const j=i+delta;if(i<0||j<0||j>=v.length)return v;const next=[...v];[next[i],next[j]]=[next[j],next[i]];return next;});};
  const renderCoupon=(o:Benefit)=><Coupon key={o.id} o={o} p={p} day={today} saved={saved.includes(o.id)} onOpen={()=>open(o)} onSave={()=>save(o.id)}/>;
  const renderAgendaItem=(item:AgendaItem,date:string)=><Coupon key={item.offer.id} o={item.offer} p={p} day={today} calendarDate={date} saved={item.favorite} onOpen={()=>open(item.offer,date)} onSave={()=>save(item.offer.id)}/>;
- const activeTab=tab==='Agenda'?(agendaOrigin==='Mis beneficios'?'Billetera':agendaOrigin):tab==='Mis beneficios'?'Billetera':tab==='Lista de compras'?'Inicio':tab;
+ const activeTab=tab==='Agenda'?(agendaOrigin==='Mis beneficios'?'Billetera':agendaOrigin):tab==='Mis beneficios'?'Billetera':tab==='Resumen semanal'?'Mi ahorro':tab==='Lista de compras'||tab==='Para ti'||tab==='Comparador'?'Inicio':tab;
  const hint=(str:string)=><Label p={p} style={{color:p.muted,lineHeight:20}}>{str}</Label>;
  const chips=(items:string[],value:string,onChange:(v:string)=>void)=><View style={styles.wrap}>{items.map(x=><Button key={x} p={p} title={x} active={value===x} onPress={()=>onChange(value===x?'':x)}/>)}</View>;
 
@@ -236,7 +251,8 @@ export default function SaleGo(){
       <Text adjustsFontSizeToFit numberOfLines={1} style={{color:active?p.gold:p.ink,fontSize:11,fontWeight:'700'}}>{c.label}</Text></Pressable>})}
     </View>
     {!filtered&&ready&&<HomeDiscovery p={p} day={week[0]} personalCount={personal.total} hasWallet={!!(personal.bankCount||personal.programCount)} hasBanks={personal.bankCount>0} saving={monthSummary.saved} onOpen={o=>open(o)} onToday={goToday} onAgenda={()=>goAgenda('all','Inicio')} onBenefits={()=>goTab('Mis beneficios')} onSavings={()=>goTab('Mi ahorro')} onPurchase={goQuickPurchase}/>}
-    {!filtered&&ready&&!storageError&&!shoppingCategory&&<DailyOverview p={p} daily={daily} unread={unread.length} actual={monthSummary.saved} onList={goShopping} onNotices={()=>setSheet('notices')} onSavings={()=>goTab('Mi ahorro')}/>}
+    {!filtered&&ready&&!storageError&&!shoppingCategory&&<DailyOverview p={p} daily={daily} unread={unread.length} actual={monthSummary.saved} onList={goShopping} onNotices={()=>setSheet('notices')} onSavings={()=>goTab('Mi ahorro')} weekSaved={currentWeek?.saved||0} weekCount={currentWeek?.count||0} onWeekly={()=>goTab('Resumen semanal')}/>}
+    {!filtered&&ready&&!storageError&&<PersonalOverview p={p} items={recommendations} today={today} compareCount={compareIds.length} onOpen={open} onRecommendations={()=>goTab('Para ti')} onCompare={goCompare}/>}
     {!filtered&&<View style={[styles.panel,{backgroundColor:p.surface,borderColor:p.surface,gap:12}]}>
      <View style={[styles.row,{justifyContent:'space-between'}]}><Label p={p} style={styles.heading}>{banks.length?'Tus bancos':'Explora por banco'}</Label><Pressable onPress={()=>setSheet('filters')} accessibilityRole="button"><Label p={p} style={{color:p.gold,fontWeight:'700'}}>Todos →</Label></Pressable></View>
      <View style={{flexDirection:'row',justifyContent:'space-between',gap:6}}>{visibleBanks.map(b=><Pressable key={b} accessibilityRole="button" accessibilityState={{selected:bank===b}} onPress={()=>filterBank(b)} style={{flex:1,minWidth:0,alignItems:'center',gap:7}}>
@@ -259,6 +275,21 @@ export default function SaleGo(){
     <Label p={p} style={styles.title}>Lista de compras</Label>
     {ready&&!storageError?<ShoppingScreen p={p} daily={daily} patch={setDaily} onBrowse={browseShopping} onEdit={()=>scroll.current?.scrollTo({y:0,animated:true})}/>:hint(storageError?'No se pudo acceder a la lista local.':'Cargando lista…')}
    </>}
+   {tab==='Para ti'&&<>
+    <RButton p={p} title="‹ Inicio" style={{alignSelf:'flex-start'}} onPress={()=>{reset();goTab('Inicio')}}/>
+    <Label p={p} style={styles.title}>Para ti</Label>
+    {ready&&!storageError?<RecommendationsScreen p={p} today={today} items={recommendations} hasPreferences={!!(banks.length||extra.interests.length||saved.length||daily.items.some(x=>!x.done))} membershipCount={personal.counts.municipal+personal.counts.telefonia} compareIds={compareIds} onOpen={open} onToggle={toggleCompare} interests={extra.interests} onInterest={interest=>setExtra(v=>({...v,interests:toggle(v.interests,interest)}))} onWallet={()=>goTab('Billetera')} onExplore={()=>{reset();goTab('Inicio')}} onBenefits={()=>goTab('Mis beneficios')} onCompare={goCompare}/>:hint(storageError?'No se pudo acceder a tus preferencias locales.':'Cargando recomendaciones…')}
+   </>}
+   {tab==='Comparador'&&<>
+    <RButton p={p} title={'‹ '+compareOrigin} style={{alignSelf:'flex-start'}} onPress={()=>{reset();goTab(compareOrigin)}}/>
+    <Label p={p} style={styles.title}>Comparador</Label>
+    {ready&&!storageError?<CompareScreen p={p} rows={all} today={today} ids={compareIds} details={comparisons} onToggle={toggleCompare} onOpen={open} onClear={()=>setCompareIds([])}/>:hint(storageError?'No se pudo acceder a tu selección local.':'Cargando comparador…')}
+   </>}
+   {tab==='Resumen semanal'&&<>
+    <RButton p={p} title="‹ Mi ahorro" style={{alignSelf:'flex-start'}} onPress={()=>goTab('Mi ahorro')}/>
+    <Label p={p} style={styles.title}>Resumen semanal</Label>
+    {ready?<WeeklyScreen p={p} today={today} entries={entries} onSavings={()=>goTab('Mi ahorro')} onPurchase={goQuickPurchase}/>:hint('Cargando resumen…')}
+   </>}
    {tab==='Agenda'&&<>
     <Pressable accessibilityRole="button" onPress={()=>goTab(agendaOrigin)} style={{alignSelf:'flex-start',minHeight:44,justifyContent:'center'}}><Label p={p} style={{color:p.gold,fontWeight:'700'}}>‹ {agendaOrigin}</Label></Pressable>
     <Label p={p} style={styles.title}>Agenda de beneficios</Label>
@@ -271,7 +302,7 @@ export default function SaleGo(){
    </>}
    {tab==='Mis beneficios'&&<><Pressable accessibilityRole="button" onPress={()=>goTab('Billetera')} style={{alignSelf:'flex-start',paddingVertical:5}}><Label p={p} style={{color:p.gold,fontWeight:'700'}}>‹ Mi billetera</Label></Pressable><Label p={p} style={styles.title}>Mis beneficios</Label>{ready?<MyBenefits key={benefitsVisit} initialQuery={benefitsQuery} goAgenda={()=>goAgenda('wallet','Mis beneficios')} p={p} day={today} rows={live} banks={banks} cards={walletCards} selectedPrograms={selectedPrograms} renderCoupon={renderCoupon} goWallet={()=>goTab('Billetera')} memberSaved={memberSaved} toggleMember={toggleMember}/>:hint('Cargando tus beneficios…')}</>}
    {tab==='Favoritos'&&<><Label p={p} style={styles.title}>Tus favoritos</Label>{ready?<FavoritesScreen key={planVisit} p={p} all={all} saved={saved} banks={banks} cards={walletCards} today={today} extra={extra} patch={setExtra} renderCoupon={renderCoupon} seed={planSeed} initialView={favoriteView} clearSeed={()=>setPlanSeed(null)} openOffer={open} goAgenda={()=>goAgenda('favorites','Favoritos')} memberSaved={memberSaved} toggleMember={toggleMember} goDiscover={()=>{reset();goTab('Inicio')}} goBenefits={()=>goTab('Mis beneficios')}/>:hint('Cargando favoritos…')}</>}
-   {tab==='Mi ahorro'&&<><Label p={p} style={styles.title}>Mi ahorro</Label>{ready?<SavingsScreen key={savingsVisit} p={p} today={today} goalCard={!storageError?<GoalCard p={p} target={daily.goal} actual={monthSummary.saved} setGoal={goal=>setDaily(v=>({...v,goal}))}/>:null} seed={savingsSeed} startPurchase={savingsStartPurchase} openOffer={open} all={all} entries={entries} setEntries={setEntries} extra={extra} patch={setExtra} onJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})}/>:hint('Cargando ahorro…')}</>}
+   {tab==='Mi ahorro'&&<><Label p={p} style={styles.title}>Mi ahorro</Label>{ready?<SavingsScreen key={savingsVisit} p={p} today={today} weeklyLink={<WeeklyLink p={p} week={currentWeek} onPress={()=>goTab('Resumen semanal')}/>} goalCard={!storageError?<GoalCard p={p} target={daily.goal} actual={monthSummary.saved} setGoal={goal=>setDaily(v=>({...v,goal}))}/>:null} seed={savingsSeed} startPurchase={savingsStartPurchase} openOffer={open} all={all} entries={entries} setEntries={setEntries} extra={extra} patch={setExtra} onJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})}/>:hint('Cargando ahorro…')}</>}
    {tab==='Mi cuenta'&&<><Label p={p} style={styles.title}>Mi cuenta</Label>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} openAppearance={()=>setSheet('appearance')} goSavings={()=>goTab('Mi ahorro')} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} authProfile={authProfile} setAuthProfile={changeAuthProfile} authRestoring={authRestoring} authIssue={authIssue} retryAuth={()=>void restoreAuth()} businessWorkspace={businessWorkspace} updateBusiness={setBusinessWorkspace} audience={onboarding.audience} setAudience={chooseAudience} openOnboarding={!storageError?openOnboarding:undefined} onBusinessJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})} goBenefits={()=>goTab('Mis beneficios')} goWallet={()=>goTab('Billetera')}/>:hint('Cargando perfil…')}</>}
    {tab!=='Inicio'&&<Label p={p} style={{fontSize:11.7,lineHeight:18,color:p.muted}}>SaleGo es independiente de los bancos. Verifica vigencia, cupos y condiciones en la fuente oficial antes de comprar.</Label>}
   </ScrollView>
@@ -284,7 +315,7 @@ export default function SaleGo(){
      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingHorizontal:16,paddingBottom:16,gap:14}}>
       {sheet==='filters'&&<><Label p={p} style={styles.heading}>Banco</Label>{chips(banksAll,bank,setBank)}<Label p={p} style={styles.heading}>Tipo de tarjeta</Label>{chips(['Crédito','Débito','Prepago'],card,setCard)}<Label p={p} style={styles.heading}>Otros convenios</Label><Button p={p} title="Tarjetas vecinales" icon="location-outline" onPress={()=>openPrograms('municipal')}/><Button p={p} title="Telecomunicaciones" icon="phone-portrait-outline" onPress={()=>openPrograms('telefonia')}/><Label p={p} style={styles.heading}>Disponibilidad</Label><Button p={p} title="Solo hoy" active={onlyToday} onPress={()=>{setOnlyToday(!onlyToday);setMine(false);setRanking(false)}}/><Button p={p} title="Borrar filtros" onPress={reset}/><Button p={p} title={'Ver '+rows.length+' beneficios'} active onPress={()=>setSheet(null)}/></>}
       {sheet==='categories'&&<>{catsAll.map(c=><Button key={c} p={p} title={c} active={cats.includes(c)} onPress={()=>{setCats([c]);setSheet(null)}}/>)}<Button p={p} title="Todas las categorías" onPress={()=>{setCats([]);setSheet(null)}}/></>}
-      {sheet==='menu'&&<>{tabs.map(t=><Button p={p} key={t.label} title={t.label} icon={t.menuIcon} onPress={()=>goTab(t.label)}/>)}<Button p={p} title="Mis beneficios" icon="pricetag-outline" onPress={()=>goTab('Mis beneficios')}/><Button p={p} title="Agenda de beneficios" icon="calendar-outline" onPress={()=>goAgenda('all','Inicio')}/><Button p={p} title="Lista de compras" icon="cart-outline" onPress={goShopping}/>{ready&&<NavigationRow p={p} icon="settings" title="Apariencia" subtitle={themeCore.themeLabel(theme)} onPress={()=>setSheet('appearance')}/>}</>}
+      {sheet==='menu'&&<>{tabs.map(t=><Button p={p} key={t.label} title={t.label} icon={t.menuIcon} onPress={()=>goTab(t.label)}/>)}<Button p={p} title="Mis beneficios" icon="pricetag-outline" onPress={()=>goTab('Mis beneficios')}/><Button p={p} title="Agenda de beneficios" icon="calendar-outline" onPress={()=>goAgenda('all','Inicio')}/><Button p={p} title="Lista de compras" icon="cart-outline" onPress={goShopping}/><Button p={p} title="Para ti" icon="star-outline" onPress={()=>goTab('Para ti')}/><Button p={p} title="Comparador" icon="grid-outline" onPress={goCompare}/><Button p={p} title="Resumen semanal" icon="calendar-outline" onPress={()=>goTab('Resumen semanal')}/>{ready&&<NavigationRow p={p} icon="settings" title="Apariencia" subtitle={themeCore.themeLabel(theme)} onPress={()=>setSheet('appearance')}/>}</>}
       {sheet==='appearance'&&<AppearancePicker p={p} value={theme} system={system} onChange={setTheme}/>}
       {sheet==='notices'&&(ready?<NoticeCenter p={p} alerts={alerts} unreadIds={unread.map(n=>n.id)} onReadAll={()=>{setDaily(v=>dailyCore.read(v,alerts.map(n=>n.id),today))}} onOpen={openNotice}/>:hint('Cargando avisos…'))}
       {sheet==='detail'&&detail&&<>
@@ -293,6 +324,7 @@ export default function SaleGo(){
         <Head p={p}>¿Qué quieres hacer?</Head>
         <RButton p={p} title="Ver fuente oficial" primary icon="arrow" onPress={()=>{if(core.safeURL(detail.url))Linking.openURL(detail.url).catch(()=>Alert.alert('No se pudo abrir el enlace'))}}/>
         {ready&&<><View style={{flexDirection:'row',gap:8}}><RButton p={p} title={saved.includes(detail.id)?'Guardado':'Guardar'} icon="heart" active={saved.includes(detail.id)} style={{flex:1}} onPress={()=>save(detail.id)}/>{nextPlanDate&&<RButton p={p} title={'Planificar '+shortDate(nextPlanDate)} style={{flex:1}} onPress={()=>{setPlanSeed({offerId:detail.id,date:nextPlanDate});setPlanVisit(v=>v+1);setTab('Favoritos');setSheet(null)}}/>}</View>
+         {!storageError&&(core.eligible(detail,today)||compareIds.includes(detail.id))&&<View style={{flexDirection:'row',gap:8}}><RButton p={p} title={compareIds.includes(detail.id)?'Quitar de comparación':'Añadir a comparación'} active={compareIds.includes(detail.id)} icon="grid" style={{flex:1}} onPress={()=>toggleCompare(detail.id)}/><RButton p={p} title={'Ver ('+compareIds.length+'/'+personalCore.MAX_COMPARE+')'} style={{flex:1}} onPress={goCompare}/></View>}
          {experience.offerContext(detail,today,'simulate')&&<RButton p={p} title="Simular ahorro" icon="wallet" onPress={()=>goSavingsFromOffer(detail,'simulate')}/>}
          <RButton p={p} title="Registrar una compra real" onPress={()=>goSavingsFromOffer(detail,'purchase')}/>
          <Hint p={p}>El ahorro se registra únicamente cuando confirmas los montos reales de una compra.</Hint>

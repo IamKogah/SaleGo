@@ -25,6 +25,16 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-25 · Smart Personalization
+
+Actualiza con Metro detenido, sin revertir manifiestos ni adaptador SecureStore locales. Desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`, y si pasan, `npx.cmd expo start --go --lan --clear`. Ingeniería: 161/161 pruebas de lógica (11 nuevas), sintaxis JS comprobada; sintaxis TSX/typecheck/lint/smoke no disponibles aquí y prueba física pendiente.
+
+Recorrido para verificar en iPhone:
+1. Inicio → Para ti → Ver recomendaciones. Añade/quita intereses, guarda un favorito con calendario confirmado y crea/completa un artículo de lista. Comprueba las distintas razones y filtros de fecha. Con billetera sin tarjetas específicas, la coincidencia es del banco registrado; verifica siempre tarjeta y condiciones. Campañas vecinales y telco se consultan aparte en Mis beneficios.
+2. Abre una ficha bancaria reciente → Añadir a comparación → Ver. Añade otra del mismo rubro o activa Todos; comprueba matriz, condiciones, tope/mínimo no precisados y enlaces oficiales. Agrega tres, intenta una cuarta (no reemplaza ninguna), quita una, cierra/reabre Expo Go y comprueba que persiste. No se indica un ganador ni ahorro garantizado. Si el catálogo cambia, fichas presentes sin revisión se marcan históricas.
+3. Tu día o Mi ahorro → Resumen semanal. Consulta Esta semana, Anterior y Hace 2 sem.; registra y edita una compra real de prueba, confirma que el ahorro cambia una sola vez, revisa total pagado, día, rubro y comparación del mismo tramo. Elimina los registros de prueba si corresponde y verifica que simulaciones no sumen.
+4. Comprueba persistencia, logo/contraste en las cinco apariencias, agenda, favoritos, cuenta Personas/Empresas y login. Se mantienen los precios y las dependencias existentes. Sin publicación en web o producción.
+
 ## MX-24 · Smart Daily
 
 Actualiza con Metro detenido; conserva manifiestos y adaptador SecureStore locales. Desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`, y si pasan, `npx.cmd expo start --go --lan --clear`. 150/150 pruebas de lógica (8 nuevas); sintaxis TSX/typecheck/lint/smoke no disponibles aquí, prueba física pendiente.

@@ -396,3 +396,100 @@ test('MX-24 meta de mes actual usa ahorro registrado y no estimado ni de otro me
  for(const g of [null,0,-1,Infinity,1.5,'1000'])assert.equal(daily24.goalProgress(g,1000).target,null);
  assert.equal(daily24.goalProgress(1000,NaN).saved,0);
 });
+
+const personal25=require('../src/salego/personal-core');
+test('MX-25 sin coincidencias personales no presenta recomendaciones ficticias',()=>{
+ const rows=[agendaOffer];
+ assert.deepEqual(personal25.recommendations(fixtureWeek(rows),agendaToday,[]),[]);
+ const r=personal25.recommendations(fixtureWeek(rows),agendaToday,[{category:'Súper',done:true}]);
+ assert.deepEqual(r,[]);
+});
+test('MX-25 recomendaciones combinan billetera, lista pendiente, favoritos e intereses; se deduplican por ID',()=>{
+ const rows=[agendaOffer,{...agendaOffer,id:'variant25',card:'Débito',discount:'30%'}];
+ const cards=[{bank:'Bci',type:'Crédito',network:'',tier:'',plan:''}];
+ const week=fixtureWeek(rows,['Bci'],cards,[agendaOffer.id],['Súper']);
+ const shopping=[{category:'Súper',done:false}],before=JSON.stringify([week,shopping]);
+ const r=personal25.recommendations(week,agendaToday,shopping);
+ assert.equal(r.length,2);assert.equal(r[0].offer.id,agendaOffer.id);
+ assert.deepEqual(r[0].reasons,['wallet','list','favorite','interest']);
+ assert.deepEqual(r[1].reasons,['list','interest']);
+ assert.equal(r[0].date,agendaToday);assert.equal(JSON.stringify([week,shopping]),before);
+});
+test('MX-25 excluye rubros completados y respeta fechas futuras respaldadas',()=>{
+ const later={...agendaOffer,id:'later25',start:'2027-01-01'};
+ const rows=[later,{...agendaOffer,id:'stale25',checked:'2026-12-01'},{...agendaOffer,id:'unknown25',days:[]},{...agendaOffer,id:'limited25',hours:[{start:'10:00',end:'11:00'}]}];
+ const week=fixtureWeek(rows);
+ const r=personal25.recommendations(week,agendaToday,[{category:'Súper',done:false}]);
+ assert.deepEqual(r.map(x=>[x.offer.id,x.date]),[['later25','2027-01-01']]);
+ assert.deepEqual(personal25.recommendations(week,agendaToday,[{category:'Súper',done:true}]),[]);
+});
+test('MX-25 no adelanta revisión futura ni confunde campaña condicional con ficha bancaria',()=>{
+ const rows=[{...agendaOffer,checked:'2027-01-01'}, {...agendaOffer,id:'campaign25',bank:'',scope:'conditional'},{...agendaOffer,id:'expired25',end:'2026-12-28'}];
+ const synthetic=[{date:agendaToday,items:rows.map(offer=>({offer,wallet:true,favorite:true,interest:true}))}];
+ assert.equal(personal25.recommendations(synthetic,agendaToday,[]).length,0);
+});
+test('MX-25 comparador deduplica, conserva variantes y limita a tres sin reemplazar selección',()=>{
+ const rows=Array.from({length:4},(_,i)=>({...agendaOffer,id:String(i),discount:(20+i)+'%'}));
+ assert.deepEqual(personal25.cleanCompare(['1','1','99','0','2','3'],rows),['1','0','2']);
+ const full=personal25.toggleCompare(['0','1','2'],'3',rows,agendaToday);
+ assert.deepEqual(full,{ids:['0','1','2'],status:'full'});
+ assert.deepEqual(personal25.toggleCompare(full.ids,'1',rows,agendaToday),{ids:['0','2'],status:'removed'});
+ assert.deepEqual(personal25.toggleCompare(['0','2'],'3',rows,agendaToday),{ids:['0','2','3'],status:'added'});
+ assert.deepEqual(personal25.cleanCompare(null,rows),[]);
+});
+test('MX-25 comparación permite leer y quitar fichas guardadas por verificar, pero no añadirlas',()=>{
+ const stale={...agendaOffer,id:'stale',checked:'2026-12-01',end:'2026-12-25'};
+ assert.equal(personal25.toggleCompare([],'stale',[stale],agendaToday).status,'unavailable');
+ const [d]=personal25.comparison([stale],['stale'],agendaToday);
+ assert.equal(d.fresh,false);assert.equal(d.status,'Por verificar');assert.equal(d.directPercent,null);
+ assert.deepEqual(personal25.toggleCompare(['stale'],'stale',[stale],agendaToday),{ids:[],status:'removed'});
+});
+test('MX-25 comparación no inventa mínimo ni tope o porcentaje: conserva texto y diferencias de tipo',()=>{
+ const variable={...agendaOffer,id:'var25',discount:'Hasta 40%'};
+ const fixed={...agendaOffer,id:'fixed25',discount:'$5.000',minimum_clp:25000};
+ const rows=[agendaOffer,variable,fixed],before=JSON.stringify(rows);
+ const r=personal25.comparison(rows,rows.map(x=>x.id),agendaToday);
+ assert.equal(r[0].directPercent,20);assert.equal(r[1].directPercent,null);assert.equal(r[2].directPercent,null);
+ assert.equal(r[0].minimum,'No precisado en la ficha');assert.equal(r[2].minimum,catalogCore23.money(25000));
+ assert.equal(r[1].cap,'No precisado en la ficha');assert.equal(r[1].offer.discount,'Hasta 40%');assert.equal(JSON.stringify(rows),before);
+});
+test('MX-25 resumen lunes-domingo cruza año, mes y respeta el día de corte',()=>{
+ assert.deepEqual(personal25.weekBounds('2027-01-01'),{start:'2026-12-28',end:'2027-01-03',through:'2027-01-01'});
+ assert.deepEqual(personal25.weekBounds('2027-01-03'),{start:'2026-12-28',end:'2027-01-03',through:'2027-01-03'});
+ assert.deepEqual(personal25.weekBounds('2027-01-04',-1),{start:'2026-12-28',end:'2027-01-03',through:'2027-01-03'});
+ assert.equal(personal25.weekBounds('2026-02-30'),null);
+});
+test('MX-25 ahorro semanal excluye fechas futuras, gastos y estimaciones como ahorro, distingue montos faltantes',()=>{
+ const entries=[
+  {id:'a',date:'2026-12-28',amount:1200,paid:4000,estimate:10000,category:'Súper'},
+  {id:'b',date:'2027-01-01',amount:800,category:'Farmacias'},
+  {id:'c',date:'2027-01-02',amount:9000,paid:10000},
+  {id:'d',date:'2026-12-27',amount:7000,paid:10000},
+  {id:'bad',date:'2026-12-30',amount:-50,paid:10000}
+ ];
+ const before=JSON.stringify(entries),w=personal25.weekly(entries,'2027-01-01');
+ assert.equal(w.saved,2000);assert.equal(w.paid,4000);assert.equal(w.count,2);assert.equal(w.missing,1);
+ assert.deepEqual(w.days.map(x=>x.saved),[1200,0,0,0,800,null,null]);
+ assert.deepEqual(w.groups.map(x=>[x.category,x.saved]),[['Súper',1200],['Farmacias',800]]);
+ assert.equal(w.delta,null);assert.equal(JSON.stringify(entries),before);
+});
+test('MX-25 compara el mismo tramo de días y actualiza el cálculo ante correcciones del registro',()=>{
+ const entries=[{id:'cur',date:'2027-01-05',amount:1000,paid:3500},{id:'prev',date:'2026-12-29',amount:500,paid:7000},{id:'prev-late',date:'2027-01-02',amount:9000,paid:9000}];
+ const w=personal25.weekly(entries,'2027-01-05');
+ assert.deepEqual(w.previous,{start:'2026-12-28',through:'2026-12-29',saved:500,count:1});
+ assert.equal(w.delta,500);
+ assert.equal(personal25.weekly(entries.map(e=>e.id==='cur'?{...e,amount:50}:e),'2027-01-05').delta,-450);
+ assert.equal(personal25.weekly(entries,'2027-01-05',-1).saved,9500);
+ assert.equal(personal25.weekly(entries.filter(e=>e.id!=='cur'),'2027-01-05').delta,null);
+});
+test('MX-25 datos reales del catálogo: solo recomendaciones recientes, respaldadas y afines a señales personales',()=>{
+ const cut='2026-12-26',rows=catalogCore23.merged(require('../src/salego/catalog-data').dataset,cut);
+ const week=discovery23.buildWeek(rows,cut,['Bci'],[],[],['Súper']);
+ const rec=personal25.recommendations(week,cut,[{category:'Farmacias',done:false}]);
+ assert.ok(rec.length>0);assert.equal(new Set(rec.map(r=>r.offer.id)).size,rec.length);
+ for(const r of rec){
+  assert.ok(catalogCore23.eligible(r.offer,cut));
+  assert.ok(catalogCore23.availability(r.offer,r.date).today);
+  assert.ok(r.reasons.length>0);
+ }
+});
