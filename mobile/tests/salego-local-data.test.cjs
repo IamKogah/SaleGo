@@ -51,3 +51,11 @@ test('MX-37 mapa: solo fichas vigentes con local comprobado',()=>{
  assert.equal(wide.reduce((t,c)=>t+c.places.length,0),mapped.length);
  assert.deepEqual(n.start(all,null,false),n.SANTIAGO);assert.equal(n.distanceLabel(.25),'a 250 m');assert.equal(n.distanceLabel(2.34),'a 2,3 km');
 });
+test('MX-37 la compilación web detecta piezas sin instalar',()=>{
+ const {missing}=require('../scripts/build-web.cjs'),dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'salego-'));
+ try{
+  fs.writeFileSync(path.join(dir,'package.json'),JSON.stringify({dependencies:{lista:'1',falta:'1'}}));
+  fs.mkdirSync(path.join(dir,'node_modules','lista'),{recursive:true});fs.writeFileSync(path.join(dir,'node_modules','lista','package.json'),'{}');
+  assert.deepEqual(missing(dir),['falta']);
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
+});

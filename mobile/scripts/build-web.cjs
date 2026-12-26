@@ -25,15 +25,23 @@ function verify(dir){
  if(files(dir).some(f=>/\.(js|html)$/.test(f)&&fs.readFileSync(f,'utf8').includes('/assets/node_modules/')))throw Error('Quedaron rutas sin convertir.');
  return files(dir).length;
 }
+// Dependencias declaradas que todavía no están instaladas en este equipo.
+const missing=dir=>Object.keys(JSON.parse(fs.readFileSync(path.join(dir,'package.json'),'utf8')).dependencies).filter(name=>!fs.existsSync(path.join(dir,'node_modules',name,'package.json')));
 function build(){
  const config=resolveConfig(root,process.env);
  if(config.status!=='READY')throw Error('Falta la configuración de acceso ('+config.status+'). Ejecuta: node mobile/scripts/setup-beta-auth.cjs');
- if(!fs.existsSync(path.join(root,'node_modules','expo')))throw Error('Faltan las dependencias de la app en mobile/node_modules.');
+ const win=process.platform==='win32',run=(command,args,env)=>execFileSync(win?'cmd.exe':command,win?['/d','/c',[command,...args].join(' ')]:args,{cwd:root,stdio:'inherit',env:{...process.env,...env}});
+ const lost=missing(root);
+ if(lost.length){
+  console.log('Instalando piezas nuevas de la app: '+lost.join(', '));
+  run('npm',['install','--no-audit','--no-fund']);
+  if(missing(root).length)throw Error('No se pudieron instalar: '+missing(root).join(', '));
+ }
  fs.rmSync(dist,{recursive:true,force:true});
- const win=process.platform==='win32',args=['expo','export','--platform','web','--clear','--output-dir','dist'];
- execFileSync(win?'cmd.exe':'npx',win?['/d','/c','npx '+args.join(' ')]:args,{cwd:root,stdio:'inherit',env:{...process.env,SALEGO_WEB_BASE:'/app',EXPO_PUBLIC_SALEGO_STORE:'',CI:'1',EXPO_NO_TELEMETRY:'1'}});
+ const args=['expo','export','--platform','web','--clear','--output-dir','dist'];
+ run('npx',args,{SALEGO_WEB_BASE:'/app',EXPO_PUBLIC_SALEGO_STORE:'',CI:'1',EXPO_NO_TELEMETRY:'1'});
  polish(dist);
  console.log('Versión web de la app lista · '+verify(dist)+' archivos. Sin publicar.');
 }
-module.exports={polish,verify};
+module.exports={polish,verify,missing};
 if(require.main===module)try{build()}catch(e){console.error(e.message);process.exitCode=1}

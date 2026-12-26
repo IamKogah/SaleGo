@@ -9,7 +9,8 @@ Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue 
 - El lector es el mismo de la web: `npm run sync:cartola` lo copia desde `site/`. Una prueba avisa si se separan.
 - Dependencias nuevas, todas incluidas en Expo Go: `react-native-maps`, `expo-location`, `expo-document-picker`, `expo-file-system`, `react-native-webview`. Se declaran también `expo-secure-store`, `react-dom` y `react-native-web`; esta última faltaba y podía impedir la compilación web de MX-36.
 - Privacidad: se agregan cartolas y ubicación al texto preliminar. `VERSION` sigue en `borrador-2` porque las condiciones de comercios no cambiaron.
-- App 217/217 (5 nuevas), beta 65 aprobadas y 2 omitidas; tipos, instalación limpia y compilación web, iPhone y Android correctas. Recorrido en navegador con cartolas ficticias y el servidor real en local. Expo Go compatible según `agent-cli status`. Lint sin ejecutar por falta de red. Pendiente: probar en iPhone con cartolas reales.
+- `panel-empresas.cmd` instala solo las piezas nuevas de la app si faltan en el equipo.
+- App 218/218 (6 nuevas), beta 65 aprobadas y 2 omitidas; tipos, instalación limpia y compilación web, iPhone y Android correctas. Recorrido en navegador con cartolas ficticias y el servidor real en local. Expo Go compatible según `agent-cli status`. Lint sin ejecutar por falta de red. Pendiente: probar en iPhone con cartolas reales.
 - Antes de publicar en Google Play, el mapa de Android necesita una clave propia de Google Maps.
 
 ## 26/12/2026 — MX-36 · La app en la web beta
