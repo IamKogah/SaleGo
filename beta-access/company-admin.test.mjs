@@ -253,7 +253,7 @@ test('Pending Plus resumes without billing history, duplicate checkout or granti
  await account(admin,{action:'trial'});
  const owner=db.prepare('SELECT owner FROM memberships').get().owner;
  db.prepare("INSERT INTO test_subscriptions(owner,audience,plan,ref,provider,state) VALUES(?,'person','personal','unique','provider123','pending')").run(owner);
- const info={id:'provider123',external_reference:'unique',status:'pending',auto_recurring:{frequency:1,frequency_type:'months',transaction_amount:2990,currency_id:'CLP'}};
+ const info={id:'provider123',external_reference:'unique',status:'pending',auto_recurring:{frequency:1,frequency_type:'months',transaction_amount:1990,currency_id:'CLP'}};
  const link='https://www.mercadopago.cl/subscriptions/checkout?preapproval_id=provider123';
  const calls=[];
  let reject=false;
@@ -289,8 +289,8 @@ test('Signed notifications recheck test payments and never activate commercial a
  await account(admin,{action:'trial'});
  const owner=db.prepare('SELECT owner FROM memberships').get().owner;
  db.prepare("INSERT INTO test_subscriptions(owner,audience,plan,ref,provider,state) VALUES(?,'person','personal','unique','provider123','pending')").run(owner);
- const info={id:'provider123',external_reference:'unique',status:'authorized',auto_recurring:{frequency:1,frequency_type:'months',transaction_amount:2990,currency_id:'CLP'}};
- const invoice={id:99,preapproval_id:info.id,transaction_amount:2990,currency_id:'CLP',debit_date:new Date(Date.now()-5000).toISOString(),payment:{id:3,status:'rejected'},status:'processed'};
+ const info={id:'provider123',external_reference:'unique',status:'authorized',auto_recurring:{frequency:1,frequency_type:'months',transaction_amount:1990,currency_id:'CLP'}};
+ const invoice={id:99,preapproval_id:info.id,transaction_amount:1990,currency_id:'CLP',debit_date:new Date(Date.now()-5000).toISOString(),payment:{id:3,status:'rejected'},status:'processed'};
  let requests=0;
  t.mock.method(globalThis,'fetch',async(url,{method})=>{
   requests++;assert.equal(method,'GET');
