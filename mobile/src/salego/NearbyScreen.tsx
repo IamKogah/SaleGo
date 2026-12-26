@@ -2,6 +2,7 @@ import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {Linking,Platform,Pressable,TextInput,View} from 'react-native';
 import * as Location from 'expo-location';
 import {Alert} from './alert';
+import {Columns,useWide} from './layout';
 import {Palette,Panel,Head,Hint,RText,RButton,Row,Segments,Choice,RefIcon,ui} from './ReferenceUI';
 import {Benefit,core,dataset} from './types';
 import type {WalletCard} from './wallet-types';
@@ -14,7 +15,7 @@ export default function NearbyScreen({p,today,rows,banks,cards,focus,onOpen,onWa
  const [mode,setMode]=useState('all'),[query,setQuery]=useState(''),[region,setRegion]=useState(''),[commune,setCommune]=useState(''),[radius,setRadius]=useState(''),[offerId,setOfferId]=useState(focus?.id||''),[filters,setFilters]=useState(false);
  const [position,setPosition]=useState<Position|null>(null),[locating,setLocating]=useState(false),[message,setMessage]=useState('');
  const [view,setView]=useState<Region|null>(null),[selected,setSelected]=useState<Cluster|null>(null),[limit,setLimit]=useState(12);
- const alive=useRef(true);
+ const alive=useRef(true),wide=useWide();
  useEffect(()=>{alive.current=true;return()=>{alive.current=false}},[]);
  const available=useMemo(()=>nearbyCore.available(rows,dataset.locales,today),[rows,today]);
  const places=useMemo(()=>nearbyCore.places(available,{query,region,commune,offerId,radius:Number(radius),onlyToday:mode==='today',mine:mode==='mine',banks,cards},today,position),[available,query,region,commune,offerId,radius,mode,banks,cards,today,position]);
@@ -50,6 +51,7 @@ export default function NearbyScreen({p,today,rows,banks,cards,focus,onOpen,onWa
  </View>;
  const mapped=places.filter(x=>x.lat!==null).length;
  return <>
+  <Columns ratio={1.35} left={<>
   <View style={[ui.input,ui.row,{borderColor:p.line,backgroundColor:p.surface,paddingVertical:0}]}><RefIcon name="search" size={18} color={p.muted}/><TextInput accessibilityLabel="Buscar comercio, comuna o banco" value={query} onChangeText={setQuery} placeholder="Comercio, comuna o banco" placeholderTextColor={p.muted} returnKeyType="search" style={{flex:1,minHeight:44,color:p.ink,fontSize:15}}/></View>
   <Segments p={p} value={mode} options={[{id:'all',label:'Todos'},{id:'today',label:'Hoy'},{id:'mine',label:'Mis bancos'}]} onChange={pick}/>
   <Row><RButton p={p} icon="pin" primary={!position} title={locating?'Buscando…':position?'Quitar mi ubicación':'Usar mi ubicación'} onPress={()=>{if(position){setPosition(null);setRadius('')}else void locate()}} style={{flex:1}}/><RButton p={p} icon="filter" title="Filtros" active={filters||!!(region||commune||radius)} onPress={()=>setFilters(v=>!v)} style={{flex:1}}/></Row>
@@ -57,12 +59,14 @@ export default function NearbyScreen({p,today,rows,banks,cards,focus,onOpen,onWa
   {filters&&<Panel p={p}><Choice p={p} label="Región" options={options(nearbyCore.names(available,'region'),'Todas')} value={region} onChange={v=>{setRegion(v);setCommune('')}}/><Choice p={p} label="Comuna" options={options(nearbyCore.names(available.filter(x=>!region||x.l.region===region),'commune'),'Todas')} value={commune} onChange={setCommune}/>{position&&<Choice p={p} label="Distancia" options={[{id:'',label:'Cualquiera'},{id:'1',label:'Hasta 1 km'},{id:'3',label:'Hasta 3 km'},{id:'10',label:'Hasta 10 km'}]} value={radius} onChange={setRadius}/>}</Panel>}
   {!!offerId&&<Hint p={p}>Mostrando solo {rows.find(o=>o.id===offerId)?.name.trim()||'un beneficio'}.</Hint>}
   {(filtered||mode!=='all')&&<RButton p={p} title="Limpiar filtros" onPress={clear}/>}
-  <View style={{height:390,borderRadius:20,overflow:'hidden',borderWidth:1,borderColor:p.line,backgroundColor:p.surface}}><NearbyMap clusters={clusters} target={target.region} targetKey={target.key} position={position} selected={selected?.key||''} accent={p.gold} onAccent={p.onAccent} dark={p.dark} onRegion={setView} onSelect={select}/></View>
+  <View style={{height:wide?560:390,borderRadius:20,overflow:'hidden',borderWidth:1,borderColor:p.line,backgroundColor:p.surface}}><NearbyMap clusters={clusters} target={target.region} targetKey={target.key} position={position} selected={selected?.key||''} accent={p.gold} onAccent={p.onAccent} dark={p.dark} onRegion={setView} onSelect={select}/></View>
+  </>} right={<>
   {selected&&<Panel p={p} style={{borderColor:p.gold}}><Row style={{justifyContent:'space-between'}}><Head p={p}>{selected.places.length>1?selected.places.length+' locales en este punto':'Local seleccionado'}</Head><RButton p={p} title="Cerrar" onPress={()=>setSelected(null)}/></Row>{selected.places.slice(0,10).map(card)}</Panel>}
   <Panel p={p}><Head p={p}>{places.length===1?'1 local':places.length+' locales'}</Head><Hint p={p}>{places.length?mapped+' en el mapa'+(places.length>mapped?' y '+(places.length-mapped)+' solo en esta lista':'')+'. Confirma que la sucursal participa antes de pagar.'+(position?' La distancia es en línea recta.':''):'No hay locales con estos filtros. Solo mostramos sucursales con dirección comprobada.'}</Hint>
    {places.slice(0,limit).map(card)}
    {places.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+12)}/>}
   </Panel>
+  </>}/>
   <Hint p={p}>Tu ubicación se usa solo mientras ves esta pantalla. SaleGo no la guarda.</Hint>
   <Pressable accessibilityRole="link" onPress={()=>Linking.openURL('https://www.openstreetmap.org/copyright').catch(()=>{})} style={{minHeight:36,justifyContent:'center'}}><Hint p={p}>Datos de ubicación: MINSAL y © colaboradores de OpenStreetMap (ODbL)</Hint></Pressable>
  </>;

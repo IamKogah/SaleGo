@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {Linking,Pressable,Share,Text,TextInput,View} from 'react-native';
 import {Alert} from './alert';
+import {Columns,Grid} from './layout';
 import {core,Benefit} from './types';
 import {wallet,WalletCard,programs,programCampaigns,publishedConvenios} from './wallet-types';
 import {Extra,Entry,Plan,screenCore} from './screens-types';
@@ -79,7 +80,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
    <Row style={{justifyContent:'space-between',gap:5,flexWrap:'wrap'}}><Check p={p} label={'Solo mis bancos ('+banks.length+')'} checked={only} onPress={()=>setOnly(!only)}/><Row style={{gap:5}}><RButton p={p} title={'Filtros'+(only||bank||cat||period!=='all'?' · activos':'')} icon="filter" onPress={()=>setFilters(!filters)}/><Pressable onPress={reset}><RText p={p} style={{fontSize:13,color:p.gold,fontWeight:'700'}}>Limpiar</RText></Pressable></Row></Row>
    {filters&&<><Choice p={p} label="Banco" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.bank))])]} value={bank} onChange={setBank}/><Choice p={p} label="Rubro" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.category))])]} value={cat} onChange={setCat}/></>}
   </Panel>
-  {rows.length?rows.slice(0,limit).map(renderCoupon):<Panel p={p} style={{borderStyle:'dashed',alignItems:'center',paddingVertical:29,gap:14}}><RefIcon name="search" color={p.muted} size={33}/><Head p={p}>Sin beneficios para mostrar</Head><Hint p={p}>Prueba otro período o cambia los filtros.</Hint><RButton p={p} title="Restablecer filtros" primary onPress={reset}/></Panel>}
+  {rows.length?<Grid>{rows.slice(0,limit).map(renderCoupon)}</Grid>:<Panel p={p} style={{borderStyle:'dashed',alignItems:'center',paddingVertical:29,gap:14}}><RefIcon name="search" color={p.muted} size={33}/><Head p={p}>Sin beneficios para mostrar</Head><Hint p={p}>Prueba otro período o cambia los filtros.</Hint><RButton p={p} title="Restablecer filtros" primary onPress={reset}/></Panel>}
   {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+15)}/>}
   </>}
   {saved.length>favs.length&&<Hint p={p}>Algunos favoritos ya no están presentes en el catálogo local.</Hint>}
@@ -119,6 +120,7 @@ export function SavingsScreen({initialMonth,importLink,p,today,entries,setEntrie
  return <>
   <Segments p={p} value={view} options={[{id:'summary',label:'Mi registro'},{id:'simulator',label:'Simulador'}]} onChange={v=>{if(v==='simulator'&&context?.mode==='purchase'){setContext(null);setRate('');setConfirm(false)}setView(v);onJump(0)}}/>
   {view==='summary'&&<>
+  <Columns left={<>
    {!!editor&&<Panel p={p} style={{gap:12,borderColor:p.gold}}><Head p={p}>{editor==='budget'?'Definir límite':editor==='income'?'Registrar ingreso':editingEntryId?'Editar compra real':'Registrar compra real'}</Head>{editor==='purchase'&&<>{context&&<Hint p={p}>Beneficio de origen: {context.name} · {context.bank}. Completa los montos reales; no se presupone el descuento.</Hint>}{editingEntryId&&<Hint p={p}>Corrige los montos de esta compra. Al guardar, se actualiza el mismo registro y se conserva su origen.</Hint>}<Input p={p} label="Comercio o descripción" value={name} onChange={setName} maxLength={100}/><Input p={p} label="Fecha (AAAA-MM-DD)" value={date} onChange={setDate} maxLength={10}/><Input p={p} label="Total pagado ($)" value={paid} onChange={setPaid} numeric/><Input p={p} label="Ahorro real ($)" value={saved} onChange={setSaved} numeric/>{estimate!==undefined&&<Hint p={p}>Estimación previa: {money(estimate)} de ahorro{suggestedPaid!==undefined?' · '+money(suggestedPaid)+' a pagar':''}. Ingresa los montos reales de tu compra.</Hint>}</>}
     {editor==='income'?<><Input p={p} label="Descripción del ingreso" value={incomeName} onChange={setIncomeName} maxLength={100}/><Input p={p} label="Monto ($)" value={income} onChange={setIncome} numeric/><Input p={p} label="Fecha (AAAA-MM-DD)" value={date} onChange={setDate} maxLength={10}/></>:<Choice p={p} label="Rubro" options={opts(screenCore.CATEGORIES)} value={category} onChange={setCategory}/>}
     {editor==='budget'&&<><Hint p={p}>{monthLabel(month)}</Hint><Input p={p} label="Límite mensual ($)" value={budget} onChange={setBudget} numeric/></>}
@@ -127,6 +129,7 @@ export function SavingsScreen({initialMonth,importLink,p,today,entries,setEntrie
   {!editor&&assistantLink}
   {!editor&&weeklyLink}
   {!editor&&goalCard}
+  </>} right={<>
   <Panel p={p} style={{gap:15}}>
    <Head p={p}>Tu mes</Head>
    <Row style={{justifyContent:'space-between'}}><RButton p={p} title="Anterior" onPress={()=>setMonth(v=>screenCore.monthShift(v,-1))}/><RText p={p} style={{fontWeight:'700',fontSize:14.5}}>{monthLabel(month)}</RText>{month<today.slice(0,7)&&<RButton p={p} title="Siguiente" onPress={()=>setMonth(v=>screenCore.monthShift(v,1))}/>}</Row>
@@ -142,6 +145,8 @@ export function SavingsScreen({initialMonth,importLink,p,today,entries,setEntrie
    <Hint p={p}>Compras, límites y planes se guardan solo en este dispositivo.</Hint>
 
   </Panel>
+  </>}/>
+  <Columns left={<>
   <Panel p={p}><Head p={p}>Historial de compras</Head>
    {monthEntries.length?monthEntries.slice(0,historyLimit).map(e=><View key={e.id} style={{gap:8,borderTopWidth:1,borderColor:p.line,paddingTop:10}}>
     <Row style={{alignItems:'flex-start'}}><View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'700'}}>{e.name}</RText><Hint p={p}>{e.date} · {screenCore.bucket(e.category||'Otros')}{e.batchId?' · Cartola':''}</Hint><Hint p={p}>{e.paid===undefined?'Sin monto pagado registrado':'Pagaste '+money(e.paid)}</Hint></View><View style={{alignItems:'flex-end',gap:3}}><RText p={p} style={{color:p.gold,fontWeight:'800'}}>{money(e.amount)}</RText><Hint p={p}>Ahorro real</Hint></View></Row>
@@ -150,7 +155,9 @@ export function SavingsScreen({initialMonth,importLink,p,today,entries,setEntrie
    </View>):<Hint p={p}>Todavía no hay compras registradas este mes.</Hint>}
    {monthEntries.length>historyLimit&&<RButton p={p} title={'Mostrar más ('+historyLimit+' de '+monthEntries.length+')'} onPress={()=>setHistoryLimit(v=>v+30)}/>}
   </Panel>
+  </>} right={<>
   <Panel p={p}><Head p={p}>Ingresos del mes</Head>{monthIncomes.length?monthIncomes.slice(0,incomeLimit).map(x=><Row key={x.id}><View style={{flex:1}}><RText p={p}>{x.name}</RText><Hint p={p}>{x.date}{x.batchId?' · Cartola':''}</Hint></View><RText p={p} style={{fontWeight:'700'}}>{money(x.amount)}</RText><RButton p={p} title="Quitar" onPress={()=>Alert.alert('Eliminar ingreso',x.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>patch(v=>({...v,incomes:v.incomes.filter(i=>i.id!==x.id)}))}])}/></Row>):<Hint p={p}>No hay ingresos registrados este mes.</Hint>}{monthIncomes.length>incomeLimit&&<RButton p={p} title={'Mostrar más ('+incomeLimit+' de '+monthIncomes.length+')'} onPress={()=>setIncomeLimit(v=>v+30)}/>}</Panel>
+  </>}/>
   </>}
   {view==='simulator'&&<View>
    <Panel p={p} style={{gap:13}}><Head p={p}>Calcula antes de comprar</Head>{context&&<Panel p={p} style={{gap:6,backgroundColor:p.active}}><RText p={p} style={{fontWeight:'800'}}>{context.name} · {context.bank}</RText><Hint p={p}>{context.discount} publicado. Confirma tope, mínimo y condiciones en la fuente.</Hint><RButton p={p} title="Ver condiciones del beneficio" onPress={()=>{const offer=all.find(o=>o.id===context.offerId);if(offer)openOffer(offer)}}/><RButton p={p} title="Quitar beneficio de origen" onPress={()=>{setContext(null);setRate('');setConfirm(false);setResult(null)}}/></Panel>}

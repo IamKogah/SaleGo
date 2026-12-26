@@ -23,6 +23,7 @@
 - [x] MX-35: códigos de canje. Prueba con dos cuentas pospuesta por el fundador.
 - [x] MX-36: la app completa en la web beta, en `/app/`. Falta publicar y probar.
 - [x] MX-37: mapa «Cerca de ti» y subida de cartolas en la app. Falta probar en iPhone.
+- [x] MX-38: diseño de la web para computador. Falta publicar.
 
 ## Siguiente
 

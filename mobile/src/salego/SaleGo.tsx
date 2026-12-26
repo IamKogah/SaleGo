@@ -39,6 +39,7 @@ import {PersonalOverview,RecommendationsScreen,CompareScreen,WeeklyLink,WeeklySc
 import {assistantCore,ScheduledPurchase} from './assistant-types';
 import AssistantScreen,{AssistantLink} from './AssistantScreen';
 import NearbyScreen from './NearbyScreen';
+import {Columns,Grid,Sidebar,SideItem,useWide} from './layout';
 import StatementImport from './StatementImport';
 import {statementCore} from './statement-types';
 
@@ -101,7 +102,7 @@ function Coupon({o,p,day,saved,onOpen,onSave,calendarDate}:{o:Benefit;p:Palette;
 }
 
 export default function SaleGo(){
- const system=useColorScheme();const insets=useSafeAreaInsets();
+ const system=useColorScheme(),wide=useWide();const insets=useSafeAreaInsets();
  const [theme,setTheme]=useState<ThemeId>('dark');
  const p=themeCore.resolveTheme(theme,system),dark=p.dark;
  const logoXml=useMemo(()=>themeCore.logoSvg(brand,p),[p]);
@@ -272,14 +273,25 @@ export default function SaleGo(){
  const chips=(items:string[],value:string,onChange:(v:string)=>void)=><View style={styles.wrap}>{items.map(x=><Button key={x} p={p} title={x} active={value===x} onPress={()=>onChange(value===x?'':x)}/>)}</View>;
 
  const background=<LinearGradient pointerEvents="none" colors={p.headerGradient} locations={[0,.18,.38,.55,.77,1]} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:300}}/>;
- const content=<ScrollView ref={scroll} key={tab} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{paddingTop:insets.top+8,paddingBottom:insets.bottom+89,paddingHorizontal:14,gap:12,maxWidth:700,width:'100%',alignSelf:'center'}}>
-   <View style={[styles.row,{justifyContent:'space-between'}]}>
+ const wideTab=(['Inicio','Mi ahorro','Cerca de ti','Mis beneficios','Favoritos','Agenda'] as Tab[]).includes(tab);
+ const sideMore:SideItem[]=[
+  {id:'Buscar',label:'Buscar',icon:'search',onPress:()=>goGlobalSearch()},
+  {id:'Cerca de ti',label:'Cerca de ti',icon:'pin',onPress:()=>goNearby()},
+  {id:'Subir cartola',label:'Subir cartola',icon:'upload',onPress:()=>goStatement('Mi ahorro')},
+  {id:'Mis beneficios',label:'Mis beneficios',icon:'benefits',onPress:()=>goTab('Mis beneficios')},
+  {id:'Agenda',label:'Agenda',icon:'calendar',onPress:()=>goAgenda('all','Inicio')},
+  {id:'Lista de compras',label:'Lista de compras',icon:'cart',onPress:goShopping},
+ ].map(x=>({...x,active:x.id===tab} as SideItem));
+ const inMore=sideMore.some(x=>x.active);
+ const sidebar=wide&&<Sidebar p={p} logo={<SvgXml xml={logoXml} width={138} height={47}/>} main={tabs.map(t=>({id:t.label,label:t.label,icon:t.icon,active:!inMore&&t.label===activeTab,onPress:()=>goTab(t.label)}))} more={sideMore} footer={[{id:'notices',label:'Avisos',icon:'bell',badge:unread.length,onPress:()=>setSheet('notices')},{id:'menu',label:'Más opciones',icon:'more',onPress:()=>setSheet('menu')}]}/>;
+ const content=<ScrollView ref={scroll} key={tab} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{paddingTop:insets.top+(wide?28:8),paddingBottom:insets.bottom+(wide?40:89),paddingHorizontal:wide?28:14,gap:wide?16:12,maxWidth:wide?(wideTab?1240:800):700,width:'100%',alignSelf:'center'}}>
+   {!wide&&<View style={[styles.row,{justifyContent:'space-between'}]}>
     <SvgXml xml={logoXml} width={tab==='Inicio'?145:111} height={tab==='Inicio'?50:38}/>
     <View style={[styles.row,{gap:8}]}>
      <Pressable accessibilityRole="button" accessibilityLabel={'Avisos'+(unread.length?' · '+unread.length+' sin leer':'')} onPress={()=>setSheet('notices')} style={[styles.circle,{backgroundColor:p.surface,borderColor:p.line}]}><RefIcon name="bell" color={p.ink} size={22}/>{unread.length>0&&<View style={{position:'absolute',top:7,right:8,width:7,height:7,borderRadius:4,backgroundColor:p.gold}}/>}</Pressable>
      <Pressable accessibilityRole="button" accessibilityLabel="Menú" onPress={()=>setSheet('menu')} style={[styles.circle,{backgroundColor:p.surface,borderColor:p.line}]}><RefIcon name="more" color={p.ink} size={22}/></Pressable>
     </View>
-   </View>
+   </View>}
    {storageError&&hint('No se pudo guardar o cargar tu configuración local.')}
    {tab==='Inicio'&&<>
     <View style={{gap:4}}><Text style={{fontSize:24,fontWeight:'800',letterSpacing:-.7,color:p.ink}}>{extra.name?'Hola, '+extra.name.trim().split(/\s+/)[0]:'Ahorrar se siente bien.'}</Text>{!!extra.name&&<Text style={{fontSize:13,color:p.muted}}>Ahorrar se siente <Text style={{color:p.gold,fontWeight:'800'}}>bien.</Text></Text>}</View>
@@ -294,7 +306,9 @@ export default function SaleGo(){
       <View style={{height:48,width:'100%',borderRadius:13,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:active?p.active:p.surface,alignItems:'center',justifyContent:'center'}}><RefIcon name={c.icon} color={active?p.gold:p.ink} size={23}/></View>
       <Text adjustsFontSizeToFit numberOfLines={1} style={{color:active?p.gold:p.ink,fontSize:11,fontWeight:'700'}}>{c.label}</Text></Pressable>})}
     </View>
+    <Columns left={<>
     {!filtered&&ready&&<HomeDiscovery p={p} day={week[0]} personalCount={personal.total} hasWallet={!!(personal.bankCount||personal.programCount)} hasBanks={personal.bankCount>0} saving={monthSummary.saved} onOpen={o=>open(o)} onToday={goToday} onAgenda={()=>goAgenda('all','Inicio')} onBenefits={()=>goTab('Mis beneficios')} onSavings={()=>goTab('Mi ahorro')} onPurchase={goQuickPurchase} onNearby={()=>goNearby()} onStatement={()=>goStatement('Inicio')}/>}
+    </>} right={<>
     {!filtered&&!shoppingCategory&&<MerchantFeed p={p} today={today} uid={authProfile?.uid||''} onLogin={()=>goTab('Mi cuenta')}/>}
     {!filtered&&ready&&!storageError&&!shoppingCategory&&<DailyOverview p={p} daily={daily} unread={unread.length} actual={monthSummary.saved} onList={goShopping} onNotices={()=>setSheet('notices')} onSavings={()=>goTab('Mi ahorro')} weekSaved={currentWeek?.saved||0} weekCount={currentWeek?.count||0} onWeekly={()=>goTab('Resumen semanal')} assistantPending={assistantPending} onAssistant={()=>goTab('Asistente de ahorro')}/>}
     {!filtered&&ready&&!storageError&&<PersonalOverview p={p} items={recommendations} today={today} compareCount={compareIds.length} onOpen={open} onRecommendations={()=>goTab('Para ti')} onCompare={goCompare}/>}
@@ -304,6 +318,7 @@ export default function SaleGo(){
       <View style={{borderRadius:13,borderWidth:1,borderColor:bank===b?p.gold:'transparent',padding:2}}><BankMark bank={b} size={34} p={p}/></View><Text numberOfLines={2} style={{color:bank===b?p.gold:p.ink,fontSize:10.3,textAlign:'center',minHeight:24}}>{b}</Text>
      </Pressable>)}</View>
     </View>}
+    </>}/>
     {!filtered&&ready&&!storageError&&onboarding.status==='pending'&&<Panel p={p} style={{paddingVertical:4,gap:0}}><NavigationRow p={p} icon="settings" title="Personaliza SaleGo" subtitle="Tus bancos, membresías e intereses en unos pasos" onPress={openOnboarding}/><Pressable accessibilityRole="button" onPress={skipOnboarding} style={{minHeight:44,justifyContent:'center',paddingHorizontal:8,alignSelf:'flex-start'}}><Hint p={p}>Ahora no</Hint></Pressable></Panel>}
     <Segments p={p} value={mine?'mine':onlyToday?'today':ranking?'ranking':'all'} options={[{id:'all',label:'Todos'},{id:'today',label:'Hoy'},{id:'mine',label:'Mis bancos'},{id:'ranking',label:'Ranking'}]} onChange={v=>{if(v==='mine'&&!banks.length){goTab('Billetera');return}setMine(v==='mine');setOnlyToday(v==='today');setRanking(v==='ranking');if(v==='mine')setBank('')}}/>
     {filtered&&<View style={[styles.row,{justifyContent:'space-between',flexWrap:'wrap'}]}><Label p={p} style={{color:p.gold,flex:1}}>{[bank,...cats,onlyToday?'Hoy':'',card,mine?'Mis bancos':'',ranking?'Ranking':'',q?'“'+q+'”':''].filter(Boolean).join(' · ')}</Label><Pressable accessibilityRole="button" onPress={reset} hitSlop={8}><Label p={p} style={{color:p.muted}}>Limpiar ×</Label></Pressable></View>}
@@ -311,7 +326,7 @@ export default function SaleGo(){
     {!filtered&&wallet.campaignNotices(programCampaigns,today).length>0&&<Button p={p} title="Campañas con requisitos" icon="pricetag-outline" onPress={openCampaigns}/>}
     <View style={[styles.row,{justifyContent:'space-between',gap:8,marginTop:4}]}><Label p={p} style={styles.heading}>{ranking?'Ranking de porcentajes':onlyToday?'Descuentos de hoy':mine?'Tus bancos':filtered?'Resultados':'Explora más descuentos'}</Label><Label p={p} style={{color:p.muted,fontSize:12}}>{displayRows.length} beneficios</Label></View>
     {ranking&&<Hint p={p}>Porcentaje directo publicado, no ahorro garantizado.</Hint>}
-    {displayRows.slice(0,limit).map(renderCoupon)}
+    <Grid>{displayRows.slice(0,limit).map(renderCoupon)}</Grid>
     {!rows.length&&<Panel p={p}><Head p={p}>Sin beneficios para mostrar</Head><Hint p={p}>{filtered?'Prueba otros filtros.':'No hay fichas bancarias con revisión reciente en este momento.'}</Hint>{filtered&&<RButton p={p} title="Limpiar filtros" onPress={reset}/>}<RButton p={p} title="Mis beneficios" onPress={()=>goTab('Mis beneficios')}/></Panel>}
     {displayRows.length>limit&&<Button p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+15)}/>}
    </>}
@@ -381,12 +396,12 @@ export default function SaleGo(){
 
  return <View style={{flex:1,backgroundColor:p.bg}}>
   <StatusBar barStyle={dark?'light-content':'dark-content'}/>
-  {nativeTabBar?<NativeTabBar p={p} tabs={nativeTabs} active={activeTab} onSelect={key=>{const t=tabs.find(x=>x.label===key);if(t)goTab(t.label)}} background={background}>{content}</NativeTabBar>:<>{background}{content}
-  <TabBarSurface p={p} style={[styles.nav,{bottom:Math.max(9,insets.bottom)}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===activeTab}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===activeTab?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===activeTab?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===activeTab?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</TabBarSurface></>}
+  {nativeTabBar?<NativeTabBar p={p} tabs={nativeTabs} active={activeTab} onSelect={key=>{const t=tabs.find(x=>x.label===key);if(t)goTab(t.label)}} background={background}>{content}</NativeTabBar>:<><View style={{flex:1,flexDirection:'row'}}>{sidebar}<View style={{flex:1,minWidth:0}}>{background}{content}</View></View>
+  {!wide&&<TabBarSurface p={p} style={[styles.nav,{bottom:Math.max(9,insets.bottom)}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===activeTab}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===activeTab?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===activeTab?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===activeTab?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</TabBarSurface>}</>}
   {onboardingOpen&&<Onboarding p={p} top={insets.top} bottom={insets.bottom} audience={onboarding.audience} allBanks={banksAll} banks={banks} programs={programs} selectedPrograms={selectedPrograms} allInterests={screenCore.CATEGORIES} interests={extra.interests} onFinish={finishOnboarding} onSkip={skipOnboarding} onClose={()=>setOnboardingOpen(false)}/>}
   <Modal transparent visible={sheet!==null} animationType="slide" onRequestClose={()=>setSheet(null)}>
-   <View style={{flex:1,justifyContent:'flex-end',backgroundColor:'#0008'}}><Pressable accessibilityLabel="Cerrar ventana" style={{flex:1}} onPress={()=>setSheet(null)}/>
-    <View style={{backgroundColor:p.bg,borderTopLeftRadius:26,borderTopRightRadius:26,borderColor:p.line,borderWidth:1,maxHeight:'83%',paddingBottom:Math.max(insets.bottom,16)}}>
+   <View style={{flex:1,justifyContent:wide?'center':'flex-end',backgroundColor:'#0008'}}><Pressable accessibilityLabel="Cerrar ventana" style={wide?StyleSheet.absoluteFill:{flex:1}} onPress={()=>setSheet(null)}/>
+    <View style={{...(wide?{width:620,alignSelf:'center',borderBottomLeftRadius:26,borderBottomRightRadius:26}:{}),backgroundColor:p.bg,borderTopLeftRadius:26,borderTopRightRadius:26,borderColor:p.line,borderWidth:1,maxHeight:'83%',paddingBottom:Math.max(insets.bottom,16)}}>
      <View style={[styles.row,{padding:17,justifyContent:'space-between'}]}><Label p={p} style={styles.title}>{sheet==='filters'?'Filtrar por':sheet==='categories'?'Categorías':sheet==='notices'?'Tus avisos':sheet==='detail'?'Beneficio':sheet==='appearance'?'Apariencia':'Menú'}</Label><Pressable accessibilityLabel="Cerrar" onPress={()=>setSheet(null)}><Icon name="close-circle-outline" p={p} size={28}/></Pressable></View>
      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingHorizontal:16,paddingBottom:16,gap:14}}>
       {sheet==='filters'&&<><Label p={p} style={styles.heading}>Banco</Label>{chips(banksAll,bank,setBank)}<Label p={p} style={styles.heading}>Tipo de tarjeta</Label>{chips(['Crédito','Débito','Prepago'],card,setCard)}<Label p={p} style={styles.heading}>Otros convenios</Label><Button p={p} title="Tarjetas vecinales" icon="location-outline" onPress={()=>openPrograms('municipal')}/><Button p={p} title="Telecomunicaciones" icon="phone-portrait-outline" onPress={()=>openPrograms('telefonia')}/><Label p={p} style={styles.heading}>Disponibilidad</Label><Button p={p} title="Solo hoy" active={onlyToday} onPress={()=>{setOnlyToday(!onlyToday);setMine(false);setRanking(false)}}/><Button p={p} title="Borrar filtros" onPress={reset}/><Button p={p} title={'Ver '+rows.length+' beneficios'} active onPress={()=>setSheet(null)}/></>}

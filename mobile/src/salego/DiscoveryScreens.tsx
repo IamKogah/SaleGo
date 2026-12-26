@@ -3,6 +3,7 @@ import {Pressable,View} from 'react-native';
 import {core,Benefit} from './types';
 import {discovery,AgendaDay,AgendaItem,AgendaScope} from './discovery-types';
 import {copy} from './copy-types';
+import {Grid} from './layout';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,RefIconName,Segments} from './ReferenceUI';
 
 function Shortcut({p,icon,title,subtitle,onPress}:{p:Palette;icon:RefIconName;title:string;subtitle:string;onPress:()=>void}){
@@ -64,7 +65,7 @@ export function AgendaScreen({p,week,initialScope,renderItem,onWallet,onBenefits
    <Hint p={p}>Días bancarios respaldados por las fichas y fechas de revisión del catálogo local. Excluye días u horarios sin confirmar.</Hint>
   </Panel>
   <Row style={{justifyContent:'space-between',alignItems:'flex-start'}}><View style={{flex:1}}><Head p={p}>{date?fullDate(date):'Calendario'}</Head><Hint p={p}>{date===week[0]?.date?'Calendario de hoy':'Proyección con la evidencia disponible actualmente'}</Hint></View><RText p={p} style={{color:p.gold,fontWeight:'800'}}>{items.length} fichas</RText></Row>
-  {items.slice(0,limit).map(item=>renderItem(item,date))}
+  <Grid>{items.slice(0,limit).map(item=>renderItem(item,date))}</Grid>
   {items.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+12)}/>}
   {!items.length&&<Panel p={p} style={{gap:10}}><Head p={p}>Sin fichas confirmadas para este día</Head><Hint p={p}>Prueba otra fecha o consulta el catálogo. No se asume que no existan descuentos fuera de las fichas revisadas.</Hint>{scope!=='all'&&<RButton p={p} title="Ver todos los bancos" primary onPress={()=>setScope('all')}/>}<RButton p={p} title={scope==='wallet'?'Editar billetera':'Explorar catálogo'} onPress={scope==='wallet'?onWallet:onExplore}/></Panel>}
   <Panel p={p}><Head p={p}>Tarjetas vecinales y telefonía</Head><Hint p={p}>Sus campañas y convenios tienen requisitos propios y no se contabilizan como días bancarios confirmados.</Hint><RButton p={p} title="Ver mis beneficios" icon="benefits" onPress={onBenefits}/></Panel>

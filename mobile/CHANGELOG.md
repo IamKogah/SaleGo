@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-38 · Diseño de la web para computador
+
+- Desde 1.000 px de ancho, la web usa menú lateral, descuentos en dos o tres columnas, mapa con la lista al lado, y compras e ingresos en columnas. Las fichas se abren en una ventana centrada.
+- Solo cambia la web en pantallas grandes (`src/salego/layout.tsx`). En la app y en teléfonos se mantiene una columna, en el mismo orden.
+- App 218/218, tipos y compilación web e iPhone correctas. Revisado en navegador a 393, 1.000, 1.366 y 1.920 px, sin errores ni desborde lateral, y repetidos los recorridos de cartolas, mapa y comercios. Pendiente: publicar.
+
 ## 26/12/2026 — MX-37 · Mapa y cartolas en la app
 
 - «Cerca de ti»: mapa con los locales de beneficios vigentes, filtros por día, bancos, región, comuna y distancia, y lista con «Cómo llegar». Apple Maps en iPhone, Google Maps en Android y OpenStreetMap en la web. La ubicación es opcional, se pide al tocar el botón y no se guarda.

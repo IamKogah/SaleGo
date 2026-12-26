@@ -1,0 +1,27 @@
+import React from 'react';
+import {Platform,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
+import {Palette,RefIcon,RefIconName} from './ReferenceUI';
+
+// Solo la web en pantallas grandes. En teléfonos y en la app todo queda en una columna, en el mismo orden.
+export const WIDE=1000;
+export function useWide(){const {width}=useWindowDimensions();return Platform.OS==='web'&&width>=WIDE}
+export function Columns({left,right,ratio=1}:{left:React.ReactNode;right:React.ReactNode;ratio?:number}){
+ if(!useWide())return <>{left}{right}</>;
+ return <View style={{flexDirection:'row',alignItems:'flex-start',gap:16}}><View style={{flex:ratio,minWidth:0,gap:12}}>{left}</View><View style={{flex:1,minWidth:0,gap:12}}>{right}</View></View>;
+}
+export function Grid({children}:{children:React.ReactNode}){
+ const wide=useWide(),{width}=useWindowDimensions(),n=width>=1440?3:2;
+ if(!wide)return <>{children}</>;
+ return <View style={{flexDirection:'row',flexWrap:'wrap',marginHorizontal:-6,rowGap:12}}>{React.Children.toArray(children).map((c,i)=><View key={React.isValidElement(c)&&c.key?c.key:i} style={{width:n===3?'33.3333%':'50%',paddingHorizontal:6}}>{c}</View>)}</View>;
+}
+export type SideItem={id:string;label:string;icon:RefIconName;active?:boolean;badge?:number;onPress:()=>void};
+export function Sidebar({p,logo,main,more,footer}:{p:Palette;logo:React.ReactNode;main:SideItem[];more:SideItem[];footer:SideItem[]}){
+ const row=(x:SideItem,tab:boolean)=><Pressable key={x.id} accessibilityRole={tab?'tab':'button'} accessibilityState={{selected:!!x.active}} accessibilityLabel={x.label+(x.badge?' · '+x.badge+' sin leer':'')} onPress={x.onPress} style={state=>({flexDirection:'row',alignItems:'center',gap:12,minHeight:44,paddingHorizontal:12,borderRadius:13,backgroundColor:x.active||(state as {hovered?:boolean}).hovered?p.active:'transparent'})}>
+  <RefIcon name={x.icon} size={21} color={x.active?p.gold:p.ink}/><Text style={{flex:1,fontSize:14.5,fontWeight:x.active?'800':'600',color:x.active?p.gold:p.ink}}>{x.label}</Text>{!!x.badge&&<View style={{minWidth:22,height:22,paddingHorizontal:6,borderRadius:11,alignItems:'center',justifyContent:'center',backgroundColor:p.gold}}><Text style={{fontSize:11.5,fontWeight:'800',color:p.onAccent}}>{x.badge}</Text></View>}
+ </Pressable>;
+ const line=<View style={{height:1,backgroundColor:p.line,marginVertical:10}}/>;
+ return <View style={{width:236,borderRightWidth:1,borderColor:p.line,backgroundColor:p.surface}}><ScrollView contentContainerStyle={{flexGrow:1,padding:14,gap:3}} showsVerticalScrollIndicator={false}>
+  <View style={{paddingHorizontal:8,paddingTop:6,paddingBottom:16}}>{logo}</View>
+  {main.map(x=>row(x,true))}{line}{more.map(x=>row(x,false))}<View style={{flex:1}}/>{line}{footer.map(x=>row(x,false))}
+ </ScrollView></View>;
+}
