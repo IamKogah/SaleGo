@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Alert,Pressable,Text,TextInput,View} from 'react-native';
+import {Alert,Text,TextInput,View} from 'react-native';
 import {Ionicons} from '@expo/vector-icons';
 import {Head,Hint,Palette,Panel,RButton,RText,Segments,NavigationRow,ui} from './ReferenceUI';
 import {AuthProfile,authCore} from './auth-types';
@@ -45,8 +45,6 @@ export default function AccountAccess({p,profile,onProfile,compact=false}:{p:Pal
  return <Panel p={p} style={{borderColor:p.gold,gap:12}}>
   <Head p={p}>Tu cuenta SaleGo</Head>
   <Hint p={p}>Crea una cuenta o continúa como invitado. Los datos personales y comerciales siguen siendo locales.</Hint>
-  <Pressable accessibilityRole="button" onPress={()=>Alert.alert('Google todavía no está disponible','El acceso con Google necesita una compilación de desarrollo y configurar el proveedor. Puedes seguir usando Expo Go como invitado.')} style={[ui.button,{backgroundColor:p.bg,borderColor:p.line}]}><Ionicons name="logo-google" size={21} color={p.ink}/><Text style={{fontWeight:'700',color:p.ink,flexShrink:1}}>Continuar con Google</Text></Pressable>
-  <Hint p={p}>Google · pendiente de integración nativa.</Hint>
   {!mode?<><RButton p={p} title="Crear cuenta con correo" primary onPress={()=>choose('register')}/><RButton p={p} title="Ya tengo cuenta · Iniciar sesión" onPress={()=>choose('login')}/>{compact&&<RButton p={p} title="Ocultar opciones de acceso" onPress={()=>setExpanded(false)}/>}</>:<>
    <Segments p={p} value={mode} options={[{id:'register',label:'Registrarme'},{id:'login',label:'Entrar'}]} onChange={v=>choose(v as Mode)}/>
    {!configured?<Hint p={p}>Registro e inicio de sesión por correo preparados para pruebas. Falta configurar el acceso por correo en este dispositivo con la clave pública de salego-beta. Por ahora no ingreses credenciales.</Hint>:<>
@@ -59,5 +57,6 @@ export default function AccountAccess({p,profile,onProfile,compact=false}:{p:Pal
    </>}
    {!busy&&<RButton p={p} title="Seguir como invitado" onPress={()=>{choose(null);setEmail('');setExpanded(false)}}/>}
   </>}
+  {!mode&&<><View accessibilityLabel="Google, próximamente" style={[ui.button,{backgroundColor:p.bg,borderColor:p.line,opacity:.75}]}><Ionicons name="logo-google" size={21} color={p.muted}/><Text style={{fontWeight:'700',color:p.muted,flexShrink:1}}>Google · Próximamente</Text></View><Hint p={p}>No disponible en esta beta de Expo Go.</Hint></>}
  </Panel>
 }

@@ -25,6 +25,14 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-18 · Personalización inicial opcional
+
+- Inicio → Personaliza SaleGo → Personas → bancos → tarjetas vecinales → telefonía → intereses → Guardar y ver mis beneficios. Probar Movistar y una comuna existente. Los pasos son opcionales y no reemplazan tarjetas ni membresías guardadas.
+- Inicio → Ahora no: oculta solo la invitación; el catálogo sigue accesible. Mi cuenta → Personalizar mi espacio reabre el asistente. Cerrar no aplica el borrador. Omitir no borra selecciones.
+- Mi cuenta → Personalizar mi espacio → Empresas → Ir a Empresas abre el panel comercial local. Cambiar a Personas desde el selector y reiniciar la app para comprobar que se conserva la preferencia de interfaz. No concede roles ni acceso comercial.
+- Probar en tema claro y oscuro; reiniciar para confirmar que bancos y membresías, favoritos, ahorro, borradores y elección de espacio se conservan. Las preferencias pueden editarse en Billetera/Mi cuenta. Confirmar que Google se muestra como próximo y no inicia un flujo imposible en Expo Go.
+- Pruebas de lógica: 94/94. Comprobar sintaxis antes de Expo y completar verificación visual, typecheck, lint y smoke en el entorno con dependencias. Ningún cambio en Firebase, sincronización, catálogo, planes ni cobros.
+
 ## MX-17 · Identificación beta y Empresas
 
 La consola Firebase del proyecto aislado `salego-beta` confirmó el 25/12/2026 (Chile) el método correo/contraseña habilitado, Spark USD 0/mes, Firestore vacío en Santiago y reglas activas que deniegan lecturas/escrituras. No se habilitó Google ni se creó ningún usuario. El servicio de identidad puede aceptar registros con su cliente público, pero esto **no concede ningún permiso de lectura/escritura, admisión a la beta web, promoción o suscripción**. No distribuir aún el bundle configurado a terceros.

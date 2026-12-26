@@ -5,6 +5,7 @@ import {wallet,WalletCard,programs,programCampaigns,publishedConvenios} from './
 import {Extra,Entry,Plan,screenCore} from './screens-types';
 import SubscriptionPanel from './SubscriptionPanel';
 import AccountAccess from './AccountAccess';
+import type {Audience} from './onboarding-types';
 import BusinessAccount from './BusinessAccount';
 import type {BusinessWorkspace} from './business-types';
 import type {AuthProfile} from './auth-types';
@@ -142,14 +143,14 @@ function Disclosure({p,title,children,sub}:{p:Palette;title:string;children:Reac
  const [open,setOpen]=useState(false);
  return <View style={{gap:12}}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>setOpen(!open)} style={ui.row}><View style={{flex:1}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>{title}</RText>{sub&&<Hint p={p}>{sub}</Hint>}</View><RefIcon name={open?'down':'right'} color={p.muted} size={18}/></Pressable>{open&&children}</View>;
 }
-export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavings,build,subscriptions,updateSubscriptions,goBenefits,goWallet,authProfile,setAuthProfile,businessWorkspace,updateBusiness}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:'dark'|'light'|'system';setTheme:(v:'dark'|'light'|'system')=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void;goWallet:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void;businessWorkspace:BusinessWorkspace;updateBusiness:(f:(v:BusinessWorkspace)=>BusinessWorkspace)=>void}){
+export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavings,build,subscriptions,updateSubscriptions,goBenefits,goWallet,authProfile,setAuthProfile,businessWorkspace,updateBusiness,audience,setAudience,openOnboarding}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:'dark'|'light'|'system';setTheme:(v:'dark'|'light'|'system')=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void;goWallet:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void;businessWorkspace:BusinessWorkspace;updateBusiness:(f:(v:BusinessWorkspace)=>BusinessWorkspace)=>void;audience:Audience;setAudience:(v:Audience)=>void;openOnboarding?:()=>void}){
  const [name,setName]=useState(extra.name),[showPlans,setShowPlans]=useState(false),[feedback,setFeedback]=useState(false);
- const [audience,setAudience]=useState<'personas'|'negocios'>('personas');
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7));
  const person=subscriptionCore.subscriptionView(subscriptions,'personas',today);
  const divide=<View style={{height:1,backgroundColor:p.line}}/>;
  return <>
   <Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false)}}/>
+  {!!openOnboarding&&<Panel p={p} style={{paddingVertical:3}}><NavigationRow p={p} icon="settings" title="Personalizar mi espacio" subtitle="Bancos, membresías, intereses o modo Empresa" onPress={openOnboarding}/></Panel>}
   <AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile} compact={audience==='negocios'}/>
   {audience==='negocios'?<BusinessAccount p={p} today={today} workspace={businessWorkspace} update={updateBusiness} subscriptions={subscriptions} updateSubscriptions={updateSubscriptions} openWeb={()=>web('?empresas')}/>:<>
   <Panel p={p} style={{gap:14}}>
