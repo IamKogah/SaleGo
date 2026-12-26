@@ -25,7 +25,7 @@
 - [x] MX-37: mapa «Cerca de ti» y subida de cartolas en la app. Falta probar en iPhone.
 - [x] MX-38: diseño de la web para computador. Publicado y revisado por el fundador.
 - [x] MX-39: revisión de diseño de Inicio, fichas, menú, Mi ahorro y formularios. Falta probar en iPhone y publicar la web.
-- [x] MX-40: Gogo Experience 1.0, asistente temático y colección local de accesorios. Candidata de código; 227 pruebas aprobadas, 1 omitida. Pendiente typecheck/Expo y prueba en iPhone; sin despliegue.
+- [x] MX-40: Gogo Experience 1.0, asistente temático y colección local de accesorios. Candidata validada: 227 pruebas aprobadas, 1 omitida; TypeScript y exportación iOS local correctas. Corregidos import y animación; lint global con incidencias anteriores. Pendiente prueba visual/funcional en iPhone; sin despliegue.
 
 ## Siguiente
 
@@ -45,3 +45,4 @@
 
 - `fix/salego70-plus-1990` todavía muestra $2.990 en `site/analytics694.js`. Corregirlo antes de publicar desde esa rama.
 - No registrar claves ni contraseñas en este repositorio: es público.
+

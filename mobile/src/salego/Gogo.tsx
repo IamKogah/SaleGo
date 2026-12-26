@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useRef,useState} from 'react';
+import React,{useEffect,useMemo,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform,Pressable,View} from 'react-native';
 import {SvgXml} from 'react-native-svg';
 import {Head,Hint,Palette,Panel,RefIcon,Row,RText,RButton,pressed} from './ReferenceUI';
@@ -7,7 +7,7 @@ import {gogoCore,GogoAchievement,GogoMessage,GogoMood,GogoOutfit,GogoState} from
 const art:{svg:(p:Palette,outfit:GogoOutfit,mood:GogoMood)=>string}=require('./gogo-art');
 export function GogoMascot({p,size=116,outfit='theme',mood='wave',animate=false}:{p:Palette;size?:number;outfit?:GogoOutfit;mood?:GogoMood;animate?:boolean}){
  const xml=useMemo(()=>art.svg(p,outfit,mood),[p,outfit,mood]);
- const bounce=useRef(new Animated.Value(0)).current;
+ const [bounce]=useState(()=>new Animated.Value(0));
  const [reduce,setReduce]=useState(true);
  useEffect(()=>{
   if(!animate)return;

@@ -4,7 +4,7 @@ import {core,Benefit} from './types';
 import {Entry,Plan,screenCore} from './screens-types';
 import {ShoppingItem} from './daily-types';
 import {assistantCore,AssistantReason,Habit,PersonalDay,ScheduledPurchase,StatsMode} from './assistant-types';
-import {Palette,Panel,Head,Hint,RText,Row,RButton,Choice,Segments} from './ReferenceUI';
+import {Palette,Panel,Head,Hint,RText,Row,RButton,Choice,Segments,NavigationRow} from './ReferenceUI';
 import {GogoLink,GogoPanel} from './Gogo';
 import type {GogoAchievement,GogoMessage,GogoState,GogoOutfit} from './gogo-types';
 
@@ -125,3 +125,4 @@ function Statistics({p,today,entries,onPurchase}:{p:Palette;today:string;entries
   </Panel>
  </>;
 }
+

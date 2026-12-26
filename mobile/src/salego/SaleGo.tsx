@@ -189,12 +189,9 @@ export default function SaleGo(){
  const assistantPending=schedule.filter(x=>daily.items.some(i=>i.id===x.itemId&&!i.done)).length;
  const gogoProgress=useMemo(()=>gogoCore.achievements({saved,schedule,goal:daily.goal}),[saved,schedule,daily.goal]);
  const gogoActive=useMemo(()=>gogoCore.reconcile(gogo,gogoProgress),[gogo,gogoProgress]);
- useEffect(()=>{
-  if(ready&&!storageError)setGogo(current=>{
-   const next=gogoCore.reconcile(current,gogoProgress);
-   return next.unlocked.length===current.unlocked.length?current:next;
-  });
- },[ready,storageError,gogoProgress]);
+ // Reconcile newly earned accessories once, before persistence effects run.
+ // Keep previous unlocks when the user later removes an item or changes a goal.
+ if(ready&&!storageError&&gogoActive.unlocked.length!==gogo.unlocked.length)setGogo(gogoActive);
  const currentWeek=useMemo(()=>personalCore.weekly(entries,today),[entries,today]);
  const followed=!!detail&&watch.follows.some(f=>f.key===watchCore.merchantKey(detail));
  const nextPlanDate=detail?discovery.planDate(week,detail.id,detailDate):null;
@@ -477,3 +474,4 @@ const styles=StyleSheet.create({
  nav:{position:'absolute',left:9,right:9,maxWidth:600,alignSelf:'center',borderWidth:1,borderRadius:23,padding:5,flexDirection:'row',gap:2,minHeight:60,elevation:6,shadowColor:'#000',shadowOpacity:.2,shadowRadius:14,shadowOffset:{width:0,height:4}},
  navItem:{flex:1,borderRadius:17,alignItems:'center',justifyContent:'center',gap:3,paddingVertical:7,minWidth:0},
 });
+
