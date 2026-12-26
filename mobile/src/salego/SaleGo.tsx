@@ -11,6 +11,7 @@ import { wallet, programs, programCampaigns, publishedConvenios, WalletCard, Pro
 import { darkPalette, lightPalette, Palette, RefIcon, RefIconName, Segments, RButton, Panel, NavigationRow, Head, Hint, RText } from './ReferenceUI';
 import { FavoritesScreen, SavingsScreen, AccountScreen } from './ReferenceScreens';
 import type {AuthProfile} from './auth-types';
+import {businessCore,BusinessWorkspace} from './business-types';
 import { Entry, Extra, screenCore } from './screens-types';
 import { Subscriptions, subscriptionCore } from './subscription-types';
 import MyBenefits from './MyBenefits';
@@ -94,6 +95,7 @@ export default function SaleGo(){
  const [extra,setExtra]=useState<Extra>(()=>screenCore.cleanExtra(null,core.day())),[planSeed,setPlanSeed]=useState(''),[planVisit,setPlanVisit]=useState(0);
  const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null);
  const [walletCards,setWalletCards]=useState<WalletCard[]>([]),[walletStar,setWalletStar]=useState(''),[selectedPrograms,setSelectedPrograms]=useState<string[]>([]);
+ const [businessWorkspace,setBusinessWorkspace]=useState<BusinessWorkspace>(()=>businessCore.cleanWorkspace(null));
  const [authProfile,setAuthProfile]=useState<AuthProfile|null>(null);
  useEffect(()=>{
   if(!authProfile)return;
@@ -118,8 +120,9 @@ export default function SaleGo(){
    setEntries(screenCore.cleanEntries(data.entries));
    setExtra(screenCore.cleanExtra(data.extra,core.day()));
    setSubscriptions(subscriptionCore.cleanSubscriptions(data.subscriptions,core.day()));
+   setBusinessWorkspace(businessCore.cleanWorkspace(data.businessWorkspace));
  }).catch(()=>{if(active)setStorageError(true)}).finally(()=>{if(active)setReady(true)});return()=>{active=false};},[]);
- useEffect(()=>{if(ready&&!storageError)AsyncStorage.setItem(key,JSON.stringify({theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved})).catch(()=>setStorageError(true));},[ready,theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,storageError]);
+ useEffect(()=>{if(ready&&!storageError)AsyncStorage.setItem(key,JSON.stringify({theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,businessWorkspace})).catch(()=>setStorageError(true));},[ready,theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,businessWorkspace,storageError]);
  useEffect(()=>{const timer=setInterval(()=>setToday(core.day()),15000);return()=>clearInterval(timer)},[]);
  useEffect(()=>setLimit(15),[q,bank,cats,mine,ranking,onlyToday,card,tab]);
  const live=useMemo(()=>all.filter(o=>core.eligible(o,today)),[today]);
@@ -207,7 +210,7 @@ export default function SaleGo(){
    {tab==='Mis beneficios'&&<><Pressable accessibilityRole="button" onPress={()=>goTab('Billetera')} style={{alignSelf:'flex-start',paddingVertical:5}}><Label p={p} style={{color:p.gold,fontWeight:'700'}}>‹ Mi billetera</Label></Pressable><Label p={p} style={styles.title}>Mis beneficios</Label>{ready?<MyBenefits p={p} day={today} rows={live} banks={banks} cards={walletCards} selectedPrograms={selectedPrograms} renderCoupon={renderCoupon} goWallet={()=>goTab('Billetera')} memberSaved={memberSaved} toggleMember={toggleMember}/>:hint('Cargando tus beneficios…')}</>}
    {tab==='Favoritos'&&<><Label p={p} style={styles.title}>Tus favoritos</Label>{ready?<FavoritesScreen key={planVisit} p={p} all={all} saved={saved} banks={banks} cards={walletCards} today={today} extra={extra} patch={setExtra} renderCoupon={renderCoupon} seed={planSeed} clearSeed={()=>setPlanSeed('')} openOffer={open} memberSaved={memberSaved} toggleMember={toggleMember} goDiscover={()=>{reset();goTab('Inicio')}} goBenefits={()=>goTab('Mis beneficios')}/>:hint('Cargando favoritos…')}</>}
    {tab==='Mi ahorro'&&<><Label p={p} style={styles.title}>Mi ahorro</Label>{ready?<SavingsScreen key={savingsVisit} p={p} today={today} seed={savingsSeed} openOffer={open} all={all} entries={entries} setEntries={setEntries} extra={extra} patch={setExtra} onJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})}/>:hint('Cargando ahorro…')}</>}
-   {tab==='Mi cuenta'&&<><Label p={p} style={styles.title}>Mi cuenta</Label>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} setTheme={setTheme} goSavings={()=>goTab('Mi ahorro')} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} authProfile={authProfile} setAuthProfile={setAuthProfile} goBenefits={()=>goTab('Mis beneficios')} goWallet={()=>goTab('Billetera')}/>:hint('Cargando perfil…')}</>}
+   {tab==='Mi cuenta'&&<><Label p={p} style={styles.title}>Mi cuenta</Label>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} setTheme={setTheme} goSavings={()=>goTab('Mi ahorro')} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} authProfile={authProfile} setAuthProfile={setAuthProfile} businessWorkspace={businessWorkspace} updateBusiness={setBusinessWorkspace} goBenefits={()=>goTab('Mis beneficios')} goWallet={()=>goTab('Billetera')}/>:hint('Cargando perfil…')}</>}
    {tab!=='Inicio'&&<Label p={p} style={{fontSize:11.7,lineHeight:18,color:p.muted}}>SaleGo es independiente de los bancos. Verifica vigencia, cupos y condiciones en la fuente oficial antes de comprar.</Label>}
   </ScrollView>
   <View style={[styles.nav,{bottom:Math.max(9,insets.bottom),backgroundColor:p.surface,borderColor:p.line}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===(tab==='Mis beneficios'?'Billetera':tab)}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</View>

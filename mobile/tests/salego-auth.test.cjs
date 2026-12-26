@@ -72,3 +72,17 @@ test('MX-16 no credentials on invalid input, no raw error surfaced',async()=>{
  const b=mock([{projectId:'salego-beta'},{error:{message:'INVALID_LOGIN_CREDENTIALS : private-test-value'}}]);
  await assert.rejects(b.client.login(email,password),e=>!e.message.includes('private-test-value'));
 });
+
+test('MX-17 Identity Toolkit devuelve el número confirmado de salego-beta; otro número se bloquea',async()=>{
+ const a=mock([{projectId:'132333756407'},session,verified]);
+ const result=await a.client.login(email,password);
+ assert.equal(result.status,'verified');
+ assert.equal(a.calls[0].path,'/v1/projects');
+ assert.equal(a.calls[0].body,undefined);
+ const b=mock([{projectId:'132333756408'}]);
+ await assert.rejects(b.client.register(email,password),{code:'WRONG_PROJECT'});
+ assert.equal(b.calls.length,1);
+ const preflight=mock([{projectId:'132333756407'}]);
+ await preflight.client.checkProject();
+ assert.deepEqual(preflight.calls,[{path:'/v1/projects',body:undefined,method:'GET'}]);
+});

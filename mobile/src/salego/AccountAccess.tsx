@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Alert,Pressable,Text,TextInput,View} from 'react-native';
 import {Ionicons} from '@expo/vector-icons';
-import {Head,Hint,Palette,Panel,RButton,RText,Segments,ui} from './ReferenceUI';
+import {Head,Hint,Palette,Panel,RButton,RText,Segments,NavigationRow,ui} from './ReferenceUI';
 import {AuthProfile,authCore} from './auth-types';
 
 // The beta must be explicitly enabled in local configuration. These are public
@@ -11,8 +11,9 @@ const apiKey=process.env.EXPO_PUBLIC_SALEGO_BETA_FIREBASE_API_KEY;
 const configured=authCore.configured(enabled,apiKey);
 const client=authCore.createAuth({enabled,key:apiKey,fetcher:fetch});
 type Mode='register'|'login'|'reset';
-export default function AccountAccess({p,profile,onProfile}:{p:Palette;profile:AuthProfile|null;onProfile:(v:AuthProfile|null)=>void}){
+export default function AccountAccess({p,profile,onProfile,compact=false}:{p:Palette;profile:AuthProfile|null;onProfile:(v:AuthProfile|null)=>void;compact?:boolean}){
  const [mode,setMode]=useState<Mode|null>(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[resend,setResend]=useState(false);
+ const [expanded,setExpanded]=useState(false);
  const mounted=useRef(true),locked=useRef(false);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[]);
  const choose=(next:Mode|null)=>{if(locked.current)return;setMode(next);setPassword('');setMessage('');setResend(false)};
@@ -39,15 +40,16 @@ export default function AccountAccess({p,profile,onProfile}:{p:Palette;profile:A
   }}finally{locked.current=false;if(mounted.current){setPassword('');setBusy(false)}}
  };
  const confirm=()=>{if(mode==='register')Alert.alert('Crear cuenta beta','Tu correo y contraseña se enviarán a Firebase de pruebas. No se vincularán a tus datos locales ni a un plan de pago.',[{text:'Cancelar',style:'cancel'},{text:'Crear cuenta',onPress:()=>void submit()}]);else void submit()};
- if(profile)return <Panel p={p} style={{borderColor:p.gold}}><Head p={p}>Cuenta beta</Head><View style={{flexDirection:'row',alignItems:'center',gap:8}}><Ionicons name="checkmark-circle" color={p.green} size={22}/><View style={{flex:1}}><RText p={p} style={{fontWeight:'800'}}>Correo verificado</RText><Hint p={p}>{profile.email}</Hint></View></View><Hint p={p}>Identidad temporal de prueba; no acredita admisión a la beta. Vuelve a iniciar sesión al vencer o cerrar la app. Tu billetera, favoritos, ahorro y suscripción de prueba permanecen en este dispositivo, no en esta cuenta.</Hint><RButton p={p} title="Cerrar sesión" onPress={()=>{onProfile(null);choose(null)}}/></Panel>;
+ if(compact&&!expanded&&!mode&&!profile&&!busy)return <Panel p={p} style={{paddingVertical:3}}><NavigationRow p={p} icon="user" title="Cuenta de acceso" subtitle="Iniciar sesión o registrarse" onPress={()=>setExpanded(true)}/></Panel>;
+ if(profile)return <Panel p={p} style={{borderColor:p.gold}}><Head p={p}>Cuenta beta</Head><View style={{flexDirection:'row',alignItems:'center',gap:8}}><Ionicons name="checkmark-circle" color={p.green} size={22}/><View style={{flex:1}}><RText p={p} style={{fontWeight:'800'}}>Correo verificado</RText><Hint p={p}>{profile.email}</Hint></View></View><Hint p={p}>Identidad temporal de prueba; no acredita admisión a la beta. Vuelve a iniciar sesión al vencer o cerrar la app. Tu billetera, ahorro, borradores comerciales y suscripciones de prueba permanecen en este dispositivo, no en esta cuenta.</Hint><RButton p={p} title="Cerrar sesión" onPress={()=>{onProfile(null);choose(null)}}/></Panel>;
  return <Panel p={p} style={{borderColor:p.gold,gap:12}}>
   <Head p={p}>Tu cuenta SaleGo</Head>
-  <Hint p={p}>Crea una cuenta o continúa como invitado. Tus datos de ahorro y billetera siguen siendo locales.</Hint>
+  <Hint p={p}>Crea una cuenta o continúa como invitado. Los datos personales y comerciales siguen siendo locales.</Hint>
   <Pressable accessibilityRole="button" onPress={()=>Alert.alert('Google todavía no está disponible','El acceso con Google necesita una compilación de desarrollo y configurar el proveedor. Puedes seguir usando Expo Go como invitado.')} style={[ui.button,{backgroundColor:p.bg,borderColor:p.line}]}><Ionicons name="logo-google" size={21} color={p.ink}/><Text style={{fontWeight:'700',color:p.ink,flexShrink:1}}>Continuar con Google</Text></Pressable>
   <Hint p={p}>Google · pendiente de integración nativa.</Hint>
-  {!mode?<><RButton p={p} title="Crear cuenta con correo" primary onPress={()=>choose('register')}/><RButton p={p} title="Ya tengo cuenta · Iniciar sesión" onPress={()=>choose('login')}/></>:<>
+  {!mode?<><RButton p={p} title="Crear cuenta con correo" primary onPress={()=>choose('register')}/><RButton p={p} title="Ya tengo cuenta · Iniciar sesión" onPress={()=>choose('login')}/>{compact&&<RButton p={p} title="Ocultar opciones de acceso" onPress={()=>setExpanded(false)}/>}</>:<>
    <Segments p={p} value={mode} options={[{id:'register',label:'Registrarme'},{id:'login',label:'Entrar'}]} onChange={v=>choose(v as Mode)}/>
-   {!configured?<Hint p={p}>Registro e inicio de sesión por correo preparados para pruebas. Falta habilitar Firebase Authentication y configurar la clave pública del proyecto beta. Por ahora no ingreses credenciales.</Hint>:<>
+   {!configured?<Hint p={p}>Registro e inicio de sesión por correo preparados para pruebas. Falta configurar el acceso por correo en este dispositivo con la clave pública de salego-beta. Por ahora no ingreses credenciales.</Hint>:<>
     {mode==='reset'&&<Head p={p}>Recuperar acceso</Head>}
     <TextInput accessibilityLabel="Correo electrónico" placeholder="Correo electrónico" placeholderTextColor={p.muted} value={email} onChangeText={setEmail} editable={!busy} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" maxLength={254} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink}]}/>
     {mode!=='reset'&&<TextInput accessibilityLabel="Contraseña" placeholder={mode==='register'?'Contraseña (mín. 8 caracteres)':'Contraseña'} placeholderTextColor={p.muted} value={password} onChangeText={setPassword} editable={!busy} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete={mode==='register'?'new-password':'current-password'} maxLength={128} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink}]}/>}
@@ -55,7 +57,7 @@ export default function AccountAccess({p,profile,onProfile}:{p:Palette;profile:A
     {busy?<Hint p={p}>Procesando solicitud…</Hint>:<><RButton p={p} primary title={mode==='register'?'Crear cuenta beta':mode==='reset'?'Enviar instrucciones':'Iniciar sesión'} onPress={confirm}/>
     {mode==='login'&&<><RButton p={p} title="Olvidé mi contraseña" onPress={()=>choose('reset')}/>{resend&&<RButton p={p} title="Reenviar verificación" onPress={()=>void submit(true)}/>}</>}</>}
    </>}
-   {!busy&&<RButton p={p} title="Seguir como invitado" onPress={()=>{choose(null);setEmail('')}}/>}
+   {!busy&&<RButton p={p} title="Seguir como invitado" onPress={()=>{choose(null);setEmail('');setExpanded(false)}}/>}
   </>}
  </Panel>
 }

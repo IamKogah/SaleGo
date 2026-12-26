@@ -5,6 +5,8 @@ import {wallet,WalletCard,programs,programCampaigns,publishedConvenios} from './
 import {Extra,Entry,Plan,screenCore} from './screens-types';
 import SubscriptionPanel from './SubscriptionPanel';
 import AccountAccess from './AccountAccess';
+import BusinessAccount from './BusinessAccount';
+import type {BusinessWorkspace} from './business-types';
 import type {AuthProfile} from './auth-types';
 import {Subscriptions,subscriptionCore} from './subscription-types';
 import {experience,OfferContext} from './experience-types';
@@ -140,14 +142,16 @@ function Disclosure({p,title,children,sub}:{p:Palette;title:string;children:Reac
  const [open,setOpen]=useState(false);
  return <View style={{gap:12}}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>setOpen(!open)} style={ui.row}><View style={{flex:1}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>{title}</RText>{sub&&<Hint p={p}>{sub}</Hint>}</View><RefIcon name={open?'down':'right'} color={p.muted} size={18}/></Pressable>{open&&children}</View>;
 }
-export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavings,build,subscriptions,updateSubscriptions,goBenefits,goWallet,authProfile,setAuthProfile}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:'dark'|'light'|'system';setTheme:(v:'dark'|'light'|'system')=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void;goWallet:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void}){
+export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavings,build,subscriptions,updateSubscriptions,goBenefits,goWallet,authProfile,setAuthProfile,businessWorkspace,updateBusiness}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:'dark'|'light'|'system';setTheme:(v:'dark'|'light'|'system')=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void;goWallet:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void;businessWorkspace:BusinessWorkspace;updateBusiness:(f:(v:BusinessWorkspace)=>BusinessWorkspace)=>void}){
  const [name,setName]=useState(extra.name),[showPlans,setShowPlans]=useState(false),[feedback,setFeedback]=useState(false);
+ const [audience,setAudience]=useState<'personas'|'negocios'>('personas');
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7));
  const person=subscriptionCore.subscriptionView(subscriptions,'personas',today);
- const business=subscriptionCore.subscriptionView(subscriptions,'negocios',today);
  const divide=<View style={{height:1,backgroundColor:p.line}}/>;
  return <>
-  <AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile}/>
+  <Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false)}}/>
+  <AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile} compact={audience==='negocios'}/>
+  {audience==='negocios'?<BusinessAccount p={p} today={today} workspace={businessWorkspace} update={updateBusiness} subscriptions={subscriptions} updateSubscriptions={updateSubscriptions} openWeb={()=>web('?empresas')}/>:<>
   <Panel p={p} style={{gap:14}}>
    <Row style={{gap:13}}><View style={{width:58,height:58,borderRadius:20,backgroundColor:p.active,alignItems:'center',justifyContent:'center'}}><Text style={{fontSize:25,fontWeight:'800',color:p.gold}}>{extra.name.trim().slice(0,1).toUpperCase()||'S'}</Text></View><View style={{flex:1,gap:4}}><RText p={p} style={{fontSize:22,fontWeight:'800'}}>{extra.name||'Tu perfil'}</RText><Hint p={p}>Perfil de este dispositivo</Hint></View></Row>
    {divide}<Disclosure p={p} title="Editar perfil"><Input p={p} label="Nombre" value={name} onChange={setName} maxLength={60}/><RButton p={p} primary title="Guardar perfil" onPress={()=>patch(x=>({...x,name:name.trim()}))}/></Disclosure>
@@ -160,21 +164,20 @@ export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavi
   <Panel p={p} style={{gap:11,borderColor:p.gold}}>
    <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>Suscripción</Head><RText p={p} style={{fontWeight:'800',color:p.gold}}>SaleGo Free · local</RText><Hint p={p}>Planes desde $1.990 / mes</Hint></View><RefIcon name="card" color={p.gold} size={30}/></Row>
    {person?.demo&&<Hint p={p}>Personas: {subscriptionCore.plan(person.demo.planId)?.name} · {person.demoStatus==='expired'?'simulación finalizada':'simulación guardada'}</Hint>}
-   {business?.demo&&<Hint p={p}>Negocios: {subscriptionCore.plan(business.demo.planId)?.name} · {business.demoStatus==='expired'?'simulación finalizada':'simulación guardada'}</Hint>}
    <RButton p={p} title={showPlans?'Ocultar planes':'Ver y gestionar suscripción'} primary onPress={()=>setShowPlans(v=>!v)}/>
    {!showPlans&&<Hint p={p}>Sin sesión de pago ni cobros reales vinculados.</Hint>}
   </Panel>
-  {showPlans&&<SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={()=>web()}/>}
+  {showPlans&&<SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={()=>web()} audience="personas"/>}
+  </>}
   <Panel p={p} style={{gap:14}}>
    <Head p={p}>Preferencias</Head>
-   <Disclosure p={p} title="Intereses" sub="Personaliza el orden de tus beneficios"><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></Disclosure>
-   {divide}<Disclosure p={p} title="Apariencia" sub={theme==='dark'?'Oscuro':theme==='light'?'Claro':'Sistema'}><Segments p={p} value={theme} options={[{id:'dark',label:'Oscuro'},{id:'light',label:'Claro'},{id:'system',label:'Sistema'}]} onChange={v=>setTheme(v as 'dark'|'light'|'system')}/></Disclosure>
-   {divide}<Disclosure p={p} title="Privacidad y sesión" sub="Datos almacenados en este dispositivo"><Hint p={p}>Tu billetera, favoritos, ahorro y preferencias no se sincronizan ni se vinculan al correo. El acceso beta por correo, si se habilita, usa Firebase Authentication. No pedimos credenciales bancarias ni números de tarjeta.</Hint><Hint p={p}>Catálogo web {build}</Hint></Disclosure>
+   {audience==='personas'&&<><Disclosure p={p} title="Intereses" sub="Personaliza el orden de tus beneficios"><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></Disclosure>{divide}</>}
+   <Disclosure p={p} title="Apariencia" sub={theme==='dark'?'Oscuro':theme==='light'?'Claro':'Sistema'}><Segments p={p} value={theme} options={[{id:'dark',label:'Oscuro'},{id:'light',label:'Claro'},{id:'system',label:'Sistema'}]} onChange={v=>setTheme(v as 'dark'|'light'|'system')}/></Disclosure>
+   {divide}<Disclosure p={p} title="Privacidad y sesión" sub="Datos almacenados en este dispositivo"><Hint p={p}>Tu billetera, favoritos, ahorro, borradores comerciales y preferencias no se sincronizan ni se vinculan al correo. El acceso por correo de pruebas usa Firebase Authentication y requiere configuración local. No pedimos credenciales bancarias ni números de tarjeta.</Hint><Hint p={p}>Catálogo web {build}</Hint></Disclosure>
   </Panel>
   <Panel p={p} style={{gap:10}}>
    <Head p={p}>Ayuda y más</Head>
-   <NavigationRow p={p} icon="grid" title="SaleGo Empresas" onPress={()=>web('?empresas')}/>
-   {divide}<NavigationRow p={p} icon="arrow" title="Abrir beta web" subtitle="Acceso independiente" onPress={()=>web()}/>
+   <NavigationRow p={p} icon="arrow" title="Abrir beta web" subtitle="Acceso independiente" onPress={()=>web()}/>
    {divide}<NavigationRow p={p} icon="settings" title="Críticas y mejoras" onPress={()=>setFeedback(v=>!v)}/>
    {feedback&&<><Hint p={p}>Tu opinión se guarda como borrador local. Puedes compartirla manualmente.</Hint><Input p={p} label="Tu sugerencia" value={extra.feedback} onChange={v=>patch(x=>({...x,feedback:v}))} maxLength={800}/><RButton p={p} title="Compartir borrador" onPress={()=>extra.feedback.trim()?Share.share({message:extra.feedback}).catch(()=>{}):Alert.alert('Escribe tu sugerencia')}/></>}
   </Panel>

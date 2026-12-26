@@ -2,6 +2,9 @@
 // Account identity only. No cloud sync, entitlement or document access.
 // Always verify the API key belongs to the isolated beta before sending credentials.
 const PROJECT='salego-beta';
+// Identity Toolkit v1 emits the numeric project ID for this real project.
+// Both identifiers were verified in the SaleGo Beta Firebase console.
+const PROJECT_NUMBER='132333756407';
 const BASE='https://identitytoolkit.googleapis.com/v1/';
 const validKey=key=>typeof key==='string'&&/^AIza[0-9A-Za-z_-]{30,60}$/.test(key);
 const configured=(enabled,key)=>enabled==='true'&&validKey(key);
@@ -30,7 +33,7 @@ function createAuth({key,enabled,fetcher,now=Date.now}){
  }
  async function checkProject(){
   const info=await request('projects');
-  if(info.projectId!==PROJECT)fail('WRONG_PROJECT');
+  if(info.projectId!==PROJECT&&info.projectId!==PROJECT_NUMBER)fail('WRONG_PROJECT');
  }
  async function authenticate(action,email,password){
   if(!validEmail(email)||typeof password!=='string'||!password.length||password.length>128||(action==='signUp'&&password.length<8))fail('INVALID_INPUT');
@@ -41,6 +44,7 @@ function createAuth({key,enabled,fetcher,now=Date.now}){
  }
  async function verifyEmail(token){await request('accounts:sendOobCode',{requestType:'VERIFY_EMAIL',idToken:token});}
  return {
+  checkProject,
   async register(email,password){
    const response=await authenticate('signUp',email,password);
    try{await verifyEmail(response.idToken)}catch{fail('VERIFY_SEND_FAILED')}

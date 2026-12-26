@@ -5,10 +5,9 @@ import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon} from './ReferenceUI';
 import {core} from './types';
 import {Audience,BillingPeriod,DemoMode,SubscriptionPlan,Subscriptions,subscriptionCore} from './subscription-types';
 
-type Props={p:Palette;today:string;subscriptions:Subscriptions;update:(f:(value:Subscriptions)=>Subscriptions)=>void;openWeb:()=>void};
+type Props={p:Palette;today:string;subscriptions:Subscriptions;update:(f:(value:Subscriptions)=>Subscriptions)=>void;openWeb:()=>void;audience:Audience};
 const dateLabel=(value:string)=>value.split('-').reverse().join('-');
-export default function SubscriptionPanel({p,today,subscriptions,update,openWeb}:Props){
- const [audience,setAudience]=useState<Audience>('personas');
+export default function SubscriptionPanel({p,today,subscriptions,update,openWeb,audience}:Props){
  const [period,setPeriod]=useState<BillingPeriod>('monthly');
  const status=subscriptionCore.subscriptionView(subscriptions,audience,today);
  if(!status)return null;
@@ -23,8 +22,7 @@ export default function SubscriptionPanel({p,today,subscriptions,update,openWeb}
   ]);
  };
  return <Panel p={p} style={{gap:14}}>
-  <Head p={p}>Suscripción</Head>
-  <Row style={{gap:8}}><RButton p={p} title="Personas" active={audience==='personas'} style={{flex:1}} onPress={()=>setAudience('personas')}/><RButton p={p} title="Negocios" active={audience==='negocios'} style={{flex:1}} onPress={()=>{setAudience('negocios');setPeriod('monthly')}}/></Row>
+  <Head p={p}>{audience==='personas'?'Planes para personas':'Planes para negocios'}</Head>
   <View style={{backgroundColor:p.bg,borderColor:p.line,borderWidth:1,borderRadius:15,padding:12,gap:5}}>
    <Hint p={p}>Plan de esta cuenta</Hint>
    <RText p={p} style={{fontWeight:'800',fontSize:17}}>{status.actualPlan?'SaleGo Free · local':'Sin suscripción de negocios vinculada'}</RText>
@@ -55,6 +53,6 @@ export default function SubscriptionPanel({p,today,subscriptions,update,openWeb}
    </View>;
   })}
   <Hint p={p}>Precios en pesos chilenos. Las simulaciones se guardan en este dispositivo; no solicitan medios de pago, no generan cobros y no otorgan acceso de negocio.</Hint>
-  <RButton p={p} title="Consultar cuenta en beta web" onPress={openWeb}/>
+  <RButton p={p} title={audience==='personas'?'Consultar cuenta en beta web':'Consultar suscripción en portal privado'} onPress={openWeb}/>
  </Panel>;
 }
