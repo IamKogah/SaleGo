@@ -70,6 +70,20 @@ function programDeck(programs,selected,kind){
  }
  return {saved,available};
 }
+// Municipal directories are grouped by explicit region, not inferred from names.
+function programRegions(programs,query=''){
+ const regions=['Región Metropolitana','Arica y Parinacota','Tarapacá','Antofagasta','Atacama','Coquimbo','Valparaíso','O’Higgins','Maule','Ñuble','Biobío','La Araucanía','Los Ríos','Los Lagos','Aysén','Magallanes'];
+ const tokens=core.norm(query).split(/\s+/).filter(Boolean);
+ const groups=new Map();
+ for(const item of programDeck(programs,[],'municipal').available){
+  if(!regions.includes(item.region))continue;
+  const searchable=core.norm([item.name,item.region,item.program,item.region==='Región Metropolitana'?'Santiago RM':'Región'].join(' '));
+  if(!tokens.every(token=>searchable.includes(token)))continue;
+  if(!groups.has(item.region))groups.set(item.region,[]);
+  groups.get(item.region).push(item);
+ }
+ return regions.filter(region=>groups.has(region)).map(region=>({region,items:groups.get(region)}));
+}
 // These notices are intentionally not Benefit objects: no calendar-of-today,
 // ranking, wallet compatibility, calculator or savings ledger integration.
 function campaignNotices(items,date,programId=''){
@@ -98,4 +112,4 @@ function programConvenios(items,date,programId){
   seen.add(item.id);return true;
  });
 }
-module.exports={TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,campaignNotices,programConvenios};
+module.exports={TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,programRegions,campaignNotices,programConvenios};

@@ -50,7 +50,7 @@ test('MX-10 ordena membresías guardadas por tipo, no inventa tarjetas de pago',
  const telecom=w.programDeck(programs,saved,'telefonia');
  assert.deepEqual(municipal.saved.map(x=>x.id),['nunoa']);
  assert.deepEqual(telecom.saved.map(x=>x.id),['wom']);
- assert.equal(municipal.available.length,6);
+ assert.equal(municipal.available.length,17);
  assert.equal(telecom.available.length,2);
  assert.equal(telecom.available.find(x=>x.id==='claro').status,'unconfirmed');
  assert.deepEqual(w.programDeck([...programs,programs[0],{...programs[0],id:'unsafe',url:'http://foo'}],[],'municipal').available,programs.filter(x=>x.kind==='municipal'));
@@ -91,7 +91,7 @@ test('MX-10 condiciones conservadoras, sin falsos cupos, renovación o habilitac
 const convenios=require('../src/salego/program-convenios.json');
 test('MX-11 conserva IDs por comuna y separa campañas y convenios publicados',()=>{
  const ids=new Set(programs.map(p=>p.id)), all=[...campaigns,...convenios];
- assert.equal(programs.filter(x=>x.kind==='municipal').length,7);
+ assert.equal(programs.filter(x=>x.kind==='municipal').length,18);
  assert.equal(programs.filter(x=>x.kind==='telefonia').length,3);
  assert.equal(new Set(all.map(x=>x.id)).size,all.length);
  assert.ok(all.every(x=>!x.programId||ids.has(x.programId)));
@@ -120,7 +120,7 @@ test('MX-11 WOM enero y diciembre; Entel variantes, sin prórroga ni fecha de la
 test('MX-11 convenios sin fecha: vigencia desconocida, revisión fresca, aislamiento y rechazo de datos inválidos',()=>{
  const day='2026-12-25',jan='2027-01-01';
  const [first]=convenios;
- assert.equal(convenios.length,11);
+ assert.equal(convenios.length,24);
  assert.equal(w.programConvenios(convenios,day,'las-condes').length,3);
  assert.equal(w.programConvenios(convenios,day,'providencia').length,2);
  assert.equal(w.programConvenios(convenios,day,'entel').length,2);
@@ -135,4 +135,51 @@ test('MX-11 convenios sin fecha: vigencia desconocida, revisión fresca, aislami
  assert.deepEqual(w.programConvenios([first,first],day,first.programId),[first]);
  const invalid=[{...first,url:'http://bad'},{...first,end:'2027-12-30'},{...first,discount:'50%'},{...first,status:'verified'},{...first,bank:'Bci'},{...first,terms:''},{...first,programId:'other'},{...first,checked:'2026-12-26'}];
  assert.deepEqual(w.programConvenios(invalid,day,first.programId),[]);
+});
+
+test('MX-12 agrupa 18 comunas sin duplicarlas; búsqueda regional y acentos',()=>{
+ const groups=w.programRegions(programs);
+ assert.deepEqual(groups.map(g=>[g.region,g.items.length]),[['Región Metropolitana',14],['Coquimbo',1],['Biobío',1],['Los Lagos',2]]);
+ assert.deepEqual(w.programRegions(programs,'penalolen').flatMap(g=>g.items.map(p=>p.id)),['penalolen']);
+ assert.deepEqual(w.programRegions(programs,'BIOBIO').flatMap(g=>g.items.map(p=>p.id)),['san-pedro-de-la-paz']);
+ assert.deepEqual(w.programRegions(programs,'los lagos').flatMap(g=>g.items.map(p=>p.id)),['puerto-montt','osorno']);
+ assert.equal(w.programRegions(programs,'Santiago').flatMap(g=>g.items).length,14);
+ assert.deepEqual(w.programRegions(programs,'puerto los lagos').flatMap(g=>g.items.map(p=>p.id)),['puerto-montt']);
+ assert.deepEqual(w.programRegions(programs,'entel'),[]);
+ assert.deepEqual(w.programRegions(programs,'sin resultados'),[]);
+ const first=programs[0];
+ assert.equal(w.programRegions([first,first,{...first,id:'no-region',region:''},{...first,id:'bad',url:'http://bad'}]).flatMap(g=>g.items).length,1);
+ const deck=w.programDeck(programs,['osorno','nunoa'],'municipal');
+ assert.deepEqual(deck.saved.map(p=>p.id),['nunoa','osorno']);
+});
+test('MX-12 promociones regionales fechadas: enero sin prórroga de diciembre',()=>{
+ const day='2026-12-25', jan='2027-01-01';
+ const newRows=campaigns.slice(17);
+ const ids=programs.filter(p=>p.kind==='municipal').map(p=>p.id);
+ const at=d=>ids.flatMap(id=>w.campaignNotices(newRows,d,id));
+ assert.equal(newRows.length,24);
+ assert.equal(at(day).length,24);
+ assert.equal(at(jan).length,11);
+ assert.equal(at('2027-01-02').length,0);
+ assert.equal(at('2026-12-24').length,0);
+ assert.equal(w.campaignNotices(newRows,jan,'san-pedro-de-la-paz').length,0);
+ const copec=newRows.filter(x=>x.name==='Copec');
+ assert.equal(copec.length,3);
+ assert.ok(copec.every(x=>x.category==='Automóviles'&&x.terms.includes('No es descuento en combustible')));
+ assert.ok(newRows.filter(x=>x.start===day).every(x=>x.terms.includes('Inicio comercial no informado')));
+ assert.equal(w.campaignNotices(newRows,day).length,0);
+});
+test('MX-12 convenios regionales sin fecha independientes de campañas y sin elegibilidad inferida',()=>{
+ const day='2026-12-25', jan='2027-01-01';
+ const newRows=convenios.slice(11);
+ assert.equal(newRows.length,13);
+ assert.equal(w.programConvenios(newRows,day,'puerto-montt').length,5);
+ assert.equal(w.programConvenios(newRows,jan,'osorno').length,3);
+ assert.equal(w.programConvenios(newRows,'2027-01-02','osorno').length,0);
+ assert.deepEqual(w.programConvenios(newRows,day,'entel'),[]);
+ assert.deepEqual(w.campaignNotices(newRows,jan,'osorno'),[]);
+ const carmen=newRows.filter(x=>x.name==='Farmacias El Carmen');
+ assert.equal(carmen.length,2);
+ assert.notEqual(carmen[0].requirement,carmen[1].requirement);
+ assert.ok(newRows.every(x=>!('start' in x)&&!('end' in x)&&!('discount' in x)));
 });

@@ -39,7 +39,7 @@ function Face({card,star}:{card:WalletCard;p:Palette;Mark:Props['BankMark'];star
 const programTones:Record<string,readonly [string,string]>={
  'las-condes':['#28474B','#14282D'],providencia:['#893F45','#46282F'],nunoa:['#366857','#1B3B36'],
  vitacura:['#4B5B82','#29354D'],huechuraba:['#5A6139','#303A25'],
- 'lo-barnechea':['#6E563D','#3C2D25'],'la-florida':['#315F72','#1D3847'],entel:['#244F88','#192E51'],wom:['#674079','#362548'],claro:['#8B3944','#4B2631']
+ 'lo-barnechea':['#6E563D','#3C2D25'],'la-florida':['#315F72','#1D3847'],penalolen:['#477254','#233D31'],'la-reina':['#67517B','#352846'],'la-cisterna':['#536486','#2D3851'],talagante:['#93683E','#4F3827'],'puente-alto':['#435E77','#263B4D'],renca:['#466C69','#273F3D'],'san-bernardo':['#835C47','#482E26'],coquimbo:['#467789','#24414C'],'san-pedro-de-la-paz':['#406A61','#243E39'],'puerto-montt':['#536A8F','#2C405E'],osorno:['#656D48','#393F2C'],entel:['#244F88','#192E51'],wom:['#674079','#362548'],claro:['#8B3944','#4B2631']
 };
 const programIcon=(item:Program):React.ComponentProps<typeof Ionicons>['name']=>item.kind==='municipal'?'location-outline':'phone-portrait-outline';
 function ProgramFace({item,saved}:{item:Program;saved:boolean}){
@@ -68,17 +68,18 @@ export default function WalletScreen(props:Props){
  const [screen,setScreen]=useState<'cards'|'programs'|'add'|'campaigns'>(props.initialScreen||'cards');
  const [chosen,setChosen]=useState<string>(''),[query,setQuery]=useState(''),[type,setType]=useState<CardType|''>(''),[network,setNetwork]=useState(''),[tier,setTier]=useState(''),[plan,setPlan]=useState('');
  const [opened,setOpened]=useState(''),[showAll,setShowAll]=useState(false);
- const [programOpened,setProgramOpened]=useState('');
+ const [programOpened,setProgramOpened]=useState(''),[programQuery,setProgramQuery]=useState('');
  const deck=wallet.deck(cards,banks,star);
  const active=deck.find(c=>wallet.key(c)===opened);
  const activeProgram=programs.find(item=>item.id===programOpened);
  const municipal=wallet.programDeck(programs,selectedPrograms,'municipal');
+ const programGroups=wallet.programRegions([...municipal.saved,...municipal.available],programQuery);
  const telecom=wallet.programDeck(programs,selectedPrograms,'telefonia');
  const campaigns=wallet.campaignNotices(programCampaigns,day);
  const datedProgram=activeProgram?wallet.campaignNotices(programCampaigns,day,activeProgram.id):[];
  const undatedProgram=activeProgram?wallet.programConvenios(publishedConvenios,day,activeProgram.id):[];
  const programLinks=(activeProgram?.links||[]).filter(link=>core.safeURL(link.url)&&!undatedProgram.some(item=>item.url===link.url));
- const goPrograms=()=>{setProgramOpened('');setScreen('programs');};
+ const goPrograms=()=>{setProgramOpened('');setProgramQuery('');setScreen('programs');};
  const openProgram=(id:string)=>{setProgramOpened(id);setScreen('programs');};
  const openCampaigns=()=>setScreen('campaigns');
  const toSource=(url:string)=>{if(core.safeURL(url))Linking.openURL(url).catch(()=>Alert.alert('No se pudo abrir el sitio'));};
@@ -150,7 +151,9 @@ export default function WalletScreen(props:Props){
   </>)}
   {screen==='programs'&&!activeProgram&&<>
    {header('Tarjetas vecinales')}{hint('Consulta convenios publicados por tu comuna. El municipio determina quién puede usar la credencial.')}
-   {programStack([...municipal.saved,...municipal.available])}
+   <TextInput accessibilityLabel="Buscar comuna o región" value={programQuery} onChangeText={setProgramQuery} placeholder="Buscar comuna o región" placeholderTextColor={p.muted} style={[s.input,{color:p.ink,borderColor:p.line,backgroundColor:p.input}]} autoCorrect={false}/>
+   {programGroups.map(group=><View key={group.region} style={{gap:10}}>{header(group.region+' · '+group.items.length)}{programStack(group.items)}</View>)}
+   {!programGroups.length&&hint('No encontramos comunas con esa búsqueda.')}
    {header('Clubes de telecomunicaciones')}{hint('Consulta los beneficios de tu compañía; las condiciones dependen de tu cuenta.')}
    {programStack([...telecom.saved,...telecom.available])}
    {hint('Toca cualquier tarjeta para ver sus convenios y guardarla. Las tarjetas son accesos de SaleGo, no credenciales oficiales ni medios de pago.')}
@@ -159,6 +162,7 @@ export default function WalletScreen(props:Props){
   {screen==='programs'&&activeProgram&&<>
    <ProgramFace item={activeProgram} saved={selectedPrograms.includes(activeProgram.id)}/>
    {panel(<>{header(activeProgram.program+' · '+activeProgram.name)}
+    {activeProgram.region&&hint(activeProgram.region)}
     {hint(activeProgram.note)}
     {hint(activeProgram.status==='unconfirmed'?'Portal pendiente de confirmar. No se verificaron descuentos individuales.':'Consulta las condiciones de cada convenio en la fuente oficial.')}
     <Action p={p} text={selectedPrograms.includes(activeProgram.id)?'Quitar de mi billetera':'Guardar en mi billetera'} active={!selectedPrograms.includes(activeProgram.id)} icon={selectedPrograms.includes(activeProgram.id)?'remove-circle-outline':'add-circle-outline'} onPress={()=>onToggleProgram(activeProgram.id)}/>
