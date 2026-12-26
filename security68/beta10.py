@@ -35,7 +35,7 @@ def run():
             panel = page.locator('#sgPlans')
             panel.locator('summary').first.click()
             panel.get_by_text('Pymes y empresas', exact=True).wait_for()
-            assert '$2.990 CLP al mes' in panel.inner_text()
+            assert '$1.990 CLP al mes' in panel.inner_text()
             assert 'Pagos aún no habilitados' in panel.inner_text()
             assert panel.locator('form[data-plan]').count() == 0
             panel.get_by_text('Pymes y empresas', exact=True).click()

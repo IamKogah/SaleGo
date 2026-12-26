@@ -7,6 +7,7 @@ import type {Benefit} from './types';
 import {core} from './types';
 import MemberBenefitCard from './MemberBenefitCard';
 import {experience} from './experience-types';
+import {copy} from './copy-types';
 import {NavigationRow,Panel,Palette} from './ReferenceUI';
 import {wallet,programs,programCampaigns,publishedConvenios,WalletCard,CardType,Program,CampaignNotice,ProgramConvenio} from './wallet-types';
 
@@ -33,7 +34,7 @@ function Face({card,star}:{card:WalletCard;p:Palette;Mark:Props['BankMark'];star
     {wordmarks[card.bank]?<SvgXml xml={wordmarks[card.bank]} width={wordWidths[card.bank]} height={30}/>:<Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:17,fontWeight:'800',color:'#FFFFFF',flex:1}}>{card.bank}</Text>}
    </View><View style={rowsStyle}>{star&&<Ionicons name="star" color="#F2D36B" size={15}/>}<Text style={{color:'#FFF',fontWeight:'700',fontSize:13}}>{card.tier||card.type||'Banco'}</Text></View></View>
   <View style={{position:'absolute',left:20,top:'44%',width:44,height:34,overflow:'hidden',borderRadius:6,borderWidth:1,borderColor:'#C29B58'}}><LinearGradient colors={['#B68A3D','#F5D99A','#D7A957']} style={StyleSheet.absoluteFill}/><View style={{position:'absolute',left:13,width:16,borderLeftWidth:1,borderRightWidth:1,borderColor:'#AD884A',top:0,bottom:0}}/><View style={{position:'absolute',left:0,right:0,top:16,borderTopWidth:1,borderColor:'#AD884A'}}/></View>
-  <View style={[rowsStyle,{justifyContent:'space-between'}]}><Text style={{color:'#FFF',fontSize:13,fontWeight:'700'}}>{card.type||''}{card.plan?' · '+card.plan:''}</Text><Text style={{color:'#FFF',fontWeight:'800',fontSize:15}}>{card.network}</Text></View>
+  <View style={[rowsStyle,{justifyContent:'space-between'}]}><Text style={{color:'#FFF',fontSize:13,fontWeight:'700'}}>{copy.cardFooter(card)}</Text><Text style={{color:'#FFF',fontWeight:'800',fontSize:15}}>{card.network}</Text></View>
  </View>;
 }
 // SaleGo illustrations of memberships, not representations of official cards.
@@ -116,17 +117,17 @@ export default function WalletScreen(props:Props){
    {campaigns.length?campaigns.map(benefitCard):panel(hint('No hay campañas especiales revisadas recientemente. Consulta las fuentes de tus programas.'))}
   </>}
   {screen==='cards'&&!active&&<>
-   <Panel p={p} style={{gap:5}}><NavigationRow p={p} icon="benefits" title="Mis beneficios" subtitle={banks.length+' bancos · '+municipal.saved.length+' vecinales · '+telecom.saved.length+' telefonía'} onPress={goBenefits}/></Panel>
+   <Panel p={p} style={{gap:5}}><NavigationRow p={p} icon="benefits" title="Mis beneficios" subtitle={copy.plural(banks.length,'banco','bancos')+' · '+copy.plural(municipal.saved.length,'vecinal','vecinales')+' · '+telecom.saved.length+' de telefonía'} onPress={goBenefits}/></Panel>
    <Panel p={p} style={{gap:12}}>
-    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="card-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Mis bancos')}{hint(banks.length+' bancos guardados')}</View></View><Action text="Agregar banco" icon="add" p={p} onPress={begin}/></View>
+    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="card-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Mis bancos')}{hint(copy.plural(banks.length,'banco guardado','bancos guardados'))}</View></View><Action text="Agregar banco" icon="add" p={p} onPress={begin}/></View>
     {deck.length?<><View style={{overflow:'visible'}}>{deck.map((c,i)=><Pressable key={wallet.key(c)} accessibilityRole="button" accessibilityLabel={c.bank+' '+label(c)} onPress={()=>{setOpened(wallet.key(c));setShowAll(false)}} style={{height:i===deck.length-1?undefined:55,zIndex:i,overflow:'visible'}}><Face card={c} p={p} Mark={BankMark} star={star===wallet.key(c)}/></Pressable>)}</View>{hint('Toca una tarjeta para consultar sus beneficios.')}</>:hint('Agrega tus bancos o tarjetas sin ingresar números, CVV ni claves.')}
    </Panel>
    <Panel p={p} style={{gap:12}}>
-    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="location-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Tarjetas vecinales')}{hint(municipal.saved.length+' guardadas')}</View></View><Action text="Agregar comuna" icon="add" p={p} onPress={()=>goPrograms('municipal')}/></View>
+    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="location-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Tarjetas vecinales')}{hint(copy.plural(municipal.saved.length,'guardada','guardadas'))}</View></View><Action text="Agregar comuna" icon="add" p={p} onPress={()=>goPrograms('municipal')}/></View>
     {municipal.saved.length?programStack(municipal.saved):hint('Encuentra convenios de tu comuna o región.')}
    </Panel>
    <Panel p={p} style={{gap:12}}>
-    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="phone-portrait-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Telecomunicaciones')}{hint(telecom.saved.length+' guardadas')}</View></View><Action text="Agregar compañía" icon="add" p={p} onPress={()=>goPrograms('telefonia')}/></View>
+    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="phone-portrait-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Telecomunicaciones')}{hint(copy.plural(telecom.saved.length,'guardada','guardadas'))}</View></View><Action text="Agregar compañía" icon="add" p={p} onPress={()=>goPrograms('telefonia')}/></View>
     {telecom.saved.length?programStack(telecom.saved):hint('Encuentra beneficios de tus servicios de telefonía e internet.')}
    </Panel>
    <Action text="Campañas con requisitos" icon="pricetag-outline" p={p} onPress={openCampaigns}/>

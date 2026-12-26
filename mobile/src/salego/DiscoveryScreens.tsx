@@ -2,6 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {Pressable,View} from 'react-native';
 import {core,Benefit} from './types';
 import {discovery,AgendaDay,AgendaItem,AgendaScope} from './discovery-types';
+import {copy} from './copy-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,RefIconName,Segments} from './ReferenceUI';
 
 function Shortcut({p,icon,title,subtitle,onPress}:{p:Palette;icon:RefIconName;title:string;subtitle:string;onPress:()=>void}){
@@ -16,20 +17,20 @@ export function HomeDiscovery({p,day,personalCount,hasWallet,hasBanks,saving,onO
  const mine=day?discovery.scopeItems(day.items,'wallet').length:0;
  return <>
   <Panel p={p} style={{backgroundColor:p.active,borderColor:p.gold,gap:12}}>
-   <Row style={{justifyContent:'space-between',alignItems:'center'}}><View style={{flex:1}}><Head p={p}>Mejores descuentos del día</Head><Hint p={p}>{count?count+' fichas con calendario confirmado':'Sin fichas con calendario confirmado hoy'}</Hint></View><RefIcon name="ranking" color={p.gold} size={27}/></Row>
+   <Row style={{justifyContent:'space-between',alignItems:'center'}}><View style={{flex:1}}><Head p={p}>Mejores descuentos del día</Head><Hint p={p}>{copy.todayCount(count)}{count>0&&hasBanks?' · '+copy.mineCount(mine):''}</Hint></View><RefIcon name="ranking" color={p.gold} size={27}/></Row>
    {featured?<><View style={{backgroundColor:p.surface,borderRadius:15,padding:13,gap:9,borderWidth:1,borderColor:p.line}}>
     <Hint p={p}>{featured.offer.bank}{featured.wallet?' · Banco en tu billetera':''}{featured.interest?' · Tu interés':''}</Hint>
     <RText p={p} style={{fontSize:19,fontWeight:'800'}}>{featured.offer.name.trim()}</RText>
     <RText p={p} style={{fontSize:29,fontWeight:'800',color:p.gold,letterSpacing:-.7}}>{featured.offer.discount}</RText>
+    <RText p={p} style={{fontSize:13,fontWeight:'700',lineHeight:19}}>{copy.limits(featured.offer)}</RText>
     <Hint p={p}>{featured.offer.card}</Hint>
     <RButton p={p} title="Ver beneficio" primary onPress={()=>onOpen(featured.offer)}/>
    </View><RButton p={p} title="Ver todos los descuentos de hoy" onPress={onToday}/></>:<Hint p={p}>Puedes consultar otros días en la agenda o revisar el catálogo y las fuentes oficiales.</Hint>}
-   {hasBanks&&<Hint p={p}>{mine} fichas de bancos de tu billetera para hoy.</Hint>}
-   {!!featured&&<Hint p={p}>Seleccionado por tus bancos, intereses y porcentajes directos publicados. Confirma tarjeta, condiciones y cupos.</Hint>}
+   {!!featured&&<Hint p={p}>Elegido según tus bancos e intereses. Confirma las condiciones antes de pagar.</Hint>}
   </Panel>
   <Row style={{alignItems:'stretch',gap:8}}>
    <Shortcut p={p} icon="calendar" title="Agenda" subtitle="Próximos 7 días" onPress={onAgenda}/>
-   <Shortcut p={p} icon="benefits" title="Mis beneficios" subtitle={hasWallet?personalCount+' fichas de tu billetera':'Configura tus programas'} onPress={onBenefits}/>
+   <Shortcut p={p} icon="benefits" title="Mis beneficios" subtitle={hasWallet?copy.plural(personalCount,'beneficio','beneficios')+' de tu billetera':'Configura tus programas'} onPress={onBenefits}/>
   </Row>
   <Row style={{alignItems:'stretch',gap:8}}>
    <Shortcut p={p} icon="wallet" title="Mi ahorro" subtitle={core.money(saving)+' registrado este mes'} onPress={onSavings}/>

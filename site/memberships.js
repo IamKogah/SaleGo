@@ -47,7 +47,7 @@ const SalegoPlans=(()=>{
  @media(max-width:420px){#sgCompany .sgMenu button{font-size:12px;flex-basis:70px}#sgPlans .sgTabs button{font-size:13px}#sgCompany .sgCompanyHead b{font-size:21px}}
  `;
  document.head.append(styles);
- const plans={personal:['Personas Plus',2990],business:['Negocios Plus',9990,3],premium:['Negocios Premium',19990,10]};
+ const plans={personal:['Personas Plus',1990],business:['Negocios Plus',9990,3],premium:['Negocios Premium',19990,10]};
  const empty={enabled:false,subs:[],queue:[],mine:[]};
  const labels={pending:'En revisión',published:'Publicado',withdrawn:'Retirado',rejected:'Rechazado'};
  const panel=()=>'<details class="panel sg" id="sgPlans"><summary>Planes y suscripciones</summary><div></div><p role="status"></p></details>';

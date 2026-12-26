@@ -2,6 +2,27 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-31 · Barra de pestañas nativa de Apple
+
+- Con la referencia del fundador, el iPhone con iOS 26 o superior pasa de una barra propia con fondo de vidrio (MX-30) a la barra nativa de Apple: cápsula flotante y burbuja que se arrastra entre pestañas. Usa `Tabs` de react-native-screens, que ya es dependencia: sin instalaciones ni cambios en package.json.
+- Mismas cinco secciones, con íconos SF Symbols que se rellenan al seleccionar. Las subpantallas mantienen activa su sección de origen. El color sigue la apariencia elegida.
+- Android, web, iOS anterior y iPad conservan la barra propia sólida (en iPad Apple ubica las pestañas arriba).
+- 201/201 pruebas de lógica, typecheck y exportación iOS/Android/web correctos; barra propia comprobada en navegador. Pendiente en iPhone: aspecto y gestos de la barra nativa. Sin despliegue, cobros ni gasto.
+
+## 26/12/2026 — MX-30 · Eliminar cuenta y barra Liquid Glass
+
+- Mi cuenta: «Eliminar mi cuenta» para acceso por correo. Pide la contraseña otra vez, comprueba el proyecto beta y que sea el mismo usuario, y confirma antes de borrar. Si se corta la red, no afirma que se eliminó. Los datos locales del teléfono se conservan y se avisa. Pendiente para Google cuando se habilite ese acceso.
+- Barra inferior con Liquid Glass nativo en iOS 26 o superior. Conserva la barra sólida en Android, web, iOS anterior y con «Reducir transparencia». Usa expo-glass-effect, que expo-router ya incluye: sin instalaciones ni cambios en package.json.
+- 201/201 pruebas de lógica (4 nuevas), sintaxis TSX, typecheck y exportación iOS/Android/web correctos. Pantalla de eliminación revisada en navegador con respuestas simuladas. Pendiente en iPhone: aspecto del vidrio y eliminación real con una cuenta de prueba. Sin despliegue, cobros ni gasto.
+
+## 26/12/2026 — MX-29 · Inicio más claro, favoritos vacíos y portada de Empresas
+
+- Inicio: el destacado muestra tope, compra mínima (si está informada) y fecha de término; si falta el tope, pide revisar las condiciones. Contadores en lenguaje simple. Ícono de filtros propio junto al buscador.
+- Favoritos bancarios sin guardados: mensaje y acceso a explorar, sin filtros ni agenda hasta guardar el primero.
+- Billetera: la tarjeta no repite su tipo y los contadores distinguen singular y plural.
+- Empresas: sin promociones creadas, portada con «Publica tu primer descuento gratis por 90 días» y Crear promoción. Aclara el cupo de 10 comercios aprobados, el 30% posterior y que el borrador no se publica ni se cobra. El panel de contadores aparece desde el primer borrador. «Dashboard» pasa a «Resumen».
+- 197/197 pruebas de lógica (3 nuevas), sintaxis TSX, typecheck y exportación iOS/web correctos; revisión visual en navegador a 393 px. Pendiente prueba en iPhone con Expo Go. Sin cambios de dependencias, catálogo, precios, cuenta, permisos ni pagos. Sin merge, despliegue ni gasto.
+
 ## 26/12/2026 — MX-28 · Smart Follow & Avisos
 
 - Fundador confirmó MX-27 y pidió seguimiento de comercios y avisos personalizados. Nueva pantalla Comercios y avisos desde Menú, Buscar, Favoritos, Mi cuenta (Personas) y campana; seguir/dejar de seguir desde ficha bancaria o directorio, hasta 50 seguimientos locales, buscar y consultar variantes y conteos. Agrupación conservadora por nombre publicado normalizado y separador explícito « — » (p. ej. Copec), sin unir marcas por similitud. No se crean fichas ni se confirman identidades comerciales. Para iniciar seguimiento, al menos una ficha bancaria con revisión reciente; se conserva el comercio seguido si pierde las fichas, sin presentar descuentos viejos como activos. Favoritos de fichas y seguimiento son independientes; tarjetas vecinales/telecomunicaciones mantienen sus favoritos y avisos existentes.

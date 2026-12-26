@@ -9,7 +9,7 @@ type Mode='register'|'login'|'reset';
 export default function AccountAccess({p,profile,onProfile,compact=false,restoring,restoreIssue,retryRestore}:{p:Palette;profile:AuthProfile|null;onProfile:(v:AuthProfile|null)=>void;compact?:boolean;restoring:boolean;restoreIssue:string;retryRestore:()=>void}){
  const [mode,setMode]=useState<Mode|null>(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[resend,setResend]=useState(false);
  const [expanded,setExpanded]=useState(false),[connection,setConnection]=useState('');
- const [storageAvailable,setStorageAvailable]=useState(false),[remember,setRemember]=useState(false),[clearFailed,setClearFailed]=useState(false);
+ const [storageAvailable,setStorageAvailable]=useState(false),[remember,setRemember]=useState(false),[clearFailed,setClearFailed]=useState(false),[deleting,setDeleting]=useState(false);
  const mounted=useRef(true),locked=useRef(false);
  useEffect(()=>{mounted.current=true;void authSession.available().then(v=>{if(mounted.current)setStorageAvailable(v)});return()=>{mounted.current=false}},[]);
  const choose=(next:Mode|null)=>{if(locked.current||clearFailed)return;setMode(next);setPassword('');setMessage('');setResend(false)};
@@ -63,11 +63,35 @@ export default function AccountAccess({p,profile,onProfile,compact=false,restori
   }catch{onProfile(null);if(mounted.current){setClearFailed(true);setMessage('No se pudo eliminar la sesión guardada. Vuelve a intentar cerrar sesión antes de cambiar de cuenta.');setMode(null)}}
   finally{locked.current=false;if(mounted.current)setBusy(false)}
  };
+ const removeAccount=async()=>{
+  if(locked.current||!profile)return;
+  locked.current=true;setBusy(true);setMessage('');
+  try{
+   const result=await authSession.deleteAccount(profile.email,password);
+   onProfile(null);
+   if(mounted.current){setDeleting(false);setMode(null);setEmail('');setExpanded(true);setClearFailed(!result.cleared);setMessage(result.cleared?'Tu cuenta se eliminó. Lo guardado en este teléfono sigue aquí.':'Tu cuenta se eliminó, pero no se pudo borrar la sesión guardada en este teléfono. Vuelve a intentarlo.')}
+  }catch(e){if(mounted.current)setMessage(authCore.errorText((e as {code?:string})?.code||'REQUEST_FAILED'))}
+  finally{locked.current=false;if(mounted.current){setPassword('');setBusy(false)}}
+ };
+ const confirmRemoval=()=>{
+  if(!password){setMessage('Escribe tu contraseña para continuar.');return}
+  Alert.alert('¿Eliminar tu cuenta?','Se borrará de forma permanente. No se puede deshacer.',[{text:'Cancelar',style:'cancel'},{text:'Eliminar cuenta',style:'destructive',onPress:()=>void removeAccount()}]);
+ };
  const rememberOption=storageAvailable?<Pressable accessibilityRole="checkbox" accessibilityState={{checked:remember}} onPress={()=>{if(!busy)setRemember(v=>!v)}} style={{flexDirection:'row',alignItems:'center',gap:9,minHeight:44}}><Ionicons name={remember?'checkbox-outline':'square-outline'} color={p.gold} size={22}/><RText p={p} style={{flex:1}}>Recordar sesión en este dispositivo</RText></Pressable>:<Hint p={p}>La sesión se renueva mientras usas la app. Para recordar el acceso después de cerrarla, activa el almacenamiento seguro en el PC.</Hint>;
  const confirm=()=>{if(mode==='register')Alert.alert('Crear cuenta beta','Tu correo y contraseña se enviarán a Firebase de pruebas. No se vincularán a tus datos locales ni a un plan de pago.',[{text:'Cancelar',style:'cancel'},{text:'Crear cuenta',onPress:()=>void submit()}]);else void submit()};
  if(restoring)return <Panel p={p}><Head p={p}>Comprobando sesión</Head><Hint p={p}>Verificando la identidad con SaleGo Beta. Puedes seguir explorando los beneficios.</Hint></Panel>;
  if(compact&&!expanded&&!mode&&!profile&&!busy&&!restoreIssue&&!clearFailed)return <Panel p={p} style={{paddingVertical:3}}><NavigationRow p={p} icon="user" title="Cuenta de acceso" subtitle={configured?"Iniciar sesión o registrarse por correo":"Configurar acceso por correo"} onPress={()=>setExpanded(true)}/></Panel>;
- if(profile)return <Panel p={p} style={{borderColor:p.gold}}><Head p={p}>Cuenta beta</Head><View style={{flexDirection:'row',alignItems:'center',gap:8}}><Ionicons name="checkmark-circle" color={p.green} size={22}/><View style={{flex:1}}><RText p={p} style={{fontWeight:'800'}}>{profile.provider==='google.com'?'Google verificado':'Correo verificado'}</RText><Hint p={p}>{profile.email}</Hint></View></View><Hint p={p}>{profile.remembered?'Sesión recordada en almacenamiento seguro.':'Sesión en memoria, no se conserva al cerrar la app.'} Se comprueba con Firebase al renovar. No acredita admisión a la beta. Tu billetera, ahorro, borradores y planes siguen siendo locales.</Hint><RButton p={p} title={busy?"Cerrando sesión…":"Cerrar sesión"} onPress={()=>void logout()}/></Panel>;
+ if(profile)return <Panel p={p} style={{borderColor:p.gold}}><Head p={p}>Cuenta beta</Head><View style={{flexDirection:'row',alignItems:'center',gap:8}}><Ionicons name="checkmark-circle" color={p.green} size={22}/><View style={{flex:1}}><RText p={p} style={{fontWeight:'800'}}>{profile.provider==='google.com'?'Google verificado':'Correo verificado'}</RText><Hint p={p}>{profile.email}</Hint></View></View><Hint p={p}>{profile.remembered?'Sesión recordada en almacenamiento seguro.':'Sesión en memoria, no se conserva al cerrar la app.'} Se comprueba con Firebase al renovar. No acredita admisión a la beta. Tu billetera, ahorro, borradores y planes siguen siendo locales.</Hint>
+  {!deleting?<><RButton p={p} title={busy?"Cerrando sesión…":"Cerrar sesión"} onPress={()=>void logout()}/>
+   {profile.provider!=='google.com'&&!busy&&<Pressable accessibilityRole="button" onPress={()=>{setMessage('');setPassword('');setDeleting(true)}} style={{minHeight:44,alignItems:'center',justifyContent:'center'}}><RText p={p} style={{fontSize:13,fontWeight:'700',color:p.muted}}>Eliminar mi cuenta</RText></Pressable>}</>
+  :<View style={{gap:11,borderTopWidth:1,borderColor:p.line,paddingTop:13}}>
+   <Head p={p}>Eliminar mi cuenta</Head>
+   <Hint p={p}>Se borran tu correo y tu acceso de forma permanente. Tu billetera, favoritos, ahorro y borradores no se borran, porque solo están en este teléfono.</Hint>
+   <TextInput accessibilityLabel="Contraseña para eliminar la cuenta" placeholder="Tu contraseña" placeholderTextColor={p.muted} value={password} onChangeText={setPassword} editable={!busy} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" maxLength={128} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink}]}/>
+   {!!message&&<Text accessibilityLiveRegion="polite" style={{color:p.ink,lineHeight:19,fontSize:13}}>{message}</Text>}
+   {busy?<Hint p={p}>Eliminando cuenta…</Hint>:<><RButton p={p} title="Eliminar cuenta definitivamente" primary onPress={confirmRemoval}/><RButton p={p} title="Cancelar" onPress={()=>{setDeleting(false);setPassword('');setMessage('')}}/></>}
+  </View>}
+ </Panel>;
  return <Panel p={p} style={{borderColor:p.gold,gap:12}}>
   <Head p={p}>Tu cuenta SaleGo</Head>
   {!!restoreIssue&&<Panel p={p} style={{gap:6}}><Hint p={p}>{restoreIssue}</Hint><RButton p={p} title="Reintentar sesión guardada" onPress={retryRestore}/><RButton p={p} title="Borrar sesión guardada" onPress={()=>void logout()}/></Panel>}

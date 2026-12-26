@@ -1,6 +1,6 @@
 # SaleGo · Membresías de la beta privada
 
-Candidata sobre #77, sin cobros por defecto. Mi cuenta → Planes y suscripciones. Free conserva todas las funciones actuales. Personas Plus agrega la agenda semanal de favoritos por $2.990 CLP al mes. Negocios Plus permite 3 descuentos simultáneos por $9.990 y Premium 10 por $19.990. Los cupos son de prueba e incluyen solicitudes pendientes y publicaciones sin vencer. El piloto Firebase permanece independiente.
+Candidata sobre #77, sin cobros por defecto. Mi cuenta → Planes y suscripciones. Free conserva todas las funciones actuales. Personas Plus agrega la agenda semanal de favoritos por $1.990 CLP al mes. Negocios Plus permite 3 descuentos simultáneos por $9.990 y Premium 10 por $19.990. Los cupos son de prueba e incluyen solicitudes pendientes y publicaciones sin vencer. El piloto Firebase permanece independiente.
 
 ## Demo desde CMD en Windows
 

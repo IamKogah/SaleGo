@@ -79,7 +79,7 @@ function preferences(){
  <p>Usa SaleGo sin participar. Si aceptas, este perfil del navegador guarda hasta 90 días de actividad, bancos elegidos, categorías, fichas vistas y recuentos de acciones con un código aleatorio. Las fichas pueden revelar intereses. No guardamos consultas, tarjetas ni correo en el informe.</p>
  <p>No se envía automáticamente. Solo comparte el archivo por un canal privado si deseas aportar a la beta. Borrar aquí no elimina copias ya entregadas.</p>
  ${r?`<strong>${r.kind==='test'?'PRUEBA':'Participación en la beta'} · desde ${r.start}</strong><div class="inline"><button class="btn" data-analytics="export">Descargar mi resumen</button><button class="btn" data-analytics="erase">Desactivar y borrar</button></div>
- <p>SaleGo Plus · precio propuesto $2.990 CLP al mes. Expresar interés no contrata ni genera cobros.</p>
+ <p>SaleGo Plus · precio propuesto $1.990 CLP al mes. Expresar interés no contrata ni genera cobros.</p>
  <button class="btn" data-analytics="plus" ${r.counts.plus?'disabled':''}>${r.counts.plus?'Interés registrado localmente':'Me interesa SaleGo Plus'}</button>`:
  `<div class="inline">${liveHost?'<button class="btn" data-analytics="beta">Acepto participar en la beta</button>':''}<button class="btn" data-analytics="test">Activar solo para pruebas</button></div>`}
  </section>`;

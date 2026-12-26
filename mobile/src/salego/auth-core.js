@@ -37,6 +37,8 @@ function errorText(code){
  if(['NEED_CONFIRMATION','FEDERATED_USER_ID_ALREADY_LINKED'].includes(code))return 'Este correo requiere acceso con el método anterior. No se vinculó ninguna cuenta automáticamente.';
  if(code==='INVALID_IDP_RESPONSE')return 'Google no pudo confirmar la identidad. Revisa la configuración del proveedor.';
  if(['INVALID_REFRESH_TOKEN','TOKEN_EXPIRED','USER_NOT_FOUND','PROJECT_NUMBER_MISMATCH','INVALID_GRANT','CREDENTIAL_TOO_OLD_LOGIN_AGAIN'].includes(code))return 'Tu sesión ya no es válida. Vuelve a iniciar sesión.';
+ if(code==='ACCOUNT_MISMATCH')return 'La contraseña corresponde a otra cuenta. No se eliminó nada.';
+ if(code==='DELETE_UNCONFIRMED')return 'No pudimos confirmar si la cuenta se eliminó. Revisa tu conexión e intenta iniciar sesión para comprobarlo.';
  if(code==='SESSION_STORAGE')return 'No se pudo acceder al almacenamiento seguro. Revisa la configuración y vuelve a intentarlo.';
  if(code==='TIMEOUT')return 'La conexión tardó demasiado. Revisa tu internet y vuelve a intentarlo.';
  if(['INVALID_LOGIN_CREDENTIALS','EMAIL_NOT_FOUND','INVALID_PASSWORD','USER_DISABLED'].includes(code))return 'No se pudo iniciar sesión. Comprueba tu correo y contraseña o recupera tu acceso.';
@@ -141,6 +143,16 @@ function createAuth({key,enabled,fetcher,now=Date.now,timeoutMs=15000}){
    const identity=await lookupIdentity(response,started,undefined,record.provider);
    if(identity.status!=='verified')fail('INVALID_RESPONSE');
    return withRefresh(identity,response,record.provider);
+  },
+  // Exige la contraseña de nuevo: Firebase requiere un inicio de sesión reciente
+  // y así nadie borra la cuenta con un teléfono desbloqueado.
+  async deleteAccount(uid,email,password){
+   if(typeof uid!=='string'||!uid)fail('INVALID_INPUT');
+   const response=await authenticate('signInWithPassword',email,password);
+   if(response.localId!==uid)fail('ACCOUNT_MISMATCH');
+   try{await request('accounts:delete',{idToken:response.idToken})}
+   catch(e){fail(['NETWORK','TIMEOUT','INVALID_RESPONSE'].includes(e.code)?'DELETE_UNCONFIRMED':e.code)}
+   return 'deleted';
   },
   async reset(email){
    if(!validEmail(email))fail('INVALID_INPUT');

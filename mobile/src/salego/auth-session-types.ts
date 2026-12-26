@@ -5,7 +5,7 @@ export type SecureSessionStorage={
  write:(slot:string,value:string)=>Promise<void>;remove:(slot:string)=>Promise<void>;
 };
 export type SessionResult={status:'verified';profile:AuthProfile}|{status:'verification-required'|'verification-sent'|'cancelled'};
-type SessionClient={checkProject:()=>Promise<void>;loginSession:(email:string,password:string,resend?:boolean)=>Promise<SessionCredential>;googleSession:(token:string)=>Promise<SessionCredential>;refreshSession:(record:SessionRecord)=>Promise<SessionCredential>};
+type SessionClient={checkProject:()=>Promise<void>;loginSession:(email:string,password:string,resend?:boolean)=>Promise<SessionCredential>;googleSession:(token:string)=>Promise<SessionCredential>;refreshSession:(record:SessionRecord)=>Promise<SessionCredential>;deleteAccount:(uid:string,email:string,password:string)=>Promise<'deleted'>};
 export const sessionCore:{
  createSession:(v:{client:SessionClient;storage?:SecureSessionStorage|null})=>{
   available:()=>Promise<boolean>;
@@ -13,5 +13,6 @@ export const sessionCore:{
   google:(chooseToken:()=>Promise<string|null>,remember?:boolean)=>Promise<SessionResult>;
   restore:()=>Promise<AuthProfile|null>;
   logout:()=>Promise<void>;
+  deleteAccount:(email:string,password:string)=>Promise<{status:'deleted';cleared:boolean}>;
  };
 }=require('./auth-session-core');

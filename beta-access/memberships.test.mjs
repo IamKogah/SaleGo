@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
-import {members,entitlement,reconcile} from './memberships.mjs';
+import {members,entitlement,reconcile,tiers} from './memberships.mjs';
 
 const origin='https://example.invalid';
 const sub={action:'subscribe',email:'test@example.invalid',plan:'business',amount:9990,accept:true};
@@ -105,4 +105,13 @@ test('Payment and moderation lifecycle with simulated Mercado Pago',async t=>{
  paid=false;
  await reconcile(env);
  assert.deepEqual(await feed(),[]);
+});
+
+test('SaleGo Plus cuesta $1.990 en el servidor, la web y el panel',()=>{
+ assert.equal(tiers.personal.amount,1990);
+ for(const path of ['./company-ui.mjs','../site/memberships.js']){
+  const source=readFileSync(new URL(path,import.meta.url),'utf8');
+  assert.match(source,/personal:\['Personas Plus',1990\]/);
+ }
+ assert.match(readFileSync(new URL('../site/analytics694.js',import.meta.url),'utf8'),/\$1\.990 CLP al mes/);
 });
