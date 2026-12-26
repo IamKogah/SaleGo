@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SvgXml } from 'react-native-svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import TabBarSurface,{selectedTab} from './TabBarSurface';
+import TabBarSurface,{NativeTabBar,nativeTabBar} from './TabBarSurface';
 import { Benefit, brand, core, dataset } from './types';
 import WalletScreen from './Wallet';
 import SearchScreen from './SearchScreen';
@@ -47,7 +47,8 @@ const categories:{label:string;values:string[];icon:RefIconName}[]=[
  {label:'Combustible',values:['Combustible'],icon:'fuel'},
  {label:'Más',values:[],icon:'grid'},
 ];
-const tabs:{label:Tab;icon:RefIconName;menuIcon:IconName}[]=[{label:'Inicio',icon:'home',menuIcon:'home-outline'},{label:'Billetera',icon:'card',menuIcon:'card-outline'},{label:'Favoritos',icon:'heart',menuIcon:'heart-outline'},{label:'Mi ahorro',icon:'wallet',menuIcon:'wallet-outline'},{label:'Mi cuenta',icon:'user',menuIcon:'person-outline'}];
+const tabs:{label:Tab;icon:RefIconName;menuIcon:IconName;symbol:string;selectedSymbol:string}[]=[{label:'Inicio',icon:'home',menuIcon:'home-outline',symbol:'house',selectedSymbol:'house.fill'},{label:'Billetera',icon:'card',menuIcon:'card-outline',symbol:'creditcard',selectedSymbol:'creditcard.fill'},{label:'Favoritos',icon:'heart',menuIcon:'heart-outline',symbol:'heart',selectedSymbol:'heart.fill'},{label:'Mi ahorro',icon:'wallet',menuIcon:'wallet-outline',symbol:'wallet.bifold',selectedSymbol:'wallet.bifold.fill'},{label:'Mi cuenta',icon:'user',menuIcon:'person-outline',symbol:'person',selectedSymbol:'person.fill'}];
+const nativeTabs=tabs.map(t=>({key:t.label,symbol:t.symbol,selectedSymbol:t.selectedSymbol}));
 const bankOrder=['MACHBANK','Tenpo','Banco de Chile','Bci','BancoEstado','Santander','Itaú'];
 const key='salego.native.v1';
 const all=core.merged(dataset);
@@ -261,10 +262,8 @@ export default function SaleGo(){
  const hint=(str:string)=><Label p={p} style={{color:p.muted,lineHeight:20}}>{str}</Label>;
  const chips=(items:string[],value:string,onChange:(v:string)=>void)=><View style={styles.wrap}>{items.map(x=><Button key={x} p={p} title={x} active={value===x} onPress={()=>onChange(value===x?'':x)}/>)}</View>;
 
- return <View style={{flex:1,backgroundColor:p.bg}}>
-  <StatusBar barStyle={dark?'light-content':'dark-content'}/>
-  <LinearGradient pointerEvents="none" colors={p.headerGradient} locations={[0,.18,.38,.55,.77,1]} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:300}}/>
-  <ScrollView ref={scroll} key={tab} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{paddingTop:insets.top+8,paddingBottom:insets.bottom+89,paddingHorizontal:14,gap:12,maxWidth:700,width:'100%',alignSelf:'center'}}>
+ const background=<LinearGradient pointerEvents="none" colors={p.headerGradient} locations={[0,.18,.38,.55,.77,1]} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:300}}/>;
+ const content=<ScrollView ref={scroll} key={tab} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{paddingTop:insets.top+8,paddingBottom:insets.bottom+89,paddingHorizontal:14,gap:12,maxWidth:700,width:'100%',alignSelf:'center'}}>
    <View style={[styles.row,{justifyContent:'space-between'}]}>
     <SvgXml xml={logoXml} width={tab==='Inicio'?145:111} height={tab==='Inicio'?50:38}/>
     <View style={[styles.row,{gap:8}]}>
@@ -358,8 +357,12 @@ export default function SaleGo(){
    {tab==='Mi ahorro'&&<><Label p={p} style={styles.title}>Mi ahorro</Label>{ready?<SavingsScreen key={savingsVisit} p={p} today={today} assistantLink={!storageError?<AssistantLink p={p} pending={assistantPending} onPress={()=>goTab('Asistente de ahorro')}/>:null} weeklyLink={<WeeklyLink p={p} week={currentWeek} onPress={()=>goTab('Resumen semanal')}/>} goalCard={!storageError?<GoalCard p={p} target={daily.goal} actual={monthSummary.saved} setGoal={goal=>setDaily(v=>({...v,goal}))}/>:null} seed={savingsSeed} startPurchase={savingsStartPurchase} openOffer={open} all={all} entries={entries} setEntries={setEntries} extra={extra} patch={setExtra} onJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})}/>:hint('Cargando ahorro…')}</>}
    {tab==='Mi cuenta'&&<><Label p={p} style={styles.title}>Mi cuenta</Label>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} openAppearance={()=>setSheet('appearance')} goSavings={()=>goTab('Mi ahorro')} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} authProfile={authProfile} setAuthProfile={changeAuthProfile} authRestoring={authRestoring} authIssue={authIssue} retryAuth={()=>void restoreAuth()} businessWorkspace={businessWorkspace} updateBusiness={setBusinessWorkspace} audience={onboarding.audience} setAudience={chooseAudience} openOnboarding={!storageError?openOnboarding:undefined} onBusinessJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})} goBenefits={()=>goTab('Mis beneficios')} goWallet={()=>goTab('Billetera')} goWatch={!storageError?()=>openWatch('settings','Mi cuenta'):undefined}/>:hint('Cargando perfil…')}</>}
    {tab!=='Inicio'&&<Label p={p} style={{fontSize:11.7,lineHeight:18,color:p.muted}}>SaleGo es independiente de los bancos. Verifica vigencia, cupos y condiciones en la fuente oficial antes de comprar.</Label>}
-  </ScrollView>
-  <TabBarSurface p={p} style={[styles.nav,{bottom:Math.max(9,insets.bottom)}]}>{glass=>tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===activeTab}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===activeTab?selectedTab(p,glass):'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===activeTab?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===activeTab?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</TabBarSurface>
+  </ScrollView>;
+
+ return <View style={{flex:1,backgroundColor:p.bg}}>
+  <StatusBar barStyle={dark?'light-content':'dark-content'}/>
+  {nativeTabBar?<NativeTabBar p={p} tabs={nativeTabs} active={activeTab} onSelect={key=>{const t=tabs.find(x=>x.label===key);if(t)goTab(t.label)}} background={background}>{content}</NativeTabBar>:<>{background}{content}
+  <TabBarSurface p={p} style={[styles.nav,{bottom:Math.max(9,insets.bottom)}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===activeTab}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===activeTab?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===activeTab?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===activeTab?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</TabBarSurface></>}
   {onboardingOpen&&<Onboarding p={p} top={insets.top} bottom={insets.bottom} audience={onboarding.audience} allBanks={banksAll} banks={banks} programs={programs} selectedPrograms={selectedPrograms} allInterests={screenCore.CATEGORIES} interests={extra.interests} onFinish={finishOnboarding} onSkip={skipOnboarding} onClose={()=>setOnboardingOpen(false)}/>}
   <Modal transparent visible={sheet!==null} animationType="slide" onRequestClose={()=>setSheet(null)}>
    <View style={{flex:1,justifyContent:'flex-end',backgroundColor:'#0008'}}><Pressable accessibilityLabel="Cerrar ventana" style={{flex:1}} onPress={()=>setSheet(null)}/>

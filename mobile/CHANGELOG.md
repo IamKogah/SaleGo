@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-31 · Barra de pestañas nativa de Apple
+
+- Con la referencia del fundador, el iPhone con iOS 26 o superior pasa de una barra propia con fondo de vidrio (MX-30) a la barra nativa de Apple: cápsula flotante y burbuja que se arrastra entre pestañas. Usa `Tabs` de react-native-screens, que ya es dependencia: sin instalaciones ni cambios en package.json.
+- Mismas cinco secciones, con íconos SF Symbols que se rellenan al seleccionar. Las subpantallas mantienen activa su sección de origen. El color sigue la apariencia elegida.
+- Android, web, iOS anterior y iPad conservan la barra propia sólida (en iPad Apple ubica las pestañas arriba).
+- 201/201 pruebas de lógica, typecheck y exportación iOS/Android/web correctos; barra propia comprobada en navegador. Pendiente en iPhone: aspecto y gestos de la barra nativa. Sin despliegue, cobros ni gasto.
+
 ## 26/12/2026 — MX-30 · Eliminar cuenta y barra Liquid Glass
 
 - Mi cuenta: «Eliminar mi cuenta» para acceso por correo. Pide la contraseña otra vez, comprueba el proyecto beta y que sea el mismo usuario, y confirma antes de borrar. Si se corta la red, no afirma que se eliminó. Los datos locales del teléfono se conservan y se avisa. Pendiente para Google cuando se habilite ese acceso.
