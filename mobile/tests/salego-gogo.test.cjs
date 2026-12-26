@@ -73,7 +73,7 @@ test('floating choice and position survive unlock reconciliation and equipping',
  let s=gogo.clean({outfit:'classic',unlocked:[],motion:false,floating:false,position:{x:.2,y:.8}});
  s=gogo.reconcile(s,gogo.achievements({...neutral,saved:['a','b','c']}));
  s=gogo.choose(s,'explorer');
- assert.deepEqual(s,{outfit:'explorer',unlocked:['explorer'],motion:false,floating:false,position:{x:.2,y:.8}});
+ assert.deepEqual(s,{outfit:'explorer',unlocked:['explorer'],motion:false,floating:false,position:{x:0,y:.8}});
  assert.deepEqual(gogo.clean(JSON.parse(JSON.stringify(s))),s);
 });
 test('invalid position values normalize safely, reset defaults to lower right',()=>{
@@ -89,13 +89,16 @@ test('safe bounds keep the whole mascot below status bar and above navigation',(
  assert.equal(gogo.floatBounds({width:60,height:80,size:64}),null);
  assert.equal(gogo.floatBounds({width:900,height:100,top:30,bottom:30,size:64}),null);
 });
-test('drag stores normalized position and recalculates after orientation changes',()=>{
+test('drag snaps to the nearest edge, retains height and recalculates after orientation changes',()=>{
  const b=gogo.floatBounds({width:400,height:800,top:50,bottom:100,left:10,right:10,size:60});
  const p=gogo.floatPosition({x:150,y:250},b);
- assert.deepEqual(gogo.floatPoint(p,b),{x:150,y:250});
+ assert.equal(p.x,0);
+ assert.deepEqual(gogo.floatPoint(p,b),{x:10,y:250});
+ assert.equal(gogo.floatPosition({x:255,y:250},b).x,1);
  const landscape=gogo.floatBounds({width:800,height:400,top:20,bottom:70,left:30,right:30,size:60});
  const rotated=gogo.floatPoint(p,landscape);
  assert.deepEqual(gogo.clampPoint(rotated,landscape),rotated);
+ assert.equal(rotated.x,landscape.minX);
  assert.deepEqual(gogo.floatPosition({x:10000,y:-100},b),{x:1,y:0});
 });
 test('degenerate bounds avoid division by zero and keep a valid persisted position',()=>{
@@ -108,4 +111,27 @@ test('floating companion stays on browsing tabs but not forms, assistant or bloc
  for(const screen of ['Inicio','Billetera','Favoritos','Mi ahorro','Agenda','Para ti']) assert.equal(gogo.showFloating({...input,screen}),true);
  for(const screen of ['Asistente de ahorro','Buscar','Subir cartola','Cerca de ti','Mi cuenta','Lista de compras','unknown']) assert.equal(gogo.showFloating({...input,screen}),false);
  for(const change of [{enabled:false},{ready:false},{blocked:true}])assert.equal(gogo.showFloating({...input,screen:'Inicio',...change}),false);
+});
+
+test('MX-41 free-floating positions migrate to the nearest edge without losing height or accessories',()=>{
+ for(const [x,edge] of [[0,0],[.1,0],[.499,0],[.5,1],[.51,1],[.99,1],[1,1]]){
+  const s=gogo.clean({outfit:'star',unlocked:['star'],floating:false,motion:false,position:{x,y:.37}});
+  assert.deepEqual(s,{outfit:'star',unlocked:['star'],floating:false,motion:false,position:{x:edge,y:.37}});
+  assert.deepEqual(gogo.clean(s),s);
+ }
+});
+test('diagonal releases and center ties dock on the safe lateral boundary at the released height',()=>{
+ const b={minX:10,maxX:310,minY:40,maxY:740};
+ for(const [x,edge] of [[-900,0],[10,0],[100,0],[159,0],[160,1],[161,1],[310,1],[900,1]]){
+  const p=gogo.floatPosition({x,y:215},b);
+  assert.deepEqual(p,{x:edge,y:.25});
+  assert.deepEqual(gogo.floatPoint(p,b),{x:edge?310:10,y:215});
+ }
+});
+test('vertical drag can move up and down on either lateral edge without changing side',()=>{
+ const b={minX:10,maxX:310,minY:60,maxY:760};
+ for(const [x,side] of [[10,0],[310,1]]){
+  assert.deepEqual(gogo.floatPosition({x,y:-100},b),{x:side,y:0});
+  assert.deepEqual(gogo.floatPosition({x,y:1000},b),{x:side,y:1});
+ }
 });

@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-41.1 · Gogo Dock
+
+- El fundador confirmó que MX-41 funciona en su iPhone y prefirió que Gogo quedara siempre acoplado a uno de los laterales en vez de quedar en cualquier punto.
+- Durante el arrastre Gogo sigue el dedo; al soltarlo se acopla al borde seguro izquierdo o derecho más cercano, manteniendo su altura. En empate elige el derecho. Las posiciones antiguas se migran automáticamente al lateral más cercano, sin perder accesorios, visibilidad ni ajustes. Se conservan las protecciones de navegación, teclado, modales y formularios.
+- Validación: 237 pruebas aprobadas, 0 fallidas y 1 omitida (paridad de cartolas); 3 nuevas pruebas de migración y anclaje, además de actualizar las de rotación y persistencia. Typecheck sin errores y exportaciones locales iOS, Android y web correctas. Lint de archivos modificados: 0 errores, 1 advertencia CommonJS previa; lint global mantiene incidencias previas. Smoke automatizado iOS no pudo arrancar Metro en este entorno; el nuevo acople requiere verificación en el iPhone del fundador.
+- Próximas ideas (propuestas, no implementadas): Smart Tips contextuales y limitados a información verificada, Missions de ahorro y planificación sin incitación al gasto, Closet con apariencias estacionales, Emotions discretas, Coach para planificar y comparar. Priorizar Smart Tips; notificaciones de Gogo opcionales.
+- Sin dependencias nuevas, despliegue, cambios de catálogo, autenticación ni costes. Notion sin capacidad de escritura documentada; seguimiento de respaldo en GitHub.
+
 ## 26/12/2026 — MX-41 · Gogo Floating Experience
 
 - El fundador verificó que Gogo aparece en la app y propuso separarlo de los íconos de navegación para que sea una mascota flotante y movible. El acceso de Tu día usa ahora un ícono de conversación y destello de línea dorada, coherente con Ink & Butter.

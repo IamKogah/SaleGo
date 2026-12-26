@@ -10,10 +10,12 @@ const known=new Set(unlocks.map(x=>x.id));
 const countIds=(items)=>new Set((Array.isArray(items)?items:[]).filter(v=>typeof v==='string'&&v.trim()).map(v=>v.trim())).size;
 const positive=v=>Number.isSafeInteger(v)&&v>0&&v<=1e9;
 const count=v=>Number.isSafeInteger(v)&&v>0?v:0;
-// Fractional coordinates survive screen rotation, resizing and theme changes.
+// Horizontal position is always one of the two safe edges; fractional height survives resizing.
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const unit=n=>typeof n==='number'&&Number.isFinite(n)?clamp(n,0,1):1;
-const cleanPosition=value=>({x:unit(value?.x),y:unit(value?.y)});
+// Migrate free-floating MX-41 positions to the nearest edge. Exact ties go right.
+const side=n=>unit(n)<.5?0:1;
+const cleanPosition=value=>({x:side(value?.x),y:unit(value?.y)});
 const metric=n=>typeof n==='number'&&Number.isFinite(n)?Math.max(0,n):0;
 function floatBounds({width,height,left=0,right=0,top=0,bottom=0,size=64}={}){
  const minX=metric(left),minY=metric(top),maxX=metric(width)-metric(right)-metric(size),maxY=metric(height)-metric(bottom)-metric(size);
@@ -28,7 +30,7 @@ function clampPoint(point,bounds){
 }
 function floatPosition(point,bounds){
  const p=clampPoint(point,bounds);
- return {x:bounds.maxX===bounds.minX?1:(p.x-bounds.minX)/(bounds.maxX-bounds.minX),y:bounds.maxY===bounds.minY?1:(p.y-bounds.minY)/(bounds.maxY-bounds.minY)};
+ return cleanPosition({x:bounds.maxX===bounds.minX?1:(p.x-bounds.minX)/(bounds.maxX-bounds.minX),y:bounds.maxY===bounds.minY?1:(p.y-bounds.minY)/(bounds.maxY-bounds.minY)});
 }
 // Do not cover search input, maps, bank statements, account/auth, or the assistant itself.
 const floatScreens=new Set(['Inicio','Billetera','Favoritos','Mi ahorro','Mis beneficios','Agenda','Para ti','Comparador','Resumen semanal','Siguiendo']);

@@ -38,7 +38,7 @@ export function GogoLink({p,pending,onPress}:{p:Palette;pending:number;onPress:(
 }
 export function GogoSettings({p,state,onChange,onOpen,compact=false}:{p:Palette;state:GogoState;onChange:(state:GogoState)=>void;onOpen?:()=>void;compact?:boolean}){
  return <View style={{gap:10}}>
-  {!compact&&<Row style={{gap:10}}><GogoMascot p={p} size={66} outfit={state.outfit}/><View style={{flex:1,gap:3}}><Head p={p}>Gogo flotante</Head><Hint p={p}>Toca a Gogo para abrir el asistente o arrástralo a otra posición.</Hint></View></Row>}
+  {!compact&&<Row style={{gap:10}}><GogoMascot p={p} size={66} outfit={state.outfit}/><View style={{flex:1,gap:3}}><Head p={p}>Gogo flotante</Head><Hint p={p}>Toca a Gogo para abrir el asistente. Arrástralo y se quedará en el lateral más cercano.</Hint></View></Row>}
   <Pressable accessibilityRole="switch" accessibilityState={{checked:state.floating}} onPress={()=>onChange({...state,floating:!state.floating})} style={pressed({minHeight:44,flexDirection:'row',alignItems:'center',gap:9})}><RefIcon name={state.floating?'check':'gogo'} color={p.gold} size={21}/><RText p={p} style={{flex:1,fontWeight:'700'}}>Mostrar a Gogo sobre la app</RText><Hint p={p}>{state.floating?'Sí':'No'}</Hint></Pressable>
   <Pressable accessibilityRole="switch" accessibilityState={{checked:state.motion}} onPress={()=>onChange({...state,motion:!state.motion})} style={pressed({minHeight:44,flexDirection:'row',alignItems:'center',gap:9})}><RefIcon name={state.motion?'check':'settings'} color={p.gold} size={21}/><RText p={p} style={{flex:1,fontWeight:'700'}}>Animaciones de Gogo</RText><Hint p={p}>{state.motion?'Activadas':'Desactivadas'}</Hint></Pressable>
   <RButton p={p} title="Restablecer posición" onPress={()=>onChange({...state,position:{x:1,y:1}})}/>
