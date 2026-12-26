@@ -2,6 +2,10 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-32 y MX-33 probados
+
+- El fundador actualizó `salego-empresas-beta` y confirmó que funciona todo el recorrido de prueba: registro de empresa, envío, aprobación en el panel, publicación en Inicio, reporte y retiro. Ensayo previo en su equipo: 37/37 pruebas y paquete verificado. Datos de prueba; cobros desactivados.
+
 ## 26/12/2026 — Identificador de la app
 
 - `app.salego.mobile` en iPhone y Android, sin país, a pedido del fundador. Se evita `com.salego`, que ya usa otra app en Google Play. Se puede cambiar hasta la primera publicación. Sin registrar en Apple ni Google.
