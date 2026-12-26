@@ -1,0 +1,27 @@
+// Future development build only. Never install this adapter to "fix" Expo Go.
+import Constants,{ExecutionEnvironment} from 'expo-constants';
+import {Platform} from 'react-native';
+import type {GoogleAdapter} from './auth-session-types';
+const webClientId=process.env.EXPO_PUBLIC_SALEGO_GOOGLE_WEB_CLIENT_ID;
+const iosClientId=process.env.EXPO_PUBLIC_SALEGO_GOOGLE_IOS_CLIENT_ID;
+const valid=(id:string|undefined)=>typeof id==='string'&&/^[A-Za-z0-9-]+\.apps\.googleusercontent\.com$/.test(id);
+const available=Constants.executionEnvironment!==ExecutionEnvironment.StoreClient&&['ios','android'].includes(Platform.OS)&&process.env.EXPO_PUBLIC_SALEGO_GOOGLE_BETA_ENABLED==='true'&&valid(webClientId)&&(Platform.OS!=='ios'||valid(iosClientId));
+export const googleNative:GoogleAdapter={
+ available,
+ async chooseToken(){
+  if(!available)return null;
+  // Load the native library only in a configured development build, not Expo Go.
+  const {GoogleSignin,isSuccessResponse}=await import('@react-native-google-signin/google-signin');
+  GoogleSignin.configure({webClientId,iosClientId,offlineAccess:false});
+  if(Platform.OS==='android')await GoogleSignin.hasPlayServices({showPlayServicesUpdateDialog:true});
+  const response=await GoogleSignin.signIn();
+  if(!isSuccessResponse(response))return null;
+  if(!response.data.idToken){const e=new Error('INVALID_IDP_RESPONSE') as Error&{code:string};e.code='INVALID_IDP_RESPONSE';throw e}
+  return response.data.idToken;
+ },
+ async signOut(){
+  if(!available)return;
+  const {GoogleSignin}=await import('@react-native-google-signin/google-signin');
+  await GoogleSignin.signOut();
+ }
+};

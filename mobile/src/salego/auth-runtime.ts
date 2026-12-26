@@ -1,0 +1,12 @@
+import {authCore} from './auth-types';
+import {sessionCore} from './auth-session-types';
+import {secureSessionStorage} from './secure-session-store';
+import {googleNative} from './google-native';
+
+const enabled=process.env.EXPO_PUBLIC_SALEGO_AUTH_BETA_ENABLED;
+const apiKey=process.env.EXPO_PUBLIC_SALEGO_BETA_FIREBASE_API_KEY;
+export const configStatus=authCore.configurationStatus(enabled,apiKey);
+export const authConfigured=configStatus==='READY';
+export const authClient=authCore.createAuth({enabled,key:apiKey,fetcher:fetch});
+export const authSession=sessionCore.createSession({client:authClient,storage:secureSessionStorage});
+export {googleNative};

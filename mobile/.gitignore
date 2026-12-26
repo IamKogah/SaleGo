@@ -39,3 +39,9 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# MX-20 adapters generated explicitly on the developer's own machine
+/src/salego/secure-session-store.native.ts
+/src/salego/google-native.native.ts
+/google-services.json
+/GoogleService-Info.plist

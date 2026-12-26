@@ -1,0 +1,12 @@
+import * as SecureStore from 'expo-secure-store';
+import type {SecureSessionStorage} from './auth-session-types';
+
+// Device-only Keychain/Keystore storage; never fall back to plain AsyncStorage.
+// See https://docs.expo.dev/versions/v58.0.0/sdk/securestore/
+const options:SecureStore.SecureStoreOptions={keychainAccessible:SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY};
+export const secureSessionStorage:SecureSessionStorage={
+ available:()=>SecureStore.isAvailableAsync(),
+ read:(slot)=>SecureStore.getItemAsync(slot,options),
+ write:(slot,value)=>SecureStore.setItemAsync(slot,value,options),
+ remove:(slot)=>SecureStore.deleteItemAsync(slot,options)
+};

@@ -10,7 +10,9 @@ import WalletScreen from './Wallet';
 import { wallet, programs, programCampaigns, publishedConvenios, WalletCard, Program } from './wallet-types';
 import { darkPalette, lightPalette, Palette, RefIcon, RefIconName, Segments, RButton, Panel, NavigationRow, Head, Hint, RText } from './ReferenceUI';
 import { FavoritesScreen, SavingsScreen, AccountScreen } from './ReferenceScreens';
+import {authCore} from './auth-types';
 import type {AuthProfile} from './auth-types';
+import {authSession,authConfigured} from './auth-runtime';
 import {businessCore,BusinessWorkspace} from './business-types';
 import { Entry, Extra, screenCore } from './screens-types';
 import { Subscriptions, subscriptionCore } from './subscription-types';
@@ -99,14 +101,26 @@ export default function SaleGo(){
  const [walletCards,setWalletCards]=useState<WalletCard[]>([]),[walletStar,setWalletStar]=useState(''),[selectedPrograms,setSelectedPrograms]=useState<string[]>([]);
  const [businessWorkspace,setBusinessWorkspace]=useState<BusinessWorkspace>(()=>businessCore.cleanWorkspace(null));
  const [authProfile,setAuthProfile]=useState<AuthProfile|null>(null);
+ const [authRestoring,setAuthRestoring]=useState(true),[authIssue,setAuthIssue]=useState('');
+ const authGeneration=useRef(0),authBusy=useRef(false),authMounted=useRef(false);
+ const changeAuthProfile=(profile:AuthProfile|null)=>{authGeneration.current++;setAuthProfile(profile);setAuthIssue('');setAuthRestoring(false)};
+ const restoreAuth=React.useCallback(async()=>{
+  if(authBusy.current)return;
+  const generation=++authGeneration.current;
+  authBusy.current=true;setAuthRestoring(true);setAuthIssue('');setAuthProfile(null);
+  try{const profile=authConfigured?await authSession.restore():null;if(authMounted.current&&generation===authGeneration.current)setAuthProfile(profile)}
+  catch(e){if(authMounted.current&&generation===authGeneration.current)setAuthIssue(authCore.errorText((e as {code?:string})?.code||'REQUEST_FAILED'))}
+  finally{authBusy.current=false;if(authMounted.current&&generation===authGeneration.current)setAuthRestoring(false)}
+ },[]);
+ useEffect(()=>{authMounted.current=true;void restoreAuth();return()=>{authMounted.current=false}},[restoreAuth]);
  const [onboarding,setOnboarding]=useState<OnboardingPreference>(()=>onboardingCore.clean(null)),[onboardingOpen,setOnboardingOpen]=useState(false);
  useEffect(()=>{
   if(!authProfile)return;
-  const expire=()=>{if(Date.now()>=authProfile.expiresAt)setAuthProfile(current=>current===authProfile?null:current)};
+  const expire=()=>{if(Date.now()>=authProfile.expiresAt)void restoreAuth()};
   const timer=setTimeout(expire,Math.max(0,authProfile.expiresAt-Date.now()));
   const listener=AppState.addEventListener('change',state=>{if(state==='active')expire()});
   return()=>{clearTimeout(timer);listener.remove()};
- },[authProfile]);
+ },[authProfile,restoreAuth]);
  const [walletProgramKind,setWalletProgramKind]=useState<Program['kind']>('municipal');
  const [walletScreen,setWalletScreen]=useState<'cards'|'programs'|'campaigns'>('cards'),[walletVisit,setWalletVisit]=useState(0);
  useEffect(()=>{let active=true;AsyncStorage.getItem(key).then(raw=>{
@@ -229,7 +243,7 @@ export default function SaleGo(){
    {tab==='Mis beneficios'&&<><Pressable accessibilityRole="button" onPress={()=>goTab('Billetera')} style={{alignSelf:'flex-start',paddingVertical:5}}><Label p={p} style={{color:p.gold,fontWeight:'700'}}>‹ Mi billetera</Label></Pressable><Label p={p} style={styles.title}>Mis beneficios</Label>{ready?<MyBenefits p={p} day={today} rows={live} banks={banks} cards={walletCards} selectedPrograms={selectedPrograms} renderCoupon={renderCoupon} goWallet={()=>goTab('Billetera')} memberSaved={memberSaved} toggleMember={toggleMember}/>:hint('Cargando tus beneficios…')}</>}
    {tab==='Favoritos'&&<><Label p={p} style={styles.title}>Tus favoritos</Label>{ready?<FavoritesScreen key={planVisit} p={p} all={all} saved={saved} banks={banks} cards={walletCards} today={today} extra={extra} patch={setExtra} renderCoupon={renderCoupon} seed={planSeed} clearSeed={()=>setPlanSeed('')} openOffer={open} memberSaved={memberSaved} toggleMember={toggleMember} goDiscover={()=>{reset();goTab('Inicio')}} goBenefits={()=>goTab('Mis beneficios')}/>:hint('Cargando favoritos…')}</>}
    {tab==='Mi ahorro'&&<><Label p={p} style={styles.title}>Mi ahorro</Label>{ready?<SavingsScreen key={savingsVisit} p={p} today={today} seed={savingsSeed} openOffer={open} all={all} entries={entries} setEntries={setEntries} extra={extra} patch={setExtra} onJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})}/>:hint('Cargando ahorro…')}</>}
-   {tab==='Mi cuenta'&&<><Label p={p} style={styles.title}>Mi cuenta</Label>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} setTheme={setTheme} goSavings={()=>goTab('Mi ahorro')} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} authProfile={authProfile} setAuthProfile={setAuthProfile} businessWorkspace={businessWorkspace} updateBusiness={setBusinessWorkspace} audience={onboarding.audience} setAudience={chooseAudience} openOnboarding={!storageError?openOnboarding:undefined} onBusinessJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})} goBenefits={()=>goTab('Mis beneficios')} goWallet={()=>goTab('Billetera')}/>:hint('Cargando perfil…')}</>}
+   {tab==='Mi cuenta'&&<><Label p={p} style={styles.title}>Mi cuenta</Label>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} setTheme={setTheme} goSavings={()=>goTab('Mi ahorro')} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} authProfile={authProfile} setAuthProfile={changeAuthProfile} authRestoring={authRestoring} authIssue={authIssue} retryAuth={()=>void restoreAuth()} businessWorkspace={businessWorkspace} updateBusiness={setBusinessWorkspace} audience={onboarding.audience} setAudience={chooseAudience} openOnboarding={!storageError?openOnboarding:undefined} onBusinessJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})} goBenefits={()=>goTab('Mis beneficios')} goWallet={()=>goTab('Billetera')}/>:hint('Cargando perfil…')}</>}
    {tab!=='Inicio'&&<Label p={p} style={{fontSize:11.7,lineHeight:18,color:p.muted}}>SaleGo es independiente de los bancos. Verifica vigencia, cupos y condiciones en la fuente oficial antes de comprar.</Label>}
   </ScrollView>
   <View style={[styles.nav,{bottom:Math.max(9,insets.bottom),backgroundColor:p.surface,borderColor:p.line}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===(tab==='Mis beneficios'?'Billetera':tab)}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</View>

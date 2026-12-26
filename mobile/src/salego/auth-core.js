@@ -6,6 +6,10 @@ const PROJECT='salego-beta';
 // Both identifiers were verified in the SaleGo Beta Firebase console.
 const PROJECT_NUMBER='132333756407';
 const BASE='https://identitytoolkit.googleapis.com/v1/';
+const REFRESH='https://securetoken.googleapis.com/v1/token';
+const GOOGLE='google.com';
+const isBetaProject=value=>value===PROJECT||value===PROJECT_NUMBER;
+const validToken=value=>typeof value==='string'&&value.length>0&&value.length<=16000&&!/\s/.test(value);
 const validKey=key=>typeof key==='string'&&/^AIza[0-9A-Za-z_-]{30,60}$/.test(key);
 const configurationStatus=(enabled,key)=>{
  if(enabled!=='true')return 'NOT_CONFIGURED';
@@ -21,7 +25,7 @@ function providerCode(error){
  if(message==='API_KEY_INVALID'||reasons.includes('API_KEY_INVALID'))return 'API_KEY_INVALID';
  if([message,...reasons].some(v=>typeof v==='string'&&/^API_KEY_.*(?:BLOCKED|RESTRICTED)$/.test(v)))return 'API_KEY_RESTRICTED';
  if(error?.status==='PERMISSION_DENIED')return 'API_KEY_RESTRICTED';
- const allowed=['OPERATION_NOT_ALLOWED','CONFIGURATION_NOT_FOUND','TOO_MANY_ATTEMPTS_TRY_LATER','WEAK_PASSWORD','PASSWORD_DOES_NOT_MEET_REQUIREMENTS','INVALID_LOGIN_CREDENTIALS','EMAIL_NOT_FOUND','INVALID_PASSWORD','USER_DISABLED','EMAIL_EXISTS','INVALID_EMAIL','INVALID_ID_TOKEN','TOKEN_EXPIRED'];
+ const allowed=['OPERATION_NOT_ALLOWED','CONFIGURATION_NOT_FOUND','TOO_MANY_ATTEMPTS_TRY_LATER','WEAK_PASSWORD','PASSWORD_DOES_NOT_MEET_REQUIREMENTS','INVALID_LOGIN_CREDENTIALS','EMAIL_NOT_FOUND','INVALID_PASSWORD','USER_DISABLED','EMAIL_EXISTS','INVALID_EMAIL','INVALID_ID_TOKEN','TOKEN_EXPIRED','INVALID_REFRESH_TOKEN','USER_NOT_FOUND','PROJECT_NUMBER_MISMATCH','INVALID_IDP_RESPONSE','FEDERATED_USER_ID_ALREADY_LINKED','NEED_CONFIRMATION','CREDENTIAL_TOO_OLD_LOGIN_AGAIN','INVALID_GRANT'];
  return allowed.includes(message)?message:'REQUEST_FAILED';
 }
 const validEmail=email=>typeof email==='string'&&email.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -29,7 +33,11 @@ function errorText(code){
  if(code==='NOT_CONFIGURED'||code==='MISSING_API_KEY')return 'Falta configurar el acceso por correo en este dispositivo. Ejecuta el asistente de configuración en el PC.';
  if(code==='API_KEY_INVALID'||code==='API_KEY_RESTRICTED')return 'La clave pública del proyecto beta no es válida o su uso está restringido. Comprueba la configuración en el PC.';
  if(code==='WRONG_PROJECT')return 'Configuración de otro proyecto. Por seguridad no se enviaron credenciales.';
- if(['OPERATION_NOT_ALLOWED','CONFIGURATION_NOT_FOUND'].includes(code))return 'El proveedor de correo no está disponible en el proyecto beta.';
+ if(['OPERATION_NOT_ALLOWED','CONFIGURATION_NOT_FOUND'].includes(code))return 'El método de acceso no está habilitado en el proyecto beta.';
+ if(['NEED_CONFIRMATION','FEDERATED_USER_ID_ALREADY_LINKED'].includes(code))return 'Este correo requiere acceso con el método anterior. No se vinculó ninguna cuenta automáticamente.';
+ if(code==='INVALID_IDP_RESPONSE')return 'Google no pudo confirmar la identidad. Revisa la configuración del proveedor.';
+ if(['INVALID_REFRESH_TOKEN','TOKEN_EXPIRED','USER_NOT_FOUND','PROJECT_NUMBER_MISMATCH','INVALID_GRANT','CREDENTIAL_TOO_OLD_LOGIN_AGAIN'].includes(code))return 'Tu sesión ya no es válida. Vuelve a iniciar sesión.';
+ if(code==='SESSION_STORAGE')return 'No se pudo acceder al almacenamiento seguro. Revisa la configuración y vuelve a intentarlo.';
  if(code==='TIMEOUT')return 'La conexión tardó demasiado. Revisa tu internet y vuelve a intentarlo.';
  if(['INVALID_LOGIN_CREDENTIALS','EMAIL_NOT_FOUND','INVALID_PASSWORD','USER_DISABLED'].includes(code))return 'No se pudo iniciar sesión. Comprueba tu correo y contraseña o recupera tu acceso.';
  if(code==='EMAIL_EXISTS')return 'No se pudo crear la cuenta. Intenta iniciar sesión o recuperar el acceso.';
@@ -43,14 +51,14 @@ function errorText(code){
 }
 function fail(code){const e=new Error(errorText(code));e.code=code;throw e;}
 function createAuth({key,enabled,fetcher,now=Date.now,timeoutMs=15000}){
- async function request(path,body){
+ async function request(path,body,form=false){
   const status=configurationStatus(enabled,key);
   if(status!=='READY')fail(status);
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
    let response;
-   try{response=await fetcher(BASE+path+'?key='+encodeURIComponent(key),body===undefined?{method:'GET',headers:{Accept:'application/json'},signal:controller.signal}:{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json','X-Firebase-Locale':'es'},body:JSON.stringify(body),signal:controller.signal});}
+   try{response=await fetcher((form?REFRESH:BASE+path)+'?key='+encodeURIComponent(key),body===undefined?{method:'GET',headers:{Accept:'application/json'},signal:controller.signal}:{method:'POST',headers:{Accept:'application/json','Content-Type':form?'application/x-www-form-urlencoded':'application/json','X-Firebase-Locale':'es'},body:form?body:JSON.stringify(body),signal:controller.signal});}
    catch{fail(controller.signal.aborted?'TIMEOUT':'NETWORK')}
    let data;
    try{data=await response.json()}catch{fail(controller.signal.aborted?'TIMEOUT':'INVALID_RESPONSE')}
@@ -61,7 +69,7 @@ function createAuth({key,enabled,fetcher,now=Date.now,timeoutMs=15000}){
  }
  async function checkProject(){
   const info=await request('projects');
-  if(info.projectId!==PROJECT&&info.projectId!==PROJECT_NUMBER)fail('WRONG_PROJECT');
+  if(!isBetaProject(info.projectId))fail('WRONG_PROJECT');
  }
  async function authenticate(action,email,password){
   if(!validEmail(email)||typeof password!=='string'||!password.length||password.length>128||(action==='signUp'&&password.length<8))fail('INVALID_INPUT');
@@ -71,6 +79,28 @@ function createAuth({key,enabled,fetcher,now=Date.now,timeoutMs=15000}){
   return response;
  }
  async function verifyEmail(token){await request('accounts:sendOobCode',{requestType:'VERIFY_EMAIL',idToken:token});}
+ async function lookupIdentity(response,started,expectedEmail,provider){
+  if(!validToken(response.idToken)||typeof response.localId!=='string'||!response.localId)fail('INVALID_RESPONSE');
+  const lookup=await request('accounts:lookup',{idToken:response.idToken});
+  const user=Array.isArray(lookup.users)?lookup.users.find(u=>u.localId===response.localId):null;
+  if(!user||!validEmail(user.email)||expectedEmail&&user.email.toLowerCase()!==expectedEmail.toLowerCase()||user.disabled===true)fail('INVALID_RESPONSE');
+  if(provider===GOOGLE&&(!Array.isArray(user.providerUserInfo)||!user.providerUserInfo.some(p=>p.providerId===GOOGLE)))fail('INVALID_IDP_RESPONSE');
+  if(user.emailVerified!==true)return {status:'verification-required'};
+  const ttl=Math.min(Number(response.expiresIn),3600);
+  if(!Number.isFinite(ttl)||ttl<=0||started+ttl*1000<=now())fail('INVALID_RESPONSE');
+  return {status:'verified',profile:{uid:response.localId,email:user.email,expiresAt:started+ttl*1000}};
+ }
+ function withRefresh(result,response,provider){
+  if(result.status!=='verified')return result;
+  if(!validToken(response.refreshToken))fail('INVALID_RESPONSE');
+  return {...result,refreshToken:response.refreshToken,provider};
+ }
+ async function passwordLogin(email,password,resend=false){
+  const started=now(),response=await authenticate('signInWithPassword',email,password);
+  const result=await lookupIdentity(response,started,email,'password');
+  if(result.status==='verification-required'&&resend){await verifyEmail(response.idToken);return {result:{status:'verification-sent'},response};}
+  return {result,response};
+ }
  return {
   checkProject,
   async register(email,password){
@@ -79,19 +109,38 @@ function createAuth({key,enabled,fetcher,now=Date.now,timeoutMs=15000}){
    return 'verification-sent';
   },
   async login(email,password,resend=false){
+   // Legacy display-only flow; existing integrations cannot accidentally get tokens.
+   return (await passwordLogin(email,password,resend)).result;
+  },
+  async loginSession(email,password,resend=false){
+   const {result,response}=await passwordLogin(email,password,resend);
+   return withRefresh(result,response,'password');
+  },
+  async googleSession(googleIdToken){
+   if(!validToken(googleIdToken)||googleIdToken.split('.').length!==3)fail('INVALID_IDP_RESPONSE');
    const started=now();
-   const response=await authenticate('signInWithPassword',email,password);
-   const lookup=await request('accounts:lookup',{idToken:response.idToken});
-   const user=Array.isArray(lookup.users)?lookup.users.find(u=>u.localId===response.localId):null;
-   if(!user||!validEmail(user.email)||user.email.toLowerCase()!==email.toLowerCase()||user.disabled===true)fail('INVALID_RESPONSE');
-   if(user.emailVerified!==true){
-    if(resend){await verifyEmail(response.idToken);return {status:'verification-sent'};}
-    return {status:'verification-required'};
-   }
-   const ttl=Math.min(Number(response.expiresIn),3600);
-   if(!Number.isFinite(ttl)||ttl<=0||started+ttl*1000<=now())fail('INVALID_RESPONSE');
-   // Keep only the provider-confirmed display identity, never the ID/refresh token.
-   return {status:'verified',profile:{uid:response.localId,email:user.email,expiresAt:started+ttl*1000}};
+   await checkProject();
+   const response=await request('accounts:signInWithIdp',{
+    postBody:'id_token='+encodeURIComponent(googleIdToken)+'&providerId=google.com',
+    requestUri:'http://localhost',returnIdpCredential:false,returnSecureToken:true
+   });
+   if(response.needConfirmation===true||response.pendingToken)fail('NEED_CONFIRMATION');
+   if(response.providerId!==GOOGLE||!validEmail(response.email))fail('INVALID_IDP_RESPONSE');
+   const result=await lookupIdentity(response,started,response.email,GOOGLE);
+   if(result.status!=='verified')fail('INVALID_IDP_RESPONSE');
+   return withRefresh(result,response,GOOGLE);
+  },
+  async refreshSession(record){
+   if(!record||typeof record.uid!=='string'||!record.uid||!validToken(record.refreshToken)||!['password',GOOGLE].includes(record.provider))fail('INVALID_REFRESH_TOKEN');
+   const started=now();
+   await checkProject();
+   const result=await request('', 'grant_type=refresh_token&refresh_token='+encodeURIComponent(record.refreshToken),true);
+   if(!isBetaProject(result.project_id)||result.user_id!==record.uid)fail('WRONG_PROJECT');
+   if(result.token_type!=='Bearer')fail('INVALID_RESPONSE');
+   const response={idToken:result.id_token,localId:result.user_id,expiresIn:result.expires_in,refreshToken:result.refresh_token};
+   const identity=await lookupIdentity(response,started,undefined,record.provider);
+   if(identity.status!=='verified')fail('INVALID_RESPONSE');
+   return withRefresh(identity,response,record.provider);
   },
   async reset(email){
    if(!validEmail(email))fail('INVALID_INPUT');

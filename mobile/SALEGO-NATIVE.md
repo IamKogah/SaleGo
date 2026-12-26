@@ -25,6 +25,36 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-20 · Identidad segura y Google (fase de preparación)
+
+Google Sign-In nativo no funciona en Expo Go. El fundador dispone solo de Windows/iPhone y solicitó conservar presupuesto $0. Para iPhone físico, un development build desde EAS requiere firma de cuenta Apple Developer pagada; la alternativa gratuita de firma local requiere Mac/Xcode. No se ha habilitado Google en Firebase ni construido/desplegado una app. Referencias oficiales: [Google en Expo](https://docs.expo.dev/guides/google-authentication/), [OAuth](https://docs.expo.dev/guides/authentication/), [development builds](https://docs.expo.dev/develop/development-builds/introduction/).
+
+### Acceso por correo en Expo Go, sin cambiar dependencias
+
+Después de actualizar y comprobar sintaxis, ejecutar `node scripts/check-beta-auth.cjs` para validar el proyecto. Si falta la configuración, ejecutar `node scripts/setup-beta-auth.cjs` con la API key pública del proyecto autorizado salego-beta, nunca una contraseña o client secret. Reiniciar Expo, crear cuenta por correo (puede ser Gmail), verificar mensaje e iniciar sesión con una contraseña propia de SaleGo. Una vez autenticado, la identidad se valida y puede renovarse durante la sesión en memoria. No se prueba ni acredita acceso real hasta ejecutar la prueba física.
+
+### Recordar sesión en el dispositivo (opcional, Expo Go)
+
+Desde mobile y con Metro detenido:
+
+```powershell
+npx.cmd @expo/agent-cli install expo-secure-store
+node scripts/enable-secure-session.cjs
+npx.cmd @expo/agent-cli status
+node scripts/check-syntax.cjs
+npx.cmd expo start --go --lan --clear
+```
+
+El script comprueba que el paquete exista e instala únicamente el adaptador de código local ignorado. No cambia Firebase. La instalación del paquete modifica package.json/package-lock.json en el PC: conservarlos para validar y consolidar con el fundador antes de la siguiente actualización (no enviar .env.local, archivos de configuración Firebase ni secretos). Si no se instala el adaptador, la app continúa con la sesión solo en memoria. El SDK 58 de expo-secure-store está incluido en Expo Go; comprobar el dispositivo.
+
+En Mi cuenta, seleccionar Recordar sesión antes de entrar; confirmar perfil, cerrar totalmente Expo Go, reabrir y esperar el lookup de Firebase, probar expiración/renovación, cierre de sesión, reinicio y recuperación de cuenta. Si la sesión no puede comprobarse, no muestra una identidad antigua. Si el almacenado/borrado falla, muestra error y permite reintentar. Las cuentas locales siguen sin vincular datos ni permisos. La bóveda usa Keychain/Keystore, disponibilidad y acceso cuando desbloqueado, no AsyncStorage. No exportar, inspeccionar ni copiar tokens.
+
+### Futuro Google nativo (NO ejecutar en Expo Go)
+
+Solo tras tener un dispositivo/build compatible y autorización: verificar proyecto salego-beta y asociar exclusivamente apps beta con identificadores de bundle/package propios y clientes OAuth correspondientes. Habilitar Google únicamente en el proyecto beta; no modificar proveedor/proyecto de producción. Seguir [guía Expo del paquete Google](https://react-native-google-signin.github.io/docs/setting-up/expo); instalar con Expo Agent CLI en una copia de desarrollo independiente, configurar el plugin y archivos públicos locales (no commitear esos archivos ni ningún secreto), ID de cliente web/iOS públicos y bandera EXPO_PUBLIC_SALEGO_GOOGLE_BETA_ENABLED=true únicamente en build de pruebas. Después copiar native-auth/google-native.native.ts.template a src/salego/google-native.native.ts (ignorado), construir un development build firmado y validar. El adaptador hace el selector Google nativo y usa únicamente su ID token con el flujo Firebase signInWithIdp, sin scopes adicionales, sin cuenta vinculada automáticamente, sin almacenar credencial Google ni dar permisos. Cancelación no autentica. Probar identidad real, conflicto de métodos, revocación, restauración y cierre antes de distribución. No sustituir por soluciones de redirect no soportadas en Expo Go.
+
+Pruebas de lógica en MX-20: 121/121; respuestas y almacenamiento simulados. No hay prueba real de Google, Keychain, compilación TSX ni smoke desde este entorno. La rama normal no exige instalar SecureStore o Google.
+
 ## MX-19 · Dashboard y gestión de promociones
 
 1. Mi cuenta → Empresas → Dashboard. Comprueba que sus contadores corresponden solo a borradores del dispositivo, que las fechas de vencimiento son correctas y que los accesos abren el filtro correspondiente.

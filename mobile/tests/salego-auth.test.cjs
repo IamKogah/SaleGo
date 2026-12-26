@@ -137,3 +137,50 @@ test('MX-19 diagnóstico de PC aplica precedencia local sin escribir ni registra
   assert.equal(fs.readFileSync(file,'utf8'),source);
  }finally{fs.rmSync(dir,{recursive:true,force:true})}
 });
+
+test('MX-20 intercambio real de credencial Google exige proyecto aislado y proveedor confirmado',async()=>{
+ const google={...session,providerId:'google.com',email};
+ const lookup={users:[{localId:'uid1',email,emailVerified:true,providerUserInfo:[{providerId:'google.com'}]}]};
+ const a=mock([{projectId:'salego-beta'},google,lookup]);
+ const token='header.payload.signature';
+ const result=await a.client.googleSession(token);
+ assert.equal(result.status,'verified');
+ assert.equal(result.provider,'google.com');
+ assert.equal(result.refreshToken,session.refreshToken);
+ assert.deepEqual(result.profile,{uid:'uid1',email,expiresAt:3610000});
+ assert.deepEqual(a.calls.map(c=>c.path),['/v1/projects','/v1/accounts:signInWithIdp','/v1/accounts:lookup']);
+ assert.equal(a.calls[1].body.postBody,'id_token=header.payload.signature&providerId=google.com');
+ assert.equal(a.calls[1].body.returnIdpCredential,false);
+ assert.equal(a.calls[1].body.idToken,undefined); // no account linking
+});
+test('MX-20 bloquea token Google inválido, proyecto incorrecto y colisión antes de mostrar identidad',async()=>{
+ const a=mock([]);await assert.rejects(a.client.googleSession('bad'),{code:'INVALID_IDP_RESPONSE'});assert.equal(a.calls.length,0);
+ const b=mock([{projectId:'production'}]);await assert.rejects(b.client.googleSession('a.b.c'),{code:'WRONG_PROJECT'});assert.equal(b.calls.length,1);
+ const c=mock([{projectId:'salego-beta'},{needConfirmation:true,pendingToken:'test'}]);await assert.rejects(c.client.googleSession('a.b.c'),{code:'NEED_CONFIRMATION'});assert.equal(c.calls.length,2);
+ const d=mock([{projectId:'salego-beta'},{...session,providerId:'google.com',email},verified]);await assert.rejects(d.client.googleSession('a.b.c'),{code:'INVALID_IDP_RESPONSE'});
+});
+test('MX-20 login de sesión conserva refresh exclusivamente para controlador; no cambia salida anterior',async()=>{
+ const a=mock([{projectId:'salego-beta'},session,verified]);
+ const result=await a.client.loginSession(email,password);
+ assert.deepEqual(result,{status:'verified',profile:{uid:'uid1',email,expiresAt:3610000},provider:'password',refreshToken:session.refreshToken});
+});
+test('MX-20 renovación valida proyecto, UID y verificación antes de devolver sesión rotada',async()=>{
+ const calls=[];
+ const replies=[{projectId:'132333756407'},{token_type:'Bearer',project_id:'132333756407',user_id:'uid1',expires_in:'3600',id_token:'new-token',refresh_token:'rotated'},verified];
+ const c=auth.createAuth({enabled:'true',key,now:()=>10000,fetcher:async(url,opts)=>{calls.push({url:new URL(url),body:opts.body,headers:opts.headers});return {ok:true,json:async()=>replies.shift()}}});
+ const r=await c.refreshSession({uid:'uid1',provider:'password',refreshToken:'old-token'});
+ assert.equal(r.refreshToken,'rotated');
+ assert.equal(calls[1].url.hostname,'securetoken.googleapis.com');
+ assert.equal(calls[1].body,'grant_type=refresh_token&refresh_token=old-token');
+ assert.equal(calls[1].headers['Content-Type'],'application/x-www-form-urlencoded');
+ assert.equal(calls[2].url.pathname,'/v1/accounts:lookup');
+});
+test('MX-20 renovación impide UID o proyecto diferente sin nueva consulta a cuenta',async()=>{
+ for(const [project_id,user_id] of [['132333756408','uid1'],['132333756407','uid2']]){
+  let count=0;
+  const replies=[{projectId:'salego-beta'},{token_type:'Bearer',project_id,user_id,expires_in:'3600',id_token:'new-token',refresh_token:'rotated'}];
+  const c=auth.createAuth({enabled:'true',key,fetcher:async()=>{count++;return {ok:true,json:async()=>replies.shift()}}});
+  await assert.rejects(c.refreshSession({uid:'uid1',provider:'password',refreshToken:'old-token'}),{code:'WRONG_PROJECT'});
+  assert.equal(count,2);
+ }
+});
