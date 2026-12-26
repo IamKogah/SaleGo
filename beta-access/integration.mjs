@@ -41,6 +41,12 @@ export function current(rows, now = new Date()) {
 }
 
 // The mobile app compiled for the web, only when the deployment includes it. Same private gate.
+const returnCookie='__Host-salego-beta-app';
+function hop(response,location,cookie){
+  const headers=new Headers(response.headers);
+  headers.delete('Content-Type');headers.set('Location',location);headers.append('Set-Cookie',cookie);
+  return new Response(null,{status:303,headers});
+}
 const inApp=path=>path==='/app'||path.startsWith('/app/');
 const appLink=`<script>addEventListener('DOMContentLoaded',()=>{const a=document.createElement('a');a.href='/app/';a.textContent='Nueva versión de SaleGo · Abrir →';a.style.cssText='display:block;padding:12px 16px;text-align:center;font-weight:700;background:#e9bd70;color:#171719;text-decoration:none';document.body.prepend(a)})</script>`;
 export default {
@@ -85,6 +91,14 @@ export default {
       }
     });
     const path=new URL(request.url).pathname;
+    if(env.webApp){
+      // Without a session, opening the app leads to the sign-in page and back. The cookie is only a destination hint.
+      const wanted=request.headers.get('cookie')?.split(';').some(c=>c.trim()===returnCookie+'=1');
+      if(response.status===401 && request.method==='GET' && (path==='/app'||path==='/app/'))
+        return hop(response,'/',returnCookie+'=1; Path=/; Max-Age=900; Secure; HttpOnly; SameSite=Lax');
+      if(wanted && response.status===303 && response.headers.get('Location')==='/' && /^\/_beta\/(google\/)?callback$/.test(path))
+        return hop(response,'/app/',returnCookie+'=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax');
+    }
     if(env.webApp && response.ok && inApp(path)){
       // Only Firebase sign-in is reachable besides this origin. File names carry a content hash.
       if(path.startsWith('/app/_expo/')||path.startsWith('/app/assets/'))response.headers.set('Cache-Control','private, max-age=86400');

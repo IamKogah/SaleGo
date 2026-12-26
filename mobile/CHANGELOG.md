@@ -2,6 +2,11 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-38.1 · Entrada directa a la web nueva
+
+- Abrir `/app/` sin sesión mostraba «Sin acceso.». Ahora lleva a la pantalla de entrada y, al iniciar sesión, vuelve a `/app/`. El acceso sigue siendo privado y los permisos no cambian.
+- Beta 66 aprobadas (1 nueva), 2 omitidas; el conjunto del panel pasa a 42. Pendiente: publicar.
+
 ## 26/12/2026 — MX-38 · Diseño de la web para computador
 
 - Desde 1.000 px de ancho, la web usa menú lateral, descuentos en dos o tres columnas, mapa con la lista al lado, y compras e ingresos en columnas. Las fichas se abren en una ventana centrada.
