@@ -46,7 +46,7 @@ function memberFavorites(value,programs,campaigns,convenios,day){
   for(const item of [...campaigns,...convenios].filter(x=>x.programId===p.id&&saved.includes(memberKey(p.id,x.id)))){
    const fresh=recent.find(x=>x.id===item.id);
    if(fresh)live.push({program:p,item:fresh});
-   else archived.push({key:memberKey(p.id,item.id),name:item.name,provider:p.name});
+   else archived.push({key:memberKey(p.id,item.id),name:item.name,provider:p.name,kind:p.kind});
   }
  }
  return {live,archived};

@@ -25,6 +25,23 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-16 · Pruebas de cuenta y billetera
+
+Mi cuenta permite acceder como invitado sin cambiar datos del dispositivo. El código de correo (registro, recuperación, verificación y acceso temporal) queda **deshabilitado por defecto**. No se habilitó el proveedor y no se prueban cuentas reales todavía. Google se presenta como opción pendiente: requiere configurar un proveedor OAuth y una compilación de desarrollo; las bibliotecas nativas de Google no están incluidas en Expo Go.
+
+Para una prueba posterior **autorizada** de correo, primero confirmar en Firebase Console el proyecto aislado `salego-beta`, plan Spark, acceso Firestore denegado y el propósito exclusivo de pruebas de identidad. Revisar admisión privada, límites de registro, política de privacidad y eliminación/retención de cuentas. No activar proveedores ni probar datos personales hasta aprobar ese alcance. Habilitar Email/Password solo en el proyecto autorizado, con verificación de correo. Usar la Web API key pública de esa aplicación (no una cuenta de servicio ni secretos) en `mobile/.env.local`:
+
+```dotenv
+EXPO_PUBLIC_SALEGO_AUTH_BETA_ENABLED=true
+EXPO_PUBLIC_SALEGO_BETA_FIREBASE_API_KEY=REEMPLAZAR_CON_CLAVE_PUBLICA_DEL_PROYECTO_BETA
+```
+
+El archivo local está ignorado por Git. Las variables EXPO_PUBLIC son visibles en el bundle, nunca introducir secretos. Reiniciar Metro. El cliente exige el ID de proyecto devuelto por el endpoint público de Identity Toolkit antes de enviar credenciales. Si no confirma salego-beta, queda bloqueado. Probar con un correo de pruebas autorizado, verificar correo, iniciar sesión, recuperar contraseña y cerrar sesión. La identidad es temporal (máximo una hora o hasta reiniciar); el almacenamiento local no se asocia al usuario. No se otorga acceso a Firestore, perfiles privados o suscripciones. No se sustituye el control de admisión de la beta web.
+
+En Expo Go sin configuración, probar la pantalla de Mi cuenta, las opciones de registro deshabilitado, el mensaje Google y seguir como invitado. En Billetera: agregar una comuna, luego una compañía; verificar buscadores independientes, guardados existentes, vuelta desde detalle y los filtros de Inicio, Mis beneficios y Favoritos.
+
+Referencias: [Firebase Auth REST](https://firebase.google.com/docs/reference/rest/auth/), [configuración pública de Identity Toolkit](https://docs.cloud.google.com/identity-platform/docs/reference/rest/v1/TopLevel/getProjects), [Google authentication en Expo](https://docs.expo.dev/guides/google-authentication/).
+
 ## Validación antes de la beta
 
 - `npm run sync:native`: importa catálogo, suplementos, locales, SVG, iconos bancarios y reglas lifecycle696 de la web local; no modifica la web.

@@ -7,15 +7,15 @@ import type {Benefit} from './types';
 import {core} from './types';
 import MemberBenefitCard from './MemberBenefitCard';
 import {experience} from './experience-types';
-import {NavigationRow,Panel,Segments} from './ReferenceUI';
-import {wallet,programs,programCampaigns,publishedConvenios,WalletCard,CardType,Program,ProgramFilter,CampaignNotice,ProgramConvenio} from './wallet-types';
+import {NavigationRow,Panel} from './ReferenceUI';
+import {wallet,programs,programCampaigns,publishedConvenios,WalletCard,CardType,Program,CampaignNotice,ProgramConvenio} from './wallet-types';
 
 type Palette={bg:string;surface:string;stub:string;ink:string;muted:string;line:string;gold:string;active:string;input:string;green:string;glow:string};
 type Props={
  p:Palette; banks:string[]; allBanks:string[]; cards:WalletCard[]; star:string; selectedPrograms:string[]; day:string; rows:Benefit[];
  onAdd:(c:WalletCard)=>void; onRemove:(c:WalletCard)=>void; onStar:(id:string)=>void; onToggleProgram:(id:string)=>void;
  onBrowse:(bank:string)=>void; onMove:(card:WalletCard,delta:number)=>void; renderCoupon:(o:Benefit)=>React.ReactNode;
- BankMark:React.ComponentType<{bank:string;size?:number;p:Palette}>; initialScreen?:'cards'|'programs'|'campaigns'; ready:boolean;memberSaved:string[];toggleMember:(id:string)=>void;goBenefits:()=>void;
+ BankMark:React.ComponentType<{bank:string;size?:number;p:Palette}>; initialScreen?:'cards'|'programs'|'campaigns'; initialProgramKind?:Program['kind']; ready:boolean;memberSaved:string[];toggleMember:(id:string)=>void;goBenefits:()=>void;
 };
 const colors:Record<string,string>={'Santander':'#DB071B','BancoEstado':'#D94D00','Bci':'#0051C4','Banco Falabella':'#008346','MACHBANK':'#7026BC','Mercado Pago':'#0086BD','Banco de Chile':'#103371','Itaú':'#D76000','Scotiabank':'#B41538','Tenpo':'#00685F','Banco BICE':'#204E92','Banco Security':'#503B85'};
 const label=(c:WalletCard)=>[c.type,c.network,c.tier,c.plan].filter(Boolean).join(' · ')||'Banco';
@@ -72,7 +72,7 @@ export default function WalletScreen(props:Props){
  const [chosen,setChosen]=useState<string>(''),[query,setQuery]=useState(''),[type,setType]=useState<CardType|''>(''),[network,setNetwork]=useState(''),[tier,setTier]=useState(''),[plan,setPlan]=useState('');
  const [opened,setOpened]=useState(''),[showAll,setShowAll]=useState(false);
  const [programOpened,setProgramOpened]=useState(''),[programQuery,setProgramQuery]=useState('');
- const [programFilter,setProgramFilter]=useState<ProgramFilter>('all'),[onlySavedPrograms,setOnlySavedPrograms]=useState(false);
+ const [programFilter,setProgramFilter]=useState<Program['kind']>(props.initialProgramKind||'municipal'),[onlySavedPrograms,setOnlySavedPrograms]=useState(false);
  const [benefitCategory,setBenefitCategory]=useState(''),[benefitQuery,setBenefitQuery]=useState('');
  const [programOrigin,setProgramOrigin]=useState<'cards'|'programs'>('programs'),[campaignOrigin,setCampaignOrigin]=useState<'cards'|'programs'>('cards');
  const deck=wallet.deck(cards,banks,star);
@@ -85,7 +85,7 @@ export default function WalletScreen(props:Props){
  const benefits=wallet.programBenefitView(programCampaigns,publishedConvenios,day,activeProgram?.id||'',benefitCategory,benefitQuery);
  const allPublished=activeProgram?wallet.programConvenios(publishedConvenios,day,activeProgram.id):[];
  const programLinks=(activeProgram?.links||[]).filter(link=>core.safeURL(link.url)&&!allPublished.some(item=>item.url===link.url));
- const goPrograms=(onlySaved=false,kind:ProgramFilter='all')=>{setProgramOpened('');setProgramQuery('');setProgramFilter(kind);setOnlySavedPrograms(onlySaved);setScreen('programs');};
+ const goPrograms=(kind:Program['kind'],onlySaved=false)=>{setProgramOpened('');setProgramQuery('');setProgramFilter(kind);setOnlySavedPrograms(onlySaved);setScreen('programs');};
  const openProgram=(id:string)=>{setProgramOrigin(screen==='cards'?'cards':'programs');setBenefitCategory('');setBenefitQuery('');setProgramOpened(id);setScreen('programs');};
  const backPrograms=()=>{if(activeProgram){setProgramOpened('');if(programOrigin==='cards')setScreen('cards');}else setScreen('cards');};
  const openCampaigns=()=>{setCampaignOrigin(screen==='programs'?'programs':'cards');setScreen('campaigns');};
@@ -117,15 +117,18 @@ export default function WalletScreen(props:Props){
    {campaigns.length?campaigns.map(benefitCard):panel(hint('No hay campañas especiales revisadas recientemente. Consulta las fuentes de tus programas.'))}
   </>}
   {screen==='cards'&&!active&&<>
-   <Panel p={p} style={{gap:5}}><NavigationRow p={p} icon="ranking" title="Mis beneficios" subtitle={banks.length+' bancos · '+(municipal.saved.length+telecom.saved.length)+' membresías guardadas'} onPress={goBenefits}/></Panel>
+   <Panel p={p} style={{gap:5}}><NavigationRow p={p} icon="ranking" title="Mis beneficios" subtitle={banks.length+' bancos · '+municipal.saved.length+' vecinales · '+telecom.saved.length+' telefonía'} onPress={goBenefits}/></Panel>
    <View style={[rowsStyle,{justifyContent:'space-between'}]}><Text style={{color:p.ink,fontSize:18,fontWeight:'800'}}>Mis bancos</Text><Action text="+ Agregar" p={p} onPress={begin}/></View>
    {deck.length?<View style={{overflow:'visible'}}>{deck.map((c,i)=><Pressable key={wallet.key(c)} accessibilityRole="button" accessibilityLabel={c.bank+' '+label(c)} onPress={()=>{setOpened(wallet.key(c));setShowAll(false)}} style={{height:i===deck.length-1?undefined:55,zIndex:i,overflow:'visible'}}><Face card={c} p={p} Mark={BankMark} star={star===wallet.key(c)}/></Pressable>)}</View>:panel(<>{header('Agrega tu primer banco')}{hint('Registra tus tarjetas sin número, CVV ni claves.')}<Action p={p} text="Agregar banco o tarjeta" onPress={begin} icon="add-circle-outline" active/></>)}
    {deck.length>0&&hint('Toca una tarjeta para consultar sus beneficios.')}
-   <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap',marginTop:8}]}>{header('Membresías')}<Action text="+ Agregar" p={p} onPress={()=>goPrograms()}/></View>
-   <View style={s.wrap}><Action text={'Guardadas ('+(municipal.saved.length+telecom.saved.length)+')'} icon="checkmark-circle-outline" p={p} onPress={()=>goPrograms(true)}/><Action text="Vecinales" icon="location-outline" p={p} onPress={()=>goPrograms(false,'municipal')}/><Action text="Telefonía" icon="phone-portrait-outline" p={p} onPress={()=>goPrograms(false,'telefonia')}/></View>
-   {!!municipal.saved.length&&<>{header('Municipalidades')}{programStack(municipal.saved)}</>}
-   {!!telecom.saved.length&&<>{header('Telecomunicaciones')}{programStack(telecom.saved)}</>}
-   {!municipal.saved.length&&!telecom.saved.length&&hint('Guarda tu tarjeta vecinal o tu compañía de telecomunicaciones para consultar los convenios desde la billetera.')}
+   <Panel p={p} style={{gap:12}}>
+    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="location-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Tarjetas vecinales')}{hint(municipal.saved.length+' guardadas')}</View></View><Action text="Agregar comuna" icon="add" p={p} onPress={()=>goPrograms('municipal')}/></View>
+    {municipal.saved.length?programStack(municipal.saved):hint('Encuentra convenios de tu comuna o región.')}
+   </Panel>
+   <Panel p={p} style={{gap:12}}>
+    <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><View style={[rowsStyle,{flex:1,minWidth:160}]}><Ionicons name="phone-portrait-outline" size={21} color={p.gold}/><View style={{flex:1,gap:3}}>{header('Telecomunicaciones')}{hint(telecom.saved.length+' guardadas')}</View></View><Action text="Agregar compañía" icon="add" p={p} onPress={()=>goPrograms('telefonia')}/></View>
+    {telecom.saved.length?programStack(telecom.saved):hint('Encuentra beneficios de tus servicios de telefonía e internet.')}
+   </Panel>
    <Action text="Campañas con requisitos" icon="pricetag-outline" p={p} onPress={openCampaigns}/>
   </>}
   {screen==='cards'&&active&&<>
@@ -150,16 +153,16 @@ export default function WalletScreen(props:Props){
    <Action p={p} text="Cancelar" onPress={()=>setScreen('cards')}/>
   </>)}
   {screen==='programs'&&!activeProgram&&<>
-   {header('Explorar convenios')}
-   <Segments p={p} value={programFilter} options={[{id:"all",label:"Todas"},{id:"municipal",label:"Vecinales"},{id:"telefonia",label:"Telefonía"}]} onChange={v=>setProgramFilter(v as ProgramFilter)}/>
+   {header(programFilter==='municipal'?'Explorar tarjetas vecinales':'Explorar compañías')}
+   {hint(programFilter==='municipal'?'Selecciona tu comuna o región.':'Selecciona tu compañía de telecomunicaciones.')}
    <View style={rowsStyle}>
-    <TextInput accessibilityLabel="Buscar comuna, región o compañía" value={programQuery} onChangeText={setProgramQuery} placeholder="Comuna, región o compañía" placeholderTextColor={p.muted} style={[s.input,{flex:1,color:p.ink,borderColor:p.line,backgroundColor:p.input}]} autoCorrect={false}/>
+    <TextInput accessibilityLabel={programFilter==='municipal'?'Buscar comuna o región':'Buscar compañía'} value={programQuery} onChangeText={setProgramQuery} placeholder={programFilter==='municipal'?'Comuna o región':'Compañía'} placeholderTextColor={p.muted} style={[s.input,{flex:1,color:p.ink,borderColor:p.line,backgroundColor:p.input}]} autoCorrect={false}/>
     {!!programQuery&&<Action text="Limpiar" p={p} onPress={()=>setProgramQuery('')}/>}
    </View>
-   <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><Action text="Solo guardadas" icon={onlySavedPrograms?'checkmark-circle':'checkmark-circle-outline'} p={p} active={onlySavedPrograms} onPress={()=>setOnlySavedPrograms(v=>!v)}/>{hint(directory.count+(directory.count===1?' tarjeta':' tarjetas'))}</View>
-   {!!directory.groups.length&&<>{header('Tarjetas vecinales')}{directory.groups.map(group=><View key={group.region} style={{gap:10}}>{header(group.region+' · '+group.items.length)}{programStack(group.items)}</View>)}</>}
-   {!!directory.companies.length&&<>{header('Telecomunicaciones')}{programStack(directory.companies)}</>}
-   {!directory.count&&panel(<>{header('Sin resultados')}{hint(onlySavedPrograms?'No hay tarjetas guardadas que coincidan con la selección.':'Prueba otra comuna, región o compañía.')}{onlySavedPrograms&&<Action text="Ver todas" p={p} onPress={()=>setOnlySavedPrograms(false)}/>}</>)}
+   <View style={[rowsStyle,{justifyContent:'space-between',flexWrap:'wrap'}]}><Action text="Solo guardadas" icon={onlySavedPrograms?'checkmark-circle':'checkmark-circle-outline'} p={p} active={onlySavedPrograms} onPress={()=>setOnlySavedPrograms(v=>!v)}/>{hint(directory.count+(programFilter==='municipal'?(directory.count===1?' comuna':' comunas'):(directory.count===1?' compañía':' compañías')))}</View>
+   {!!directory.groups.length&&<>{directory.groups.map(group=><View key={group.region} style={{gap:10}}>{header(group.region+' · '+group.items.length)}{programStack(group.items)}</View>)}</>}
+   {!!directory.companies.length&&programStack(directory.companies)}
+   {!directory.count&&panel(<>{header('Sin resultados')}{hint(onlySavedPrograms?'No hay tarjetas guardadas que coincidan con la selección.':programFilter==='municipal'?'Prueba otra comuna o región.':'Prueba otra compañía.')}{onlySavedPrograms&&<Action text="Ver todas" p={p} onPress={()=>setOnlySavedPrograms(false)}/>}</>)}
    {hint('Toca una tarjeta para consultar convenios y guardarla. Son accesos de SaleGo, no credenciales oficiales ni medios de pago.')}
    <Action text="Campañas con requisitos" icon="pricetag-outline" p={p} onPress={openCampaigns}/>
   </>}

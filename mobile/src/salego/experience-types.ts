@@ -8,5 +8,5 @@ export const experience:{
  offerContext:(offer:Benefit,day:string,mode:OfferContext['mode'])=>OfferContext|null;
  memberKey:(programId:string,id:string)=>string;
  cleanMemberFavorites:(value:unknown,programs:Program[],campaigns:CampaignNotice[],convenios:ProgramConvenio[])=>string[];
- memberFavorites:(value:unknown,programs:Program[],campaigns:CampaignNotice[],convenios:ProgramConvenio[],day:string)=>{live:MemberItem<CampaignNotice|ProgramConvenio>[];archived:{key:string;name:string;provider:string}[]};
+ memberFavorites:(value:unknown,programs:Program[],campaigns:CampaignNotice[],convenios:ProgramConvenio[],day:string)=>{live:MemberItem<CampaignNotice|ProgramConvenio>[];archived:{key:string;name:string;provider:string;kind:Program['kind']}[]};
 }=require('./experience-core');

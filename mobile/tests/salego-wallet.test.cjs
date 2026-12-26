@@ -303,6 +303,19 @@ test('MX-15 favoritos de membresías guardados, deduplicados y archivados sin co
  const jan=ux.memberFavorites(saved,programs,campaigns,convenios,'2027-01-02');
  assert.equal(jan.live.length,0);
  assert.equal(jan.archived.length,2);
+ assert.ok(jan.archived.every(x=>x.kind==='telefonia'));
  assert.ok(jan.archived.every(x=>!('discount' in x)&&!('offerLabel' in x)));
  assert.deepEqual(ux.cleanMemberFavorites(null,programs,campaigns,convenios),[]);
+});
+
+
+test('MX-16 vecinales y telecomunicaciones conservan selecciones en directorios independientes',()=>{
+ const selected=['las-condes','movistar','wom'];
+ const m=w.programDirectory(programs,selected,{kind:'municipal',onlySaved:true});
+ const t=w.programDirectory(programs,selected,{kind:'telefonia',onlySaved:true});
+ assert.deepEqual(m.groups.flatMap(x=>x.items.map(p=>p.id)),['las-condes']);
+ assert.equal(m.companies.length,0);
+ assert.deepEqual(t.companies.map(p=>p.id).sort(),['movistar','wom']);
+ assert.equal(t.groups.length,0);
+ assert.deepEqual(w.cleanProgramIds(programs,selected),selected);
 });

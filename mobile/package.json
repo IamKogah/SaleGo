@@ -28,7 +28,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "sync:native": "node scripts/sync-salego-native.cjs",
-    "test:native": "node --test tests/salego-native.test.cjs tests/salego-wallet.test.cjs tests/salego-reference.test.cjs"
+    "test:native": "node --test tests/salego-native.test.cjs tests/salego-wallet.test.cjs tests/salego-reference.test.cjs tests/salego-auth.test.cjs"
   },
   "private": true
 }

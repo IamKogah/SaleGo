@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Image, Linking, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
+import { Alert, AppState, Image, Linking, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -7,9 +7,10 @@ import { SvgXml } from 'react-native-svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Benefit, brand, core, dataset } from './types';
 import WalletScreen from './Wallet';
-import { wallet, programs, programCampaigns, publishedConvenios, WalletCard } from './wallet-types';
+import { wallet, programs, programCampaigns, publishedConvenios, WalletCard, Program } from './wallet-types';
 import { darkPalette, lightPalette, Palette, RefIcon, RefIconName, Segments, RButton, Panel, NavigationRow, Head, Hint, RText } from './ReferenceUI';
 import { FavoritesScreen, SavingsScreen, AccountScreen } from './ReferenceScreens';
+import type {AuthProfile} from './auth-types';
 import { Entry, Extra, screenCore } from './screens-types';
 import { Subscriptions, subscriptionCore } from './subscription-types';
 import MyBenefits from './MyBenefits';
@@ -93,6 +94,15 @@ export default function SaleGo(){
  const [extra,setExtra]=useState<Extra>(()=>screenCore.cleanExtra(null,core.day())),[planSeed,setPlanSeed]=useState(''),[planVisit,setPlanVisit]=useState(0);
  const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null);
  const [walletCards,setWalletCards]=useState<WalletCard[]>([]),[walletStar,setWalletStar]=useState(''),[selectedPrograms,setSelectedPrograms]=useState<string[]>([]);
+ const [authProfile,setAuthProfile]=useState<AuthProfile|null>(null);
+ useEffect(()=>{
+  if(!authProfile)return;
+  const expire=()=>{if(Date.now()>=authProfile.expiresAt)setAuthProfile(current=>current===authProfile?null:current)};
+  const timer=setTimeout(expire,Math.max(0,authProfile.expiresAt-Date.now()));
+  const listener=AppState.addEventListener('change',state=>{if(state==='active')expire()});
+  return()=>{clearTimeout(timer);listener.remove()};
+ },[authProfile]);
+ const [walletProgramKind,setWalletProgramKind]=useState<Program['kind']>('municipal');
  const [walletScreen,setWalletScreen]=useState<'cards'|'programs'|'campaigns'>('cards'),[walletVisit,setWalletVisit]=useState(0);
  useEffect(()=>{let active=true;AsyncStorage.getItem(key).then(raw=>{
    if(!active||!raw)return;const data=JSON.parse(raw);
@@ -127,7 +137,7 @@ export default function SaleGo(){
  const filterBank=(b:string)=>{setBank(v=>v===b?'':b);setTab('Inicio');setMine(false)};
  const goTab=(t:Tab)=>{setTab(t);setSheet(null);if(t!=='Favoritos')setPlanSeed('');if(t==='Billetera'){setWalletScreen('cards');setWalletVisit(v=>v+1);scroll.current?.scrollTo({y:0,animated:false})}if(t==='Mi ahorro'&&tab!=='Mi ahorro')setSavingsSeed(null)};
  const goSavingsFromOffer=(o:Benefit,mode:OfferContext['mode'])=>{const context=experience.offerContext(o,today,mode);if(!context)return;setSavingsSeed(context);setSavingsVisit(v=>v+1);setTab('Mi ahorro');setSheet(null);setPlanSeed('')};
- const openPrograms=()=>{setTab('Billetera');setSheet(null);setWalletScreen('programs');setWalletVisit(v=>v+1)};
+ const openPrograms=(kind:Program['kind'])=>{setWalletProgramKind(kind);setTab('Billetera');setSheet(null);setWalletScreen('programs');setWalletVisit(v=>v+1)};
  const openCampaigns=()=>{setTab('Billetera');setSheet(null);setWalletScreen('campaigns');setWalletVisit(v=>v+1)};
  const addWalletCard=(c:WalletCard)=>{
    setBanks(v=>v.includes(c.bank)?v:[...v,c.bank]);
@@ -191,13 +201,13 @@ export default function SaleGo(){
    </>}
    {tab==='Billetera'&&<>
     <Label p={p} style={styles.title}>Mi billetera</Label>
-    <WalletScreen key={walletVisit} initialScreen={walletScreen} ready={ready} p={p} BankMark={BankMark} banks={banks} allBanks={banksAll} cards={walletCards} star={walletStar} selectedPrograms={selectedPrograms} day={today} rows={live}
+    <WalletScreen key={walletVisit} initialScreen={walletScreen} initialProgramKind={walletProgramKind} ready={ready} p={p} BankMark={BankMark} banks={banks} allBanks={banksAll} cards={walletCards} star={walletStar} selectedPrograms={selectedPrograms} day={today} rows={live}
      onAdd={addWalletCard} onRemove={removeWalletCard} onStar={setWalletStar} onToggleProgram={id=>setSelectedPrograms(v=>wallet.toggleProgram(programs,v,id))} onBrowse={browseWalletBank} onMove={moveWalletCard} renderCoupon={renderCoupon} memberSaved={memberSaved} toggleMember={toggleMember} goBenefits={()=>goTab('Mis beneficios')}/>
    </>}
    {tab==='Mis beneficios'&&<><Pressable accessibilityRole="button" onPress={()=>goTab('Billetera')} style={{alignSelf:'flex-start',paddingVertical:5}}><Label p={p} style={{color:p.gold,fontWeight:'700'}}>‹ Mi billetera</Label></Pressable><Label p={p} style={styles.title}>Mis beneficios</Label>{ready?<MyBenefits p={p} day={today} rows={live} banks={banks} cards={walletCards} selectedPrograms={selectedPrograms} renderCoupon={renderCoupon} goWallet={()=>goTab('Billetera')} memberSaved={memberSaved} toggleMember={toggleMember}/>:hint('Cargando tus beneficios…')}</>}
    {tab==='Favoritos'&&<><Label p={p} style={styles.title}>Tus favoritos</Label>{ready?<FavoritesScreen key={planVisit} p={p} all={all} saved={saved} banks={banks} cards={walletCards} today={today} extra={extra} patch={setExtra} renderCoupon={renderCoupon} seed={planSeed} clearSeed={()=>setPlanSeed('')} openOffer={open} memberSaved={memberSaved} toggleMember={toggleMember} goDiscover={()=>{reset();goTab('Inicio')}} goBenefits={()=>goTab('Mis beneficios')}/>:hint('Cargando favoritos…')}</>}
    {tab==='Mi ahorro'&&<><Label p={p} style={styles.title}>Mi ahorro</Label>{ready?<SavingsScreen key={savingsVisit} p={p} today={today} seed={savingsSeed} openOffer={open} all={all} entries={entries} setEntries={setEntries} extra={extra} patch={setExtra} onJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})}/>:hint('Cargando ahorro…')}</>}
-   {tab==='Mi cuenta'&&<><Label p={p} style={styles.title}>Mi cuenta</Label>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} setTheme={setTheme} goSavings={()=>goTab('Mi ahorro')} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} goBenefits={()=>goTab('Mis beneficios')} goWallet={()=>goTab('Billetera')}/>:hint('Cargando perfil…')}</>}
+   {tab==='Mi cuenta'&&<><Label p={p} style={styles.title}>Mi cuenta</Label>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} setTheme={setTheme} goSavings={()=>goTab('Mi ahorro')} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} authProfile={authProfile} setAuthProfile={setAuthProfile} goBenefits={()=>goTab('Mis beneficios')} goWallet={()=>goTab('Billetera')}/>:hint('Cargando perfil…')}</>}
    {tab!=='Inicio'&&<Label p={p} style={{fontSize:11.7,lineHeight:18,color:p.muted}}>SaleGo es independiente de los bancos. Verifica vigencia, cupos y condiciones en la fuente oficial antes de comprar.</Label>}
   </ScrollView>
   <View style={[styles.nav,{bottom:Math.max(9,insets.bottom),backgroundColor:p.surface,borderColor:p.line}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===(tab==='Mis beneficios'?'Billetera':tab)}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</View>
@@ -206,7 +216,7 @@ export default function SaleGo(){
     <View style={{backgroundColor:p.bg,borderTopLeftRadius:26,borderTopRightRadius:26,borderColor:p.line,borderWidth:1,maxHeight:'83%',paddingBottom:Math.max(insets.bottom,16)}}>
      <View style={[styles.row,{padding:17,justifyContent:'space-between'}]}><Label p={p} style={styles.title}>{sheet==='filters'?'Filtrar por':sheet==='categories'?'Categorías':sheet==='notices'?'Notificaciones':sheet==='detail'?'Beneficio': 'Menú'}</Label><Pressable accessibilityLabel="Cerrar" onPress={()=>setSheet(null)}><Icon name="close-circle-outline" p={p} size={28}/></Pressable></View>
      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingHorizontal:16,paddingBottom:16,gap:14}}>
-      {sheet==='filters'&&<><Label p={p} style={styles.heading}>Banco</Label>{chips(banksAll,bank,setBank)}<Label p={p} style={styles.heading}>Tipo de tarjeta</Label>{chips(['Crédito','Débito','Prepago'],card,setCard)}<Label p={p} style={styles.heading}>Otros convenios</Label><Button p={p} title="Municipalidades y telefonía" icon="ticket-outline" onPress={openPrograms}/><Label p={p} style={styles.heading}>Disponibilidad</Label><Button p={p} title="Solo hoy" active={onlyToday} onPress={()=>{setOnlyToday(!onlyToday);setMine(false);setRanking(false)}}/><Button p={p} title="Borrar filtros" onPress={reset}/><Button p={p} title={'Ver '+rows.length+' beneficios'} active onPress={()=>setSheet(null)}/></>}
+      {sheet==='filters'&&<><Label p={p} style={styles.heading}>Banco</Label>{chips(banksAll,bank,setBank)}<Label p={p} style={styles.heading}>Tipo de tarjeta</Label>{chips(['Crédito','Débito','Prepago'],card,setCard)}<Label p={p} style={styles.heading}>Otros convenios</Label><Button p={p} title="Tarjetas vecinales" icon="location-outline" onPress={()=>openPrograms('municipal')}/><Button p={p} title="Telecomunicaciones" icon="phone-portrait-outline" onPress={()=>openPrograms('telefonia')}/><Label p={p} style={styles.heading}>Disponibilidad</Label><Button p={p} title="Solo hoy" active={onlyToday} onPress={()=>{setOnlyToday(!onlyToday);setMine(false);setRanking(false)}}/><Button p={p} title="Borrar filtros" onPress={reset}/><Button p={p} title={'Ver '+rows.length+' beneficios'} active onPress={()=>setSheet(null)}/></>}
       {sheet==='categories'&&<>{catsAll.map(c=><Button key={c} p={p} title={c} active={cats.includes(c)} onPress={()=>{setCats([c]);setSheet(null)}}/>)}<Button p={p} title="Todas las categorías" onPress={()=>{setCats([]);setSheet(null)}}/></>}
       {sheet==='menu'&&<>{tabs.map(t=><Button p={p} key={t.label} title={t.label} icon={t.menuIcon} onPress={()=>goTab(t.label)}/>)}<Button p={p} title="Mis beneficios" icon="pricetag-outline" onPress={()=>goTab('Mis beneficios')}/><Button p={p} title={dark?'Modo claro':'Modo oscuro'} icon={dark?'sunny-outline':'moon-outline'} onPress={()=>setTheme(dark?'light':'dark')}/></>}
       {sheet==='notices'&&<>{hint('Avisos locales de favoritos que vencen en los próximos tres días.')}{expiring.length?expiring.map(o=><Button key={o.id} title={o.name+' · '+shortDate(o.end)} p={p} onPress={()=>open(o)}/>):hint('No hay favoritos próximos a vencer. No se enviarán notificaciones push en esta beta móvil.')}</>}

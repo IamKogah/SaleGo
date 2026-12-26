@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 25/12/2026 — MX-16 · Cuenta beta y billetera por tipo
+
+- Billetera muestra bancos, tarjetas vecinales y telecomunicaciones como secciones independientes, con sus propios recuentos, buscador, guardados y recorrido de agregar. Los filtros de Inicio abren el directorio elegido. Favoritos separa las fichas vecinales y de telefonía, incluidos los archivados. Mis beneficios conserva sus filtros por tipo. Se preservan todos los IDs, precios y catálogo.
+- Mi cuenta incorpora crear cuenta, iniciar sesión y recuperar acceso por correo, con verificación obligatoria y reenvío. El cliente REST de Firebase se deshabilita por defecto; antes de enviar credenciales comprueba el ID de proyecto contra salego-beta. Solo conserva temporalmente identidad confirmada, no ID token, refresh token ni contraseña; sin autorización a recursos, admisión beta, sincronización, planes o cobros. La opción Google explica que requiere integrar el proveedor y una compilación de desarrollo (no se simula). No se configuró ni habilitó Authentication ni se crearon cuentas reales. No hay dependencias nuevas.
+- 78/78 pruebas de lógica (incluidos casos de error, proyecto erróneo y verificación de correo) con respuestas simuladas y sin llamadas reales al proveedor. TypeScript/Expo CLI no disponibles en este entorno: quedan pendientes sintaxis, typecheck/lint, prueba visual Expo Go y prueba del proveedor en el proyecto autorizado antes de habilitar cuentas. Sin merge, despliegue, cobros, cambios web ni gastos.
+
 ## 25/12/2026 — MX-15.1 · Corrección de sintaxis de Favoritos
 
 - El fundador reportó una pantalla roja de Expo Go: Metro indicó SyntaxError de JSX en ReferenceScreens.tsx (69:2). Se corrigió el carácter de cierre `}` faltante en la condición del botón Mostrar más de favoritos bancarios. Se conservan funcionalidades, datos, precios, catálogo, dependencias y almacenamiento.

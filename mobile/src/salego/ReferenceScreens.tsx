@@ -4,6 +4,8 @@ import {core,Benefit} from './types';
 import {wallet,WalletCard,programs,programCampaigns,publishedConvenios} from './wallet-types';
 import {Extra,Entry,Plan,screenCore} from './screens-types';
 import SubscriptionPanel from './SubscriptionPanel';
+import AccountAccess from './AccountAccess';
+import type {AuthProfile} from './auth-types';
 import {Subscriptions,subscriptionCore} from './subscription-types';
 import {experience,OfferContext} from './experience-types';
 import MemberBenefitCard from './MemberBenefitCard';
@@ -27,6 +29,8 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
  const favs=all.filter(o=>saved.includes(o.id));
  const rows=experience.favoriteView(favs.filter(o=>(!q||core.norm([o.name,o.bank,o.category].join(' ')).includes(core.norm(q)))&&(!only||wallet.matchesWallet(o,banks,cards))&&(!bank||o.bank===bank)&&(!cat||o.category===cat)),period,today);
  const memberships=experience.memberFavorites(memberSaved,programs,programCampaigns,publishedConvenios,today);
+ const memberKind=view==='municipal'?'municipal':'telefonia';
+ const memberLive=memberships.live.filter(x=>x.program.kind===memberKind),memberArchived=memberships.archived.filter(x=>x.kind===memberKind);
  React.useEffect(()=>setLimit(15),[q,period,only,bank,cat,view]);
  const edit=(plan?:Plan,preset='')=>{setEditing(plan?.id||'');setName(plan?.name||preset);setDate(plan?.date||today);setChosen(plan?.offerIds||[]);setEditor(true)};
  const candidates=screenCore.planChoices(all,[...new Set([...saved,...chosen])],date,today);
@@ -37,7 +41,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
   patch(x=>({...x,plans:[...x.plans.filter(v=>v.id!==editing),{id:editing||id(),name:name.trim().slice(0,60),date,offerIds}]}));setEditor(false);clearSeed();
  };
  return <>
-  <Segments p={p} value={view} options={[{id:'bank',label:'Bancos ('+favs.length+')'},{id:'members',label:'Membresías ('+memberSaved.length+')'},{id:'plans',label:'Mis planes'}]} onChange={setView}/>
+  <Segments p={p} value={view} options={[{id:'bank',label:'Bancos ('+favs.length+')'},{id:'municipal',label:'Vecinales'},{id:'telefonia',label:'Telefonía'},{id:'plans',label:'Mis planes'}]} onChange={setView}/>
   {view==='plans'&&<Panel p={p} style={{gap:14}}>
    <Row style={{justifyContent:'space-between'}}><Head p={p}>Mis planes</Head><RButton p={p} title="Crear plan" primary onPress={()=>edit()}/></Row>
    <Hint p={p}>Agrupa favoritos por ocasión o agrega beneficios desde su ficha. Revisa las condiciones antes de pagar.</Hint>
@@ -50,10 +54,10 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
    </View>)}
    {editor&&<View style={{gap:10,borderTopWidth:1,borderColor:p.line,paddingTop:12}}><Head p={p}>Organizar plan</Head><Input p={p} label="Nombre" value={name} onChange={setName} maxLength={60}/><Input p={p} label="Fecha (AAAA-MM-DD)" value={date} onChange={setDate} maxLength={10}/><Hint p={p}>Elige beneficios confirmados para ese día. Los requisitos y cupos se verifican en la fuente.</Hint>{candidates.length?candidates.map(o=><Check key={o.id} p={p} label={o.name+' · '+o.discount} checked={chosen.includes(o.id)} onPress={()=>setChosen(v=>v.includes(o.id)?v.filter(x=>x!==o.id):[...v,o.id])}/>):<Hint p={p}>No hay favoritos disponibles para esta fecha.</Hint>}<RButton p={p} title="Guardar plan" primary onPress={savePlan}/><RButton p={p} title="Cancelar" onPress={()=>{setEditor(false);clearSeed()}}/></View>}
   </Panel>}
-  {view==='members'&&<>
-   {memberships.live.map(({program,item})=>{const k=experience.memberKey(program.id,item.id);return <MemberBenefitCard p={p} day={today} key={k} program={program} item={item} saved onSave={()=>toggleMember(k)}/>})}
-   {!!memberships.archived.length&&<Panel p={p}><Head p={p}>Por verificar</Head><Hint p={p}>Estas fichas guardadas ya no tienen una revisión reciente o publicada.</Hint>{memberships.archived.map(item=><Row key={item.key}><View style={{flex:1}}><RText p={p}>{item.name}</RText><Hint p={p}>{item.provider}</Hint></View><RButton p={p} title="Quitar" onPress={()=>toggleMember(item.key)}/></Row>)}</Panel>}
-   {!memberSaved.length&&<Panel p={p}><Head p={p}>Guarda tus convenios favoritos</Head><Hint p={p}>Toca el corazón de una ficha vecinal o de telefonía.</Hint><RButton p={p} title="Ver mis beneficios" primary onPress={goBenefits}/></Panel>}
+  {(view==='municipal'||view==='telefonia')&&<>
+   {memberLive.map(({program,item})=>{const k=experience.memberKey(program.id,item.id);return <MemberBenefitCard p={p} day={today} key={k} program={program} item={item} saved onSave={()=>toggleMember(k)}/>})}
+   {!!memberArchived.length&&<Panel p={p}><Head p={p}>Por verificar</Head><Hint p={p}>Estas fichas guardadas ya no tienen una revisión reciente o publicada.</Hint>{memberArchived.map(item=><Row key={item.key}><View style={{flex:1}}><RText p={p}>{item.name}</RText><Hint p={p}>{item.provider}</Hint></View><RButton p={p} title="Quitar" onPress={()=>toggleMember(item.key)}/></Row>)}</Panel>}
+   {!memberLive.length&&!memberArchived.length&&<Panel p={p}><Head p={p}>Guarda tus convenios favoritos</Head><Hint p={p}>{view==='municipal'?'Toca el corazón de una ficha vecinal.':'Toca el corazón de una ficha de telecomunicaciones.'}</Hint><RButton p={p} title="Ver mis beneficios" primary onPress={goBenefits}/></Panel>}
   </>}
   {view==='bank'&&<>
   <Row style={{justifyContent:'space-between',marginTop:4}}><Head p={p}>Tu lista de beneficios</Head><Hint p={p}>{rows.length} beneficios</Hint></Row>
@@ -136,15 +140,16 @@ function Disclosure({p,title,children,sub}:{p:Palette;title:string;children:Reac
  const [open,setOpen]=useState(false);
  return <View style={{gap:12}}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>setOpen(!open)} style={ui.row}><View style={{flex:1}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>{title}</RText>{sub&&<Hint p={p}>{sub}</Hint>}</View><RefIcon name={open?'down':'right'} color={p.muted} size={18}/></Pressable>{open&&children}</View>;
 }
-export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavings,build,subscriptions,updateSubscriptions,goBenefits,goWallet}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:'dark'|'light'|'system';setTheme:(v:'dark'|'light'|'system')=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void;goWallet:()=>void}){
+export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavings,build,subscriptions,updateSubscriptions,goBenefits,goWallet,authProfile,setAuthProfile}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:'dark'|'light'|'system';setTheme:(v:'dark'|'light'|'system')=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void;goWallet:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void}){
  const [name,setName]=useState(extra.name),[showPlans,setShowPlans]=useState(false),[feedback,setFeedback]=useState(false);
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7));
  const person=subscriptionCore.subscriptionView(subscriptions,'personas',today);
  const business=subscriptionCore.subscriptionView(subscriptions,'negocios',today);
  const divide=<View style={{height:1,backgroundColor:p.line}}/>;
  return <>
+  <AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile}/>
   <Panel p={p} style={{gap:14}}>
-   <Row style={{gap:13}}><View style={{width:58,height:58,borderRadius:20,backgroundColor:p.active,alignItems:'center',justifyContent:'center'}}><Text style={{fontSize:25,fontWeight:'800',color:p.gold}}>{extra.name.trim().slice(0,1).toUpperCase()||'S'}</Text></View><View style={{flex:1,gap:4}}><RText p={p} style={{fontSize:22,fontWeight:'800'}}>{extra.name||'Tu perfil'}</RText><Hint p={p}>SaleGo Free · perfil local</Hint></View></Row>
+   <Row style={{gap:13}}><View style={{width:58,height:58,borderRadius:20,backgroundColor:p.active,alignItems:'center',justifyContent:'center'}}><Text style={{fontSize:25,fontWeight:'800',color:p.gold}}>{extra.name.trim().slice(0,1).toUpperCase()||'S'}</Text></View><View style={{flex:1,gap:4}}><RText p={p} style={{fontSize:22,fontWeight:'800'}}>{extra.name||'Tu perfil'}</RText><Hint p={p}>Perfil de este dispositivo</Hint></View></Row>
    {divide}<Disclosure p={p} title="Editar perfil"><Input p={p} label="Nombre" value={name} onChange={setName} maxLength={60}/><RButton p={p} primary title="Guardar perfil" onPress={()=>patch(x=>({...x,name:name.trim()}))}/></Disclosure>
   </Panel>
   <Panel p={p} style={{gap:3}}>
@@ -164,7 +169,7 @@ export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavi
    <Head p={p}>Preferencias</Head>
    <Disclosure p={p} title="Intereses" sub="Personaliza el orden de tus beneficios"><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></Disclosure>
    {divide}<Disclosure p={p} title="Apariencia" sub={theme==='dark'?'Oscuro':theme==='light'?'Claro':'Sistema'}><Segments p={p} value={theme} options={[{id:'dark',label:'Oscuro'},{id:'light',label:'Claro'},{id:'system',label:'Sistema'}]} onChange={v=>setTheme(v as 'dark'|'light'|'system')}/></Disclosure>
-   {divide}<Disclosure p={p} title="Privacidad y sesión" sub="Datos almacenados en este dispositivo"><Hint p={p}>Sin sesión vinculada. No se guardan datos en Firebase; no se solicitan números de tarjeta ni claves.</Hint><Hint p={p}>Catálogo web {build}</Hint></Disclosure>
+   {divide}<Disclosure p={p} title="Privacidad y sesión" sub="Datos almacenados en este dispositivo"><Hint p={p}>Tu billetera, favoritos, ahorro y preferencias no se sincronizan ni se vinculan al correo. El acceso beta por correo, si se habilita, usa Firebase Authentication. No pedimos credenciales bancarias ni números de tarjeta.</Hint><Hint p={p}>Catálogo web {build}</Hint></Disclosure>
   </Panel>
   <Panel p={p} style={{gap:10}}>
    <Head p={p}>Ayuda y más</Head>
