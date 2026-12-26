@@ -20,7 +20,8 @@
 - [x] MX-32: código para publicar promociones de comercios con revisión. Servidor beta actualizado y recorrido completo probado por el fundador.
 - [x] MX-33: reportar promociones, confirmación de edad y textos legales preliminares en la app. Probado.
 - [x] MX-34: modo tienda, ícono de 1024 px y revisión automática (`npm run check:store` en `mobile`).
-- [x] MX-35: códigos de canje. Falta actualizar el servidor beta y probar con dos cuentas.
+- [x] MX-35: códigos de canje. Prueba con dos cuentas pospuesta por el fundador.
+- [x] MX-36: la app completa en la web beta, en `/app/`. Falta publicar y probar.
 
 ## Siguiente
 

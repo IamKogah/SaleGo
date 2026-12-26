@@ -1,5 +1,6 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
-import {Alert,AppState,Pressable,TextInput,View} from 'react-native';
+import {AppState,Pressable,TextInput,View} from 'react-native';
+import {Alert} from './alert';
 import {Head,Hint,Input,Palette,Panel,RButton,RefIcon,Row,RText,ui} from './ReferenceUI';
 import {Check,LegalLink} from './LegalTexts';
 import type {AuthProfile} from './auth-types';

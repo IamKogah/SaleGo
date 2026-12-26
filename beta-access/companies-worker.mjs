@@ -19,7 +19,7 @@ export default {
    GOOGLE_CLIENT_ID:env.GOOGLE_CLIENT_ID,GOOGLE_CLIENT_SECRET:env.GOOGLE_CLIENT_SECRET,
    MP_TEST_SELLER_TOKEN:env.MP_TEST_SELLER_TOKEN,MP_TEST_BUYER_EMAIL:env.MP_TEST_BUYER_EMAIL,
    GITHUB_CLIENT_ID:env.GITHUB_CLIENT_ID,GITHUB_CLIENT_SECRET:env.GITHUB_CLIENT_SECRET,
-   SALEGO_REVIEWER_ID:env.SALEGO_REVIEWER_ID,MP_SUBSCRIPTIONS:'disabled',PRIVATE_COMPANIES:true,companyPanel,companyAdminId:'367581084'
+   SALEGO_REVIEWER_ID:env.SALEGO_REVIEWER_ID,MP_SUBSCRIPTIONS:'disabled',PRIVATE_COMPANIES:true,webApp:env.WEB_APP==='enabled',companyPanel,companyAdminId:'367581084'
   });
   if(['/_beta/callback','/_beta/google/callback'].includes(url.pathname)&&response.headers.get('location')==='/')
    response.headers.set('location','/?empresas');

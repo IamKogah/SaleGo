@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Alert,Pressable,Text,TextInput,View} from 'react-native';
+import {Pressable,Text,TextInput,View} from 'react-native';
+import {Alert} from './alert';
 import {Ionicons} from '@expo/vector-icons';
 import {Head,Hint,Palette,Panel,RButton,RText,Segments,NavigationRow,ui} from './ReferenceUI';
 import {Check,LegalLink} from './LegalTexts';

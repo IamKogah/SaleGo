@@ -40,6 +40,9 @@ export function current(rows, now = new Date()) {
   });
 }
 
+// The mobile app compiled for the web, only when the deployment includes it. Same private gate.
+const inApp=path=>path==='/app'||path.startsWith('/app/');
+const appLink=`<script>addEventListener('DOMContentLoaded',()=>{const a=document.createElement('a');a.href='/app/';a.textContent='Nueva versión de SaleGo · Abrir →';a.style.cssText='display:block;padding:12px 16px;text-align:center;font-weight:700;background:#e9bd70;color:#171719;text-decoration:none';document.body.prepend(a)})</script>`;
 export default {
   scheduled(event,env,ctx){ctx.waitUntil(reconcile(env))},
   async fetch(request, env) {
@@ -49,6 +52,10 @@ export default {
       ...env,
       async serveBeta(req, profile, legacyOwner, moderator, admin) {
         const path = new URL(req.url).pathname;
+        if(env.webApp && inApp(path)){
+          if(path==='/app')return new Response(null,{status:303,headers:{Location:'/app/'}});
+          return assets.fetch(new Request(req.url,{method:req.method}));
+        }
         if(env.companyPanel && path==='/registro')return env.companyPanel.registration();
         if(env.companyPanel && path==='/admin')return env.companyPanel.page(admin);
         if(path.startsWith('/members/')) return members(req,env,profile,moderator,admin);
@@ -67,7 +74,7 @@ export default {
           const html = await asset.text();
           if (!html.includes('<head>')) return new Response(null,{status:503});
           const meta = '<meta name="beta-profile" content="'+profile+'" data-legacy="'+legacyOwner+'">';
-          return new Response(html.replace('<head>','<head>'+meta+(env.companyPanel?.enhance(admin)||'')),
+          return new Response(html.replace('<head>','<head>'+meta+(env.companyPanel?.enhance(admin)||'')+(env.webApp?appLink:'')),
             {headers:{'Content-Type':'text/html; charset=utf-8'}});
         }
         const result = await assets.fetch(new Request(req.url));
@@ -77,6 +84,13 @@ export default {
           {headers:{'Content-Type':'application/json; charset=utf-8'}});
       }
     });
+    const path=new URL(request.url).pathname;
+    if(env.webApp && response.ok && inApp(path)){
+      // Only Firebase sign-in is reachable besides this origin. File names carry a content hash.
+      if(path.startsWith('/app/_expo/')||path.startsWith('/app/assets/'))response.headers.set('Cache-Control','private, max-age=86400');
+      response.headers.set('Content-Security-Policy',response.headers.get('Content-Security-Policy').replace("connect-src 'self'","connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com"));
+      return response;
+    }
     if (response.ok && response.headers.get('Content-Type')?.includes('text/html')) {
       const policy = response.headers.get('Content-Security-Policy');
       response.headers.set('Content-Security-Policy',policy.replace("img-src 'self' data:", "img-src 'self' data: https://tile.openstreetmap.org"));

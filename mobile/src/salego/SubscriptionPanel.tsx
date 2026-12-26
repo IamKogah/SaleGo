@@ -1,5 +1,6 @@
 import React,{useState} from 'react';
-import {Alert,Text,View} from 'react-native';
+import {Text,View} from 'react-native';
+import {Alert} from './alert';
 import {LinearGradient} from 'expo-linear-gradient';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon} from './ReferenceUI';
 import {core} from './types';

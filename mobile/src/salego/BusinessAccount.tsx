@@ -1,5 +1,6 @@
 import React,{useMemo,useRef,useState} from 'react';
-import {Alert,Pressable,Share,View} from 'react-native';
+import {Pressable,Share,View} from 'react-native';
+import {Alert} from './alert';
 import {LinearGradient} from 'expo-linear-gradient';
 import {Head,Hint,Input,NavigationRow,Palette,Panel,RButton,RefIcon,Row,RText,Segments} from './ReferenceUI';
 import {BusinessProfile,BusinessWorkspace,PromotionDraft,LocalStage,businessCore} from './business-types';
@@ -74,7 +75,7 @@ export default function BusinessAccount({p,today,authProfile,workspace,update,su
  };
  const move=(item:PromotionDraft,next:LocalStage)=>{
   if(next==='ready'&&(item.end<today||item.localStage==='archived')){setMessage('Actualiza la vigencia o recupera el borrador antes de marcarlo listo.');return}
-  update(v=>businessCore.setStage(v,item.id,next,today));setPreview(null);
+  update(v=>businessCore.setStage(v,item.id,next,today));setPreview(null);setQuery('');setFilter(next==='archived'?'all':next);
   setMessage(next==='ready'?'Listo. Ahora puedes enviarlo a revisión.':next==='archived'?'Archivado en este dispositivo. Puedes recuperarlo desde Archivados.':'Borrador recuperado para edición.');jump();
  };
  const shareDraft=(item:PromotionDraft)=>Alert.alert('Compartir borrador','Solo compartes el texto que elijas, sin publicar ni enviar a revisión.',[{text:'Cancelar',style:'cancel'},{text:'Continuar',onPress:()=>{void Share.share({message:[workspace.profile?.name||'Borrador comercial','BORRADOR · NO PUBLICADO',item.title,item.offer,'Vigencia: '+item.start+' a '+item.end,'Condiciones: '+item.terms].join('\n')}).catch(()=>Alert.alert('No se pudo compartir'))}}]);

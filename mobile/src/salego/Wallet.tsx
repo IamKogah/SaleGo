@@ -1,5 +1,6 @@
 import React,{useState} from 'react';
-import {Alert,Linking,Pressable,StyleSheet,Text,TextInput,View} from 'react-native';
+import {Linking,Pressable,StyleSheet,Text,TextInput,View} from 'react-native';
+import {Alert} from './alert';
 import {Ionicons} from '@expo/vector-icons';
 import {LinearGradient} from 'expo-linear-gradient';
 import Svg,{Path,SvgXml} from 'react-native-svg';

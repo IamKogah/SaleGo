@@ -1,5 +1,6 @@
 import React,{useState} from 'react';
-import {Alert,Linking,Pressable,Share,Text,TextInput,View} from 'react-native';
+import {Linking,Pressable,Share,Text,TextInput,View} from 'react-native';
+import {Alert} from './alert';
 import {core,Benefit} from './types';
 import {wallet,WalletCard,programs,programCampaigns,publishedConvenios} from './wallet-types';
 import {Extra,Entry,Plan,screenCore} from './screens-types';

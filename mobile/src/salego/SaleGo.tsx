@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, AppState, Image, Linking, Modal, Pressable, ScrollView, Share, StatusBar, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
+import {AppState,Image,Linking,Modal,Pressable,ScrollView,Share,StatusBar,StyleSheet,Text,TextInput,useColorScheme,View} from 'react-native';
+import {Alert} from './alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';

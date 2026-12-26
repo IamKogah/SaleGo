@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-36 · La app en la web beta
+
+- La web beta ofrece la app completa en `/app/`, con el mismo código y servidor, detrás del mismo acceso privado. La web anterior se mantiene y muestra un aviso para abrir la nueva. La web pública (`main`) no cambia.
+- `panel-empresas.cmd` compila la versión web en el equipo del fundador; el resultado no se guarda en el repositorio. Sin esa compilación, la web queda como antes.
+- Los avisos de confirmación ahora funcionan en el navegador. Al marcar un borrador como listo, la lista muestra enseguida «Enviar a revisión». Barra inferior centrada en pantallas grandes.
+- En la web la sesión de la app no se recuerda al recargar y los datos locales son de cada navegador.
+- App 212/212 y beta 65 aprobadas (3 nuevas), 2 omitidas. Recorrido completo en navegador contra el código real del servidor, con base local y acceso de Firebase simulado: registro, envío, aprobación, código y canje. Pendiente: publicar y probar en Cloudflare.
+
 ## 26/12/2026 — MX-35 · Códigos de canje
 
 - Cliente: «Obtener código» en una promoción de comercio, con sesión iniciada. Diez caracteres, 10 minutos y un uso por persona; la pantalla cambia sola cuando el comercio confirma.

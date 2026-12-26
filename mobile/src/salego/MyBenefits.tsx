@@ -1,5 +1,6 @@
 import React,{useMemo,useState} from 'react';
-import {Alert,Linking,View} from 'react-native';
+import {Linking,View} from 'react-native';
+import {Alert} from './alert';
 import {core,Benefit} from './types';
 import {programs,programCampaigns,publishedConvenios,WalletCard,CampaignNotice,ProgramConvenio} from './wallet-types';
 import {myBenefits,MyKind,MemberItem} from './my-benefits-types';

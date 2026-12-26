@@ -1,5 +1,6 @@
 import React,{useState} from 'react';
-import {Alert,Linking,Pressable,Share,View} from 'react-native';
+import {Linking,Pressable,Share,View} from 'react-native';
+import {Alert} from './alert';
 import {core} from './types';
 import type {Program,CampaignNotice,ProgramConvenio,ProgramOfferKind} from './wallet-types';
 import {searchCore} from './search-types';

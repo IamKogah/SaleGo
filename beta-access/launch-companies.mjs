@@ -1,5 +1,5 @@
 import {randomBytes} from 'node:crypto';
-import {copyFileSync,writeFileSync,unlinkSync} from 'node:fs';
+import {copyFileSync,existsSync,writeFileSync,unlinkSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createInterface} from 'node:readline/promises';
@@ -62,6 +62,7 @@ export async function updatePanel({dir,run,database_id,migrate},publish){
  copyFileSync(new URL('./companies-worker.mjs',import.meta.url),join(dir,'companies-worker.mjs'));
  const config=configuration(database_id,'localfixture00000001');
  delete config.vars;
+ if(existsSync(join(dir,'.private-e11','app','index.html')))config.vars={WEB_APP:'enabled'};
  config.keep_vars=true;
  writeFileSync(join(dir,'wrangler.jsonc'),JSON.stringify(config));
  run('deploy','--dry-run');

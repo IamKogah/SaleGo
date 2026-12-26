@@ -1,5 +1,6 @@
 import React,{useMemo,useState} from 'react';
-import {Alert,Pressable,TextInput,View} from 'react-native';
+import {Pressable,TextInput,View} from 'react-native';
+import {Alert} from './alert';
 import {core,Benefit} from './types';
 import {Program,WalletCard,programs,programCampaigns,publishedConvenios} from './wallet-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Segments,NavigationRow,ui} from './ReferenceUI';
