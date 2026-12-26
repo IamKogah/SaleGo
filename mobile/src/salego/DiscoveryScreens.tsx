@@ -12,7 +12,7 @@ function Shortcut({p,icon,title,subtitle,onPress}:{p:Palette;icon:RefIconName;ti
   <Hint p={p}>{subtitle}</Hint>
  </Pressable>;
 }
-export function HomeDiscovery({p,day,personalCount,hasWallet,hasBanks,saving,onOpen,onToday,onAgenda,onBenefits,onSavings,onPurchase}:{p:Palette;day?:AgendaDay;personalCount:number;hasWallet:boolean;hasBanks:boolean;saving:number;onOpen:(o:Benefit)=>void;onToday:()=>void;onAgenda:()=>void;onBenefits:()=>void;onSavings:()=>void;onPurchase:()=>void}){
+export function HomeDiscovery({p,day,personalCount,hasWallet,hasBanks,saving,onOpen,onToday,onAgenda,onBenefits,onSavings,onPurchase,onNearby,onStatement}:{onNearby:()=>void;onStatement:()=>void;p:Palette;day?:AgendaDay;personalCount:number;hasWallet:boolean;hasBanks:boolean;saving:number;onOpen:(o:Benefit)=>void;onToday:()=>void;onAgenda:()=>void;onBenefits:()=>void;onSavings:()=>void;onPurchase:()=>void}){
  const featured=day?.items[0],count=day?.items.length||0;
  const mine=day?discovery.scopeItems(day.items,'wallet').length:0;
  return <>
@@ -35,6 +35,10 @@ export function HomeDiscovery({p,day,personalCount,hasWallet,hasBanks,saving,onO
   <Row style={{alignItems:'stretch',gap:8}}>
    <Shortcut p={p} icon="wallet" title="Mi ahorro" subtitle={core.money(saving)+' registrado este mes'} onPress={onSavings}/>
    <Shortcut p={p} icon="cart" title="Registrar compra" subtitle="Anota lo que pagaste" onPress={onPurchase}/>
+  </Row>
+  <Row style={{alignItems:'stretch',gap:8}}>
+   <Shortcut p={p} icon="pin" title="Cerca de ti" subtitle="Locales con beneficio en el mapa" onPress={onNearby}/>
+   <Shortcut p={p} icon="upload" title="Subir cartola" subtitle="Anota ingresos y gastos" onPress={onStatement}/>
   </Row>
  </>;
 }

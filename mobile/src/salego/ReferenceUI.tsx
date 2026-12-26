@@ -28,6 +28,8 @@ const shapes={
  assistant:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 14v6m-3-3h6M5 16v4m-2-2h4"/>',
  benefits:'<path d="M13 5H5a2 2 0 0 0-2 2v2a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V8"/><path d="M16 2l1.2 3.3L20.5 6.5l-3.3 1.2L16 11l-1.2-3.3-3.3-1.2 3.3-1.2L16 2ZM10 11v5m0-10v1"/>',
  ranking:'<path d="M3 13 13 3h7v7L10 20a2 2 0 0 1-3 0l-4-4a2 2 0 0 1 0-3Z" fill="#F2D36B"/><circle cx="16.5" cy="6.5" r="1.4" fill="currentColor"/><path d="M3 7 1 5M7 3 6 1"/>',
+ pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ upload:'<path d="M12 16V4m-4 4 4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
  check:'<path d="m5 12 4 4 10-10"/>',down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',
 };
 export type RefIconName=keyof typeof shapes;
@@ -43,7 +45,7 @@ export const Panel=({p,children,style}:{p:Palette;children:React.ReactNode;style
 export function RButton({p,title,onPress,primary=false,active=false,style,icon}:{p:Palette;title:string;onPress:()=>void;primary?:boolean;active?:boolean;style?:any;icon?:RefIconName}){
  return <Pressable accessibilityRole="button" accessibilityState={{selected:active}} onPress={onPress} style={[ui.button,{backgroundColor:primary?p.primaryGradient[0]:active?p.active:p.surface,borderColor:primary?'transparent':active?p.gold:p.line},style]}>
   {primary&&<LinearGradient pointerEvents="none" colors={p.primaryGradient} start={{x:0,y:.1}} end={{x:1,y:.9}} style={StyleSheet.absoluteFill}/>}
-  {icon&&<RefIcon name={icon} color={primary?p.onPrimary:active?p.gold:p.ink} size={17}/>}<Text style={{flexShrink:1,fontSize:13,fontWeight:'700',textAlign:'center',color:primary?p.onPrimary:active?p.gold:p.ink}}>{title}</Text>
+  {icon&&<View><RefIcon name={icon} color={primary?p.onPrimary:active?p.gold:p.ink} size={17}/></View>}<Text style={{flexShrink:1,fontSize:13,fontWeight:'700',textAlign:'center',color:primary?p.onPrimary:active?p.gold:p.ink}}>{title}</Text>
  </Pressable>;
 }
 export function Input({p,label,value,onChange,placeholder='',numeric=false,maxLength}:{p:Palette;label?:string;value:string;onChange:(s:string)=>void;placeholder?:string;numeric?:boolean;maxLength?:number}){

@@ -2,6 +2,16 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-37 · Mapa y cartolas en la app
+
+- «Cerca de ti»: mapa con los locales de beneficios vigentes, filtros por día, bancos, región, comuna y distancia, y lista con «Cómo llegar». Apple Maps en iPhone, Google Maps en Android y OpenStreetMap en la web. La ubicación es opcional, se pide al tocar el botón y no se guarda.
+- «Subir cartola»: CSV, Excel (.xlsx) y PDF con texto, también con clave. Se lee en el dispositivo, se revisa antes de anotar y se puede deshacer por cartola. No se guardan el archivo, su clave ni el número de cuenta. PDF.js funciona en un WebView oculto y sin red.
+- El lector es el mismo de la web: `npm run sync:cartola` lo copia desde `site/`. Una prueba avisa si se separan.
+- Dependencias nuevas, todas incluidas en Expo Go: `react-native-maps`, `expo-location`, `expo-document-picker`, `expo-file-system`, `react-native-webview`. Se declaran también `expo-secure-store`, `react-dom` y `react-native-web`; esta última faltaba y podía impedir la compilación web de MX-36.
+- Privacidad: se agregan cartolas y ubicación al texto preliminar. `VERSION` sigue en `borrador-2` porque las condiciones de comercios no cambiaron.
+- App 217/217 (5 nuevas), beta 65 aprobadas y 2 omitidas; tipos, instalación limpia y compilación web, iPhone y Android correctas. Recorrido en navegador con cartolas ficticias y el servidor real en local. Expo Go compatible según `agent-cli status`. Lint sin ejecutar por falta de red. Pendiente: probar en iPhone con cartolas reales.
+- Antes de publicar en Google Play, el mapa de Android necesita una clave propia de Google Maps.
+
 ## 26/12/2026 — MX-36 · La app en la web beta
 
 - La web beta ofrece la app completa en `/app/`, con el mismo código y servidor, detrás del mismo acceso privado. La web anterior se mantiene y muestra un aviso para abrir la nueva. La web pública (`main`) no cambia.

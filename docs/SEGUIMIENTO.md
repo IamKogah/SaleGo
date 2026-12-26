@@ -22,6 +22,7 @@
 - [x] MX-34: modo tienda, ícono de 1024 px y revisión automática (`npm run check:store` en `mobile`).
 - [x] MX-35: códigos de canje. Prueba con dos cuentas pospuesta por el fundador.
 - [x] MX-36: la app completa en la web beta, en `/app/`. Falta publicar y probar.
+- [x] MX-37: mapa «Cerca de ti» y subida de cartolas en la app. Falta probar en iPhone.
 
 ## Siguiente
 
@@ -33,6 +34,7 @@
 6. [ ] Integrar los pagos de Apple y Google para SaleGo Plus.
 7. [ ] Completar los datos del responsable, revisar con un abogado y publicar la política de privacidad y los términos de uso. Necesario antes de recibir datos de comercios reales.
 8. [ ] Agregar eliminación de cuenta para Google cuando se habilite ese acceso.
+9. [ ] Crear una clave de Google Maps para Android antes de publicar en Google Play.
 
 ## Atención
 
