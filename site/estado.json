@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "sources": {
     "BancoEstado": {
       "discovered": 0,
@@ -98,8 +98,8 @@
       "errors": [],
       "planned_details": 18,
       "new_budget": 18,
-      "detail_candidates": 9,
-      "detail_incomplete": 9,
+      "detail_candidates": 7,
+      "detail_incomplete": 11,
       "detail_approved": 0,
       "monitor": {
         "status": "operativo",
@@ -116,11 +116,11 @@
       "errors": [],
       "planned_details": 12,
       "new_budget": 12,
-      "detail_candidates": 0,
-      "detail_incomplete": 12,
+      "detail_candidates": 1,
+      "detail_incomplete": 11,
       "detail_approved": 0,
       "monitor": {
-        "status": "sin_fichas",
+        "status": "operativo",
         "http_ok": 13,
         "browser_attempts": 0,
         "browser_ok": 0,
@@ -167,8 +167,8 @@
       }
     }
   },
-  "pending": 159,
+  "pending": 160,
   "published": 188,
   "collector_version": "4.4",
-  "retained_pending": 47
+  "retained_pending": 48
 }
