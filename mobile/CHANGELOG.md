@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-40 · Gogo Experience 1.0 (candidata)
+
+- El fundador eligió Gogo 2.5 B como mascota y aprobó los cuatro estilos: Claro (gorra, bolso y café), Oscuro (audífonos y lentes), Navidad (gorrito, bufanda y regalo), Año Nuevo (sombrero de fiesta, corbatín y estrella). Identidad oficial SaleGo e isotipos intactos; Sistema toma Claro/Oscuro. Implementación vectorial original basada en las ilustraciones aprobadas, utilizando exactamente los roles cromáticos de los temas.
+- Gogo aparece en Tu día y Mi ahorro, y acompaña el asistente local existente con mensajes según agenda, lista pendiente y meta de ahorro registrada; no usa IA externa, no estima ni garantiza ahorros, ni recomienda comprar más.
+- Expresiones de saludo, descubrimiento, reflexión y celebración; animación breve, desactivable, respeta movimiento reducido. Colección local persistente: aspecto del tema y versión clásica gratuitos; Explorador (3 favoritos distintos), Organizador (1 artículo programado), Estrella (meta de ahorro definida). No hay compras, cobros ni recompensas monetarias. Desbloqueos no se pierden al editar listas; equipo y movimiento se guardan localmente.
+- Pruebas: 9 nuevas aprobadas; suite local 227 aprobadas, 0 fallidas, 1 omitida (paridad web de cartolas requiere los fuentes web completos, no materializados aquí). Sintaxis JS y tipo TS puro comprobados, render SVG de cuatro temas comprobado. Validación TSX/typecheck/lint/Expo e iPhone pendiente por CLI y dependencias de Expo ausentes en este entorno. No desplegar sin pruebas en dispositivo.
+- Sin nuevas dependencias, cambios de catálogo, precios (Plus $1.990/mes), autenticación, permisos, Firebase, Sync, producción ni gasto. Preparado sobre feat/publicar-promociones, base MX-39 cd43721. Notion no permite añadir bloques; bitácora de respaldo.
+
 ## 26/12/2026 — MX-39 · Revisión de diseño
 
 - Inicio: destacado más simple, cuatro accesos rápidos y descuentos más arriba (seis a la vista y «Ver los N descuentos»). «Tu día» y «Para ti» quedan después.

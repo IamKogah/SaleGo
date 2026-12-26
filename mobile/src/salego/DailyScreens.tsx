@@ -5,11 +5,13 @@ import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Input,Choice,Segments,
 import {core} from './types';
 import {screenCore} from './screens-types';
 import {dailyCore,DailyState,ShoppingItem,Notice} from './daily-types';
+import {GogoLink} from './Gogo';
+import type {GogoOutfit} from './gogo-types';
 
 type Patch=React.Dispatch<React.SetStateAction<DailyState>>;
 const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
 const options=screenCore.CATEGORIES.map(v=>({id:v,label:v}));
-export function DailyOverview({p,daily,unread,actual,onList,onNotices,onSavings,weekSaved,weekCount,onWeekly,assistantPending,onAssistant}:{assistantPending:number;onAssistant:()=>void;p:Palette;daily:DailyState;unread:number;actual:number;onList:()=>void;onNotices:()=>void;onSavings:()=>void;weekSaved:number;weekCount:number;onWeekly:()=>void}){
+export function DailyOverview({p,daily,unread,actual,onList,onNotices,onSavings,weekSaved,weekCount,onWeekly,assistantPending,onAssistant,gogoOutfit}:{assistantPending:number;gogoOutfit?:GogoOutfit;onAssistant:()=>void;p:Palette;daily:DailyState;unread:number;actual:number;onList:()=>void;onNotices:()=>void;onSavings:()=>void;weekSaved:number;weekCount:number;onWeekly:()=>void}){
  const pending=daily.items.filter(x=>!x.done).length,g=dailyCore.goalProgress(daily.goal,actual);
  return <Panel p={p} style={{gap:5}}>
   <Head p={p}>Tu día</Head>
@@ -17,7 +19,7 @@ export function DailyOverview({p,daily,unread,actual,onList,onNotices,onSavings,
   <View style={{height:1,backgroundColor:p.line}}/>
   <NavigationRow p={p} icon="bell" title="Tus avisos" subtitle={unread?unread+' sin leer':'Estás al día'} onPress={onNotices}/>
   <View style={{height:1,backgroundColor:p.line}}/>
-  <NavigationRow p={p} icon="assistant" title="Asistente de ahorro" subtitle={assistantPending?assistantPending+' artículos programados pendientes':'Planifica compras y revisa tus hábitos'} onPress={onAssistant}/>
+  <GogoLink p={p} pending={assistantPending} onPress={onAssistant} outfit={gogoOutfit}/>
   <View style={{height:1,backgroundColor:p.line}}/>
   <NavigationRow p={p} icon="calendar" title="Resumen semanal" subtitle={weekCount?core.money(weekSaved)+' de ahorro registrado':'Consulta tu ahorro de la semana'} onPress={onWeekly}/>
   {g.target!==null&&<><View style={{height:1,backgroundColor:p.line}}/><NavigationRow p={p} icon="wallet" title="Mi meta de ahorro" subtitle={core.money(g.saved)+' de '+core.money(g.target)+' · '+g.percent+'%'} onPress={onSavings}/></>}
