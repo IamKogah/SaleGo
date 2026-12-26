@@ -3,9 +3,8 @@ import {Pressable,StyleSheet,Text,TextInput,View} from 'react-native';
 import {LinearGradient} from 'expo-linear-gradient';
 import {SvgXml} from 'react-native-svg';
 
-export type Palette={bg:string;surface:string;stub:string;ink:string;muted:string;line:string;gold:string;active:string;input:string;green:string;glow:string};
-export const darkPalette:Palette={bg:'#181612',surface:'#26221F',stub:'#181612',ink:'#FAF6EE',muted:'#C4BEB4',line:'#4B473F',gold:'#E7BC6D',active:'#483927',input:'#26221F',green:'#208D4B',glow:'#503514'};
-export const lightPalette:Palette={bg:'#FAF6EE',surface:'#FFFFFF',stub:'#F7EEDC',ink:'#171719',muted:'#665F55',line:'#DDD5C7',gold:'#8A621B',active:'#F2E9D6',input:'#FFFFFF',green:'#277344',glow:'#F2DDA7'};
+import type {Palette} from './theme-types';
+export type {Palette} from './theme-types';
 const shapes={
  user:'<circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/>',
  home:'<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/>',
@@ -36,9 +35,9 @@ export const Hint=({p,children}:{p:Palette;children:React.ReactNode})=><RText p=
 export const Row=({children,style}:{children:React.ReactNode;style?:any})=><View style={[ui.row,style]}>{children}</View>;
 export const Panel=({p,children,style}:{p:Palette;children:React.ReactNode;style?:any})=><View style={[ui.panel,{backgroundColor:p.surface,borderColor:p.line},style]}>{children}</View>;
 export function RButton({p,title,onPress,primary=false,active=false,style,icon}:{p:Palette;title:string;onPress:()=>void;primary?:boolean;active?:boolean;style?:any;icon?:RefIconName}){
- return <Pressable accessibilityRole="button" accessibilityState={{selected:active}} onPress={onPress} style={[ui.button,{backgroundColor:active?p.active:p.surface,borderColor:primary?'transparent':active?p.gold:p.line},style]}>
-  {primary&&<LinearGradient pointerEvents="none" colors={['#FFE77F','#FFC247']} start={{x:0,y:.1}} end={{x:1,y:.9}} style={StyleSheet.absoluteFill}/>}
-  {icon&&<RefIcon name={icon} color={primary?'#261B07':active?p.gold:p.ink} size={17}/>}<Text style={{flexShrink:1,fontSize:13,fontWeight:'700',textAlign:'center',color:primary?'#261B07':active?p.gold:p.ink}}>{title}</Text>
+ return <Pressable accessibilityRole="button" accessibilityState={{selected:active}} onPress={onPress} style={[ui.button,{backgroundColor:primary?p.primaryGradient[0]:active?p.active:p.surface,borderColor:primary?'transparent':active?p.gold:p.line},style]}>
+  {primary&&<LinearGradient pointerEvents="none" colors={p.primaryGradient} start={{x:0,y:.1}} end={{x:1,y:.9}} style={StyleSheet.absoluteFill}/>}
+  {icon&&<RefIcon name={icon} color={primary?p.onPrimary:active?p.gold:p.ink} size={17}/>}<Text style={{flexShrink:1,fontSize:13,fontWeight:'700',textAlign:'center',color:primary?p.onPrimary:active?p.gold:p.ink}}>{title}</Text>
  </Pressable>;
 }
 export function Input({p,label,value,onChange,placeholder='',numeric=false,maxLength}:{p:Palette;label?:string;value:string;onChange:(s:string)=>void;placeholder?:string;numeric?:boolean;maxLength?:number}){
@@ -53,7 +52,7 @@ export const ui=StyleSheet.create({row:{flexDirection:'row',alignItems:'center',
 // Common navigation cells and segment controls for all five sections.
 export function Segments({p,options,value,onChange}:{p:Palette;options:{id:string;label:string}[];value:string;onChange:(v:string)=>void}){
  return <View style={{flexDirection:'row',backgroundColor:p.input,borderColor:p.line,borderWidth:1,borderRadius:15,padding:4,gap:4}}>
-  {options.map(o=><Pressable key={o.id} accessibilityRole="tab" accessibilityState={{selected:value===o.id}} onPress={()=>onChange(o.id)} style={{flex:1,minWidth:0,minHeight:44,borderRadius:11,backgroundColor:value===o.id?p.gold:'transparent',justifyContent:'center',alignItems:'center',paddingHorizontal:5,paddingVertical:7}}><Text style={{fontWeight:'700',fontSize:12,textAlign:'center',color:value===o.id?(p.bg===darkPalette.bg?'#241A0D':'#FFFFFF'):p.ink}}>{o.label}</Text></Pressable>)}
+  {options.map(o=><Pressable key={o.id} accessibilityRole="tab" accessibilityState={{selected:value===o.id}} onPress={()=>onChange(o.id)} style={{flex:1,minWidth:0,minHeight:44,borderRadius:11,backgroundColor:value===o.id?p.gold:'transparent',justifyContent:'center',alignItems:'center',paddingHorizontal:5,paddingVertical:7}}><Text style={{fontWeight:'700',fontSize:12,textAlign:'center',color:value===o.id?p.onAccent:p.ink}}>{o.label}</Text></Pressable>)}
  </View>;
 }
 export function NavigationRow({p,icon,title,subtitle,onPress}:{p:Palette;icon:RefIconName;title:string;subtitle?:string;onPress:()=>void}){

@@ -7,10 +7,9 @@ import type {Benefit} from './types';
 import {core} from './types';
 import MemberBenefitCard from './MemberBenefitCard';
 import {experience} from './experience-types';
-import {NavigationRow,Panel} from './ReferenceUI';
+import {NavigationRow,Panel,Palette} from './ReferenceUI';
 import {wallet,programs,programCampaigns,publishedConvenios,WalletCard,CardType,Program,CampaignNotice,ProgramConvenio} from './wallet-types';
 
-type Palette={bg:string;surface:string;stub:string;ink:string;muted:string;line:string;gold:string;active:string;input:string;green:string;glow:string};
 type Props={
  p:Palette; banks:string[]; allBanks:string[]; cards:WalletCard[]; star:string; selectedPrograms:string[]; day:string; rows:Benefit[];
  onAdd:(c:WalletCard)=>void; onRemove:(c:WalletCard)=>void; onStar:(id:string)=>void; onToggleProgram:(id:string)=>void;

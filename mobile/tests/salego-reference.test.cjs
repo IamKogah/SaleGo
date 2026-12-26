@@ -120,3 +120,54 @@ test('MX-15 registro de compra requiere montos reales incluso cuando hay una est
  const summary=core.summarize([legacy,record],[],[],today.slice(0,7));
  assert.equal(summary.saved,1800);assert.equal(summary.paid,8500);assert.equal(summary.estimate,2000);assert.equal(summary.paired,1500);assert.equal(summary.missing,1);
 });
+
+// MX-21: one theme registry for the full app, including stored legacy values.
+const theme=require('../src/salego/theme-core');
+test('apariencia conserva claro, oscuro y sistema y agrega Navidad',()=>{
+ assert.deepEqual(theme.options.map(o=>o.id),['system','light','dark','christmas']);
+ for(const option of theme.options) {
+  assert.equal(theme.cleanTheme(JSON.parse(JSON.stringify({theme:option.id})).theme),option.id);
+  assert.equal(theme.themeLabel(option.id),option.label);
+ }
+});
+test('preferencia inválida o ausente vuelve al oscuro sin aceptar claves arbitrarias',()=>{
+ for(const input of [null,undefined,'',false,{},'__proto__','constructor','navidad','dark ']){
+  assert.equal(theme.cleanTheme(input),'dark');
+  assert.equal(theme.resolveTheme(input,'light'),theme.resolveTheme('dark','dark'));
+ }
+});
+test('Sistema sigue el teléfono; los temas manuales no cambian con él',()=>{
+ assert.equal(theme.resolveTheme('system','dark'),theme.resolveTheme('dark'));
+ assert.equal(theme.resolveTheme('system','light'),theme.resolveTheme('light'));
+ assert.equal(theme.resolveTheme('system',null),theme.resolveTheme('light'));
+ for(const id of ['light','dark','christmas'])assert.equal(theme.resolveTheme(id,'dark'),theme.resolveTheme(id,'light'));
+});
+test('Navidad tiene decoración exclusiva y se mantiene con independencia del sistema',()=>{
+ const p=theme.resolveTheme('christmas','dark');
+ assert.equal(p.dark,false);
+ assert.equal(p.season.greeting,'¡Felices fiestas!');
+ assert.equal(p.season.ornaments.length,3);
+ assert.notEqual(p.gold,theme.resolveTheme('light').gold);
+ for(const id of ['light','dark','system'])assert.equal(theme.resolveTheme(id,'dark').season,undefined);
+});
+function luminance(hex){
+ const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);
+ return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+}
+function contrast(a,b){const light=luminance(a),dark=luminance(b);return (Math.max(light,dark)+.05)/(Math.min(light,dark)+.05)}
+test('paletas completas y contraste de texto principal, secundario, cupones y botones',()=>{
+ for(const id of ['light','dark','christmas']){
+  const p=theme.resolveTheme(id);
+  for(const k of ['bg','surface','stub','ink','muted','line','gold','active','input','green','glow','onAccent','onPrimary','couponAccent'])assert.match(p[k],/^#[0-9A-F]{6}$/i,id+' '+k);
+  assert.equal(p.headerGradient.length,6);
+  assert.equal(p.headerGradient[0],p.bg);
+  assert.equal(p.headerGradient.at(-1),p.bg);
+  assert.equal(p.primaryGradient.length,2);
+  for(const bg of [p.bg,p.surface,p.active,p.stub,p.input])for(const fg of [p.ink,p.muted,p.gold]){
+   assert.ok(contrast(fg,bg)>=4.5,id+' '+fg+' / '+bg+' '+contrast(fg,bg).toFixed(2));
+  }
+  assert.ok(contrast(p.couponAccent,p.stub)>=4.5,id+' cupón');
+  assert.ok(contrast(p.onAccent,p.gold)>=4.5,id+' selección');
+  for(const bg of p.primaryGradient)assert.ok(contrast(p.onPrimary,bg)>=4.5,id+' botón');
+ }
+});

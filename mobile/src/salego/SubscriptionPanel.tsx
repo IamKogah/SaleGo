@@ -44,7 +44,7 @@ export default function SubscriptionPanel({p,today,subscriptions,update,openWeb,
     {!isFree&&<LinearGradient pointerEvents="none" colors={[p.active,p.surface]} start={{x:0,y:0}} end={{x:1,y:1}} style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>}
     <Row style={{justifyContent:'space-between',flexWrap:'wrap',gap:8}}>
      <RText p={p} style={{fontSize:19,fontWeight:'800',flexShrink:1}}>{plan.name}</RText>
-     {(isFree||selected)&&<View style={{backgroundColor:isFree?p.active:'#FFDB7B',paddingHorizontal:9,paddingVertical:5,borderRadius:16}}><Text style={{fontSize:11,fontWeight:'800',color:isFree?p.ink:'#332305'}}>{isFree?'Plan local':'Simulación'}</Text></View>}
+     {(isFree||selected)&&<View style={{backgroundColor:isFree?p.active:p.gold,paddingHorizontal:9,paddingVertical:5,borderRadius:16}}><Text style={{fontSize:11,fontWeight:'800',color:isFree?p.ink:p.onAccent}}>{isFree?'Plan local':'Simulación'}</Text></View>}
     </Row>
     <Row style={{flexWrap:'wrap',alignItems:'baseline',gap:5}}><RText p={p} style={{fontSize:34,fontWeight:'800',letterSpacing:-1}}>{core.money(price)}</RText><Hint p={p}>CLP / {annual?'año':'mes'}</Hint></Row>
     {annual&&<Hint p={p}>Equivale a $1.592 al mes · 20% respecto del mensual.</Hint>}

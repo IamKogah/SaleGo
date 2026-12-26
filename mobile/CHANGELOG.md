@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-21 · Smart Profile & Seasonal Appearance
+
+- Fundador confirmó que MX-20.1 funciona y solicitó un tema Navidad opcional junto con Claro, Oscuro y Sistema, como base de futuras festividades. Selección manual persistida en la preferencia local existente, sin cambiar fechas del catálogo ni preferencias automáticamente. Selector único con vistas previas en Mi cuenta (Personas y Empresas) y Menú. Navidad aplica verde pino, marfil, borgoña y dorado a la interfaz; saludo con adornos estáticos en Inicio; conserva logos, tarjetas y marcas de terceros.
+- Paletas y tokens de acciones, cupones, selección, encabezado y contraste centralizados; los temas previos se conservan y los valores no reconocidos vuelven al oscuro anterior. Perfil local: acceso visible a Apariencia, edición de nombre con Guardar/Cancelar sin alterar identidad autenticada. No se modificó el flujo Firebase, adaptador de SecureStore, manifiestos, catálogo, suscripciones, permisos, reglas, Sync, pagos ni portal web. SaleGo Plus mantiene $1.990/mes.
+- 126/126 pruebas de lógica (5 nuevas: opciones, migración de preferencia, Sistema, exclusividad estacional y contraste). No se pudo ejecutar sintaxis TSX, typecheck, lint ni smoke aquí porque no hay TypeScript/Expo CLI instalado ni disponible en caché; prueba física y confirmación separada de restauración y logout pendientes. Mantener Expo Go y los cambios locales de SecureStore en los manifiestos antes de actualizar; no usar reset. Sin merge, despliegue o gasto.
+
 ## 26/12/2026 — MX-20 · Identity Foundation
 
 - El fundador confirmó MX-19 en iPhone y que solo dispone de Windows + iPhone, presupuesto $0, manteniendo Expo Go. Las bibliotecas Google nativas y redirecciones OAuth requieren compilación de desarrollo; EAS para iPhone físico necesita cuenta Apple Developer pagada, o alternativa local con Mac. No habilitar Google ni crear clientes/proveedores, despliegues o costos sin un entorno de prueba viable.

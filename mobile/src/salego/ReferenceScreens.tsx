@@ -9,6 +9,7 @@ import type {Audience} from './onboarding-types';
 import BusinessAccount from './BusinessAccount';
 import type {BusinessWorkspace} from './business-types';
 import type {AuthProfile} from './auth-types';
+import {ThemeId,themeCore} from './theme-types';
 import {Subscriptions,subscriptionCore} from './subscription-types';
 import {experience,OfferContext} from './experience-types';
 import MemberBenefitCard from './MemberBenefitCard';
@@ -21,7 +22,7 @@ const baseSite='https://salego-empresas-beta.matiasmonza-m21.workers.dev/';
 const web=(suffix='')=>Linking.openURL(baseSite+suffix).catch(()=>Alert.alert('No se pudo abrir la beta web'));
 function Check({p,checked,onPress,label}:{p:Palette;checked:boolean;onPress:()=>void;label:string}){
  return <Pressable accessibilityRole="checkbox" accessibilityState={{checked}} onPress={onPress} style={[ui.row,{flexShrink:1,minHeight:44}]}>
-  <View style={{width:17,height:17,borderRadius:6,borderWidth:1,borderColor:checked?'#EFB536':p.line,backgroundColor:checked?'#EFB536':p.bg,alignItems:'center',justifyContent:'center'}}>{checked&&<RefIcon name="check" color="#FFFFFF" size={15}/>}</View><RText p={p} style={{fontSize:13,flexShrink:1}}>{label}</RText>
+  <View style={{width:17,height:17,borderRadius:6,borderWidth:1,borderColor:checked?p.gold:p.line,backgroundColor:checked?p.gold:p.bg,alignItems:'center',justifyContent:'center'}}>{checked&&<RefIcon name="check" color={p.onAccent} size={15}/>}</View><RText p={p} style={{fontSize:13,flexShrink:1}}>{label}</RText>
  </Pressable>
 }
 export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,renderCoupon,seed,clearSeed,openOffer,memberSaved,toggleMember,goDiscover,goBenefits}:{p:Palette;all:Benefit[];saved:string[];banks:string[];cards:WalletCard[];today:string;extra:Extra;patch:Patch;renderCoupon:(o:Benefit)=>React.ReactNode;seed:string;clearSeed:()=>void;openOffer:(o:Benefit)=>void;memberSaved:string[];toggleMember:(id:string)=>void;goDiscover:()=>void;goBenefits:()=>void}){
@@ -111,7 +112,7 @@ export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,see
    <Row><View style={{flex:1,gap:4}}><Hint p={p}>Ingresos registrados</Hint><Head p={p}>{money(summary.income)}</Head></View><View style={{flex:1,gap:4}}><Hint p={p}>Saldo de registros</Hint><Head p={p}>{money(summary.balance)}</Head></View></Row>
    <Hint p={p}>Solo registros manuales, no saldo bancario.</Hint>
    {summary.missing>0&&<Hint p={p}>El gasto excluye registros anteriores sin monto pagado.</Hint>}
-   <View style={{borderLeftColor:'#E8B751',borderLeftWidth:4,borderRadius:10,backgroundColor:p.active,padding:12,gap:4}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>Real vs. simulador</RText><RText p={p} style={{fontSize:12,lineHeight:18}}>{summary.count?('Ahorraste '+money(summary.paired)+' de '+money(summary.estimate)+' estimados en '+summary.count+' compras.'): 'Simula una compra y registra los montos reales para comparar.'}</RText></View>
+   <View style={{borderLeftColor:p.gold,borderLeftWidth:4,borderRadius:10,backgroundColor:p.active,padding:12,gap:4}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>Real vs. simulador</RText><RText p={p} style={{fontSize:12,lineHeight:18}}>{summary.count?('Ahorraste '+money(summary.paired)+' de '+money(summary.estimate)+' estimados en '+summary.count+' compras.'): 'Simula una compra y registra los montos reales para comparar.'}</RText></View>
    <Row style={{justifyContent:'space-between'}}><View style={{flex:1}}><Head p={p}>Presupuesto por rubro</Head></View><RButton p={p} title="Definir límite" onPress={()=>{setContext(null);setCategory('Otros');setBudget('');setEditor('budget');onJump(0)}}/></Row>
    <Hint p={p}>El límite mensual se aplica a lo que pagaste. El ahorro ya está descontado.</Hint>
    {summary.groups.length?summary.groups.map(g=><View key={g.category} style={{gap:5}}><Row style={{justifyContent:'space-between'}}><RText p={p} style={{fontWeight:'600'}}>{g.category}</RText><RText p={p}>{money(g.paid)}{g.limit?' / '+money(g.limit):''}</RText></Row>{g.limit&&<View style={{height:7,borderRadius:5,backgroundColor:p.bg,overflow:'hidden'}}><View style={{width:(Math.min(100,g.paid/g.limit*100)+'%') as `${number}%`,height:7,backgroundColor:g.paid>g.limit?'#EA886A':p.gold}}/></View>}</View>):<RText p={p} style={{fontSize:14}}>Aún no hay compras ni límites este mes.</RText>}
@@ -141,21 +142,30 @@ export function SavingsScreen({p,today,entries,setEntries,extra,patch,onJump,see
 }
 function Disclosure({p,title,children,sub}:{p:Palette;title:string;children:React.ReactNode;sub?:string}){
  const [open,setOpen]=useState(false);
- return <View style={{gap:12}}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>setOpen(!open)} style={ui.row}><View style={{flex:1}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>{title}</RText>{sub&&<Hint p={p}>{sub}</Hint>}</View><RefIcon name={open?'down':'right'} color={p.muted} size={18}/></Pressable>{open&&children}</View>;
+ return <View style={{gap:12}}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>setOpen(!open)} style={[ui.row,{minHeight:44}]}><View style={{flex:1}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>{title}</RText>{sub&&<Hint p={p}>{sub}</Hint>}</View><RefIcon name={open?'down':'right'} color={p.muted} size={18}/></Pressable>{open&&children}</View>;
 }
-export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavings,build,subscriptions,updateSubscriptions,goBenefits,goWallet,authProfile,setAuthProfile,businessWorkspace,updateBusiness,audience,setAudience,openOnboarding,onBusinessJump,authRestoring,authIssue,retryAuth}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:'dark'|'light'|'system';setTheme:(v:'dark'|'light'|'system')=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void;goWallet:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void;businessWorkspace:BusinessWorkspace;updateBusiness:(f:(v:BusinessWorkspace)=>BusinessWorkspace)=>void;audience:Audience;setAudience:(v:Audience)=>void;openOnboarding?:()=>void;onBusinessJump:(y:number)=>void;authRestoring:boolean;authIssue:string;retryAuth:()=>void}){
- const [name,setName]=useState(extra.name),[showPlans,setShowPlans]=useState(false),[feedback,setFeedback]=useState(false);
+export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,goSavings,build,subscriptions,updateSubscriptions,goBenefits,goWallet,authProfile,setAuthProfile,businessWorkspace,updateBusiness,audience,setAudience,openOnboarding,onBusinessJump,authRestoring,authIssue,retryAuth}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:ThemeId;openAppearance:()=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void;goWallet:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void;businessWorkspace:BusinessWorkspace;updateBusiness:(f:(v:BusinessWorkspace)=>BusinessWorkspace)=>void;audience:Audience;setAudience:(v:Audience)=>void;openOnboarding?:()=>void;onBusinessJump:(y:number)=>void;authRestoring:boolean;authIssue:string;retryAuth:()=>void}){
+ const [name,setName]=useState(extra.name),[editingName,setEditingName]=useState(false),[showPlans,setShowPlans]=useState(false),[feedback,setFeedback]=useState(false);
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7));
  const person=subscriptionCore.subscriptionView(subscriptions,'personas',today);
  const divide=<View style={{height:1,backgroundColor:p.line}}/>;
  return <>
-  <Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false)}}/>
-  {!!openOnboarding&&<Panel p={p} style={{paddingVertical:3}}><NavigationRow p={p} icon="settings" title="Personalizar mi espacio" subtitle="Bancos, membresías, intereses o modo Empresa" onPress={openOnboarding}/></Panel>}
+  <Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false);setEditingName(false)}}/>
+  <Panel p={p} style={{paddingVertical:3,gap:3}}>
+   {!!openOnboarding&&<><NavigationRow p={p} icon="user" title="Personalizar mi espacio" subtitle="Bancos, membresías e intereses" onPress={openOnboarding}/>{divide}</>}
+   <NavigationRow p={p} icon="settings" title="Apariencia" subtitle={themeCore.themeLabel(theme)} onPress={openAppearance}/>
+  </Panel>
   <AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile} restoring={authRestoring} restoreIssue={authIssue} retryRestore={retryAuth} compact={audience==='negocios'}/>
   {audience==='negocios'?<BusinessAccount p={p} today={today} workspace={businessWorkspace} update={updateBusiness} subscriptions={subscriptions} updateSubscriptions={updateSubscriptions} openWeb={()=>web('?empresas')} onJump={onBusinessJump}/>:<>
   <Panel p={p} style={{gap:14}}>
    <Row style={{gap:13}}><View style={{width:58,height:58,borderRadius:20,backgroundColor:p.active,alignItems:'center',justifyContent:'center'}}><Text style={{fontSize:25,fontWeight:'800',color:p.gold}}>{extra.name.trim().slice(0,1).toUpperCase()||'S'}</Text></View><View style={{flex:1,gap:4}}><RText p={p} style={{fontSize:22,fontWeight:'800'}}>{extra.name||'Tu perfil'}</RText><Hint p={p}>Perfil de este dispositivo</Hint></View></Row>
-   {divide}<Disclosure p={p} title="Editar perfil"><Input p={p} label="Nombre" value={name} onChange={setName} maxLength={60}/><RButton p={p} primary title="Guardar perfil" onPress={()=>patch(x=>({...x,name:name.trim()}))}/></Disclosure>
+   {divide}
+   {editingName?<View style={{gap:10}}>
+    <Input p={p} label="Nombre visible" value={name} onChange={setName} maxLength={60}/>
+    <Hint p={p}>Así te saludamos en Inicio. No cambia tu identidad ni tu correo de acceso.</Hint>
+    <RButton p={p} primary title="Guardar perfil" onPress={()=>{patch(x=>({...x,name:name.trim()}));setEditingName(false)}}/>
+    <RButton p={p} title="Cancelar" onPress={()=>setEditingName(false)}/>
+   </View>:<NavigationRow p={p} icon="user" title="Editar perfil" onPress={()=>{setName(extra.name);setEditingName(true)}}/>}
   </Panel>
   <Panel p={p} style={{gap:3}}>
    <NavigationRow p={p} icon="ranking" title="Mis beneficios" subtitle="Bancos, tarjetas vecinales y telefonía" onPress={goBenefits}/>
@@ -173,8 +183,7 @@ export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavi
   <Panel p={p} style={{gap:14}}>
    <Head p={p}>Preferencias</Head>
    {audience==='personas'&&<><Disclosure p={p} title="Intereses" sub="Personaliza el orden de tus beneficios"><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></Disclosure>{divide}</>}
-   <Disclosure p={p} title="Apariencia" sub={theme==='dark'?'Oscuro':theme==='light'?'Claro':'Sistema'}><Segments p={p} value={theme} options={[{id:'dark',label:'Oscuro'},{id:'light',label:'Claro'},{id:'system',label:'Sistema'}]} onChange={v=>setTheme(v as 'dark'|'light'|'system')}/></Disclosure>
-   {divide}<Disclosure p={p} title="Privacidad y sesión" sub="Datos almacenados en este dispositivo"><Hint p={p}>Tu billetera, favoritos, ahorro, borradores comerciales y preferencias no se sincronizan ni se vinculan al correo. El acceso de pruebas usa Firebase Authentication. Recordar sesión usa almacenamiento cifrado opcional; nunca vincula tus datos de la app a la identidad. No pedimos credenciales bancarias ni números de tarjeta.</Hint><Hint p={p}>Catálogo web {build}</Hint></Disclosure>
+   <Disclosure p={p} title="Privacidad y sesión" sub="Datos almacenados en este dispositivo"><Hint p={p}>Tu billetera, favoritos, ahorro, borradores comerciales y preferencias no se sincronizan ni se vinculan al correo. El acceso de pruebas usa Firebase Authentication. Recordar sesión usa almacenamiento cifrado opcional; nunca vincula tus datos de la app a la identidad. No pedimos credenciales bancarias ni números de tarjeta.</Hint><Hint p={p}>Catálogo web {build}</Hint></Disclosure>
   </Panel>
   <Panel p={p} style={{gap:10}}>
    <Head p={p}>Ayuda y más</Head>
