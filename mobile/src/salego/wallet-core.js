@@ -63,34 +63,59 @@ function walletDeals(rows,c,today){
 function programDeck(programs,selected,kind){
  const seen=new Set(), saved=[],available=[],ids=new Set(Array.isArray(selected)?selected:[]);
  for(const program of Array.isArray(programs)?programs:[]){
-  if(!program||program.kind!==kind||typeof program.id!=='string'||seen.has(program.id)||!core.safeURL(program.url)||
+  if(!program||program.kind!==kind||typeof program.id!=='string'||!program.id.trim()||typeof program.name!=='string'||!program.name.trim()||typeof program.program!=='string'||!program.program.trim()||seen.has(program.id)||!core.safeURL(program.url)||
      !['portal','unconfirmed'].includes(program.status))continue;
   seen.add(program.id);
   (ids.has(program.id)?saved:available).push(program);
  }
  return {saved,available};
 }
+function cleanProgramIds(programs,selected){
+ const valid=new Set(['municipal','telefonia'].flatMap(kind=>programDeck(programs,[],kind).available.map(p=>p.id)));
+ return [...new Set((Array.isArray(selected)?selected:[]).filter(id=>valid.has(id)))];
+}
+function toggleProgram(programs,selected,id){
+ const ids=cleanProgramIds(programs,selected);
+ if(ids.includes(id))return ids.filter(value=>value!==id);
+ return cleanProgramIds(programs,[...ids,id]);
+}
+function hasTokens(query,fields){
+ const tokens=core.norm(query).split(/\s+/).filter(Boolean);
+ const searchable=core.norm(fields.join(' '));
+ return tokens.every(token=>searchable.includes(token));
+}
 // Municipal directories are grouped by explicit region, not inferred from names.
 function programRegions(programs,query=''){
  const regions=['Región Metropolitana','Arica y Parinacota','Tarapacá','Antofagasta','Atacama','Coquimbo','Valparaíso','O’Higgins','Maule','Ñuble','Biobío','La Araucanía','Los Ríos','Los Lagos','Aysén','Magallanes'];
- const tokens=core.norm(query).split(/\s+/).filter(Boolean);
  const groups=new Map();
  for(const item of programDeck(programs,[],'municipal').available){
   if(!regions.includes(item.region))continue;
-  const searchable=core.norm([item.name,item.region,item.program,item.region==='Región Metropolitana'?'Santiago RM':'Región'].join(' '));
-  if(!tokens.every(token=>searchable.includes(token)))continue;
+  if(!hasTokens(query,[item.name,item.region,item.program,item.region==='Región Metropolitana'?'Santiago RM':'Región']))continue;
   if(!groups.has(item.region))groups.set(item.region,[]);
   groups.get(item.region).push(item);
  }
  return regions.filter(region=>groups.has(region)).map(region=>({region,items:groups.get(region)}));
 }
+// The same filter drives both provider types; selected entries stay first.
+function programDirectory(programs,selected,filters={}){
+ const query=filters.query||'',kind=filters.kind||'all';
+ const municipal=programDeck(programs,selected,'municipal');
+ const telecom=programDeck(programs,selected,'telefonia');
+ const rows=deck=>filters.onlySaved?deck.saved:[...deck.saved,...deck.available];
+ const groups=kind==='all'||kind==='municipal'?programRegions(rows(municipal),query):[];
+ const companies=kind==='all'||kind==='telefonia'?rows(telecom).filter(p=>hasTokens(query,[p.name,p.program,'telecomunicaciones telefonia'])):[];
+ return {groups,companies,count:groups.reduce((sum,g)=>sum+g.items.length,0)+companies.length};
+}
+const OFFER_KINDS=['merchant','included','paid-addon','referral','service'];
+const validOfferKind=item=>item.offerKind===undefined||OFFER_KINDS.includes(item.offerKind);
+const isService=item=>item.offerKind!==undefined&&item.offerKind!=='merchant';
 // These notices are intentionally not Benefit objects: no calendar-of-today,
 // ranking, wallet compatibility, calculator or savings ledger integration.
 function campaignNotices(items,date,programId=''){
  if(!life.valid(date))return [];
  const seen=new Set();
  return (Array.isArray(items)?items:[]).filter(item=>{
-  if(!item||item.scope!=='conditional'||!['announcement','verified'].includes(item.status)||typeof item.id!=='string'||seen.has(item.id)||
+  if(!item||!validOfferKind(item)||item.scope!=='conditional'||!['announcement','verified'].includes(item.status)||typeof item.id!=='string'||seen.has(item.id)||
      (item.programId||'')!==programId||!core.safeURL(item.url)||!life.valid(item.start)||!life.valid(item.end)||!life.valid(item.checked)||
      item.start>item.end||item.checked>date||date>item.end||Date.parse(date)-Date.parse(item.checked)>7*86400000||
      Date.parse(item.start)-Date.parse(date)>7*86400000||
@@ -104,7 +129,7 @@ function programConvenios(items,date,programId){
  if(!life.valid(date)||typeof programId!=='string'||!programId.trim())return [];
  const seen=new Set();
  return (Array.isArray(items)?items:[]).filter(item=>{
-  if(!item||item.status!=='published'||item.programId!==programId||
+  if(!item||!validOfferKind(item)||item.status!=='published'||item.programId!==programId||
      ['bank','card','discount','start','end','scope'].some(k=>Object.prototype.hasOwnProperty.call(item,k))||
      !['id','name','category','offerLabel','requirement','terms'].every(k=>typeof item[k]==='string'&&item[k].trim())||
      seen.has(item.id)||!core.safeURL(item.url)||!life.valid(item.checked)||
@@ -112,4 +137,14 @@ function programConvenios(items,date,programId){
   seen.add(item.id);return true;
  });
 }
-module.exports={TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,programRegions,campaignNotices,programConvenios};
+// Filter only validated records; commercial and service advantages remain separate.
+function programBenefitView(campaigns,convenios,date,programId,category='',query=''){
+ const dated=programId?campaignNotices(campaigns,date,programId):[];
+ const published=programConvenios(convenios,date,programId);
+ const all=[...dated,...published];
+ const categories=[...new Set(all.map(item=>item.category))].sort((a,b)=>a.localeCompare(b,'es'));
+ const matches=item=>(!category||category===item.category)&&hasTokens(query,[item.name,item.category,item.discount||item.offerLabel,item.requirement]);
+ const d=dated.filter(matches),u=published.filter(matches);
+ return {categories,total:all.length,count:d.length+u.length,dated:d.filter(item=>!isService(item)),undated:u.filter(item=>!isService(item)),datedServices:d.filter(isService),services:u.filter(isService)};
+}
+module.exports={TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,cleanProgramIds,toggleProgram,programRegions,programDirectory,campaignNotices,programConvenios,programBenefitView};

@@ -692,5 +692,23 @@
     "url": "https://soycoquimbo.municoquimbo.cl/beneficio/integramedica",
     "scope": "conditional",
     "status": "verified"
+  },
+  {
+    "id": "vtr-streaming-diciembre",
+    "programId": "vtr",
+    "category": "Streaming",
+    "name": "Plataformas incluidas en tu plan",
+    "provider": "VTR",
+    "discount": "Sin cobro adicional si están incluidas",
+    "start": "2026-12-25",
+    "end": "2026-12-30",
+    "checked": "2026-12-25",
+    "windowLabel": "Acceso anunciado hasta el 30/12/2026",
+    "requirement": "Cliente VTR con servicio activo y plataforma incluida",
+    "terms": "Consulta las plataformas de tu plan en Sucursal Virtual y actívalas con VTR como proveedor. La fuente fija el acceso hasta el 30/12/2026 y renovación mensual mientras se cumplan condiciones del servicio. No se confirma continuidad para enero. Prime Video puede tener títulos con pago individual. Inicio comercial no informado; fecha técnica de observación.",
+    "url": "https://centrodeayudaonline.vtr.com/streaming/donde-puedo-ver-las-plataformas-de-streaming-que-incluye-mi-plan/",
+    "scope": "conditional",
+    "status": "verified",
+    "offerKind": "included"
   }
 ]

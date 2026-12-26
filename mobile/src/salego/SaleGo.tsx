@@ -90,7 +90,7 @@ export default function SaleGo(){
    const restoredCards=wallet.cleanCards(data.walletCards,restoredBanks);
    setWalletCards(restoredCards);
    if(typeof data.walletStar==='string'&&wallet.deck(restoredCards,restoredBanks,'').some(c=>wallet.key(c)===data.walletStar))setWalletStar(data.walletStar);
-   if(Array.isArray(data.selectedPrograms))setSelectedPrograms([...new Set<string>(data.selectedPrograms.filter((x:unknown)=>typeof x==='string'&&programs.some(v=>v.id===x)))]);
+   if(Array.isArray(data.selectedPrograms))setSelectedPrograms(wallet.cleanProgramIds(programs,data.selectedPrograms));
    if(['system','dark','light'].includes(data.theme))setTheme(data.theme);
    if(Array.isArray(data.entries))setEntries(data.entries.filter((x:any)=>x&&typeof x.id==='string'&&typeof x.name==='string'&&screenCore.money(x.amount)&&screenCore.validDate(x.date)).map((x:any)=>({id:x.id,name:x.name,amount:x.amount,date:x.date,...(screenCore.money(x.paid)?{paid:x.paid}:{}),...(screenCore.money(x.estimate)?{estimate:x.estimate}:{}),...(typeof x.category==='string'?{category:x.category}:{})})));
    setExtra(screenCore.cleanExtra(data.extra,core.day()));
@@ -166,7 +166,7 @@ export default function SaleGo(){
    {tab==='Billetera'&&<>
     <Label p={p} style={styles.title}>Mi billetera</Label>
     <WalletScreen key={walletScreen} initialScreen={walletScreen} ready={ready} p={p} BankMark={BankMark} banks={banks} allBanks={banksAll} cards={walletCards} star={walletStar} selectedPrograms={selectedPrograms} day={today} rows={live}
-     onAdd={addWalletCard} onRemove={removeWalletCard} onStar={setWalletStar} onToggleProgram={id=>setSelectedPrograms(v=>toggle(v,id))} onBrowse={browseWalletBank} onMove={moveWalletCard} renderCoupon={renderCoupon}/>
+     onAdd={addWalletCard} onRemove={removeWalletCard} onStar={setWalletStar} onToggleProgram={id=>setSelectedPrograms(v=>wallet.toggleProgram(programs,v,id))} onBrowse={browseWalletBank} onMove={moveWalletCard} renderCoupon={renderCoupon}/>
    </>}
    {tab==='Favoritos'&&<><Label p={p} style={styles.title}>Tus favoritos</Label>{ready?<FavoritesScreen key={planSeed||'favorites'} p={p} all={all} saved={saved} banks={banks} cards={walletCards} today={today} extra={extra} patch={setExtra} renderCoupon={renderCoupon} seed={planSeed} clearSeed={()=>setPlanSeed('')} openOffer={open}/>:hint('Cargando favoritos…')}</>}
    {tab==='Mi ahorro'&&<><Label p={p} style={styles.title}>Mi ahorro</Label>{ready?<SavingsScreen p={p} today={today} entries={entries} setEntries={setEntries} extra={extra} patch={setExtra} onJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})}/>:hint('Cargando ahorro…')}</>}
