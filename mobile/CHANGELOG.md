@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-22 · Seasonal Brand & New Year
+
+- El fundador reportó MX-21 funcionando y pidió Año Nuevo y colores del logo adaptados a cada apariencia. Opción manual persistente Año Nuevo: azul medianoche, champaña y plata, saludo y destellos estáticos únicamente en Inicio sin filtros. Claro, Oscuro, Sistema y Navidad se conservan.
+- Logo oficial SaleGo: los temas clásicos mantienen los SVG originales exactos; Navidad usa verde pino/borgoña; Año Nuevo champaña/plata. La cabecera de todas las pantallas y cada vista previa de Apariencia usan el mismo selector de dos roles cromáticos sobre el vector propio. No cambia geometría ni se escriben los archivos de marca generados, icono de instalación o logos de bancos/membresías. Sistema continúa siguiendo el teléfono. Ante un formato de logo no reconocido se conserva su variante base.
+- 131/131 pruebas de lógica (5 nuevas), incluidas compatibilidad, roles de relleno, geometría, no mutación y contraste estacional de logo. Renderización independiente del SVG con Inkscape e inspección visual de los cuatro logos; no es un screenshot de Expo Go. Sintaxis TSX, typecheck, lint, smoke y prueba real MX-22 pendientes por falta de dependencias/Expo CLI en ingeniería.
+- Sin cambios de dependencias, SecureStore, identidad, catálogo, planes, precios, reglas, permisos, Sync ni producción. SaleGo Plus $1.990/mes. Sin merge, despliegue o gasto. Conservar manifiestos locales de SecureStore al actualizar.
+
 ## 26/12/2026 — MX-21 · Smart Profile & Seasonal Appearance
 
 - Fundador confirmó que MX-20.1 funciona y solicitó un tema Navidad opcional junto con Claro, Oscuro y Sistema, como base de futuras festividades. Selección manual persistida en la preferencia local existente, sin cambiar fechas del catálogo ni preferencias automáticamente. Selector único con vistas previas en Mi cuenta (Personas y Empresas) y Menú. Navidad aplica verde pino, marfil, borgoña y dorado a la interfaz; saludo con adornos estáticos en Inicio; conserva logos, tarjetas y marcas de terceros.

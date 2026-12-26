@@ -91,6 +91,7 @@ export default function SaleGo(){
  const system=useColorScheme();const insets=useSafeAreaInsets();
  const [theme,setTheme]=useState<ThemeId>('dark');
  const p=themeCore.resolveTheme(theme,system),dark=p.dark;
+ const logoXml=useMemo(()=>themeCore.logoSvg(brand,p),[p]);
  const [tab,setTab]=useState<Tab>('Inicio'),[sheet,setSheet]=useState<Sheet>(null),[detail,setDetail]=useState<Benefit|null>(null);
  const [q,setQ]=useState(''),[bank,setBank]=useState(''),[cats,setCats]=useState<string[]>([]),[mine,setMine]=useState(false),[ranking,setRanking]=useState(false),[onlyToday,setOnlyToday]=useState(false),[card,setCard]=useState('');
  const [memberSaved,setMemberSaved]=useState<string[]>([]),[savingsSeed,setSavingsSeed]=useState<OfferContext|null>(null),[savingsVisit,setSavingsVisit]=useState(0);
@@ -195,7 +196,7 @@ export default function SaleGo(){
   <LinearGradient pointerEvents="none" colors={p.headerGradient} locations={[0,.18,.38,.55,.77,1]} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:300}}/>
   <ScrollView ref={scroll} key={tab} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{paddingTop:insets.top+8,paddingBottom:insets.bottom+89,paddingHorizontal:14,gap:12,maxWidth:700,width:'100%',alignSelf:'center'}}>
    <View style={[styles.row,{justifyContent:'space-between'}]}>
-    <SvgXml xml={dark?brand.dark:brand.light} width={tab==='Inicio'?145:111} height={tab==='Inicio'?50:38}/>
+    <SvgXml xml={logoXml} width={tab==='Inicio'?145:111} height={tab==='Inicio'?50:38}/>
     <View style={[styles.row,{gap:8}]}>
      <Pressable accessibilityRole="button" accessibilityLabel="Notificaciones" onPress={()=>setSheet('notices')} style={[styles.circle,{backgroundColor:p.surface,borderColor:p.line}]}><RefIcon name="bell" color={p.ink} size={22}/>{expiring.length>0&&<View style={{position:'absolute',top:7,right:8,width:7,height:7,borderRadius:4,backgroundColor:p.gold}}/>}</Pressable>
      <Pressable accessibilityRole="button" accessibilityLabel="Menú" onPress={()=>setSheet('menu')} style={[styles.circle,{backgroundColor:p.surface,borderColor:p.line}]}><RefIcon name="more" color={p.ink} size={22}/></Pressable>

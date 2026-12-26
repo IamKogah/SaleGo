@@ -123,8 +123,8 @@ test('MX-15 registro de compra requiere montos reales incluso cuando hay una est
 
 // MX-21: one theme registry for the full app, including stored legacy values.
 const theme=require('../src/salego/theme-core');
-test('apariencia conserva claro, oscuro y sistema y agrega Navidad',()=>{
- assert.deepEqual(theme.options.map(o=>o.id),['system','light','dark','christmas']);
+test('apariencia conserva claro, oscuro, sistema y Navidad y agrega Año Nuevo',()=>{
+ assert.deepEqual(theme.options.map(o=>o.id),['system','light','dark','christmas','new-year']);
  for(const option of theme.options) {
   assert.equal(theme.cleanTheme(JSON.parse(JSON.stringify({theme:option.id})).theme),option.id);
   assert.equal(theme.themeLabel(option.id),option.label);
@@ -140,13 +140,14 @@ test('Sistema sigue el teléfono; los temas manuales no cambian con él',()=>{
  assert.equal(theme.resolveTheme('system','dark'),theme.resolveTheme('dark'));
  assert.equal(theme.resolveTheme('system','light'),theme.resolveTheme('light'));
  assert.equal(theme.resolveTheme('system',null),theme.resolveTheme('light'));
- for(const id of ['light','dark','christmas'])assert.equal(theme.resolveTheme(id,'dark'),theme.resolveTheme(id,'light'));
+ for(const id of ['light','dark','christmas','new-year'])assert.equal(theme.resolveTheme(id,'dark'),theme.resolveTheme(id,'light'));
 });
 test('Navidad tiene decoración exclusiva y se mantiene con independencia del sistema',()=>{
  const p=theme.resolveTheme('christmas','dark');
  assert.equal(p.dark,false);
  assert.equal(p.season.greeting,'¡Felices fiestas!');
- assert.equal(p.season.ornaments.length,3);
+ assert.equal(p.season.motif,'ornaments');
+ assert.equal(p.season.colors.length,3);
  assert.notEqual(p.gold,theme.resolveTheme('light').gold);
  for(const id of ['light','dark','system'])assert.equal(theme.resolveTheme(id,'dark').season,undefined);
 });
@@ -156,7 +157,7 @@ function luminance(hex){
 }
 function contrast(a,b){const light=luminance(a),dark=luminance(b);return (Math.max(light,dark)+.05)/(Math.min(light,dark)+.05)}
 test('paletas completas y contraste de texto principal, secundario, cupones y botones',()=>{
- for(const id of ['light','dark','christmas']){
+ for(const id of ['light','dark','christmas','new-year']){
   const p=theme.resolveTheme(id);
   for(const k of ['bg','surface','stub','ink','muted','line','gold','active','input','green','glow','onAccent','onPrimary','couponAccent'])assert.match(p[k],/^#[0-9A-F]{6}$/i,id+' '+k);
   assert.equal(p.headerGradient.length,6);
@@ -170,4 +171,54 @@ test('paletas completas y contraste de texto principal, secundario, cupones y bo
   assert.ok(contrast(p.onAccent,p.gold)>=4.5,id+' selección');
   for(const bg of p.primaryGradient)assert.ok(contrast(p.onPrimary,bg)>=4.5,id+' botón');
  }
+});
+
+// MX-22: the header and picker share one adaptive logo, always from the official vectors.
+const salegoBrand=require('../src/salego/generated/brand.json');
+test('Año Nuevo es manual y usa su propio saludo, destellos y tema nocturno',()=>{
+ const p=theme.resolveTheme('new-year','light');
+ assert.equal(theme.cleanTheme('new-year'),'new-year');
+ assert.equal(theme.themeLabel('new-year'),'Año Nuevo');
+ assert.equal(p.dark,true);
+ assert.equal(p.season.greeting,'¡Feliz Año Nuevo!');
+ assert.equal(p.season.motif,'sparkles');
+ assert.equal(p.season.colors.length,3);
+ assert.notEqual(p.bg,theme.resolveTheme('dark').bg);
+ assert.notEqual(p.gold,theme.resolveTheme('dark').gold);
+ assert.equal(theme.resolveTheme('new-year','dark'),p);
+});
+test('logo original claro/oscuro y Sistema conservan exactamente sus archivos oficiales',()=>{
+ assert.equal(theme.logoSvg(salegoBrand,theme.resolveTheme('light')),salegoBrand.light);
+ assert.equal(theme.logoSvg(salegoBrand,theme.resolveTheme('dark')),salegoBrand.dark);
+ assert.equal(theme.logoSvg(salegoBrand,theme.resolveTheme('system','light')),salegoBrand.light);
+ assert.equal(theme.logoSvg(salegoBrand,theme.resolveTheme('system','dark')),salegoBrand.dark);
+});
+test('Navidad y Año Nuevo recolorean exclusivamente los dos roles de relleno del logo, sin alterar su geometría',()=>{
+ const fixedGeometry=svg=>svg.replace(/fill="#[0-9A-Fa-f]{6}"/g,'fill="COLOR"');
+ const fillRoles=svg=>Array.from(svg.matchAll(/fill="(#[0-9A-Fa-f]{6})"/g),m=>m[1]);
+ const before=JSON.stringify(salegoBrand);
+ for(const id of ['christmas','new-year']){
+  const p=theme.resolveTheme(id),base=p.dark?salegoBrand.dark:salegoBrand.light,logo=theme.logoSvg(salegoBrand,p);
+  assert.notEqual(logo,base);
+  assert.equal(fixedGeometry(logo),fixedGeometry(base));
+  assert.deepEqual(fillRoles(logo),[p.logo.foreground,p.logo.ribbon,p.logo.foreground]);
+  assert.notEqual(p.logo.foreground,p.logo.ribbon);
+  assert.equal(theme.logoSvg(salegoBrand,theme.resolveTheme(id,'dark')),logo);
+ }
+ assert.notEqual(theme.logoSvg(salegoBrand,theme.resolveTheme('christmas')),theme.logoSvg(salegoBrand,theme.resolveTheme('new-year')));
+ assert.equal(JSON.stringify(salegoBrand),before);
+});
+test('logos estacionales conservan contraste sobre el encabezado y vista previa',()=>{
+ for(const id of ['christmas','new-year']){
+  const p=theme.resolveTheme(id);
+  for(const color of [p.logo.foreground,p.logo.ribbon]){
+   assert.match(color,/^#[0-9A-F]{6}$/i);
+   for(const bg of [p.bg,...p.headerGradient])assert.ok(contrast(color,bg)>=4.5,id+' '+color+' / '+bg+' '+contrast(color,bg).toFixed(2));
+  }
+ }
+});
+test('si un logo sincronizado cambia sus roles conocidos, conserva el vector oficial sin adivinar colores',()=>{
+ const brand={light:'<svg><path fill="#ABCDEF" d="M0 0"/><path fill="#E9BD70" d="M1 1"/></svg>',dark:'<svg><path fill="#FAF6EE" d="M0 0"/><path fill="#ABCDEF" d="M1 1"/></svg>'};
+ assert.equal(theme.logoSvg(brand,theme.resolveTheme('christmas')),brand.light);
+ assert.equal(theme.logoSvg(brand,theme.resolveTheme('new-year')),brand.dark);
 });

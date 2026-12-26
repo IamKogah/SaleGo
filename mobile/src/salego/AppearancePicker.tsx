@@ -1,18 +1,20 @@
 import React from 'react';
 import {Pressable,View} from 'react-native';
+import {SvgXml} from 'react-native-svg';
+import {brand} from './types';
 import {Hint,RText,RefIcon} from './ReferenceUI';
 import {Palette,ThemeId,themeCore} from './theme-types';
 
 // Miniature screen previews use exactly the same colors as the actual app.
 function ThemePreview({p}:{p:Palette}){
- return <View pointerEvents="none" style={{width:58,height:54,borderRadius:11,overflow:'hidden',backgroundColor:p.bg,borderColor:p.line,borderWidth:1,padding:5,gap:3}}>
-  <View style={{height:4,width:24,borderRadius:2,backgroundColor:p.ink}}/>
+ return <View pointerEvents="none" style={{width:65,height:64,borderRadius:11,overflow:'hidden',backgroundColor:p.bg,borderColor:p.line,borderWidth:1,padding:5,gap:3}}>
+  <SvgXml xml={themeCore.logoSvg(brand,p)} width={45} height={16}/>
   <View style={{flex:1,backgroundColor:p.surface,borderRadius:5,borderColor:p.line,borderWidth:1,padding:3,gap:3}}>
    <View style={{width:'60%',height:3,borderRadius:2,backgroundColor:p.muted}}/>
    <View style={{width:'86%',height:6,borderRadius:3,backgroundColor:p.primaryGradient[0]}}/>
   </View>
   <View style={{height:6,borderRadius:3,backgroundColor:p.surface,flexDirection:'row',gap:4,alignItems:'center',justifyContent:'center'}}>
-   {[p.gold,p.season?.ornaments[0]||p.muted,p.season?.ornaments[2]||p.ink].map((color,i)=><View key={i} style={{width:4,height:4,borderRadius:2,backgroundColor:color}}/>)}
+   {[p.gold,p.season?.colors[0]||p.muted,p.season?.colors[2]||p.ink].map((color,i)=><View key={i} style={{width:4,height:4,borderRadius:2,backgroundColor:color}}/>)}
   </View>
  </View>;
 }
@@ -31,13 +33,21 @@ export default function AppearancePicker({p,value,system,onChange}:{p:Palette;va
  </View>;
 }
 
-// Optional decoration for seasonal themes. No motion or effect on offer discovery.
+// A static celebration motif, not an animation or a promotional badge.
+function Sparkle({color,size}:{color:string;size:number}){
+ return <View style={{width:size,height:size}}>
+  {[0,45,90,135].map(angle=><View key={angle} style={{position:'absolute',left:(size-2)/2,top:0,width:2,height:size,borderRadius:1,backgroundColor:color,transform:[{rotate:`${angle}deg`}]}}/>)}
+ </View>;
+}
 export function SeasonalGreeting({p}:{p:Palette}){
- if(!p.season)return null;
+ const season=p.season;
+ if(!season)return null;
  return <View style={{backgroundColor:p.active,borderColor:p.line,borderWidth:1,borderRadius:14,paddingHorizontal:13,paddingVertical:9,flexDirection:'row',alignItems:'center',gap:10}}>
-  <RText p={p} style={{fontSize:14,fontWeight:'800',color:p.gold,flex:1}}>{p.season.greeting}</RText>
-  <View pointerEvents="none" style={{height:31,flexDirection:'row',gap:7,alignItems:'flex-start'}}>
-   {p.season.ornaments.map((color,i)=><View key={i} style={{alignItems:'center',gap:0,marginTop:i===1?0:4}}><View style={{height:i===1?6:3,width:1,backgroundColor:p.muted}}/><View style={{height:3,width:5,borderRadius:1,backgroundColor:p.season?.ornaments[2]}}/><View style={{width:i===1?17:13,height:i===1?17:13,borderRadius:12,backgroundColor:color}}/></View>)}
-  </View>
+  <RText p={p} style={{fontSize:14,fontWeight:'800',color:p.gold,flex:1}}>{season.greeting}</RText>
+  {season.motif==='sparkles'?<View pointerEvents="none" style={{height:31,flexDirection:'row',gap:5,alignItems:'center'}}>
+   {season.colors.map((color,i)=><Sparkle key={i} color={color} size={i===1?22:i===0?15:10}/>)}
+  </View>:<View pointerEvents="none" style={{height:31,flexDirection:'row',gap:7,alignItems:'flex-start'}}>
+   {season.colors.map((color,i)=><View key={i} style={{alignItems:'center',gap:0,marginTop:i===1?0:4}}><View style={{height:i===1?6:3,width:1,backgroundColor:p.muted}}/><View style={{height:3,width:5,borderRadius:1,backgroundColor:season.colors[2]}}/><View style={{width:i===1?17:13,height:i===1?17:13,borderRadius:12,backgroundColor:color}}/></View>)}
+  </View>}
  </View>;
 }

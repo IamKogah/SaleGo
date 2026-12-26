@@ -25,6 +25,14 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-22 · Seasonal Brand & New Year
+
+Mi cuenta → Apariencia (o Menú … → Apariencia) incluye ahora cinco opciones. Año Nuevo usa azul medianoche, champaña y plata y añade un saludo con destellos estáticos en Inicio. Sigue siendo manual y persistente; no depende del día ni se activa sin escogerlo.
+
+En cada tema el logo de cabecera usa la paleta correspondiente y el selector muestra su miniatura real. Claro: tinta y dorado original. Oscuro: crema y dorado original. Navidad: verde pino y borgoña. Año Nuevo: champaña y plata. Sistema alterna las variantes oficiales según el modo del teléfono. `theme-core.js` recolorea únicamente los dos rellenos del SVG oficial, conservando su geometría; no modifica archivos compartidos de marca, icono de instalación, logos de proveedores ni tarjetas.
+
+Validación local MX-22: 131/131 pruebas de lógica (5 nuevas), más renderización independiente e inspección visual de los cuatro vectores. Pendientes sintaxis TSX, typecheck/lint/smoke y confirmación en Expo Go. En Windows, detener Metro, actualizar la rama con `git pull --ff-only origin feat/salego-mobile`, mantener los manifiestos/adaptador SecureStore locales, ejecutar `npm.cmd run test:native` y `node scripts/check-syntax.cjs`; arrancar con el comando Expo Go LAN habitual. Cambiar entre los cinco temas, verificar la cabecera y sus miniaturas, revisar las pantallas incluyendo Empresas, cerrar/reabrir y comprobar que conserva apariencia e información. Sin instalación adicional ni modificación de Firebase, catálogo, suscripciones o cobros.
+
 ## MX-21 · Smart Profile & Seasonal Appearance
 
 - Mi cuenta (Personas y Empresas) → Apariencia, o Menú (…) → Apariencia. Las cuatro opciones comparten el mismo selector con vistas previas: Sistema, Claro, Oscuro y Navidad. La elección manual se conserva al reiniciar; Sistema sigue el modo del teléfono. Navidad usa marfil, verde pino, borgoña, dorado y un saludo festivo discreto en Inicio. El sistema de temas se centraliza en `src/salego/theme-core.js` y `theme-types.ts`; añadir próximas festividades al registro y sus tipos/pruebas, sin cambiar automáticamente la elección del usuario.
