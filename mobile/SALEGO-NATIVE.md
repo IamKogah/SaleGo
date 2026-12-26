@@ -25,6 +25,15 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-19 · Dashboard y gestión de promociones
+
+1. Mi cuenta → Empresas → Dashboard. Comprueba que sus contadores corresponden solo a borradores del dispositivo, que las fechas de vencimiento son correctas y que los accesos abren el filtro correspondiente.
+2. Crea un perfil local si aún no tienes uno; crea promoción, completa campos, inspecciona la vista previa y guarda. Marca lista para revisión (solo etiqueta local), edita (vuelve a preparación), archiva, recupera, duplica (nuevo formulario), busca, comparte voluntariamente o elimina con confirmación. Comprueba la persistencia al reiniciar. No se publica ni se envía nada.
+3. La sección Rendimiento comercial no inventa métricas. Los planes son los existentes, sin cambios de precio, cobro ni permisos. Abre únicamente el portal privado autorizado para consultar estadísticas reales.
+4. Google requiere integración y una compilación de desarrollo, además de habilitación autorizada del proveedor en salego-beta. No funciona en Expo Go. Puedes usar una dirección Gmail en el flujo de correo con una contraseña propia de SaleGo.
+5. Diagnóstico de acceso (Node moderno, solo lectura, dentro de mobile): `node scripts/check-beta-auth.cjs`. No muestra claves ni envía credenciales. Si indica NOT_CONFIGURED/MISSING_API_KEY/API_KEY_INVALID, ejecuta `node scripts/setup-beta-auth.cjs` según MX-17 y reinicia Metro con `npx.cmd expo start --go --lan --clear`. Si confirma proyecto, prueba Mi cuenta → Comprobar conexión beta → Crear cuenta con correo (verifica mensaje, incluido spam) → Iniciar sesión. No compartas contraseña ni clave por chat. Confirmar proyecto no acredita identidad, entrega de correo ni acceso real desde iPhone.
+6. Ejecuta `npm.cmd run test:native` (107/107 en entorno de ingeniería), `node scripts/check-syntax.cjs`, además de typecheck/lint/smoke y prueba física cuando estén disponibles. No se verificó compilación TSX ni ejecución nativa aquí.
+
 ## MX-18 · Personalización inicial opcional
 
 - Inicio → Personaliza SaleGo → Personas → bancos → tarjetas vecinales → telefonía → intereses → Guardar y ver mis beneficios. Probar Movistar y una comuna existente. Los pasos son opcionales y no reemplazan tarjetas ni membresías guardadas.

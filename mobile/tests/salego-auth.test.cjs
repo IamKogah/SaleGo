@@ -18,7 +18,7 @@ function mock(replies,{enabled='true',apiKey=key}={}){
  return {client,calls};
 }
 test('MX-16 no credentials or requests without explicit beta configuration',async()=>{
- const {client,calls}=mock([],{enabled:undefined,apiKey:''});
+ const {client,calls}=mock([],{enabled:'false',apiKey:''});
  await assert.rejects(client.register(email,password),{code:'NOT_CONFIGURED'});
  assert.equal(calls.length,0);
 });
@@ -85,4 +85,55 @@ test('MX-17 Identity Toolkit devuelve el número confirmado de salego-beta; otro
  const preflight=mock([{projectId:'132333756407'}]);
  await preflight.client.checkProject();
  assert.deepEqual(preflight.calls,[{path:'/v1/projects',body:undefined,method:'GET'}]);
+});
+
+test('MX-19 distingue configuración desactivada, falta de clave y clave inválida sin red',async()=>{
+ assert.equal(auth.configurationStatus(undefined,key),'NOT_CONFIGURED');
+ assert.equal(auth.configurationStatus('true',''),'MISSING_API_KEY');
+ assert.equal(auth.configurationStatus('true','bad'),'API_KEY_INVALID');
+ assert.equal(auth.configurationStatus('true',key),'READY');
+ for(const [apiKey,code] of [['','MISSING_API_KEY'],['bad','API_KEY_INVALID']]){
+  const {client,calls}=mock([],{apiKey});
+  await assert.rejects(client.login(email,password),{code});
+  assert.equal(calls.length,0);
+ }
+});
+test('MX-19 respuesta de clave restringida no envía credenciales ni muestra detalles',async()=>{
+ const a=mock([{error:{message:'internal data should not appear',status:'PERMISSION_DENIED',details:[{reason:'API_KEY_HTTP_REFERRER_BLOCKED'}]}}]);
+ await assert.rejects(a.client.login(email,password),e=>e.code==='API_KEY_RESTRICTED'&&!e.message.includes('internal data'));
+ assert.equal(a.calls.length,1);
+ assert.equal(auth.safeDiagnostic('unknown-private-string'),'REQUEST_FAILED');
+});
+test('MX-19 errores de acceso no revelan si una cuenta existe',()=>{
+ const labels=['INVALID_LOGIN_CREDENTIALS','EMAIL_NOT_FOUND','INVALID_PASSWORD','USER_DISABLED'].map(auth.errorText);
+ assert.equal(new Set(labels).size,1);
+});
+test('MX-19 recuperación mantiene respuesta no enumeradora',async()=>{
+ const a=mock([{projectId:'salego-beta'},{error:{message:'EMAIL_NOT_FOUND : private-value'}}]);
+ assert.equal(await a.client.reset(email),'reset-requested');
+});
+test('MX-19 tiempo de espera en preflight cancela sin transmisión de credenciales',async()=>{
+ const calls=[];
+ const client=auth.createAuth({enabled:'true',key,timeoutMs:10,fetcher:async(url,opts)=>{
+  calls.push({method:opts.method,body:opts.body});
+  await new Promise((_,reject)=>opts.signal.addEventListener('abort',()=>reject(Error('abort')),{once:true}));
+ }});
+ await assert.rejects(client.login(email,password),{code:'TIMEOUT'});
+ assert.deepEqual(calls,[{method:'GET',body:undefined}]);
+});
+test('MX-19 diagnóstico de PC aplica precedencia local sin escribir ni registrar la clave',()=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+ const {resolveConfig}=require('../scripts/check-beta-auth.cjs');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'salego-auth-'));
+ try{
+  fs.writeFileSync(path.join(dir,'.env'),'EXPO_PUBLIC_SALEGO_AUTH_BETA_ENABLED=false\n');
+  const file=path.join(dir,'.env.local');
+  const source='EXPO_PUBLIC_SALEGO_AUTH_BETA_ENABLED=true\nEXPO_PUBLIC_SALEGO_BETA_FIREBASE_API_KEY='+key+'\n';
+  fs.writeFileSync(file,source);
+  assert.equal(resolveConfig(dir,{}).status,'READY');
+  assert.equal(resolveConfig(dir,{EXPO_PUBLIC_SALEGO_AUTH_BETA_ENABLED:'false'}).status,'NOT_CONFIGURED');
+  assert.equal(resolveConfig(dir,{EXPO_NO_DOTENV:'1'}).status,'NOT_CONFIGURED');
+  assert.equal(resolveConfig(dir,{EXPO_NO_CLIENT_ENV_VARS:'1'}).status,'EXPO_CLIENT_ENV_DISABLED');
+  assert.equal(fs.readFileSync(file,'utf8'),source);
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
 });

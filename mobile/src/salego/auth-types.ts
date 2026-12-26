@@ -3,6 +3,8 @@ type LoginResult={status:'verified';profile:AuthProfile}|{status:'verification-r
 type AuthClient={checkProject:()=>Promise<void>;register:(email:string,password:string)=>Promise<'verification-sent'>;login:(email:string,password:string,resend?:boolean)=>Promise<LoginResult>;reset:(email:string)=>Promise<'reset-requested'>};
 export const authCore:{
  configured:(enabled:string|undefined,key:string|undefined)=>boolean;
+ configurationStatus:(enabled:string|undefined,key:string|undefined)=>'READY'|'NOT_CONFIGURED'|'MISSING_API_KEY'|'API_KEY_INVALID';
+ safeDiagnostic:(code:string)=>string;
  validEmail:(email:string)=>boolean;
  createAuth:(options:{enabled:string|undefined;key:string|undefined;fetcher:typeof fetch})=>AuthClient;
  errorText:(code:string)=>string;

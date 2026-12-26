@@ -7,10 +7,34 @@ const PROJECT='salego-beta';
 const PROJECT_NUMBER='132333756407';
 const BASE='https://identitytoolkit.googleapis.com/v1/';
 const validKey=key=>typeof key==='string'&&/^AIza[0-9A-Za-z_-]{30,60}$/.test(key);
-const configured=(enabled,key)=>enabled==='true'&&validKey(key);
+const configurationStatus=(enabled,key)=>{
+ if(enabled!=='true')return 'NOT_CONFIGURED';
+ if(typeof key!=='string'||!key.trim())return 'MISSING_API_KEY';
+ return validKey(key)?'READY':'API_KEY_INVALID';
+};
+const configured=(enabled,key)=>configurationStatus(enabled,key)==='READY';
+const techCodes=['NOT_CONFIGURED','MISSING_API_KEY','API_KEY_INVALID','API_KEY_RESTRICTED','WRONG_PROJECT','OPERATION_NOT_ALLOWED','CONFIGURATION_NOT_FOUND','NETWORK','TIMEOUT','INVALID_RESPONSE','REQUEST_FAILED','TOO_MANY_ATTEMPTS_TRY_LATER'];
+const safeDiagnostic=code=>techCodes.includes(code)?code:'REQUEST_FAILED';
+function providerCode(error){
+ const message=typeof error?.message==='string'?error.message.split(' : ')[0]:'';
+ const reasons=Array.isArray(error?.details)?error.details.map(v=>v?.reason):[];
+ if(message==='API_KEY_INVALID'||reasons.includes('API_KEY_INVALID'))return 'API_KEY_INVALID';
+ if([message,...reasons].some(v=>typeof v==='string'&&/^API_KEY_.*(?:BLOCKED|RESTRICTED)$/.test(v)))return 'API_KEY_RESTRICTED';
+ if(error?.status==='PERMISSION_DENIED')return 'API_KEY_RESTRICTED';
+ const allowed=['OPERATION_NOT_ALLOWED','CONFIGURATION_NOT_FOUND','TOO_MANY_ATTEMPTS_TRY_LATER','WEAK_PASSWORD','PASSWORD_DOES_NOT_MEET_REQUIREMENTS','INVALID_LOGIN_CREDENTIALS','EMAIL_NOT_FOUND','INVALID_PASSWORD','USER_DISABLED','EMAIL_EXISTS','INVALID_EMAIL','INVALID_ID_TOKEN','TOKEN_EXPIRED'];
+ return allowed.includes(message)?message:'REQUEST_FAILED';
+}
 const validEmail=email=>typeof email==='string'&&email.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 function errorText(code){
- if(['OPERATION_NOT_ALLOWED','CONFIGURATION_NOT_FOUND','API_KEY_INVALID','WRONG_PROJECT','NOT_CONFIGURED'].includes(code))return 'El acceso por correo no está habilitado en el proyecto beta.';
+ if(code==='NOT_CONFIGURED'||code==='MISSING_API_KEY')return 'Falta configurar el acceso por correo en este dispositivo. Ejecuta el asistente de configuración en el PC.';
+ if(code==='API_KEY_INVALID'||code==='API_KEY_RESTRICTED')return 'La clave pública del proyecto beta no es válida o su uso está restringido. Comprueba la configuración en el PC.';
+ if(code==='WRONG_PROJECT')return 'Configuración de otro proyecto. Por seguridad no se enviaron credenciales.';
+ if(['OPERATION_NOT_ALLOWED','CONFIGURATION_NOT_FOUND'].includes(code))return 'El proveedor de correo no está disponible en el proyecto beta.';
+ if(code==='TIMEOUT')return 'La conexión tardó demasiado. Revisa tu internet y vuelve a intentarlo.';
+ if(['INVALID_LOGIN_CREDENTIALS','EMAIL_NOT_FOUND','INVALID_PASSWORD','USER_DISABLED'].includes(code))return 'No se pudo iniciar sesión. Comprueba tu correo y contraseña o recupera tu acceso.';
+ if(code==='EMAIL_EXISTS')return 'No se pudo crear la cuenta. Intenta iniciar sesión o recuperar el acceso.';
+ if(code==='INVALID_EMAIL')return 'Revisa el formato del correo.';
+ if(code==='INVALID_RESPONSE')return 'No pudimos confirmar la identidad con el proveedor. Intenta de nuevo.';
  if(code==='TOO_MANY_ATTEMPTS_TRY_LATER')return 'Demasiados intentos. Espera unos minutos.';
  if(code==='WEAK_PASSWORD'||code==='PASSWORD_DOES_NOT_MEET_REQUIREMENTS')return 'La contraseña no cumple los requisitos del proveedor.';
  if(code==='NETWORK')return 'No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.';
@@ -18,18 +42,22 @@ function errorText(code){
  return 'No se pudo completar la solicitud. Revisa tus datos o intenta recuperar el acceso.';
 }
 function fail(code){const e=new Error(errorText(code));e.code=code;throw e;}
-function createAuth({key,enabled,fetcher,now=Date.now}){
+function createAuth({key,enabled,fetcher,now=Date.now,timeoutMs=15000}){
  async function request(path,body){
-  if(!configured(enabled,key))fail('NOT_CONFIGURED');
-  let response;
+  const status=configurationStatus(enabled,key);
+  if(status!=='READY')fail(status);
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
-   response=await fetcher(BASE+path+'?key='+encodeURIComponent(key),body===undefined?{method:'GET',headers:{Accept:'application/json'}}:{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(body)});
-  }catch{fail('NETWORK')}
-  let data;
-  try{data=await response.json()}catch{fail('INVALID_RESPONSE')}
-  if(!response.ok)fail(typeof data?.error?.message==='string'?data.error.message.split(' : ')[0]:'REQUEST_FAILED');
-  if(!data||typeof data!=='object')fail('INVALID_RESPONSE');
-  return data;
+   let response;
+   try{response=await fetcher(BASE+path+'?key='+encodeURIComponent(key),body===undefined?{method:'GET',headers:{Accept:'application/json'},signal:controller.signal}:{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json','X-Firebase-Locale':'es'},body:JSON.stringify(body),signal:controller.signal});}
+   catch{fail(controller.signal.aborted?'TIMEOUT':'NETWORK')}
+   let data;
+   try{data=await response.json()}catch{fail(controller.signal.aborted?'TIMEOUT':'INVALID_RESPONSE')}
+   if(!response.ok)fail(providerCode(data?.error));
+   if(!data||typeof data!=='object')fail('INVALID_RESPONSE');
+   return data;
+  }finally{clearTimeout(timer)}
  }
  async function checkProject(){
   const info=await request('projects');
@@ -74,4 +102,4 @@ function createAuth({key,enabled,fetcher,now=Date.now}){
   }
  };
 }
-module.exports={PROJECT,configured,validEmail,createAuth,errorText};
+module.exports={PROJECT,configured,configurationStatus,validEmail,createAuth,errorText,safeDiagnostic};
