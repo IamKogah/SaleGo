@@ -33,11 +33,13 @@
 
 - [x] MX-42: Gogo Smart Tips y refinamiento visual aprobados: tamaño reducido, acople suave, parpadeo/respiración/saludo, modo discreto a 30 s y globo contextual máximo una vez al día. Consejos basados en datos locales y fichas vigentes verificadas; ajustes independientes. 246 pruebas aprobadas, 1 omitida; TypeScript y exportaciones iOS/Android/web correctas, prueba móvil simulada claro/oscuro y movimiento reducido correcta. Pendiente prueba física en iPhone; sin despliegue.
 
-- [x] MX-42.1: accesorios Gogo refinados, gafas y sombreros ajustados, objetos sujetos por la mano y acompañando sus expresiones, clásica intacta. 249 pruebas aprobadas, 1 omitida; las ocho variantes renderizan en navegador móvil, TypeScript y exportaciones iOS/Android/web correctas. Pendiente comprobar en iPhone; sin despliegue.
+- [x] MX-42.1: accesorios Gogo refinados, gafas y sombreros ajustados, objetos sujetos por la mano y acompañando sus expresiones, clásica intacta. 249 pruebas aprobadas, 1 omitida; las ocho variantes renderizan en navegador móvil, TypeScript y exportaciones iOS/Android/web correctas. Confirmado por el fundador en iPhone; sin despliegue.
+
+- [x] MX-43: Gogo Missions y Closet. Tres misiones semanales sin compras, 13 conjuntos (5 temporadas gratuitas todo el año, 3 premios permanentes por 1/2/3 semanas completas). 256 pruebas aprobadas, 1 omitida; TypeScript, exportaciones iOS/Android/web y recorrido completo con persistencia en navegador móvil simulado correctos. Pendiente prueba física en iPhone; sin despliegue.
 
 ## Siguiente
 
-**Propuesta Gogo (pendiente de aprobación):** Missions y Closet → ampliar Emotions y Coach. Mensajes discretos, datos verificados, sin incentivo a gastar.
+**Propuesta Gogo (pendiente de aprobación):** ampliar Emotions y Coach tras validar MX-43. Mensajes discretos, datos verificados, sin incentivo a gastar.
 
 **Urgente:** renovar los descuentos antes del 2/01/2027. Ese día ninguna ficha tiene revisión de los últimos 7 días y el catálogo queda vacío.
 

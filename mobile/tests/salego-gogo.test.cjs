@@ -3,7 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const gogo=require('../src/salego/gogo-core');
 const neutral={saved:[],schedule:[],goal:null};
-const tipDefaults={smartTips:true,discreet:true,tipDay:'',tipKeys:[]};
+const tipDefaults={smartTips:true,discreet:true,tipDay:'',tipKeys:[],missions:{week:'',done:[],weeks:[]}};
 test('Gogo defaults are local, classic and current appearance free',()=>{
  assert.deepEqual(gogo.clean(null),{outfit:'theme',unlocked:[],motion:true,floating:true,position:{x:1,y:1},...tipDefaults});
  assert.equal(gogo.choose(null,'classic').outfit,'classic');
@@ -146,7 +146,7 @@ const rec42={offer:offer42,date:date42,reasons:['wallet','list'],score:7};
 const input42={today:date42,offers:[offer42],saved:[],items:[],schedule:[],recommendations:[],goal:null,actual:0};
 test('MX-42 tips and discretion migrate independently without losing position or accessories',()=>{
  const s=gogo.clean({outfit:'star',unlocked:['star'],motion:false,floating:false,position:{x:0,y:.73},smartTips:false,discreet:false,tipDay:date42,tipKeys:['abc','abc',null,'']});
- assert.deepEqual(s,{outfit:'star',unlocked:['star'],motion:false,floating:false,position:{x:0,y:.73},smartTips:false,discreet:false,tipDay:date42,tipKeys:['abc']});
+ assert.deepEqual(s,{outfit:'star',unlocked:['star'],motion:false,floating:false,position:{x:0,y:.73},smartTips:false,discreet:false,tipDay:date42,tipKeys:['abc'],missions:tipDefaults.missions});
  assert.deepEqual(gogo.clean(JSON.parse(JSON.stringify(s))),s);
  assert.equal(gogo.clean({tipDay:'2026-02-31',tipKeys:Array(30).fill(1)}).tipDay,'');
 });
@@ -252,6 +252,71 @@ test('MX-42.1 accessories do not alter the approved ribbon geometry or classic o
    for(const d of body)assert.ok(svg.includes(d),id+' '+look+' unchanged body geometry');
    assert.ok(svg.includes('fill="'+p.logo.foreground+'"')&&svg.includes('fill="'+p.logo.ribbon+'"'));
    assert.equal((svg.match(/<g /g)||[]).length,(svg.match(/<\/g>/g)||[]).length);
+  }
+ }
+});
+
+// MX-43: calendar weeks, permanent unlocks, local closet, no purchase actions.
+const missionActions=['list','conditions','weekly'];
+const finishWeek=(s,date)=>missionActions.reduce((v,id)=>gogo.recordMission(v,id,date),s);
+test('MX-43 starts with three missions in the Chile-calendar Monday to Sunday week',()=>{
+ const w=gogo.missionsFor(null,'2026-12-26');
+ assert.equal(w.start,'2026-12-21');assert.equal(w.end,'2026-12-27');
+ assert.equal(w.total,3);assert.equal(w.complete,0);
+ assert.deepEqual(w.items.map(m=>m.id),missionActions);
+});
+test('MX-43 duplicate events, spending and invalid dates do not advance progress',()=>{
+ const a=gogo.recordMission(null,'list','2026-12-26');
+ assert.deepEqual(gogo.recordMission(a,'list','2026-12-27'),a);
+ assert.deepEqual(gogo.recordMission(a,'purchase','2026-12-26'),a);
+ assert.deepEqual(gogo.recordMission(a,'weekly','2026-02-31'),a);
+ assert.equal(gogo.missionsFor(a,'2026-12-26').complete,1);
+ assert.deepEqual(a.unlocked,[]);
+});
+test('MX-43 first completed week awards once and resets next Monday',()=>{
+ const s=finishWeek(null,'2026-12-27');
+ assert.deepEqual(s.unlocked,['constant']);
+ assert.deepEqual(s.missions.weeks,['2026-12-21']);
+ assert.deepEqual(finishWeek(s,'2026-12-27'),s);
+ const next=gogo.missionsFor(s,'2026-12-28');
+ assert.equal(next.complete,0);assert.equal(next.completedWeeks,1);assert.equal(next.rewards[0].achieved,true);
+});
+test('MX-43 skipped weeks never remove rewards, second and third weeks unlock permanently',()=>{
+ let s=finishWeek({unlocked:['star'],outfit:'star',motion:false},'2026-12-27');
+ s=gogo.choose(s,'constant');
+ s=finishWeek(s,'2027-01-10');
+ assert.ok(s.unlocked.includes('traveler'));
+ s=finishWeek(s,'2027-02-01');
+ assert.ok(s.unlocked.includes('champion'));
+ assert.equal(s.outfit,'constant');assert.equal(s.motion,false);
+ assert.equal(gogo.missionsFor(s,'2027-02-08').completedWeeks,3);
+ assert.deepEqual(gogo.clean(JSON.parse(JSON.stringify(s))),s);
+ assert.deepEqual(finishWeek(s,'2027-01-18'),s);
+});
+test('MX-43 all seven free looks equip independently of theme, locked rewards cannot',()=>{
+ for(const look of [...gogo.basicLooks,...gogo.seasonalLooks])assert.equal(gogo.choose(null,look.id).outfit,look.id);
+ for(const id of ['constant','traveler','champion'])assert.equal(gogo.choose(null,id).outfit,'theme');
+ assert.equal(gogo.choose(finishWeek(null,'2026-12-26'),'constant').outfit,'constant');
+ assert.deepEqual(gogo.reconcile(null,[{id:'champion',achieved:true}]).unlocked,[]);
+});
+test('MX-43 normalization removes malformed day and action entries, reconciles completed weeks',()=>{
+ const s=gogo.clean({missions:{week:'2026-12-21',done:['list','list','purchase'],weeks:['2026-12-21','2026-12-21','2026-12-22','invalid']}});
+ assert.deepEqual(s.missions,{week:'2026-12-21',done:missionActions,weeks:['2026-12-21']});
+ assert.deepEqual(s.unlocked,['constant']);
+ assert.deepEqual(gogo.clean({missions:{week:'2026-12-22',done:missionActions}}).missions,tipDefaults.missions);
+});
+test('MX-43 new outfits keep the original body in every palette and mood',()=>{
+ const body='M45 123C28 105 40 67 66 48';
+ for(const id of ['light','dark','christmas','new-year']){
+  const p=theme.resolveTheme(id);
+  const looks=[...gogo.seasonalLooks.map(a=>a.id),'constant','traveler','champion'];
+  for(const mood of ['wave','think','discover','celebrate']){
+   const rendered=looks.map(look=>art.svg(p,look,mood));
+   assert.equal(new Set(rendered).size,looks.length);
+   for(const svg of rendered){
+    assert.ok(svg.includes(body)&&svg.includes('fill="'+p.logo.foreground+'"')&&svg.includes('fill="'+p.logo.ribbon+'"'));
+    assert.equal((svg.match(/<g /g)||[]).length,(svg.match(/<\/g>/g)||[]).length);
+   }
   }
  }
 });

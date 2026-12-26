@@ -1,8 +1,8 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {AccessibilityInfo,Animated,AppState,Platform,Pressable,View} from 'react-native';
 import {SvgXml} from 'react-native-svg';
-import {Head,Hint,Palette,Panel,RefIcon,Row,RText,RButton,pressed,NavigationRow} from './ReferenceUI';
-import {gogoCore,GogoAchievement,GogoMessage,GogoMood,GogoOutfit,GogoState,GogoSmartTip} from './gogo-types';
+import {Head,Hint,Palette,Panel,RefIcon,Row,RText,RButton,pressed,NavigationRow,Segments} from './ReferenceUI';
+import {gogoCore,GogoAchievement,GogoMessage,GogoMood,GogoOutfit,GogoState,GogoSmartTip,GogoMissionId,GogoMissionView,GogoLook} from './gogo-types';
 
 const art:{svg:(p:Palette,outfit:GogoOutfit,mood:GogoMood,blink?:boolean)=>string}=require('./gogo-art');
 export function useGogoForeground(){
@@ -54,7 +54,7 @@ export function GogoMascot({p,size=116,outfit='theme',mood='wave',animate=false,
  return <Animated.View pointerEvents="none" style={{width:size,height:size,transform:[{translateY:bounce.interpolate({inputRange:[0,1],outputRange:[0,-2]})},{scale:bounce.interpolate({inputRange:[0,1],outputRange:[1,1.035]})}]}}><SvgXml xml={xml} width={size} height={size}/></Animated.View>;
 }
 export function GogoLink({p,pending,onPress}:{p:Palette;pending:number;onPress:()=>void}){
- return <NavigationRow p={p} icon="gogo" title="Gogo · Asistente de ahorro" subtitle={pending?pending+' artículos programados pendientes':'Planifica compras y revisa tus hábitos'} onPress={onPress}/>;
+ return <NavigationRow p={p} icon="gogo" title="Gogo · Asistente de ahorro" subtitle={pending?pending+' artículos programados pendientes':'Consejos, misiones y accesorios'} onPress={onPress}/>;
 }
 export function GogoSettings({p,state,onChange,onOpen,compact=false}:{p:Palette;state:GogoState;onChange:(state:GogoState)=>void;onOpen?:()=>void;compact?:boolean}){
  return <View style={{gap:10}}>
@@ -64,20 +64,69 @@ export function GogoSettings({p,state,onChange,onOpen,compact=false}:{p:Palette;
   <Pressable accessibilityRole="switch" accessibilityLabel="Consejos de Gogo" accessibilityState={{checked:state.smartTips}} onPress={()=>onChange({...state,smartTips:!state.smartTips})} style={pressed({minHeight:44,flexDirection:'row',alignItems:'center',gap:9})}><RefIcon name={state.smartTips?'check':'gogo'} color={p.gold} size={21}/><View style={{flex:1}}><RText p={p} style={{fontWeight:'700'}}>Consejos de Gogo</RText><Hint p={p}>Un globo útil al día como máximo.</Hint></View><Hint p={p}>{state.smartTips?'Sí':'No'}</Hint></Pressable>
   <Pressable accessibilityRole="switch" accessibilityLabel="Modo discreto" accessibilityState={{checked:state.discreet}} onPress={()=>onChange({...state,discreet:!state.discreet})} style={pressed({minHeight:44,flexDirection:'row',alignItems:'center',gap:9})}><RefIcon name={state.discreet?'check':'settings'} color={p.gold} size={21}/><View style={{flex:1}}><RText p={p} style={{fontWeight:'700'}}>Modo discreto</RText><Hint p={p}>Se asoma desde el lateral tras 30 segundos sin interacción.</Hint></View><Hint p={p}>{state.discreet?'Sí':'No'}</Hint></Pressable>
   <RButton p={p} title="Restablecer posición" onPress={()=>onChange({...state,position:{x:1,y:1}})}/>
-  {onOpen&&<RButton p={p} title="Abrir asistente y colección" onPress={onOpen} primary/>}
+  {onOpen&&<RButton p={p} title="Abrir asistente, misiones y armario" onPress={onOpen} primary/>}
   <Hint p={p}>Puedes ocultarlo sin perder tus accesorios. Respeta el movimiento reducido del dispositivo.</Hint>
  </View>;
 }
-export function GogoPanel({p,state,progress,tip,smartTips,onSmartTip,onChange,onList,onBenefits,onSavings}:{p:Palette;state:GogoState;progress:GogoAchievement[];tip:GogoMessage;smartTips:GogoSmartTip[];onSmartTip:(tip:GogoSmartTip)=>void;onChange:(state:GogoState)=>void;onList:()=>void;onBenefits:()=>void;onSavings:()=>void}){
- const [collection,setCollection]=useState(false);
- const unlocked=gogoCore.reconcile(state,progress);
+function GogoMissions({p,week,onMission,onCloset}:{p:Palette;week:GogoMissionView;onMission:(id:GogoMissionId)=>void;onCloset:()=>void}){
+ const short=(d:string)=>d.slice(8)+'/'+d.slice(5,7);
+ const completed=week.complete===week.total;
+ const next=week.rewards.find(r=>!r.achieved);
+ return <View style={{gap:10}}>
+  <View style={{backgroundColor:p.input,borderRadius:14,padding:12,gap:7}}>
+   <Row style={{justifyContent:'space-between',alignItems:'center'}}>
+    <RText p={p} style={{fontWeight:'800'}}>{completed?'¡Semana completada!':week.complete+' de '+week.total+' misiones'}</RText><Hint p={p}>{short(week.start)} – {short(week.end)}</Hint>
+   </Row>
+   <View accessibilityRole="progressbar" accessibilityValue={{min:0,max:week.total,now:week.complete}} style={{height:6,backgroundColor:p.line,borderRadius:8,overflow:'hidden'}}><View style={{height:6,borderRadius:8,backgroundColor:p.gold,width:`${week.complete/Math.max(1,week.total)*100}%`}}/></View>
+   <Hint p={p}>{week.completedWeeks} {week.completedWeeks===1?'semana completada':'semanas completadas'}. Tus premios no caducan.</Hint>
+  </View>
+  {week.items.map(m=><View key={m.id} style={{gap:7,borderBottomWidth:1,borderColor:p.line,paddingBottom:10}}>
+   <Row style={{gap:9,alignItems:'flex-start'}}>
+    <View style={{width:34,height:34,alignItems:'center',justifyContent:'center',borderRadius:12,backgroundColor:p.input}}><RefIcon name={m.done?'check':m.id==='list'?'cart':m.id==='conditions'?'ranking':'calendar'} color={p.gold} size={19}/></View>
+    <View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800'}}>{m.label}</RText><Hint p={p}>{m.description}</Hint>{m.done&&<RText p={p} style={{fontWeight:'700',color:p.gold,fontSize:12}}>Completada</RText>}</View>
+   </Row>
+   {!m.done&&<RButton p={p} title={m.action} onPress={()=>onMission(m.id)}/>}
+  </View>)}
+  <Row style={{gap:10,alignItems:'center'}}>
+   <GogoMascot p={p} outfit={next?.id||'champion'} mood={completed?'celebrate':'wave'} size={80}/>
+   <View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800'}}>{next?'Próximo premio: '+next.label:'¡Colección de misiones completa!'}</RText><Hint p={p}>{next?next.current+' de '+next.target+' semanas · '+next.description:'Puedes seguir organizando tu ahorro a tu ritmo.'}</Hint></View>
+  </Row>
+  <RButton p={p} title="Ver Gogo Closet" onPress={onCloset}/>
+  <Hint p={p}>Las misiones se renuevan cada lunes. No necesitas comprar, gastar ni registrar montos. No hay penalizaciones por saltar una semana.</Hint>
+ </View>
+}
+const closetTabs=[{id:'basic',label:'Básicos'},{id:'season',label:'Temporadas'},{id:'legacy',label:'Logros'},{id:'weekly',label:'Misiones'}];
+function GogoCloset({p,state,progress,week,onChange}:{p:Palette;state:GogoState;progress:GogoAchievement[];week:GogoMissionView;onChange:(state:GogoState)=>void}){
+ const [category,setCategory]=useState('basic');
+ const reward=category==='legacy'?progress:category==='weekly'?week.rewards:[];
+ const looks:GogoLook[]=category==='basic'?gogoCore.basicLooks:category==='season'?gogoCore.seasonalLooks:reward;
+ return <View style={{gap:10}}>
+  <Hint p={p}>Equipa tu conjunto favorito. Las temporadas son gratuitas todo el año y los conjuntos especiales se desbloquean con tus hábitos.</Hint>
+  <Segments p={p} value={category} options={closetTabs} onChange={setCategory}/>
+  <View style={{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',gap:8}}>
+   {looks.map(look=>{
+    const achievement=reward.find(r=>r.id===look.id);
+    const available=!achievement||state.unlocked.includes(achievement.id),active=state.outfit===look.id;
+    return <View key={look.id} style={{width:'48%',borderRadius:15,borderWidth:active?2:1,borderColor:active?p.gold:p.line,backgroundColor:p.input,padding:9,gap:5}}>
+     <View style={{alignItems:'center',paddingVertical:5}}><GogoMascot p={p} size={94} outfit={look.id}/></View>
+     <RText p={p} style={{fontWeight:'800',textAlign:'center'}}>{look.label}</RText>
+     <Hint p={p}>{look.description}</Hint>
+     <Hint p={p}>{active?'Equipado':available?achievement?'Desbloqueado':'Gratis':achievement?achievement.current+' de '+achievement.target+(category==='weekly'?' semanas':'')+' · Bloqueado':'Bloqueado'}</Hint>
+     {available&&!active&&<RButton p={p} title={'Equipar '+look.label} onPress={()=>onChange(gogoCore.choose(state,look.id))}/>}
+    </View>
+   })}
+  </View>
+  <Hint p={p}>Tu aspecto elegido y los premios se guardan en este dispositivo, incluso si cambias de tema.</Hint>
+ </View>
+}
+export function GogoPanel({p,state,progress,tip,smartTips,onSmartTip,onChange,onList,onBenefits,onSavings,today,onMission}:{p:Palette;state:GogoState;progress:GogoAchievement[];tip:GogoMessage;smartTips:GogoSmartTip[];onSmartTip:(tip:GogoSmartTip)=>void;onChange:(state:GogoState)=>void;onList:()=>void;onBenefits:()=>void;onSavings:()=>void;today:string;onMission:(id:GogoMissionId)=>void}){
+ const [section,setSection]=useState<'missions'|'closet'|'settings'|null>(null);
+ const unlocked=gogoCore.reconcile(state,progress),week=gogoCore.missionsFor(unlocked,today);
  const action=tip.action==='list'?{title:'Ver lista de compras',go:onList}:tip.action==='benefits'?{title:'Ver agenda de hoy',go:onBenefits}:{title:'Ver mi ahorro',go:onSavings};
- const looks:[GogoOutfit,string][]=[['theme','Por apariencia'],['classic','Sin accesorios']];
- const equip=(outfit:GogoOutfit)=>onChange(gogoCore.choose(unlocked,outfit));
- const selected=unlocked.outfit;
+ const toggle=(id:'missions'|'closet'|'settings')=>setSection(v=>v===id?null:id);
  return <Panel p={p} style={{gap:11}}>
   <Row style={{alignItems:'center',gap:9}}>
-   <GogoMascot p={p} size={104} outfit={selected} mood={tip.mood} animate={unlocked.motion}/>
+   <GogoMascot p={p} size={104} outfit={unlocked.outfit} mood={tip.mood} animate={unlocked.motion}/>
    <View style={{flex:1,minWidth:0,gap:5}}>
     <Head p={p}>¡Hola! Soy Gogo</Head><RText p={p} style={{lineHeight:20}}>{tip.message}</RText>
    </View>
@@ -87,22 +136,13 @@ export function GogoPanel({p,state,progress,tip,smartTips,onSmartTip,onChange,on
    <Head p={p}>Consejos de hoy</Head>
    {smartTips.slice(0,3).map(t=><NavigationRow key={t.key} p={p} icon={t.action==='list'?'cart':t.action==='savings'?'wallet':'gogo'} title={t.title} subtitle={t.message} onPress={()=>onSmartTip(t)}/>)}
   </View>}
-  <Pressable accessibilityRole="button" accessibilityState={{expanded:collection}} onPress={()=>setCollection(v=>!v)} style={pressed({minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,borderTopWidth:1,borderColor:p.line,paddingTop:8})}>
-   <View style={{flex:1}}><RText p={p} style={{fontWeight:'800'}}>Mi colección de Gogo</RText><Hint p={p}>{unlocked.unlocked.length} de {progress.length} accesorios especiales desbloqueados</Hint></View><RefIcon name={collection?'down':'right'} color={p.gold} size={18}/>
-  </Pressable>
-  {collection&&<View style={{gap:9}}>
-   <Hint p={p}>Colecciona accesorios organizando tus ahorros, sin compras ni pagos. Los accesorios de cada tema son gratuitos.</Hint>
-   <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{looks.map(([id,label])=><RButton key={id} p={p} active={selected===id} title={label} onPress={()=>equip(id)} style={{flexGrow:1}}/>)}</View>
-   {progress.map(a=>{
-    const available=unlocked.unlocked.includes(a.id),active=selected===a.id;
-    return <View key={a.id} style={{borderColor:active?p.gold:p.line,borderWidth:1,borderRadius:14,padding:9,gap:7}}>
-     <Row><View style={{width:52,height:52,alignItems:'center',justifyContent:'center'}}><GogoMascot p={p} outfit={a.id} size={52}/></View><View style={{flex:1,minWidth:0,gap:3}}><RText p={p} style={{fontWeight:'800'}}>{a.label}</RText><Hint p={p}>{a.description}</Hint><Hint p={p}>{available?'Desbloqueado':a.current+' de '+a.target+' · Bloqueado'}</Hint></View></Row>
-     {available&&<RButton p={p} title={active?'Equipado':'Equipar'} active={active} onPress={()=>equip(a.id)}/>}
-    </View>;
-   })}
-   <GogoSettings p={p} state={unlocked} onChange={onChange} compact/>
-   <Hint p={p}>La colección y la posición se recuerdan en este dispositivo.</Hint>
-  </View>}
+  {([{id:'missions',icon:'calendar',title:'Gogo Missions',subtitle:week.complete===week.total?'¡Semana completada!':week.complete+' de '+week.total+' misiones semanales'},{id:'closet',icon:'gogo',title:'Gogo Closet',subtitle:unlocked.unlocked.length+' de '+(progress.length+week.rewards.length)+' conjuntos especiales desbloqueados'},{id:'settings',icon:'settings',title:'Ajustes de Gogo',subtitle:'Posición, consejos y animaciones'}] as const).map(item=><View key={item.id} style={{borderTopWidth:1,borderColor:p.line,gap:10,paddingTop:8}}>
+   <Pressable accessibilityRole="button" accessibilityLabel={item.title} accessibilityState={{expanded:section===item.id}} onPress={()=>toggle(item.id)} style={pressed({minHeight:44,flexDirection:'row',alignItems:'center',gap:9})}>
+    <View style={{width:36,height:36,borderRadius:12,backgroundColor:p.input,justifyContent:'center',alignItems:'center'}}><RefIcon name={item.icon} color={p.gold} size={20}/></View>
+    <View style={{flex:1,gap:2}}><RText p={p} style={{fontWeight:'800'}}>{item.title}</RText><Hint p={p}>{item.subtitle}</Hint></View><RefIcon name={section===item.id?'down':'right'} color={p.gold} size={18}/>
+   </Pressable>
+   {section===item.id&&(item.id==='missions'?<GogoMissions p={p} week={week} onMission={onMission} onCloset={()=>setSection('closet')}/>:item.id==='closet'?<GogoCloset p={p} state={unlocked} progress={progress} week={week} onChange={onChange}/>:<GogoSettings p={p} state={unlocked} onChange={onChange} compact/>)}
+  </View>)}
   <Hint p={p}>Consejos basados en tu lista y registros locales. No garantiza descuentos ni te recomienda gastar más.</Hint>
  </Panel>;
 }

@@ -6,7 +6,7 @@ import {ShoppingItem} from './daily-types';
 import {assistantCore,AssistantReason,Habit,PersonalDay,ScheduledPurchase,StatsMode} from './assistant-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,Choice,Segments,NavigationRow} from './ReferenceUI';
 import {GogoLink,GogoPanel} from './Gogo';
-import type {GogoAchievement,GogoMessage,GogoState,GogoSmartTip} from './gogo-types';
+import type {GogoAchievement,GogoMessage,GogoState,GogoSmartTip,GogoMissionId} from './gogo-types';
 
 const short=(date:string)=>date.slice(8)+'/'+date.slice(5,7);
 const reasons:Record<AssistantReason,string>={wallet:'Tu billetera',list:'Tu lista',favorite:'Tu favorito',interest:'Tu interés',habit:'Rubro habitual'};
@@ -20,8 +20,8 @@ export function AssistantLink({p,pending,onPress}:{p:Palette;pending:number;onPr
  return <GogoLink p={p} pending={pending} onPress={onPress}/>;
 }
 
-type Props={p:Palette;gogo:GogoState;gogoProgress:GogoAchievement[];gogoTip:GogoMessage;smartTips:GogoSmartTip[];onSmartTip:(tip:GogoSmartTip)=>void;onGogo:(state:GogoState)=>void;onSavings:()=>void;today:string;items:ShoppingItem[];schedule:ScheduledPurchase[];calendar:PersonalDay[];habits:Habit[];entries:Entry[];plans:Plan[];onSchedule:(id:string,date:string)=>void;onUnschedule:(id:string)=>void;onToggle:(id:string)=>void;onList:()=>void;onPlans:()=>void;onOpen:Open;onPurchase:()=>void;onBenefits:()=>void};
-export default function AssistantScreen({p,gogo,gogoProgress,gogoTip,smartTips,onSmartTip,onGogo,onSavings,today,items,schedule,calendar,habits,entries,plans,onSchedule,onUnschedule,onToggle,onList,onPlans,onOpen,onPurchase,onBenefits}:Props){
+type Props={p:Palette;gogo:GogoState;gogoProgress:GogoAchievement[];gogoTip:GogoMessage;smartTips:GogoSmartTip[];onSmartTip:(tip:GogoSmartTip)=>void;onMission:(id:GogoMissionId)=>void;onGogo:(state:GogoState)=>void;onSavings:()=>void;today:string;items:ShoppingItem[];schedule:ScheduledPurchase[];calendar:PersonalDay[];habits:Habit[];entries:Entry[];plans:Plan[];onSchedule:(id:string,date:string)=>void;onUnschedule:(id:string)=>void;onToggle:(id:string)=>void;onList:()=>void;onPlans:()=>void;onOpen:Open;onPurchase:()=>void;onBenefits:()=>void};
+export default function AssistantScreen({p,gogo,gogoProgress,gogoTip,smartTips,onSmartTip,onMission,onGogo,onSavings,today,items,schedule,calendar,habits,entries,plans,onSchedule,onUnschedule,onToggle,onList,onPlans,onOpen,onPurchase,onBenefits}:Props){
  const [view,setView]=useState('planner'),[picked,setPicked]=useState(today),[itemId,setItemId]=useState(''),[category,setCategory]=useState(''),[limit,setLimit]=useState(6),[recLimit,setRecLimit]=useState(6);
  const day=calendar.find(d=>d.date===picked)||calendar[0],date=day?.date||today;
  const pending=items.filter(x=>!x.done);
@@ -36,7 +36,7 @@ export default function AssistantScreen({p,gogo,gogoProgress,gogoTip,smartTips,o
   setPicked(first?.date||today);setCategory(cat);setLimit(6);setView('planner');
  };
  return <>
-  <GogoPanel p={p} state={gogo} progress={gogoProgress} tip={gogoTip} smartTips={smartTips} onSmartTip={onSmartTip} onChange={onGogo} onList={onList} onBenefits={()=>{setPicked(today);setCategory('');setLimit(6);setView('planner')}} onSavings={onSavings}/>
+  <GogoPanel p={p} state={gogo} progress={gogoProgress} tip={gogoTip} smartTips={smartTips} onSmartTip={onSmartTip} today={today} onMission={onMission} onChange={onGogo} onList={onList} onBenefits={()=>{setPicked(today);setCategory('');setLimit(6);setView('planner')}} onSavings={onSavings}/>
   <Segments p={p} value={view} options={[{id:'planner',label:'Plan semanal'},{id:'opportunities',label:'Oportunidades'},{id:'stats',label:'Estadísticas'}]} onChange={v=>{setView(v);setLimit(6)}}/>
   {view==='planner'&&<>
    <Panel p={p}>

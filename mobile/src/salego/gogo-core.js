@@ -1,6 +1,7 @@
 'use strict';
 const core=require('./core');
 const screen=require('./screens-core');
+const personal=require('./personal-core');
 
 // Gogo is a local companion, never a spending incentive or a financial prediction.
 const unlocks = [
@@ -8,7 +9,58 @@ const unlocks = [
  {id:'planner',label:'Organizador',description:'Programa un artículo de tu lista.',target:1},
  {id:'star',label:'Estrella',description:'Define una meta de ahorro.',target:1},
 ];
-const known=new Set(unlocks.map(x=>x.id));
+// No price, spending, streak penalty, premium entitlement or limited-time sale.
+const basicLooks=[
+ {id:'theme',label:'Por apariencia',description:'Acompaña el tema de tu app.'},
+ {id:'classic',label:'Clásico',description:'La silueta original.'},
+];
+const seasonalLooks=[
+ {id:'summer',label:'Verano',description:'Sombrero playero y limonada.'},
+ {id:'patrias',label:'Fiestas Patrias',description:'Chupalla, pañuelo y bandera.'},
+ {id:'halloween',label:'Halloween',description:'Sombrero y calabaza.'},
+ {id:'christmas-look',label:'Navidad',description:'Gorro, bufanda y regalo.'},
+ {id:'new-year-look',label:'Año Nuevo',description:'Sombrero, corbatín y varita.'},
+];
+const weekRewards=[
+ {id:'constant',label:'Constante',description:'Medalla y pulsera.',target:1},
+ {id:'traveler',label:'Viajero',description:'Mochila y brújula.',target:2},
+ {id:'champion',label:'Capitán',description:'Capa y escudo.',target:3},
+];
+const weeklyMissions=[
+ {id:'list',label:'Organiza tu lista',description:'Abre tu lista de compras y revisa qué necesitas.',action:'Ver lista'},
+ {id:'conditions',label:'Compra con información',description:'Consulta una ficha vigente y revisa sus condiciones.',action:'Ver beneficios'},
+ {id:'weekly',label:'Revisa tu semana',description:'Abre tu resumen semanal, incluso si no registraste compras.',action:'Ver resumen'},
+];
+const legacyKnown=new Set(unlocks.map(x=>x.id));
+const known=new Set([...unlocks,...weekRewards].map(x=>x.id));
+const free=new Set([...basicLooks,...seasonalLooks].map(x=>x.id));
+const missionIds=new Set(weeklyMissions.map(x=>x.id));
+const validWeek=day=>screen.validDate(day)&&personal.weekBounds(day)?.start===day;
+function cleanMissions(raw){
+ const x=raw&&typeof raw==='object'?raw:{};
+ const week=validWeek(x.week)?x.week:'';
+ let done=week?[...new Set((Array.isArray(x.done)?x.done:[]).filter(id=>missionIds.has(id)))]:[];
+ // Keep unique Chile-calendar Monday keys. Completion is a property of
+ // the whole week, not money or transactions; missing a week costs nothing.
+ const weeks=[...new Set((Array.isArray(x.weeks)?x.weeks:[]).filter(validWeek))].sort().slice(-260);
+ if(week&&weeks.includes(week))done=weeklyMissions.map(m=>m.id);
+ if(week&&done.length===weeklyMissions.length&&!weeks.includes(week))weeks.push(week);
+ return {week,done,weeks:weeks.sort().slice(-260)};
+}
+function missionsFor(value,today){
+ const x=clean(value),bounds=personal.weekBounds(today);
+ const done=bounds?.start===x.missions.week?x.missions.done:bounds&&x.missions.weeks.includes(bounds.start)?weeklyMissions.map(m=>m.id):[];
+ const completedWeeks=x.missions.weeks.length;
+ const rewards=weekRewards.map(r=>({...r,current:Math.min(completedWeeks,r.target),achieved:x.unlocked.includes(r.id)}));
+ return {start:bounds?.start||'',end:bounds?.end||'',items:weeklyMissions.map(m=>({...m,done:done.includes(m.id)})),complete:done.length,total:weeklyMissions.length,completedWeeks,rewards};
+}
+function recordMission(value,action,today){
+ const x=clean(value),bounds=personal.weekBounds(today);
+ if(!bounds||!missionIds.has(action)||x.missions.week>bounds.start||x.missions.weeks.includes(bounds.start))return x;
+ const done=x.missions.week===bounds.start?x.missions.done:[];
+ if(done.includes(action))return x;
+ return clean({...x,missions:{week:bounds.start,done:[...done,action],weeks:x.missions.weeks}});
+}
 const countIds=(items)=>new Set((Array.isArray(items)?items:[]).filter(v=>typeof v==='string'&&v.trim()).map(v=>v.trim())).size;
 const positive=v=>Number.isSafeInteger(v)&&v>0&&v<=1e9;
 const count=v=>Number.isSafeInteger(v)&&v>0?v:0;
@@ -41,8 +93,10 @@ function showFloating({screen,enabled,ready,blocked}={}){return enabled===true&&
 
 function clean(value){
  const x=value&&typeof value==='object'?value:{};
- const unlocked=[...new Set((Array.isArray(x.unlocked)?x.unlocked:[]).filter(id=>known.has(id)))];
- return {outfit:x.outfit==='classic'||x.outfit==='theme'||unlocked.includes(x.outfit)?x.outfit:'theme',unlocked,motion:x.motion!==false,floating:x.floating!==false,position:cleanPosition(x.position),smartTips:x.smartTips!==false,discreet:x.discreet!==false,tipDay:screen.validDate(x.tipDay)?x.tipDay:'',tipKeys:[...new Set((Array.isArray(x.tipKeys)?x.tipKeys:[]).filter(k=>typeof k==='string'&&k.length>0&&k.length<=240))].slice(-24)};
+ const missions=cleanMissions(x.missions);
+ const earned=weekRewards.filter(r=>missions.weeks.length>=r.target).map(r=>r.id);
+ const unlocked=[...new Set([...(Array.isArray(x.unlocked)?x.unlocked:[]).filter(id=>known.has(id)),...earned])];
+ return {outfit:free.has(x.outfit)||unlocked.includes(x.outfit)?x.outfit:'theme',unlocked,motion:x.motion!==false,floating:x.floating!==false,position:cleanPosition(x.position),smartTips:x.smartTips!==false,discreet:x.discreet!==false,tipDay:screen.validDate(x.tipDay)?x.tipDay:'',tipKeys:[...new Set((Array.isArray(x.tipKeys)?x.tipKeys:[]).filter(k=>typeof k==='string'&&k.length>0&&k.length<=240))].slice(-24),missions};
 }
 function achievements(input={}){
  const uniqueSchedule=countIds((Array.isArray(input.schedule)?input.schedule:[]).map(x=>x?.itemId));
@@ -51,12 +105,12 @@ function achievements(input={}){
 }
 function reconcile(value,progress){
  const x=clean(value);
- const unlocked=[...new Set([...x.unlocked,...(Array.isArray(progress)?progress:[]).filter(a=>a&&a.achieved===true&&known.has(a.id)).map(a=>a.id)])];
+ const unlocked=[...new Set([...x.unlocked,...(Array.isArray(progress)?progress:[]).filter(a=>a&&a.achieved===true&&legacyKnown.has(a.id)).map(a=>a.id)])];
  return unlocked.length===x.unlocked.length?x:{...x,unlocked};
 }
 function choose(value,outfit){
  const x=clean(value);
- return outfit==='theme'||outfit==='classic'||x.unlocked.includes(outfit)?{...x,outfit}:x;
+ return free.has(outfit)||x.unlocked.includes(outfit)?{...x,outfit}:x;
 }
 function message({pending,opportunities,goal,actual}={}){
  if(positive(goal)&&Number.isSafeInteger(actual)&&actual>=goal)return {mood:'celebrate',message:'¡Alcanzaste tu meta con el ahorro que registraste! Sigue cuidando tu presupuesto.',action:'savings'};
@@ -116,4 +170,4 @@ function tipPlacement(bounds,position,height=148){
  return {x:left?base.x+FLOAT_SIZE+8:base.x-width-8,y,width};
 }
 
-module.exports={FLOAT_SIZE,VISUAL_SIZE,PEEK_DISTANCE,TIP_DELAY,TIP_DURATION,IDLE_DELAY,smartTips,nextTip,markTip,tipPlacement,unlocks,clean,achievements,reconcile,choose,message,cleanPosition,floatBounds,floatPoint,clampPoint,floatPosition,showFloating};
+module.exports={basicLooks,seasonalLooks,weeklyMissions,weekRewards,cleanMissions,missionsFor,recordMission,FLOAT_SIZE,VISUAL_SIZE,PEEK_DISTANCE,TIP_DELAY,TIP_DURATION,IDLE_DELAY,smartTips,nextTip,markTip,tipPlacement,unlocks,clean,achievements,reconcile,choose,message,cleanPosition,floatBounds,floatPoint,clampPoint,floatPosition,showFloating};

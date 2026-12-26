@@ -39,7 +39,7 @@ import {personalCore} from './personal-types';
 import {PersonalOverview,RecommendationsScreen,CompareScreen,WeeklyLink,WeeklyScreen} from './PersonalScreens';
 import {assistantCore,ScheduledPurchase} from './assistant-types';
 import AssistantScreen,{AssistantLink} from './AssistantScreen';
-import {gogoCore,GogoState,GogoPosition,GogoSmartTip} from './gogo-types';
+import {gogoCore,GogoState,GogoPosition,GogoSmartTip,GogoMissionId} from './gogo-types';
 import GogoFloating from './GogoFloating';
 import {GogoSettings} from './Gogo';
 import NearbyScreen from './NearbyScreen';
@@ -123,6 +123,7 @@ export default function SaleGo(){
  const [benefitsQuery,setBenefitsQuery]=useState(''),[benefitsVisit,setBenefitsVisit]=useState(0);
  const [q,setQ]=useState(''),[bank,setBank]=useState(''),[cats,setCats]=useState<string[]>([]),[mine,setMine]=useState(false),[ranking,setRanking]=useState(false),[onlyToday,setOnlyToday]=useState(false),[card,setCard]=useState('');
  const [memberSaved,setMemberSaved]=useState<string[]>([]),[savingsSeed,setSavingsSeed]=useState<OfferContext|null>(null),[savingsVisit,setSavingsVisit]=useState(0),[savingsStartPurchase,setSavingsStartPurchase]=useState(false);
+ const [weeklyOrigin,setWeeklyOrigin]=useState<'Mi ahorro'|'Asistente de ahorro'>('Mi ahorro');
  const [nearbyFocus,setNearbyFocus]=useState<Benefit|null>(null),[savingsMonth,setSavingsMonth]=useState(''),[statementOrigin,setStatementOrigin]=useState<'Inicio'|'Mi ahorro'>('Mi ahorro');
  const [saved,setSaved]=useState<string[]>([]),[banks,setBanks]=useState<string[]>([]),[entries,setEntries]=useState<Entry[]>([]);
  const [ready,setReady]=useState(false),[storageError,setStorageError]=useState(false),[limit,setLimit]=useState(15),[today,setToday]=useState(core.day());
@@ -212,12 +213,12 @@ export default function SaleGo(){
  const alerts=useMemo(()=>ready?watchCore.combine(dailyCore.notices(all,saved,extra.plans,memberSaved,programs,programCampaigns,publishedConvenios,today),watchBuckets,watch,today):[],[ready,saved,extra.plans,memberSaved,today,watchBuckets,watch]);
  const unread=useMemo(()=>dailyCore.unread(daily,alerts,today),[daily,alerts,today]);
  const visibleBanks=(banks.length?banks:bankOrder).filter(b=>banksAll.includes(b)).slice(0,5);
- const open=(o:Benefit,date?:string)=>{if(ready&&!storageError)setSearchHistory(v=>{const next=searchCore.rememberView(v,o,today);return tab==='Buscar'&&core.eligible(o,today)?searchCore.rememberQuery(next,globalQuery):next});setDetail(o);setDetailDate(date||'');setSheet('detail')};
+ const open=(o:Benefit,date?:string)=>{const day=core.day();if(ready&&!storageError&&core.eligible(o,day)&&o.start<=day&&o.end>=day)setGogo(v=>gogoCore.recordMission(v,'conditions',day));if(ready&&!storageError)setSearchHistory(v=>{const next=searchCore.rememberView(v,o,today);return tab==='Buscar'&&core.eligible(o,today)?searchCore.rememberQuery(next,globalQuery):next});setDetail(o);setDetailDate(date||'');setSheet('detail')};
  const save=(id:string)=>{if(ready)setSaved(v=>toggle(v,id))};
  const toggleMember=(id:string)=>{if(ready)setMemberSaved(v=>experience.cleanMemberFavorites(toggle(v,id),programs,programCampaigns,publishedConvenios))};
  const reset=()=>{setShoppingCategory('');setQ('');setBank('');setCats([]);setMine(false);setRanking(false);setOnlyToday(false);setCard('')};
  const filterBank=(b:string)=>{setBank(v=>v===b?'':b);setTab('Inicio');setMine(false)};
- const goTab=(t:Tab)=>{setTab(t);setSavingsMonth('');setSheet(null);setShoppingCategory('');if(t!=='Favoritos')setPlanSeed(null);if(t==='Favoritos'&&tab!=='Favoritos'){setFavoriteView('bank');setPlanSeed(null)};if(t==='Billetera'){setWalletProgramId('');setWalletSearchOrigin(false);setWalletScreen('cards');setWalletVisit(v=>v+1);scroll.current?.scrollTo({y:0,animated:false})}if(t==='Mis beneficios'){setBenefitsQuery('');setBenefitsVisit(v=>v+1)}if(t==='Mi ahorro'&&tab!=='Mi ahorro'){setSavingsSeed(null);setSavingsStartPurchase(false)}};
+ const goTab=(t:Tab)=>{if(t==='Resumen semanal'&&tab!==t)setWeeklyOrigin(tab==='Asistente de ahorro'?tab:'Mi ahorro');if(ready&&!storageError&&(t==='Lista de compras'||t==='Resumen semanal'))setGogo(v=>gogoCore.recordMission(v,t==='Lista de compras'?'list':'weekly',core.day()));setTab(t);setSavingsMonth('');setSheet(null);setShoppingCategory('');if(t!=='Favoritos')setPlanSeed(null);if(t==='Favoritos'&&tab!=='Favoritos'){setFavoriteView('bank');setPlanSeed(null)};if(t==='Billetera'){setWalletProgramId('');setWalletSearchOrigin(false);setWalletScreen('cards');setWalletVisit(v=>v+1);scroll.current?.scrollTo({y:0,animated:false})}if(t==='Mis beneficios'){setBenefitsQuery('');setBenefitsVisit(v=>v+1)}if(t==='Mi ahorro'&&tab!=='Mi ahorro'){setSavingsSeed(null);setSavingsStartPurchase(false)}};
  const openWatch=(mode:WatchMode='following',origin:'Inicio'|'Favoritos'|'Mi cuenta'|'Buscar'|'Avisos'='Inicio',event:WatchEvent|null=null)=>{setWatchOrigin(origin);setWatchMode(mode);setWatchEvent(event);setWatchVisit(v=>v+1);goTab('Siguiendo')};
  const toggleWatch=(id:string)=>{if(!ready||storageError)return;const result=watchCore.toggle(watch,id,all,today);if(result.status==='full'){Alert.alert('Límite de comercios','Deja de seguir uno para seguir otro.');return}if(result.status==='unavailable'){Alert.alert('Comercio por verificar','Selecciona una ficha con revisión reciente.');return}setWatch(v=>watchCore.toggle(v,id,all,today).state)};
  const setWatchPref=(pref:keyof WatchPrefs,value:boolean)=>{if(ready&&!storageError)setWatch(v=>({...v,prefs:{...v.prefs,[pref]:value}}))};
@@ -234,6 +235,7 @@ export default function SaleGo(){
  const goAgenda=(scope:AgendaScope,origin:AgendaOrigin)=>{setAgendaScope(scope);setAgendaOrigin(origin);setAgendaVisit(v=>v+1);goTab('Agenda')};
  const goShopping=()=>{reset();setShoppingOrigin('Inicio');goTab('Lista de compras')};
  const goAssistantList=()=>{reset();setShoppingOrigin('Asistente de ahorro');goTab('Lista de compras')};
+ const openMission=(id:GogoMissionId)=>{if(id==='list')goAssistantList();else if(id==='weekly')goTab('Resumen semanal');else{reset();goTab('Inicio')}};
  const returnToShopping=()=>{reset();goTab('Lista de compras')};
  const openGogoTip=(tip:GogoSmartTip)=>{
   if(!ready||storageError)return;
@@ -390,7 +392,7 @@ export default function SaleGo(){
    {tab==='Asistente de ahorro'&&<>
     <Back p={p} to="Mi ahorro" onPress={()=>goTab('Mi ahorro')}/>
     <Label p={p} style={styles.title}>Asistente de ahorro</Label>
-    {ready&&!storageError?<AssistantScreen p={p} gogo={gogoActive} gogoProgress={gogoProgress} gogoTip={gogoTip} smartTips={smartTips} onSmartTip={openGogoTip} onGogo={setGogo} onSavings={()=>goTab('Mi ahorro')} today={today} items={daily.items} schedule={schedule} calendar={personalCalendar} habits={habits} entries={entries} plans={extra.plans} onSchedule={schedulePurchase} onUnschedule={id=>setShoppingSchedule(v=>assistantCore.cleanSchedule(v,daily.items).filter(x=>x.itemId!==id))} onToggle={id=>setDaily(v=>({...v,items:dailyCore.toggle(v.items,id)}))} onList={goAssistantList} onPlans={goAssistantPlans} onOpen={open} onPurchase={goQuickPurchase} onBenefits={()=>goTab('Mis beneficios')}/>:hint(storageError?'No se pudo acceder a tus datos locales.':'Cargando asistente…')}
+    {ready&&!storageError?<AssistantScreen p={p} gogo={gogoActive} gogoProgress={gogoProgress} gogoTip={gogoTip} smartTips={smartTips} onSmartTip={openGogoTip} onMission={openMission} onGogo={setGogo} onSavings={()=>goTab('Mi ahorro')} today={today} items={daily.items} schedule={schedule} calendar={personalCalendar} habits={habits} entries={entries} plans={extra.plans} onSchedule={schedulePurchase} onUnschedule={id=>setShoppingSchedule(v=>assistantCore.cleanSchedule(v,daily.items).filter(x=>x.itemId!==id))} onToggle={id=>setDaily(v=>({...v,items:dailyCore.toggle(v.items,id)}))} onList={goAssistantList} onPlans={goAssistantPlans} onOpen={open} onPurchase={goQuickPurchase} onBenefits={()=>goTab('Mis beneficios')}/>:hint(storageError?'No se pudo acceder a tus datos locales.':'Cargando asistente…')}
    </>}
    {tab==='Cerca de ti'&&<>
     <Back p={p} to="Inicio" onPress={()=>goTab('Inicio')}/>
@@ -403,7 +405,7 @@ export default function SaleGo(){
     {ready&&!storageError?<StatementImport p={p} today={today} entries={entries} incomes={extra.incomes} onAdd={(e,i)=>{setEntries(v=>[...e,...v]);setExtra(v=>({...v,incomes:[...i,...v.incomes]}))}} onUndo={batch=>{setEntries(v=>statementCore.without(v,batch));setExtra(v=>({...v,incomes:statementCore.without(v.incomes,batch)}))}} onDone={goImported} onTop={()=>scroll.current?.scrollTo({y:0,animated:false})}/>:hint(storageError?'No se pudo acceder a tus registros locales.':'Cargando registros…')}
    </>}
    {tab==='Resumen semanal'&&<>
-    <Back p={p} to="Mi ahorro" onPress={()=>goTab('Mi ahorro')}/>
+    <Back p={p} to={weeklyOrigin} onPress={()=>goTab(weeklyOrigin)}/>
     <Label p={p} style={styles.title}>Resumen semanal</Label>
     {ready?<WeeklyScreen p={p} today={today} entries={entries} onSavings={()=>goTab('Mi ahorro')} onPurchase={goQuickPurchase}/>:hint('Cargando resumen…')}
    </>}
