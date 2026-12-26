@@ -11,9 +11,11 @@ import { wallet, programs, programCampaigns, WalletCard } from './wallet-types';
 import { darkPalette, lightPalette, Palette, RefIcon, RefIconName } from './ReferenceUI';
 import { FavoritesScreen, SavingsScreen, AccountScreen } from './ReferenceScreens';
 import { Entry, Extra, screenCore } from './screens-types';
+import { Subscriptions, subscriptionCore } from './subscription-types';
+import MyBenefits from './MyBenefits';
 
 type IconName=React.ComponentProps<typeof Ionicons>['name'];
-type Tab='Inicio'|'Billetera'|'Favoritos'|'Mi ahorro'|'Mi cuenta';
+type Tab='Inicio'|'Billetera'|'Favoritos'|'Mi ahorro'|'Mi cuenta'|'Mis beneficios';
 type Sheet='filters'|'categories'|'menu'|'notices'|'detail'|null;
 type Theme='system'|'dark'|'light';
 const categories:{label:string;values:string[];icon:RefIconName}[]=[
@@ -78,6 +80,7 @@ export default function SaleGo(){
  const [q,setQ]=useState(''),[bank,setBank]=useState(''),[cats,setCats]=useState<string[]>([]),[mine,setMine]=useState(false),[ranking,setRanking]=useState(false),[onlyToday,setOnlyToday]=useState(false),[card,setCard]=useState('');
  const [saved,setSaved]=useState<string[]>([]),[banks,setBanks]=useState<string[]>([]),[entries,setEntries]=useState<Entry[]>([]);
  const [ready,setReady]=useState(false),[storageError,setStorageError]=useState(false),[limit,setLimit]=useState(15),[today,setToday]=useState(core.day());
+ const [subscriptions,setSubscriptions]=useState<Subscriptions>(()=>subscriptionCore.cleanSubscriptions(null,core.day()));
  const [extra,setExtra]=useState<Extra>(()=>screenCore.cleanExtra(null,core.day())),[planSeed,setPlanSeed]=useState('');
  const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null);
  const [walletCards,setWalletCards]=useState<WalletCard[]>([]),[walletStar,setWalletStar]=useState(''),[selectedPrograms,setSelectedPrograms]=useState<string[]>([]);
@@ -94,8 +97,9 @@ export default function SaleGo(){
    if(['system','dark','light'].includes(data.theme))setTheme(data.theme);
    if(Array.isArray(data.entries))setEntries(data.entries.filter((x:any)=>x&&typeof x.id==='string'&&typeof x.name==='string'&&screenCore.money(x.amount)&&screenCore.validDate(x.date)).map((x:any)=>({id:x.id,name:x.name,amount:x.amount,date:x.date,...(screenCore.money(x.paid)?{paid:x.paid}:{}),...(screenCore.money(x.estimate)?{estimate:x.estimate}:{}),...(typeof x.category==='string'?{category:x.category}:{})})));
    setExtra(screenCore.cleanExtra(data.extra,core.day()));
+   setSubscriptions(subscriptionCore.cleanSubscriptions(data.subscriptions,core.day()));
  }).catch(()=>{if(active)setStorageError(true)}).finally(()=>{if(active)setReady(true)});return()=>{active=false};},[]);
- useEffect(()=>{if(ready&&!storageError)AsyncStorage.setItem(key,JSON.stringify({theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra})).catch(()=>setStorageError(true));},[ready,theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,storageError]);
+ useEffect(()=>{if(ready&&!storageError)AsyncStorage.setItem(key,JSON.stringify({theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions})).catch(()=>setStorageError(true));},[ready,theme,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,storageError]);
  useEffect(()=>{const timer=setInterval(()=>setToday(core.day()),15000);return()=>clearInterval(timer)},[]);
  useEffect(()=>setLimit(15),[q,bank,cats,mine,ranking,onlyToday,card,tab]);
  const live=useMemo(()=>all.filter(o=>core.eligible(o,today)),[today]);
@@ -156,6 +160,7 @@ export default function SaleGo(){
      </Pressable>)}</View>
     </View>
     <View style={[styles.row,{gap:9}]}><Button p={p} title="Para ti" active={mine} style={{flex:1}} onPress={()=>{if(!banks.length){goTab('Billetera');return}setMine(!mine);setRanking(false);setBank('')}}/><Button p={p} title="Ver ranking" icon="pricetag-outline" active={ranking} style={{flex:1}} onPress={()=>{setRanking(!ranking);setMine(false)}}/></View>
+    <Button p={p} title="Mis beneficios" icon="card-outline" onPress={()=>goTab('Mis beneficios')}/>
     {(!!bank||cats.length>0||onlyToday||!!card||mine||ranking)&&<View style={[styles.row,{justifyContent:'space-between',flexWrap:'wrap'}]}><Label p={p} style={{color:p.gold,flex:1}}>{[bank,...cats,onlyToday?'Hoy':'',card,mine?'Mis bancos':'',ranking?'Ranking':''].filter(Boolean).join(' · ')}</Label><Pressable accessibilityRole="button" onPress={reset}><Label p={p} style={{color:p.muted}}>Limpiar ×</Label></Pressable></View>}
     {wallet.campaignNotices(programCampaigns,today).length>0&&<Button p={p} title="Campañas con requisitos" icon="pricetag-outline" onPress={openCampaigns}/>}
     <View style={[styles.row,{justifyContent:'space-between',gap:8,marginTop:4}]}><Label p={p} style={styles.heading}>Explorar beneficios</Label><Label p={p} style={{color:p.muted,fontSize:12}}>{rows.length} beneficios</Label></View>
@@ -165,15 +170,17 @@ export default function SaleGo(){
    </>}
    {tab==='Billetera'&&<>
     <Label p={p} style={styles.title}>Mi billetera</Label>
+    <Button p={p} title="Mis beneficios" icon="pricetag-outline" onPress={()=>goTab('Mis beneficios')}/>
     <WalletScreen key={walletScreen} initialScreen={walletScreen} ready={ready} p={p} BankMark={BankMark} banks={banks} allBanks={banksAll} cards={walletCards} star={walletStar} selectedPrograms={selectedPrograms} day={today} rows={live}
      onAdd={addWalletCard} onRemove={removeWalletCard} onStar={setWalletStar} onToggleProgram={id=>setSelectedPrograms(v=>wallet.toggleProgram(programs,v,id))} onBrowse={browseWalletBank} onMove={moveWalletCard} renderCoupon={renderCoupon}/>
    </>}
+   {tab==='Mis beneficios'&&<><Label p={p} style={styles.title}>Mis beneficios</Label>{ready?<MyBenefits p={p} day={today} rows={live} banks={banks} cards={walletCards} selectedPrograms={selectedPrograms} renderCoupon={renderCoupon} goWallet={()=>goTab('Billetera')}/>:hint('Cargando tus beneficios…')}</>}
    {tab==='Favoritos'&&<><Label p={p} style={styles.title}>Tus favoritos</Label>{ready?<FavoritesScreen key={planSeed||'favorites'} p={p} all={all} saved={saved} banks={banks} cards={walletCards} today={today} extra={extra} patch={setExtra} renderCoupon={renderCoupon} seed={planSeed} clearSeed={()=>setPlanSeed('')} openOffer={open}/>:hint('Cargando favoritos…')}</>}
    {tab==='Mi ahorro'&&<><Label p={p} style={styles.title}>Mi ahorro</Label>{ready?<SavingsScreen p={p} today={today} entries={entries} setEntries={setEntries} extra={extra} patch={setExtra} onJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})}/>:hint('Cargando ahorro…')}</>}
-   {tab==='Mi cuenta'&&<><Label p={p} style={styles.title}>Mi cuenta</Label>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} setTheme={setTheme} goSavings={()=>goTab('Mi ahorro')} build={dataset.build}/>:hint('Cargando perfil…')}</>}
+   {tab==='Mi cuenta'&&<><Label p={p} style={styles.title}>Mi cuenta</Label>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} setTheme={setTheme} goSavings={()=>goTab('Mi ahorro')} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} goBenefits={()=>goTab('Mis beneficios')}/>:hint('Cargando perfil…')}</>}
    {tab!=='Inicio'&&<Label p={p} style={{fontSize:11.7,lineHeight:18,color:p.muted}}>SaleGo es independiente de los bancos. Verifica vigencia, cupos y condiciones en la fuente oficial antes de comprar.</Label>}
   </ScrollView>
-  <View style={[styles.nav,{bottom:Math.max(9,insets.bottom),backgroundColor:p.surface,borderColor:p.line}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===tab}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===tab?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===tab?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:9.8,color:t.label===tab?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</View>
+  <View style={[styles.nav,{bottom:Math.max(9,insets.bottom),backgroundColor:p.surface,borderColor:p.line}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===(tab==='Mis beneficios'?'Billetera':tab)}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:9.8,color:t.label===(tab==='Mis beneficios'?'Billetera':tab)?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</View>
   <Modal transparent visible={sheet!==null} animationType="slide" onRequestClose={()=>setSheet(null)}>
    <View style={{flex:1,justifyContent:'flex-end',backgroundColor:'#0008'}}><Pressable accessibilityLabel="Cerrar ventana" style={{flex:1}} onPress={()=>setSheet(null)}/>
     <View style={{backgroundColor:p.bg,borderTopLeftRadius:26,borderTopRightRadius:26,borderColor:p.line,borderWidth:1,maxHeight:'83%',paddingBottom:Math.max(insets.bottom,16)}}>
@@ -181,7 +188,7 @@ export default function SaleGo(){
      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingHorizontal:16,paddingBottom:16,gap:14}}>
       {sheet==='filters'&&<><Label p={p} style={styles.heading}>Banco</Label>{chips(banksAll,bank,setBank)}<Label p={p} style={styles.heading}>Tipo de tarjeta</Label>{chips(['Crédito','Débito','Prepago'],card,setCard)}<Label p={p} style={styles.heading}>Otros convenios</Label><Button p={p} title="Municipalidades y telefonía" icon="ticket-outline" onPress={openPrograms}/><Label p={p} style={styles.heading}>Disponibilidad</Label><Button p={p} title="Solo hoy" active={onlyToday} onPress={()=>setOnlyToday(!onlyToday)}/><Button p={p} title="Borrar filtros" onPress={reset}/><Button p={p} title={'Ver '+rows.length+' beneficios'} active onPress={()=>setSheet(null)}/></>}
       {sheet==='categories'&&<>{catsAll.map(c=><Button key={c} p={p} title={c} active={cats.includes(c)} onPress={()=>{setCats([c]);setSheet(null)}}/>)}<Button p={p} title="Todas las categorías" onPress={()=>{setCats([]);setSheet(null)}}/></>}
-      {sheet==='menu'&&<>{tabs.map(t=><Button p={p} key={t.label} title={t.label} icon={t.menuIcon} onPress={()=>goTab(t.label)}/>)}<Button p={p} title={dark?'Modo claro':'Modo oscuro'} icon={dark?'sunny-outline':'moon-outline'} onPress={()=>setTheme(dark?'light':'dark')}/></>}
+      {sheet==='menu'&&<>{tabs.map(t=><Button p={p} key={t.label} title={t.label} icon={t.menuIcon} onPress={()=>goTab(t.label)}/>)}<Button p={p} title="Mis beneficios" icon="pricetag-outline" onPress={()=>goTab('Mis beneficios')}/><Button p={p} title={dark?'Modo claro':'Modo oscuro'} icon={dark?'sunny-outline':'moon-outline'} onPress={()=>setTheme(dark?'light':'dark')}/></>}
       {sheet==='notices'&&<>{hint('Avisos locales de favoritos que vencen en los próximos tres días.')}{expiring.length?expiring.map(o=><Button key={o.id} title={o.name+' · '+shortDate(o.end)} p={p} onPress={()=>open(o)}/>):hint('No hay favoritos próximos a vencer. No se enviarán notificaciones push en esta beta móvil.')}</>}
       {sheet==='detail'&&detail&&<>
        <View style={[styles.panel,{backgroundColor:p.surface,borderColor:p.line}]}><View style={[styles.row,{gap:9}]}><BankMark p={p} bank={detail.bank} size={37}/><Label p={p} style={styles.heading}>{detail.bank}</Label></View><Label p={p} style={styles.title}>{detail.name.trim()}</Label><Text style={{color:p.gold,fontSize:29,fontWeight:'800'}}>{detail.discount}</Text>{hint(core.availability(detail,today).label+' · '+detail.category)}<Label p={p}>{detail.card}</Label>{hint('Vigencia: '+shortDate(detail.start)+' al '+shortDate(detail.end))}{hint('Verificado: '+shortDate(detail.checked))}</View>

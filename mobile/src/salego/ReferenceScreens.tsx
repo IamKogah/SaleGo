@@ -3,6 +3,8 @@ import {Alert,Linking,Pressable,Share,Text,TextInput,View} from 'react-native';
 import {core,Benefit} from './types';
 import {wallet,WalletCard} from './wallet-types';
 import {Extra,Entry,Plan,screenCore} from './screens-types';
+import SubscriptionPanel from './SubscriptionPanel';
+import {Subscriptions} from './subscription-types';
 import {Palette,RefIcon,RText,Head,Hint,Row,Panel,RButton,Input,Choice,ui} from './ReferenceUI';
 const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
 const monthLabel=(m:string)=>new Date(m+'-01T12:00:00Z').toLocaleDateString('es-CL',{month:'long',year:'numeric',timeZone:'UTC'});
@@ -104,7 +106,7 @@ function Disclosure({p,title,children,sub}:{p:Palette;title:string;children:Reac
  const [open,setOpen]=useState(false);
  return <View style={{gap:12}}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>setOpen(!open)} style={ui.row}><View style={{flex:1}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>{sub?'':open?'▾ ':'▸ '}{title}</RText>{sub&&<Hint p={p}>{sub}</Hint>}</View>{sub&&<RefIcon name={open?'down':'right'} color={p.ink} size={18}/>}</Pressable>{open&&children}</View>;
 }
-export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavings,build}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:'dark'|'light'|'system';setTheme:(v:'dark'|'light'|'system')=>void;goSavings:()=>void;build:string}){
+export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavings,build,subscriptions,updateSubscriptions,goBenefits}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:'dark'|'light'|'system';setTheme:(v:'dark'|'light'|'system')=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void}){
  const [name,setName]=useState(extra.name),[feedback,setFeedback]=useState(false),[beta,setBeta]=useState(false),[income,setIncome]=useState(''),[incomeName,setIncomeName]=useState('');
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7));
  const divide=<View style={{height:1,backgroundColor:p.line}}/>;
@@ -117,7 +119,8 @@ export function AccountScreen({p,today,entries,extra,patch,theme,setTheme,goSavi
    {beta&&<><Hint p={p}>Beta móvil de SaleGo: catálogo local, preferencias, favoritos y simulación de ahorro. La cuenta y el piloto web requieren acceso independiente.</Hint><RButton p={p} title="Abrir beta web" onPress={()=>web()}/></>}
    {divide}<Disclosure p={p} title="Privacidad y sesión"><Hint p={p}>Sin sesión vinculada. Los datos están en este dispositivo y no se guardan en Firebase. No se solicitan números de tarjeta ni claves.</Hint><Row style={{flexWrap:'wrap'}}>{(['dark','light','system'] as const).map(v=><RButton key={v} p={p} title={v==='dark'?'Oscuro':v==='light'?'Claro':'Sistema'} active={theme===v} onPress={()=>setTheme(v)}/>)}</Row><Hint p={p}>Catálogo web {build}</Hint></Disclosure>
   </Panel>
-  <Panel p={p} style={{paddingVertical:25}}><Disclosure p={p} title="Planes personales"><Hint p={p}>La beta nativa está en modo local gratuito. No se activan cobros, planes Plus ni suscripciones desde esta pantalla.</Hint><RButton p={p} title="Consultar planes en la web" onPress={()=>web()}/></Disclosure></Panel>
+  <Panel p={p}><Head p={p}>Mis beneficios</Head><Hint p={p}>Consulta los descuentos y ventajas de las tarjetas que guardaste.</Hint><RButton p={p} title="Ver mis beneficios" onPress={goBenefits}/></Panel>
+  <SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={()=>web()}/>
   <Panel p={p} style={{paddingVertical:18}}><Disclosure p={p} title="Resumen financiero" sub="Ingresos, gastos y ahorros">
    <Row style={{justifyContent:'space-between'}}><Hint p={p}>Ingresos</Hint><RText p={p}>{core.money(summary.income)}</RText></Row><Row style={{justifyContent:'space-between'}}><Hint p={p}>Pagos registrados</Hint><RText p={p}>{core.money(summary.paid)}</RText></Row><Row style={{justifyContent:'space-between'}}><Hint p={p}>Ahorros</Hint><RText p={p} style={{color:p.gold}}>{core.money(summary.saved)}</RText></Row><Row style={{justifyContent:'space-between'}}><Hint p={p}>Saldo de registros</Hint><RText p={p}>{core.money(summary.balance)}</RText></Row>{summary.missing>0&&<Hint p={p}>Faltan montos pagados en registros anteriores.</Hint>}
    <Input p={p} label="Descripción del ingreso" value={incomeName} onChange={setIncomeName}/><Input p={p} label="Monto ($)" value={income} onChange={setIncome} numeric/><RButton p={p} title="Registrar ingreso" onPress={()=>{const amount=screenCore.parseMoney(income);if(!amount||!incomeName.trim()){Alert.alert('Completa descripción y monto');return}patch(x=>({...x,incomes:[{id:id(),name:incomeName.trim(),amount,date:today},...x.incomes]}));setIncome('');setIncomeName('')}}/><RButton p={p} title="Ver mi ahorro" onPress={goSavings}/>

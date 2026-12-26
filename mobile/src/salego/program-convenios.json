@@ -416,5 +416,83 @@
     "checked": "2026-12-25",
     "status": "published",
     "offerKind": "included"
+  },
+  {
+    "id": "movistar-tv-free",
+    "programId": "movistar",
+    "category": "Streaming",
+    "name": "Movistar TV Free",
+    "offerLabel": "Acceso sin costo adicional según plan",
+    "requirement": "Cliente Movistar con plan que incluya TV Free",
+    "terms": "El proveedor indica activación sin costo para planes elegibles. El contenido depende del servicio; confirma en Mi Movistar. TV Full y canales adicionales contratados pueden generar cobros. No se publica fecha final comercial.",
+    "url": "https://ww2.movistar.cl/hogar/movistar-tv-app/",
+    "checked": "2026-12-25",
+    "status": "published",
+    "offerKind": "included"
+  },
+  {
+    "id": "movistar-multipantalla",
+    "programId": "movistar",
+    "category": "Streaming",
+    "name": "Movistar TV Multipantalla",
+    "offerLabel": "Acceso incluido en planes Hogar con televisión",
+    "requirement": "Cliente Movistar con plan Hogar y TV",
+    "terms": "Las condiciones indican que los planes Hogar con televisión incluyen la app Multipantalla. Confirma tu servicio contratado y los canales disponibles; decodificadores adicionales pueden tener cargo. No se publica fecha final comercial.",
+    "url": "https://ww2.movistar.cl/hogar/television/",
+    "checked": "2026-12-25",
+    "status": "published",
+    "offerKind": "included"
+  },
+  {
+    "id": "movistar-hbo-inicia",
+    "programId": "movistar",
+    "category": "Streaming",
+    "name": "HBO Max con anuncios",
+    "offerLabel": "Incluido en Dúo Fibra 600 + TV Inicia",
+    "requirement": "Titular de un plan que incluya HBO Max con anuncios",
+    "terms": "La oferta consultada identifica esta variante en el Dúo Fibra 600 + TV Inicia, sujeta a acuerdos con el proveedor. No se afirma continuidad de su descuento comercial de plan, cuya fecha difiere entre páginas. Verifica en Mi Movistar el beneficio de tu contrato y evita contratar una segunda suscripción.",
+    "url": "https://ww2.movistar.cl/hogar/television/",
+    "checked": "2026-12-25",
+    "status": "published",
+    "offerKind": "included"
+  },
+  {
+    "id": "movistar-hbo-full-pro",
+    "programId": "movistar",
+    "category": "Streaming",
+    "name": "HBO Max",
+    "offerLabel": "Incluido en Dúo Fibra 800 + TV Full o 940 + TV Pro",
+    "requirement": "Titular de uno de los planes TV elegibles",
+    "terms": "El catálogo de TV identifica HBO Max incluido en estas modalidades. Confirma versión del servicio en tu contrato, sujeto a acuerdos con el proveedor. No se presupone acceso para todos los planes.",
+    "url": "https://ww2.movistar.cl/hogar/television/",
+    "checked": "2026-12-25",
+    "status": "published",
+    "offerKind": "included"
+  },
+  {
+    "id": "movistar-paramount",
+    "programId": "movistar",
+    "category": "Streaming",
+    "name": "Paramount+",
+    "offerLabel": "Incluido en Dúo Fibra 800 + TV Full",
+    "requirement": "Titular de un plan que especifique Paramount+",
+    "terms": "El beneficio está incluido en la modalidad indicada según las condiciones oficiales y acuerdos del proveedor. Consulta tu plan y activa en Mi Movistar. Si contratas Paramount+ como servicio adicional, el operador advierte que se cobra aunque todavía no lo actives.",
+    "url": "https://ww2.movistar.cl/hogar/television/",
+    "checked": "2026-12-25",
+    "status": "published",
+    "offerKind": "included"
+  },
+  {
+    "id": "movistar-disney",
+    "programId": "movistar",
+    "category": "Streaming",
+    "name": "Disney+ Premium",
+    "offerLabel": "Incluido en Dúo Fibra 940 + TV Pro",
+    "requirement": "Titular de un plan que especifique Disney+ Premium",
+    "terms": "El beneficio se incluye en la modalidad indicada según contratos comerciales vigentes y acuerdos del proveedor. Confirma tu plan y plataforma antes de contratar de nuevo. No se extiende el descuento de venta nueva de diciembre.",
+    "url": "https://ww2.movistar.cl/hogar/television/",
+    "checked": "2026-12-25",
+    "status": "published",
+    "offerKind": "included"
   }
 ]

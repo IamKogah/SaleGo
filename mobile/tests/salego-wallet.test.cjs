@@ -37,11 +37,11 @@ test('beneficios de hoy respetan vigencia y compatibilidad',()=>{
  assert.equal(w.walletDeals([o,{...o,end:'2026-12-21'},{...o,days:[4]}],c,t).length,1);
  assert.equal(w.walletDeals([o],{...c,tier:'Gold'},t).length,0);
 });
-test('directorios oficiales separados de promociones; sin Movistar activo ni precios inventados',()=>{
+test('directorios oficiales separados de promociones; sin reactivar Club Movistar ni precios inventados',()=>{
  assert.equal(new Set(programs.map(x=>x.id)).size,programs.length);
  assert.ok(programs.some(x=>x.kind==='municipal'));assert.ok(programs.some(x=>x.kind==='telefonia'));
  assert.ok(programs.every(x=>x.url.startsWith('https://')&&!('discount' in x)&&!('end' in x)));
- assert.ok(!programs.some(x=>x.id==='movistar'));assert.equal(programs.find(x=>x.id==='claro').status,'unconfirmed');
+ assert.equal(programs.find(x=>x.id==='movistar').program,'Beneficios de servicio');assert.match(programs.find(x=>x.id==='movistar').note,/dejó de estar disponible/);assert.equal(programs.find(x=>x.id==='claro').status,'unconfirmed');
 });
 const campaigns=require('../src/salego/program-campaigns.json');
 test('MX-10 ordena membresías guardadas por tipo, no inventa tarjetas de pago',()=>{
@@ -51,7 +51,7 @@ test('MX-10 ordena membresías guardadas por tipo, no inventa tarjetas de pago',
  assert.deepEqual(municipal.saved.map(x=>x.id),['nunoa']);
  assert.deepEqual(telecom.saved.map(x=>x.id),['wom']);
  assert.equal(municipal.available.length,17);
- assert.equal(telecom.available.length,7);
+ assert.equal(telecom.available.length,8);
  assert.equal(telecom.available.find(x=>x.id==='claro').status,'unconfirmed');
  assert.deepEqual(w.programDeck([...programs,programs[0],{...programs[0],id:'unsafe',url:'http://foo'}],[],'municipal').available,programs.filter(x=>x.kind==='municipal'));
  assert.equal(w.deck([],[],'').length,0);
@@ -92,7 +92,7 @@ const convenios=require('../src/salego/program-convenios.json');
 test('MX-11 conserva IDs por comuna y separa campañas y convenios publicados',()=>{
  const ids=new Set(programs.map(p=>p.id)), all=[...campaigns,...convenios];
  assert.equal(programs.filter(x=>x.kind==='municipal').length,18);
- assert.equal(programs.filter(x=>x.kind==='telefonia').length,8);
+ assert.equal(programs.filter(x=>x.kind==='telefonia').length,9);
  assert.equal(new Set(all.map(x=>x.id)).size,all.length);
  assert.ok(all.every(x=>!x.programId||ids.has(x.programId)));
  const day='2026-12-25',core=require('../src/salego/core');
@@ -120,7 +120,7 @@ test('MX-11 WOM enero y diciembre; Entel variantes, sin prórroga ni fecha de la
 test('MX-11 convenios sin fecha: vigencia desconocida, revisión fresca, aislamiento y rechazo de datos inválidos',()=>{
  const day='2026-12-25',jan='2027-01-01';
  const [first]=convenios;
- assert.equal(convenios.length,34);
+ assert.equal(convenios.length,40);
  assert.equal(w.programConvenios(convenios,day,'las-condes').length,3);
  assert.equal(w.programConvenios(convenios,day,'providencia').length,2);
  assert.equal(w.programConvenios(convenios,day,'entel').length,2);
@@ -184,16 +184,16 @@ test('MX-12 convenios regionales sin fecha independientes de campañas y sin ele
  assert.ok(newRows.every(x=>!('start' in x)&&!('end' in x)&&!('discount' in x)));
 });
 
-test('MX-13 directorio de 26 programas, 8 compañías y búsqueda cruzada por tipo',()=>{
+test('MX-13 directorio ampliado y compañías y búsqueda cruzada por tipo',()=>{
  const saved=['mundo','osorno','telsur','mundo','inexistente'];
  const directory=w.programDirectory(programs,saved,{});
- assert.equal(directory.count,26);
- assert.equal(directory.companies.length,8);
+ assert.equal(directory.count,27);
+ assert.equal(directory.companies.length,9);
  assert.deepEqual(directory.companies.slice(0,2).map(p=>p.id),['mundo','telsur']);
  assert.deepEqual(w.programDirectory(programs,saved,{query:'VIRGIN mobile'}).companies.map(p=>p.id),['virgin-mobile']);
  assert.equal(w.programDirectory(programs,saved,{query:'Biobio'}).count,1);
  assert.equal(w.programDirectory(programs,saved,{query:'mundo',kind:'municipal'}).count,0);
- assert.equal(w.programDirectory(programs,saved,{kind:'telefonia'}).count,8);
+ assert.equal(w.programDirectory(programs,saved,{kind:'telefonia'}).count,9);
  assert.equal(w.programDirectory(programs,saved,{kind:'municipal'}).count,18);
  assert.equal(w.programDirectory(programs,saved,{onlySaved:true}).count,3);
  assert.deepEqual(w.programDirectory(programs,saved,{kind:'telefonia',onlySaved:true}).companies.map(p=>p.id),['mundo','telsur']);
@@ -210,7 +210,7 @@ test('MX-13 guardado y restauración conservan IDs, descartan duplicados y progr
 });
 test('MX-13 convenios telco y servicios no se mezclan con descuentos bancarios o campañas activas',()=>{
  const day='2026-12-25', core=require('../src/salego/core');
- const newUndated=convenios.slice(24), newDated=campaigns.slice(41);
+ const newUndated=convenios.slice(24,34), newDated=campaigns.slice(41,42);
  assert.equal(newUndated.length,10);
  assert.equal(newDated.length,1);
  const {dataset}=require('../src/salego/catalog-data'),raw=[...dataset.base,...dataset.itau,...dataset.tenpo];
@@ -247,6 +247,46 @@ test('MX-13 filtros de ficha por categoría y nombre conservan vigencia, conteos
  assert.equal(view('san-pedro-de-la-paz','Automóviles').count,3);
  assert.equal(view('gtd','','','2027-01-02').total,0);
  assert.equal(view('gtd','','','2026-12-24').total,0);
- assert.equal(w.programConvenios([{...convenios.at(-1),offerKind:'free-forever'}],day,'telsur').length,0);
- assert.equal(w.campaignNotices([{...campaigns.at(-1),offerKind:'invalid'}],day,'vtr').length,0);
+ assert.equal(w.programConvenios([{...convenios[33],offerKind:'free-forever'}],day,'telsur').length,0);
+ assert.equal(w.campaignNotices([{...campaigns[41],offerKind:'invalid'}],day,'vtr').length,0);
+});
+
+test('MX-14 Movistar: siete fichas condicionales, sin resucitar el club anterior',()=>{
+ const day='2026-12-25',jan='2027-01-01';
+ const info=programs.find(p=>p.id==='movistar');
+ assert.equal(info.status,'portal');
+ const view=w.programBenefitView(campaigns,convenios,jan,'movistar');
+ assert.equal(view.total,7);
+ assert.equal(view.services.length,6);
+ assert.equal(view.datedServices.length,1);
+ assert.equal(view.datedServices[0].end,'2027-01-31');
+ assert.match(view.datedServices[0].requirement,/Nueva contratación/);
+ assert.ok(view.services.every(x=>x.offerKind==='included'));
+ assert.ok(view.services.filter(x=>x.name.includes('HBO Max')).length===2);
+ assert.equal(w.programBenefitView(campaigns,convenios,day,'movistar').dated.length,0);
+ assert.equal(w.programBenefitView(campaigns,convenios,'2027-01-02','movistar').total,0);
+});
+const {myBenefits}=require('../src/salego/my-benefits-core');
+test('MX-14 Mis beneficios: solo bancos y programas guardados, separa tipos y conserva variantes',()=>{
+ const day='2026-12-25',offer={...o,checked:day,start:day,end:'2027-01-31'};
+ const bankRows=[offer,offer,{...offer,id:'otro',bank:'Bci'},{...offer,id:'variant',name:'Prueba adicional'},{...offer,id:'incompatible',card:'Crédito o débito Visa Infinite Banco de Chile'}];
+ const get=(banks,cards,ids,filters={},date=day)=>myBenefits(bankRows,programs,campaigns,convenios,banks,cards,ids,date,filters);
+ const selected=['movistar','osorno','wom','movistar','inexistente'];
+ const view=get([B],[c],selected);
+ assert.deepEqual(view.bankRows.map(x=>x.id),['test','variant','incompatible']);
+ assert.equal(view.programCount,3);
+ assert.ok(view.dated.every(x=>x.program.id==='wom'));
+ assert.ok(view.undated.every(x=>x.program.id==='osorno'));
+ assert.equal(view.services.length,6);
+ assert.equal(view.datedServices.length,1);
+ assert.equal(view.total,Object.values(view.counts).reduce((a,b)=>a+b,0));
+ assert.equal(get([B],[{...c,tier:'Gold'}],[]).count,0);
+ assert.equal(get([],[],[]).count,0);
+ assert.equal(get([],[],['movistar']).total,7);
+ assert.equal(get([B],[c],selected,{kind:'telefonia',query:'movistar streaming'}).count,6);
+ assert.equal(get([B],[c],selected,{kind:'municipal',query:'movistar'}).count,0);
+ assert.equal(get([B],[c],selected,{kind:'municipal',query:'farmacía'}).count,1);
+ assert.equal(get([],[],['movistar'],{},'2027-01-02').total,0);
+ assert.equal(get([],[],['movistar'],{},'2027-01-02').emptyPrograms[0].id,'movistar');
+ assert.equal(get([B],[c],selected,{},'bad').count,0);
 });

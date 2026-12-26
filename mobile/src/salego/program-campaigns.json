@@ -710,5 +710,23 @@
     "scope": "conditional",
     "status": "verified",
     "offerKind": "included"
+  },
+  {
+    "id": "movistar-instalacion-fibra",
+    "programId": "movistar",
+    "category": "Telefonía",
+    "name": "Instalación Internet Hogar",
+    "provider": "Movistar",
+    "discount": "$0 instalación contratando vía web",
+    "start": "2026-12-25",
+    "end": "2027-01-31",
+    "checked": "2026-12-25",
+    "windowLabel": "Contratación online anunciada hasta 31/01/2027",
+    "requirement": "Nueva contratación Internet Hogar por web · factibilidad técnica y comercial",
+    "terms": "El proveedor publica instalación gratis (valor normal $24.990) en planes de Internet Hogar contratados por web hasta el 31/01/2027. No cubre servicios, equipos o cargos adicionales ni confirma elegibilidad. Inicio comercial no informado: fecha técnica de observación. No es reintegro para clientes actuales.",
+    "url": "https://ww2.movistar.cl/hogar/pack-duos-internet-television/pro-800-megas/",
+    "scope": "conditional",
+    "status": "verified",
+    "offerKind": "service"
   }
 ]

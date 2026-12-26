@@ -32,3 +32,37 @@ test('datos anteriores sin extra y migración de mes',()=>{
  assert.equal(c.monthShift('2026-12',1),'2027-01');
  assert.equal(c.validDate('2026-02-29'),false);
 });
+
+const subs=require('../src/salego/subscription-core');
+test('MX-14 precios aprobados y simulación sin facturación ni permisos',()=>{
+ const day='2027-01-31';
+ assert.deepEqual(subs.PLANS.map(x=>x.monthly),[0,1990,9990,19990]);
+ assert.equal(subs.plan('personas-plus').annual,19104);
+ assert.match(subs.plan('negocios-plus').features[0],/Hasta 3 /);
+ assert.match(subs.plan('negocios-premium').features[0],/Hasta 10 /);
+ const monthly=subs.quote('personas-plus','monthly','purchase',day);
+ assert.equal(monthly.expires,'2027-02-28');
+ assert.equal(monthly.charge,0);
+ assert.equal(monthly.renews,false);
+ assert.equal(subs.quote('personas-plus','annual','purchase',day).referencePrice,19104);
+ assert.equal(subs.quote('personas-plus','monthly','trial',day).expires,'2027-02-07');
+ assert.equal(subs.quote('negocios-premium','monthly','trial',day),null);
+ assert.equal(subs.quote('negocios-plus','annual','purchase',day),null);
+ assert.equal(subs.quote('personas-free','monthly','purchase',day),null);
+ assert.equal(subs.quote('personas-plus','monthly','purchase','2027-02-30'),null);
+ const both=subs.saveDemo(subs.saveDemo({},monthly,day),subs.quote('negocios-premium','monthly','purchase',day),day);
+ const restored=subs.cleanSubscriptions(JSON.parse(JSON.stringify(both)),day);
+ assert.deepEqual(restored,both);
+ assert.equal(subs.subscriptionView(restored,'personas',day).actualPlan,'personas-free');
+ assert.equal(subs.subscriptionView(restored,'negocios',day).actualPlan,null);
+ assert.equal(subs.subscriptionView(restored,'personas',day).linked,false);
+ assert.equal(subs.subscriptionView(restored,'negocios',day).billingEnabled,false);
+ assert.equal(subs.subscriptionView(restored,'personas','2027-02-28').demoStatus,'expired');
+ assert.equal(subs.clearDemo(restored,'personas',day).personas,null);
+ assert.deepEqual(subs.clearDemo(restored,'personas',day).negocios,restored.negocios);
+ const forged={...monthly,referencePrice:1,charge:100,renews:true,expires:'2099-01-01'};
+ assert.deepEqual(subs.cleanSubscriptions({personas:forged},day).personas,monthly);
+ assert.equal(subs.cleanSubscriptions({personas:{...monthly,environment:'production'}},day).personas,null);
+ assert.equal(subs.cleanSubscriptions({personas:{...monthly,started:'2027-02-01'}},day).personas,null);
+ assert.equal(subs.cleanSubscriptions({negocios:monthly},day).negocios,null);
+});
