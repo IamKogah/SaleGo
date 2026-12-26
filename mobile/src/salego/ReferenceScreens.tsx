@@ -4,6 +4,7 @@ import {core,Benefit} from './types';
 import {wallet,WalletCard,programs,programCampaigns,publishedConvenios} from './wallet-types';
 import {Extra,Entry,Plan,screenCore} from './screens-types';
 import SubscriptionPanel from './SubscriptionPanel';
+import {store} from './build-mode';
 import {LegalRow} from './LegalTexts';
 import AccountAccess from './AccountAccess';
 import type {Audience} from './onboarding-types';
@@ -195,23 +196,23 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
    {divide}<NavigationRow p={p} icon="card" title="Mi billetera" subtitle="Administra tus tarjetas y membresías" onPress={goWallet}/>
    {divide}<NavigationRow p={p} icon="wallet" title="Mi ahorro" subtitle={core.money(summary.saved)+' de ahorro registrado este mes'} onPress={goSavings}/>
   </Panel>
-  <Panel p={p} style={{gap:11,borderColor:p.gold}}>
+  {!store&&<Panel p={p} style={{gap:11,borderColor:p.gold}}>
    <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>Suscripción</Head><RText p={p} style={{fontWeight:'800',color:p.gold}}>SaleGo Free · local</RText><Hint p={p}>Planes desde $1.990 / mes</Hint></View><RefIcon name="card" color={p.gold} size={30}/></Row>
    {person?.demo&&<Hint p={p}>Personas: {subscriptionCore.plan(person.demo.planId)?.name} · {person.demoStatus==='expired'?'simulación finalizada':'simulación guardada'}</Hint>}
    <RButton p={p} title={showPlans?'Ocultar planes':'Ver y gestionar suscripción'} primary onPress={()=>setShowPlans(v=>!v)}/>
    {!showPlans&&<Hint p={p}>Sin sesión de pago ni cobros reales vinculados.</Hint>}
-  </Panel>
-  {showPlans&&<SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={()=>web()} audience="personas"/>}
+  </Panel>}
+  {!store&&showPlans&&<SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={()=>web()} audience="personas"/>}
   </>}
   <Panel p={p} style={{gap:14}}>
    <Head p={p}>Preferencias</Head>
    {audience==='personas'&&<><Disclosure p={p} title="Intereses" sub="Personaliza el orden de tus beneficios"><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></Disclosure>{divide}</>}
-   <Disclosure p={p} title="Privacidad y sesión" sub="Datos almacenados en este dispositivo"><Hint p={p}>Tu billetera, favoritos, ahorro, borradores comerciales y preferencias no se sincronizan ni se vinculan al correo. El acceso de pruebas usa Firebase Authentication. Recordar sesión usa almacenamiento cifrado opcional; nunca vincula tus datos de la app a la identidad. No pedimos credenciales bancarias ni números de tarjeta.</Hint><Hint p={p}>Catálogo web {build}</Hint></Disclosure>
+   <Disclosure p={p} title="Privacidad y sesión" sub="Datos almacenados en este dispositivo"><Hint p={p}>Tu billetera, favoritos, ahorro, borradores comerciales y preferencias no se sincronizan ni se vinculan al correo. {store?'La cuenta usa Firebase Authentication, de Google.':'El acceso de pruebas usa Firebase Authentication.'} Recordar sesión usa almacenamiento cifrado opcional; nunca vincula tus datos de la app a la identidad. No pedimos credenciales bancarias ni números de tarjeta.</Hint><Hint p={p}>Versión del catálogo {build}</Hint></Disclosure>
   </Panel>
   <Panel p={p} style={{gap:10}}>
    <Head p={p}>Ayuda y más</Head>
-   <NavigationRow p={p} icon="arrow" title="Abrir beta web" subtitle="Acceso independiente" onPress={()=>web()}/>
-   {divide}<LegalRow p={p}/>
+   {!store&&<><NavigationRow p={p} icon="arrow" title="Abrir beta web" subtitle="Acceso independiente" onPress={()=>web()}/>{divide}</>}
+   <LegalRow p={p}/>
    {divide}<NavigationRow p={p} icon="settings" title="Críticas y mejoras" onPress={()=>setFeedback(v=>!v)}/>
    {feedback&&<><Hint p={p}>Tu opinión se guarda como borrador local. Puedes compartirla manualmente.</Hint><Input p={p} label="Tu sugerencia" value={extra.feedback} onChange={v=>patch(x=>({...x,feedback:v}))} maxLength={800}/><RButton p={p} title="Compartir borrador" onPress={()=>extra.feedback.trim()?Share.share({message:extra.feedback}).catch(()=>{}):Alert.alert('Escribe tu sugerencia')}/></>}
   </Panel>

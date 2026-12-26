@@ -19,12 +19,13 @@
 - [x] MX-31: barra de pestañas nativa de Apple con Liquid Glass. Probado en iPhone.
 - [x] MX-32: código para publicar promociones de comercios con revisión. Falta actualizar el servidor beta y probar.
 - [x] MX-33: reportar promociones, confirmación de edad y textos legales preliminares en la app.
+- [x] MX-34: modo tienda, ícono de 1024 px y revisión automática (`npm run check:store` en `mobile`).
 
 ## Siguiente
 
 1. [ ] Probar MX-30 en iPhone: eliminación de una cuenta de prueba.
 2. [ ] Actualizar el servidor beta (`panel-empresas.cmd actualizar`) y probar MX-32 y MX-33 con una empresa de prueba. Agregar después: códigos de canje y ofertas 2x1.
-3. [ ] Resolver planes de comercios y el botón al portal externo según las reglas de Apple.
+3. [ ] Definir los planes de comercios como compras de Apple y Google. El modo tienda ya oculta el portal externo y los planes simulados.
 4. [ ] Definir el identificador de la app para App Store y Google Play.
 5. [ ] Pagar la cuenta de Apple e inscribirse en su programa para pequeños negocios.
 6. [ ] Integrar los pagos de Apple y Google para SaleGo Plus.

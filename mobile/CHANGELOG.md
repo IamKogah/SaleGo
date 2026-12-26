@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-34 · Preparación para las tiendas
+
+- Modo tienda (`EXPO_PUBLIC_SALEGO_STORE=true` al compilar): sin planes ni compras simuladas, enlaces a la beta web o al portal, diagnósticos ni textos de prueba. Apagado por defecto: la versión de prueba conserva todo.
+- `npm run check:store`: revisa ocho requisitos locales antes de publicar. No compila ni envía. Hoy cumple uno: el ícono.
+- Ícono rehecho a 1024 px desde el logo vectorial, sin transparencia; mismo diseño.
+- 211/211 pruebas (2 nuevas), typecheck y exportación web/iOS correctos; ambas versiones revisadas en navegador. Lint no ejecutado por falta de red. Sin compilación nativa, cuenta de Apple, despliegue ni gasto.
+- Pendiente antes de publicar: recordar la sesión al cerrar la app, que requiere expo-secure-store y una compilación propia.
+
 ## 26/12/2026 — MX-33 · Reportes, edad y textos legales
 
 - «Reportar promoción» en cada promoción de comercio, con seis motivos y sin cuenta. No guarda quién reporta; hay un solo reporte abierto por promoción y aparece en Reportes del panel actual.

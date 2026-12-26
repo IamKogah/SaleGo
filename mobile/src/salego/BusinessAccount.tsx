@@ -4,6 +4,7 @@ import {LinearGradient} from 'expo-linear-gradient';
 import {Head,Hint,Input,NavigationRow,Palette,Panel,RButton,RefIcon,Row,RText,Segments} from './ReferenceUI';
 import {BusinessProfile,BusinessWorkspace,PromotionDraft,LocalStage,businessCore} from './business-types';
 import {Subscriptions,subscriptionCore} from './subscription-types';
+import {store} from './build-mode';
 import type {AuthProfile} from './auth-types';
 import {PublishPanel,usePublisher} from './MerchantPromos';
 import SubscriptionPanel from './SubscriptionPanel';
@@ -88,7 +89,7 @@ export default function BusinessAccount({p,today,authProfile,workspace,update,su
    </Row>
    {!firstUse&&<Hint p={p}>Borradores en este teléfono · sin cobros activos</Hint>}
   </Panel>
-  <Segments p={p} value={section} options={[{id:'overview',label:'Resumen'},{id:'promotions',label:'Promociones'},{id:'plans',label:'Planes'}]} onChange={v=>{if(v!==section)navigate(v as Section)}}/>
+  <Segments p={p} value={section} options={[{id:'overview',label:'Resumen'},{id:'promotions',label:'Promociones'},...(store?[]:[{id:'plans',label:'Planes'}])]} onChange={v=>{if(v!==section)navigate(v as Section)}}/>
   {!!message&&!draft&&!editingProfile&&<Panel p={p} style={{gap:4}}><RText p={p}>{message}</RText></Panel>}
   {section==='overview'&&<>
    {firstUse&&!editingProfile&&<Panel p={p} style={{gap:12,backgroundColor:p.active,borderColor:p.gold}}>
@@ -124,11 +125,11 @@ export default function BusinessAccount({p,today,authProfile,workspace,update,su
      <RButton p={p} title="Cancelar" onPress={()=>{setEditingProfile(false);setMessage('')}}/>
     </View>:<><Hint p={p}>{workspace.profile?workspace.profile.name+' · '+workspace.profile.commune:'Completa los datos básicos de tu comercio.'}</Hint><RButton p={p} title={workspace.profile?'Editar perfil comercial':'Crear perfil local'} onPress={editProfile}/></>}
    </Panel>
-   <Panel p={p}>
+   {!store&&<><Panel p={p}>
     <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>Suscripción</Head><RText p={p} style={{fontWeight:'800',color:p.gold}}>{demo?demo.name:'Sin plan vinculado'}</RText><Hint p={p}>{demo?(subs?.demoStatus==='expired'?'Simulación finalizada':'Simulación local'):'Cobros desactivados'}</Hint></View><RefIcon name="card" color={p.gold} size={27}/></Row>
     <RButton p={p} title="Ver planes y precios" onPress={()=>navigate('plans')}/>
    </Panel>
-   <Panel p={p}><Head p={p}>Rendimiento comercial</Head><Hint p={p}>Ventas, impresiones y canjes aún no están conectados al panel móvil. Consulta estadísticas reales únicamente en el portal privado, si tienes permisos.</Hint><RButton p={p} title="Abrir estadísticas del portal" icon="arrow" onPress={goPortal}/></Panel>
+   <Panel p={p}><Head p={p}>Rendimiento comercial</Head><Hint p={p}>Ventas, impresiones y canjes aún no están conectados al panel móvil. Consulta estadísticas reales únicamente en el portal privado, si tienes permisos.</Hint><RButton p={p} title="Abrir estadísticas del portal" icon="arrow" onPress={goPortal}/></Panel></>}
   </>}
   {section==='promotions'&&<>
    {draft?<Panel p={p}>
@@ -171,10 +172,10 @@ export default function BusinessAccount({p,today,authProfile,workspace,update,su
     })}
    </>}
   </>}
-  {section==='plans'&&<SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={openWeb} audience="negocios"/>}
-  <Panel p={p} style={{gap:9}}>
+  {!store&&section==='plans'&&<SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={openWeb} audience="negocios"/>}
+  {!store&&<Panel p={p} style={{gap:9}}>
    <Head p={p}>Portal SaleGo Empresas</Head><Hint p={p}>El portal web usa una cuenta aparte. Las promociones que envías desde la app se siguen aquí, en Promociones.</Hint>
    <RButton p={p} title="Abrir portal privado" onPress={goPortal} icon="arrow"/>
-  </Panel>
+  </Panel>}
  </View>;
 }
