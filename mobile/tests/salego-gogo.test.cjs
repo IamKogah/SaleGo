@@ -3,13 +3,14 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const gogo=require('../src/salego/gogo-core');
 const neutral={saved:[],schedule:[],goal:null};
+const tipDefaults={smartTips:true,discreet:true,tipDay:'',tipKeys:[]};
 test('Gogo defaults are local, classic and current appearance free',()=>{
- assert.deepEqual(gogo.clean(null),{outfit:'theme',unlocked:[],motion:true,floating:true,position:{x:1,y:1}});
+ assert.deepEqual(gogo.clean(null),{outfit:'theme',unlocked:[],motion:true,floating:true,position:{x:1,y:1},...tipDefaults});
  assert.equal(gogo.choose(null,'classic').outfit,'classic');
  assert.equal(gogo.choose(null,'explorer').outfit,'theme');
 });
 test('restoration rejects unknown outfits and rewards, and preserves motion preference',()=>{
- assert.deepEqual(gogo.clean({outfit:'bogus',unlocked:['unknown','star','star'],motion:false}),{outfit:'theme',unlocked:['star'],motion:false,floating:true,position:{x:1,y:1}});
+ assert.deepEqual(gogo.clean({outfit:'bogus',unlocked:['unknown','star','star'],motion:false}),{outfit:'theme',unlocked:['star'],motion:false,floating:true,position:{x:1,y:1},...tipDefaults});
  assert.equal(gogo.clean({outfit:'planner',unlocked:[]}).outfit,'theme');
  assert.equal(gogo.clean({outfit:'star',unlocked:['star']}).outfit,'star');
 });
@@ -67,13 +68,13 @@ test('Gogo mood and unlocked accessory are independent and printable SVG is self
 // MX-41: saved normalized positions, safe geometry and visibility policy.
 test('floating preference migrates MX-40 without losing collection or outfit',()=>{
  const restored=gogo.clean({outfit:'star',unlocked:['star'],motion:false});
- assert.deepEqual(restored,{outfit:'star',unlocked:['star'],motion:false,floating:true,position:{x:1,y:1}});
+ assert.deepEqual(restored,{outfit:'star',unlocked:['star'],motion:false,floating:true,position:{x:1,y:1},...tipDefaults});
 });
 test('floating choice and position survive unlock reconciliation and equipping',()=>{
  let s=gogo.clean({outfit:'classic',unlocked:[],motion:false,floating:false,position:{x:.2,y:.8}});
  s=gogo.reconcile(s,gogo.achievements({...neutral,saved:['a','b','c']}));
  s=gogo.choose(s,'explorer');
- assert.deepEqual(s,{outfit:'explorer',unlocked:['explorer'],motion:false,floating:false,position:{x:0,y:.8}});
+ assert.deepEqual(s,{outfit:'explorer',unlocked:['explorer'],motion:false,floating:false,position:{x:0,y:.8},...tipDefaults});
  assert.deepEqual(gogo.clean(JSON.parse(JSON.stringify(s))),s);
 });
 test('invalid position values normalize safely, reset defaults to lower right',()=>{
@@ -116,7 +117,7 @@ test('floating companion stays on browsing tabs but not forms, assistant or bloc
 test('MX-41 free-floating positions migrate to the nearest edge without losing height or accessories',()=>{
  for(const [x,edge] of [[0,0],[.1,0],[.499,0],[.5,1],[.51,1],[.99,1],[1,1]]){
   const s=gogo.clean({outfit:'star',unlocked:['star'],floating:false,motion:false,position:{x,y:.37}});
-  assert.deepEqual(s,{outfit:'star',unlocked:['star'],floating:false,motion:false,position:{x:edge,y:.37}});
+  assert.deepEqual(s,{outfit:'star',unlocked:['star'],floating:false,motion:false,position:{x:edge,y:.37},...tipDefaults});
   assert.deepEqual(gogo.clean(s),s);
  }
 });
@@ -134,4 +135,82 @@ test('vertical drag can move up and down on either lateral edge without changing
   assert.deepEqual(gogo.floatPosition({x,y:-100},b),{x:side,y:0});
   assert.deepEqual(gogo.floatPosition({x,y:1000},b),{x:side,y:1});
  }
+});
+
+
+// MX-42: factual tips, daily frequency, migration and accessible dock geometry.
+const date42='2026-12-26';
+const offer42={id:'mx42-1',name:'Comercio de prueba',bank:'Bci',category:'Supermercados',discount:'20%',card:'Crédito',terms:'Confirma condiciones oficiales',url:'https://example.com/mx42',checked:date42,start:date42,end:'2026-12-28',days:[0,1,2,3,4,5,6]};
+const item42={id:'list-a',name:'Arroz',category:'Súper',quantity:'1',done:false};
+const rec42={offer:offer42,date:date42,reasons:['wallet','list'],score:7};
+const input42={today:date42,offers:[offer42],saved:[],items:[],schedule:[],recommendations:[],goal:null,actual:0};
+test('MX-42 tips and discretion migrate independently without losing position or accessories',()=>{
+ const s=gogo.clean({outfit:'star',unlocked:['star'],motion:false,floating:false,position:{x:0,y:.73},smartTips:false,discreet:false,tipDay:date42,tipKeys:['abc','abc',null,'']});
+ assert.deepEqual(s,{outfit:'star',unlocked:['star'],motion:false,floating:false,position:{x:0,y:.73},smartTips:false,discreet:false,tipDay:date42,tipKeys:['abc']});
+ assert.deepEqual(gogo.clean(JSON.parse(JSON.stringify(s))),s);
+ assert.equal(gogo.clean({tipDay:'2026-02-31',tipKeys:Array(30).fill(1)}).tipDay,'');
+});
+test('MX-42 no tips without relevant data; no fake discount or unachieved goal',()=>{
+ assert.deepEqual(gogo.smartTips(input42),[]);
+ assert.deepEqual(gogo.smartTips({...input42,today:'bad',goal:1,actual:4}),[]);
+ assert.deepEqual(gogo.smartTips({...input42,goal:100,actual:99}),[]);
+ assert.deepEqual(gogo.smartTips({...input42,goal:100,actual:'100'}),[]);
+});
+test('MX-42 due plans use real pending items, unique IDs and valid dates only',()=>{
+ const t=gogo.smartTips({...input42,items:[item42,{...item42,id:'done',done:true},{...item42,id:'future'}],schedule:[{itemId:item42.id,date:date42},{itemId:item42.id,date:date42},{itemId:'done',date:date42},{itemId:'future',date:'2026-12-27'},{itemId:'unknown',date:date42}]});
+ assert.equal(t.length,1);assert.equal(t[0].action,'list');assert.match(t[0].message,/una compra/);
+ assert.deepEqual(gogo.smartTips({...input42,items:[item42],schedule:[{itemId:item42.id,date:'bad'}]}),[]);
+});
+test('MX-42 goal celebration only at registered goal; key is monthly',()=>{
+ const t=gogo.smartTips({...input42,goal:100,actual:100});
+ assert.equal(t[0].key,'goal:2026-12');assert.equal(t[0].action,'savings');assert.equal(t[0].mood,'celebrate');
+});
+test('MX-42 saved and available today expiry reminder validates official record and date',()=>{
+ const t=gogo.smartTips({...input42,saved:[offer42.id]});
+ assert.equal(t.length,1);assert.equal(t[0].offerId,offer42.id);assert.match(t[0].message,/28\/12/);
+ for(const change of [{checked:'2026-12-01'},{checked:'2026-12-27'},{end:'2026-12-25'},{end:'2026-12-31'},{start:'2026-12-27'},{days:[]},{days:[0]},{paid_only:true},{private:true},{required_plan:'premium'},{hours:[{start:'10:00',end:'11:00'}]},{excluded_dates:[date42]},{url:'javascript:alert(1)'}]){
+  assert.deepEqual(gogo.smartTips({...input42,offers:[{...offer42,...change}],saved:[offer42.id]}),[],JSON.stringify(change));
+ }
+});
+test('MX-42 list opportunity must match wallet, pending category, current date and same authoritative row',()=>{
+ const args={...input42,items:[item42],recommendations:[rec42]};
+ assert.equal(gogo.smartTips(args)[0].offerId,offer42.id);
+ assert.deepEqual(gogo.smartTips({...args,items:[{...item42,done:true}]}),[]);
+ assert.deepEqual(gogo.smartTips({...args,items:[{...item42,category:'Viajes'}]}),[]);
+ for(const change of [{date:'2026-12-27'},{reasons:['interest','list']},{reasons:['wallet']},{offer:{...offer42,id:'fake'}}])assert.deepEqual(gogo.smartTips({...args,recommendations:[{...rec42,...change}]}),[]);
+ assert.deepEqual(gogo.smartTips({...args,offers:[{...offer42,checked:'2026-12-01'}]}),[]);
+ assert.equal(gogo.smartTips({...args,saved:[offer42.id]}).length,1,'do not duplicate the same offer');
+});
+test('MX-42 daily limit persists, same offer and goal do not repeat next day, opt-outs respected',()=>{
+ const tips=gogo.smartTips({...input42,saved:[offer42.id],goal:100,actual:100});
+ let s=gogo.clean(null);
+ assert.equal(gogo.nextTip(s,tips,date42).action,'savings');
+ s=gogo.markTip(s,tips[0],date42);
+ assert.equal(gogo.nextTip(s,tips,date42),null);
+ assert.deepEqual(gogo.markTip(s,tips[1],date42),s);
+ s=gogo.clean(JSON.parse(JSON.stringify(s)));
+ assert.equal(gogo.nextTip(s,tips,'2026-12-27').action,'offer');
+ s=gogo.markTip(s,tips[1],'2026-12-27');
+ assert.equal(gogo.nextTip(s,tips,'2026-12-28'),null);
+ assert.equal(gogo.nextTip({...s,smartTips:false},[{...tips[1],key:'new'}],'2026-12-28'),null);
+ assert.equal(gogo.nextTip({...s,floating:false},[{...tips[1],key:'new'}],'2026-12-28'),null);
+ assert.deepEqual(gogo.clean({tipKeys:Array.from({length:35},(_,i)=>'k'+i)}).tipKeys,Array.from({length:24},(_,i)=>'k'+(i+11)));
+});
+test('MX-42 bubble fits safe-area interior on either side or stays hidden when space is insufficient',()=>{
+ const b=gogo.floatBounds({width:393,height:852,top:70,bottom:106,left:8,right:8,size:gogo.FLOAT_SIZE});
+ for(const side of [0,1])for(const y of [0,.5,1]){
+  const a=gogo.tipPlacement(b,{x:side,y});
+  assert.ok(a.x>=8&&a.x+a.width<=385&&a.y>=70&&a.y+148<=746);
+  const g=gogo.floatPoint({x:side,y},b);
+  assert.ok(side?a.x+a.width<=g.x-8:a.x>=g.x+gogo.FLOAT_SIZE+8);
+ }
+ assert.equal(gogo.tipPlacement({minX:10,maxX:150,minY:10,maxY:250},{x:1,y:1}),null);
+ assert.equal(gogo.tipPlacement(b,{x:1,y:1},900),null);
+ assert.ok(gogo.VISUAL_SIZE<=55&&gogo.FLOAT_SIZE>=44&&gogo.FLOAT_SIZE-gogo.PEEK_DISTANCE>=44);
+});
+test('MX-42 blinking leaves original accessories and palette intact',()=>{
+ const p=theme.resolveTheme('light');
+ const normal=art.svg(p,'theme','wave'),blink=art.svg(p,'theme','wave',true);
+ assert.notEqual(blink,normal);assert.ok(blink.includes('M109 65Q117 70 125 65'));
+ assert.ok(blink.includes('M63 44Q70 15')&&blink.includes(p.logo.foreground)&&blink.includes(p.logo.ribbon));
 });

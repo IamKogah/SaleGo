@@ -1,52 +1,109 @@
-import React,{useEffect,useMemo,useState} from 'react';
-import {Keyboard,PanResponder,Platform,Pressable,StyleSheet,View} from 'react-native';
+import React,{useCallback,useEffect,useMemo,useState} from 'react';
+import {Animated,Easing,Keyboard,PanResponder,Platform,Pressable,StyleSheet,Text,View} from 'react-native';
 import type {Palette} from './ReferenceUI';
-import {GogoMascot} from './Gogo';
-import {gogoCore,GogoPosition,GogoState} from './gogo-types';
+import {GogoMascot,useGogoForeground,useGogoMotion} from './Gogo';
+import {gogoCore,GogoPosition,GogoSmartTip,GogoState} from './gogo-types';
 
-const SIZE=64;
+const SIZE=gogoCore.FLOAT_SIZE;
 const movement=(dx:number,dy:number)=>Math.abs(dx)+Math.abs(dy)>7;
+const nativeDriver=Platform.OS!=='web';
 type Margins={top:number;bottom:number;left:number;right:number};
-type Props={p:Palette;state:GogoState;margins:Margins;onMove:(position:GogoPosition)=>void;onOpen:()=>void;onOptions:()=>void};
+type Props={p:Palette;state:GogoState;margins:Margins;today:string;tips:GogoSmartTip[];onTipShown:(tip:GogoSmartTip,day:string)=>void;onTip:(tip:GogoSmartTip)=>void;onMove:(position:GogoPosition)=>void;onOpen:()=>void;onOptions:()=>void};
 
-// This is an in-app overlay, not a system overlay. Only the mascot receives touches.
-export default function GogoFloating({p,state,margins,onMove,onOpen,onOptions}:Props){
+// In-app overlay only. The pressable mascot and the small contextual tip receive touches.
+export default function GogoFloating({p,state,margins,today,tips,onTipShown,onTip,onMove,onOpen,onOptions}:Props){
  const [layout,setLayout]=useState({width:0,height:0});
  const [drag,setDrag]=useState<GogoPosition|null>(null);
  const [keyboard,setKeyboard]=useState(()=>Platform.OS!=='web'&&Keyboard.isVisible());
+ const [snapOffset]=useState(()=>new Animated.Value(0)),[peekOffset]=useState(()=>new Animated.Value(0));
+ const [docking,setDocking]=useState(false);
+ const [interaction,setInteraction]=useState(0),[peekCycle,setPeekCycle]=useState(-1);
+ const [visibleKey,setVisibleKey]=useState(''),[tipHeight,setTipHeight]=useState(148);
+ const foreground=useGogoForeground(),motion=useGogoMotion(state.motion);
+ const wake=useCallback(()=>{setInteraction(v=>v+1);setVisibleKey('')},[]);
  useEffect(()=>{
   if(Platform.OS==='web')return;
-  const show=Keyboard.addListener(Platform.OS==='ios'?'keyboardWillShow':'keyboardDidShow',()=>{setDrag(null);setKeyboard(true)});
+  const show=Keyboard.addListener(Platform.OS==='ios'?'keyboardWillShow':'keyboardDidShow',()=>{setDrag(null);setKeyboard(true);wake()});
   const hide=Keyboard.addListener('keyboardDidHide',()=>setKeyboard(false));
   return()=>{show.remove();hide.remove()};
- },[]);
+ },[wake]);
+ useEffect(()=>()=>{snapOffset.stopAnimation();peekOffset.stopAnimation()},[snapOffset,peekOffset]);
  const {top,bottom,left,right}=margins;
  const bounds=useMemo(()=>gogoCore.floatBounds({...layout,top,bottom,left,right,size:SIZE}),[layout,top,bottom,left,right]);
  const base=useMemo(()=>bounds?gogoCore.floatPoint(state.position,bounds):null,[bounds,state.position]);
+ const placement=gogoCore.tipPlacement(bounds,state.position,tipHeight);
+ const eligibleToShow=!!placement&&foreground&&!keyboard&&!drag&&!docking;
+ const showing=eligibleToShow&&state.smartTips?tips.find(t=>t.key===visibleKey):undefined;
+ const next=eligibleToShow&&!visibleKey?gogoCore.nextTip(state,tips,today):null;
+ // Wait until the user has arrived at a browsing screen, then show at most one
+ // actual tip per calendar day. Marking it seen before closing survives reloads.
+ useEffect(()=>{
+  if(!next)return;
+  const timer=setTimeout(()=>{setTipHeight(148);setVisibleKey(next.key);setInteraction(v=>v+1);onTipShown(next,today)},gogoCore.TIP_DELAY);
+  return()=>clearTimeout(timer);
+ },[next,today,onTipShown,interaction]);
+ useEffect(()=>{
+  if(!visibleKey)return;
+  const timer=setTimeout(wake,gogoCore.TIP_DURATION);
+  return()=>clearTimeout(timer);
+ },[visibleKey,wake]);
+ const canPeek=state.discreet&&foreground&&!keyboard&&!drag&&!docking&&!showing;
+ const peeking=canPeek&&peekCycle===interaction;
+ useEffect(()=>{
+  if(!canPeek||peeking)return;
+  const timer=setTimeout(()=>setPeekCycle(interaction),gogoCore.IDLE_DELAY);
+  return()=>clearTimeout(timer);
+ },[canPeek,peeking,interaction,state.position.x,state.position.y]);
+ useEffect(()=>{
+  const end=peeking?(state.position.x===0?-1:1)*gogoCore.PEEK_DISTANCE:0;
+  peekOffset.stopAnimation();
+  if(!motion){peekOffset.setValue(end);return}
+  const animation=Animated.timing(peekOffset,{toValue:end,duration:200,easing:Easing.out(Easing.cubic),useNativeDriver:nativeDriver,isInteraction:false});
+  animation.start();
+  return()=>animation.stop();
+ },[peekOffset,peeking,motion,state.position.x]);
  const pan=useMemo(()=>PanResponder.create({
-  onMoveShouldSetPanResponderCapture:(_event,g)=>!!bounds&&g.numberActiveTouches<2&&movement(g.dx,g.dy),
-  onMoveShouldSetPanResponder:(_event,g)=>!!bounds&&g.numberActiveTouches<2&&movement(g.dx,g.dy),
-  onPanResponderGrant:()=>{if(base)setDrag(base)},
+  onMoveShouldSetPanResponderCapture:(_event,g)=>!!bounds&&!docking&&g.numberActiveTouches<2&&movement(g.dx,g.dy),
+  onMoveShouldSetPanResponder:(_event,g)=>!!bounds&&!docking&&g.numberActiveTouches<2&&movement(g.dx,g.dy),
+  onPanResponderGrant:()=>{wake();if(base)setDrag(base)},
   onPanResponderMove:(_event,g)=>{if(base&&bounds)setDrag(gogoCore.clampPoint({x:base.x+g.dx,y:base.y+g.dy},bounds))},
   onPanResponderRelease:(_event,g)=>{
-   // Keep the drag natural, but only persist an edge when released.
-   if(base&&bounds)onMove(gogoCore.floatPosition({x:base.x+g.dx,y:base.y+g.dy},bounds));
-   setDrag(null);
+   if(base&&bounds){
+    const released=gogoCore.clampPoint({x:base.x+g.dx,y:base.y+g.dy},bounds),position=gogoCore.floatPosition(released,bounds),target=gogoCore.floatPoint(position,bounds);
+    // Transform only the horizontal difference from the released point to
+    // the persisted edge. No spring overshoot into the controls or safe area.
+    snapOffset.stopAnimation();
+    if(motion&&Math.abs(released.x-target.x)>1){
+     snapOffset.setValue(released.x-target.x);setDocking(true);
+     Animated.timing(snapOffset,{toValue:0,duration:230,easing:Easing.out(Easing.cubic),useNativeDriver:nativeDriver,isInteraction:false}).start(()=>setDocking(false));
+    }else snapOffset.setValue(0);
+    onMove(position);
+   }
+   setDrag(null);wake();
   },
-  onPanResponderTerminate:()=>setDrag(null),
+  onPanResponderTerminate:()=>{setDrag(null);wake()},
   onPanResponderTerminationRequest:()=>true,
- }),[base,bounds,onMove]);
+ }),[base,bounds,docking,motion,onMove,snapOffset,wake]);
  const point=bounds&&base?gogoCore.clampPoint(drag||base,bounds):null;
- // The full-size transparent container is pointerEvents=box-none. No blocked scrolling or tabs.
  return <View pointerEvents="box-none" style={[StyleSheet.absoluteFill,{zIndex:20}]} onLayout={e=>{const {width,height}=e.nativeEvent.layout;setLayout(v=>width===v.width&&height===v.height?v:{width,height})}}>
-  {!keyboard&&point&&<View {...pan.panHandlers} style={{position:'absolute',left:point.x,top:point.y,width:SIZE,height:SIZE,zIndex:21}}>
+  {!keyboard&&point&&<Animated.View {...pan.panHandlers} style={{position:'absolute',left:point.x,top:point.y,width:SIZE,height:SIZE,zIndex:21,transform:[{translateX:snapOffset}]}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Gogo, asistente de ahorro" accessibilityHint="Toca para abrir. Mantén pulsado para opciones o arrastra hasta el lateral deseado." accessibilityActions={[{name:'options',label:'Opciones de Gogo'},{name:'moveLeft',label:'Mover a la izquierda'},{name:'moveRight',label:'Mover a la derecha'}]}
-    onAccessibilityAction={e=>{const action=e.nativeEvent.actionName;if(action==='options')onOptions();else if(action==='moveLeft')onMove({...state.position,x:0});else if(action==='moveRight')onMove({...state.position,x:1})}}
-    onPress={onOpen} onLongPress={onOptions} delayLongPress={550}
-    style={{width:SIZE,height:SIZE,alignItems:'center',justifyContent:'center',...(Platform.OS==='web'?{cursor:drag?'grabbing':'grab',touchAction:'none'}:{})}}>
-    <View pointerEvents="none" style={{position:'absolute',width:34,height:6,borderRadius:20,bottom:3,backgroundColor:p.ink,opacity:p.dark ? .13 : .12}}/>
-    <GogoMascot p={p} size={SIZE} outfit={state.outfit} animate={state.motion&&!drag} idle/>
+    onAccessibilityAction={e=>{wake();const action=e.nativeEvent.actionName;if(action==='options')onOptions();else if(action==='moveLeft')onMove({...state.position,x:0});else if(action==='moveRight')onMove({...state.position,x:1})}}
+    onPressIn={wake} onPress={onOpen} onLongPress={onOptions} delayLongPress={550}
+    style={{width:SIZE,height:SIZE,overflow:'hidden',alignItems:'center',justifyContent:'center',...(Platform.OS==='web'?{cursor:drag?'grabbing':'grab',touchAction:'none'}:{})}}>
+    <Animated.View pointerEvents="none" style={{width:SIZE,height:SIZE,alignItems:'center',justifyContent:'center',transform:[{translateX:peekOffset}]}}>
+     <View style={{position:'absolute',width:26,height:4,borderRadius:20,bottom:3,backgroundColor:p.ink,opacity:.09}}/>
+     <GogoMascot p={p} size={gogoCore.VISUAL_SIZE} outfit={state.outfit} mood={showing?.mood||'wave'} animate={motion&&!drag&&!docking&&!peeking} idle={!peeking}/>
+    </Animated.View>
    </Pressable>
+  </Animated.View>}
+  {showing&&placement&&<View accessibilityLiveRegion="polite" onLayout={e=>setTipHeight(e.nativeEvent.layout.height)} style={{position:'absolute',left:placement.x,top:placement.y,width:placement.width,zIndex:22,borderRadius:15,borderWidth:1,borderColor:p.line,backgroundColor:p.surface,padding:10,gap:3,shadowColor:'#000',shadowOpacity:.1,shadowRadius:8,shadowOffset:{width:0,height:3},elevation:3}}>
+   <View style={{flexDirection:'row',alignItems:'center',gap:4}}>
+    <Text numberOfLines={2} style={{flex:1,color:p.ink,fontSize:13,fontWeight:'800'}}>{showing.title}</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel="Cerrar consejo de Gogo" onPress={wake} style={{width:44,height:44,alignItems:'center',justifyContent:'center',marginTop:-9,marginRight:-8,marginBottom:-5}}><Text style={{color:p.muted,fontSize:22}}>×</Text></Pressable>
+   </View>
+   <Text numberOfLines={4} style={{fontSize:12.5,lineHeight:17,color:p.ink}}>{showing.message}</Text>
+   <Pressable accessibilityRole="button" onPress={()=>{wake();onTip(showing)}} style={{minHeight:44,alignItems:'flex-start',justifyContent:'center'}}><Text style={{color:p.gold,fontWeight:'800',fontSize:13}}>{showing.label}</Text></Pressable>
   </View>}
  </View>;
 }

@@ -39,7 +39,7 @@ import {personalCore} from './personal-types';
 import {PersonalOverview,RecommendationsScreen,CompareScreen,WeeklyLink,WeeklyScreen} from './PersonalScreens';
 import {assistantCore,ScheduledPurchase} from './assistant-types';
 import AssistantScreen,{AssistantLink} from './AssistantScreen';
-import {gogoCore,GogoState,GogoPosition} from './gogo-types';
+import {gogoCore,GogoState,GogoPosition,GogoSmartTip} from './gogo-types';
 import GogoFloating from './GogoFloating';
 import {GogoSettings} from './Gogo';
 import NearbyScreen from './NearbyScreen';
@@ -116,6 +116,7 @@ export default function SaleGo(){
  const [daily,setDaily]=useState<DailyState>(()=>dailyCore.clean(null)),[favoriteView,setFavoriteView]=useState<FavoriteView>('bank'),[shoppingCategory,setShoppingCategory]=useState('');
  const [gogo,setGogo]=useState<GogoState>(()=>gogoCore.clean(null));
  const moveGogo=React.useCallback((position:GogoPosition)=>setGogo(v=>({...v,position})),[]);
+ const markGogoTip=React.useCallback((tip:GogoSmartTip,day:string)=>setGogo(v=>gogoCore.markTip(v,tip,day)),[]);
  const [shoppingSchedule,setShoppingSchedule]=useState<ScheduledPurchase[]>([]),[shoppingOrigin,setShoppingOrigin]=useState<'Inicio'|'Asistente de ahorro'>('Inicio');
  const [compareIds,setCompareIds]=useState<string[]>([]),[compareOrigin,setCompareOrigin]=useState<'Inicio'|'Para ti'|'Buscar'>('Inicio');
  const [globalQuery,setGlobalQuery]=useState(''),[globalScope,setGlobalScope]=useState<SearchScope>('all'),[globalMine,setGlobalMine]=useState(false),[searchHistory,setSearchHistory]=useState<SearchHistory>(()=>searchCore.cleanHistory(null,all));
@@ -200,7 +201,9 @@ export default function SaleGo(){
  const nextPlanDate=detail?discovery.planDate(week,detail.id,detailDate):null;
  const personal=useMemo(()=>myBenefits(live,programs,programCampaigns,publishedConvenios,banks,walletCards,selectedPrograms,today),[live,banks,walletCards,selectedPrograms,today]);
  const monthSummary=useMemo(()=>screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7)),[entries,extra.budgets,extra.incomes,today]);
- const gogoTip=gogoCore.message({pending:assistantPending,opportunities:personalCalendar.find(d=>d.date===today)?.items.length||0,goal:daily.goal,actual:monthSummary.saved});
+ const gogoActual=useMemo(()=>assistantCore.statistics(entries,today,'month')?.saved||0,[entries,today]);
+ const smartTips=useMemo(()=>gogoCore.smartTips({today,schedule,items:daily.items,offers:all,saved,recommendations,goal:daily.goal,actual:gogoActual}),[today,schedule,daily.items,saved,recommendations,daily.goal,gogoActual]);
+ const gogoTip=gogoCore.message({pending:assistantPending,opportunities:personalCalendar.find(d=>d.date===today)?.items.length||0,goal:daily.goal,actual:gogoActual});
  const filtered=!!shoppingCategory||!!q.trim()||!!bank||cats.length>0||onlyToday||!!card||mine||ranking;
  const displayRows=!filtered&&ready&&week[0]?.items[0]?rows.filter(o=>o.id!==week[0].items[0].offer.id):rows;
  // Inicio muestra seis para dejar a la vista el resto; al pedir más, se abre la lista completa.
@@ -232,6 +235,15 @@ export default function SaleGo(){
  const goShopping=()=>{reset();setShoppingOrigin('Inicio');goTab('Lista de compras')};
  const goAssistantList=()=>{reset();setShoppingOrigin('Asistente de ahorro');goTab('Lista de compras')};
  const returnToShopping=()=>{reset();goTab('Lista de compras')};
+ const openGogoTip=(tip:GogoSmartTip)=>{
+  if(!ready||storageError)return;
+  if(tip.action==='list'){goAssistantList();return}
+  if(tip.action==='savings'){goTab('Mi ahorro');return}
+  if(tip.action==='offer'){
+   const offer=all.find(o=>o.id===tip.offerId);
+   if(offer&&core.eligible(offer,today)&&core.availability(offer,today).today)open(offer);else goTab('Asistente de ahorro');
+  }
+ };
  const goAssistantPlans=()=>{goTab('Favoritos');setFavoriteView('plans');setPlanSeed(null);setPlanVisit(v=>v+1)};
  const schedulePurchase=(id:string,date:string)=>{
   if(!ready||storageError)return;
@@ -378,7 +390,7 @@ export default function SaleGo(){
    {tab==='Asistente de ahorro'&&<>
     <Back p={p} to="Mi ahorro" onPress={()=>goTab('Mi ahorro')}/>
     <Label p={p} style={styles.title}>Asistente de ahorro</Label>
-    {ready&&!storageError?<AssistantScreen p={p} gogo={gogoActive} gogoProgress={gogoProgress} gogoTip={gogoTip} onGogo={setGogo} onSavings={()=>goTab('Mi ahorro')} today={today} items={daily.items} schedule={schedule} calendar={personalCalendar} habits={habits} entries={entries} plans={extra.plans} onSchedule={schedulePurchase} onUnschedule={id=>setShoppingSchedule(v=>assistantCore.cleanSchedule(v,daily.items).filter(x=>x.itemId!==id))} onToggle={id=>setDaily(v=>({...v,items:dailyCore.toggle(v.items,id)}))} onList={goAssistantList} onPlans={goAssistantPlans} onOpen={open} onPurchase={goQuickPurchase} onBenefits={()=>goTab('Mis beneficios')}/>:hint(storageError?'No se pudo acceder a tus datos locales.':'Cargando asistente…')}
+    {ready&&!storageError?<AssistantScreen p={p} gogo={gogoActive} gogoProgress={gogoProgress} gogoTip={gogoTip} smartTips={smartTips} onSmartTip={openGogoTip} onGogo={setGogo} onSavings={()=>goTab('Mi ahorro')} today={today} items={daily.items} schedule={schedule} calendar={personalCalendar} habits={habits} entries={entries} plans={extra.plans} onSchedule={schedulePurchase} onUnschedule={id=>setShoppingSchedule(v=>assistantCore.cleanSchedule(v,daily.items).filter(x=>x.itemId!==id))} onToggle={id=>setDaily(v=>({...v,items:dailyCore.toggle(v.items,id)}))} onList={goAssistantList} onPlans={goAssistantPlans} onOpen={open} onPurchase={goQuickPurchase} onBenefits={()=>goTab('Mis beneficios')}/>:hint(storageError?'No se pudo acceder a tus datos locales.':'Cargando asistente…')}
    </>}
    {tab==='Cerca de ti'&&<>
     <Back p={p} to="Inicio" onPress={()=>goTab('Inicio')}/>
@@ -417,7 +429,7 @@ export default function SaleGo(){
   <StatusBar barStyle={dark?'light-content':'dark-content'}/>
   {nativeTabBar?<NativeTabBar p={p} tabs={nativeTabs} active={activeTab} onSelect={key=>{const t=tabs.find(x=>x.label===key);if(t)goTab(t.label)}} background={background}>{content}</NativeTabBar>:<><View style={{flex:1,flexDirection:'row'}}>{sidebar}<View style={{flex:1,minWidth:0}}>{background}{content}</View></View>
   {!wide&&<TabBarSurface p={p} style={[styles.nav,{bottom:Math.max(9,insets.bottom)}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===activeTab}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===activeTab?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===activeTab?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===activeTab?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</TabBarSurface>}</>}
-  {gogoCore.showFloating({screen:tab,enabled:gogoActive.floating,ready:ready&&!storageError,blocked:sheet!==null||onboardingOpen||(tab==='Mi ahorro'&&savingsStartPurchase)})&&<GogoFloating p={p} state={gogoActive} margins={{top:insets.top+8,bottom:wide?16:Math.max(9,insets.bottom)+72,left:wide?248:insets.left+8,right:insets.right+8}} onMove={moveGogo} onOpen={()=>goTab('Asistente de ahorro')} onOptions={()=>setSheet('gogo')}/>}
+  {gogoCore.showFloating({screen:tab,enabled:gogoActive.floating,ready:ready&&!storageError,blocked:sheet!==null||onboardingOpen||(tab==='Mi ahorro'&&savingsStartPurchase)})&&<GogoFloating key={tab} p={p} state={gogoActive} today={today} tips={tab==='Inicio'&&!filtered?smartTips:[]} onTipShown={markGogoTip} onTip={openGogoTip} margins={{top:insets.top+8,bottom:wide?16:Math.max(9,insets.bottom)+72,left:wide?248:insets.left+8,right:insets.right+8}} onMove={moveGogo} onOpen={()=>goTab('Asistente de ahorro')} onOptions={()=>setSheet('gogo')}/>}
   {onboardingOpen&&<Onboarding p={p} top={insets.top} bottom={insets.bottom} audience={onboarding.audience} allBanks={banksAll} banks={banks} programs={programs} selectedPrograms={selectedPrograms} allInterests={screenCore.CATEGORIES} interests={extra.interests} onFinish={finishOnboarding} onSkip={skipOnboarding} onClose={()=>setOnboardingOpen(false)}/>}
   <Modal transparent visible={sheet!==null} animationType="slide" onRequestClose={()=>setSheet(null)}>
    <View style={{flex:1,justifyContent:wide?'center':'flex-end',backgroundColor:'#0008'}}><Pressable accessibilityLabel="Cerrar ventana" style={wide?StyleSheet.absoluteFill:{flex:1}} onPress={()=>setSheet(null)}/>

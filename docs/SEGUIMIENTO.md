@@ -31,9 +31,11 @@
 
 - [x] MX-41.1: Gogo Dock, anclaje al lateral seguro más cercano al soltarlo, altura persistente y migración de posiciones anteriores. 237 pruebas aprobadas, 1 omitida; TypeScript y exportación iOS/Android/web correctos. Pendiente probar el nuevo anclaje en iPhone; sin despliegue.
 
+- [x] MX-42: Gogo Smart Tips y refinamiento visual aprobados: tamaño reducido, acople suave, parpadeo/respiración/saludo, modo discreto a 30 s y globo contextual máximo una vez al día. Consejos basados en datos locales y fichas vigentes verificadas; ajustes independientes. 246 pruebas aprobadas, 1 omitida; TypeScript y exportaciones iOS/Android/web correctas, prueba móvil simulada claro/oscuro y movimiento reducido correcta. Pendiente prueba física en iPhone; sin despliegue.
+
 ## Siguiente
 
-**Propuesta Gogo (pendiente de aprobación):** Smart Tips → Missions y Closet → Emotions y Coach. Mensajes discretos, datos verificados, sin incentivo a gastar.
+**Propuesta Gogo (pendiente de aprobación):** Missions y Closet → ampliar Emotions y Coach. Mensajes discretos, datos verificados, sin incentivo a gastar.
 
 **Urgente:** renovar los descuentos antes del 2/01/2027. Ese día ninguna ficha tiene revisión de los últimos 7 días y el catálogo queda vacío.
 

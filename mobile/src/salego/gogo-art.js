@@ -2,7 +2,7 @@
 
 // Original vector illustration based on the founder-approved Gogo 2.5 (B).
 // Single geometry, dynamic theme tokens, fixed SVG shapes, no remote assets.
-function svg(p,outfit='theme',mood='wave'){
+function svg(p,outfit='theme',mood='wave',blink=false){
  const hex=(s,f)=>typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s)?s:f;
  const top=hex(p?.logo?.foreground,'#171719'),bottom=hex(p?.logo?.ribbon,'#E9BD70');
  const bg=hex(p?.bg,'#FAF6EE'),face=p?.dark?bg:'#FAF6EE';
@@ -32,7 +32,9 @@ function svg(p,outfit='theme',mood='wave'){
  s+=ellipse(39,149,20,22,top);
  s+=stroke('M29 132Q41 128 49 136',face,3);
  // Eyes, brows and mouth change with context, without changing branding.
- if(mood==='celebrate'){
+ if(blink){
+  s+=stroke('M109 65Q117 70 125 65M145 57Q153 62 161 57',face,4);
+ }else if(mood==='celebrate'){
   s+=stroke('M110 62Q119 48 128 61M148 53Q158 39 166 52',face,6);
  }else{
   s+=ellipse(117,65,mood==='discover'?13:11,mood==='discover'?18:16,face)+ellipse(153,57,mood==='discover'?13:11,mood==='discover'?18:16,face);

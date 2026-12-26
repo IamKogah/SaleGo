@@ -1,13 +1,22 @@
 import type {ScheduledPurchase} from './assistant-types';
+import type {Benefit} from './types';
+import type {Recommendation} from './personal-types';
+import type {ShoppingItem} from './daily-types';
 export type GogoReward='explorer'|'planner'|'star';
 export type GogoOutfit='theme'|'classic'|GogoReward;
 export type GogoMood='wave'|'celebrate'|'think'|'discover';
 export type GogoPosition={x:number;y:number};
 export type GogoBounds={minX:number;maxX:number;minY:number;maxY:number};
-export type GogoState={outfit:GogoOutfit;unlocked:GogoReward[];motion:boolean;floating:boolean;position:GogoPosition};
+export type GogoState={outfit:GogoOutfit;unlocked:GogoReward[];motion:boolean;floating:boolean;position:GogoPosition;smartTips:boolean;discreet:boolean;tipDay:string;tipKeys:string[]};
 export type GogoAchievement={id:GogoReward;label:string;description:string;target:number;current:number;achieved:boolean};
 export type GogoMessage={mood:GogoMood;message:string;action:'list'|'benefits'|'savings'};
+export type GogoSmartTip={key:string;mood:GogoMood;title:string;message:string;label:string}&({action:'list'|'savings'}|{action:'offer';offerId:string});
 export const gogoCore:{
+ FLOAT_SIZE:number; VISUAL_SIZE:number; PEEK_DISTANCE:number; TIP_DELAY:number; TIP_DURATION:number; IDLE_DELAY:number;
+ smartTips:(input:{today:string;schedule:ScheduledPurchase[];items:ShoppingItem[];offers:Benefit[];saved:string[];recommendations:Recommendation[];goal:number|null;actual:number})=>GogoSmartTip[];
+ nextTip:(state:unknown,tips:GogoSmartTip[],today:string)=>GogoSmartTip|null;
+ markTip:(state:unknown,tip:GogoSmartTip,today:string)=>GogoState;
+ tipPlacement:(bounds:GogoBounds|null,position:GogoPosition,height?:number)=>{x:number;y:number;width:number}|null;
  clean:(value:unknown)=>GogoState;
  achievements:(input:{saved:string[];schedule:ScheduledPurchase[];goal:number|null})=>GogoAchievement[];
  reconcile:(state:unknown,achievements:GogoAchievement[])=>GogoState;

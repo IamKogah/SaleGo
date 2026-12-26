@@ -1,4 +1,6 @@
 'use strict';
+const core=require('./core');
+const screen=require('./screens-core');
 
 // Gogo is a local companion, never a spending incentive or a financial prediction.
 const unlocks = [
@@ -16,6 +18,7 @@ const unit=n=>typeof n==='number'&&Number.isFinite(n)?clamp(n,0,1):1;
 // Migrate free-floating MX-41 positions to the nearest edge. Exact ties go right.
 const side=n=>unit(n)<.5?0:1;
 const cleanPosition=value=>({x:side(value?.x),y:unit(value?.y)});
+const FLOAT_SIZE=56, VISUAL_SIZE=54, PEEK_DISTANCE=12, TIP_DELAY=5000, TIP_DURATION=16000, IDLE_DELAY=30000;
 const metric=n=>typeof n==='number'&&Number.isFinite(n)?Math.max(0,n):0;
 function floatBounds({width,height,left=0,right=0,top=0,bottom=0,size=64}={}){
  const minX=metric(left),minY=metric(top),maxX=metric(width)-metric(right)-metric(size),maxY=metric(height)-metric(bottom)-metric(size);
@@ -39,7 +42,7 @@ function showFloating({screen,enabled,ready,blocked}={}){return enabled===true&&
 function clean(value){
  const x=value&&typeof value==='object'?value:{};
  const unlocked=[...new Set((Array.isArray(x.unlocked)?x.unlocked:[]).filter(id=>known.has(id)))];
- return {outfit:x.outfit==='classic'||x.outfit==='theme'||unlocked.includes(x.outfit)?x.outfit:'theme',unlocked,motion:x.motion!==false,floating:x.floating!==false,position:cleanPosition(x.position)};
+ return {outfit:x.outfit==='classic'||x.outfit==='theme'||unlocked.includes(x.outfit)?x.outfit:'theme',unlocked,motion:x.motion!==false,floating:x.floating!==false,position:cleanPosition(x.position),smartTips:x.smartTips!==false,discreet:x.discreet!==false,tipDay:screen.validDate(x.tipDay)?x.tipDay:'',tipKeys:[...new Set((Array.isArray(x.tipKeys)?x.tipKeys:[]).filter(k=>typeof k==='string'&&k.length>0&&k.length<=240))].slice(-24)};
 }
 function achievements(input={}){
  const uniqueSchedule=countIds((Array.isArray(input.schedule)?input.schedule:[]).map(x=>x?.itemId));
@@ -61,4 +64,56 @@ function message({pending,opportunities,goal,actual}={}){
  if(count(opportunities))return {mood:'discover',message:'Hay '+opportunities+' '+(opportunities===1?'ficha de tu agenda personal para hoy':'fichas de tu agenda personal para hoy')+'. Revisa las condiciones antes de usar un beneficio.',action:'benefits'};
  return {mood:'wave',message:'¡Hola! Organiza lo que necesitas, revisa las condiciones y evita comprar solo porque hay un descuento.',action:'list'};
 }
-module.exports={unlocks,clean,achievements,reconcile,choose,message,cleanPosition,floatBounds,floatPoint,clampPoint,floatPosition,showFloating};
+
+// Only explicit, current catalog matches or locally recorded facts become a tip.
+// Never infer price, card eligibility, eligibility for a future day or savings.
+function smartTips({today,schedule=[],items=[],offers=[],saved=[],recommendations=[],goal,actual}={}){
+ if(!screen.validDate(today))return [];
+ const result=[];
+ const pending=new Set(items.filter(x=>x&&x.done===false).map(x=>x.id));
+ const due=countIds(schedule.filter(x=>x&&pending.has(x.itemId)&&screen.validDate(x.date)&&x.date<=today).map(x=>x.itemId));
+ if(due)result.push({key:'list:'+today,mood:'think',title:'Tu lista de compras',message:due===1?'Tienes una compra programada pendiente. Revisa tu lista.':'Tienes '+due+' compras programadas pendientes. Revisa tu lista.',action:'list',label:'Ver lista'});
+ if(positive(goal)&&Number.isSafeInteger(actual)&&actual>=goal)result.push({key:'goal:'+today.slice(0,7),mood:'celebrate',title:'¡Meta alcanzada!',message:'Tu ahorro registrado alcanzó la meta del mes.',action:'savings',label:'Ver mi ahorro'});
+ const current=offers.filter(o=>core.eligible(o,today)&&core.availability(o,today).today);
+ const favorite=new Set(saved);
+ const addOffer=(o,title,message)=>{
+  const key='offer:'+o.id+':'+o.end;
+  if(!result.some(t=>t.key===key)&&key.length<=240)result.push({key,mood:'discover',title,message,action:'offer',offerId:o.id,label:'Ver condiciones'});
+ };
+ // Only send expiry reminders for saved offers that really apply today.
+ const soon=current.filter(o=>favorite.has(o.id)&&screen.validDate(o.end)&&Date.parse(o.end)-Date.parse(today)<=3*86400000).sort((a,b)=>a.end.localeCompare(b.end)||a.id.localeCompare(b.id));
+ soon.forEach(o=>addOffer(o,'Un favorito por vencer',o.name+' · '+(o.end===today?'vence hoy.':'vence el '+o.end.slice(8)+'/'+o.end.slice(5,7)+'.')+' Revisa las condiciones.'));
+ const byId=new Map(current.map(o=>[o.id,o]));
+ // Relevance is a category match to an outstanding purchase plus a saved bank.
+ // A match is not proof that a specific card qualifies.
+ for(const r of recommendations){
+  if(!r||r.date!==today||!Array.isArray(r.reasons)||!r.reasons.includes('wallet')||!r.reasons.includes('list'))continue;
+  const o=byId.get(r.offer?.id);
+  if(!o||!items.some(i=>i&&i.done===false&&i.category===screen.bucket(o.category)))continue;
+  addOffer(o,'Una opción para tu lista',o.name+' · Una ficha de tu billetera coincide con tu lista. Revisa las condiciones.');
+ }
+ return result;
+}
+function nextTip(state,tips,today){
+ const x=clean(state);
+ if(!x.smartTips||!x.floating||!screen.validDate(today)||x.tipDay===today)return null;
+ return tips.find(t=>!x.tipKeys.includes(t.key))||null;
+}
+function markTip(state,tip,today){
+ const x=clean(state);
+ if(!tip||typeof tip.key!=='string'||!tip.key||tip.key.length>240||!screen.validDate(today)||!x.smartTips||!x.floating||x.tipDay===today)return x;
+ return {...x,tipDay:today,tipKeys:[...new Set([...x.tipKeys,tip.key])].slice(-24)};
+}
+// Bubble stays on the inward side of the dock, away from the navigation.
+// Skip it if there is not enough horizontal/vertical room.
+function tipPlacement(bounds,position,height=148){
+ if(!bounds)return null;
+ const width=Math.min(232,bounds.maxX-bounds.minX-8);
+ const maxHeight=bounds.maxY-bounds.minY+FLOAT_SIZE;
+ if(width<180||maxHeight<Math.max(148,height))return null;
+ const base=floatPoint(position,bounds),left=cleanPosition(position).x===0;
+ const y=clamp(base.y+(FLOAT_SIZE-height)/2,bounds.minY,bounds.maxY+FLOAT_SIZE-height);
+ return {x:left?base.x+FLOAT_SIZE+8:base.x-width-8,y,width};
+}
+
+module.exports={FLOAT_SIZE,VISUAL_SIZE,PEEK_DISTANCE,TIP_DELAY,TIP_DURATION,IDLE_DELAY,smartTips,nextTip,markTip,tipPlacement,unlocks,clean,achievements,reconcile,choose,message,cleanPosition,floatBounds,floatPoint,clampPoint,floatPosition,showFloating};
