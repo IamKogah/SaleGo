@@ -212,5 +212,46 @@ test('MX-42 blinking leaves original accessories and palette intact',()=>{
  const p=theme.resolveTheme('light');
  const normal=art.svg(p,'theme','wave'),blink=art.svg(p,'theme','wave',true);
  assert.notEqual(blink,normal);assert.ok(blink.includes('M109 65Q117 70 125 65'));
- assert.ok(blink.includes('M63 44Q70 15')&&blink.includes(p.logo.foreground)&&blink.includes(p.logo.ribbon));
+ assert.ok(blink.includes('M58 50C57 24')&&blink.includes(p.logo.foreground)&&blink.includes(p.logo.ribbon));
+});
+
+
+// MX-42.1: integrated accessory art preserves the approved mascot while
+// clothing follows the face/body and props move with the raised hand.
+test('MX-42.1 carried objects follow the wrist in every mood, not fixed floating coordinates',()=>{
+ const cases=[['light','theme'],['christmas','theme'],['new-year','theme'],['light','explorer'],['light','planner'],['light','star']];
+ for(const [id,outfit] of cases){
+  const p=theme.resolveTheme(id);
+  for(const mood of ['wave','think','discover','celebrate']){
+   const svg=art.svg(p,outfit,mood),anchor=mood==='celebrate'?'translate(209 49)':'translate(214 76)';
+   assert.ok(svg.includes('<g transform="'+anchor+'">'),id+' '+outfit+' '+mood);
+   assert.ok(svg.includes('M-15 4C-13 -1 -9 -5 -4 -4'),id+' has front mitten over prop');
+  }
+ }
+});
+test('MX-42.1 lenses frame the existing eyes without hiding blinks; no detached decorative star',()=>{
+ const p=theme.resolveTheme('dark'),open=art.svg(p,'theme','wave'),blink=art.svg(p,'theme','wave',true);
+ const lenses=['M101 49Q114 43','M140 42Q152 36'];
+ for(const lens of lenses){
+  for(const svg of [open,blink]){
+   const shape=svg.match(new RegExp('<path d="'+lens+'[^"]*"[^>]*>'))[0];
+   assert.ok(shape.includes('fill="none"'), 'transparent lens');
+  }
+ }
+ assert.ok(open.includes('M48 87C38 59 56 31 92 20'));
+ assert.ok(blink.includes('M109 65Q117 70 125 65'));
+ assert.ok(!open.includes('translate(214 76)'));
+});
+test('MX-42.1 accessories do not alter the approved ribbon geometry or classic outfit',()=>{
+ const body=['M45 123C28 105 40 67 66 48','M51 155C71 174 100 178 119 170','M45 154C66 177 99 179 119 170'];
+ for(const id of ['light','dark','christmas','new-year']){
+  const p=theme.resolveTheme(id),classic=art.svg(p,'classic');
+  assert.ok(!classic.includes('<g transform="translate('));
+  for(const look of ['theme','classic','explorer','planner','star']){
+   const svg=art.svg(p,look,'celebrate');
+   for(const d of body)assert.ok(svg.includes(d),id+' '+look+' unchanged body geometry');
+   assert.ok(svg.includes('fill="'+p.logo.foreground+'"')&&svg.includes('fill="'+p.logo.ribbon+'"'));
+   assert.equal((svg.match(/<g /g)||[]).length,(svg.match(/<\/g>/g)||[]).length);
+  }
+ }
 });

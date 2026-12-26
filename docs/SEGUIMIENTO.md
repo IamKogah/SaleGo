@@ -33,6 +33,8 @@
 
 - [x] MX-42: Gogo Smart Tips y refinamiento visual aprobados: tamaño reducido, acople suave, parpadeo/respiración/saludo, modo discreto a 30 s y globo contextual máximo una vez al día. Consejos basados en datos locales y fichas vigentes verificadas; ajustes independientes. 246 pruebas aprobadas, 1 omitida; TypeScript y exportaciones iOS/Android/web correctas, prueba móvil simulada claro/oscuro y movimiento reducido correcta. Pendiente prueba física en iPhone; sin despliegue.
 
+- [x] MX-42.1: accesorios Gogo refinados, gafas y sombreros ajustados, objetos sujetos por la mano y acompañando sus expresiones, clásica intacta. 249 pruebas aprobadas, 1 omitida; las ocho variantes renderizan en navegador móvil, TypeScript y exportaciones iOS/Android/web correctas. Pendiente comprobar en iPhone; sin despliegue.
+
 ## Siguiente
 
 **Propuesta Gogo (pendiente de aprobación):** Missions y Closet → ampliar Emotions y Coach. Mensajes discretos, datos verificados, sin incentivo a gastar.

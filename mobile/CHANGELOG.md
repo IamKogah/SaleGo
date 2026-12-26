@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-42.1 · Gogo accesorios integrados
+
+- El fundador aprobó los accesorios existentes, pero pidió integrarlos mejor en el personaje. Se refinó solamente la ilustración vectorial: gorra y sombreros ajustados a la inclinación de la cabeza, lentes transparentes centrados en los ojos que conservan parpadeos y expresiones, audífonos siguiendo el contorno, bolso curvado con correa y solapa, bufanda envolviendo el torso y corbatín bajo la cara. El café, regalo, lupa, libreta y varitas se agrupan en un punto de agarre de la mano que acompaña también el brazo levantado en celebración; la mano se dibuja por encima del objeto. Estrella integra una insignia cosida en la cinta inferior en vez de una estrella flotante.
+- Se mantienen silueta y logo originales, colores exactos de temas, nombre de apariencias, expresiones, condiciones de desbloqueo, estado persistente, tamaños, acople, animaciones y Smart Tips de MX-42. El clásico sin accesorios produce exactamente los mismos SVG que antes en cinco temas, cuatro expresiones y dos estados de parpadeo (40 combinaciones comprobadas).
+- Validación: 249 pruebas aprobadas, 0 fallidas, 1 omitida (paridad de cartolas); tres nuevas pruebas de puntos de agarre, lentes y geometría. Renderizadas las ocho apariencias a escala del arte y en celebración; navegador móvil simulado 393×852 confirmó el SVG de 54 pt de las ocho variantes sin excepciones JS, incluidos los grupos de transformación. TypeScript sin errores y exportaciones iOS/Android/web correctas; lint de archivos modificados sin errores, global mantiene incidencias anteriores. Smoke iOS automatizado no pudo arrancar el servidor Metro; pendiente prueba visual en iPhone físico.
+- Sin nuevas dependencias, cambios de catálogo, precios, autenticación, permisos o despliegue. Notion sin espacio documentado; seguimiento en GitHub.
+
 ## 26/12/2026 — MX-42 · Gogo Smart Tips
 
 - Aprobado por el fundador después de MX-41.1: conservar el personaje y accesorios, reducir el tamaño y suavizar acople, animaciones y modo discreto, con mensajes contextuales útiles.

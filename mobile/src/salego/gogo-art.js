@@ -42,36 +42,102 @@ function svg(p,outfit='theme',mood='wave',blink=false){
   s+=stroke('M107 44Q117 37 125 42M143 35Q153 30 161 34',face,4);
  }
  s+=mood==='think'?stroke('M130 97Q139 92 145 96',smile,5):path('M120 90Q136 98 151 85Q156 86 153 93Q145 108 132 103Q123 101 120 90Z',smile);
- // All automatically included theme accessories are optional via "classic".
+ // Garments follow the existing tilted crown/torso; lenses are transparent so
+ // facial expressions remain visible. All carried props share the moving wrist.
+ // The local mitten layer in front of each prop makes the grip read naturally.
+ const frame='#36363B',cream='#FAF6EE',butter='#E9BD70',ink='#171719';
+ const hand=mood==='celebrate'?{x:209,y:49}:{x:214,y:76};
+ const group=(x,y,content)=>'<g transform="translate('+x+' '+y+')">'+content+'</g>';
+ const grip=path('M-15 4C-13 -1 -9 -5 -4 -4Q3 -3 2 1Q1 4 -5 5Q1 5 0 9Q-2 13 -8 12Q-13 11 -15 8Z',top)+stroke('M-9 -1Q-6 -3 -3 -2',face,2);
+ const held=content=>group(hand.x,hand.y,content+grip);
+ const cap=()=>{
+  // The crown is seated at the contour of the head instead of above it.
+  let a=path('M58 50C57 24 81 7 112 8C138 7 158 17 164 32L160 39C125 28 89 32 61 57Z',frame,face,2.2);
+  a+=stroke('M72 36C88 19 113 15 136 21',cream,2.6)+stroke('M115 10Q133 16 142 27',ink,2.2);
+  // Cap visor overlaps the crown along the same tilt, above (not over) eyes.
+  a+=path('M118 32C137 27 162 29 182 37Q190 40 185 44Q180 49 164 45L129 40Z',ink,face,2.1);
+  a+=stroke('M148 35Q164 35 177 40',butter,2);
+  return a;
+ };
+ const coffee=()=>{
+  let a=path('M-11 -24H14L10 8Q2 12 -7 8Z',cream,ink,2.6);
+  a+=path('M-9 -13H12L11 -1H-8Z',butter)+rect(-13,-29,29,7,3,ink,cream,1.3);
+  a+=stroke('M-7 8Q1 11 10 8',ink,1.5);
+  return held(a);
+ };
+ const starWand=()=>{
+  // All star tips and shafts are attached to the same local hand frame.
+  let a=stroke('M-5 10L9 -22',ink,7)+stroke('M-5 10L9 -22',butter,3.4);
+  a+=star(9,-26,14,ink)+star(9,-26,10,butter);
+  return held(a);
+ };
  if(look==='light'){
-  s+=path('M63 44Q70 15 104 12Q139 7 153 28L146 38Q104 29 65 57Z','#36363B',face,2);
-  s+=stroke('M78 34Q110 17 144 31',face,3)+stroke('M145 32Q163 32 167 40Q155 48 133 43',top,5);
-  s+=stroke('M186 99L68 187',top,4)+stroke('M186 99L68 187',bottom,2);
-  s+=rect(47,167,44,30,9,bottom,top,3)+ellipse(69,179,4,4,face);
-  s+=path('M204 64h26l-4 29h-18Z',face,top,2)+rect(202,60,30,6,3,top)+rect(207,72,21,10,1,bottom);
+  s+=cap();
+  // Cross-body strap curves with the torso, sits behind its stitched flap,
+  // and is visually narrow so the iconic S remains unobscured.
+  const strap='M180 104C153 124 121 150 86 176';
+  s+=stroke(strap,ink,6)+stroke(strap,butter,2.8);
+  s+=path('M48 170Q49 162 58 162L87 168Q95 170 94 181L91 194Q90 201 81 201L55 196Q47 194 47 185Z',butter,ink,3);
+  s+=path('M49 172Q69 181 94 176L92 185Q69 190 48 181Z',frame,ink,1.7);
+  s+=rect(68,177,10,8,3,cream,ink,1.8);
+  s+=stroke('M55 191Q70 195 83 196',cream,2);
+  s+=coffee();
  }else if(look==='dark'){
-  s+=stroke('M48 89Q36 24 92 16Q153 8 183 41','#E9BD70',7);
-  s+=rect(38,73,20,45,8,'#36363B','#E9BD70',3)+rect(43,80,11,32,4,bg);
-  s+=rect(174,45,16,33,6,'#36363B','#E9BD70',3);
-  s+=ellipse(99,26,12,9,bg)+ellipse(126,22,12,9,bg)+stroke('M109 24l6-1','#E9BD70',3);
-  s+=star(221,36,10,'#E9BD70');
+  // Wearable earcups wrap the two sides of the actual head. The headband is
+  // gently offset from its curve, and the spectacles are centered on the eyes.
+  const arch='M48 87C38 59 56 31 92 20C130 8 164 16 183 43';
+  s+=stroke(arch,frame,12)+stroke(arch,butter,4);
+  s+=path('M45 74Q39 74 39 83L42 105Q44 113 52 112L59 110Q64 108 62 101L57 79Q55 73 45 74Z',frame,butter,2.8);
+  s+=path('M181 44Q189 43 191 52L191 65Q191 74 184 76L177 75Q174 73 174 67L175 51Q176 46 181 44Z',frame,butter,2.8);
+  s+=stroke('M46 83L50 102M185 53L185 67',butter,3);
+  s+=stroke('M102 61L62 79M169 52L175 53',frame,3.5);
+  // Open lenses do not hide blink, pupils or celebration expressions.
+  s+=path('M101 49Q114 43 127 47Q134 49 134 59L132 73Q130 83 119 85Q108 87 102 78Q98 73 98 62Q98 53 101 49Z','none',frame,4.2);
+  s+=path('M140 42Q152 36 164 40Q172 43 173 51L171 65Q168 76 157 78Q145 80 140 71Q137 65 137 54Q137 46 140 42Z','none',frame,4.2);
+  s+=stroke('M134 59Q136 55 138 57',frame,4.5);
+  s+=stroke('M103 51Q106 49 109 49M143 44L147 42',butter,2);
  }else if(look==='christmas'){
-  s+=path('M39 57Q25 24 52 14Q70 5 90 22Q121 1 151 26L159 40C111 36 75 39 53 66Z',bottom,face,2);
-  s+=ellipse(39,43,13,13,face);
-  s+=stroke('M54 57Q98 26 153 38',face,11);
-  s+=path('M51 125Q59 134 77 137L53 146L44 183L28 176L38 142Z',face,top,2);
-  s+=stroke('M33 170L47 177',gold,5)+rect(193,70,39,32,4,face,top,2);
-  s+=rect(209,70,7,32,0,gold)+rect(191,68,43,8,2,bottom)+stroke('M213 68Q197 47 202 59Q205 68 213 68Q230 49 226 61Q222 68 213 68',gold,4);
+  // Santa hat bends with the crown and terminates in its attached pom-pom.
+  s+=path('M54 52C47 48 39 40 34 32Q29 24 37 17Q51 5 70 13C97 0 140 4 160 22Q170 32 166 39C129 25 85 29 54 52Z',bottom,top,2.5);
+  s+=stroke('M59 39C84 18 121 13 150 25',cream,2.5);
+  s+=path('M53 48C87 24 130 21 164 34Q171 38 167 44Q165 48 160 47C123 36 85 40 58 60Q51 63 47 56Q45 51 53 48Z',cream,top,2.1);
+  s+=ellipse(35,30,12,12,cream)+stroke('M30 24Q34 21 39 24',top,1.7);
+  // Scarf wraps the upper torso above the two-tone stripe, knots to one
+  // side and folds over its own tail without obscuring the mouth.
+  s+=path('M42 105C73 118 101 120 127 113Q156 107 178 95L181 109Q157 123 130 129Q84 141 42 120Z',cream,top,2.4);
+  s+=stroke('M49 112Q94 130 143 116Q160 111 174 103',bottom,3);
+  s+=path('M63 124Q75 124 82 133L70 158L58 176L42 170Q52 149 60 134Z',cream,top,2.5);
+  s+=path('M55 153L72 158L69 165L52 160Z',bottom);
+  s+=stroke('M44 169L42 176M51 171L49 178M59 173L58 179',gold,2.4);
+  s+=path('M57 119Q69 113 80 121L82 129Q70 140 56 131Z',cream,top,2);
+  // Gift rests in the same mitten during a normal pose and celebration.
+  let gift=rect(-18,-20,35,30,5,cream,top,2.6)+rect(-3,-20,7,30,0,bottom)+rect(-20,-23,39,8,2,bottom,top,1.8);
+  gift+=stroke('M0 -23C-15 -25 -15 -37 -8 -34Q-2 -32 0 -23C6 -34 15 -36 13 -29Q10 -24 0 -23',gold,4);
+  s+=held(gift);
  }else if(look==='new-year'){
-  s+=path('M67 32L56 8L99 3L112 32Z',bg,gold,3)+path('M64 20l44-6 4 10-44 7Z',top)+ellipse(91,34,33,7,bg)+stroke('M60 36Q90 42 122 34',gold,3);
-  s+=path('M75 124Q58 106 53 114L56 135Q65 136 77 127Q91 139 98 131L99 110Q92 109 79 124Z',bg)+ellipse(77,124,5,5,top);
-  s+=stroke('M220 78l-2-32',gold,6)+star(218,41,14,top);
+  // Top hat's brim follows and overlaps the actual crown (no floating hat).
+  s+=path('M74 33L70 9Q103 2 137 6L141 29Z',bg,top,2.8);
+  s+=path('M72 24Q106 18 140 19L141 29Q106 29 74 34Z',bottom,top,1.6);
+  s+=path('M59 35C84 26 119 23 148 27Q158 29 157 34Q155 40 141 40Q99 35 65 45Q57 46 54 42Q52 38 59 35Z',bg,top,2.8);
+  s+=stroke('M83 9Q104 5 119 8',cream,2.3)+stroke('M70 37Q95 29 118 31',gold,2);
+  // The bow sits under the smile and follows the chest tilt.
+  s+=path('M118 112L97 106Q91 106 94 114L95 127Q97 131 103 127L119 119L134 122Q141 123 140 116L138 104Q137 100 132 104Z',bg,top,2);
+  s+=rect(114,110,10,12,4,bottom,top,1.5);
+  s+=starWand();
  }else if(look==='explorer'){
-  s+=stroke('M210 79l12-14',face,7)+ellipse(205,49,20,20,face)+ellipse(205,49,15,15,bg)+stroke('M196 49q4-7 10-6',top,3);
+  // Lens ring attaches to a handle in the mitten instead of floating beside it.
+  let lens=stroke('M-3 -10L4 7',ink,9)+stroke('M-3 -10L4 7',butter,4.5);
+  lens+=ellipse(-9,-23,17,17,ink)+ellipse(-9,-23,13,13,bg)+stroke('M-18 -24Q-16 -32 -9 -32',face===bg?butter:top,3);
+  s+=held(lens);
  }else if(look==='planner'){
-  s+=rect(185,69,43,53,5,face,top,2)+rect(197,64,18,9,3,bottom,top,2)+stroke('M193 85l4 4 7-8M193 99l4 4 7-8M209 86h11M209 100h11',top,3);
+  // The clipboard is sized and angled for the same holding pose.
+  let board=rect(-23,-27,42,45,6,cream,ink,3)+rect(-10,-31,17,8,3,butter,ink,2);
+  board+=stroke('M-16 -14l4 4 7-8M-16 0l4 4 7-8M1 -14h10M1 0h10',ink,3);
+  s+=held(board);
  }else if(look==='star'){
-  s+=star(214,47,19,bottom)+stroke('M214 66v23',face,5)+star(29,57,10,bottom);
+  // A sewn badge sits on the lower ribbon; its companion wand is held.
+  s+=ellipse(73,187,13,13,ink)+ellipse(73,187,10.5,10.5,bg)+star(73,187,8,butter);
+  s+=starWand();
  }
  return s+'</svg>';
 }
