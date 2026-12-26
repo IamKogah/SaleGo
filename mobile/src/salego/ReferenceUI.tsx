@@ -22,6 +22,7 @@ const shapes={
  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
  more:'<circle cx="6" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="18" cy="12" r="1" fill="currentColor"/>',
+ share:'<path d="M12 15V3m-4 4 4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/>',
  assistant:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 14v6m-3-3h6M5 16v4m-2-2h4"/>',
  benefits:'<path d="M13 5H5a2 2 0 0 0-2 2v2a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V8"/><path d="M16 2l1.2 3.3L20.5 6.5l-3.3 1.2L16 11l-1.2-3.3-3.3-1.2 3.3-1.2L16 2ZM10 11v5m0-10v1"/>',
  ranking:'<path d="M3 13 13 3h7v7L10 20a2 2 0 0 1-3 0l-4-4a2 2 0 0 1 0-3Z" fill="#F2D36B"/><circle cx="16.5" cy="6.5" r="1.4" fill="currentColor"/><path d="M3 7 1 5M7 3 6 1"/>',

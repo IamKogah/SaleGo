@@ -583,3 +583,75 @@ test('MX-26 calendario sobre catálogo móvil real respeta todas las puertas de 
  }
  for(const x of assistant26.recurring(days))assert.ok(x.dates.length>=2&&x.dates.every(date=>days.find(d=>d.date===date).items.some(i=>i.offer.id===x.offer.id)));
 });
+
+const search27=require('../src/salego/search-core');
+const muni27={id:'muni27',kind:'municipal',name:'Ñuñoa',program:'Tarjeta Vecino',region:'Región Metropolitana',status:'portal',url:'https://example.com/nunoa'};
+const tel27={id:'tel27',kind:'telefonia',name:'Movistar',program:'Club',status:'unconfirmed',url:'https://example.com/club'};
+const convenio27={id:'farm27',programId:muni27.id,name:'Farmacia Ñandú',category:'Farmacias',offerLabel:'20% informado',requirement:'Presentar tarjeta vecinal',terms:'Ver condiciones',status:'published',checked:agendaToday,url:'https://example.com/farm'};
+const notice27={id:'notice27',programId:tel27.id,provider:'Movistar',name:'Club de compras',category:'Compras',discount:'Oferta publicada',requirement:'Según plan',terms:'Ver condiciones',status:'announcement',scope:'conditional',start:agendaToday,end:'2027-01-04',checked:agendaToday,url:'https://example.com/notice',windowLabel:'Consultar fechas',offerKind:'paid-addon'};
+const standalone27={...notice27,id:'independent27',programId:'',name:'Mercado especial'};
+const searchInput27={rows:[agendaOffer,{...agendaOffer,id:'debit27',card:'Débito'},{...agendaOffer,id:'stale27',checked:'2026-12-01'},{...agendaOffer,id:'private27',private:true}],programs:[muni27,tel27],campaigns:[notice27,standalone27],convenios:[convenio27,{...convenio27,id:'stale-member',checked:'2026-12-01'}],banks:['Bci'],cards:[{bank:'Bci',type:'Crédito',network:'',tier:'',plan:''}],selected:[muni27.id],today:agendaToday,query:'Mercado'};
+const searchFor27=(query,other={})=>search27.searchCatalog({...searchInput27,query,...other});
+test('MX-27 buscador elimina fichas obsoletas y privadas, conserva variantes y normaliza acentos',()=>{
+ assert.deepEqual(searchFor27('   nandu BCI ').bank.map(x=>x.id).sort(),['agenda-a','debit27']);
+ assert.equal(searchFor27('nandu bci',{mine:true}).bank[0].id,agendaOffer.id);
+ assert.equal(searchFor27('nandu bci',{mine:true}).bank.length,1);
+ assert.equal(searchFor27('nandu bci',{banks:[],cards:[],mine:true}).bank.length,0);
+});
+test('MX-27 busca simultáneamente atributos de programa y convenio, sin convertir convenios en ofertas bancarias',()=>{
+ const r=searchFor27('farmacias nunoa');
+ assert.equal(r.bank.length,0);assert.equal(r.municipal.length,1);assert.equal(r.municipal[0].key,'muni27:farm27');assert.equal(r.municipal[0].saved,true);
+ assert.equal(r.telefonia.length,0);assert.equal(r.programs.length,0);
+});
+test('MX-27 directorio y campañas con requisitos diferenciados, selección de billetera respeta membresías',()=>{
+ const r=searchFor27('movistar');assert.equal(r.programs[0].program.status,'unconfirmed');assert.equal(r.telefonia[0].item.offerKind,'paid-addon');
+ assert.equal(searchFor27('movistar',{mine:true}).programs.length,0);assert.equal(searchFor27('movistar',{mine:true}).telefonia.length,0);
+ assert.equal(searchFor27('mercado').conditional[0].id,standalone27.id);
+ assert.equal(searchFor27('mercado',{mine:true}).conditional.length,0);
+ assert.equal(searchFor27('vecinal',{mine:true}).programs[0].program.id,muni27.id);
+});
+test('MX-27 consulta vacía y no encontrada no generan sugerencias falsas, no muta catálogo',()=>{
+ const before=JSON.stringify(searchInput27);
+ assert.deepEqual(searchFor27('   '),{bank:[],municipal:[],telefonia:[],programs:[],conditional:[]});
+ assert.deepEqual(searchFor27('xyz987xyz'),{bank:[],municipal:[],telefonia:[],programs:[],conditional:[]});
+ searchFor27('movistar');assert.equal(JSON.stringify(searchInput27),before);
+});
+test('MX-27 historial desactivado por defecto y no conserva información previa sin consentimiento',()=>{
+ const off=search27.cleanHistory({queries:['Mercado'],views:[agendaOffer.id]},searchInput27.rows);
+ assert.deepEqual(off,{enabled:false,queries:[],views:[]});assert.equal(search27.rememberQuery(off,'Farmacias'),off);assert.equal(search27.rememberView(off,agendaOffer,agendaToday),off);
+ assert.deepEqual(search27.setHistory(search27.setHistory(off,true),false),off);
+});
+test('MX-27 historial evita datos que parecen correo, número largo o URL, deduplica y mantiene límite',()=>{
+ let h=search27.setHistory(search27.cleanHistory(null,[]),true);
+ for(const q of ['a@b.cl','https://example.com','www.example.com','Rut 12.345.678','tarjeta 123456','1234567','a'.repeat(61)])assert.equal(search27.rememberQuery(h,q),h);
+ for(const q of ['Ñuñoa','Nunoa','Bci','Itaú','Movistar','Claro','Farmacias','Súper'])h=search27.rememberQuery(h,q);
+ assert.deepEqual(h.queries,['Súper','Farmacias','Claro','Movistar','Itaú','Bci']);
+ const recent=search27.rememberQuery(search27.rememberQuery(h,'Ñuñoa'),'Nunoa');
+ assert.equal(recent.queries[0],'Nunoa');assert.equal(recent.queries.filter(x=>catalogCore23.norm(x)==='nunoa').length,1);
+});
+test('MX-27 restaura datos válidos, omite referencias inexistentes y oculta vistas sin revisión reciente',()=>{
+ const h=search27.cleanHistory({enabled:true,queries:['Ñuñoa','nunoa','12345678','Bci'],views:['missing','stale27',agendaOffer.id,agendaOffer.id]},searchInput27.rows);
+ assert.deepEqual(h.queries,['Ñuñoa','Bci']);assert.deepEqual(h.views,['stale27',agendaOffer.id]);
+ assert.deepEqual(search27.recentViews(h,searchInput27.rows,agendaToday).map(x=>x.id),[agendaOffer.id]);
+ assert.equal(search27.rememberView(h,searchInput27.rows[2],agendaToday),h);
+ assert.equal(search27.rememberView(h,agendaOffer,agendaToday).views[0],agendaOffer.id);
+});
+test('MX-27 texto compartido de banco incluye fuente, tarjeta y vigencia sin datos de billetera',()=>{
+ const msg=search27.bankMessage({...agendaOffer,minimum_clp:5000},agendaToday);
+ assert.ok(msg.includes(agendaOffer.url));assert.ok(msg.includes('Crédito'));assert.ok(msg.includes(agendaOffer.end));assert.ok(msg.includes('Compra mínima informada'));assert.ok(msg.includes('cupos y elegibilidad'));
+ assert.equal(search27.bankMessage(searchInput27.rows[2],agendaToday),null);
+ assert.equal(search27.bankMessage({...agendaOffer,url:'http://example.com'},agendaToday),null);
+});
+test('MX-27 mensajes de membresía distinguen vigencia desconocida, anuncio y pago adicional',()=>{
+ const msg=search27.memberMessage(convenio27,muni27,agendaToday);assert.ok(msg.includes('Sin fecha final publicada'));assert.ok(msg.includes(convenio27.url));assert.ok(msg.includes('No confirma elegibilidad'));
+ const t=search27.memberMessage(notice27,tel27,agendaToday);assert.ok(t.includes('Suscripción adicional de pago'));assert.ok(t.includes('Anuncio'));assert.ok(t.includes(notice27.requirement));
+ assert.equal(search27.memberMessage(notice27,muni27,agendaToday),null);
+ assert.equal(search27.memberMessage({...convenio27,checked:'2026-12-01'},muni27,agendaToday),null);
+});
+test('MX-27 catálogo real conserva gates y muestra Movistar como directorio separado',()=>{
+ const today='2026-12-26',rows=catalogCore23.merged(require('../src/salego/catalog-data').dataset,today);
+ const input={rows,programs:require('../src/salego/programs.json'),campaigns:require('../src/salego/program-campaigns.json'),convenios:require('../src/salego/program-convenios.json'),banks:['Bci'],cards:[],selected:[],today};
+ assert.ok(search27.searchCatalog({...input,query:'movistar'}).programs.some(x=>x.program.name.includes('Movistar')));
+ const grocery=search27.searchCatalog({...input,query:'súper'});
+ assert.ok(grocery.bank.length>0);assert.ok(grocery.bank.every(x=>catalogCore23.eligible(x,today)));
+});

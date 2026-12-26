@@ -1,13 +1,15 @@
 import React,{useState} from 'react';
-import {Alert,Linking,Pressable,View} from 'react-native';
+import {Alert,Linking,Pressable,Share,View} from 'react-native';
 import {core} from './types';
 import type {Program,CampaignNotice,ProgramConvenio,ProgramOfferKind} from './wallet-types';
+import {searchCore} from './search-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon} from './ReferenceUI';
 const dateLabel=(value:string)=>value.split('-').reverse().join('/');
 const kindLabel=(kind?:ProgramOfferKind)=>kind==='included'?'Según plan contratado':kind==='paid-addon'?'Suscripción adicional de pago':kind==='referral'?'Programa de referidos':kind==='service'?'Ventaja de servicio':'Convenio comercial';
-export default function MemberBenefitCard({p,day,program,item,saved,onSave}:{p:Palette;day:string;program?:Program;item:CampaignNotice|ProgramConvenio;saved?:boolean;onSave?:()=>void}){
+export default function MemberBenefitCard({p,day,program,item,saved,onSave,onInspect}:{onInspect?:()=>void;p:Palette;day:string;program?:Program;item:CampaignNotice|ProgramConvenio;saved?:boolean;onSave?:()=>void}){
  const [expanded,setExpanded]=useState(false);
  const dated='discount' in item;
+ const shareText=searchCore.memberMessage(item,program,day);
  return <Panel p={p} style={{gap:9}}>
   <Row style={{alignItems:'flex-start'}}>
    <View style={{flex:1,gap:4}}>
@@ -21,6 +23,7 @@ export default function MemberBenefitCard({p,day,program,item,saved,onSave}:{p:P
   <RText p={p} style={{lineHeight:19,fontSize:13}}>{item.requirement}</RText>
   {dated&&<Hint p={p}>{item.windowLabel}</Hint>}
   {expanded&&<View style={{gap:7,borderTopWidth:1,borderColor:p.line,paddingTop:9}}><Hint p={p}>Revisado {dateLabel(item.checked)}{program?.region?' · '+program.region:''}</Hint><RText p={p} style={{lineHeight:20,fontSize:13}}>{item.terms}</RText></View>}
-  <Row style={{gap:8}}><RButton p={p} title={expanded?'Ocultar condiciones':'Ver condiciones'} icon={expanded?'down':'right'} onPress={()=>setExpanded(x=>!x)} style={{flex:1}}/><RButton p={p} title="Fuente oficial" icon="arrow" onPress={()=>{if(core.safeURL(item.url))Linking.openURL(item.url).catch(()=>Alert.alert('No se pudo abrir el enlace'))}} style={{flex:1}}/></Row>
+  <Row style={{gap:8}}><RButton p={p} title={expanded?'Ocultar condiciones':'Ver condiciones'} icon={expanded?'down':'right'} onPress={()=>{if(!expanded)onInspect?.();setExpanded(x=>!x)}} style={{flex:1}}/><RButton p={p} title="Fuente oficial" icon="arrow" onPress={()=>{onInspect?.();if(core.safeURL(item.url))Linking.openURL(item.url).catch(()=>Alert.alert('No se pudo abrir el enlace'))}} style={{flex:1}}/></Row>
+  {expanded&&!!shareText&&<RButton p={p} title="Compartir beneficio" icon="share" onPress={()=>{onInspect?.();Share.share({message:shareText}).catch(()=>Alert.alert('No se pudo abrir Compartir'))}}/>}
  </Panel>;
 }

@@ -25,6 +25,17 @@ npx.cmd expo start --go --lan --clear
 
 Si no funciona la red local, el túnel publica una URL accesible desde Internet (no compartir, detener cuando terminen las pruebas). El túnel oficial de SDK 58 requiere una cuenta Expo: ejecutar `npx.cmd expo login` y luego `npx.cmd expo start --tunnel --clear`. En caso de preferir ngrok, la alternativa es `npx.cmd expo start --tunnel ngrok --clear`. No compartir credenciales ni códigos de acceso por chat. Si Expo Go no es compatible con el SDK o la combinación de módulos, seguir el diagnóstico de `npx.cmd @expo/agent-cli status`.
 
+## MX-27 · Smart Search & Quick Actions
+
+Actualizar con Metro detenido sin revertir manifiestos/adaptador SecureStore locales. Desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`, y si pasan, `npx.cmd expo start --go --lan --clear`. Ingeniería: 181/181 pruebas de lógica (10 nuevas), JS comprobada; sintaxis TSX/typecheck/lint/smoke y prueba física pendientes.
+
+Recorrido iPhone:
+1. Inicio → Buscar en todo SaleGo. Prueba «Súper», «Farmacias», «Movistar», «Ñuñoa», «Santiago» y palabras en distinto orden, revisando los resultados separados. Prueba Bancos/Vecinales/Telefonía/Todos y Solo mi billetera. Consulta un programa y vuelve con ‹ Buscar; conserva consulta y filtros. Desde Inicio filtrado puedes seguir buscando en bancos o llevar la consulta a todo SaleGo.
+2. Guarda un resultado en el corazón y comprueba Favoritos. En resultados bancarios, Seleccionar para comparar; añade dos y abre Comparador, regresa a la búsqueda con ‹ Buscar. No suma ofertas vecinales o telefonía al comparador de bancos ni confirma elegibilidad.
+3. Historial local inicia apagado. Actívalo al borrar la consulta; confirma una búsqueda con resultados, abre una ficha bancaria y reabre Expo Go. Vuelve a Buscar sin texto: máximo seis consultas y ocho fichas vistas recientes, solo revisadas. Borrar historial no toca favoritos, cuenta, compras o billetera. Desactivar y borrar requiere confirmación; comprueba que no registra nuevos elementos.
+4. Abre una ficha bancaria → Compartir beneficio; revisa hoja nativa, enlace oficial, fechas y requisitos; cancela sin enviar. Para campaña/convenio, pulsa Ver condiciones → Compartir beneficio. Tiene etiqueta de anuncio, fecha desconocida o suscripción adicional cuando corresponda. No transmite perfil, membresías guardadas ni datos financieros.
+5. Prueba las cinco apariencias, búsqueda sin resultados, filtros, vuelta al Inicio, favoritos, billetera, comparador y auth existente. No se agregaron dependencias ni se cambió el catálogo; Expo Go conserva los requisitos anteriores.
+
 ## MX-26 · Smart Savings Assistant
 
 Actualizar con Metro detenido y sin revertir manifiestos/adaptador SecureStore locales. Desde mobile: `git pull --ff-only origin feat/salego-mobile`, `npm.cmd run test:native`, `node scripts/check-syntax.cjs`, y si pasan, `npx.cmd expo start --go --lan --clear`. Ingeniería: 171/171 pruebas de lógica (10 nuevas), JS verificada, iconos revisados de forma independiente; sintaxis TSX/typecheck/lint/smoke y prueba en iPhone pendientes.

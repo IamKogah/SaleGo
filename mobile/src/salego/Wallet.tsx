@@ -14,7 +14,7 @@ type Props={
  p:Palette; banks:string[]; allBanks:string[]; cards:WalletCard[]; star:string; selectedPrograms:string[]; day:string; rows:Benefit[];
  onAdd:(c:WalletCard)=>void; onRemove:(c:WalletCard)=>void; onStar:(id:string)=>void; onToggleProgram:(id:string)=>void;
  onBrowse:(bank:string)=>void; onMove:(card:WalletCard,delta:number)=>void; renderCoupon:(o:Benefit)=>React.ReactNode;
- BankMark:React.ComponentType<{bank:string;size?:number;p:Palette}>; initialScreen?:'cards'|'programs'|'campaigns'; initialProgramKind?:Program['kind']; ready:boolean;memberSaved:string[];toggleMember:(id:string)=>void;goBenefits:()=>void;
+ BankMark:React.ComponentType<{bank:string;size?:number;p:Palette}>; initialScreen?:'cards'|'programs'|'campaigns'; initialProgramKind?:Program['kind']; initialProgramId?:string; ready:boolean;memberSaved:string[];toggleMember:(id:string)=>void;goBenefits:()=>void;
 };
 const colors:Record<string,string>={'Santander':'#DB071B','BancoEstado':'#D94D00','Bci':'#0051C4','Banco Falabella':'#008346','MACHBANK':'#7026BC','Mercado Pago':'#0086BD','Banco de Chile':'#103371','Itaú':'#D76000','Scotiabank':'#B41538','Tenpo':'#00685F','Banco BICE':'#204E92','Banco Security':'#503B85'};
 const label=(c:WalletCard)=>[c.type,c.network,c.tier,c.plan].filter(Boolean).join(' · ')||'Banco';
@@ -70,7 +70,7 @@ export default function WalletScreen(props:Props){
  const [screen,setScreen]=useState<'cards'|'programs'|'add'|'campaigns'>(props.initialScreen||'cards');
  const [chosen,setChosen]=useState<string>(''),[query,setQuery]=useState(''),[type,setType]=useState<CardType|''>(''),[network,setNetwork]=useState(''),[tier,setTier]=useState(''),[plan,setPlan]=useState('');
  const [opened,setOpened]=useState(''),[showAll,setShowAll]=useState(false);
- const [programOpened,setProgramOpened]=useState(''),[programQuery,setProgramQuery]=useState('');
+ const [programOpened,setProgramOpened]=useState(props.initialProgramId||''),[programQuery,setProgramQuery]=useState('');
  const [programFilter,setProgramFilter]=useState<Program['kind']>(props.initialProgramKind||'municipal'),[onlySavedPrograms,setOnlySavedPrograms]=useState(false);
  const [benefitCategory,setBenefitCategory]=useState(''),[benefitQuery,setBenefitQuery]=useState('');
  const [programOrigin,setProgramOrigin]=useState<'cards'|'programs'>('programs'),[campaignOrigin,setCampaignOrigin]=useState<'cards'|'programs'>('cards');
