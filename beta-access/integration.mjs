@@ -102,7 +102,7 @@ export default {
     if(env.webApp && response.ok && inApp(path)){
       // Only Firebase sign-in is reachable besides this origin. File names carry a content hash.
       if(path.startsWith('/app/_expo/')||path.startsWith('/app/assets/'))response.headers.set('Cache-Control','private, max-age=86400');
-      response.headers.set('Content-Security-Policy',response.headers.get('Content-Security-Policy').replace("connect-src 'self'","connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com").replace("img-src 'self' data:","img-src 'self' data: https://tile.openstreetmap.org"));
+      response.headers.set('Content-Security-Policy',response.headers.get('Content-Security-Policy').replace("connect-src 'self'","connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://raw.githubusercontent.com/IamKogah/SaleGo/").replace("img-src 'self' data:","img-src 'self' data: https://tile.openstreetmap.org"));
       response.headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=(self), payment=()');
       return response;
     }

@@ -39,9 +39,11 @@
 
 ## Siguiente
 
+- [x] MX-44: catálogo diario de Bci, verificador de descuentos y ajustes de Gogo. Falta ejecutar el verificador contra los sitios reales y probar en iPhone.
+
 **Propuesta Gogo (pendiente de aprobación):** ampliar Emotions y Coach tras validar MX-43. Mensajes discretos, datos verificados, sin incentivo a gastar.
 
-**Urgente:** renovar los descuentos antes del 2/01/2027. Ese día ninguna ficha tiene revisión de los últimos 7 días y el catálogo queda vacío.
+**Urgente:** ejecutar `panel-empresas.cmd` ahora y otra vez el 2/01/2027 para renovar los descuentos de los bancos distintos de Bci. Bci se actualiza solo.
 
 1. [ ] Probar MX-30 en iPhone: eliminación de una cuenta de prueba.
 2. [ ] Agregar ofertas 2x1 a las promociones de comercios. Antes del lanzamiento, borrar la empresa de prueba para no ocupar un cupo gratuito.

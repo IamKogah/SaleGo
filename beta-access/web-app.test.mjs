@@ -22,7 +22,7 @@ test('The web app stays behind the private sign-in and only reaches Firebase sig
  const page=await call('/app/');
  assert.equal(page.status,200);assert.match(page.headers.get('cache-control'),/no-store/);
  const policy=page.headers.get('content-security-policy');
- assert.match(policy,/connect-src 'self' https:\/\/identitytoolkit\.googleapis\.com https:\/\/securetoken\.googleapis\.com;/);
+ assert.match(policy,/connect-src 'self' https:\/\/identitytoolkit\.googleapis\.com https:\/\/securetoken\.googleapis\.com https:\/\/raw\.githubusercontent\.com\/IamKogah\/SaleGo\/;/);
  assert.match(policy,/frame-ancestors 'none'/);
  assert.equal((await call('/app/_expo/a.js')).headers.get('cache-control'),'private, max-age=86400');
  assert.equal((await call('/app')).headers.get('location'),'/app/');

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {AppState,Image,Linking,Modal,Pressable,ScrollView,Share,StatusBar,StyleSheet,Text,TextInput,useColorScheme,View} from 'react-native';
+import {Animated,AppState,Image,Linking,Modal,Platform,Pressable,ScrollView,Share,StatusBar,StyleSheet,Text,TextInput,useColorScheme,View} from 'react-native';
 import {Alert} from './alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -105,7 +105,9 @@ function Coupon({o,p,day,saved,onOpen,onSave,calendarDate}:{o:Benefit;p:Palette;
 }
 
 export default function SaleGo(){
- const system=useColorScheme(),wide=useWide();const insets=useSafeAreaInsets();
+ const system=useColorScheme(),wide=useWide();
+ const [gogoTuck]=useState(()=>new Animated.Value(0)),tuckTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ useEffect(()=>()=>{if(tuckTimer.current)clearTimeout(tuckTimer.current)},[]);const insets=useSafeAreaInsets();
  const [theme,setTheme]=useState<ThemeId>('dark');
  const p=themeCore.resolveTheme(theme,system),dark=p.dark;
  const logoXml=useMemo(()=>themeCore.logoSvg(brand,p),[p]);
@@ -313,7 +315,14 @@ export default function SaleGo(){
  ].map(x=>({...x,active:x.id===tab} as SideItem));
  const inMore=sideMore.some(x=>x.active);
  const sidebar=wide&&<Sidebar p={p} logo={<SvgXml xml={logoXml} width={138} height={47}/>} main={tabs.map(t=>({id:t.label,label:t.label,icon:t.icon,active:!inMore&&t.label===activeTab,onPress:()=>goTab(t.label)}))} more={sideMore} footer={[{id:'notices',label:'Avisos',icon:'bell',badge:unread.length,onPress:()=>setSheet('notices')},{id:'menu',label:'Más opciones',icon:'more',onPress:()=>setSheet('menu')}]}/>;
- const content=<ScrollView ref={scroll} key={tab} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{paddingTop:insets.top+(wide?28:8),paddingBottom:insets.bottom+(wide?40:89),paddingHorizontal:wide?28:14,gap:wide?16:12,maxWidth:wide?(wideTab?1240:800):700,width:'100%',alignSelf:'center'}}>
+ // Mientras la persona se desplaza, Gogo se aparta hacia el borde; al detenerse, vuelve.
+ const tuckGogo=()=>{
+  if(!gogoActive.floating)return;
+  const move=(toValue:number)=>gogoActive.motion?Animated.timing(gogoTuck,{toValue,duration:180,useNativeDriver:Platform.OS!=='web',isInteraction:false}).start():gogoTuck.setValue(toValue);
+  if(tuckTimer.current)clearTimeout(tuckTimer.current);else move(1);
+  tuckTimer.current=setTimeout(()=>{tuckTimer.current=null;move(0)},700);
+ };
+ const content=<ScrollView ref={scroll} key={tab} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} onScroll={tuckGogo} scrollEventThrottle={100} contentContainerStyle={{paddingTop:insets.top+(wide?28:8),paddingBottom:insets.bottom+(wide?40:89)+(gogoActive.floating?62:0),paddingHorizontal:wide?28:14,gap:wide?16:12,maxWidth:wide?(wideTab?1240:800):700,width:'100%',alignSelf:'center'}}>
    {!wide&&<View style={[styles.row,{justifyContent:'space-between'}]}>
     <SvgXml xml={logoXml} width={tab==='Inicio'?145:111} height={tab==='Inicio'?50:38}/>
     <View style={[styles.row,{gap:8}]}>
@@ -431,7 +440,7 @@ export default function SaleGo(){
   <StatusBar barStyle={dark?'light-content':'dark-content'}/>
   {nativeTabBar?<NativeTabBar p={p} tabs={nativeTabs} active={activeTab} onSelect={key=>{const t=tabs.find(x=>x.label===key);if(t)goTab(t.label)}} background={background}>{content}</NativeTabBar>:<><View style={{flex:1,flexDirection:'row'}}>{sidebar}<View style={{flex:1,minWidth:0}}>{background}{content}</View></View>
   {!wide&&<TabBarSurface p={p} style={[styles.nav,{bottom:Math.max(9,insets.bottom)}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===activeTab}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===activeTab?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===activeTab?p.gold:p.ink}/><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===activeTab?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</TabBarSurface>}</>}
-  {gogoCore.showFloating({screen:tab,enabled:gogoActive.floating,ready:ready&&!storageError,blocked:sheet!==null||onboardingOpen||(tab==='Mi ahorro'&&savingsStartPurchase)})&&<GogoFloating key={tab} p={p} state={gogoActive} today={today} tips={tab==='Inicio'&&!filtered?smartTips:[]} onTipShown={markGogoTip} onTip={openGogoTip} margins={{top:insets.top+8,bottom:wide?16:Math.max(9,insets.bottom)+72,left:wide?248:insets.left+8,right:insets.right+8}} onMove={moveGogo} onOpen={()=>goTab('Asistente de ahorro')} onOptions={()=>setSheet('gogo')}/>}
+  {gogoCore.showFloating({screen:tab,enabled:gogoActive.floating,ready:ready&&!storageError,blocked:sheet!==null||onboardingOpen||(tab==='Mi ahorro'&&savingsStartPurchase)})&&<GogoFloating key={tab} tuck={gogoTuck} p={p} state={gogoActive} today={today} tips={tab==='Inicio'&&!filtered?smartTips:[]} onTipShown={markGogoTip} onTip={openGogoTip} margins={{top:insets.top+8,bottom:wide?16:Math.max(9,insets.bottom)+72,left:wide?248:insets.left+8,right:insets.right+8}} onMove={moveGogo} onOpen={()=>goTab('Asistente de ahorro')} onOptions={()=>setSheet('gogo')}/>}
   {onboardingOpen&&<Onboarding p={p} top={insets.top} bottom={insets.bottom} audience={onboarding.audience} allBanks={banksAll} banks={banks} programs={programs} selectedPrograms={selectedPrograms} allInterests={screenCore.CATEGORIES} interests={extra.interests} onFinish={finishOnboarding} onSkip={skipOnboarding} onClose={()=>setOnboardingOpen(false)}/>}
   <Modal transparent visible={sheet!==null} animationType="slide" onRequestClose={()=>setSheet(null)}>
    <View style={{flex:1,justifyContent:wide?'center':'flex-end',backgroundColor:'#0008'}}><Pressable accessibilityLabel="Cerrar ventana" style={wide?StyleSheet.absoluteFill:{flex:1}} onPress={()=>setSheet(null)}/>

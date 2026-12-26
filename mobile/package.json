@@ -36,8 +36,9 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "sync:native": "node scripts/sync-salego-native.cjs",
+    "renovar": "node scripts/renovar-descuentos.cjs",
     "sync:cartola": "node scripts/sync-cartola.cjs",
-    "test:native": "node --test tests/salego-native.test.cjs tests/salego-wallet.test.cjs tests/salego-reference.test.cjs tests/salego-auth.test.cjs tests/salego-business.test.cjs tests/salego-onboarding.test.cjs tests/salego-auth-session.test.cjs tests/salego-remote.test.cjs tests/salego-store.test.cjs tests/salego-local-data.test.cjs tests/salego-gogo.test.cjs",
+    "test:native": "node --test tests/salego-native.test.cjs tests/salego-wallet.test.cjs tests/salego-reference.test.cjs tests/salego-auth.test.cjs tests/salego-business.test.cjs tests/salego-onboarding.test.cjs tests/salego-auth-session.test.cjs tests/salego-remote.test.cjs tests/salego-store.test.cjs tests/salego-local-data.test.cjs tests/salego-gogo.test.cjs tests/salego-catalog.test.cjs",
     "check:store": "node scripts/check-store.cjs"
   },
   "private": true

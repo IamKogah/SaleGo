@@ -45,3 +45,6 @@ yarn-error.*
 /src/salego/google-native.native.ts
 /google-services.json
 /GoogleService-Info.plist
+
+# Intentos del verificador de descuentos
+.renovacion.json

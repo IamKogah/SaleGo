@@ -8,10 +8,10 @@ const SIZE=gogoCore.FLOAT_SIZE;
 const movement=(dx:number,dy:number)=>Math.abs(dx)+Math.abs(dy)>7;
 const nativeDriver=Platform.OS!=='web';
 type Margins={top:number;bottom:number;left:number;right:number};
-type Props={p:Palette;state:GogoState;margins:Margins;today:string;tips:GogoSmartTip[];onTipShown:(tip:GogoSmartTip,day:string)=>void;onTip:(tip:GogoSmartTip)=>void;onMove:(position:GogoPosition)=>void;onOpen:()=>void;onOptions:()=>void};
+type Props={tuck?:Animated.Value;p:Palette;state:GogoState;margins:Margins;today:string;tips:GogoSmartTip[];onTipShown:(tip:GogoSmartTip,day:string)=>void;onTip:(tip:GogoSmartTip)=>void;onMove:(position:GogoPosition)=>void;onOpen:()=>void;onOptions:()=>void};
 
 // In-app overlay only. The pressable mascot and the small contextual tip receive touches.
-export default function GogoFloating({p,state,margins,today,tips,onTipShown,onTip,onMove,onOpen,onOptions}:Props){
+export default function GogoFloating({tuck,p,state,margins,today,tips,onTipShown,onTip,onMove,onOpen,onOptions}:Props){
  const [layout,setLayout]=useState({width:0,height:0});
  const [drag,setDrag]=useState<GogoPosition|null>(null);
  const [keyboard,setKeyboard]=useState(()=>Platform.OS!=='web'&&Keyboard.isVisible());
@@ -90,8 +90,8 @@ export default function GogoFloating({p,state,margins,today,tips,onTipShown,onTi
    <Pressable accessibilityRole="button" accessibilityLabel="Gogo, asistente de ahorro" accessibilityHint="Toca para abrir. Mantén pulsado para opciones o arrastra hasta el lateral deseado." accessibilityActions={[{name:'options',label:'Opciones de Gogo'},{name:'moveLeft',label:'Mover a la izquierda'},{name:'moveRight',label:'Mover a la derecha'}]}
     onAccessibilityAction={e=>{wake();const action=e.nativeEvent.actionName;if(action==='options')onOptions();else if(action==='moveLeft')onMove({...state.position,x:0});else if(action==='moveRight')onMove({...state.position,x:1})}}
     onPressIn={wake} onPress={onOpen} onLongPress={onOptions} delayLongPress={550}
-    style={{width:SIZE,height:SIZE,overflow:'hidden',alignItems:'center',justifyContent:'center',...(Platform.OS==='web'?{cursor:drag?'grabbing':'grab',touchAction:'none'}:{})}}>
-    <Animated.View pointerEvents="none" style={{width:SIZE,height:SIZE,alignItems:'center',justifyContent:'center',transform:[{translateX:peekOffset}]}}>
+    style={{width:SIZE,height:SIZE,overflow:'hidden',alignItems:'center',justifyContent:'center',...(Platform.OS==='web'?{cursor:drag?'grabbing':'grab',touchAction:'none'}:{}) as object}}>
+    <Animated.View pointerEvents="none" style={{width:SIZE,height:SIZE,alignItems:'center',justifyContent:'center',transform:[{translateX:peekOffset},...(tuck&&!drag?[{translateX:tuck.interpolate({inputRange:[0,1],outputRange:[0,(state.position.x===0?-1:1)*34]})}]:[])]}}>
      <View style={{position:'absolute',width:26,height:4,borderRadius:20,bottom:3,backgroundColor:p.ink,opacity:.09}}/>
      <GogoMascot p={p} size={gogoCore.VISUAL_SIZE} outfit={state.outfit} mood={showing?.mood||'wave'} animate={motion&&!drag&&!docking&&!peeking} idle={!peeking}/>
     </Animated.View>

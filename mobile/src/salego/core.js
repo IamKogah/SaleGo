@@ -1,5 +1,7 @@
 const life = require('./generated/lifecycle696');
 const batches = [require('./reviews-2026-12-25.json'), require('./reviews-2026-12-25-b.json'), require('./reviews-2026-12-25-c.json'), require('./reviews-2026-12-25-d.json'), require('./reviews-2026-12-25-e.json'), require('./reviews-2026-12-25-f.json')];
+const renewal = require('./renewal-core');
+const renewals = require('./renewals.json').entries;
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const day = life.today;
 const add = (date,n) => new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10);
@@ -38,15 +40,17 @@ function applyReview(o, today) {
   const observedStart = o.commercial_start === null && o.start === o.checked && c.dates !== undefined;
   return {...o,...c,...(observedStart?{start:checked}:{}),checked};
 }
+const reviewFor = id => reviewById.get(id);
+const refresh = (o,today) => renewal.apply(applyReview(o,today),today,renewals);
 function merged(data, today=day()) {
   const out = []; const ids = new Set();const urls=new Set();const keys=new Set();
   const key=o=>[o.bank,o.name,o.discount].map(norm).join('|');
   const url=o=>o.url.replace(/\/$/,'');
   function push(o) {out.push(o);ids.add(o.id);urls.add(url(o));keys.add(key(o));}
-  for (const o of data.base) if(validOffer(o)&&!ids.has(o.id)) push(applyReview(o,today));
+  for (const o of data.base) if(validOffer(o)&&!ids.has(o.id)) push(refresh(o,today));
   for(const o of [...data.itau,...data.tenpo]) {
     if(!validOffer(o)||ids.has(o.id)||urls.has(url(o))||keys.has(key(o))||o.end<today)continue;
-    if(o.bank==='Itaú'&&o.reviewed_precision || o.bank==='Tenpo'&&o.reviewed59&&['fixed_price','coupon','cashback','percent'].includes(o.kind59)) push(applyReview(o,today));
+    if(o.bank==='Itaú'&&o.reviewed_precision || o.bank==='Tenpo'&&o.reviewed59&&['fixed_price','coupon','cashback','percent'].includes(o.kind59)) push(refresh(o,today));
   }
   return out;
 }
@@ -94,4 +98,4 @@ function locations(o, locales) {
   const url=o.url.replace(/\/$/,'');
   return locales.filter(l=> typeof l.benefitSource==='string'&&l.benefitSource.replace(/\/$/,'')===url && typeof l.address==='string'&&l.address.trim());
 }
-module.exports={day,eligible,availability,merged,select,coupon,percent,money,norm,safeURL,locations,capLabel:life.capLabel,eventLabels:life.eventLabels};
+module.exports={reviewFor,day,eligible,availability,merged,select,coupon,percent,money,norm,safeURL,locations,capLabel:life.capLabel,eventLabels:life.eventLabels};

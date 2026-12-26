@@ -4,6 +4,8 @@ cd /d "%~dp0" || exit /b 1
 node -e "if(Number(process.versions.node.split('.')[0])<24)process.exit(1)" || exit /b 1
 node --test beta-access/companies.test.mjs beta-access/company-admin.test.mjs beta-access/memberships.test.mjs beta-access/mobile-api.test.mjs beta-access/prepare-d1.test.mjs beta-access/web-app.test.mjs
 if errorlevel 1 exit /b 1
+node mobile/scripts/renovar-descuentos.cjs
+if errorlevel 1 echo Se publica con los descuentos que ya estaban revisados.
 node mobile/scripts/build-web.cjs
 if errorlevel 1 exit /b 1
 if /i "%~1"=="actualizar" (

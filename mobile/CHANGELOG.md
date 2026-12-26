@@ -2,6 +2,16 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-44 · Descuentos al día y ajustes de Gogo
+
+- Problema: el catálogo de la app era una copia fija. Las fichas se ocultan 7 días después de su revisión, así que el 2/01/2027 no quedaba ninguna.
+- Bci diario: al abrir, la app descarga de `main` el catálogo que ya se revisa solo cada mañana (`CatalogBoot.tsx`, `catalog-daily-core.js`). Valida cada ficha, acepta solo enlaces de www.bci.cl, guarda la última copia y espera como máximo 2,5 s. Sin conexión o con una respuesta inválida, sigue con lo que trae. Hoy pasa de 122 a 285 descuentos visibles.
+- Otros bancos: `npm run renovar` lee las páginas oficiales y renueva solo si coinciden comercio, fecha de término, porcentaje y día. No cambia condiciones ni alarga vigencias. Respeta robots.txt, se identifica como SaleGoBot y pide una página cada 2 s por sitio. Se ejecuta también en `panel-empresas.cmd`.
+- Banco de Chile no publica el porcentaje como texto: ahí se confirma comercio y fecha de término, y queda anotado como nivel «vigencia». Santander bloquea la lectura automática: se confirma a mano con `renovar-descuentos.cjs confirmar Santander`.
+- Gogo: se aparta hacia el borde mientras se desplaza la pantalla y hay espacio al final para que no tape el último botón. Corregido el error de tipos en `GogoFloating.tsx`.
+- Privacidad: se informa que la app descarga el catálogo público desde GitHub.
+- App 262/262 (5 nuevas), beta del panel 42/42, tipos sin errores, compilación web e iPhone correctas. En navegador: descarga normal, sin conexión, respuesta falsa y respuesta lenta. El verificador se probó con páginas simuladas; falta ejecutarlo contra los sitios reales. No se renovó ninguna ficha de otros bancos en este cambio.
+
 ## 26/12/2026 — MX-43 · Gogo Missions y Gogo Closet
 
 - El fundador confirmó MX-42.1 en su app y aprobó Missions y Closet. Misiones de lunes a domingo según el calendario de Chile: abrir la lista, consultar una ficha bancaria elegible y vigente (se registra al abrir el detalle), y abrir el resumen semanal. Cada acción cuenta una vez por semana, desde cualquier acceso de la app. Si no hay ficha vigente, esa misión queda pendiente. No requieren comprar, ahorrar un mínimo, introducir datos financieros ni activar avisos. Sin rachas obligatorias ni penalizaciones.
