@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-30 · Eliminar cuenta y barra Liquid Glass
+
+- Mi cuenta: «Eliminar mi cuenta» para acceso por correo. Pide la contraseña otra vez, comprueba el proyecto beta y que sea el mismo usuario, y confirma antes de borrar. Si se corta la red, no afirma que se eliminó. Los datos locales del teléfono se conservan y se avisa. Pendiente para Google cuando se habilite ese acceso.
+- Barra inferior con Liquid Glass nativo en iOS 26 o superior. Conserva la barra sólida en Android, web, iOS anterior y con «Reducir transparencia». Usa expo-glass-effect, que expo-router ya incluye: sin instalaciones ni cambios en package.json.
+- 201/201 pruebas de lógica (4 nuevas), sintaxis TSX, typecheck y exportación iOS/Android/web correctos. Pantalla de eliminación revisada en navegador con respuestas simuladas. Pendiente en iPhone: aspecto del vidrio y eliminación real con una cuenta de prueba. Sin despliegue, cobros ni gasto.
+
 ## 26/12/2026 — MX-29 · Inicio más claro, favoritos vacíos y portada de Empresas
 
 - Inicio: el destacado muestra tope, compra mínima (si está informada) y fecha de término; si falta el tope, pide revisar las condiciones. Contadores en lenguaje simple. Ícono de filtros propio junto al buscador.

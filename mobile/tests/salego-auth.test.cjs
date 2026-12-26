@@ -184,3 +184,19 @@ test('MX-20 renovación impide UID o proyecto diferente sin nueva consulta a cue
   assert.equal(count,2);
  }
 });
+test('MX-30 eliminar cuenta exige contraseña reciente, proyecto beta y el mismo usuario',async()=>{
+ const {client,calls}=mock([{projectId:'salego-beta'},session,{kind:'ok'}]);
+ assert.equal(await client.deleteAccount('uid1',email,password),'deleted');
+ assert.match(calls[2].path,/accounts:delete$/);assert.deepEqual(calls[2].body,{idToken:session.idToken});
+ const other=mock([{projectId:'salego-beta'},session]);
+ await assert.rejects(other.client.deleteAccount('uid2',email,password),{code:'ACCOUNT_MISMATCH'});assert.equal(other.calls.length,2);
+ const wrong=mock([{projectId:'otro'}]);
+ await assert.rejects(wrong.client.deleteAccount('uid1',email,password),{code:'WRONG_PROJECT'});assert.equal(wrong.calls.length,1);
+ const bad=mock([{projectId:'salego-beta'},{error:{message:'INVALID_LOGIN_CREDENTIALS'}}]);
+ await assert.rejects(bad.client.deleteAccount('uid1',email,password),{code:'INVALID_LOGIN_CREDENTIALS'});
+ const empty=mock([]);await assert.rejects(empty.client.deleteAccount('uid1',email,''));assert.equal(empty.calls.length,0);
+});
+test('MX-30 un corte de red al eliminar no afirma éxito ni fracaso',async()=>{
+ const {client}=mock([{projectId:'salego-beta'},session,new Error('offline')]);
+ await assert.rejects(client.deleteAccount('uid1',email,password),{code:'DELETE_UNCONFIRMED'});
+});

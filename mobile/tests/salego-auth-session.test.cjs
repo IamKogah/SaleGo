@@ -85,3 +85,18 @@ test('MX-20 fallo de borrado avisa, sin volver a restaurar en el proceso',async(
  await assert.rejects(a.logout(),{code:'SESSION_STORAGE'});
  assert.equal(await a.restore(),null);
 });
+test('MX-30 eliminar cuenta borra la sesión solo si el proveedor confirma',async()=>{
+ const v=vault(),seen=[];let refuse=true;
+ const s=createSession({client:client({deleteAccount:async(...a)=>{seen.push(a);if(refuse)throw Object.assign(new Error('x'),{code:'INVALID_LOGIN_CREDENTIALS'});return 'deleted'}}),storage:v.storage});
+ await assert.rejects(s.deleteAccount('mail','password'),{code:'INVALID_REFRESH_TOKEN'});assert.equal(seen.length,0);
+ await s.login('mail','password',false,true);
+ await assert.rejects(s.deleteAccount('mail','mala'),{code:'INVALID_LOGIN_CREDENTIALS'});assert.ok(v.value());
+ refuse=false;assert.deepEqual(await s.deleteAccount('mail','password'),{status:'deleted',cleared:true});
+ assert.deepEqual(seen.at(-1),['u','mail','password']);assert.equal(v.value(),null);assert.equal(await s.restore(),null);
+});
+test('MX-30 cuenta eliminada con almacén bloqueado avisa para reintentar',async()=>{
+ const v=vault();v.storage.remove=async()=>{throw Error('locked')};
+ const s=createSession({client:client({deleteAccount:async()=>'deleted'}),storage:v.storage});
+ await s.login('mail','password',false,true);
+ assert.deepEqual(await s.deleteAccount('mail','password'),{status:'deleted',cleared:false});
+});

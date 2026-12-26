@@ -84,6 +84,18 @@ function createSession({client,storage=null}){
   ++epoch;memory=null;remembered=false;signedOut=true;
   return run(async()=>{try{await clear()}catch{throw error('SESSION_STORAGE')}});
  }
- return {available:async()=>{try{return await usable()}catch{return false}},login,google,restore,logout};
+ // La identidad se elimina primero; solo después se cierra la sesión local.
+ function deleteAccount(email,password){
+  const version=epoch;
+  return run(async()=>{
+   if(version!==epoch||!memory)throw error('INVALID_REFRESH_TOKEN');
+   if(memory.provider!=='password')throw error('OPERATION_NOT_ALLOWED');
+   await client.deleteAccount(memory.uid,email,password);
+   ++epoch;memory=null;remembered=false;signedOut=true;
+   try{await clear();return {status:'deleted',cleared:true}}
+   catch{return {status:'deleted',cleared:!storage}}
+  });
+ }
+ return {available:async()=>{try{return await usable()}catch{return false}},login,google,restore,logout,deleteAccount};
 }
 module.exports={SLOT,cleanRecord,createSession};
