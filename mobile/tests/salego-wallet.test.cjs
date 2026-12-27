@@ -352,3 +352,12 @@ test('MX-68 Inicio resume la comuna guardada en una línea',()=>{
  const two=home(['la-florida','gtd']);assert.equal(two.id,'');assert.equal(two.title,'La Florida y Gtd');assert.ok(two.count>one.count);
  assert.equal(home(['la-florida','gtd','renca']).title,'Tus tarjetas guardadas');
 });
+test('MX-70 la ficha dice en palabras qué días sirve',()=>{
+ const core=require('../src/salego/core'),d=(days,more={},today='2026-12-27')=>core.daysText({days,...more},today);
+ assert.equal(d([0,1,2,3,4,5,6]),'Todos los días');assert.equal(d([1,2,3,4,5]),'Lunes a viernes');assert.equal(d([1,2]),'Lunes y martes');
+ assert.equal(d([0]),'Domingo');assert.equal(d([5,6,0]),'Viernes a domingo');assert.equal(d([1,3,5]),'Lunes, miércoles y viernes');
+ assert.equal(d([]),'Confírmalos en la fuente');assert.equal(d([1],{day_unknown59:true}),'Confírmalos en la fuente');
+ assert.equal(d([],{dates:['2027-01-05','2027-01-12']}),'Solo el 05/01 y 12/01');assert.equal(d([],{dates:['2027-01-05','2027-01-12']},'2027-01-06'),'Solo el 12/01');
+ const jan=[...Array(10)].map((_,i)=>'2027-01-'+String(i+1).padStart(2,'0'));
+ assert.equal(d([],{dates:jan,start:'2027-01-01',end:'2027-01-10'}),'Todos los días');assert.equal(d([],{dates:jan,start:'2027-01-01',end:'2027-01-20'}),'Confírmalos en la fuente');assert.equal(d([1,2],{excluded_dates:['2027-01-04']}),'Lunes y martes, con fechas excluidas');
+});

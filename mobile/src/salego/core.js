@@ -119,4 +119,29 @@ function capText(o){
  const amount=Number([...amounts][0]),unit=found.length===1&&found[0][2]?found[0][2].toLowerCase().replace(/\s+/g,' '):'';
  return amount>0?money(amount)+unit:'';
 }
-module.exports={reviewFor,day,eligible,availability,merged,select,coupon,percent,money,norm,safeURL,locations,capLabel:life.capLabel,capText,eventLabels:life.eventLabels};
+// Días en que sirve, en palabras. Si la ficha no los trae claros, lo dice en vez de suponer.
+const WEEK=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function daysText(o,today=day()){
+ const listed=Array.isArray(o.days)&&o.days.length>0&&o.days.every(d=>Number.isInteger(d)&&d>=0&&d<=6);
+ const dates=Array.isArray(o.dates)&&o.dates.length>0&&o.dates.every(life.valid);
+ if(o.day_unknown59||(!listed&&!dates))return 'Confírmalos en la fuente';
+ const join=list=>list.length<2?list.join(''):list.slice(0,-1).join(', ')+' y '+list[list.length-1];
+ const except=Array.isArray(o.excluded_dates)&&o.excluded_dates.length?', con fechas excluidas':'';
+ const up=v=>v.charAt(0).toUpperCase()+v.slice(1);
+ if(dates){const every=[...new Set(o.dates)].sort(),next=every.filter(d=>d>=today),all=next.length?next:every;
+  // Lista larga: se resume por día de la semana solo si calza exacto con toda la vigencia;
+  // si no, puede ser solo la ventana que revisamos y no una regla del banco.
+  if(every.length>4){
+   const wd=d=>new Date(d+'T12:00:00Z').getUTCDay(),used=new Set(every.map(wd)),span=[];
+   if(life.valid(o.start)&&life.valid(o.end))for(let t=Date.parse(o.start);t<=Date.parse(o.end)&&span.length<800;t+=86400000)span.push(new Date(t).toISOString().slice(0,10));
+   const expected=span.filter(d=>used.has(wd(d)));
+   if(expected.length===every.length&&expected.every((d,i)=>d===every[i]))return daysText({days:[...used],excluded_dates:o.excluded_dates});
+   return 'Confírmalos en la fuente';
+  }
+  return 'Solo el '+join(all.map(d=>d.slice(8)+'/'+d.slice(5,7)))}
+ const days=[...new Set(o.days)].map(d=>d||7).sort((a,b)=>a-b);
+ if(days.length===7)return 'Todos los días'+except;
+ const run=days.length>2&&days.every((d,i)=>!i||d===days[i-1]+1);
+ return up(run?WEEK[days[0]]+' a '+WEEK[days[days.length-1]%7]:join(days.map(d=>WEEK[d%7])))+except;
+}
+module.exports={daysText,reviewFor,day,eligible,availability,merged,select,coupon,percent,money,norm,safeURL,locations,capLabel:life.capLabel,capText,eventLabels:life.eventLabels};

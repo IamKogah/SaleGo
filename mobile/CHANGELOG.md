@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-70 · Ficha, Mi cuenta y Favoritos más livianos
+
+- La ficha de cada descuento dice en palabras qué días sirve («Domingo», «Lunes a viernes»). Si el dato no es claro, pide confirmarlo en la fuente.
+- Condiciones largas y listas de locales quedan resumidas, con «Leer todo» y «Ver los N locales». Simular y comparar pasan a «Más opciones».
+- Mi cuenta: una sola lista de ajustes, sin repetir accesos que ya están en la barra o el menú.
+- Favoritos: los filtros por fecha aparecen con más de 5 guardados o si hay alguno por verificar.
+
 ## 27/12/2026 — MX-69 · Mi ahorro, Mis beneficios e Inicio más livianos
 
 - Mi ahorro: resumen, gastos y movimientos primero; los accesos van al final en líneas simples. La meta es una línea hasta que la defines. Sin compras o ingresos no se muestran bloques vacíos. «Quitar» un ingreso aparece al abrirlo.

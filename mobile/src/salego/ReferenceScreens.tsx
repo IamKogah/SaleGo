@@ -82,7 +82,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
    <Row><View style={{flex:1}}><SearchField p={p} label="Buscar favoritos" placeholder="Buscar en favoritos" value={q} onChange={setQ}/></View><Pressable accessibilityRole="button" accessibilityLabel="Filtrar favoritos" accessibilityState={{expanded:filters}} onPress={()=>setFilters(!filters)} style={pressed({width:48,height:48,borderRadius:24,borderWidth:1,borderColor:only||bank||cat?p.gold:p.line,backgroundColor:p.surface,alignItems:'center',justifyContent:'center'})}><RefIcon name="filter" color={only||bank||cat?p.gold:p.ink} size={20}/></Pressable></Row>
    {filters&&<Panel p={p}><Check p={p} label="Solo mis bancos" checked={only} onPress={()=>setOnly(!only)}/><Choice p={p} label="Banco" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.bank))])]} value={bank} onChange={setBank}/><Choice p={p} label="Rubro" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.category))])]} value={cat} onChange={setCat}/></Panel>}
   </>}
-  {favs.length>1&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{[['all','Todos'],['today','Hoy'],['week','7 días'],['month','Este mes'],['archived','Por verificar']].filter(([v])=>v==='all'||v===period||experience.favoriteView(favs,v,today).length>0).map(([v,t])=><RButton key={v} p={p} title={t} active={period===v} onPress={()=>setPeriod(v)}/>)}</View>}
+  {(favs.length>5||period!=='all'||experience.favoriteView(favs,'archived',today).length>0)&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{[['all','Todos'],['today','Hoy'],['week','7 días'],['month','Este mes'],['archived','Por verificar']].filter(([v])=>v==='all'||v===period||experience.favoriteView(favs,v,today).length>0).map(([v,t])=><RButton key={v} p={p} title={t} active={period===v} onPress={()=>setPeriod(v)}/>)}</View>}
   {rows.length?<Grid>{rows.slice(0,limit).map(renderCoupon)}</Grid>:<Empty p={p} icon="search" title="Nada por aquí" text="Prueba otro período o quita los filtros." action="Quitar filtros" onPress={reset}/>}
   {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+15)}/>}
   </>}
@@ -188,23 +188,31 @@ function Disclosure({p,title,children,sub}:{p:Palette;title:string;children:Reac
  const [open,setOpen]=useState(false);
  return <View style={{gap:12}}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>setOpen(!open)} style={[ui.row,{minHeight:44}]}><View style={{flex:1}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>{title}</RText>{sub&&<Hint p={p}>{sub}</Hint>}</View><RefIcon name={open?'down':'right'} color={p.muted} size={18}/></Pressable>{open&&children}</View>;
 }
-export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,openGogo,goSavings,build,subscriptions,updateSubscriptions,goBenefits,goWallet,goWatch,authProfile,setAuthProfile,businessWorkspace,updateBusiness,audience:chosen,setAudience,openOnboarding,onBusinessJump,authRestoring,authIssue,retryAuth}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:ThemeId;openAppearance:()=>void;openGogo?:()=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void;goWallet:()=>void;goWatch?:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void;businessWorkspace:BusinessWorkspace;updateBusiness:(f:(v:BusinessWorkspace)=>BusinessWorkspace)=>void;audience:Audience;setAudience:(v:Audience)=>void;openOnboarding?:()=>void;onBusinessJump:(y:number)=>void;authRestoring:boolean;authIssue:string;retryAuth:()=>void}){
+export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,openGogo,build,subscriptions,updateSubscriptions,goWatch,authProfile,setAuthProfile,businessWorkspace,updateBusiness,audience:chosen,setAudience,openOnboarding,onBusinessJump,authRestoring,authIssue,retryAuth}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:ThemeId;openAppearance:()=>void;openGogo?:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goWatch?:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void;businessWorkspace:BusinessWorkspace;updateBusiness:(f:(v:BusinessWorkspace)=>BusinessWorkspace)=>void;audience:Audience;setAudience:(v:Audience)=>void;openOnboarding?:()=>void;onBusinessJump:(y:number)=>void;authRestoring:boolean;authIssue:string;retryAuth:()=>void}){
  const audience:Audience=openBeta?'personas':chosen;
  const [name,setName]=useState(extra.name),[editingName,setEditingName]=useState(false),[showPlans,setShowPlans]=useState(false),[feedback,setFeedback]=useState(false),[mood,setMood]=useState('');
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7));
  const person=subscriptionCore.subscriptionView(subscriptions,'personas',today);
  const divide=<View style={{height:1,backgroundColor:p.line}}/>;
  const sendOpinion=(send:()=>void)=>mood||extra.feedback.trim()?send():Alert.alert('Elige una opción o escribe tu opinión');
- const setup=<Panel p={p} style={{paddingVertical:3,gap:3}}>
-   {!!openOnboarding&&<><NavigationRow p={p} icon="user" title="Personalizar SaleGo" subtitle="Bancos, intereses y membresías" onPress={openOnboarding}/>{divide}</>}
-   <NavigationRow p={p} icon="settings" title="Apariencia" subtitle={themeCore.themeLabel(theme)} onPress={openAppearance}/>
-   {openGogo&&<NavigationRow p={p} icon="gogo" title="Gogo" subtitle="Mascota flotante y animaciones" onPress={openGogo}/>}
+ const setup=<Panel p={p} style={{paddingVertical:3,gap:0}}>
+   {audience==='personas'&&<ListRow p={p} first icon="user" title="Tu nombre" detail={extra.name||'Sin agregar'} onPress={()=>{setName(extra.name);setEditingName(v=>!v)}}/>}
+   {audience==='personas'&&editingName&&<View style={{gap:10,paddingBottom:14}}>
+    <Input p={p} label="Nombre visible" value={name} onChange={setName} maxLength={60}/>
+    <Hint p={p}>Así te saludamos en Inicio. No cambia tu identidad ni tu correo de acceso.</Hint>
+    <RButton p={p} primary title="Guardar perfil" onPress={()=>{patch(x=>({...x,name:name.trim()}));setEditingName(false)}}/>
+    <RButton p={p} title="Cancelar" onPress={()=>setEditingName(false)}/>
+   </View>}
+   {!!openOnboarding&&<ListRow p={p} first={audience!=='personas'} icon="benefits" title="Personalizar SaleGo" onPress={openOnboarding}/>}
+   <ListRow p={p} first={!openOnboarding&&audience!=='personas'} icon="settings" title="Apariencia" detail={themeCore.themeLabel(theme)} onPress={openAppearance}/>
+   {openGogo&&<ListRow p={p} icon="gogo" title="Gogo" onPress={openGogo}/>}
+   {!!goWatch&&audience==='personas'&&<ListRow p={p} icon="bell" title="Comercios y avisos" onPress={goWatch}/>}
   </Panel>;
  return <>
   {openBeta?<Panel p={p} style={{gap:12,borderColor:p.gold}}>
    <Row style={{justifyContent:'space-between'}}><Head p={p}>Beta gratis</Head><RefIcon name="gogo" color={p.gold} size={25}/></Row>
-   <RText p={p} style={{fontSize:14.5,lineHeight:22}}>Usa todo sin pagar y sin crear una cuenta. Lo que anotes queda solo en este navegador: si borras sus datos o cambias de equipo, se pierde.</RText>
-   <RButton p={p} primary title="Compartir SaleGo" icon="share" onPress={()=>void shareText('Prueba SaleGo gratis: descuentos de tus bancos y control de gastos, sin crear una cuenta. '+globalThis.location?.origin)}/>
+   <RText p={p} style={{fontSize:14.5,lineHeight:22}}>Todo gratis y sin cuenta. Lo que anotes queda solo en este navegador: si borras sus datos, se pierde.</RText>
+   {!feedback&&<Row><RButton p={p} primary title="Compartir" icon="share" style={{flex:1}} onPress={()=>void shareText('Prueba SaleGo gratis: descuentos de tus bancos y control de gastos, sin crear una cuenta. '+globalThis.location?.origin)}/><RButton p={p} title="Dar mi opinión" style={{flex:1}} onPress={()=>setFeedback(true)}/></Row>}
    {feedback?<View style={{gap:12}}>
     <RText p={p} style={{fontWeight:'700'}}>¿Cómo te fue con SaleGo?</RText>
     <Segments p={p} value={mood} options={copy.MOODS} onChange={setMood}/>
@@ -212,27 +220,11 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
     <Hint p={p}>Se abre tu correo con el mensaje listo para {legal.CONTACT}. Si prefieres, compártela con quien te invitó.</Hint>
     <RButton p={p} primary title="Enviar por correo" onPress={()=>sendOpinion(()=>{Linking.openURL(copy.opinionMail(legal.CONTACT,mood,extra.feedback)).catch(()=>Alert.alert('No se pudo abrir tu correo','Escríbenos a '+legal.CONTACT))})}/>
     <RButton p={p} title="Compartir de otra forma" icon="share" onPress={()=>sendOpinion(()=>void shareText(copy.opinion(mood,extra.feedback)))}/>
-   </View>:<RButton p={p} title="Dar mi opinión" onPress={()=>setFeedback(true)}/>}
+   </View>:null}
   </Panel>:<Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false);setEditingName(false)}}/>}
   {audience==='personas'&&setup}
   {!openBeta&&<AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile} restoring={authRestoring} restoreIssue={authIssue} retryRestore={retryAuth} compact={audience==='negocios'}/>}
   {audience==='negocios'?<BusinessAccount p={p} today={today} authProfile={authProfile} workspace={businessWorkspace} update={updateBusiness} subscriptions={subscriptions} updateSubscriptions={updateSubscriptions} openWeb={()=>web('?empresas')} onJump={onBusinessJump}/>:<>
-  <Panel p={p} style={{gap:14}}>
-   <Row style={{gap:13}}><View style={{width:58,height:58,borderRadius:20,backgroundColor:p.active,alignItems:'center',justifyContent:'center'}}><Text style={{fontSize:25,fontWeight:'800',color:p.gold}}>{extra.name.trim().slice(0,1).toUpperCase()||'S'}</Text></View><View style={{flex:1,gap:4}}><RText p={p} style={{fontSize:22,fontWeight:'800'}}>{extra.name||'Tu perfil'}</RText><Hint p={p}>Perfil de este dispositivo</Hint></View></Row>
-   {divide}
-   {editingName?<View style={{gap:10}}>
-    <Input p={p} label="Nombre visible" value={name} onChange={setName} maxLength={60}/>
-    <Hint p={p}>Así te saludamos en Inicio. No cambia tu identidad ni tu correo de acceso.</Hint>
-    <RButton p={p} primary title="Guardar perfil" onPress={()=>{patch(x=>({...x,name:name.trim()}));setEditingName(false)}}/>
-    <RButton p={p} title="Cancelar" onPress={()=>setEditingName(false)}/>
-   </View>:<NavigationRow p={p} icon="user" title="Editar perfil" onPress={()=>{setName(extra.name);setEditingName(true)}}/>}
-  </Panel>
-  <Panel p={p} style={{gap:3}}>
-   <NavigationRow p={p} icon="benefits" title="Mis beneficios" subtitle="Bancos, tarjetas vecinales y telefonía" onPress={goBenefits}/>
-   {!!goWatch&&<>{divide}<NavigationRow p={p} icon="bell" title="Comercios y avisos" subtitle="Configura tus avisos personalizados" onPress={goWatch}/></>}
-   {divide}<NavigationRow p={p} icon="card" title="Mi billetera" subtitle="Administra tus tarjetas y membresías" onPress={goWallet}/>
-   {divide}<NavigationRow p={p} icon="wallet" title="Mi ahorro" subtitle={core.money(summary.saved)+' de ahorro registrado este mes'} onPress={goSavings}/>
-  </Panel>
   {!store&&<Panel p={p} style={{gap:11,borderColor:p.gold}}>
    <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>Suscripción</Head><RText p={p} style={{fontWeight:'800',color:p.gold}}>SaleGo Free · local</RText><Hint p={p}>Planes desde $1.990 / mes</Hint></View><RefIcon name="card" color={p.gold} size={30}/></Row>
    {person?.demo&&<Hint p={p}>Personas: {subscriptionCore.plan(person.demo.planId)?.name} · {person.demoStatus==='expired'?'simulación finalizada':'simulación guardada'}</Hint>}
@@ -242,13 +234,10 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
   {!store&&showPlans&&<SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={()=>web()} audience="personas"/>}
   </>}
   {audience==='negocios'&&setup}
-  <Panel p={p} style={{gap:14}}>
-   <Head p={p}>Preferencias</Head>
-   {audience==='personas'&&<><Disclosure p={p} title="Intereses" sub="Personaliza el orden de tus beneficios"><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></Disclosure>{divide}</>}
-   <Disclosure p={p} title={openBeta?"Tus datos":"Privacidad y sesión"} sub="Datos almacenados en este dispositivo"><Hint p={p}>{openBeta?'Tu billetera, favoritos, ahorro y preferencias se guardan solo en este navegador. No pedimos credenciales bancarias ni números de tarjeta.':<>Tu billetera, favoritos, ahorro, borradores comerciales y preferencias no se sincronizan ni se vinculan al correo. {store?'La cuenta usa Firebase Authentication, de Google.':'El acceso de pruebas usa Firebase Authentication.'} Recordar sesión usa almacenamiento cifrado opcional; nunca vincula tus datos de la app a la identidad. No pedimos credenciales bancarias ni números de tarjeta.</>}</Hint><Hint p={p}>Versión del catálogo {build}</Hint></Disclosure>
-  </Panel>
   <Panel p={p} style={{gap:10}}>
-   <Head p={p}>Ayuda y más</Head>
+   {audience==='personas'&&<><Disclosure p={p} title="Mis intereses"><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></Disclosure>{divide}</>}
+   <Disclosure p={p} title={openBeta?"Tus datos":"Privacidad y sesión"}><Hint p={p}>{openBeta?'Tu billetera, favoritos, ahorro y preferencias se guardan solo en este navegador. No pedimos credenciales bancarias ni números de tarjeta.':<>Tu billetera, favoritos, ahorro, borradores comerciales y preferencias no se sincronizan ni se vinculan al correo. {store?'La cuenta usa Firebase Authentication, de Google.':'El acceso de pruebas usa Firebase Authentication.'} Recordar sesión usa almacenamiento cifrado opcional; nunca vincula tus datos de la app a la identidad. No pedimos credenciales bancarias ni números de tarjeta.</>}</Hint><Hint p={p}>Versión del catálogo {build}</Hint></Disclosure>
+   {divide}
    {!store&&<><NavigationRow p={p} icon="arrow" title="Abrir beta web" subtitle="Acceso independiente" onPress={()=>web()}/>{divide}</>}
    <LegalRow p={p}/>
    {!openBeta&&<>{divide}<NavigationRow p={p} icon="settings" title="Críticas y mejoras" onPress={()=>setFeedback(v=>!v)}/></>}

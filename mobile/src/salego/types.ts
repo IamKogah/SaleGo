@@ -11,7 +11,7 @@ export const dataset:Catalog = require('./catalog-data').dataset;
 export const brand:{dark:string;light:string;banks:Record<string,BankAsset>} = require('./generated/brand.json');
 export const core: {
  norm:(value:unknown)=>string; day:()=>string; merged:(data:Catalog,t?:string)=>Benefit[]; eligible:(o:Benefit,t?:string)=>boolean;
- availability:(o:Benefit,t?:string)=>{label:string;today:boolean}; select:(rows:Benefit[],filters:Filters,t?:string)=>Benefit[];
+ daysText:(o:Benefit,t?:string)=>string; availability:(o:Benefit,t?:string)=>{label:string;today:boolean}; select:(rows:Benefit[],filters:Filters,t?:string)=>Benefit[];
  coupon:(o:Benefit)=>{prefix:string;amount:string;label:string}; money:(n:number)=>string;
  percent:(o:Benefit)=>number|null; locations:(o:Benefit,l:Location[])=>Location[];
  safeURL:(url:string)=>boolean; capLabel:(o:Benefit)=>string; capText:(o:Benefit)=>string; eventLabels:(o:Benefit)=>string[];

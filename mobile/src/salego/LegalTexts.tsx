@@ -5,7 +5,7 @@ import {Modal,ScrollView} from 'react-native';
 
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Ionicons from './Glyph';
-import {Head,Hint,NavigationRow,Palette,Panel,RButton,Row,RText,Segments} from './ReferenceUI';
+import {Head,Hint,Palette,Panel,RButton,RefIcon,Row,RText,Segments} from './ReferenceUI';
 import {LegalDoc,legal} from './legal-types';
 import {openBeta} from './build-mode';
 
@@ -24,7 +24,7 @@ function LegalModal({p,doc,onChange,onClose}:{p:Palette;doc:LegalDoc;onChange:(v
 }
 export function LegalRow({p}:{p:Palette}){
  const [doc,setDoc]=useState<LegalDoc|null>(null);
- return <><NavigationRow p={p} icon="check" title={openBeta?"Sobre esta beta":"Privacidad y términos"} subtitle={openBeta?"Qué se guarda y qué debes saber":"Qué datos usamos y las reglas de SaleGo"} onPress={()=>setDoc('privacy')}/>{doc&&<LegalModal p={p} doc={doc} onChange={setDoc} onClose={()=>setDoc(null)}/>}</>;
+ return <><Pressable accessibilityRole="button" onPress={()=>setDoc('privacy')} style={{minHeight:44,flexDirection:'row',alignItems:'center'}}><RText p={p} style={{flex:1,fontSize:14,fontWeight:'700'}}>{openBeta?'Sobre esta beta':'Privacidad y términos'}</RText><RefIcon name="right" color={p.muted} size={18}/></Pressable>{doc&&<LegalModal p={p} doc={doc} onChange={setDoc} onClose={()=>setDoc(null)}/>}</>;
 }
 export function LegalLink({p,title,start}:{p:Palette;title:string;start:LegalDoc}){
  const [doc,setDoc]=useState<LegalDoc|null>(null);
