@@ -54,10 +54,16 @@ function merged(data, today=day()) {
   }
   return out;
 }
+// La capa móvil admite devoluciones con los mismos requisitos que el catálogo web: revisadas y marcadas como tales.
+// Se siguen mostrando como devolución y nunca entran a cálculos de descuento.
+function classify(o,t) {
+  const mobileCashback=o.reward_kind==='cashback'&&/^mob70-[a-z0-9-]+$/.test(o.id)&&o.manual696===true&&o.reviewed_cashback===true;
+  return life.classify(mobileCashback?{...o,reward_kind:'direct'}:o,t);
+}
 function eligible(o,t=day()) {
   if(!validOffer(o)||!life.valid(t)||!life.valid(o.checked)||o.checked>t||Date.parse(t)-Date.parse(o.checked)>7*86400000)return false;
   if(o.required_plan||o.plan_required||o.paid_only===true||o.private===true)return false;
-  return ['active','expiring','future'].includes(life.classify(o,t));
+  return ['active','expiring','future'].includes(classify(o,t));
 }
 function availability(o,t=day()) {
   if(!eligible(o,t))return {label:'Por verificar',today:false};

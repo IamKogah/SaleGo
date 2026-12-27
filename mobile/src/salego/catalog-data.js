@@ -4,6 +4,7 @@ const generated = require('./generated/catalog.json');
 const additions = require('./offers-2026-12-25.json');
 const januaryAdditions = require('./offers-2026-12-25-b.json');
 const essentialsAdditions = require('./offers-2026-12-25-c.json');
+const rutpayAdditions = require('./offers-2026-12-26.json');
 
 // A verified mobile-only layer; never write into the generated web snapshot.
 // On a later sync, defer a matching store to the generated source until its
@@ -24,4 +25,4 @@ function withMobileOffers(snapshot, batch = additions) {
   }
   return {...snapshot, base:[...snapshot.base,...extra]};
 }
-module.exports = {withMobileOffers, dataset:withMobileOffers(withMobileOffers(withMobileOffers(generated),januaryAdditions),essentialsAdditions)};
+module.exports = {withMobileOffers, dataset:[additions,januaryAdditions,essentialsAdditions,rutpayAdditions].reduce((data,batch)=>withMobileOffers(data,batch),generated)};

@@ -408,7 +408,7 @@ test('MX-09 distingue calendario observado, condiciones de farmacia y combustibl
  assert.equal(core.eligible(byId['mach696-copec-credito'],'2027-01-01'),false);
 });
 test('MX-09 integra dos fichas nuevas, una de enero y otra de día único en diciembre',()=>{
- const effective=combined.dataset, prev=combined.withMobileOffers(combined.withMobileOffers(ds),januaryAdditions);
+ const prev=combined.withMobileOffers(combined.withMobileOffers(ds),januaryAdditions), effective=combined.withMobileOffers(prev,essentialsAdditions);
  assert.equal(effective.base.length,ds.base.length+19);
  assert.deepEqual(effective.base.slice(0,ds.base.length),ds.base);
  assert.equal(effective.hash,ds.hash);

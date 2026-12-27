@@ -71,3 +71,15 @@ test('MX-48 el resumen separa lo que sigue, lo que termina y lo que falta revisa
  const core={merged:()=>rows,eligible:(o,d)=>d<=o.end&&d<=o.seen};
  assert.deepEqual(summary(core,null,{0:{level:'manual'}},'2026-12-26'),{later:'2027-01-02',banks:{'Itaú':{hoy:3,siguen:1,terminan:1,sin_revisar:1,a_mano:1}}});
 });
+test('MX-49 los beneficios de Rutpay entran completos y respetan sus fechas',()=>{
+ const c=require('../src/salego/core'),{dataset}=require('../src/salego/catalog-data'),batch=require('../src/salego/offers-2026-12-26.json');
+ const rows=c.merged(dataset,'2026-12-26'),by=Object.fromEntries(rows.map(o=>[o.id,o]));
+ for(const o of batch.entries)assert.ok(by[o.id]&&c.eligible(by[o.id],'2026-12-26'),o.id);
+ assert.equal(c.availability(by['mob70-bancoestado-unimarc'],'2026-12-26').today,false);
+ assert.equal(c.availability(by['mob70-bancoestado-unimarc'],'2026-12-29').today,true);
+ assert.equal(c.eligible(by['mob70-rutpay-cinepolis'],'2027-01-01'),false);
+ assert.equal(c.eligible(by['mob70-rutpay-ferias-libres'],'2027-01-01'),true);
+ const cash=by['mob70-rutpay-ferias-libres'];
+ assert.equal(c.coupon(cash).label,'Devolución');assert.equal(c.percent(cash),null);
+ assert.equal(c.eligible({...cash,reviewed_cashback:false},'2026-12-26'),false);
+});

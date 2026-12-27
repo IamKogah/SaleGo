@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-49 · Rutpay y búsqueda de enero
+
+- Se revisaron fuentes oficiales de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago buscando enero de 2027. Al 26/12 no se encontró un calendario de enero publicado por ninguno. No se extendió ninguna fecha.
+- Cinco beneficios de la página oficial de Rutpay (`offers-2026-12-26.json`): devolución de $5.000 en ferias libres hasta el 31/01/2027, y Cinépolis, Cineplanet, Librería Nacional y Unimarc hasta el 31/12/2026.
+- La capa móvil admite devoluciones revisadas; se muestran como devolución y no entran a cálculos de descuento.
+- Pruebas 268/268 (1 nueva; MX-09 pasa a comparar solo su propio lote), tipos sin errores y compilación web correcta. Sin dependencias nuevas, cobros ni despliegue.
+
 ## 26/12/2026 — MX-48 · Panel que avisa y resume
 
 - `revisar-carpeta.cjs`: antes de las pruebas, el panel detecta una actualización de Git a medias, nombra los archivos y se detiene. También avisa si `git pull` trae otra rama. Solo lee.
