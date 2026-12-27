@@ -13,16 +13,16 @@ const Context=createContext<Drawn|null>(null);
 export const FONTS={title:'SaleGoCrayonTitle',bold:'SaleGoCrayonBold',body:'SaleGoCrayonBody'};
 export const useDrawn=()=>useContext(Context);
 let loading:Promise<void>|null=null,loaded=false;
-export function DrawnProvider({p,children}:{p:Palette;children:React.ReactNode}){
+export function DrawnProvider({p,letters=true,children}:{p:Palette;letters?:boolean;children:React.ReactNode}){
  const [fonts,setFonts]=useState(loaded),on=!!p.crayon;
  useEffect(()=>{
-  if(!on||loaded)return;
+  if(!on||!letters||loaded)return;
   let live=true;
   // La letra se descarga solo al elegir esta apariencia. Si falla, queda la letra normal.
   (loading??=loadAsync({[FONTS.title]:require('../../assets/crayon/FingerPaint_400Regular.ttf'),[FONTS.bold]:require('../../assets/crayon/GochiHand_400Regular.ttf'),[FONTS.body]:require('../../assets/crayon/Schoolbell_400Regular.ttf')}).then(()=>{loaded=true}).catch(()=>{loading=null})).then(()=>{if(live&&loaded)setFonts(true)});
   return()=>{live=false};
- },[on]);
- const value=useMemo(()=>on?{p,fonts}:null,[on,p,fonts]);
+ },[on,letters]);
+ const ready=fonts||loaded,value=useMemo(()=>on?{p,fonts:ready}:null,[on,p,ready]);
  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 // Con letra clara encima, el grano del crayón va más suave para que se lea bien.

@@ -10,7 +10,7 @@ import {Palette,ThemeId,themeCore} from './theme-types';
 
 // Miniature screen previews use exactly the same colors as the actual app.
 function ThemePreview({p}:{p:Palette}){
- return <DrawnProvider p={p}><View pointerEvents="none" style={{width:65,height:64,borderRadius:11,overflow:'hidden',backgroundColor:p.bg,borderColor:p.line,borderWidth:1,padding:5,gap:3}}>
+ return <DrawnProvider p={p} letters={false}><View pointerEvents="none" style={{width:65,height:64,borderRadius:11,overflow:'hidden',backgroundColor:p.bg,borderColor:p.line,borderWidth:1,padding:5,gap:3}}>
   <SvgXml xml={p.crayon?crayonCore.redraw(themeCore.logoSvg(brand,p),4):themeCore.logoSvg(brand,p)} width={45} height={16}/>
   <View style={{flex:1,backgroundColor:p.surface,borderRadius:5,borderColor:p.line,borderWidth:1,padding:3,gap:3}}>
    <View style={{width:'60%',height:3,borderRadius:2,backgroundColor:p.muted}}/>
