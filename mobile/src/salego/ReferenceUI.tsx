@@ -8,7 +8,7 @@ import {SvgXml} from 'react-native-svg';
 
 import type {Palette} from './theme-types';
 import {copy} from './copy-types';
-import {crayonCore} from './crayon-types';
+import {craftCore} from './craft-types';
 export type {Palette} from './theme-types';
 const shapes={
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/>',
@@ -47,7 +47,8 @@ const shapes={
 export type RefIconName=keyof typeof shapes;
 export function RefIcon({name,color,size=22,filled=false}:{name:RefIconName;color:string;size?:number;filled?:boolean}){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="'+(filled?color:'none')+'" stroke="'+color+'" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+shapes[name].replace(/currentColor/g,color)+'</svg>';
- return <SvgXml xml={useDrawn()?crayonCore.redraw(svg,.6,.8):svg} width={size} height={size}/>;
+ const drawn=useDrawn();
+ return <SvgXml xml={drawn?craftCore.art(drawn.craft.kind,svg):svg} width={size} height={size}/>;
 }
 // Respuesta visual al tocar, igual en toda la app.
 export const pressed=(style:any,scale=.98)=>(state:{pressed:boolean})=>[style,state.pressed&&{opacity:.72,transform:[{scale}]}];

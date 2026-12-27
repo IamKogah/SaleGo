@@ -2,6 +2,15 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-57 · Una apariencia para cada mes
+
+- Nueve apariencias nuevas: San Valentín, Vuelta a clases, Pascua, Día de la Madre, Día del Padre, Invierno, Fiestas Patrias, Halloween y Videojuego retro. Año Nuevo suma fuegos artificiales y Navidad, luces y galletas.
+- Cada una usa un material propio: papel, cuaderno, acuarela, bordado, plano, lana, papel picado, telarañas o píxeles. `craft-core.js` calcula los trazos, `seasonal-art.js` tiene los dibujos originales y `theme-season.js`, los colores.
+- Apariencia ahora separa «Siempre» y «Para cada mes». Ninguna se activa sola.
+- Se eligieron letras con números claros para los montos. Los logos y nombres de bancos no cambian. Gogo usa su traje en Fiestas Patrias, Halloween, Navidad y Año Nuevo.
+- Trece letras de uso libre, con licencias en `assets/craft`; en la web se descargan solo al elegir cada apariencia. Sin dependencias nuevas.
+- Pruebas 282/282, con contraste revisado en las diez apariencias dibujadas; tipos sin errores; web e iPhone compilan. Falta probarlas en un iPhone real.
+
 ## 27/12/2026 — MX-56 · Apariencia Día del Niño, con crayones
 
 - Nueva apariencia manual: tarjetas, botones, líneas, íconos, logo, títulos y fondo se redibujan con trazo de crayón y letra infantil. Gogo conserva sus colores y accesorios, con contorno dibujado.

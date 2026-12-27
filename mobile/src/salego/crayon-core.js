@@ -113,4 +113,4 @@ function frame(w,h,radius,seed){
  });
 }
 function rule(length,seed){length=Math.round(length);return remember(['r',length,seed].join('|'),()=>trace(shake(spread([[1,3],[length-1,3]],24),1.1,random(seed)),false))}
-module.exports={hash,random,points,rough,redraw,frame,rule};
+module.exports={hash,random,points,rough,redraw,frame,rule,trace,shake,spread};

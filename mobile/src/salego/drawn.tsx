@@ -2,34 +2,62 @@ import React,{createContext,useContext,useEffect,useMemo,useState} from 'react';
 import {Image,LayoutChangeEvent,Pressable as NativePressable,StyleSheet,View as NativeView} from 'react-native';
 import {LinearGradient as NativeGradient} from 'expo-linear-gradient';
 import {loadAsync} from 'expo-font';
-import Svg,{Path,SvgXml} from 'react-native-svg';
+import Svg,{G,Path,SvgXml} from 'react-native-svg';
 import {crayonCore} from './crayon-types';
-import type {Palette} from './theme-types';
+import {craftCore,Layer,seasonalArt} from './craft-types';
+import type {Craft,Palette} from './theme-types';
 
-// Modo crayón. View, Pressable y LinearGradient de aquí son los normales, salvo en una apariencia
-// con «crayon»: entonces cada tarjeta, botón y línea se redibuja a mano con sus mismos colores.
-type Drawn={p:Palette;fonts:boolean};
+// Apariencias hechas a mano. View, Pressable y LinearGradient de aquí son los normales, salvo en una
+// apariencia con «craft»: entonces cada tarjeta, botón y línea se rehace con su material y sus mismos colores.
+type Drawn={p:Palette;craft:Craft;fonts:boolean};
 const Context=createContext<Drawn|null>(null);
-export const FONTS={title:'SaleGoCrayonTitle',bold:'SaleGoCrayonBold',body:'SaleGoCrayonBody'};
 export const useDrawn=()=>useContext(Context);
-let loading:Promise<void>|null=null,loaded=false;
+// Los números deben leerse sin dudas: por eso Retro usa letras con un 5 y un 0 bien claros.
+// Letra de cada apariencia: [archivo, escala]. Lo que no aparece usa la letra normal del teléfono.
+type Face=readonly [string,number];
+export const FONTSETS:Record<string,{title:Face;bold?:Face;body?:Face}>={
+ crayon:{title:['FingerPaint',.94],bold:['GochiHand',1.12],body:['Schoolbell',1.14]},
+ school:{title:['PermanentMarker',.88],bold:['GochiHand',1.12],body:['Schoolbell',1.14]},
+ valentine:{title:['Satisfy',1.16]},mother:{title:['Courgette',.98]},
+ easter:{title:['BubblegumSans',1.1],bold:['BubblegumSans',1.14]},
+ father:{title:['ArchitectsDaughter',.98]},
+ winter:{title:['SnigletBold',.94]},
+ patrias:{title:['LondrinaSolid',1.14],bold:['LondrinaSolid',1.17]},
+ halloween:{title:['Creepster',1.14]},
+ retro:{title:['PressStart2P',.66],bold:['VT323',1.36],body:['VT323',1.3]},
+};
+export const family=(name:string)=>'SaleGo'+name;
+const FILES:Record<string,()=>number>={
+ FingerPaint:()=>require('../../assets/craft/FingerPaint_400Regular.ttf'),GochiHand:()=>require('../../assets/craft/GochiHand_400Regular.ttf'),Schoolbell:()=>require('../../assets/craft/Schoolbell_400Regular.ttf'),
+ PermanentMarker:()=>require('../../assets/craft/PermanentMarker_400Regular.ttf'),Satisfy:()=>require('../../assets/craft/Satisfy_400Regular.ttf'),Courgette:()=>require('../../assets/craft/Courgette_400Regular.ttf'),
+ BubblegumSans:()=>require('../../assets/craft/BubblegumSans_400Regular.ttf'),ArchitectsDaughter:()=>require('../../assets/craft/ArchitectsDaughter_400Regular.ttf'),SnigletBold:()=>require('../../assets/craft/Sniglet_800ExtraBold.ttf'),
+ LondrinaSolid:()=>require('../../assets/craft/LondrinaSolid_400Regular.ttf'),Creepster:()=>require('../../assets/craft/Creepster_400Regular.ttf'),PressStart2P:()=>require('../../assets/craft/PressStart2P_400Regular.ttf'),VT323:()=>require('../../assets/craft/VT323_400Regular.ttf'),
+};
+const TILES:Record<string,number>={grain:require('../../assets/craft/grain.png'),paper:require('../../assets/craft/paper.png'),linen:require('../../assets/craft/linen.png'),knit:require('../../assets/craft/knit.png'),grid:require('../../assets/craft/grid.png'),blue:require('../../assets/craft/blue.png'),scan:require('../../assets/craft/scan.png')};
+const loaded=new Set<string>(),loading=new Map<string,Promise<void>>();
+function loadSet(id:string){
+ if(!loading.has(id)){
+  const names=[...new Set(Object.values(FONTSETS[id]||{}).map(f=>f[0]))];
+  loading.set(id,loadAsync(Object.fromEntries(names.map(n=>[family(n),FILES[n]()]))).then(()=>{loaded.add(id)}).catch(()=>{loading.delete(id)}));
+ }
+ return loading.get(id)!;
+}
 export function DrawnProvider({p,letters=true,children}:{p:Palette;letters?:boolean;children:React.ReactNode}){
- const [fonts,setFonts]=useState(loaded),on=!!p.crayon;
+ const craft=p.craft,id=craft?.fonts||'',[,refresh]=useState(0);
  useEffect(()=>{
-  if(!on||!letters||loaded)return;
+  if(!id||!letters||loaded.has(id))return;
   let live=true;
-  // La letra se descarga solo al elegir esta apariencia. Si falla, queda la letra normal.
-  (loading??=loadAsync({[FONTS.title]:require('../../assets/crayon/FingerPaint_400Regular.ttf'),[FONTS.bold]:require('../../assets/crayon/GochiHand_400Regular.ttf'),[FONTS.body]:require('../../assets/crayon/Schoolbell_400Regular.ttf')}).then(()=>{loaded=true}).catch(()=>{loading=null})).then(()=>{if(live&&loaded)setFonts(true)});
+  // La letra se descarga solo al elegir esa apariencia. Si falla, queda la letra normal.
+  void loadSet(id).then(()=>{if(live)refresh(v=>v+1)});
   return()=>{live=false};
- },[on,letters]);
- const ready=fonts||loaded,value=useMemo(()=>on?{p,fonts:ready}:null,[on,p,ready]);
+ },[id,letters]);
+ const fonts=loaded.has(id),value=useMemo(()=>craft?{p,craft,fonts}:null,[p,craft,fonts]);
  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 // Con letra clara encima, el grano del crayón va más suave para que se lea bien.
 const deep=(c:string)=>/^#[0-9a-f]{6}$/i.test(c)&&(parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.59+parseInt(c.slice(5,7),16)*.11)<150;
 const clear=(c:unknown)=>!c||c==='transparent'||(typeof c==='string'&&/^#(?:[0-9a-f]{6}00|[0-9a-f]{3}0)$/i.test(c));
-const grain=require('../../assets/crayon/grain.png');
-export function Grain({opacity=.62,radius=0}:{opacity?:number;radius?:number}){return <Image source={grain} resizeMode="repeat" accessible={false} style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',opacity,borderRadius:radius}}/>}
+export function Tile({name,opacity=1,radius=0}:{name:string;opacity?:number;radius?:number}){return TILES[name]?<Image source={TILES[name]} resizeMode="repeat" accessible={false} style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',opacity,borderRadius:radius}}/>:null}
 type Look={fill:string;stroke:string;radius:number;bw:number;top:string};
 function read(style:any,p:Palette):Look|null{
  const s=StyleSheet.flatten(style)||{};
@@ -43,22 +71,21 @@ function read(style:any,p:Palette):Look|null{
  // Una caja blanca sobre papel necesita contorno para verse dibujada.
  return {fill,stroke:stroke&&stroke!==fill?stroke:(r>=12&&(fill===p.surface||fill===p.input)?p.line:''),radius:r,bw,top};
 }
-// Cada tarjeta toma un crayón distinto, siempre el mismo para el mismo tamaño y lugar.
-const crayon=(p:Palette,seed:number)=>p.crayon![seed%p.crayon!.length];
-function Sketch({look,size,p,id}:{look:Look;size:{w:number;h:number};p:Palette;id:string}){
- const {w,h}=size,seed=crayonCore.hash(id+Math.round(w/4)+look.fill);
- if(look.top&&!look.fill&&!look.stroke)return <NativeView pointerEvents="none" style={{position:'absolute',left:0,top:-3.5,width:w,height:6}}><Svg width={w} height={6}><Path d={crayonCore.rule(w,seed)} fill="none" stroke={crayon(p,seed)} strokeOpacity={.55} strokeWidth={2.2} strokeLinecap="round"/></Svg></NativeView>;
- if(h<=3||w<=3){const long=Math.max(w,h),flat=w>=h;return <NativeView pointerEvents="none" style={{position:'absolute',left:flat?0:-2.5,top:flat?-2.5:0,width:flat?w:6,height:flat?6:h}}><Svg width={flat?w:6} height={flat?6:h}><Path d={crayonCore.rule(long,seed)} transform={flat?undefined:'matrix(0 1 1 0 0 0)'} fill="none" stroke={crayon(p,seed)} strokeOpacity={.55} strokeWidth={2.2} strokeLinecap="round"/></Svg></NativeView>}
- const f=crayonCore.frame(w,h,look.radius,seed),white=look.fill===p.surface||look.fill===p.input||look.fill===p.bg,thin=Math.min(w,h)<34;
- const ink=look.stroke===p.line?crayon(p,seed):look.stroke;
+// Cada tarjeta toma una tinta distinta, siempre la misma para el mismo tamaño y lugar.
+const pick=(list:readonly string[],seed:number)=>list[seed%list.length];
+const Layers=({list}:{list:Layer[]})=><>{list.map((l,i)=><Path key={i} d={l.d} transform={l.dy?`translate(0 ${l.dy})`:undefined} fill={l.fill||'none'} fillOpacity={l.o} stroke={l.stroke||'none'} strokeOpacity={l.o} strokeWidth={l.w||0} strokeDasharray={l.dash} strokeLinecap={l.butt?'butt':'round'} strokeLinejoin={l.butt?'miter':'round'}/>)}</>;
+const VEIL:Record<string,[number,number,number]>={grain:[.75,.2,.5],paper:[.7,.6,1],linen:[.8,.5,.8],knit:[0,.8,.4]};
+function Sketch({look,size,d,id}:{look:Look;size:{w:number;h:number};d:Drawn;id:string}){
+ const {w,h}=size,{p,craft}=d,seed=crayonCore.hash(id+Math.round(w/4)+look.fill),tint=pick(craft.inks,seed);
+ const flat=w>=h,line=(length:number,style:object,turn=false)=><NativeView pointerEvents="none" style={[{position:'absolute'},style]}><Svg width={turn?6:length} height={turn?length:6}><G transform={turn?'matrix(0 1 1 0 0 0)':undefined}><Layers list={craftCore.rule(craft.kind,length,seed,tint)}/></G></Svg></NativeView>;
+ if(look.top&&!look.fill&&!look.stroke)return line(w,{left:0,top:-3.5,width:w,height:6});
+ if(h<=3||w<=3)return line(Math.max(w,h),{left:flat?0:-2.5,top:flat?-2.5:0,width:flat?w:6,height:flat?6:h},!flat);
+ const base=look.fill===p.surface||look.fill===p.input||look.fill===p.bg,dim=deep(look.fill);
+ const list=craftCore.layers(craft.kind,w,h,look.radius,seed,{fill:look.fill,stroke:look.stroke===p.line?tint:look.stroke,base,deep:dim,edge:craft.edges?pick(craft.edges,seed):craft.edge,paper:p.surface});
+ const veil=craft.texture&&look.fill?VEIL[craft.texture]?.[base?0:dim?1:2]:0;
  return <NativeView pointerEvents="none" style={{position:'absolute',left:-look.bw,top:-look.bw,width:w,height:h,zIndex:-1}}>
-  <Svg width={w} height={h} style={{position:'absolute'}}>
-   {!!look.fill&&<Path d={f.fill} fill={look.fill} fillOpacity={white?1:deep(look.fill)?.92:.78}/>}
-   {!!look.fill&&!white&&!!f.hatch&&<Path d={f.hatch} fill="none" stroke={look.fill} strokeOpacity={.75} strokeWidth={thin?3.4:6} strokeLinejoin="round" strokeLinecap="round"/>}
-   {!!look.stroke&&<Path d={f.line} fill="none" stroke={ink} strokeWidth={thin?1.8:2.8} strokeLinecap="round" strokeLinejoin="round"/>}
-   {!!look.stroke&&!thin&&<Path d={f.again} fill="none" stroke={ink} strokeOpacity={.5} strokeWidth={1.7} strokeLinecap="round"/>}
-  </Svg>
-  <Grain opacity={white?.75:deep(look.fill)?.2:.5} radius={look.radius}/>
+  <Svg width={w} height={h} style={{position:'absolute'}}><Layers list={list}/></Svg>
+  {!!veil&&<Tile name={craft.texture!} opacity={veil} radius={look.radius}/>}
  </NativeView>;
 }
 function useSketch(style:any,onLayout:((e:LayoutChangeEvent)=>void)|null|undefined){
@@ -68,7 +95,7 @@ function useSketch(style:any,onLayout:((e:LayoutChangeEvent)=>void)|null|undefin
  const measure=(e:LayoutChangeEvent)=>{const {width:w,height:h}=e.nativeEvent.layout;setSize(v=>v&&Math.abs(v.w-w)<.6&&Math.abs(v.h-h)<.6?v:{w,h});onLayout?.(e)};
  const tiny=!!size&&Math.max(size.w,size.h)<13&&Math.min(size.w,size.h)>3;
  const hide=look&&size&&!tiny?{...(look.fill||!clear((StyleSheet.flatten(style)||{}).backgroundColor)?{backgroundColor:'transparent'}:null),borderColor:'transparent',borderTopColor:'transparent'}:null;
- return {measure,hide,art:look&&size&&!tiny?<Sketch look={look} size={size} p={drawn.p} id={id}/>:null};
+ return {measure,hide,art:look&&size&&!tiny?<Sketch look={look} size={size} d={drawn} id={id}/>:null};
 }
 export function View({style,onLayout,children,...rest}:React.ComponentProps<typeof NativeView>&{ref?:React.Ref<NativeView>}){
  const s=useSketch(style,onLayout);
@@ -80,13 +107,13 @@ export function Pressable({style,onLayout,children,...rest}:React.ComponentProps
  if(!s)return <NativePressable style={style} onLayout={onLayout} {...rest}>{children}</NativePressable>;
  return <NativePressable {...rest} onLayout={s.measure} style={typeof style==='function'?state=>[style(state),s.hide]:[style,s.hide]}>{s.art}{children}</NativePressable>;
 }
-// Un crayón no hace degradados: queda el color parejo del botón o tarjeta.
+// Estos materiales no hacen degradados: queda el color parejo del botón o tarjeta.
 export function LinearGradient(props:React.ComponentProps<typeof NativeGradient>){return useContext(Context)?null:<NativeGradient {...props}/>}
 
 // Cielo, sol y pasto detrás del contenido.
 const cloud='M6 34Q-2 20 14 18Q18 2 36 8Q50 -4 62 10Q82 8 80 24Q92 34 76 38H14Q8 38 6 34Z';
-export function CrayonScene({width}:{width:number}){
- const drawn=useContext(Context),w=Math.max(320,Math.round(width));
+function CrayonScene({width}:{width:number}){
+ const w=Math.max(320,Math.round(width));
  const art=useMemo(()=>{
   const line=(d:string,color:string,sw=4,o=1)=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-opacity="${o}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const shape=(d:string,fill:string,stroke:string,o=1)=>`<path d="${d}" fill="${fill}" fill-opacity="${o}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
@@ -99,10 +126,26 @@ export function CrayonScene({width}:{width:number}){
   const ground=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 200"><path d="M-8 146H${w+8}V210H-8Z" fill="#8FD08F"/>${line(blades,'#3FA34D',5,.8)}<g opacity=".5">${house}${flower(w*.42,'#E573B5')}${flower(w*.62,'#8E4EC6')}${flower(w*.9,'#F48C06')}</g></svg>`;
   return {sky:crayonCore.redraw(sky,1.3),ground:crayonCore.redraw(ground,1.1)};
  },[w]);
- if(!drawn)return null;
  return <NativeView pointerEvents="none" accessible={false} style={{position:'absolute',top:0,left:0,right:0,bottom:0,overflow:'hidden'}}>
   <SvgXml xml={art.sky} width={w} height={300} style={{position:'absolute',top:0,left:0}}/>
   <SvgXml xml={art.ground} width={w} height={200} style={{position:'absolute',bottom:0,left:0}}/>
-  <Grain opacity={.7}/>
+  <Tile name="grain" opacity={.7}/>
+ </NativeView>;
+}
+// Paisaje de la fiesta detrás del contenido: figuras arriba, suelo y figuras abajo.
+export function FestiveScene({p,width}:{p:Palette;width:number}){
+ const w=Math.max(320,Math.round(width)),id=p.scene||'',kind=p.craft?.kind;
+ const art=useMemo(()=>{
+  const s=id&&id!=='dia-del-nino'?seasonalArt.scene(id,w):null;if(!s)return null;
+  const make=(svg:string)=>kind?craftCore.art(kind,svg,1.7,Math.round(w/3),.2):svg;
+  return {sky:make(s.sky),ground:make(s.ground),figures:make(s.figures)};
+ },[id,w,kind]);
+ if(id==='dia-del-nino')return <CrayonScene width={width}/>;
+ if(!art)return null;
+ return <NativeView pointerEvents="none" accessible={false} style={{position:'absolute',top:0,left:0,right:0,bottom:0,overflow:'hidden'}}>
+  {!!p.craft?.page&&<Tile name={p.craft.page} opacity={p.craft.page==='paper'?.6:1}/>}
+  <SvgXml xml={art.sky} width={w} height={300} style={{position:'absolute',top:0,left:0}}/>
+  <SvgXml xml={art.ground} width={w} height={200} style={{position:'absolute',bottom:0,left:0}}/>
+  <SvgXml xml={art.figures} width={w} height={200} opacity={.6} style={{position:'absolute',bottom:0,left:0}}/>
  </NativeView>;
 }
