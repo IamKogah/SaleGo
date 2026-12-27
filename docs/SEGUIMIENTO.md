@@ -73,6 +73,7 @@
 - [x] MX-74: Tarjeta Cencosud Scotiabank con logo y 75 descuentos oficiales; casi todos vencen el 31/12/2026.
 - [x] MX-75: Web de computador: encabezado desde arriba, mejor uso del ancho y Inicio alineado.
 - [x] MX-76: Web de computador: Mi billetera con tarjetas y descuentos a la vez, y las demás pantallas a dos columnas.
+- [x] MX-77: Web de computador: Inicio, Favoritos, Mi ahorro y Mi cuenta aprovechan el ancho con contenido útil.
 - [ ] Volver a leer los convenios municipales antes del 26 de enero de 2027. Vitacura exige iniciar sesión.
 - [ ] Volver a leer Puerto Montt y Entel antes del 3 de enero: no publican fecha de término.
 - [ ] Renovar los descuentos de enero desde el 1 de enero de 2027: casi todos terminan el 31 de diciembre.

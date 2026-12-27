@@ -4,7 +4,7 @@ import {Pressable,View} from './drawn';
 import {TextInput} from './text';
 import {Alert} from './alert';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Input,Choice,Segments,NavigationRow,ListRow,Empty,pressed} from './ReferenceUI';
-import {Columns} from './layout';
+import {Columns,useWide} from './layout';
 import {core} from './types';
 import {screenCore} from './screens-types';
 import {dailyCore,DailyState,ShoppingItem,Notice} from './daily-types';
@@ -25,7 +25,9 @@ export function DailyOverview({p,daily,actual,onList,onSavings,weekSaved,weekCou
   ...(assistantPending?[{icon:'gogo' as const,title:'Compras programadas',detail:String(assistantPending),go:onAssistant}]:[]),
   ...(compareCount?[{icon:'grid' as const,title:'Comparador',detail:compareCount+' de 3',go:onCompare}]:[]),
  ];
- return <Panel p={p} style={{gap:0,paddingVertical:3}}>{rows.map((x,n)=><ListRow key={x.title} p={p} first={!n} icon={x.icon} title={x.title} detail={x.detail} onPress={x.go}/>)}</Panel>;
+ const wide=useWide(),item=(x:typeof rows[number],n:number)=><ListRow key={x.title} p={p} first={!n} icon={x.icon} title={x.title} detail={x.detail} onPress={x.go}/>;
+ if(wide)return <Row style={{gap:12,alignItems:'stretch'}}>{rows.map(x=><Panel key={x.title} p={p} style={{flex:1,minWidth:0,gap:0,paddingVertical:3}}>{item(x,0)}</Panel>)}</Row>;
+ return <Panel p={p} style={{gap:0,paddingVertical:3}}>{rows.map(item)}</Panel>;
 }
 export function ShoppingScreen({p,daily,patch,onBrowse,onEdit}:{p:Palette;daily:DailyState;patch:Patch;onBrowse:(category:string)=>void;onEdit:()=>void}){
  const [filter,setFilter]=useState('all'),[quick,setQuick]=useState(''),[editing,setEditing]=useState<string|null>(null);

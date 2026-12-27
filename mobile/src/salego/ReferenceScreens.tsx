@@ -4,7 +4,7 @@ import {Linking,Share} from 'react-native';
 
 import {Text,TextInput} from './text';
 import {Alert} from './alert';
-import {Columns,Grid,useWide} from './layout';
+import {Columns,Grid,useCols,useWide} from './layout';
 import {DateField} from './DateField';
 import {copy} from './copy-types';
 import {core,Benefit} from './types';
@@ -38,7 +38,7 @@ function Check({p,checked,onPress,label}:{p:Palette;checked:boolean;onPress:()=>
   <View style={{width:17,height:17,borderRadius:6,borderWidth:1,borderColor:checked?p.gold:p.line,backgroundColor:checked?p.gold:p.bg,alignItems:'center',justifyContent:'center'}}>{checked&&<RefIcon name="check" color={p.onAccent} size={15}/>}</View><RText p={p} style={{fontSize:13,flexShrink:1}}>{label}</RText>
  </Pressable>
 }
-export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,renderCoupon,seed,clearSeed,openOffer,memberSaved,toggleMember,goDiscover,goBenefits,goAgenda,initialView='bank',follows,goFollows}:{follows?:number;goFollows:()=>void;initialView?:FavoriteView;p:Palette;all:Benefit[];saved:string[];banks:string[];cards:WalletCard[];today:string;extra:Extra;patch:Patch;renderCoupon:(o:Benefit)=>React.ReactNode;seed:PlanSeed|null;clearSeed:()=>void;openOffer:(o:Benefit,date?:string)=>void;goAgenda:()=>void;memberSaved:string[];toggleMember:(id:string)=>void;goDiscover:()=>void;goBenefits:()=>void}){
+export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,renderCoupon,seed,clearSeed,openOffer,memberSaved,toggleMember,goDiscover,goBenefits,goAgenda,initialView='bank',follows,goFollows,selectedPrograms}:{selectedPrograms:string[];follows?:number;goFollows:()=>void;initialView?:FavoriteView;p:Palette;all:Benefit[];saved:string[];banks:string[];cards:WalletCard[];today:string;extra:Extra;patch:Patch;renderCoupon:(o:Benefit)=>React.ReactNode;seed:PlanSeed|null;clearSeed:()=>void;openOffer:(o:Benefit,date?:string)=>void;goAgenda:()=>void;memberSaved:string[];toggleMember:(id:string)=>void;goDiscover:()=>void;goBenefits:()=>void}){
  const [q,setQ]=useState(''),[period,setPeriod]=useState('all'),[only,setOnly]=useState(false),[filters,setFilters]=useState(false),[bank,setBank]=useState(''),[cat,setCat]=useState('');
  const [view,setView]=useState<string>(seed?'plans':initialView),[limit,setLimit]=useState(15);
  const [editor,setEditor]=useState(!!seed),[editing,setEditing]=useState(''),[name,setName]=useState(seed?all.find(o=>o.id===seed.offerId)?.name.trim().slice(0,60)||'':''),[date,setDate]=useState(seed?.date||today),[chosen,setChosen]=useState<string[]>(seed?[seed.offerId]:[]);
@@ -49,6 +49,19 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
  const memberKind=view==='municipal'?'municipal':'telefonia';
  const memberLive=memberships.live.filter(x=>x.program.kind===memberKind),memberArchived=memberships.archived.filter(x=>x.kind===memberKind);
  React.useEffect(()=>setLimit(15),[q,period,only,bank,cat,view]);
+ // Solo en computador: ideas para guardar y los favoritos de la semana, para usar el espacio con algo que sirva.
+ const wide=useWide(),cols=useCols();
+ const ideas=wide&&view==='bank'&&!favs.length?all.filter(o=>core.eligible(o,today)&&core.availability(o,today).today&&core.percent(o)!==null&&(!banks.length||wallet.matchesWallet(o,banks,cards))).sort((a,b)=>(core.percent(b)||0)-(core.percent(a)||0)).slice(0,cols*3):[];
+ const memberIdeas=wide&&(view==='municipal'||view==='telefonia')&&!memberLive.length?programs.filter(x=>x.kind===memberKind&&selectedPrograms.includes(x.id)).flatMap(program=>wallet.programConvenios(publishedConvenios,today,program.id).slice(0,cols*2).map(item=>({program,item}))).slice(0,cols*3):[];
+ const weekPanel=()=>{const days=Array.from({length:7},(_,i)=>new Date(Date.parse(today+'T12:00:00Z')+i*864e5).toISOString().slice(0,10)).map(d=>({d,list:favs.filter(o=>core.eligible(o,d)&&core.availability(o,d).today)}));
+  return <Panel p={p} style={{gap:4}}><Head p={p}>Tus favoritos esta semana</Head>
+   {days.map(({d,list},n)=><View key={d} style={{flexDirection:'row',alignItems:'center',gap:12,minHeight:46,borderTopWidth:n?1:0,borderColor:p.line}}>
+    <RText p={p} style={{width:62,fontSize:13,fontWeight:'700',color:n?p.ink:p.gold}}>{n===0?'Hoy':n===1?'Mañana':new Date(d+'T12:00:00Z').toLocaleDateString('es-CL',{weekday:'short',day:'numeric',timeZone:'UTC'}).replace(/^./,c=>c.toUpperCase())}</RText>
+    <RText p={p} numberOfLines={1} style={{flex:1,fontSize:13,color:list.length?p.ink:p.muted}}>{list.length?list.map(o=>o.name.trim()).join(', '):'Ninguno'}</RText>
+    {list.length>0&&<RText p={p} style={{fontWeight:'800',color:p.gold}}>{list.length}</RText>}
+   </View>)}
+   {favs.length>0&&<RButton p={p} title="Abrir la agenda" icon="calendar" onPress={goAgenda}/>}
+  </Panel>};
  const edit=(plan?:Plan,preset='')=>{setEditing(plan?.id||'');setName(plan?.name||preset);setDate(plan?.date||today);setChosen(plan?.offerIds||[]);setEditor(true)};
  const candidates=screenCore.planChoices(all,[...new Set([...saved,...chosen])],date,today);
  const savePlan=()=>{
@@ -57,9 +70,10 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
   if(!offerIds.length){Alert.alert('Agrega beneficios con fecha confirmada','Elige al menos un descuento confirmado para ese día.');return}
   patch(x=>({...x,plans:[...x.plans.filter(v=>v.id!==editing),{id:editing||id(),name:name.trim().slice(0,60),date,offerIds}]}));setEditor(false);clearSeed();
  };
+ const planEditor=()=><><Head p={p}>Organizar plan</Head><Input p={p} label="Nombre" value={name} onChange={setName} maxLength={60}/><DateField p={p} label="Fecha" value={date} today={today} min={today} onChange={setDate}/><Hint p={p}>Elige beneficios confirmados para ese día. Los requisitos y cupos se verifican en la fuente.</Hint>{candidates.length?candidates.map(o=><Check key={o.id} p={p} label={o.name+' · '+o.discount} checked={chosen.includes(o.id)} onPress={()=>setChosen(v=>v.includes(o.id)?v.filter(x=>x!==o.id):[...v,o.id])}/>):<Hint p={p}>No hay favoritos disponibles para esta fecha.</Hint>}<RButton p={p} title="Guardar plan" primary onPress={savePlan}/><RButton p={p} title="Cancelar" onPress={()=>{setEditor(false);clearSeed()}}/></>;
  return <>
   <Segments p={p} value={view} options={[{id:'bank',label:'Bancos'},{id:'municipal',label:'Vecinales'},{id:'telefonia',label:'Telefonía'},{id:'plans',label:'Mis planes'}]} onChange={setView}/>
-  {view==='plans'&&<Panel p={p} style={{gap:14}}>
+  {view==='plans'&&<Columns left={<Panel p={p} style={{gap:14}}>
    <Row style={{justifyContent:'space-between'}}><Head p={p}>Mis planes</Head><RButton p={p} title="Crear plan" primary onPress={()=>edit()}/></Row>
    <Hint p={p}>Agrupa favoritos por ocasión o agrega beneficios desde su ficha. Revisa las condiciones antes de pagar.</Hint>
    <Row style={{flexWrap:'wrap'}}><RButton p={p} title="Reposición mensual" onPress={()=>edit(undefined,'Reposición mensual')}/><RButton p={p} title="Salida rápida" onPress={()=>edit(undefined,'Salida rápida')}/></Row>
@@ -69,24 +83,26 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
     {screenCore.planChoices(all,plan.offerIds,plan.date,today).map(o=><RButton key={o.id} p={p} title={o.name+' · '+o.discount} onPress={()=>openOffer(o,plan.date)}/>)}
     <Row style={{flexWrap:'wrap'}}><RButton p={p} title="Editar" onPress={()=>edit(plan)}/><RButton p={p} title="Compartir" onPress={()=>Share.share({message:plan.name+' · '+plan.date+'\n'+screenCore.planChoices(all,plan.offerIds,plan.date,today).map(o=>o.name+' · '+o.discount+' · '+o.bank).join('\n')}).catch(()=>{})}/><RButton p={p} title="Eliminar" onPress={()=>Alert.alert('Eliminar plan',plan.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>patch(x=>({...x,plans:x.plans.filter(v=>v.id!==plan.id)}))}])}/></Row>
    </View>)}
-   {editor&&<View style={{gap:10,borderTopWidth:1,borderColor:p.line,paddingTop:12}}><Head p={p}>Organizar plan</Head><Input p={p} label="Nombre" value={name} onChange={setName} maxLength={60}/><DateField p={p} label="Fecha" value={date} today={today} min={today} onChange={setDate}/><Hint p={p}>Elige beneficios confirmados para ese día. Los requisitos y cupos se verifican en la fuente.</Hint>{candidates.length?candidates.map(o=><Check key={o.id} p={p} label={o.name+' · '+o.discount} checked={chosen.includes(o.id)} onPress={()=>setChosen(v=>v.includes(o.id)?v.filter(x=>x!==o.id):[...v,o.id])}/>):<Hint p={p}>No hay favoritos disponibles para esta fecha.</Hint>}<RButton p={p} title="Guardar plan" primary onPress={savePlan}/><RButton p={p} title="Cancelar" onPress={()=>{setEditor(false);clearSeed()}}/></View>}
-  </Panel>}
+   {editor&&!wide&&<View style={{gap:10,borderTopWidth:1,borderColor:p.line,paddingTop:12}}>{planEditor()}</View>}
+  </Panel>} right={!wide?null:editor?<Panel p={p} style={{gap:10,borderColor:p.gold}}>{planEditor()}</Panel>:weekPanel()}/>}
   {(view==='municipal'||view==='telefonia')&&<>
-   {memberLive.map(({program,item})=>{const k=experience.memberKey(program.id,item.id);return <MemberBenefitCard p={p} day={today} key={k} program={program} item={item} saved onSave={()=>toggleMember(k)}/>})}
+   {memberLive.length>0&&<Grid>{memberLive.map(({program,item})=>{const k=experience.memberKey(program.id,item.id);return <MemberBenefitCard p={p} day={today} key={k} program={program} item={item} saved onSave={()=>toggleMember(k)}/>})}</Grid>}
    {!!memberArchived.length&&<Panel p={p}><Head p={p}>Por verificar</Head><Hint p={p}>Los guardaste, pero no los hemos podido revisar esta semana.</Hint>{memberArchived.map(item=><Row key={item.key}><View style={{flex:1}}><RText p={p}>{item.name}</RText><Hint p={p}>{item.provider}</Hint></View><RButton p={p} title="Quitar" onPress={()=>toggleMember(item.key)}/></Row>)}</Panel>}
    {!memberLive.length&&!memberArchived.length&&<Empty p={p} icon="heart" title={view==='municipal'?'Sin favoritos vecinales':'Sin favoritos de telefonía'} text="Toca el corazón en un beneficio para guardarlo aquí." action="Ver mis beneficios" onPress={goBenefits}/>}
+   {memberIdeas.length>0&&<><Head p={p}>Ideas para guardar</Head><Grid>{memberIdeas.map(({program,item})=>{const k=experience.memberKey(program.id,item.id);return <MemberBenefitCard p={p} day={today} key={k} program={program} item={item} saved={memberSaved.includes(k)} onSave={()=>toggleMember(k)}/>})}</Grid></>}
   </>}
   {view==='bank'&&!favs.length&&<Empty p={p} icon="heart" title="Aún no tienes favoritos" text="Toca el corazón en un descuento para guardarlo aquí." action="Explorar descuentos" onPress={goDiscover}/>}
-  {view==='bank'&&favs.length>0&&<>
+  {ideas.length>0&&<><Head p={p}>{banks.length?'Lo mejor de tus bancos hoy':'Ideas para guardar hoy'}</Head><Grid>{ideas.map(renderCoupon)}</Grid></>}
+  {view==='bank'&&favs.length>0&&<Columns ratio={2.2} left={<>
   {favs.length>5&&<>
    <Row><View style={{flex:1}}><SearchField p={p} label="Buscar favoritos" placeholder="Buscar en favoritos" value={q} onChange={setQ}/></View><Pressable accessibilityRole="button" accessibilityLabel="Filtrar favoritos" accessibilityState={{expanded:filters}} onPress={()=>setFilters(!filters)} style={pressed({width:48,height:48,borderRadius:24,borderWidth:1,borderColor:only||bank||cat?p.gold:p.line,backgroundColor:p.surface,alignItems:'center',justifyContent:'center'})}><RefIcon name="filter" color={only||bank||cat?p.gold:p.ink} size={20}/></Pressable></Row>
    {filters&&<Panel p={p}><Check p={p} label="Solo mis bancos" checked={only} onPress={()=>setOnly(!only)}/><Choice p={p} label="Banco" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.bank))])]} value={bank} onChange={setBank}/><Choice p={p} label="Rubro" options={[{id:'',label:'Todos'},...opts([...new Set(favs.map(o=>o.category))])]} value={cat} onChange={setCat}/></Panel>}
   </>}
   {(favs.length>5||period!=='all'||experience.favoriteView(favs,'archived',today).length>0)&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{[['all','Todos'],['today','Hoy'],['week','7 días'],['month','Este mes'],['archived','Por verificar']].filter(([v])=>v==='all'||v===period||experience.favoriteView(favs,v,today).length>0).map(([v,t])=><RButton key={v} p={p} title={t} active={period===v} onPress={()=>setPeriod(v)}/>)}</View>}
-  {rows.length?<Grid>{rows.slice(0,limit).map(renderCoupon)}</Grid>:<Empty p={p} icon="search" title="Nada por aquí" text="Prueba otro período o quita los filtros." action="Quitar filtros" onPress={reset}/>}
+  {rows.length?<Grid cols={cols-1}>{rows.slice(0,limit).map(renderCoupon)}</Grid>:<Empty p={p} icon="search" title="Nada por aquí" text="Prueba otro período o quita los filtros." action="Quitar filtros" onPress={reset}/>}
   {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+15)}/>}
-  </>}
-  {view==='bank'&&<Panel p={p} style={{gap:0,paddingVertical:3}}>{favs.length>0&&<ListRow p={p} first icon="calendar" title="Agenda de mis favoritos" onPress={goAgenda}/>}{follows!==undefined&&<ListRow p={p} first={!favs.length} icon="store" title="Comercios seguidos" detail={follows?String(follows):'Ninguno'} onPress={goFollows}/>}</Panel>}
+  </>} right={wide?weekPanel():null}/>}
+  {view==='bank'&&<Panel p={p} style={{gap:0,paddingVertical:3}}>{favs.length>0&&!wide&&<ListRow p={p} first icon="calendar" title="Agenda de mis favoritos" onPress={goAgenda}/>}{follows!==undefined&&<ListRow p={p} first={wide||!favs.length} icon="store" title="Comercios seguidos" detail={follows?String(follows):'Ninguno'} onPress={goFollows}/>}</Panel>}
   {saved.length>favs.length&&<Hint p={p}>Algunos de tus favoritos ya terminaron.</Hint>}
  </>
 }
@@ -101,6 +117,7 @@ export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,ext
  const [kind,setKind]=useState('direct'),[amount,setAmount]=useState(''),[prior,setPrior]=useState('0'),[rate,setRate]=useState(seed?.mode==='simulate'?seed.rate:''),[minimum,setMinimum]=useState(''),[mode,setMode]=useState('unknown'),[scope,setScope]=useState(''),[capPeriod,setCapPeriod]=useState(''),[cap,setCap]=useState(''),[confirm,setConfirm]=useState(false);
  const [result,setResult]=useState<ReturnType<typeof screenCore.smartDiscount69>|null>(null);
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,month);
+ const wide=useWide(),months=wide?Array.from({length:6},(_,i)=>screenCore.monthShift(today.slice(0,7),i-5)).map(m=>({m,saved:entries.filter(e=>e.date.slice(0,7)===m).reduce((n,e)=>n+e.amount,0)})):[],top=Math.max(1,...months.map(x=>x.saved));
  const recent=(a:{date:string},b:{date:string})=>b.date.localeCompare(a.date);
  const monthEntries=entries.filter(e=>e.date.slice(0,7)===month).sort(recent),monthIncomes=extra.incomes.filter(x=>x.date.slice(0,7)===month).sort(recent);
  React.useEffect(()=>{setHistoryLimit(20);setIncomeLimit(20)},[month]);
@@ -125,6 +142,13 @@ export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,ext
  const validCalc=staleSource?{reason:'La ficha de origen requiere revisión. Quita el origen para realizar una simulación manual con condiciones confirmadas.'}:screenCore.smartDiscount69(simInput);
  const simKey=JSON.stringify([simInput,staleSource]);React.useEffect(()=>{setResult(null)},[simKey]);
  React.useEffect(()=>setConfirm(false),[kind,amount,prior,rate,minimum,mode,scope,capPeriod,cap]);
+ const picks=wide&&view==='simulator'?all.filter(o=>core.eligible(o,today)&&core.availability(o,today).today&&experience.offerContext(o,today,'simulate')?.rate).sort((a,b)=>(core.percent(b)||0)-(core.percent(a)||0)).slice(0,6):[];
+ const outcome=()=>result&&('reason' in result?<Hint p={p}>{result.reason}</Hint>:<><Row style={{justifyContent:'space-between'}}><View><Hint p={p}>Ahorro estimado</Hint><RText p={p} style={{fontSize:24,fontWeight:'800',color:p.gold}}>{money(result.totalSaving)}</RText></View><View><Hint p={p}>Pagarías</Hint><RText p={p} style={{fontSize:24,fontWeight:'800'}}>{money(result.final)}</RText></View></Row><RButton p={p} title="Registrar compra real" onPress={()=>begin(result.totalSaving,result.final,!!context)}/></>);
+ // Va en la columna más corta: con compras anotadas, la izquierda; sin compras, la derecha.
+ const busy=monthEntries.length>0,progress=wide&&<Panel p={p} style={{gap:12}}><Head p={p}>Tu ahorro mes a mes</Head>{months.some(x=>x.saved>0)?months.map(x=><Pressable key={x.m} accessibilityRole="button" accessibilityLabel={'Ver '+copy.monthName(x.m)+', ahorraste '+money(x.saved)} onPress={()=>setMonth(x.m)} style={{flexDirection:'row',alignItems:'center',gap:12,minHeight:30}}>
+    <RText p={p} style={{width:78,fontSize:13,fontWeight:x.m===month?'800':'600',color:x.m===month?p.gold:p.ink}}>{new Date(x.m+'-01T12:00:00Z').toLocaleDateString('es-CL',{month:'long',timeZone:'UTC'}).replace(/^./,c=>c.toUpperCase())}</RText>
+    <View style={{flex:1,height:9,borderRadius:5,backgroundColor:p.active,overflow:'hidden'}}><View style={{height:9,borderRadius:5,backgroundColor:p.gold,width:(x.saved/top*100+'%') as `${number}%`}}/></View>
+    <RText p={p} style={{minWidth:74,textAlign:'right',fontSize:13,fontWeight:'700',color:x.saved?p.ink:p.muted}}>{money(x.saved)}</RText></Pressable>):<Hint p={p}>Cuando anotes compras con ahorro, aquí verás cómo avanzas cada mes.</Hint>}</Panel>;
  return <>
   <Segments p={p} value={view} options={[{id:'summary',label:'Mi registro'},{id:'simulator',label:'Simulador'}]} onChange={v=>{if(v==='simulator'&&context?.mode==='purchase'){setContext(null);setRate('');setConfirm(false)}setView(v);onJump(0)}}/>
   {view==='summary'&&<>
@@ -149,6 +173,7 @@ export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,ext
    <Row style={{justifyContent:'space-between'}}><View style={{flex:1}}><Head p={p}>En qué gastaste</Head></View><RButton p={p} title="Poner límite" onPress={()=>{setContext(null);setEditingEntryId('');setEstimate(undefined);setCategory('Otros');setBudget('');setEditor('budget');onJump(0)}}/></Row>
    {summary.groups.length?[...summary.groups].sort((a,b)=>b.paid-a.paid).map(g=>{const over=!!g.limit&&g.paid>g.limit,share=g.limit?g.paid/g.limit:summary.paid?g.paid/summary.paid:0;return <View key={g.category} style={{gap:6}}><Row style={{justifyContent:'space-between'}}><RText p={p} style={{fontWeight:'600'}}>{g.category}</RText><RText p={p} style={{fontWeight:'700'}}>{money(g.paid)}{g.limit?<RText p={p} style={{fontWeight:'500',color:p.muted}}> de {money(g.limit)}</RText>:null}</RText></Row><View style={{height:7,borderRadius:4,backgroundColor:p.bg,overflow:'hidden'}}><View style={{width:(Math.min(100,share*100)+'%') as `${number}%`,height:7,borderRadius:4,backgroundColor:over?'#EA886A':g.limit?p.gold:p.muted}}/></View>{g.limit?<Hint p={p}>{over?'Te pasaste por '+money(g.paid-g.limit):'Te quedan '+money(g.limit-g.paid)}</Hint>:null}</View>}):<Hint p={p}>Aún no hay compras ni límites este mes.</Hint>}
   </Panel>
+  {busy&&progress}
   </>} right={<>
   {!editor&&goalCard}
   {monthEntries.length>0&&<Panel p={p}><Head p={p}>Compras del mes</Head>
@@ -169,9 +194,10 @@ export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,ext
    {monthIncomes.length>incomeLimit&&<RButton p={p} title={'Mostrar más ('+incomeLimit+' de '+monthIncomes.length+')'} onPress={()=>setIncomeLimit(v=>v+30)}/>}
   </Panel>}
   {!editor&&tools}
+  {!busy&&progress}
   </>}/>
   </>}
-  {view==='simulator'&&<View>
+  {view==='simulator'&&<Columns left={
    <Panel p={p} style={{gap:13}}><Head p={p}>Calcula antes de comprar</Head>{context&&<Panel p={p} style={{gap:6,backgroundColor:p.active}}><RText p={p} style={{fontWeight:'800'}}>{context.name} · {context.bank}</RText><Hint p={p}>{context.discount} publicado. Confirma tope, mínimo y condiciones en la fuente.</Hint><RButton p={p} title="Ver condiciones del beneficio" onPress={()=>{const offer=all.find(o=>o.id===context.offerId);if(offer)openOffer(offer)}}/><RButton p={p} title="Quitar beneficio de origen" onPress={()=>{setContext(null);setRate('');setConfirm(false);setResult(null)}}/></Panel>}
     <Hint p={p}>Simulación manual, no certifica elegibilidad ni disponibilidad. Ingresa solo productos elegibles, sin envío ni cargos excluidos. Solo se guarda la compra si confirmas el registro.</Hint>
     <Choice p={p} label="Tipo de descuento" options={[{id:'direct',label:'Directo'},{id:'additional',label:'Adicional sobre subtotal rebajado'}]} value={kind} onChange={v=>{setKind(v);if(v!=='direct')setContext(null)}}/>
@@ -182,9 +208,9 @@ export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,ext
     {mode==='confirmed'&&<><Choice p={p} label="El tope se aplica por" options={[{id:'',label:'Sin confirmar'},{id:'transaction',label:'Transacción'},{id:'mesa',label:'Mesa completa'},{id:'account',label:'Cuenta'},{id:'card',label:'Tarjeta'},{id:'holder',label:'Titular'}]} value={scope} onChange={setScope}/><Choice p={p} label="Período del tope" options={[{id:'',label:'Sin confirmar'},{id:'purchase',label:'Compra'},{id:'daily',label:'Día'},{id:'weekly',label:'Semana'},{id:'monthly',label:'Mes'},{id:'campaign',label:'Campaña'}]} value={capPeriod} onChange={setCapPeriod}/><Input p={p} label="Tope o saldo disponible ($)" value={cap} onChange={setCap} money/></>}
     <Check p={p} checked={confirm} onPress={()=>setConfirm(!confirm)} label="Confirmé tarjeta, canal, vigencia, cupos y condiciones oficiales."/>
     <RButton p={p} primary title="Simular descuento" onPress={()=>setResult(validCalc)}/>
-    {result&&('reason' in result?<Hint p={p}>{result.reason}</Hint>:<><Row style={{justifyContent:'space-between'}}><View><Hint p={p}>Ahorro estimado</Hint><RText p={p} style={{fontSize:24,fontWeight:'800',color:p.gold}}>{money(result.totalSaving)}</RText></View><View><Hint p={p}>Pagarías</Hint><RText p={p} style={{fontSize:24,fontWeight:'800'}}>{money(result.final)}</RText></View></Row><RButton p={p} title="Registrar compra real" onPress={()=>begin(result.totalSaving,result.final,!!context)}/></>)}
-   </Panel>
-  </View>}
+    {!wide&&outcome()}
+   </Panel>} right={wide?<><Panel p={p} style={{gap:14,borderColor:result&&!('reason' in result)?p.gold:p.line}}><Head p={p}>Tu resultado</Head>{outcome()||<><Row style={{justifyContent:'space-between'}}><View><Hint p={p}>Ahorro estimado</Hint><RText p={p} style={{fontSize:24,fontWeight:'800',color:p.muted}}>—</RText></View><View><Hint p={p}>Pagarías</Hint><RText p={p} style={{fontSize:24,fontWeight:'800',color:p.muted}}>—</RText></View></Row><Hint p={p}>Completa los datos y toca «Simular descuento». Aquí verás cuánto ahorras y cuánto pagarías.</Hint></>}</Panel>
+   {picks.length>0&&<Panel p={p} style={{gap:0,paddingVertical:10}}><Head p={p}>Prueba con un descuento de hoy</Head>{picks.map((o,n)=><ListRow key={o.id} p={p} first={!n} icon="ranking" title={o.name.trim()} detail={o.discount+' · '+o.bank} onPress={()=>{const c=experience.offerContext(o,today,'simulate');if(c){setContext(c);setKind('direct');setRate(c.rate)}}}/>)}</Panel>}</>:null}/>}
 
  </>
 }
@@ -235,8 +261,9 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
   </Panel>}
   {!store&&showPlans&&<SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={()=>web()} audience="personas"/>}
   </>}</>;
+ const interests=<><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></>;
  const more=<Panel p={p} style={{gap:10}}>
-   {audience==='personas'&&<><Disclosure p={p} title="Mis intereses"><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></Disclosure>{divide}</>}
+   {audience==='personas'&&!wide&&<><Disclosure p={p} title="Mis intereses">{interests}</Disclosure>{divide}</>}
    <Disclosure p={p} title={openBeta?"Tus datos":"Privacidad y sesión"}><Hint p={p}>{openBeta?'Tu billetera, favoritos, ahorro y preferencias se guardan solo en este navegador. No pedimos credenciales bancarias ni números de tarjeta.':<>Tu billetera, favoritos, ahorro, borradores comerciales y preferencias no se sincronizan ni se vinculan al correo. {store?'La cuenta usa Firebase Authentication, de Google.':'El acceso de pruebas usa Firebase Authentication.'} Recordar sesión usa almacenamiento cifrado opcional; nunca vincula tus datos de la app a la identidad. No pedimos credenciales bancarias ni números de tarjeta.</>}</Hint><Hint p={p}>Versión del catálogo {build}</Hint></Disclosure>
    {divide}
    {!store&&<><NavigationRow p={p} icon="arrow" title="Abrir beta web" subtitle="Acceso independiente" onPress={()=>web()}/>{divide}</>}
@@ -244,6 +271,7 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
    {!openBeta&&<>{divide}<NavigationRow p={p} icon="settings" title="Críticas y mejoras" onPress={()=>setFeedback(v=>!v)}/></>}
    {!openBeta&&feedback&&<><Hint p={p}>Tu opinión se guarda como borrador local. Puedes compartirla manualmente.</Hint><Input p={p} label="Tu sugerencia" value={extra.feedback} onChange={v=>patch(x=>({...x,feedback:v}))} maxLength={800}/><RButton p={p} title="Compartir sugerencia" onPress={()=>extra.feedback.trim()?void shareText('Sugerencia para SaleGo: '+extra.feedback.trim()):Alert.alert('Escribe tu sugerencia')}/></>}
   </Panel>;
- if(wide&&audience==='personas')return <Columns left={<>{top}{openBeta?more:plan}</>} right={<>{setup}{!openBeta&&more}</>}/>;
+ const activity=<Panel p={p} style={{gap:14}}><Head p={p}>Tu mes en SaleGo</Head><Row style={{alignItems:'stretch',gap:0}}>{([['Ahorraste',core.money(summary.saved)],['Compras anotadas',String(entries.filter(e=>e.date.slice(0,7)===today.slice(0,7)).length)],['Planes guardados',String(extra.plans.length)]] as [string,string][]).map(([label,value],n)=><View key={label} style={{flex:1,minWidth:0,gap:4,borderLeftWidth:n?1:0,borderColor:p.line,paddingLeft:n?16:0}}><Hint p={p}>{label}</Hint><RText p={p} style={{fontSize:22,fontWeight:'800',color:n?p.ink:p.gold}}>{value}</RText></View>)}</Row></Panel>;
+ if(wide&&audience==='personas')return <Columns left={<>{top}{activity}{openBeta?more:plan}</>} right={<>{setup}{!openBeta&&more}<Panel p={p}><Head p={p}>Mis intereses</Head>{interests}</Panel></>}/>;
  return <>{top}{audience==='personas'&&setup}{plan}{audience==='negocios'&&setup}{more}</>
 }

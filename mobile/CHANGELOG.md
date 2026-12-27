@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-77 · Las cinco pantallas principales en computador
+
+- Favoritos: los guardados junto a «Tus favoritos esta semana»; vacío, muestra lo mejor de tus bancos hoy para guardar. Vecinales y Telefonía proponen beneficios de las tarjetas guardadas. Mis planes abre el formulario al lado.
+- Mi ahorro: «Tu ahorro mes a mes» (seis meses) en la columna más corta. Simulador con el resultado al lado y descuentos de hoy para probar.
+- Mi cuenta: «Tu mes en SaleGo» y los intereses a la vista. Inicio: nueve descuentos y accesos en fila.
+- Teléfono y computador: los montos largos como «$10.000» ya no se cortan en la ficha.
+- Todo lo anterior, salvo ese arreglo, solo aparece en la web desde 1.000 píxeles (`useWide`).
+
 ## 27/12/2026 — MX-76 · Pantallas de computador a dos columnas
 
 - Mi billetera (solo web ancha): tarjetas a la izquierda y, a la derecha, los descuentos de hoy de la elegida y los que se suman mañana. Al entrar abre la favorita o, sin favorita, la que tiene más para hoy.
