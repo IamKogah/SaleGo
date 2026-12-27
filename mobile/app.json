@@ -8,7 +8,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "app.salego.mobile",
-      "supportsTablet": true
+      "supportsTablet": false
     },
     "android": {
       "package": "app.salego.mobile",

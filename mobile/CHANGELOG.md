@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-52 · Preparación de la App Store
+
+- La primera versión será solo para iPhone (`supportsTablet` en falso). Evita preparar y probar iPad por ahora.
+- El fundador delegó la elección y la cuenta de Apple irá como persona. Textos de la tienda, respuestas de privacidad y cinco capturas de muestra listos fuera del repositorio.
+- El modo tienda se compiló y se revisó en navegador: Mi cuenta y Empresas no muestran textos de beta, simulaciones ni prueba de conexión. Falta la compilación real de iPhone.
+- Sin dependencias nuevas, cobros ni despliegue.
+
 ## 27/12/2026 — MX-51 · App más liviana
 
 - El lector de cartolas PDF (1,5 MB) se carga solo al abrir un PDF, y se incluye una sola colección de íconos en vez de quince.
