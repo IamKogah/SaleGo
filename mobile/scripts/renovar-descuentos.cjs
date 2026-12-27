@@ -1,6 +1,7 @@
 'use strict';
 // Revisa las páginas oficiales de las fichas que siguen vigentes y renueva solo las que coinciden.
 // Uso: node scripts/renovar-descuentos.cjs            revisa y guarda
+//      node scripts/renovar-descuentos.cjs resumen    muestra cuántos se verán hoy y en siete días, sin cambiar nada
 //      node scripts/renovar-descuentos.cjs confirmar Santander   confirmación a mano, comparando con la página
 const fs=require('node:fs'),path=require('node:path');
 const src=path.resolve(__dirname,'../src/salego'),file=path.join(src,'renewals.json'),triedFile=path.resolve(__dirname,'../.renovacion.json');
@@ -45,9 +46,28 @@ const load=()=>{try{const v=JSON.parse(fs.readFileSync(file,'utf8'));return v&&t
 function save(entries,today){const tmp=file+'.tmp';fs.writeFileSync(tmp,JSON.stringify({reviewedOn:today,entries},null,1)+'\n');fs.renameSync(tmp,file)}
 const candidates=(core,data,today)=>core.merged(data,today).filter(o=>o.bank!=='Bci'&&o.end>today&&!(o.required_plan||o.plan_required||o.paid_only===true||o.private===true));
 const age=(o,today)=>(Date.parse(today)-Date.parse(o.checked))/86400000;
+const plus=(day,n)=>new Date(Date.parse(day)+n*86400000).toISOString().slice(0,10);
+// Bci no se cuenta: la app lo descarga aparte cada día.
+function summary(core,data,entries,today){
+ const banks={},later=plus(today,7);
+ for(const o of core.merged(data,today)){
+  if(o.bank==='Bci'||!core.eligible(o,today))continue;
+  const b=banks[o.bank]??={hoy:0,siguen:0,terminan:0,sin_revisar:0,a_mano:0};b.hoy++;
+  if(core.eligible(o,later))b.siguen++;else if(o.end<later)b.terminan++;else b.sin_revisar++;
+  if(entries[o.id]?.level==='manual')b.a_mano++;
+ }
+ return {later,banks};
+}
 async function main(args){
  const core=require('../src/salego/core'),renewal=require('../src/salego/renewal-core'),{dataset}=require('../src/salego/catalog-data');
  const today=core.day(),{entries}=load(),rows=candidates(core,dataset,today);
+ if(args[0]==='resumen'){
+  const {later,banks}=summary(core,dataset,entries,today),date=later.split('-').reverse().join('/'),list=Object.entries(banks).sort((a,b)=>b[1].hoy-a[1].hoy);
+  console.log('\nRESUMEN DE DESCUENTOS (sin Bci, que se actualiza solo)');
+  for(const [bank,b] of list)console.log('  '+bank+': '+b.hoy+' hoy, '+b.siguen+' seguirán el '+date+(b.terminan?', '+b.terminan+' terminan antes':'')+(b.sin_revisar?', '+b.sin_revisar+' sin revisar':'')+(b.a_mano?' ('+b.a_mano+' confirmados a mano)':''));
+  if(!list.length)console.log('  No hay descuentos visibles de otros bancos.');
+  return 0;
+ }
  const put=(o,level)=>{entries[o.id]={checked:today,signature:renewal.signature(o),source:o.url,level}};
  if(args[0]==='confirmar'){
   const list=rows.filter(o=>core.norm(o.bank)===core.norm(args.slice(1).join(' ')));
@@ -88,5 +108,5 @@ async function main(args){
  if(manual.length)console.log('  Para confirmar a mano: '+manual.join(', '));
  return 0;
 }
-module.exports={robots,reader,allowed,candidates};
+module.exports={robots,reader,allowed,candidates,summary};
 if(require.main===module)main(process.argv.slice(2)).then(c=>{process.exitCode=c},e=>{console.error('No se pudo completar la revisión: '+e.message);process.exitCode=1});

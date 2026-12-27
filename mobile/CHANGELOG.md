@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-48 · Panel que avisa y resume
+
+- `revisar-carpeta.cjs`: antes de las pruebas, el panel detecta una actualización de Git a medias, nombra los archivos y se detiene. También avisa si `git pull` trae otra rama. Solo lee.
+- `renovar-descuentos.cjs resumen`: al terminar, el panel muestra por banco cuántos descuentos se ven hoy, cuántos seguirán en siete días, cuántos terminan y cuántos faltan por revisar.
+- Probado aquí con la mezcla real de `feat/planes-negocios`, que dejaba 5 archivos de prueba fallando. Pruebas 267/267 (2 nuevas). `panel-empresas.cmd` no se ejecutó en Windows. Sin dependencias nuevas, cobros ni despliegue.
+
 ## 26/12/2026 — MX-47 · Topes visibles, Para ti, comparador, comercios y resumen semanal
 
 - Error corregido: muchos descuentos nombran su tope en las condiciones, pero la app decía «revisa las condiciones» o «no precisado». `core.capText` lo lee solo si hay un único monto; con dos montos o textos contradictorios no muestra ninguno. No se usa para calcular ahorros. Con el catálogo del día, los descuentos con tope visible pasan de 43 a 238 de 285.

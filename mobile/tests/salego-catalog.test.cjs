@@ -52,3 +52,22 @@ test('MX-44 el verificador respeta robots.txt, los sitios autorizados y sus redi
  assert.equal(await read('Itaú','https://itaubeneficios.cl/a'),'hola');await assert.rejects(read('Itaú','https://itaubeneficios.cl/sale'));
  assert.ok(calls.every(u=>u.startsWith('https://itaubeneficios.cl/')));
 });
+test('MX-48 el panel detecta una actualización a medias y la rama equivocada',()=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),guard=require('../scripts/revisar-carpeta.cjs');
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'salego-'));
+ try{
+  fs.mkdirSync(path.join(root,'beta-access'));fs.writeFileSync(path.join(root,'beta-access/bien.mjs'),'export const a=1<<7;\n');
+  const git=up=>(...a)=>a[0]==='rev-parse'?'feat/publicar-promociones':a[0]==='config'?'refs/heads/'+up:'';
+  assert.deepEqual(guard.check(root,git('feat/publicar-promociones')),{damaged:[],branch:'feat/publicar-promociones',wrong:''});
+  assert.equal(guard.check(root,git('feat/planes-negocios')).wrong,'feat/planes-negocios');
+  fs.writeFileSync(path.join(root,'beta-access/mal.mjs'),'<'.repeat(7)+' HEAD\r\na\r\n=======\r\nb\r\n'+'>'.repeat(7)+' otra\r\n');
+  assert.deepEqual(guard.check(root,git('feat/publicar-promociones')).damaged,['beta-access/mal.mjs']);
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
+ assert.deepEqual(guard.scan(path.resolve(__dirname,'../..')),[]);
+});
+test('MX-48 el resumen separa lo que sigue, lo que termina y lo que falta revisar',()=>{
+ const {summary}=require('../scripts/renovar-descuentos.cjs');
+ const rows=[['Itaú','2027-02-01','2027-01-02'],['Itaú','2026-12-30','2027-01-02'],['Itaú','2027-02-01','2026-12-28'],['Bci','2027-02-01','2027-02-01']].map(([bank,end,seen],id)=>({id:String(id),bank,end,seen}));
+ const core={merged:()=>rows,eligible:(o,d)=>d<=o.end&&d<=o.seen};
+ assert.deepEqual(summary(core,null,{0:{level:'manual'}},'2026-12-26'),{later:'2027-01-02',banks:{'Itaú':{hoy:3,siguen:1,terminan:1,sin_revisar:1,a_mano:1}}});
+});
