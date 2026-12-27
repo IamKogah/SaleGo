@@ -1,5 +1,6 @@
 import React,{useMemo,useState} from 'react';
-import {Pressable,View} from 'react-native';
+import {Pressable,View} from './drawn';
+
 import {core,Benefit} from './types';
 import {Entry,Plan,screenCore} from './screens-types';
 import {ShoppingItem} from './daily-types';

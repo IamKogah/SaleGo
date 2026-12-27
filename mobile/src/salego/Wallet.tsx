@@ -1,9 +1,10 @@
 import React,{useState} from 'react';
-import {Linking,Pressable,StyleSheet,View} from 'react-native';
+import {Pressable,View,LinearGradient} from './drawn';
+import {Linking,StyleSheet} from 'react-native';
+
 import {Text,TextInput} from './text';
 import {Alert} from './alert';
-import Ionicons from '@expo/vector-icons/Ionicons';
-import {LinearGradient} from 'expo-linear-gradient';
+import Ionicons from './Glyph';
 import Svg,{Path,SvgXml} from 'react-native-svg';
 import type {Benefit} from './types';
 import {core} from './types';
@@ -36,7 +37,7 @@ function Face({card,star,today}:{card:WalletCard;p:Palette;Mark:Props['BankMark'
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',height:30,gap:8}}><View style={[rowsStyle,{flex:1}]}>
     {wordmarks[card.bank]?<SvgXml xml={wordmarks[card.bank]} width={wordWidths[card.bank]} height={30}/>:<Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:17,fontWeight:'800',color:'#FFFFFF',flex:1}}>{card.bank}</Text>}
    </View><View style={rowsStyle}>{star&&<Ionicons name="star" color="#F2D36B" size={15}/>}{today!==undefined?<View style={{height:26,paddingHorizontal:11,borderRadius:13,justifyContent:'center',backgroundColor:today?'#FFFFFF':'#00000038'}}><Text style={{color:today?'#1B1814':'#FFFFFF',fontWeight:'800',fontSize:12.5}}>{today?today+' hoy':'Sin descuentos hoy'}</Text></View>:<Text style={{color:'#FFF',fontWeight:'700',fontSize:13}}>{card.tier||card.type}</Text>}</View></View>
-  <View style={{position:'absolute',left:20,top:'44%',width:44,height:34,overflow:'hidden',borderRadius:6,borderWidth:1,borderColor:'#C29B58'}}><LinearGradient colors={['#B68A3D','#F5D99A','#D7A957']} style={StyleSheet.absoluteFill}/><View style={{position:'absolute',left:13,width:16,borderLeftWidth:1,borderRightWidth:1,borderColor:'#AD884A',top:0,bottom:0}}/><View style={{position:'absolute',left:0,right:0,top:16,borderTopWidth:1,borderColor:'#AD884A'}}/></View>
+  <View style={{position:'absolute',left:20,top:'44%',width:44,height:34,overflow:'hidden',borderRadius:6,borderWidth:1,borderColor:'#C29B58',backgroundColor:'#F0C96F'}}><LinearGradient colors={['#B68A3D','#F5D99A','#D7A957']} style={StyleSheet.absoluteFill}/><View style={{position:'absolute',left:13,width:16,borderLeftWidth:1,borderRightWidth:1,borderColor:'#AD884A',top:0,bottom:0}}/><View style={{position:'absolute',left:0,right:0,top:16,borderTopWidth:1,borderColor:'#AD884A'}}/></View>
   <View style={[rowsStyle,{justifyContent:'space-between'}]}><Text style={{color:'#FFF',fontSize:13,fontWeight:'700'}}>{today!==undefined?[card.type,card.tier,card.plan].filter(Boolean).join(' · '):copy.cardFooter(card)}</Text><Text style={{color:'#FFF',fontWeight:'800',fontSize:15}}>{card.network}</Text></View>
  </View>;
 }

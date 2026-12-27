@@ -1,5 +1,6 @@
 import React,{useState} from 'react';
-import {Pressable,View} from 'react-native';
+import {Pressable,View} from './drawn';
+
 import {Palette,RText,Row,RefIcon,ui,pressed} from './ReferenceUI';
 import {copy} from './copy-types';
 // Calendario propio: evita escribir fechas a mano y no suma dependencias.

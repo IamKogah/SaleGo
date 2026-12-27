@@ -1,8 +1,9 @@
 import React,{useMemo,useRef,useState} from 'react';
-import {Pressable,Share,View} from 'react-native';
+import {Pressable,View,LinearGradient} from './drawn';
+import {Share} from 'react-native';
+
 import {Alert} from './alert';
 import {DateField} from './DateField';
-import {LinearGradient} from 'expo-linear-gradient';
 import {Head,Hint,Input,ListRow,NavigationRow,pressed,Palette,Panel,RButton,RefIcon,Row,RText,Segments} from './ReferenceUI';
 import {BusinessProfile,BusinessWorkspace,PromotionDraft,LocalStage,businessCore} from './business-types';
 import {Subscriptions,subscriptionCore} from './subscription-types';

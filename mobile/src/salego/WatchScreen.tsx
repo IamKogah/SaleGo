@@ -1,5 +1,7 @@
 import React,{useMemo,useState} from 'react';
-import {Platform,Switch,View} from 'react-native';
+import {View} from './drawn';
+import {Platform,Switch} from 'react-native';
+
 import {core,Benefit} from './types';
 import {screenCore} from './screens-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Back,Segments,NavigationRow,Empty,SearchField} from './ReferenceUI';

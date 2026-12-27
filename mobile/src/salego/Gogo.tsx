@@ -1,10 +1,18 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import {AccessibilityInfo,Animated,AppState,Platform,Pressable,View} from 'react-native';
+import {Pressable,View,useDrawn} from './drawn';
+import {AccessibilityInfo,Animated,AppState,Platform} from 'react-native';
+
 import {SvgXml} from 'react-native-svg';
+import {crayonCore} from './crayon-types';
 import {Head,Hint,Palette,Panel,RefIcon,Row,RText,RButton,pressed,NavigationRow,Segments} from './ReferenceUI';
 import {gogoCore,GogoAchievement,GogoMessage,GogoMood,GogoOutfit,GogoState,GogoSmartTip,GogoMissionId,GogoMissionView,GogoLook} from './gogo-types';
 
 const art:{svg:(p:Palette,outfit:GogoOutfit,mood:GogoMood,blink?:boolean)=>string}=require('./gogo-art');
+// En crayones conserva su crema, mantequilla, lentes y audífonos; solo cambia el trazo y suma contorno.
+function crayonGogo(p:Palette,outfit:GogoOutfit,mood:GogoMood,blink:boolean){
+ const cream='#FFFDF6',butter='#FFC933',svg=art.svg({...p,dark:true,bg:p.ink,season:undefined,logo:{foreground:cream,ribbon:butter}},outfit,mood,blink);
+ return crayonCore.redraw(svg.replace(new RegExp('fill="(?:'+cream+'|'+butter+')" stroke="none" stroke-width="[\\d.]+"','g'),m=>m.replace(/stroke="none" stroke-width="[\d.]+"/,'stroke="'+p.ink+'" stroke-width="4"')).replace(/<ellipse cx="39" cy="149"[^>]*>/,m=>m+'<path d="M46 128A20 22 0 0 0 44 170" fill="none" stroke="'+p.ink+'" stroke-width="4" stroke-linecap="round"/>'),.9,.4);
+}
 export function useGogoForeground(){
  const [active,setActive]=useState(()=>AppState.currentState!=='background'&&AppState.currentState!=='inactive');
  useEffect(()=>{const sub=AppState.addEventListener('change',value=>setActive(value!=='background'&&value!=='inactive'));return()=>sub.remove()},[]);
@@ -33,7 +41,7 @@ export function useGogoMotion(enabled:boolean){
 export function GogoMascot({p,size=116,outfit='theme',mood='wave',animate=false,idle=false}:{p:Palette;size?:number;outfit?:GogoOutfit;mood?:GogoMood;animate?:boolean;idle?:boolean}){
  const motion=useGogoMotion(animate);
  const [blink,setBlink]=useState(false);
- const xml=useMemo(()=>art.svg(p,outfit,mood,motion&&blink),[p,outfit,mood,motion,blink]);
+ const drawn=!!useDrawn(),xml=useMemo(()=>{return drawn?crayonGogo(p,outfit,mood,motion&&blink):art.svg(p,outfit,mood,motion&&blink)},[p,outfit,mood,motion,blink,drawn]);
  const [bounce]=useState(()=>new Animated.Value(0));
  useEffect(()=>{
   bounce.setValue(0);

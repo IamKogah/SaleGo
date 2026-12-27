@@ -1,7 +1,9 @@
 import {openBeta} from './build-mode';
+import {Pressable,View} from './drawn';
 import React,{useMemo,useState} from 'react';
 import {useDialogName} from './a11y';
-import {Platform,Keyboard,Modal,Pressable,ScrollView,View} from 'react-native';
+import {Platform,Keyboard,Modal,ScrollView} from 'react-native';
+
 import {TextInput} from './text';
 import {Hint,Palette,RButton,RefIcon,RefIconName,RText,Row,ui,pressed} from './ReferenceUI';
 import {Audience,OnboardingDraft,onboardingCore} from './onboarding-types';

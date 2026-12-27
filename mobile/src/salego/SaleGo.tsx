@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {Animated,AppState,Image,Linking,Modal,Platform,Pressable,ScrollView,StatusBar,StyleSheet,useColorScheme,View} from 'react-native';
-import {Text,TextInput} from './text';
+import {Pressable,View,LinearGradient,DrawnProvider,CrayonScene} from './drawn';
+import {crayonCore} from './crayon-types';
+import {Animated,AppState,Image,Linking,Modal,Platform,ScrollView,StatusBar,StyleSheet,useColorScheme,useWindowDimensions,View as PlainView} from 'react-native';
+
+import {Text,TextInput,CrayonLetters} from './text';
 import {Alert} from './alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
+import Ionicons from './Glyph';
 import { SvgXml } from 'react-native-svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {headingLevel,mainArea,useDialogName} from './a11y';
@@ -74,12 +76,13 @@ const toggle=(arr:string[],v:string)=>arr.includes(v)?arr.filter(x=>x!==v):[...a
 const markSvg=(bank:string,svg:string)=>bank==='Banco de Chile'?svg.replace(/viewBox="[^"]*"/,'viewBox="450000 750000 4050000 4050000"'):/<svg[^>]*viewBox=/.test(svg)?svg:svg.replace(/<svg([^>]*?)width="(\d+)" height="(\d+)"/,'<svg$1width="$2" height="$3" viewBox="0 0 $2 $3"');
 function BankMark({bank,size=36,p}:{bank:string;size?:number;p:Palette}) {
  const asset=brand.banks[bank];
- return <View style={{width:size,height:size,borderRadius:size*.24,backgroundColor:asset?(bank==='Tenpo'?'#000000':'#FFFFFF'):p.active,overflow:'hidden',alignItems:'center',justifyContent:'center'}}>
+ // El logo de cada banco se muestra tal cual, también en la apariencia de crayones.
+ return <PlainView style={{width:size,height:size,borderRadius:size*.24,backgroundColor:asset?(bank==='Tenpo'?'#000000':'#FFFFFF'):p.active,overflow:'hidden',alignItems:'center',justifyContent:'center'}}>
   {asset?.svg?<SvgXml xml={markSvg(bank,asset.svg)} width={size*.86} height={size*.86}/>:asset?.uri?<Image source={{uri:asset.uri}} style={{width:size*.92,height:size*.92}} resizeMode="contain"/>:<Text style={{fontWeight:'800',fontSize:size*.32,color:p.gold}}>{bank.split(' ').slice(0,2).map(s=>s[0]).join('')}</Text>}
- </View>;
+ </PlainView>;
 }
 function Icon({name,p,size=22,color}:{name:IconName;p:Palette;size?:number;color?:string}){return <Ionicons name={name} size={size} color={color||p.ink}/>;}
-function Title({children,p}:{children:React.ReactNode;p:Palette}){return <Text accessibilityRole="header" {...headingLevel(1)} style={[{color:p.ink},styles.title]}>{children}</Text>;}
+function Title({children,p}:{children:React.ReactNode;p:Palette}){return <Text accessibilityRole="header" {...headingLevel(1)} style={[{color:p.ink},styles.title]}><CrayonLetters>{children}</CrayonLetters></Text>;}
 function Label({children,p,style}:{children:React.ReactNode;p:Palette;style?:any}){return <Text style={[{color:p.ink,fontSize:14},style]}>{children}</Text>;}
 function Button({title,onPress,p,icon,refIcon,active=false,style}:{title:string;onPress:()=>void;p:Palette;icon?:IconName;refIcon?:RefIconName;active?:boolean;style?:any}){
  return <Pressable accessibilityRole="button" accessibilityState={{selected:active}} onPress={onPress} style={pressed([styles.button,{borderColor:active?p.gold:p.line,backgroundColor:active?p.active:p.surface},style])}>
@@ -115,7 +118,7 @@ export default function SaleGo(){
  useEffect(()=>()=>{if(tuckTimer.current)clearTimeout(tuckTimer.current)},[]);const insets=useSafeAreaInsets();
  const [theme,setTheme]=useState<ThemeId>('dark');
  const p=themeCore.resolveTheme(theme,system),dark=p.dark;
- const logoXml=useMemo(()=>themeCore.logoSvg(brand,p),[p]);
+ const logoXml=useMemo(()=>{const svg=themeCore.logoSvg(brand,p);return p.crayon?crayonCore.redraw(svg,4.2):svg},[p]),screen=useWindowDimensions();
  const [tab,setTab]=useState<Tab>('Inicio'),[sheet,setSheet]=useState<Sheet>(null),[detail,setDetail]=useState<Benefit|null>(null),[detailDate,setDetailDate]=useState('');
  const [agendaScope,setAgendaScope]=useState<AgendaScope>('all'),[agendaOrigin,setAgendaOrigin]=useState<AgendaOrigin>('Inicio'),[agendaVisit,setAgendaVisit]=useState(0);
  const [watch,setWatch]=useState<WatchState>(()=>watchCore.observe(watchCore.clean(null),all,core.day()));
@@ -316,7 +319,7 @@ export default function SaleGo(){
  const hint=(str:string)=><Label p={p} style={{color:p.muted,lineHeight:20}}>{str}</Label>;
  const chips=(items:string[],value:string,onChange:(v:string)=>void)=><View style={styles.wrap}>{items.map(x=><Button key={x} p={p} title={x} active={value===x} onPress={()=>onChange(value===x?'':x)}/>)}</View>;
 
- const background=<LinearGradient pointerEvents="none" colors={p.headerGradient} locations={[0,.18,.38,.55,.77,1]} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:300}}/>;
+ const background=p.crayon?<CrayonScene width={wide?screen.width-236:screen.width}/>:<LinearGradient pointerEvents="none" colors={p.headerGradient} locations={[0,.18,.38,.55,.77,1]} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:300}}/>;
  const wideTab=(['Inicio','Mi ahorro','Cerca de ti','Mis beneficios','Favoritos','Agenda'] as Tab[]).includes(tab);
  const sideMore:SideItem[]=[
   {id:'Buscar',label:'Buscar',icon:'search',onPress:()=>goGlobalSearch()},
@@ -346,7 +349,7 @@ export default function SaleGo(){
    </View>}
    {storageError&&hint('No se pudo guardar o cargar tu configuración local.')}
    {tab==='Inicio'&&<>
-    <View style={{gap:4}}><Text accessibilityRole="header" {...headingLevel(1)} style={{fontSize:24,fontWeight:'800',letterSpacing:-.7,color:p.ink}}>{extra.name?'Hola, '+extra.name.trim().split(/\s+/)[0]:'Ahorrar se siente bien.'}</Text>{!!extra.name&&<Text style={{fontSize:13,color:p.muted}}>Ahorrar se siente <Text style={{color:p.gold,fontWeight:'800'}}>bien.</Text></Text>}</View>
+    <View style={{gap:4}}><Text accessibilityRole="header" {...headingLevel(1)} style={{fontSize:24,fontWeight:'800',letterSpacing:-.7,color:p.ink}}><CrayonLetters>{extra.name?'Hola, '+extra.name.trim().split(/\s+/)[0]:'Ahorrar se siente bien.'}</CrayonLetters></Text>{!!extra.name&&<Text style={{fontSize:13,color:p.muted}}>Ahorrar se siente <Text style={{color:p.gold,fontWeight:'800'}}>bien.</Text></Text>}</View>
     {!!shoppingCategory&&<Panel p={p} style={{gap:6}}><NavigationRow p={p} icon="cart" title="Volver a mi lista" subtitle="Consulta categorías y condiciones" onPress={returnToShopping}/><Hint p={p}>No confirma descuentos de los artículos concretos.</Hint></Panel>}
     {!filtered&&!shoppingCategory&&<SeasonalGreeting p={p}/>}
     <View style={[styles.row,{gap:9}]}>
@@ -449,9 +452,9 @@ export default function SaleGo(){
    {tab!=='Inicio'&&<Label p={p} style={{fontSize:11.7,lineHeight:18,color:p.muted}}>SaleGo es independiente de los bancos. Verifica vigencia, cupos y condiciones en la fuente oficial antes de comprar.</Label>}
   </ScrollView>;
 
- return <View style={{flex:1,backgroundColor:p.bg}}>
+ return <DrawnProvider p={p}><View key={p.crayon?'crayon':'normal'} style={{flex:1,backgroundColor:p.bg}}>
   <StatusBar barStyle={dark?'light-content':'dark-content'}/>
-  {nativeTabBar?<NativeTabBar p={p} tabs={nativeTabs} active={activeTab} onSelect={key=>{const t=tabs.find(x=>x.label===key);if(t)goTab(t.label)}} background={background}>{content}</NativeTabBar>:<><View style={{flex:1,flexDirection:'row'}}>{sidebar}<View style={{flex:1,minWidth:0}}>{background}{content}</View></View>
+  {nativeTabBar&&!p.crayon?<NativeTabBar p={p} tabs={nativeTabs} active={activeTab} onSelect={key=>{const t=tabs.find(x=>x.label===key);if(t)goTab(t.label)}} background={background}>{content}</NativeTabBar>:<><View style={{flex:1,flexDirection:'row'}}>{sidebar}<View style={{flex:1,minWidth:0}}>{background}{content}</View></View>
   {!wide&&<TabBarSurface p={p} style={[styles.nav,{bottom:Math.max(9,insets.bottom)}]}>{tabs.map(t=><Pressable key={t.label} accessibilityRole="tab" accessibilityState={{selected:t.label===activeTab}} onPress={()=>goTab(t.label)} style={[styles.navItem,{backgroundColor:t.label===activeTab?p.active:'transparent'}]}><RefIcon name={t.icon} size={22} color={t.label===activeTab?p.gold:p.ink}/><Text numberOfLines={1} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit style={{fontSize:10.5,color:t.label===activeTab?p.gold:p.ink,fontWeight:'600'}}>{t.label}</Text></Pressable>)}</TabBarSurface>}</>}
   {gogoCore.showFloating({screen:tab,enabled:gogoActive.floating,ready:ready&&!storageError,blocked:sheet!==null||onboardingOpen||(tab==='Mi ahorro'&&savingsStartPurchase)})&&<GogoFloating key={tab} tuck={gogoTuck} p={p} state={gogoActive} today={today} tips={tab==='Inicio'&&!filtered?smartTips:[]} onTipShown={markGogoTip} onTip={openGogoTip} margins={{top:insets.top+8,bottom:wide?16:Math.max(9,insets.bottom)+72,left:wide?248:insets.left+8,right:insets.right+8}} onMove={moveGogo} onOpen={()=>goTab('Asistente de ahorro')} onOptions={()=>setSheet('gogo')}/>}
   {onboardingOpen&&<Onboarding p={p} Mark={BankMark} motion={gogoActive.motion} countToday={countToday} top={insets.top} bottom={insets.bottom} allBanks={banksAll} banks={banks} programs={programs} selectedPrograms={selectedPrograms} allInterests={screenCore.CATEGORIES} interests={extra.interests} onFinish={finishOnboarding} onSkip={skipOnboarding} onClose={skipOnboarding}/>}
@@ -496,7 +499,7 @@ export default function SaleGo(){
     </View>
    </View>
   </Modal>
- </View>;
+ </View></DrawnProvider>;
 }
 
 const styles=StyleSheet.create({

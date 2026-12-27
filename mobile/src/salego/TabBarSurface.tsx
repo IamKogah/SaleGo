@@ -1,5 +1,7 @@
 import React,{useState} from 'react';
-import {Platform,StyleProp,View,ViewStyle} from 'react-native';
+import {View} from './drawn';
+import {Platform,StyleProp,ViewStyle} from 'react-native';
+
 import {isLiquidGlassAvailable} from 'expo-glass-effect';
 import {Tabs} from 'react-native-screens';
 import type {Palette} from './theme-types';

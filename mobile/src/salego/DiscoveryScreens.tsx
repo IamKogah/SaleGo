@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
-import {Pressable,View} from 'react-native';
+import {Pressable,View} from './drawn';
+
 import {core,Benefit} from './types';
 import {discovery,AgendaDay,AgendaItem,AgendaScope} from './discovery-types';
 import {copy} from './copy-types';

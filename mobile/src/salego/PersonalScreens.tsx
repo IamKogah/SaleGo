@@ -1,5 +1,7 @@
 import React,{useState} from 'react';
-import {ScrollView,View} from 'react-native';
+import {View} from './drawn';
+import {ScrollView} from 'react-native';
+
 import {core,Benefit} from './types';
 import {copy} from './copy-types';
 import {screenCore,Entry} from './screens-types';

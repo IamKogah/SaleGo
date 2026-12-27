@@ -52,6 +52,7 @@
 - [x] MX-53: páginas públicas de privacidad, términos, comercios y ayuda preparadas como borrador. Falta completar los datos y elegir la dirección web.
 - [x] MX-54: ofertas 2x1 de comercios. Falta actualizar el servidor beta con `panel-empresas.cmd actualizar`.
 - [x] MX-55: beta web gratis, sin cuentas. Falta publicarla con `beta-gratis.cmd publicar` y repetirlo cada semana.
+- [x] MX-56: apariencia Día del Niño con crayones. Falta probarla en iPhone y definir la segunda apariencia.
 - [ ] Cargar las promociones de enero de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago. Al 26/12 aún no estaban publicadas; revisar el 2 de enero.
 
 **Propuesta Gogo (pendiente de aprobación):** ampliar Emotions y Coach tras validar MX-43. Mensajes discretos, datos verificados, sin incentivo a gastar.

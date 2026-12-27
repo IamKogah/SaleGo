@@ -1,5 +1,6 @@
 import React from 'react';
-import {Pressable,View} from 'react-native';
+import {Pressable,View} from './drawn';
+
 import {Palette,RefIcon,RText,pressed} from './ReferenceUI';
 export type BankMarkType=React.ComponentType<{bank:string;size?:number;p:Palette}>;
 // Bancos por su logo, de a tres. Se usa en la bienvenida y en la billetera.

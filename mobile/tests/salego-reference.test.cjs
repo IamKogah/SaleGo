@@ -124,7 +124,7 @@ test('MX-15 registro de compra requiere montos reales incluso cuando hay una est
 // MX-21: one theme registry for the full app, including stored legacy values.
 const theme=require('../src/salego/theme-core');
 test('apariencia conserva claro, oscuro, sistema y Navidad y agrega Año Nuevo',()=>{
- assert.deepEqual(theme.options.map(o=>o.id),['system','light','dark','christmas','new-year']);
+ assert.deepEqual(theme.options.map(o=>o.id),['system','light','dark','christmas','new-year','dia-del-nino']);
  for(const option of theme.options) {
   assert.equal(theme.cleanTheme(JSON.parse(JSON.stringify({theme:option.id})).theme),option.id);
   assert.equal(theme.themeLabel(option.id),option.label);

@@ -1,5 +1,7 @@
 import React,{useState} from 'react';
-import {Linking,Pressable,Share,View} from 'react-native';
+import {Pressable,View} from './drawn';
+import {Linking,Share} from 'react-native';
+
 import {Text,TextInput} from './text';
 import {Alert} from './alert';
 import {Columns,Grid} from './layout';

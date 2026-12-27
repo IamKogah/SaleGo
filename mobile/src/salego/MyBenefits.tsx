@@ -1,5 +1,7 @@
 import React,{useMemo,useState} from 'react';
-import {Linking,ScrollView,View} from 'react-native';
+import {View} from './drawn';
+import {Linking,ScrollView} from 'react-native';
+
 import {Alert} from './alert';
 import {Grid} from './layout';
 import {core,Benefit} from './types';

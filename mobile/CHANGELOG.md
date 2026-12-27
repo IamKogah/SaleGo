@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-56 · Apariencia Día del Niño, con crayones
+
+- Nueva apariencia manual: tarjetas, botones, líneas, íconos, logo, títulos y fondo se redibujan con trazo de crayón y letra infantil. Gogo conserva sus colores y accesorios, con contorno dibujado.
+- `drawn.tsx` reemplaza las cajas normales solo en esta apariencia; `crayon-core.js` calcula los trazos. Los logos de bancos no se modifican.
+- En esta apariencia, el iPhone usa la barra propia en vez de la de Apple, porque la de Apple no se puede dibujar.
+- Tres letras de uso libre (190 KB, licencias en `assets/crayon`), que en la web se descargan solo al elegirla. Sin dependencias nuevas.
+- Pruebas 279/279 (5 nuevas, con contraste de colores), tipos sin errores, web e iPhone compilan. Revisada en teléfono y computador; los otros temas se ven igual. Falta probarla en un iPhone real.
+
 ## 27/12/2026 — MX-55 · Beta web gratis para compartir
 
 - `beta-gratis.cmd` prepara una web aparte, sin cuentas, comercios, pagos ni base de datos. Con `publicar` la sube a Cloudflare Pages y entrega el enlace.

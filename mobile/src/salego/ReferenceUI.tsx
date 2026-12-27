@@ -1,12 +1,14 @@
 import React from 'react';
+import {Pressable,View,LinearGradient,useDrawn} from './drawn';
 import {headingLevel} from './a11y';
-import {Platform,Pressable,StyleSheet,View} from 'react-native';
+import {Platform,StyleSheet} from 'react-native';
+
 import {Text,TextInput} from './text';
-import {LinearGradient} from 'expo-linear-gradient';
 import {SvgXml} from 'react-native-svg';
 
 import type {Palette} from './theme-types';
 import {copy} from './copy-types';
+import {crayonCore} from './crayon-types';
 export type {Palette} from './theme-types';
 const shapes={
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/>',
@@ -39,12 +41,13 @@ const shapes={
  ranking:'<path d="M3 13 13 3h7v7L10 20a2 2 0 0 1-3 0l-4-4a2 2 0 0 1 0-3Z" fill="#F2D36B"/><circle cx="16.5" cy="6.5" r="1.4" fill="currentColor"/><path d="M3 7 1 5M7 3 6 1"/>',
  pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
  upload:'<path d="M12 16V4m-4 4 4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
+ close:'<circle cx="12" cy="12" r="9"/><path d="m8.5 8.5 7 7m0-7-7 7"/>',box:'<rect x="4" y="4" width="16" height="16" rx="3"/>',boxOn:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 6-7"/>',done:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',radio:'<circle cx="12" cy="12" r="9"/>',radioOn:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/>',star:'<path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/>',
  check:'<path d="m5 12 4 4 10-10"/>',down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',left:'<path d="m15 6-6 6 6 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
 };
 export type RefIconName=keyof typeof shapes;
 export function RefIcon({name,color,size=22,filled=false}:{name:RefIconName;color:string;size?:number;filled?:boolean}){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="'+(filled?color:'none')+'" stroke="'+color+'" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+shapes[name].replace(/currentColor/g,color)+'</svg>';
- return <SvgXml xml={svg} width={size} height={size}/>;
+ return <SvgXml xml={useDrawn()?crayonCore.redraw(svg,.6,.8):svg} width={size} height={size}/>;
 }
 // Respuesta visual al tocar, igual en toda la app.
 export const pressed=(style:any,scale=.98)=>(state:{pressed:boolean})=>[style,state.pressed&&{opacity:.72,transform:[{scale}]}];

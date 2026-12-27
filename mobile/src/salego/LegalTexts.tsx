@@ -1,8 +1,10 @@
 import React,{useState} from 'react';
+import {Pressable,View} from './drawn';
 import {useDialogName} from './a11y';
-import {Modal,Pressable,ScrollView,View} from 'react-native';
+import {Modal,ScrollView} from 'react-native';
+
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import Ionicons from './Glyph';
 import {Head,Hint,NavigationRow,Palette,Panel,RButton,Row,RText,Segments} from './ReferenceUI';
 import {LegalDoc,legal} from './legal-types';
 import {openBeta} from './build-mode';

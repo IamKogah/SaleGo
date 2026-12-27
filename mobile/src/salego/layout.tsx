@@ -1,5 +1,7 @@
 import React from 'react';
-import {Platform,Pressable,ScrollView,View,useWindowDimensions} from 'react-native';
+import {Pressable,View} from './drawn';
+import {Platform,ScrollView,useWindowDimensions} from 'react-native';
+
 import {Text} from './text';
 import {Palette,RefIcon,RefIconName} from './ReferenceUI';
 
