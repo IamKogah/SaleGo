@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-64 · Correo de contacto
+
+- El correo público de SaleGo aparece en los textos legales y en la página de ayuda. Nombre, RUT y domicilio del responsable siguen pendientes, así que esas páginas aún no se pueden publicar como definitivas.
+- En la beta, «Dar mi opinión» abre el correo con el mensaje listo. También se puede compartir de otra forma.
+- 288 pruebas de la app aprobadas.
+
 ## 27/12/2026 — MX-63 · Cambio de mes, opiniones de la beta y ajustes de Apple
 
 - Si quedan pocos descuentos vigentes, como al cambiar de mes, Inicio explica que se están renovando en vez de mostrar una lista vacía. No promete fechas ni extiende promociones.

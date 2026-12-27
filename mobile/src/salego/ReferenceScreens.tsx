@@ -14,6 +14,7 @@ import SubscriptionPanel from './SubscriptionPanel';
 import {openBeta,store} from './build-mode';
 import {shareText} from './share';
 import {LegalRow} from './LegalTexts';
+import {legal} from './legal-types';
 import AccountAccess from './AccountAccess';
 import type {Audience} from './onboarding-types';
 import BusinessAccount from './BusinessAccount';
@@ -190,6 +191,7 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7));
  const person=subscriptionCore.subscriptionView(subscriptions,'personas',today);
  const divide=<View style={{height:1,backgroundColor:p.line}}/>;
+ const sendOpinion=(send:()=>void)=>mood||extra.feedback.trim()?send():Alert.alert('Elige una opción o escribe tu opinión');
  const setup=<Panel p={p} style={{paddingVertical:3,gap:3}}>
    {!!openOnboarding&&<><NavigationRow p={p} icon="user" title="Personalizar SaleGo" subtitle="Bancos, intereses y membresías" onPress={openOnboarding}/>{divide}</>}
    <NavigationRow p={p} icon="settings" title="Apariencia" subtitle={themeCore.themeLabel(theme)} onPress={openAppearance}/>
@@ -204,8 +206,9 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
     <RText p={p} style={{fontWeight:'700'}}>¿Cómo te fue con SaleGo?</RText>
     <Segments p={p} value={mood} options={copy.MOODS} onChange={setMood}/>
     <Input p={p} label="¿Qué no entendiste o qué cambiarías?" value={extra.feedback} onChange={v=>patch(x=>({...x,feedback:v}))} maxLength={800}/>
-    <Hint p={p}>Se abre tu menú para compartir: mándasela a quien te invitó.</Hint>
-    <RButton p={p} title="Enviar mi opinión" icon="share" onPress={()=>mood||extra.feedback.trim()?void shareText(copy.opinion(mood,extra.feedback)):Alert.alert('Elige una opción o escribe tu opinión')}/>
+    <Hint p={p}>Se abre tu correo con el mensaje listo para {legal.CONTACT}. Si prefieres, compártela con quien te invitó.</Hint>
+    <RButton p={p} primary title="Enviar por correo" onPress={()=>sendOpinion(()=>{Linking.openURL(copy.opinionMail(legal.CONTACT,mood,extra.feedback)).catch(()=>Alert.alert('No se pudo abrir tu correo','Escríbenos a '+legal.CONTACT))})}/>
+    <RButton p={p} title="Compartir de otra forma" icon="share" onPress={()=>sendOpinion(()=>void shareText(copy.opinion(mood,extra.feedback)))}/>
    </View>:<RButton p={p} title="Dar mi opinión" onPress={()=>setFeedback(true)}/>}
   </Panel>:<Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false);setEditingName(false)}}/>}
   {audience==='personas'&&setup}

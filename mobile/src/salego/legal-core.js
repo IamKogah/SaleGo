@@ -2,11 +2,12 @@
 // Textos legales de la app. Fuente editorial: documento «SaleGo – Privacidad y términos».
 // Al publicar: completar RESPONSABLE, cambiar VERSION y FECHA, y repetir la versión en beta-access/mobile-api.mjs.
 const VERSION='borrador-2';
-const RESPONSABLE=null; // {nombre,rut,domicilio,representante,correo}
+const RESPONSABLE=null; // {nombre,rut,domicilio,representante}
 const FECHA='';
 const pending='[pendiente]';
 const field=key=>RESPONSABLE?.[key]||pending;
-const contact=field('correo');
+// Correo público de SaleGo. Los demás datos del responsable siguen pendientes hasta publicar.
+const contact='salego.contacto@gmail.com';
 const privacy=[
  ['','Puedes usar SaleGo sin crear una cuenta. Tus tarjetas, favoritos, compras y presupuesto se guardan solo en tu teléfono. No vendemos tus datos ni los usamos para publicidad.'],
  ['Quién responde por tus datos',`${field('nombre')}, RUT ${field('rut')}, domicilio en ${field('domicilio')}. Representante legal: ${field('representante')}. Escríbenos a ${contact}.`],

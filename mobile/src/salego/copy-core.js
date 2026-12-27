@@ -31,4 +31,5 @@ const cardFooter=card=>[card.tier?card.type:'',card.plan].filter(Boolean).join('
 const catalogNotice=total=>total>=60?null:{title:total?'Estamos actualizando los descuentos':'Los descuentos se están renovando',text:'Muchas promociones terminaron. Las nuevas aparecen aquí apenas las confirmamos en la página oficial de cada banco.'};
 const MOODS=[{id:'bien',label:'Me gustó'},{id:'regular',label:'Más o menos'},{id:'perdido',label:'Me perdí'}];
 const opinion=(mood,note)=>['Mi opinión de la beta de SaleGo',MOODS.find(m=>m.id===mood)?.label,String(note||'').trim()].filter(Boolean).join('\n');
-module.exports={catalogNotice,MOODS,opinion,date,longDate,monthName,monthGrid,groupDigits,plural,todayCount,mineCount,limits,cardFooter};
+const opinionMail=(address,mood,note)=>'mailto:'+address+'?subject='+encodeURIComponent('Opinión de la beta de SaleGo')+'&body='+encodeURIComponent(opinion(mood,note));
+module.exports={opinionMail,catalogNotice,MOODS,opinion,date,longDate,monthName,monthGrid,groupDigits,plural,todayCount,mineCount,limits,cardFooter};

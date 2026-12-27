@@ -362,3 +362,10 @@ test('MX-63 cambio de mes, opinión de la beta y ajustes de Apple',()=>{
  assert.equal(app.config.usesNonExemptEncryption,false);assert.equal(app.privacyManifests.NSPrivacyTracking,false);assert.equal(app.privacyManifests.NSPrivacyAccessedAPITypes.length,4);
  assert.equal(eas.env.EXPO_PUBLIC_SALEGO_STORE,'true');assert.equal(eas.distribution,'store');
 });
+test('MX-64 correo de contacto en los textos legales y en la opinión',()=>{
+ const legal=require('../src/salego/legal-core'),{opinionMail}=require('../src/salego/copy-core');
+ assert.equal(legal.CONTACT,'salego.contacto@gmail.com');assert.equal(legal.ready,false);
+ const all=JSON.stringify(legal.DOCS);assert.ok((all.match(/salego\.contacto@gmail\.com/g)||[]).length>=4);assert.ok(all.includes('[pendiente]'));
+ const url=new URL(opinionMail(legal.CONTACT,'bien','Más bancos & tiendas?'));
+ assert.equal(url.protocol,'mailto:');assert.equal(url.pathname,legal.CONTACT);assert.ok(url.searchParams.get('body').endsWith('Más bancos & tiendas?'));
+});
