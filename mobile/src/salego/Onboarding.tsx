@@ -1,3 +1,4 @@
+import {openBeta} from './build-mode';
 import React,{useMemo,useState} from 'react';
 import {useDialogName} from './a11y';
 import {Platform,Keyboard,Modal,Pressable,ScrollView,View} from 'react-native';
@@ -51,7 +52,8 @@ export default function Onboarding({p,top,bottom,allBanks,banks,programs,selecte
     <View style={{paddingHorizontal:22,paddingTop:12,gap:10,borderTopWidth:step?1:0,borderColor:p.line}}>
      {step===1&&<View accessibilityLiveRegion="polite"><RText p={p} style={{textAlign:'center',fontSize:14,fontWeight:'700',color:chosen.length?p.gold:p.muted}}>{!chosen.length?'Elige al menos uno para ver tus descuentos':today?copy.plural(today,'descuento','descuentos')+' para hoy':'Hoy no hay descuentos confirmados; sí otros días'}</RText></View>}
      <RButton p={p} primary title={primary} onPress={()=>step===STEPS-1?finish('personas'):go(step+1)} style={{minHeight:52}}/>
-     {step===0&&<Pressable accessibilityRole="button" onPress={()=>finish('negocios')} style={pressed({minHeight:44,alignItems:'center',justifyContent:'center'})}><RText p={p} style={{fontSize:14.5,fontWeight:'700',color:p.gold}}>Tengo un comercio</RText></Pressable>}
+     {step===0&&openBeta&&<RText p={p} style={{textAlign:'center',fontSize:14,color:p.muted}}>Beta gratis · sin cuenta ni pagos</RText>}
+     {step===0&&!openBeta&&<Pressable accessibilityRole="button" onPress={()=>finish('negocios')} style={pressed({minHeight:44,alignItems:'center',justifyContent:'center'})}><RText p={p} style={{fontSize:14.5,fontWeight:'700',color:p.gold}}>Tengo un comercio</RText></Pressable>}
     </View>
    </View>
   </View>

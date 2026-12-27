@@ -150,8 +150,9 @@ export default function BusinessAccount({p,today,authProfile,workspace,update,su
     <Head p={p}>{workspace.drafts.some(item=>item.id===draft.id)?'Editar promoción':'Nueva promoción'}</Head>
     <Hint p={p}>Guardar no la publica. Después la envías a revisión.</Hint>
     <Input p={p} label="Nombre de la promoción" value={draft.title} maxLength={80} onChange={title=>setDraft(v=>v&&({...v,title}))}/>
-    <Input p={p} label="Descuento" placeholder="20% de descuento" value={draft.offer} maxLength={80} onChange={offer=>setDraft(v=>v&&({...v,offer}))}/>
-    <View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{PERCENTS.map(n=>{const offer=n+'% de descuento';return <RButton key={n} p={p} title={n+'%'} active={draft.offer.trim()===offer} onPress={()=>setDraft(v=>v&&({...v,offer}))}/>})}</View>
+    <Input p={p} label="Descuento" placeholder="20% de descuento o 2x1" value={draft.offer} maxLength={80} onChange={offer=>setDraft(v=>v&&({...v,offer}))}/>
+    <View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{PERCENTS.map(n=>{const offer=n+'% de descuento';return <RButton key={n} p={p} title={n+'%'} active={draft.offer.trim()===offer} onPress={()=>setDraft(v=>v&&({...v,offer}))}/>})}<RButton p={p} title="2x1" active={draft.offer.trim().toLowerCase()==='2x1'} onPress={()=>setDraft(v=>v&&({...v,offer:'2x1'}))}/></View>
+    {draft.offer.trim().toLowerCase()==='2x1'&&<Hint p={p}>El cliente lleva dos y paga uno. Aclara en las condiciones qué productos entran y si pagan el de mayor precio.</Hint>}
     <DateField p={p} label="Inicio" value={draft.start} today={today} onChange={start=>setDraft(v=>v&&({...v,start}))}/>
     <DateField p={p} label="Término" value={draft.end} today={today} min={draft.start||today} onChange={end=>setDraft(v=>v&&({...v,end}))}/>
     <Input p={p} label="Condiciones y topes" placeholder="Ej.: tope $5.000, solo consumo en el local" value={draft.terms} maxLength={650} onChange={terms=>setDraft(v=>v&&({...v,terms}))}/>

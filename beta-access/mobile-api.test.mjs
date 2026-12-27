@@ -202,3 +202,18 @@ test('Codes work once per person, only at the right merchant, and both sides see
  await s.biz('c1',{action:'erase'});
  assert.equal(s.db.prepare('SELECT count(*) n FROM promo_activity').get().n,1);
 });
+test('A 2x1 keeps its kind for people, the merchant and the reviewer, and is erased with the account',async t=>{
+ const s=setup(t),pair=(extra={})=>promo('p-1',{discount:50,kind:'2x1',terms:'Pizzas\nPagas la de mayor precio',...extra});
+ await s.biz('u1',company());
+ for(const bad of [pair({discount:20}),pair({kind:'3x2'}),pair({kind:null})])assert.equal((await s.biz('u1',bad)).status,400);
+ assert.equal((await s.biz('u1',pair())).status,200);assert.equal((await s.biz('u1',pair())).status,200);
+ assert.equal((await s.biz('u1',promo('p-1',{discount:50,terms:'Pizzas\nPagas la de mayor precio'}))).status,200);
+ const waiting=await pending(s);assert.deepEqual(waiting.map(o=>o.kind).sort(),['2x1',null]);
+ await s.admin({action:'manage',op:'approve',id:waiting.find(o=>o.kind).id});
+ const [live]=await s.feed();assert.deepEqual([live.kind,live.discount],['2x1',50]);
+ const mine=await (await s.biz('u1')).json();assert.deepEqual(mine.promotions.map(v=>v.kind||'').sort(),['','2x1']);
+ const code=await (await s.send('/mobile/v1/codes',token('u2'),{action:'issue',id:live.id})).json();
+ assert.equal((await (await s.send('/mobile/v1/codes',token('u1'),{action:'redeem',code:code.code})).json()).kind,'2x1');
+ await s.biz('u1',{action:'erase'});
+ assert.equal(s.db.prepare("SELECT count(*) n FROM company_records WHERE kind='promo-kind'").get().n,0);
+});

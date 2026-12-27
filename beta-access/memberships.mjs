@@ -146,7 +146,7 @@ export async function members(req,env,owner,moderator,admin=false){
   if(req.method==='GET'&&path==='/members/feed'){
    if(!db)return reply([]);
    return reply(await rows(sql(db,`SELECT ${fields},a.saved,a.redeemed ${join}
-    LEFT JOIN promo_activity a ON a.promo=p.id AND a.viewer=? WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? ORDER BY p.created DESC`,owner,day(),day(),Date.now())));
+    LEFT JOIN promo_activity a ON a.promo=p.id AND a.viewer=? WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? ${panel?"AND NOT EXISTS(SELECT 1 FROM company_records k WHERE k.kind='promo-kind' AND k.target=p.id)":''} ORDER BY p.created DESC`,owner,day(),day(),Date.now())));
   }
   if(path!=='/members/account')return fail('Ruta no disponible.',404);
   if(req.method==='GET'){

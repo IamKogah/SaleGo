@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {Animated,AppState,Image,Linking,Modal,Platform,Pressable,ScrollView,Share,StatusBar,StyleSheet,useColorScheme,View} from 'react-native';
+import {Animated,AppState,Image,Linking,Modal,Platform,Pressable,ScrollView,StatusBar,StyleSheet,useColorScheme,View} from 'react-native';
 import {Text,TextInput} from './text';
 import {Alert} from './alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +11,8 @@ import {headingLevel,mainArea,useDialogName} from './a11y';
 import TabBarSurface,{NativeTabBar,nativeTabBar} from './TabBarSurface';
 import { Benefit, brand, core, dataset } from './types';
 import {MerchantFeed} from './MerchantPromos';
+import {openBeta} from './build-mode';
+import {shareText} from './share';
 import WalletScreen from './Wallet';
 import SearchScreen from './SearchScreen';
 import WatchScreen,{WatchMode} from './WatchScreen';
@@ -360,7 +362,7 @@ export default function SaleGo(){
     {!filtered&&ready&&<HomeDiscovery p={p} day={week[0]} hasBanks={personal.bankCount>0} mark={b=><BankMark bank={b} size={22} p={p}/>} onOpen={o=>open(o)} onToday={goToday}/>}
     </>} right={<>
     {!filtered&&ready&&<QuickActions p={p} items={[{icon:'pin',title:'Cerca de ti',onPress:()=>goNearby()},{icon:'plus',title:'Anotar',onPress:goQuickPurchase},{icon:'upload',title:'Cartola',onPress:()=>goStatement('Inicio')},{icon:'calendar',title:'Agenda',onPress:()=>goAgenda('all','Inicio')}]}/>}
-    {!filtered&&!shoppingCategory&&<MerchantFeed p={p} today={today} uid={authProfile?.uid||''} onLogin={()=>goTab('Mi cuenta')}/>}
+    {!openBeta&&!filtered&&!shoppingCategory&&<MerchantFeed p={p} today={today} uid={authProfile?.uid||''} onLogin={()=>goTab('Mi cuenta')}/>}
     {!filtered&&<View style={[styles.panel,{backgroundColor:p.surface,borderColor:p.surface,gap:12}]}>
      <View style={[styles.row,{justifyContent:'space-between'}]}><Label p={p} style={styles.heading}>{banks.length?'Tus bancos':'Explora por banco'}</Label><Pressable onPress={()=>setSheet('filters')} accessibilityRole="button" accessibilityLabel="Ver todos los bancos" style={{minHeight:44,justifyContent:'center',marginVertical:-12}}><Label p={p} style={{color:p.gold,fontWeight:'700'}}>Todos →</Label></Pressable></View>
      <View style={{flexDirection:'row',justifyContent:'space-between',gap:6}}>{visibleBanks.map(b=><Pressable key={b} accessibilityRole="button" accessibilityState={{selected:bank===b}} onPress={()=>filterBank(b)} style={{flex:1,minWidth:0,alignItems:'center',gap:7}}>
@@ -477,7 +479,7 @@ export default function SaleGo(){
        {ready&&<Row style={{gap:4,alignItems:'flex-start'}}>
         <IconAction p={p} icon="heart" title={saved.includes(detail.id)?'Guardado':'Guardar'} active={saved.includes(detail.id)} onPress={()=>save(detail.id)}/>
         {nextPlanDate&&<IconAction p={p} icon="calendar" title="Planificar" onPress={()=>{setPlanSeed({offerId:detail.id,date:nextPlanDate});setPlanVisit(v=>v+1);setTab('Favoritos');setSheet(null)}}/>}
-        {!!searchCore.bankMessage(detail,today)&&<IconAction p={p} icon="share" title="Compartir" onPress={()=>{const message=searchCore.bankMessage(detail,today);if(message)Share.share({message}).catch(()=>Alert.alert('No se pudo abrir Compartir'))}}/>}
+        {!!searchCore.bankMessage(detail,today)&&<IconAction p={p} icon="share" title="Compartir" onPress={()=>{const message=searchCore.bankMessage(detail,today);if(message)void shareText(message)}}/>}
         {!storageError&&!!watchCore.merchantKey(detail)&&(core.eligible(detail,today)||followed)&&<IconAction p={p} icon="bell" title={followed?'Siguiendo':'Seguir'} active={followed} onPress={()=>toggleWatch(watchCore.merchantKey(detail))}/>}
        </Row>}
        <RButton p={p} title="Ver fuente oficial" primary icon="arrow" onPress={()=>{if(core.safeURL(detail.url))Linking.openURL(detail.url).catch(()=>Alert.alert('No se pudo abrir el enlace'))}}/>

@@ -11,21 +11,24 @@ const MESSAGES={
 function fail(code,message){const e=new Error(message||MESSAGES[code]);e.code=code;throw e;}
 const text=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
 const count=v=>Number.isSafeInteger(v)&&v>=0?v:0;
-// Por ahora el servidor publica porcentajes exactos: «hasta 30%» o 2x1 no se convierten.
+// El servidor publica porcentajes exactos y 2x1: «hasta 30%» no se convierte.
 function percent(offer){
  const m=/^\s*(\d{1,3})\s*%\s*(?:(?:de\s+)?(?:descuento|dcto\.?|dto\.?|off))?\s*$/i.exec(typeof offer==='string'?offer:'');
  const n=m?Number(m[1]):0;
  return n>=1&&n<=100?n:0;
 }
+const isPair=offer=>/^\s*2\s*x\s*1\s*$/i.test(typeof offer==='string'?offer:'');
+// Un 2x1 viaja como 50 con su tipo; nunca se muestra como «50%».
+const offerLabel=v=>v?.kind==='2x1'?'2x1':(v?.discount||0)+'%';
 // Traduce un borrador local al envío. El título viaja como primera línea de las condiciones.
 function payload(draft,commune,today){
- const discount=percent(draft?.offer);
- if(!discount)return {error:'Por ahora solo se publican descuentos en porcentaje. Edita la oferta y escribe, por ejemplo, «20% de descuento».'};
+ const pair=isPair(draft?.offer),discount=pair?50:percent(draft?.offer);
+ if(!discount)return {error:'Se publican descuentos en porcentaje o 2x1. Edita la oferta y escribe, por ejemplo, «20% de descuento» o «2x1».'};
  const terms=text(draft.title,80)+'\n'+text(draft.terms,650),place=text(commune,150);
  if(terms.length>600)return {error:'Acorta las condiciones: el nombre y las condiciones suman '+terms.length+' de 600 caracteres.'};
  if(place.length<2)return {error:'Completa la comuna en tu perfil comercial.'};
  if(!validDate(draft.start)||!validDate(draft.end)||draft.end<draft.start||draft.end<today)return {error:'Actualiza las fechas antes de enviar.'};
- return {body:{action:'submit',draft:draft.id,discount,terms,place,starts:draft.start,ends:draft.end}};
+ return {body:{action:'submit',draft:draft.id,discount,...(pair?{kind:'2x1'}:{}),terms,place,starts:draft.start,ends:draft.end}};
 }
 function split(value){
  const all=text(value,700),cut=all.indexOf('\n');
@@ -33,7 +36,7 @@ function split(value){
 }
 function cleanPromo(v){
  if(!v||typeof v!=='object'||typeof v.id!=='string'||!v.id||v.id.length>100||!Number.isInteger(v.discount)||v.discount<1||v.discount>100||!validDate(v.starts)||!validDate(v.ends)||v.ends<v.starts)return null;
- return {id:v.id,discount:v.discount,place:text(v.place,150),...split(v.terms),start:v.starts,end:v.ends};
+ return {id:v.id,discount:v.discount,...(v.kind==='2x1'?{kind:'2x1'}:{}),place:text(v.place,150),...split(v.terms),start:v.starts,end:v.ends};
 }
 function cleanFeed(value,today){
  const seen=new Set();
@@ -87,7 +90,7 @@ function createRemote({fetcher,token}){
   feed:async today=>cleanFeed(await call(fetcher,'/mobile/v1/promotions'),today),
   code:async id=>codeView(await codes('?promo='+encodeURIComponent(id)),Date.now()),
   issue:async id=>codeView(await codes('',{action:'issue',id}),Date.now()),
-  redeem:async value=>{const v=await codes('',{action:'redeem',code:cleanCode(value)});return {discount:count(v.discount),title:split(v.terms).title}},
+  redeem:async value=>{const v=await codes('',{action:'redeem',code:cleanCode(value)});return {discount:count(v.discount),...(v.kind==='2x1'?{kind:'2x1'}:{}),title:split(v.terms).title}},
   // Sin sesión ni identidad: solo la promoción y el motivo.
   report:(id,reason)=>call(fetcher,'/mobile/v1/promotions',{body:{action:'report',id,reason}}),
   state:async()=>cleanState(await business()),
@@ -101,4 +104,4 @@ const eraser=fetcher=>async idToken=>{
  try{await call(fetcher,'/mobile/v1/business',{token:idToken,body:{action:'erase'}})}
  catch(e){if(e.code!=='UNAVAILABLE')throw e}
 };
-module.exports={ORIGIN,REASONS,prettyCode,cleanCode,codeView,timeLeft,percent,payload,cleanFeed,cleanState,stateLabel,createRemote,eraser};
+module.exports={ORIGIN,REASONS,prettyCode,cleanCode,codeView,timeLeft,percent,offerLabel,payload,cleanFeed,cleanState,stateLabel,createRemote,eraser};

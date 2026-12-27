@@ -1,0 +1,19 @@
+@echo off
+setlocal
+cd /d "%~dp0" || exit /b 1
+node -e "if(Number(process.versions.node.split('.')[0])<24)process.exit(1)" || exit /b 1
+node mobile/scripts/revisar-carpeta.cjs
+if errorlevel 1 exit /b 1
+node --test beta-access/open-beta.test.mjs
+if errorlevel 1 exit /b 1
+node mobile/scripts/renovar-descuentos.cjs
+if errorlevel 1 echo Se publica con los descuentos que ya estaban revisados.
+if /i "%~1"=="publicar" (
+ echo Publicando la beta gratis. Cualquier persona con el enlace podra abrirla. Sin cobros.
+ node beta-access/open-beta.mjs publicar
+) else (
+ node beta-access/open-beta.mjs
+)
+set SALEGO_RESULT=%errorlevel%
+node mobile/scripts/renovar-descuentos.cjs resumen
+exit /b %SALEGO_RESULT%

@@ -45,5 +45,15 @@ const merchants=[
  ['Retiro y suspensión',`Podemos retirar una promoción falsa, ilegal o que no se respete, y suspender a la empresa si el problema es grave o se repite. Informaremos el motivo y la empresa podrá pedir una revisión en ${contact}.`],
  ['Término','Puedes dejar SaleGo cuando quieras con Mi cuenta → Eliminar mi cuenta. Se borran los datos y promociones de la empresa, como explica la política de privacidad.']
 ];
+// Beta abierta: no hay cuentas, comercios ni servidor de SaleGo. Es una explicación, no el contrato final.
+const open=[
+ ['','Esta versión de prueba es gratis. No hay cuentas, planes ni pagos.'],
+ ['Qué queda en tu navegador','Tus bancos, favoritos, compras, presupuesto y listas se guardan solo aquí. SaleGo no los recibe. Las cartolas se leen en tu equipo y el archivo no se envía.','Para borrar todo, elimina los datos de este sitio en tu navegador.'],
+ ['Quién recibe datos técnicos','Al cargar la web, estos servicios reciben tu dirección IP y el tipo de navegador, como en cualquier página:','- Cloudflare: aloja esta web.','- GitHub: entrega el catálogo de descuentos de cada día.','- OpenStreetMap: entrega el mapa, solo si lo abres, y ve la zona que miras.'],
+ ['Tu ubicación','Solo se usa si la activas en «Cerca de ti», para ordenar locales por distancia. No se envía ni se guarda.'],
+ ['Los descuentos','SaleGo no es un banco ni representa a los bancos o comercios que aparecen. Las condiciones pueden cambiar: confirma vigencia, tope y requisitos en la fuente oficial antes de pagar.'],
+ ['Es una prueba','Puede fallar, cambiar o cerrarse. Tus registros son una ayuda para organizarte, no asesoría financiera.'],
+ ['Dudas y sugerencias','Escríbele a la persona que te compartió el enlace.']
+];
 const DOCS={privacy:{label:'Privacidad',title:'Política de privacidad',sections:privacy},terms:{label:'Términos',title:'Términos de uso',sections:terms},merchants:{label:'Comercios',title:'Condiciones para comercios',sections:merchants}};
-module.exports={VERSION,FECHA,CONTACT:contact,ready:!!(RESPONSABLE&&FECHA),DOCS};
+module.exports={VERSION,FECHA,CONTACT:contact,ready:!!(RESPONSABLE&&FECHA),DOCS,OPEN:open};

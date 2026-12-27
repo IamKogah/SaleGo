@@ -1,7 +1,7 @@
 const life = require('./generated/lifecycle696');
 const batches = [require('./reviews-2026-12-25.json'), require('./reviews-2026-12-25-b.json'), require('./reviews-2026-12-25-c.json'), require('./reviews-2026-12-25-d.json'), require('./reviews-2026-12-25-e.json'), require('./reviews-2026-12-25-f.json')];
 const renewal = require('./renewal-core');
-const renewals = require('./renewals.json').entries;
+const renewals = require('./renewal-core').publishable(require('./renewals.json').entries,process.env.EXPO_PUBLIC_SALEGO_OPEN==='true');
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const day = life.today;
 const add = (date,n) => new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10);

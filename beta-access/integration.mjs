@@ -104,12 +104,16 @@ export default {
       if(path.startsWith('/app/_expo/')||path.startsWith('/app/assets/'))response.headers.set('Cache-Control','private, max-age=86400');
       response.headers.set('Content-Security-Policy',response.headers.get('Content-Security-Policy').replace("connect-src 'self'","connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://raw.githubusercontent.com/IamKogah/SaleGo/").replace("img-src 'self' data:","img-src 'self' data: https://tile.openstreetmap.org"));
       response.headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=(self), payment=()');
+      // The map service requires knowing which site asks for its tiles.
+      response.headers.set('Referrer-Policy','strict-origin-when-cross-origin');
       return response;
     }
     if (response.ok && response.headers.get('Content-Type')?.includes('text/html')) {
       const policy = response.headers.get('Content-Security-Policy');
       response.headers.set('Content-Security-Policy',policy.replace("img-src 'self' data:", "img-src 'self' data: https://tile.openstreetmap.org"));
       response.headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=(self), payment=()');
+      // The map service requires knowing which site asks for its tiles.
+      response.headers.set('Referrer-Policy','strict-origin-when-cross-origin');
     }
     return response;
   }

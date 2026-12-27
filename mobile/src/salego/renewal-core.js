@@ -53,4 +53,6 @@ function verify(html,o){
  if(o.days?.length&&o.days.length<7&&named.length&&!o.days.some(d=>named.includes(d)))return no('El día es distinto');
  return {ok:true,level:shown.length?'completa':'vigencia'};
 }
-module.exports={signature,calendar,apply,pageText,endDates,verify,HOLIDAYS};
+// La beta abierta la ve cualquiera: solo lleva lo comprobado contra la página oficial, no lo confirmado a mano.
+const publishable=(entries,open)=>open?Object.fromEntries(Object.entries(entries||{}).filter(([,r])=>r?.level!=='manual')):entries;
+module.exports={publishable,signature,calendar,apply,pageText,endDates,verify,HOLIDAYS};

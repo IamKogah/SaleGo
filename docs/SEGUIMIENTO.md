@@ -50,6 +50,8 @@
 - [x] MX-51: app más liviana. Falta abrir una cartola PDF en iPhone.
 - [x] MX-52: ficha de la App Store preparada y primera versión solo para iPhone. Falta repetir las capturas en un iPhone.
 - [x] MX-53: páginas públicas de privacidad, términos, comercios y ayuda preparadas como borrador. Falta completar los datos y elegir la dirección web.
+- [x] MX-54: ofertas 2x1 de comercios. Falta actualizar el servidor beta con `panel-empresas.cmd actualizar`.
+- [x] MX-55: beta web gratis, sin cuentas. Falta publicarla con `beta-gratis.cmd publicar` y repetirlo cada semana.
 - [ ] Cargar las promociones de enero de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago. Al 26/12 aún no estaban publicadas; revisar el 2 de enero.
 
 **Propuesta Gogo (pendiente de aprobación):** ampliar Emotions y Coach tras validar MX-43. Mensajes discretos, datos verificados, sin incentivo a gastar.
@@ -57,7 +59,7 @@
 **Urgente:** ejecutar `panel-empresas.cmd` ahora y otra vez el 2/01/2027 para renovar los descuentos de los bancos distintos de Bci. Bci se actualiza solo.
 
 1. [ ] Probar MX-30 en iPhone: eliminación de una cuenta de prueba.
-2. [ ] Agregar ofertas 2x1 a las promociones de comercios. Antes del lanzamiento, borrar la empresa de prueba para no ocupar un cupo gratuito.
+2. [ ] Antes del lanzamiento, borrar la empresa de prueba para no ocupar un cupo gratuito.
 3. [ ] Definir los planes de comercios como compras de Apple y Google. El modo tienda ya oculta el portal externo y los planes simulados.
 4. [ ] Decidir el nombre en las tiendas: ya existen otras apps llamadas «Salego». Revisar la marca antes de invertir en publicidad. Identificador elegido: `app.salego.mobile`.
 5. [ ] Pagar la cuenta de Apple e inscribirse en su programa para pequeños negocios.

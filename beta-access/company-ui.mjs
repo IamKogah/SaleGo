@@ -215,7 +215,7 @@ function dashboardUI(){
      if(c.until_ms>now)actions+=button(c.plan==='premium'?'Pasar a Plus':'Pasar a Premium',c.plan==='premium'?'business':'premium',c)+button('Finalizar prueba','stop',c);
     }
    }
-   cards.push('<article><small>'+tag+(c?.mine?' · Tu cuenta':'')+'</small><h3>'+(p?'<b>'+esc(p.discount)+'%</b> · ':'')+esc(title)+'</h3>'+info+(actions?'<div class="actions">'+actions+'</div>':'')+'</article>');
+   cards.push('<article><small>'+tag+(c?.mine?' · Tu cuenta':'')+'</small><h3>'+(p?'<b>'+esc(p.kind||p.discount+'%')+'</b> · ':'')+esc(title)+'</h3>'+info+(actions?'<div class="actions">'+actions+'</div>':'')+'</article>');
   }
   $('#count').textContent=(tab===2?'Empresas · ':'')+cards.length+(cards.length===1?' resultado':' resultados');
   $('#list').innerHTML=(tab===2?'<h3>Planes de empresas y pruebas gratuitas</h3>':'')+(cards.join('')||'<article>'+(search.value?'No hay coincidencias.':tab===3?'Sin reportes por ahora.':'Sin registros por ahora.')+'</article>');

@@ -31,7 +31,7 @@ export async function dashboard(db,owner,today,configured=false){
   FROM (SELECT owner FROM memberships WHERE audience='business' UNION SELECT owner FROM business_profiles) x
   LEFT JOIN memberships m ON m.owner=x.owner AND m.audience='business'
   LEFT JOIN business_profiles b ON b.owner=x.owner ORDER BY m.until_ms DESC`,owner);
- const offers=await list(db,`SELECT p.id,p.merchant,p.place,p.terms,p.starts,p.ends,p.state,p.discount,m.ref company,
+ const offers=await list(db,`SELECT p.id,p.merchant,p.place,p.terms,p.starts,p.ends,p.state,p.discount,(SELECT value FROM company_records WHERE kind='promo-kind' AND target=p.id) kind,m.ref company,
   p.owner=? mine,m.until_ms>? covered ${business} ORDER BY p.created DESC`,owner,now);
  const reports=await list(db,`SELECT target id,note,stamp,value FROM company_records WHERE kind='report' ORDER BY stamp DESC`);
  const tests=await list(db,'SELECT plan,state,until_ms,checked FROM test_subscriptions WHERE owner=?',owner);

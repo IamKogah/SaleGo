@@ -12,7 +12,7 @@ test('MX-32 solo convierte porcentajes exactos',()=>{
 });
 test('MX-32 arma el envío o explica qué falta',()=>{
  assert.deepEqual(r.payload(draft,'Ñuñoa',today).body,{action:'submit',draft:'d-1',discount:20,terms:'Almuerzo\nTope $5.000',place:'Ñuñoa',starts:'2026-12-01',ends:'2027-01-31'});
- assert.match(r.payload({...draft,offer:'2x1'},'Ñuñoa',today).error,/porcentaje/);
+ assert.match(r.payload({...draft,offer:'3x2'},'Ñuñoa',today).error,/porcentaje/);
  assert.match(r.payload({...draft,terms:'x'.repeat(600)},'Ñuñoa',today).error,/609 de 600/);
  assert.match(r.payload(draft,'',today).error,/comuna/);
  assert.match(r.payload({...draft,end:'2026-12-25'},'Ñuñoa',today).error,/fechas/);
@@ -80,4 +80,19 @@ test('MX-35 códigos: formato, vencimiento y envío limpio',async()=>{
  const sent=[];const c=r.createRemote({token:async()=>'t',fetcher:async(url,init)=>{sent.push([url,init]);return json({ok:true,discount:20,terms:'Almuerzo\nTope'})}});
  assert.deepEqual(await c.redeem('a1b2c 3d4e5'),{discount:20,title:'Almuerzo'});
  assert.equal(JSON.parse(sent[0][1].body).code,'A1B2C3D4E5');assert.equal(sent[0][1].headers.Authorization,'Bearer t');
+});
+test('MX-54 las ofertas 2x1 viajan con su tipo y nunca se muestran como 50%',()=>{
+ const draft={id:'d-2',title:'Pizzas',offer:' 2 X 1 ',terms:'Pagas la de mayor precio',start:'2026-12-01',end:'2027-01-01'};
+ const body=r.payload(draft,'Ñuñoa','2026-12-26').body;assert.equal(body.kind,'2x1');assert.equal(body.discount,50);
+ assert.ok(!('kind' in r.payload({...draft,offer:'50%'},'Ñuñoa','2026-12-26').body));
+ for(const offer of ['3x2','2x1 en pizzas','hasta 30%'])assert.ok(r.payload({...draft,offer},'Ñuñoa','2026-12-26').error);
+ const base={id:'a',merchant:'Café',discount:50,place:'Ñuñoa',terms:'Pizzas\nTope',starts:'2026-12-01',ends:'2027-01-01'};
+ const rows=r.cleanFeed({promotions:[{...base,kind:'2x1'},{...base,id:'b',kind:'<b>'}]},'2026-12-26');
+ assert.deepEqual(rows.map(r.offerLabel),['2x1','50%']);
+});
+test('MX-55 la beta abierta no publica lo confirmado a mano ni oculta comercios en la privada',()=>{
+ const {publishable}=require('../src/salego/renewal-core'),all={a:{level:'manual'},b:{level:'exact'}};
+ assert.deepEqual(Object.keys(publishable(all,true)),['b']);assert.equal(publishable(all,false),all);
+ const fs=require('node:fs'),path=require('node:path'),dir=path.join(__dirname,'../src/salego');
+ for(const f of fs.readdirSync(dir).filter(f=>/\.tsx?$/.test(f)))assert.ok(!/import \{[^}]*\bopen\b[^}]*\} from '\.\/build-mode'/.test(fs.readFileSync(path.join(dir,f),'utf8')),f);
 });

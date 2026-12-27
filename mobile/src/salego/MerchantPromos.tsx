@@ -45,7 +45,7 @@ function RedeemPanel({p,onDone}:{p:Palette;onDone:()=>void}){
   if(busy)return;
   if(remoteCore.cleanCode(code).length!==10){setResult({ok:false,text:'El código tiene 10 letras y números.'});return}
   setBusy(true);setResult(null);
-  remote.redeem(code).then(v=>{setCode('');setResult({ok:true,text:'Canje confirmado: aplica '+v.discount+'%'+(v.title?' en «'+v.title+'»':'')+'.'});onDone()}).catch(e=>setResult({ok:false,text:errorOf(e)})).finally(()=>setBusy(false));
+  remote.redeem(code).then(v=>{setCode('');setResult({ok:true,text:'Canje confirmado: aplica '+remoteCore.offerLabel(v)+(v.title?' en «'+v.title+'»':'')+'.'});onDone()}).catch(e=>setResult({ok:false,text:errorOf(e)})).finally(()=>setBusy(false));
  };
  return <View style={{gap:9,borderTopWidth:1,borderColor:p.line,paddingTop:12}}>
   <RText p={p} style={{fontWeight:'700'}}>Validar un código</RText>
@@ -83,8 +83,8 @@ export function MerchantFeed({p,today,uid,onLogin}:{p:Palette;today:string;uid:s
   <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>Promociones de comercios</Head><Hint p={p}>Publicadas por cada comercio y revisadas por SaleGo</Hint></View><RefIcon name="store" color={p.gold} size={25}/></Row>
   {(all?shown:shown.slice(0,3)).map(v=>{
    const active=open===v.id;
-   return <View key={v.id} style={{gap:2}}><Pressable accessibilityRole="button" accessibilityState={{expanded:active}} accessibilityLabel={v.merchant+', '+v.discount+'% de descuento'} onPress={()=>setOpen(active?'':v.id)} style={{borderRadius:16,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:p.bg,padding:13,gap:6}}>
-    <Row style={{justifyContent:'space-between',gap:10}}><View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800',fontSize:15}}>{v.merchant}</RText>{!!v.title&&<RText p={p} style={{fontSize:13}}>{v.title}</RText>}</View><RText p={p} style={{fontWeight:'800',fontSize:24,color:p.gold}}>{v.discount}%</RText></Row>
+   return <View key={v.id} style={{gap:2}}><Pressable accessibilityRole="button" accessibilityState={{expanded:active}} accessibilityLabel={v.merchant+', '+remoteCore.offerLabel(v)+(v.kind?'':' de descuento')} onPress={()=>setOpen(active?'':v.id)} style={{borderRadius:16,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:p.bg,padding:13,gap:6}}>
+    <Row style={{justifyContent:'space-between',gap:10}}><View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800',fontSize:15}}>{v.merchant}</RText>{!!v.title&&<RText p={p} style={{fontSize:13}}>{v.title}</RText>}</View><RText p={p} style={{fontWeight:'800',fontSize:24,color:p.gold}}>{remoteCore.offerLabel(v)}</RText></Row>
     <Hint p={p}>{v.place} · hasta el {dateLabel(v.end)}</Hint>
     {active?<RText p={p} style={{fontSize:13,lineHeight:20}}>{v.terms||'Consulta las condiciones en el comercio.'}</RText>:<RText p={p} style={{fontSize:12,fontWeight:'700',color:p.gold}}>Ver condiciones</RText>}
    </Pressable>{active&&<View style={{paddingTop:8,gap:4}}><RedeemCode p={p} id={v.id} uid={uid} onLogin={onLogin}/><ReportPromo p={p} id={v.id}/></View>}</View>;
@@ -150,7 +150,7 @@ export function PublishPanel({p,today,publisher,profile,business}:{p:Palette;tod
    {state.promotions.some(v=>v.state==='published'&&v.start<=today&&v.end>=today)&&!state.suspended&&<RedeemPanel p={p} onDone={publisher.refresh}/>}
    {state.promotions.some(v=>v.redeemed>0)&&<View style={{borderRadius:14,backgroundColor:p.active,padding:13,gap:3}}><RText p={p} style={{fontSize:28,fontWeight:'800',color:p.gold}}>{state.promotions.reduce((n,v)=>n+v.redeemed,0)}</RText><Hint p={p}>canjes confirmados en tus últimas promociones</Hint></View>}
    {state.promotions.map(v=><View key={v.id} style={{borderTopWidth:1,borderColor:p.line,paddingTop:11,gap:5}}>
-    <Row style={{justifyContent:'space-between',gap:8}}><RText p={p} style={{flex:1,fontWeight:'700'}}>{v.title||'Promoción'} · {v.discount}%</RText><RText p={p} style={{fontSize:12,fontWeight:'800',color:p.gold}}>{remoteCore.stateLabel(v,today)}</RText></Row>
+    <Row style={{justifyContent:'space-between',gap:8}}><RText p={p} style={{flex:1,fontWeight:'700'}}>{v.title||'Promoción'} · {remoteCore.offerLabel(v)}</RText><RText p={p} style={{fontSize:12,fontWeight:'800',color:p.gold}}>{remoteCore.stateLabel(v,today)}</RText></Row>
     <Hint p={p}>{dateLabel(v.start)} – {dateLabel(v.end)}{['published','withdrawn'].includes(v.state)?' · '+v.redeemed+(v.redeemed===1?' canje':' canjes'):''}</Hint>
     {!!v.note&&<RText p={p} style={{fontSize:13,lineHeight:19}}>Corrección pedida: {v.note}</RText>}
     {['pending','published'].includes(v.state)&&v.end>=today&&<RButton p={p} title="Retirar" onPress={()=>publisher.withdraw(v)}/>}

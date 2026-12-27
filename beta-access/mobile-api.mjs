@@ -52,14 +52,17 @@ async function sign(env,value){
  const key=await crypto.subtle.importKey('raw',bytes(env.BETA_SESSION_KEY),{name:'HMAC',hash:'SHA-256'},false,['sign']);
  return base64url(new Uint8Array(await crypto.subtle.sign('HMAC',key,encoder.encode(value))));
 }
+// A 2x1 is stored as 50 plus a record of its kind, so the verified schema does not change.
+const kindOf="(SELECT value FROM company_records WHERE kind='promo-kind' AND target=p.id) kind";
+const plain=({kind,...v})=>kind?{...v,kind}:v;
 const slots="(SELECT count(*) FROM memberships WHERE ref LIKE 'founder-%' AND checked>0)";
 
 async function feed(db){
  const today=day();
- const found=await rows(sql(db,`SELECT p.id,p.merchant,p.discount,p.place,p.terms,p.starts,p.ends FROM promotions p
+ const found=await rows(sql(db,`SELECT p.id,p.merchant,p.discount,p.place,p.terms,p.starts,p.ends,${kindOf} FROM promotions p
   JOIN memberships m ON p.owner=m.owner AND p.membership_ref=m.ref AND m.audience='business' ${active}
   WHERE p.state='published' AND p.starts<=? AND p.ends>=? AND m.until_ms>? ORDER BY p.created DESC LIMIT 50`,today,today,Date.now()));
- return reply({today,promotions:found},200,'public, max-age=60');
+ return reply({today,promotions:found.map(plain)},200,'public, max-age=60');
 }
 // Reports need no account and store no reporter. One open report per promotion keeps abuse bounded.
 async function flag(db,b){
@@ -81,12 +84,12 @@ async function state(db,owner){
  const suspended=!!await sql(db,"SELECT 1 FROM company_records WHERE kind='access' AND target=? AND value='suspend'",owner).first();
  const used=await sql(db,"SELECT count(*) n FROM promotions WHERE owner=? AND state IN ('pending','published') AND ends>=?",owner,day()).first();
  const taken=await sql(db,'SELECT '+slots+' n').first();
- const promotions=await rows(sql(db,`SELECT p.id,p.discount,p.place,p.terms,p.starts,p.ends,p.state,
+ const promotions=await rows(sql(db,`SELECT p.id,p.discount,p.place,p.terms,p.starts,p.ends,p.state,${kindOf},
   CASE WHEN p.state='rejected' THEN r.note END note,
   (SELECT count(*) FROM promo_activity a WHERE a.promo=p.id AND a.redeemed IS NOT NULL) redeemed FROM promotions p
   LEFT JOIN company_records r ON r.kind='decision' AND r.target=p.id WHERE p.owner=? AND p.state<>'sandbox' ORDER BY p.created DESC LIMIT 30`,owner));
  const founder=!!plan?.ref.startsWith('founder-');
- return reply({profile,suspended,promotions,used:used.n,limit:limits[plan?.plan]||limits.business,
+ return reply({profile,suspended,promotions:promotions.map(plain),used:used.n,limit:limits[plan?.plan]||limits.business,
   founderSlots:Math.max(0,founderSlots-taken.n),
   plan:plan?{founder,approved:!founder||plan.checked>0,active:plan.until_ms>Date.now(),until:plan.until_ms}:null});
 }
@@ -115,19 +118,20 @@ async function redeem(db,owner,b){
  const code=typeof b.code==='string'?b.code.replace(/[\s-]/g,'').toUpperCase():'';
  if(!/^[A-F0-9]{10}$/.test(code))return fail('Revisa los 10 caracteres del código.');
  const now=Date.now(),today=day();
- const promo=await sql(db,`SELECT p.id,p.discount,p.terms ${livePromo} AND p.owner=? AND p.id=(SELECT promo FROM promo_activity WHERE code=?)`,today,today,now,owner,code).first();
+ const promo=await sql(db,`SELECT p.id,p.discount,p.terms,${kindOf} ${livePromo} AND p.owner=? AND p.id=(SELECT promo FROM promo_activity WHERE code=?)`,today,today,now,owner,code).first();
  const done=promo?await sql(db,'UPDATE promo_activity SET redeemed=?,code=NULL,expires=NULL WHERE code=? AND promo=? AND expires>? AND redeemed IS NULL',now,code,promo.id,now).run():null;
- return done?.meta.changes?reply({ok:true,discount:promo.discount,terms:promo.terms}):fail('Código inválido, vencido, ya usado o de otro comercio.',409);
+ return done?.meta.changes?reply(plain({ok:true,discount:promo.discount,terms:promo.terms,kind:promo.kind})):fail('Código inválido, vencido, ya usado o de otro comercio.',409);
 }
 async function submit(env,db,owner,b){
  const profile=await sql(db,'SELECT name FROM business_profiles WHERE owner=?',owner).first();
  if(!profile)return fail('Completa los datos de tu empresa antes de enviar.',409);
  if(typeof b.draft!=='string'||!/^[a-z0-9-]{1,64}$/i.test(b.draft))return fail('Borrador inválido.');
  const promo={merchant:profile.name,discount:b.discount,terms:b.terms,place:b.place,starts:b.starts,ends:b.ends};
- if(!validPromo(promo))return fail('Revisa el descuento, las condiciones y las fechas.');
+ const pair=b.kind==='2x1';
+ if(!validPromo(promo)||(b.kind!==undefined&&!(pair&&b.discount===50)))return fail('Revisa el descuento, las condiciones y las fechas.');
  if(await sql(db,"SELECT 1 FROM company_records WHERE kind='access' AND target=? AND value='suspend'",owner).first())return fail('Tu empresa está suspendida. Contacta a SaleGo.',403);
  // The same draft with the same content always gets the same id, so a retry never duplicates it.
- const id='m-'+(await sign(env,JSON.stringify(['mobile-promo',owner,b.draft,b.discount,b.terms.trim(),b.place.trim(),b.starts,b.ends])));
+ const id='m-'+(await sign(env,JSON.stringify(['mobile-promo',owner,b.draft,b.discount,b.terms.trim(),b.place.trim(),b.starts,b.ends,...(pair?['2x1']:[])])));
  const before=await sql(db,'SELECT state FROM promotions WHERE id=? AND owner=?',id,owner).first();
  if(before)return ['pending','published'].includes(before.state)?reply({ok:true,id}):fail('Ya enviaste esta misma versión. Corrígela o duplícala antes de reenviar.',409);
  const now=Date.now(),today=day();
@@ -139,11 +143,13 @@ async function submit(env,db,owner,b){
  const plan=await sql(db,"SELECT until_ms FROM memberships WHERE owner=? AND audience='business'",owner).first();
  if(!plan)return fail('Los 10 cupos gratuitos ya fueron asignados. Los planes pagados aún no están disponibles.',409);
  if(plan.until_ms<=now)return fail('Tu período gratuito terminó. Los planes pagados aún no están disponibles.',403);
- const done=await sql(db,`INSERT INTO promotions SELECT ?,?,m.ref,?,?,?,?,?,?,'pending',? FROM memberships m
+ const add=sql(db,`INSERT INTO promotions SELECT ?,?,m.ref,?,?,?,?,?,?,'pending',? FROM memberships m
   WHERE m.owner=? AND m.audience='business' ${active} AND m.until_ms>?
   AND (SELECT count(*) FROM promotions WHERE owner=m.owner AND state IN ('pending','published') AND ends>=?) <
   CASE m.plan WHEN 'premium' THEN 10 WHEN 'business' THEN 3 ELSE 0 END ON CONFLICT(id) DO NOTHING`,
-  id,owner,promo.merchant.trim(),b.discount,b.terms.trim(),b.place.trim(),b.starts,b.ends,now,owner,now,today).run();
+  id,owner,promo.merchant.trim(),b.discount,b.terms.trim(),b.place.trim(),b.starts,b.ends,now,owner,now,today);
+ const mark=sql(db,"INSERT INTO company_records SELECT 'promo-kind',id,owner,'2x1','',? FROM promotions WHERE id=? AND owner=? ON CONFLICT(kind,target) DO NOTHING",now,id,owner);
+ const [done]=pair?await db.batch([add,mark]):[await add.run()];
  return done.meta.changes?reply({ok:true,id}):fail('Ya usaste todos tus cupos. Retira una promoción para enviar otra.',409);
 }
 async function withdraw(db,owner,b){

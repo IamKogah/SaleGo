@@ -2,6 +2,20 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-55 · Beta web gratis para compartir
+
+- `beta-gratis.cmd` prepara una web aparte, sin cuentas, comercios, pagos ni base de datos. Con `publicar` la sube a Cloudflare Pages y entrega el enlace.
+- Lo que anota cada persona queda en su navegador. Mi cuenta explica que es gratis y permite compartir el enlace. «Sobre esta beta» cuenta qué se guarda y quién recibe datos técnicos.
+- La compilación se detiene si encuentra una clave, un archivo privado o una pieza faltante. Pide no aparecer en buscadores y no incluye descuentos confirmados a mano.
+- Recorrido completo en teléfono y computador con el simulador de Cloudflare: 19 pantallas, mapa y cartola PDF, sin errores. Falta publicarla.
+- En computador, Compartir copia el texto si el navegador no tiene menú para compartir. El mapa de la web privada ahora informa el sitio, como pide OpenStreetMap.
+
+## 27/12/2026 — MX-54 · Ofertas 2x1 de comercios
+
+- El comercio puede elegir 2x1. Se muestra como «2x1» para las personas, el comercio y quien revisa, sin cambiar las tablas de la base.
+- Recorrido de envío, aprobación, código y canje correcto en navegador. La web antigua no muestra las 2x1.
+- Pruebas: 274 de la app y 72 de la beta aprobadas, 2 de la beta omitidas. Tipos sin errores. Sin publicar.
+
 ## 27/12/2026 — MX-53 · Páginas públicas de privacidad y ayuda
 
 - `node scripts/build-legal.cjs` crea privacidad, términos, comercios y ayuda en `dist-legal/`, desde los mismos textos de la app. Así no quedan dos versiones distintas.
