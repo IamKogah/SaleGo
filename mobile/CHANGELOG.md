@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-67 · Doce comunas y tres compañías más
+
+- 1.648 beneficios nuevos leídos en los portales oficiales: La Florida 288, Las Condes 266, Ñuñoa 183, Puente Alto 181, Lo Barnechea 172, Providencia 168, La Reina 132, Coquimbo 64, La Cisterna 61, Osorno 55, Huechuraba 53, Talagante 10, Gtd 7, Telsur 7 y Mundo 1.
+- Cada campaña conserva la fecha de término de su portal. Los convenios municipales sin término publicado se muestran hasta 30 días desde la lectura, con el aviso de confirmar antes de ir; los de telefonía, 7 días.
+- Fuera de la carga: alcohol, productos para adultos, cannabis, ofertas vencidas y convenios sin un beneficio claro. Vitacura exige iniciar sesión.
+- Los datos se guardan en filas compactas (`programs-2026-12-27-b.json`).
+
 ## 27/12/2026 — MX-66 · Beneficios de comunas y telefonía
 
 - 298 fichas nuevas leídas en los portales oficiales: Renca, San Bernardo, Peñalolén, San Pedro de la Paz, Puerto Montt, Claro Club, Club Entel y Club WOM.

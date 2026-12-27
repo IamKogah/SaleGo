@@ -112,7 +112,8 @@ const isService=item=>item.offerKind!==undefined&&item.offerKind!=='merchant';
 // These notices are intentionally not Benefit objects: no calendar-of-today,
 // ranking, wallet compatibility, calculator or savings ledger integration.
 // Todo se revisa cada 7 días, salvo los convenios de comunas y telefonía cuyo portal publica una
-// fecha de término a más de dos meses de la revisión: esos admiten hasta 30 días.
+// fecha de término a más de dos meses de la revisión: esos admiten hasta 30 días. Los convenios
+// municipales permanentes, sin término publicado, también admiten 30 días si la lectura lo indica.
 const reviewWindow=item=>item.reviewDays===30&&item.programId&&Date.parse(item.end)-Date.parse(item.checked)>60*86400000?30:7;
 function campaignNotices(items,date,programId=''){
  if(!life.valid(date))return [];
@@ -136,7 +137,7 @@ function programConvenios(items,date,programId){
      ['bank','card','discount','start','end','scope'].some(k=>Object.prototype.hasOwnProperty.call(item,k))||
      !['id','name','category','offerLabel','requirement','terms'].every(k=>typeof item[k]==='string'&&item[k].trim())||
      seen.has(item.id)||!core.safeURL(item.url)||!life.valid(item.checked)||
-     item.checked>date||Date.parse(date)-Date.parse(item.checked)>7*86400000)return false;
+     item.checked>date||Date.parse(date)-Date.parse(item.checked)>(item.reviewDays===30?30:7)*86400000)return false;
   seen.add(item.id);return true;
  });
 }

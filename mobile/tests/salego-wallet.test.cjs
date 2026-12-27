@@ -329,6 +329,19 @@ test('MX-66 convenios de comunas y telefonía revisados el 27/12: completos, vig
  assert.equal(view('san-pedro-de-la-paz','2027-01-01'),0);assert.equal(view('renca','2027-01-20'),29);assert.equal(view('renca','2027-01-27'),0);assert.equal(view('puerto-montt','2027-01-04'),0);
  const long=data.campaigns.find(x=>x.programId==='renca'&&x.reviewDays===30);
  assert.equal(w.campaignNotices([{...long,end:'2027-01-31'}],'2027-01-10','renca').length,0);assert.equal(w.campaignNotices([{...long,programId:undefined}],'2027-01-10').length,0);
- const fresh=all.filter(x=>/-27-/.test(x.id));assert.equal(fresh.length,298);
+ const fresh=all.filter(x=>/^[a-z-]+-27-/.test(x.id));assert.equal(fresh.length,298);
  assert.ok(fresh.every(x=>!/@|\+56|\b9\d{8}\b/.test(JSON.stringify(x))&&x.url.startsWith('https://')&&(x.discount||x.offerLabel).length<=62));
+});
+test('MX-67 segunda lectura: doce comunas y telefonía, con vigencia propia y sin datos personales',()=>{
+ const data=require('../src/salego/program-data'),all=[...data.campaigns,...data.convenios];
+ const view=(id,d='2026-12-27')=>w.programBenefitView(data.campaigns,data.convenios,d,id).total;
+ const fresh=all.filter(x=>/-27b-/.test(x.id)),count=id=>fresh.filter(x=>x.programId===id).length;
+ assert.equal(fresh.length,1648);assert.equal(new Set(all.map(x=>x.id)).size,all.length);
+ for(const id of ['la-florida','las-condes','nunoa','puente-alto','lo-barnechea','providencia','la-reina','coquimbo','la-cisterna','osorno','huechuraba','talagante','gtd','telsur','mundo']){
+  assert.ok(count(id)>0,id);assert.equal(view(id),all.filter(x=>x.programId===id).length,id);
+ }
+ assert.ok(fresh.every(x=>x.url.startsWith('https://')&&!/%[sc]|undefined/.test(JSON.stringify(x))&&!/@|\+56|\b9\d{8}\b/.test(JSON.stringify(x))&&(x.discount||x.offerLabel).length<=62));
+ // Con fecha: nunca pasan de su término. Sin fecha: 30 días en comunas, 7 en telefonía.
+ assert.ok(w.campaignNotices(data.campaigns,'2027-01-20','huechuraba').every(x=>x.end>='2027-01-20'));
+ assert.ok(view('la-reina','2027-01-26')>100);assert.equal(view('la-reina','2027-01-27'),0);assert.equal(view('mundo','2027-01-04'),0);assert.equal(view('gtd','2027-01-04'),0);
 });

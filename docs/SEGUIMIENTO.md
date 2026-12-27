@@ -63,7 +63,8 @@
 - [x] MX-64: correo de contacto en textos legales y opiniones de la beta.
 - [x] MX-65: sin franja blanca arriba en la web. Confirmado en iPhone.
 - [x] MX-66: beneficios de comunas y telefonía ampliados.
-- [ ] Comunas por leer: Las Condes, Providencia, La Florida, Coquimbo, Talagante y otras. Vitacura exige iniciar sesión.
+- [x] MX-67: doce comunas más, Gtd, Telsur y Mundo.
+- [ ] Volver a leer los convenios municipales antes del 26 de enero de 2027. Vitacura exige iniciar sesión.
 - [ ] Volver a leer Puerto Montt y Entel antes del 3 de enero: no publican fecha de término.
 - [ ] Renovar los descuentos de enero desde el 1 de enero de 2027: casi todos terminan el 31 de diciembre.
 - [ ] Cargar las promociones de enero de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago. Al 26/12 aún no estaban publicadas; revisar el 2 de enero.
