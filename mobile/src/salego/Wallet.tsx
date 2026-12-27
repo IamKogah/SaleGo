@@ -86,6 +86,7 @@ export default function WalletScreen(props:Props){
  const directory=wallet.programDirectory(programs,selectedPrograms,{query:programQuery,kind:programFilter,onlySaved:onlySavedPrograms});
  const telecom=wallet.programDeck(programs,selectedPrograms,'telefonia');
  const campaigns=wallet.campaignNotices(programCampaigns,day);
+ const [moreBenefits,setMoreBenefits]=useState('');
  const benefits=wallet.programBenefitView(programCampaigns,publishedConvenios,day,activeProgram?.id||'',benefitCategory,benefitQuery);
  const allPublished=activeProgram?wallet.programConvenios(publishedConvenios,day,activeProgram.id):[];
  const programLinks=(activeProgram?.links||[]).filter(link=>core.safeURL(link.url)&&!allPublished.some(item=>item.url===link.url));
@@ -189,8 +190,8 @@ export default function WalletScreen(props:Props){
     {hint(benefits.count+' de '+benefits.total+' fichas revisadas')}
     {!benefits.count&&panel(<>{hint('No encontramos beneficios con esos filtros.')}<Action text="Limpiar filtros" p={p} onPress={()=>{setBenefitQuery('');setBenefitCategory('')}}/></>)}
    </>}
-   {!!benefits.dated.length&&<>{header('Campañas con fecha ('+benefits.dated.length+')')}{hint('Revisa días de canje, condiciones y disponibilidad; la fecha no garantiza cupo ni elegibilidad.')}{benefits.dated.map(benefitCard)}</>}
-   {!!benefits.undated.length&&<>{header('Convenios publicados ('+benefits.undated.length+')')}{hint('Sin fecha final publicada. Confirma su vigencia antes de comprar; no se cuentan como descuentos activos.')}{benefits.undated.map(benefitCard)}</>}
+   {!!benefits.dated.length&&<>{header('Campañas con fecha ('+benefits.dated.length+')')}{hint('Revisa días de canje, condiciones y disponibilidad; la fecha no garantiza cupo ni elegibilidad.')}{benefits.dated.slice(0,moreBenefits===activeProgram.id?undefined:12).map(benefitCard)}{benefits.dated.length>12&&moreBenefits!==activeProgram.id&&<Action text={'Ver los '+benefits.dated.length+' beneficios'} p={p} onPress={()=>setMoreBenefits(activeProgram.id)}/>}</>}
+   {!!benefits.undated.length&&<>{header('Convenios publicados ('+benefits.undated.length+')')}{hint('Sin fecha final publicada. Confirma su vigencia antes de comprar; no se cuentan como descuentos activos.')}{benefits.undated.slice(0,moreBenefits===activeProgram.id?undefined:12).map(benefitCard)}{benefits.undated.length>12&&moreBenefits!==activeProgram.id&&<Action text={'Ver los '+benefits.undated.length+' beneficios'} p={p} onPress={()=>setMoreBenefits(activeProgram.id)}/>}</>}
    {!!benefits.datedServices.length&&<>{header('Beneficios de servicio con fecha ('+benefits.datedServices.length+')')}{hint('Sujeto a tu contrato; no equivale a un descuento general ni a ahorro registrado.')}{benefits.datedServices.map(benefitCard)}</>}
    {!!benefits.services.length&&<>{header('Beneficios de servicio ('+benefits.services.length+')')}{hint('Incluye ventajas de plan, referidos o suscripciones adicionales. Revisa los futuros cargos y la vigencia antes de contratar.')}{benefits.services.map(benefitCard)}</>}
    {!benefits.total&&hint('No hay fichas revisadas recientemente. Consulta el portal oficial; no se confirma vigencia de promociones.')}

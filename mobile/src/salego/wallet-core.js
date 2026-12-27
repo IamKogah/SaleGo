@@ -111,13 +111,16 @@ const validOfferKind=item=>item.offerKind===undefined||OFFER_KINDS.includes(item
 const isService=item=>item.offerKind!==undefined&&item.offerKind!=='merchant';
 // These notices are intentionally not Benefit objects: no calendar-of-today,
 // ranking, wallet compatibility, calculator or savings ledger integration.
+// Todo se revisa cada 7 días, salvo los convenios de comunas y telefonía cuyo portal publica una
+// fecha de término a más de dos meses de la revisión: esos admiten hasta 30 días.
+const reviewWindow=item=>item.reviewDays===30&&item.programId&&Date.parse(item.end)-Date.parse(item.checked)>60*86400000?30:7;
 function campaignNotices(items,date,programId=''){
  if(!life.valid(date))return [];
  const seen=new Set();
  return (Array.isArray(items)?items:[]).filter(item=>{
   if(!item||!validOfferKind(item)||item.scope!=='conditional'||!['announcement','verified'].includes(item.status)||typeof item.id!=='string'||seen.has(item.id)||
      (item.programId||'')!==programId||!core.safeURL(item.url)||!life.valid(item.start)||!life.valid(item.end)||!life.valid(item.checked)||
-     item.start>item.end||item.checked>date||date>item.end||Date.parse(date)-Date.parse(item.checked)>7*86400000||
+     item.start>item.end||item.checked>date||date>item.end||Date.parse(date)-Date.parse(item.checked)>reviewWindow(item)*86400000||
      Date.parse(item.start)-Date.parse(date)>7*86400000||
      !['name','provider','category','discount','windowLabel','requirement','terms'].every(k=>typeof item[k]==='string'&&item[k].trim()))return false;
   seen.add(item.id);return true;

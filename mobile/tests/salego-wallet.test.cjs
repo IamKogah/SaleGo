@@ -41,7 +41,7 @@ test('directorios oficiales separados de promociones; sin reactivar Club Movista
  assert.equal(new Set(programs.map(x=>x.id)).size,programs.length);
  assert.ok(programs.some(x=>x.kind==='municipal'));assert.ok(programs.some(x=>x.kind==='telefonia'));
  assert.ok(programs.every(x=>x.url.startsWith('https://')&&!('discount' in x)&&!('end' in x)));
- assert.equal(programs.find(x=>x.id==='movistar').program,'Beneficios de servicio');assert.match(programs.find(x=>x.id==='movistar').note,/dejó de estar disponible/);assert.equal(programs.find(x=>x.id==='claro').status,'unconfirmed');
+ assert.equal(programs.find(x=>x.id==='movistar').program,'Beneficios de servicio');assert.match(programs.find(x=>x.id==='movistar').note,/dejó de estar disponible/);assert.equal(programs.find(x=>x.id==='claro').status,'portal');
 });
 const campaigns=require('../src/salego/program-campaigns.json');
 test('MX-10 ordena membresías guardadas por tipo, no inventa tarjetas de pago',()=>{
@@ -52,7 +52,7 @@ test('MX-10 ordena membresías guardadas por tipo, no inventa tarjetas de pago',
  assert.deepEqual(telecom.saved.map(x=>x.id),['wom']);
  assert.equal(municipal.available.length,17);
  assert.equal(telecom.available.length,8);
- assert.equal(telecom.available.find(x=>x.id==='claro').status,'unconfirmed');
+ assert.equal(telecom.available.find(x=>x.id==='claro').status,'portal');
  assert.deepEqual(w.programDeck([...programs,programs[0],{...programs[0],id:'unsafe',url:'http://foo'}],[],'municipal').available,programs.filter(x=>x.kind==='municipal'));
  assert.equal(w.deck([],[],'').length,0);
  for(const item of programs)assert.ok((item.links||[]).every(link=>link.url.startsWith('https://')&&link.label&&link.note));
@@ -318,4 +318,17 @@ test('MX-16 vecinales y telecomunicaciones conservan selecciones en directorios 
  assert.deepEqual(t.companies.map(p=>p.id).sort(),['movistar','wom']);
  assert.equal(t.groups.length,0);
  assert.deepEqual(w.cleanProgramIds(programs,selected),selected);
+});
+
+test('MX-66 convenios de comunas y telefonía revisados el 27/12: completos, vigentes y sin datos personales',()=>{
+ const data=require('../src/salego/program-data'),all=[...data.campaigns,...data.convenios],day='2026-12-27',ids=new Set(data.programs.map(p=>p.id));
+ assert.equal(new Set(all.map(x=>x.id)).size,all.length);assert.ok(all.every(x=>!x.programId||ids.has(x.programId)));
+ const view=(id,d=day)=>w.programBenefitView(data.campaigns,data.convenios,d,id).total;
+ assert.deepEqual(['renca','san-bernardo','penalolen','san-pedro-de-la-paz','puerto-montt','claro','entel','wom'].map(id=>view(id)),[31,51,51,30,67,52,35,14]);
+ // Nada pasa de su fecha publicada, y solo los de término lejano duran más de una semana sin otra revisión.
+ assert.equal(view('san-pedro-de-la-paz','2027-01-01'),0);assert.equal(view('renca','2027-01-20'),29);assert.equal(view('renca','2027-01-27'),0);assert.equal(view('puerto-montt','2027-01-04'),0);
+ const long=data.campaigns.find(x=>x.programId==='renca'&&x.reviewDays===30);
+ assert.equal(w.campaignNotices([{...long,end:'2027-01-31'}],'2027-01-10','renca').length,0);assert.equal(w.campaignNotices([{...long,programId:undefined}],'2027-01-10').length,0);
+ const fresh=all.filter(x=>/-27-/.test(x.id));assert.equal(fresh.length,298);
+ assert.ok(fresh.every(x=>!/@|\+56|\b9\d{8}\b/.test(JSON.stringify(x))&&x.url.startsWith('https://')&&(x.discount||x.offerLabel).length<=62));
 });

@@ -5,11 +5,11 @@ export type ProgramLink={label:string;url:string;note:string};
 export type Program={id:string;kind:'municipal'|'telefonia';name:string;program:string;url:string;note:string;status:'portal'|'unconfirmed';checked:string;region?:string;links?:ProgramLink[]};
 export type ProgramOfferKind='merchant'|'included'|'paid-addon'|'referral'|'service';
 export type ProgramFilter='all'|Program['kind'];
-export type CampaignNotice={id:string;programId?:string;category:string;name:string;provider:string;discount:string;start:string;end:string;checked:string;windowLabel:string;requirement:string;terms:string;url:string;scope:'conditional';status:'announcement'|'verified';offerKind?:ProgramOfferKind};
+export type CampaignNotice={id:string;programId?:string;category:string;name:string;provider:string;discount:string;start:string;end:string;checked:string;windowLabel:string;requirement:string;terms:string;url:string;scope:'conditional';status:'announcement'|'verified';offerKind?:ProgramOfferKind;reviewDays?:30};
 export type ProgramConvenio={id:string;programId:string;category:string;name:string;offerLabel:string;requirement:string;terms:string;url:string;checked:string;status:'published';offerKind?:ProgramOfferKind};
-export const programs:Program[]=require('./programs.json');
-export const programCampaigns:CampaignNotice[]=require('./program-campaigns.json');
-export const publishedConvenios:ProgramConvenio[]=require('./program-convenios.json');
+export const programs:Program[]=require('./program-data').programs;
+export const programCampaigns:CampaignNotice[]=require('./program-data').campaigns;
+export const publishedConvenios:ProgramConvenio[]=require('./program-data').convenios;
 export const wallet:{
  TYPES:CardType[];NETWORKS:string[];TIERS:string[];PLANS:string[];
  key:(c:WalletCard)=>string;cleanCards:(rows:unknown,banks:string[])=>WalletCard[];

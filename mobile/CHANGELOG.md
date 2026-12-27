@@ -2,6 +2,15 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-66 · Beneficios de comunas y telefonía
+
+- 298 fichas nuevas leídas en los portales oficiales: Renca, San Bernardo, Peñalolén, San Pedro de la Paz, Puerto Montt, Claro Club, Club Entel y Club WOM.
+- Claro Club pasa de «por confirmar» a confirmado.
+- Los convenios de comunas y telefonía con término publicado a más de dos meses se revisan cada 30 días. Los demás, y todos los bancos, siguen con 7 días.
+- Las listas largas muestran 12 beneficios y un botón para ver el resto.
+- No se incluyeron ventas de alcohol, concursos ni beneficios con condiciones vencidas.
+- 290 pruebas de la app aprobadas.
+
 ## 27/12/2026 — MX-65 · Sin franja blanca en iPhone
 
 - En la versión web, el fondo de la página toma el color de la apariencia elegida. Safari lo usa para la franja de la hora, que antes quedaba blanca.
