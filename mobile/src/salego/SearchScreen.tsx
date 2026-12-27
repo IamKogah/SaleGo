@@ -50,7 +50,7 @@ export default function SearchScreen({onFollow,p,today,rows,banks,cards,selected
    <View style={{gap:9}}><Head p={p}>Ideas para buscar</Head><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{[...categorySuggestions,...banks.slice(0,3)].map(x=><RButton key={x} p={p} title={x} onPress={()=>change(x)}/>)}</View></View>
    {history.enabled&&recent.length>0&&<View style={{gap:9}}><Head p={p}>Vistos hace poco</Head>{recent.map(renderCoupon)}</View>}
    <Panel p={p} style={{gap:0,paddingVertical:3}}>
-    {!!onFollow&&<ListRow p={p} first icon="store" title="Seguir comercios" onPress={onFollow}/>}
+    {!!onFollow&&<ListRow p={p} first icon="store" title="Comercios seguidos" onPress={onFollow}/>}
     <ListRow p={p} first={!onFollow} icon="grid" title="Comparador" detail={compareIds.length?compareIds.length+' de 3':''} onPress={onCompare}/>
     {canStore&&<ListRow p={p} icon="settings" title="Guardar mis búsquedas" detail={history.enabled?'Activado':'Desactivado'} onPress={()=>history.enabled?Alert.alert('Dejar de guardar búsquedas','Se borran las búsquedas y los descuentos vistos en este dispositivo.',[{text:'Cancelar',style:'cancel'},{text:'Desactivar',style:'destructive',onPress:()=>onHistory(false)}]):onHistory(true)}/>}
     {history.enabled&&(history.queries.length>0||history.views.length>0)&&<ListRow p={p} icon="trash" title="Borrar historial" onPress={()=>Alert.alert('Borrar historial','No elimina favoritos, billetera ni compras.',[{text:'Cancelar',style:'cancel'},{text:'Borrar',style:'destructive',onPress:onClearHistory}])}/>}

@@ -103,7 +103,7 @@ function GogoMissions({p,week,onMission,onCloset}:{p:Palette;week:GogoMissionVie
    <GogoMascot p={p} outfit={next?.id||'champion'} mood={completed?'celebrate':'wave'} size={80}/>
    <View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800'}}>{next?'Próximo premio: '+next.label:'¡Colección de misiones completa!'}</RText><Hint p={p}>{next?next.current+' de '+next.target+' semanas · '+next.description:'Puedes seguir organizando tu ahorro a tu ritmo.'}</Hint></View>
   </Row>
-  <RButton p={p} title="Ver Gogo Closet" onPress={onCloset}/>
+  <RButton p={p} title="Ver el ropero de Gogo" onPress={onCloset}/>
   <Hint p={p}>Las misiones se renuevan cada lunes. No necesitas comprar, gastar ni registrar montos. No hay penalizaciones por saltar una semana.</Hint>
  </View>
 }
@@ -148,7 +148,7 @@ export function GogoPanel({p,state,progress,tip,smartTips,onSmartTip,onChange,on
    <Head p={p}>Consejos de hoy</Head>
    {smartTips.slice(0,3).map(t=><NavigationRow key={t.key} p={p} icon={t.action==='list'?'cart':t.action==='savings'?'wallet':'gogo'} title={t.title} subtitle={t.message} onPress={()=>onSmartTip(t)}/>)}
   </View>}
-  {([{id:'missions',icon:'calendar',title:'Gogo Missions',subtitle:week.complete===week.total?'¡Semana completada!':week.complete+' de '+week.total+' misiones semanales'},{id:'closet',icon:'gogo',title:'Gogo Closet',subtitle:unlocked.unlocked.length+' de '+(progress.length+week.rewards.length)+' conjuntos especiales desbloqueados'},{id:'settings',icon:'settings',title:'Ajustes de Gogo',subtitle:'Posición, consejos y animaciones'}] as const).map(item=><View key={item.id} style={{borderTopWidth:1,borderColor:p.line,gap:10,paddingTop:8}}>
+  {([{id:'missions',icon:'calendar',title:'Misiones de la semana',subtitle:week.complete===week.total?'¡Semana completada!':week.complete+' de '+week.total+' misiones semanales'},{id:'closet',icon:'gogo',title:'Ropero de Gogo',subtitle:unlocked.unlocked.length+' de '+(progress.length+week.rewards.length)+' conjuntos especiales desbloqueados'},{id:'settings',icon:'settings',title:'Ajustes de Gogo',subtitle:'Posición, consejos y animaciones'}] as const).map(item=><View key={item.id} style={{borderTopWidth:1,borderColor:p.line,gap:10,paddingTop:8}}>
    <Pressable accessibilityRole="button" accessibilityLabel={item.title} accessibilityState={{expanded:section===item.id}} onPress={()=>toggle(item.id)} style={pressed({minHeight:44,flexDirection:'row',alignItems:'center',gap:9})}>
     <View style={{width:36,height:36,borderRadius:12,backgroundColor:p.input,justifyContent:'center',alignItems:'center'}}><RefIcon name={item.icon} color={p.gold} size={20}/></View>
     <View style={{flex:1,gap:2}}><RText p={p} style={{fontWeight:'800'}}>{item.title}</RText><Hint p={p}>{item.subtitle}</Hint></View><RefIcon name={section===item.id?'down':'right'} color={p.gold} size={18}/>

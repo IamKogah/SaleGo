@@ -78,7 +78,7 @@ const unit=n=>typeof n==='number'&&Number.isFinite(n)?clamp(n,0,1):1;
 // Migrate free-floating MX-41 positions to the nearest edge. Exact ties go right.
 const side=n=>unit(n)<.5?0:1;
 const cleanPosition=value=>({x:side(value?.x),y:unit(value?.y)});
-const FLOAT_SIZE=56, VISUAL_SIZE=54, TIP_DELAY=5000, TIP_DURATION=16000, IDLE_DELAY=30000, NAP_DELAY=60000, PEEK_HIDDEN=.36, PEEK_LEAN=48;
+const FLOAT_SIZE=56, VISUAL_SIZE=54, TIP_DELAY=5000, TIP_DURATION=16000, IDLE_DELAY=8000, NAP_DELAY=60000, PEEK_HIDDEN=.36, PEEK_LEAN=48;
 const metric=n=>typeof n==='number'&&Number.isFinite(n)?Math.max(0,n):0;
 function floatBounds({width,height,left=0,right=0,top=0,bottom=0,size=64}={}){
  const minX=metric(left),minY=metric(top),maxX=metric(width)-metric(right)-metric(size),maxY=metric(height)-metric(bottom)-metric(size);

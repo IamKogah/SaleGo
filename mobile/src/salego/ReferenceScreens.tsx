@@ -86,7 +86,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
   {rows.length?<Grid>{rows.slice(0,limit).map(renderCoupon)}</Grid>:<Empty p={p} icon="search" title="Nada por aquí" text="Prueba otro período o quita los filtros." action="Quitar filtros" onPress={reset}/>}
   {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+15)}/>}
   </>}
-  {view==='bank'&&<Panel p={p} style={{gap:0,paddingVertical:3}}>{favs.length>0&&<ListRow p={p} first icon="calendar" title="Agenda de mis favoritos" onPress={goAgenda}/>}{follows!==undefined&&<ListRow p={p} first={!favs.length} icon="store" title="Comercios que sigo" detail={follows?String(follows):'Ninguno'} onPress={goFollows}/>}</Panel>}
+  {view==='bank'&&<Panel p={p} style={{gap:0,paddingVertical:3}}>{favs.length>0&&<ListRow p={p} first icon="calendar" title="Agenda de mis favoritos" onPress={goAgenda}/>}{follows!==undefined&&<ListRow p={p} first={!favs.length} icon="store" title="Comercios seguidos" detail={follows?String(follows):'Ninguno'} onPress={goFollows}/>}</Panel>}
   {saved.length>favs.length&&<Hint p={p}>Algunos de tus favoritos ya terminaron.</Hint>}
  </>
 }
@@ -95,6 +95,7 @@ export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,ext
  const [context,setContext]=useState<OfferContext|null>(seed);
  const [month,setMonth]=useState(initialMonth||today.slice(0,7)),[historyLimit,setHistoryLimit]=useState(20),[incomeLimit,setIncomeLimit]=useState(20),[editor,setEditor]=useState<'purchase'|'budget'|'income'|null>(seed?.mode==='purchase'||startPurchase?'purchase':null);
  const [name,setName]=useState(seed?.mode==='purchase'?seed.name:''),[date,setDate]=useState(today),[category,setCategory]=useState(seed?.category||'Otros'),[paid,setPaid]=useState(''),[saved,setSaved]=useState(''),[budget,setBudget]=useState(''),[estimate,setEstimate]=useState<number|undefined>();
+ const [errors,setErrors]=useState<Record<string,string>>({});
  const [editingEntryId,setEditingEntryId]=useState(''),[openRow,setOpenRow]=useState('');
  const [suggestedPaid,setSuggestedPaid]=useState<number|undefined>(),[income,setIncome]=useState(''),[incomeName,setIncomeName]=useState('');
  const [kind,setKind]=useState('direct'),[amount,setAmount]=useState(''),[prior,setPrior]=useState('0'),[rate,setRate]=useState(seed?.mode==='simulate'?seed.rate:''),[minimum,setMinimum]=useState(''),[mode,setMode]=useState('unknown'),[scope,setScope]=useState(''),[capPeriod,setCapPeriod]=useState(''),[cap,setCap]=useState(''),[confirm,setConfirm]=useState(false);
@@ -103,6 +104,7 @@ export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,ext
  const recent=(a:{date:string},b:{date:string})=>b.date.localeCompare(a.date);
  const monthEntries=entries.filter(e=>e.date.slice(0,7)===month).sort(recent),monthIncomes=extra.incomes.filter(x=>x.date.slice(0,7)===month).sort(recent);
  React.useEffect(()=>{setHistoryLimit(20);setIncomeLimit(20)},[month]);
+ React.useEffect(()=>setErrors({}),[editor]);
  const money=core.money;
  const begin=(est?:number,final?:number,fromOffer=false)=>{setEditingEntryId('');if(!fromOffer)setContext(null);setName(fromOffer?context?.name||'':'');setDate(today);setCategory(fromOffer?context?.category||'Otros':'Otros');setPaid('');setSaved('');setEstimate(est);setSuggestedPaid(final);setView('summary');setEditor('purchase');onJump(0)};
  const editPurchase=(entry:Entry)=>{setContext(null);setEditingEntryId(entry.id);setName(entry.name);setDate(entry.date);setCategory(screenCore.bucket(entry.category||'Otros'));setPaid(entry.paid===undefined?'':String(entry.paid));setSaved(String(entry.amount));setEstimate(entry.estimate);setSuggestedPaid(undefined);setView('summary');setEditor('purchase');onJump(0)};
@@ -110,10 +112,12 @@ export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,ext
   const input={name,date,paid,saved,category};
   const previous=editingEntryId?entries.find(e=>e.id===editingEntryId):undefined;
   const entry=editingEntryId?(previous?screenCore.revisePurchase(previous,input,today):null):screenCore.purchaseEntry({...input,estimate,offerId:context?.offerId},id(),today);
-  if(!entry){Alert.alert('Revisa los datos','Confirma comercio, montos reales y fecha no futura.');return}
+  const problems=copy.purchaseProblems(input,today);
+  if(!entry||Object.keys(problems).length){setErrors(problems);if(!Object.keys(problems).length)Alert.alert('No se pudo guardar','Revisa los montos y vuelve a intentarlo.');return}
+  setErrors({});
   setEntries(v=>editingEntryId?v.map(e=>e.id===editingEntryId?entry:e):[entry,...v]);setMonth(date.slice(0,7));setEditor(null);setEditingEntryId('');setEstimate(undefined);setSuggestedPaid(undefined);setContext(null)
  };
- const addIncome=()=>{const value=screenCore.parseMoney(income);if(!value||!incomeName.trim()||!screenCore.validDate(date)||date>today){Alert.alert('Revisa descripción, monto y fecha');return}patch(x=>({...x,incomes:[{id:id(),name:incomeName.trim().slice(0,100),amount:value,date},...x.incomes]}));setMonth(date.slice(0,7));setEditor(null);setIncome('');setIncomeName('')};
+ const addIncome=()=>{const value=screenCore.parseMoney(income),problems=copy.incomeProblems({name:incomeName,date,amount:income},today);if(!value||Object.keys(problems).length){setErrors(problems);return}setErrors({});patch(x=>({...x,incomes:[{id:id(),name:incomeName.trim().slice(0,100),amount:value,date},...x.incomes]}));setMonth(date.slice(0,7));setEditor(null);setIncome('');setIncomeName('')};
  const saveLimit=()=>{const v=screenCore.parseMoney(budget);if(v===null||v<=0){Alert.alert('Ingresa un límite superior a cero');return}patch(x=>({...x,budgets:[...x.budgets.filter(b=>b.month!==month||b.category!==category),{month,category,limit:v}]}));setEditor(null)};
  const simInput={kind,amount,prior,rate,minimum,capMode:mode,scope,period:capPeriod,cap,confirm};
  const linkedOffer=context?.mode==='simulate'?all.find(o=>o.id===context.offerId):undefined;
@@ -125,8 +129,8 @@ export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,ext
   <Segments p={p} value={view} options={[{id:'summary',label:'Mi registro'},{id:'simulator',label:'Simulador'}]} onChange={v=>{if(v==='simulator'&&context?.mode==='purchase'){setContext(null);setRate('');setConfirm(false)}setView(v);onJump(0)}}/>
   {view==='summary'&&<>
   <Columns left={<>
-   {!!editor&&<Panel p={p} style={{gap:12,borderColor:p.gold}}><Head p={p}>{editor==='budget'?'Definir límite':editor==='income'?'Registrar ingreso':editingEntryId?'Editar compra':'Anotar compra'}</Head>{editor==='purchase'&&<>{context&&<Hint p={p}>Beneficio de origen: {context.name} · {context.bank}. Completa los montos reales; no se presupone el descuento.</Hint>}{editingEntryId&&<Hint p={p}>Corrige los montos de esta compra. Al guardar, se actualiza el mismo registro y se conserva su origen.</Hint>}<Input p={p} label="Comercio o descripción" value={name} onChange={setName} maxLength={100}/><DateField p={p} label="Fecha" value={date} today={today} max={today} onChange={setDate}/><Input p={p} label="¿Cuánto pagaste?" value={paid} onChange={setPaid} money/><Input p={p} label="¿Cuánto ahorraste?" value={saved} onChange={setSaved} money/>{estimate!==undefined&&<Hint p={p}>Estimación previa: {money(estimate)} de ahorro{suggestedPaid!==undefined?' · '+money(suggestedPaid)+' a pagar':''}. Ingresa los montos reales de tu compra.</Hint>}</>}
-    {editor==='income'?<><Input p={p} label="Descripción del ingreso" value={incomeName} onChange={setIncomeName} maxLength={100}/><Input p={p} label="Monto" value={income} onChange={setIncome} money/><DateField p={p} label="Fecha" value={date} today={today} max={today} onChange={setDate}/></>:<Choice p={p} label="Rubro" options={opts(screenCore.CATEGORIES)} value={category} onChange={setCategory}/>}
+   {!!editor&&<Panel p={p} style={{gap:12,borderColor:p.gold}}><Head p={p}>{editor==='budget'?'Definir límite':editor==='income'?'Registrar ingreso':editingEntryId?'Editar compra':'Anotar compra'}</Head>{editor==='purchase'&&<>{context&&<Hint p={p}>Beneficio de origen: {context.name} · {context.bank}. Completa los montos reales; no se presupone el descuento.</Hint>}{editingEntryId&&<Hint p={p}>Corrige los montos de esta compra. Al guardar, se actualiza el mismo registro y se conserva su origen.</Hint>}<Input p={p} label="Comercio o descripción" error={errors.name} value={name} onChange={setName} maxLength={100}/><DateField p={p} label="Fecha" value={date} today={today} max={today} onChange={setDate}/><Input p={p} label="¿Cuánto pagaste?" error={errors.paid} value={paid} onChange={setPaid} money/><Input p={p} label="¿Cuánto ahorraste?" error={errors.saved} value={saved} onChange={setSaved} money/>{estimate!==undefined&&<Hint p={p}>Estimación previa: {money(estimate)} de ahorro{suggestedPaid!==undefined?' · '+money(suggestedPaid)+' a pagar':''}. Ingresa los montos reales de tu compra.</Hint>}</>}
+    {editor==='income'?<><Input p={p} label="Descripción del ingreso" error={errors.name} value={incomeName} onChange={setIncomeName} maxLength={100}/><Input p={p} label="Monto" error={errors.amount} value={income} onChange={setIncome} money/><DateField p={p} label="Fecha" value={date} today={today} max={today} onChange={setDate}/></>:<Choice p={p} label="Rubro" options={opts(screenCore.CATEGORIES)} value={category} onChange={setCategory}/>}
     {editor==='budget'&&<><Hint p={p}>{monthLabel(month)}</Hint><Input p={p} label="Límite mensual" value={budget} onChange={setBudget} money/></>}
     <RButton p={p} title="Guardar" primary onPress={editor==='budget'?saveLimit:editor==='income'?addIncome:record}/><RButton p={p} title="Cancelar" onPress={()=>{setEditor(null);setContext(null);setEditingEntryId('');setEstimate(undefined);setSuggestedPaid(undefined)}}/></Panel>}
   <Panel p={p} style={{gap:16}}>
@@ -206,7 +210,7 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
    {!!openOnboarding&&<ListRow p={p} first={audience!=='personas'} icon="benefits" title="Personalizar SaleGo" onPress={openOnboarding}/>}
    <ListRow p={p} first={!openOnboarding&&audience!=='personas'} icon="settings" title="Apariencia" detail={themeCore.themeLabel(theme)} onPress={openAppearance}/>
    {openGogo&&<ListRow p={p} icon="gogo" title="Gogo" onPress={openGogo}/>}
-   {!!goWatch&&audience==='personas'&&<ListRow p={p} icon="bell" title="Comercios y avisos" onPress={goWatch}/>}
+   {!!goWatch&&audience==='personas'&&<ListRow p={p} icon="bell" title="Avisos y comercios seguidos" onPress={goWatch}/>}
   </Panel>;
  return <>
   {openBeta?<Panel p={p} style={{gap:12,borderColor:p.gold}}>

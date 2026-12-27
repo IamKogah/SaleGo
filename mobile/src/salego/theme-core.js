@@ -22,8 +22,8 @@ const palettes={
 for(const [id,p] of Object.entries(seasonal.palettes))palettes[id]={...p,scene:id};
 const options=[
  {id:'system',label:'Sistema',description:'Sigue el tema de tu teléfono'},
- {id:'light',label:'Claro',description:'Ink & Butter · luminoso'},
- {id:'dark',label:'Oscuro',description:'Ink & Butter · nocturno'},
+ {id:'light',label:'Claro',description:'Fondo crema y dorado'},
+ {id:'dark',label:'Oscuro',description:'Fondo oscuro y dorado'},
  {id:'christmas',label:'Navidad',month:'Diciembre',description:'Verde pino, borgoña y dorado'},
  {id:'new-year',label:'Año Nuevo',month:'Enero',description:'Azul medianoche, champaña y plata'},
  ...seasonal.options

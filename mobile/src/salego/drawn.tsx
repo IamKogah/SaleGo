@@ -1,5 +1,5 @@
 import React,{createContext,useContext,useEffect,useMemo,useState} from 'react';
-import {Image,LayoutChangeEvent,Pressable as NativePressable,StyleSheet,View as NativeView} from 'react-native';
+import {Image,LayoutChangeEvent,Platform,Pressable as NativePressable,StyleSheet,View as NativeView} from 'react-native';
 import {LinearGradient as NativeGradient} from 'expo-linear-gradient';
 import {loadAsync} from 'expo-font';
 import Svg,{G,Path,SvgXml} from 'react-native-svg';
@@ -102,7 +102,14 @@ export function View({style,onLayout,children,...rest}:React.ComponentProps<type
  if(!s)return <NativeView style={style} onLayout={onLayout} {...rest}>{children}</NativeView>;
  return <NativeView {...rest} onLayout={s.measure} style={[style,s.hide]}>{s.art}{children}</NativeView>;
 }
-export function Pressable({style,onLayout,children,...rest}:React.ComponentProps<typeof NativePressable>&{children?:React.ReactNode}){
+// La web no traduce accessibilityState en casillas, opciones ni interruptores: se declara también como aria-*.
+export function ariaState(role?:string,state?:{checked?:boolean|'mixed';selected?:boolean;expanded?:boolean;disabled?:boolean}){
+ if(Platform.OS!=='web'||!state)return null;
+ const choice=role==='checkbox'||role==='radio'||role==='switch',on=state.checked??(choice?state.selected??false:undefined);
+ return {...(choice?{'aria-checked':on}:{}),...(role==='tab'?{'aria-selected':!!state.selected}:{}),...(role==='button'&&state.selected!==undefined?{'aria-pressed':state.selected}:{}),...(state.expanded!==undefined?{'aria-expanded':state.expanded}:{})} as object;
+}
+export function Pressable({style,onLayout,children,...given}:React.ComponentProps<typeof NativePressable>&{children?:React.ReactNode}){
+ const rest={...given,...ariaState(given.accessibilityRole,given.accessibilityState)};
  const flat=typeof style==='function'?style({pressed:false} as never):style,s=useSketch(flat,onLayout);
  if(!s)return <NativePressable style={style} onLayout={onLayout} {...rest}>{children}</NativePressable>;
  return <NativePressable {...rest} onLayout={s.measure} style={typeof style==='function'?state=>[style(state),s.hide]:[style,s.hide]}>{s.art}{children}</NativePressable>;

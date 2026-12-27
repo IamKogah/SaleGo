@@ -23,7 +23,7 @@ const mineCount=n=>n>0?plural(n,'es de tus bancos.','son de tus bancos.'):'Hoy n
 function limits(offer){
  const cap=core.capText(offer),end=date(offer.end);
  const minimum=Number.isSafeInteger(offer.minimum_clp)&&offer.minimum_clp>0?'Compra mínima '+core.money(offer.minimum_clp):'';
- return [cap?(cap==='Sin tope'?cap:'Tope '+cap):'Tope: revisa las condiciones',minimum,end?'Hasta el '+end:''].filter(Boolean).join(' · ');
+ return [cap?(cap==='Sin tope'?cap:'Tope '+cap):'Tope no informado',minimum,end?'Hasta el '+end:''].filter(Boolean).join(' · ');
 }
 // El tipo ya aparece arriba cuando la tarjeta no tiene categoría.
 const cardFooter=card=>[card.tier?card.type:'',card.plan].filter(Boolean).join(' · ');
@@ -32,4 +32,10 @@ const catalogNotice=total=>total>=60?null:{title:total?'Estamos actualizando los
 const MOODS=[{id:'bien',label:'Me gustó'},{id:'regular',label:'Más o menos'},{id:'perdido',label:'Me perdí'}];
 const opinion=(mood,note)=>['Mi opinión de la beta de SaleGo',MOODS.find(m=>m.id===mood)?.label,String(note||'').trim()].filter(Boolean).join('\n');
 const opinionMail=(address,mood,note)=>'mailto:'+address+'?subject='+encodeURIComponent('Opinión de la beta de SaleGo')+'&body='+encodeURIComponent(opinion(mood,note));
-module.exports={opinionMail,catalogNotice,MOODS,opinion,date,longDate,monthName,monthGrid,groupDigits,plural,todayCount,mineCount,limits,cardFooter};
+// Qué campo falta o está mal, en palabras de la persona.
+const amount=v=>/^\d{1,10}$/.test(String(v??'').trim());
+const dateProblem=(value,today)=>!isDate(value)?'Elige una fecha.':value>today?'La fecha no puede ser futura.':'';
+const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v));
+const purchaseProblems=(input,today)=>clean({name:String(input.name||'').trim()?'':'Escribe dónde compraste.',date:dateProblem(input.date,today),paid:amount(input.paid)?'':'Escribe cuánto pagaste.',saved:amount(input.saved)?'':'Escribe cuánto ahorraste. Si no ahorraste, pon 0.'});
+const incomeProblems=(input,today)=>clean({name:String(input.name||'').trim()?'':'Escribe de dónde viene, por ejemplo Sueldo.',amount:amount(input.amount)&&Number(input.amount)>0?'':'Escribe un monto mayor que cero.',date:dateProblem(input.date,today)});
+module.exports={purchaseProblems,incomeProblems,opinionMail,catalogNotice,MOODS,opinion,date,longDate,monthName,monthGrid,groupDigits,plural,todayCount,mineCount,limits,cardFooter};

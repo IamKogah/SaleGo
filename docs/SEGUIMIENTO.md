@@ -69,6 +69,7 @@
 - [x] MX-70: Ficha, Mi cuenta y Favoritos más livianos.
 - [x] MX-71: Logos de los 17 bancos y tarjetas con el mismo estilo.
 - [x] MX-72: Lista oficial de Banco de Chile al publicar y aviso de catálogo incompleto. Pendiente: primera lectura real en el PC del fundador.
+- [x] MX-73: Fase 1 de la auditoría: botón atrás, carga sin saltos, estados accesibles, errores por campo, deshacer, tema del teléfono y textos.
 - [ ] Volver a leer los convenios municipales antes del 26 de enero de 2027. Vitacura exige iniciar sesión.
 - [ ] Volver a leer Puerto Montt y Entel antes del 3 de enero: no publican fecha de término.
 - [ ] Renovar los descuentos de enero desde el 1 de enero de 2027: casi todos terminan el 31 de diciembre.

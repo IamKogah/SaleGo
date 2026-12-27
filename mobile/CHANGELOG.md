@@ -2,6 +2,18 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-73 · Confianza básica (Fase 1 de la auditoría)
+
+- Atrás del navegador y de Android recorre las pantallas y cierra las ventanas antes de salir (`back-core.js`, `back.ts`). Las vistas internas de Billetera y Mi ahorro aún no cuentan como pasos.
+- Inicio reserva su espacio mientras carga: el salto medido baja de 0,37 a 0,009.
+- Casillas, opciones, pestañas e interruptores informan su estado a los lectores de pantalla en la web.
+- Anotar compra e ingreso marcan cada campo con su mensaje. Los cuadros de aviso respetan el tema claro.
+- Guardar o quitar un favorito muestra un aviso con «Deshacer».
+- Sin elección previa, la apariencia sigue la del teléfono. Quien ya tenía una la conserva.
+- Gogo se asoma por el borde tras 8 segundos sin uso (antes 30).
+- La ficha y el destacado dicen «Tope no informado» cuando el banco no lo escribe.
+- Textos: «Misiones de la semana», «Ropero de Gogo», «Comercios seguidos» y «Avisos y comercios seguidos».
+
 ## 27/12/2026 — MX-72 · Lista oficial de Banco de Chile y aviso de catálogo incompleto
 
 - `beta-gratis.cmd` y `panel-empresas.cmd` leen la lista pública de beneficios de Banco de Chile antes de publicar (`scripts/traer-banco-chile.cjs`). Respeta robots.txt y espera 2 segundos entre páginas.

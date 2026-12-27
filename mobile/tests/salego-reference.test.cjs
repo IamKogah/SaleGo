@@ -762,7 +762,7 @@ test('MX-29 contadores en singular, plural y sin resultados',()=>{
 });
 test('MX-29 tope y vigencia del destacado sin inventar un tope ausente',()=>{
  assert.equal(copy29.limits({cap_clp:3000,end:'2026-12-31'}),'Tope $3.000 · Hasta el '+copy29.date('2026-12-31'));
- assert.equal(copy29.limits({end:'2026-12-31'}),'Tope: revisa las condiciones · Hasta el '+copy29.date('2026-12-31'));
+ assert.equal(copy29.limits({end:'2026-12-31'}),'Tope no informado · Hasta el '+copy29.date('2026-12-31'));
  assert.match(copy29.limits({cap_clp:5000,minimum_clp:15000,end:'2026-12-31'}),/Compra mínima \$15\.000/);
 });
 test('MX-29 tarjeta no repite su tipo',()=>{
@@ -793,3 +793,17 @@ test('MX-51 lo pesado no viaja al abrir la app',()=>{
   assert.doesNotMatch(text,/(?:require\(|from )'\.\/generated\/cartola-pdf\.json'/,f);
  }
 });
+test('MX-73 atrás recorre las pantallas y nunca reabre una ventana cerrada',()=>{
+ const b=require('../src/salego/back-core'),at=(tab,sheet=null)=>({tab,sheet}),run=(...list)=>list.reduce((s,n)=>b.move(s.trail,n),{trail:[at('Inicio')]});
+ const ficha=run(at('Billetera'),at('Billetera','detail'));assert.equal(ficha.step,1);assert.deepEqual(b.back(ficha.trail).at(-1),at('Billetera'));assert.deepEqual(b.back(b.back(ficha.trail)).at(-1),at('Inicio'));
+ const cerrada=b.move(ficha.trail,at('Billetera'));assert.equal(cerrada.step,-1);assert.equal(cerrada.trail.length,2);
+ const menu=run(at('Inicio','menu'),at('Agenda'));assert.equal(menu.step,0);assert.deepEqual(menu.trail,[at('Inicio'),at('Agenda')]);assert.deepEqual(b.back(menu.trail),[at('Inicio')]);
+ assert.equal(b.move([at('Inicio')],at('Inicio')).step,0);assert.deepEqual(b.back([at('Mi ahorro')]),[at('Inicio')]);
+});
+test('MX-73 cada campo explica qué falta',()=>{
+ const c=require('../src/salego/copy-core'),T='2026-12-27';
+ assert.deepEqual(Object.keys(c.purchaseProblems({name:' ',date:'2026-12-28',paid:'',saved:''},T)),['name','date','paid','saved']);
+ assert.deepEqual(c.purchaseProblems({name:'Pan',date:T,paid:'1000',saved:'0'},T),{});
+ assert.deepEqual(Object.keys(c.incomeProblems({name:'Sueldo',date:T,amount:'0'},T)),['amount']);
+});
+
