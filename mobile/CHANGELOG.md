@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-51 · App más liviana
+
+- El lector de cartolas PDF (1,5 MB) se carga solo al abrir un PDF, y se incluye una sola colección de íconos en vez de quince.
+- En Expo Go, la descarga inicial baja de 11,0 a 8,9 MB. En la web, el código baja de 3,57 a 3,14 MB y los archivos de 42 a 24. En la app instalada el lector sigue incluido, así que solo baja lo de los íconos.
+- Pruebas 270/270 (1 nueva), tipos sin errores, compilación web e iPhone correctas; recorridos de cartolas y del comercio correctos en navegador. Falta abrir una cartola PDF en un iPhone real.
+- El fundador abrió la app en Expo Go el 27/12, tras un corte de conexión. Sin dependencias nuevas, cobros ni despliegue.
+
 ## 27/12/2026 — MX-50 · Lectura y uso para todas las edades
 
 - Letra grande: todo el texto pasa por `text.tsx`, que sigue el tamaño del teléfono hasta 1,5 veces. El monto del cupón y las pestañas tienen un límite menor para no cortarse.

@@ -3,7 +3,7 @@ import {Animated,AppState,Image,Linking,Modal,Platform,Pressable,ScrollView,Shar
 import {Text,TextInput} from './text';
 import {Alert} from './alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SvgXml } from 'react-native-svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';

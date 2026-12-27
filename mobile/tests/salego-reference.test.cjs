@@ -785,3 +785,11 @@ test('MX-50 todo el texto pasa por el componente con límite de tamaño',()=>{
   assert.ok(!m||!m[1].split(',').map(x=>x.trim()).some(x=>x==='Text'||x==='TextInput'),f);
  }
 });
+test('MX-51 lo pesado no viaja al abrir la app',()=>{
+ const fs=require('node:fs'),path=require('node:path'),dir=path.join(__dirname,'../src/salego');
+ for(const f of fs.readdirSync(dir).filter(f=>/\.(tsx?|js)$/.test(f))){
+  const text=fs.readFileSync(path.join(dir,f),'utf8');
+  assert.doesNotMatch(text,/from '@expo\/vector-icons'/,f);
+  assert.doesNotMatch(text,/(?:require\(|from )'\.\/generated\/cartola-pdf\.json'/,f);
+ }
+});

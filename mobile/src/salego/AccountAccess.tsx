@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {Pressable,View} from 'react-native';
 import {Text,TextInput} from './text';
 import {Alert} from './alert';
-import {Ionicons} from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import {Head,Hint,Palette,Panel,RButton,RText,Segments,NavigationRow,ui} from './ReferenceUI';
 import {Check,LegalLink} from './LegalTexts';
 import {store,unavailable} from './build-mode';
