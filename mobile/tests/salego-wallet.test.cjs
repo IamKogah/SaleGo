@@ -345,3 +345,10 @@ test('MX-67 segunda lectura: doce comunas y telefonía, con vigencia propia y si
  assert.ok(w.campaignNotices(data.campaigns,'2027-01-20','huechuraba').every(x=>x.end>='2027-01-20'));
  assert.ok(view('la-reina','2027-01-26')>100);assert.equal(view('la-reina','2027-01-27'),0);assert.equal(view('mundo','2027-01-04'),0);assert.equal(view('gtd','2027-01-04'),0);
 });
+test('MX-68 Inicio resume la comuna guardada en una línea',()=>{
+ const data=require('../src/salego/program-data'),home=ids=>w.homeMembership(data.programs,ids,data.campaigns,data.convenios,'2026-12-27');
+ assert.deepEqual(home([]),{id:'',title:'Suma tu comuna',count:0});
+ const one=home(['la-florida']);assert.equal(one.id,'la-florida');assert.equal(one.title,'La Florida');assert.equal(one.count,289);
+ const two=home(['la-florida','gtd']);assert.equal(two.id,'');assert.equal(two.title,'La Florida y Gtd');assert.ok(two.count>one.count);
+ assert.equal(home(['la-florida','gtd','renca']).title,'Tus tarjetas guardadas');
+});

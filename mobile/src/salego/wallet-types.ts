@@ -17,6 +17,7 @@ export const wallet:{
  matchesWallet:(offer:Benefit,banks:string[],cards:WalletCard[])=>boolean;
  deck:(cards:WalletCard[],banks:string[],star:string)=>WalletCard[];
  walletDeals:(rows:Benefit[],c:WalletCard,day:string)=>Benefit[];
+ homeMembership:(programs:Program[],selected:unknown,campaigns:CampaignNotice[],convenios:ProgramConvenio[],day:string)=>{id:string;title:string;count:number};
  programDeck:(rows:Program[],selected:string[],kind:Program['kind'])=>{saved:Program[];available:Program[]};
  cleanProgramIds:(rows:Program[],selected:unknown)=>string[];
  toggleProgram:(rows:Program[],selected:unknown,id:string)=>string[];

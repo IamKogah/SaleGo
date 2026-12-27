@@ -64,6 +64,7 @@
 - [x] MX-65: sin franja blanca arriba en la web. Confirmado en iPhone.
 - [x] MX-66: beneficios de comunas y telefonía ampliados.
 - [x] MX-67: doce comunas más, Gtd, Telsur y Mundo.
+- [x] MX-68: tu comuna en Inicio y ventanas más livianas.
 - [ ] Volver a leer los convenios municipales antes del 26 de enero de 2027. Vitacura exige iniciar sesión.
 - [ ] Volver a leer Puerto Montt y Entel antes del 3 de enero: no publican fecha de término.
 - [ ] Renovar los descuentos de enero desde el 1 de enero de 2027: casi todos terminan el 31 de diciembre.

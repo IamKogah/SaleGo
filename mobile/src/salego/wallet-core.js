@@ -151,4 +151,11 @@ function programBenefitView(campaigns,convenios,date,programId,category='',query
  const d=dated.filter(matches),u=published.filter(matches);
  return {categories,total:all.length,count:d.length+u.length,dated:d.filter(item=>!isService(item)),undated:u.filter(item=>!isService(item)),datedServices:d.filter(isService),services:u.filter(isService)};
 }
-module.exports={TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,cleanProgramIds,toggleProgram,programRegions,programDirectory,campaignNotices,programConvenios,programBenefitView};
+// Una sola línea para Inicio: la comuna o compañía guardada y cuántas fichas revisadas tiene.
+function homeMembership(programs,selected,campaigns,convenios,date){
+ const saved=['municipal','telefonia'].flatMap(kind=>programDeck(programs,selected,kind).saved);
+ if(!saved.length)return {id:'',title:'Suma tu comuna',count:0};
+ const count=saved.reduce((sum,p)=>sum+programBenefitView(campaigns,convenios,date,p.id).total,0);
+ return {id:saved.length===1?saved[0].id:'',title:saved.length>2?'Tus tarjetas guardadas':saved.map(p=>p.name).join(' y '),count};
+}
+module.exports={homeMembership,TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,cleanProgramIds,toggleProgram,programRegions,programDirectory,campaignNotices,programConvenios,programBenefitView};

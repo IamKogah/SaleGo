@@ -22,11 +22,12 @@ export default function MemberBenefitCard({p,day,program,item,saved,onSave,onIns
    </View>
    {onSave&&<Pressable accessibilityRole="button" accessibilityLabel={saved?'Quitar de favoritos':'Guardar beneficio'} hitSlop={6} onPress={onSave} style={{minHeight:44,minWidth:44,alignItems:'center',justifyContent:'center'}}><RefIcon name="heart" color={saved?p.gold:p.ink} filled={saved} size={23}/></Pressable>}
   </Row>
-  <Hint p={p}>{kindLabel(item.offerKind)} · {dated?(item.status==='announcement'?'Anuncio · confirma':item.start>day?'Próxima · confirma':'Con fecha publicada'):'Vigencia sin confirmar'}</Hint>
-  <RText p={p} style={{lineHeight:19,fontSize:13}}>{item.requirement}</RText>
-  {dated&&<Hint p={p}>{item.windowLabel}</Hint>}
-  {expanded&&<View style={{gap:7,borderTopWidth:1,borderColor:p.line,paddingTop:9}}><Hint p={p}>Revisado {dateLabel(item.checked)}{program?.region?' · '+program.region:''}</Hint><RText p={p} style={{lineHeight:20,fontSize:13}}>{item.terms}</RText></View>}
-  <Row style={{gap:8}}><RButton p={p} title={expanded?'Ocultar condiciones':'Ver condiciones'} icon={expanded?'down':'right'} onPress={()=>{if(!expanded)onInspect?.();setExpanded(x=>!x)}} style={{flex:1}}/><RButton p={p} title="Fuente oficial" icon="arrow" onPress={()=>{onInspect?.();if(core.safeURL(item.url))Linking.openURL(item.url).catch(()=>Alert.alert('No se pudo abrir el enlace'))}} style={{flex:1}}/></Row>
+  <Row style={{gap:10,justifyContent:'space-between',marginBottom:expanded?0:-8,marginTop:-4}}>
+   <View style={{flex:1}}><Hint p={p}>{[item.offerKind&&item.offerKind!=='merchant'?kindLabel(item.offerKind):'',dated?(item.status==='announcement'?'Anuncio, confirma':item.start>day?'Próxima, confirma':''):'Vigencia sin confirmar',dated?item.windowLabel:''].filter(Boolean).join(' · ')}</Hint></View>
+   <Pressable accessibilityRole="button" accessibilityLabel={(expanded?'Ocultar condiciones':'Ver condiciones')+' · '+item.name} accessibilityState={{expanded}} hitSlop={6} onPress={()=>{if(!expanded)onInspect?.();setExpanded(x=>!x)}} style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:5}}><RText p={p} style={{fontSize:13,fontWeight:'700',color:p.gold}}>{expanded?'Ocultar':'Ver condiciones'}</RText><RefIcon name={expanded?'down':'right'} size={16} color={p.gold}/></Pressable>
+  </Row>
+  {expanded&&<View style={{gap:7,borderTopWidth:1,borderColor:p.line,paddingTop:9}}><RText p={p} style={{lineHeight:19,fontSize:13,fontWeight:'700'}}>{item.requirement}</RText><Hint p={p}>Revisado {dateLabel(item.checked)}{program?.region?' · '+program.region:''}</Hint><RText p={p} style={{lineHeight:20,fontSize:13}}>{item.terms}</RText></View>}
+  {expanded&&<RButton p={p} title="Fuente oficial" icon="arrow" onPress={()=>{onInspect?.();if(core.safeURL(item.url))Linking.openURL(item.url).catch(()=>Alert.alert('No se pudo abrir el enlace'))}} />}
   {expanded&&!!shareText&&<RButton p={p} title="Compartir beneficio" icon="share" onPress={()=>{onInspect?.();Share.share({message:shareText}).catch(()=>Alert.alert('No se pudo abrir Compartir'))}}/>}
  </Panel>;
 }

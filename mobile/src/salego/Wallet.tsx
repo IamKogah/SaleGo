@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {Pressable,View,LinearGradient} from './drawn';
-import {Linking,StyleSheet} from 'react-native';
+import {Linking,ScrollView,StyleSheet} from 'react-native';
 
 import {Text,TextInput} from './text';
 import {Alert} from './alert';
@@ -78,7 +78,7 @@ export default function WalletScreen(props:Props){
  const [programOpened,setProgramOpened]=useState(props.initialProgramId||''),[programQuery,setProgramQuery]=useState('');
  const [programFilter,setProgramFilter]=useState<Program['kind']>(props.initialProgramKind||'municipal'),[onlySavedPrograms,setOnlySavedPrograms]=useState(false);
  const [benefitCategory,setBenefitCategory]=useState(''),[benefitQuery,setBenefitQuery]=useState('');
- const [programOrigin,setProgramOrigin]=useState<'cards'|'programs'>('programs'),[campaignOrigin,setCampaignOrigin]=useState<'cards'|'programs'>('cards');
+ const [programOrigin,setProgramOrigin]=useState<'cards'|'programs'>(props.initialProgramId?'cards':'programs'),[campaignOrigin,setCampaignOrigin]=useState<'cards'|'programs'>('cards');
  const deck=wallet.deck(cards,banks,star);
  const active=deck.find(c=>wallet.key(c)===opened);
  const activeProgram=programs.find(item=>item.id===programOpened);
@@ -86,12 +86,14 @@ export default function WalletScreen(props:Props){
  const directory=wallet.programDirectory(programs,selectedPrograms,{query:programQuery,kind:programFilter,onlySaved:onlySavedPrograms});
  const telecom=wallet.programDeck(programs,selectedPrograms,'telefonia');
  const campaigns=wallet.campaignNotices(programCampaigns,day);
- const [moreBenefits,setMoreBenefits]=useState('');
+ const [benefitLimit,setBenefitLimit]=useState(8);
+ const moreBenefits=(total:number)=>total>benefitLimit&&<Action text={'Mostrar más ('+(total-benefitLimit)+')'} p={p} onPress={()=>setBenefitLimit(v=>v+12)}/>;
  const benefits=wallet.programBenefitView(programCampaigns,publishedConvenios,day,activeProgram?.id||'',benefitCategory,benefitQuery);
  const allPublished=activeProgram?wallet.programConvenios(publishedConvenios,day,activeProgram.id):[];
- const programLinks=(activeProgram?.links||[]).filter(link=>core.safeURL(link.url)&&!allPublished.some(item=>item.url===link.url));
+ // Los accesos sueltos solo ayudan cuando la ficha aún tiene pocos beneficios propios.
+ const programLinks=(benefits.total>12?[]:activeProgram?.links||[]).filter(link=>core.safeURL(link.url)&&!allPublished.some(item=>item.url===link.url));
  const goPrograms=(kind:Program['kind'],onlySaved=false)=>{setProgramOpened('');setProgramQuery('');setProgramFilter(kind);setOnlySavedPrograms(onlySaved);setScreen('programs');};
- const openProgram=(id:string)=>{setProgramOrigin(screen==='cards'?'cards':'programs');setBenefitCategory('');setBenefitQuery('');setProgramOpened(id);setScreen('programs');};
+ const openProgram=(id:string)=>{setProgramOrigin(screen==='cards'?'cards':'programs');setBenefitCategory('');setBenefitQuery('');setBenefitLimit(8);setProgramOpened(id);setScreen('programs');};
  const backPrograms=()=>{if(activeProgram){setProgramOpened('');if(programOrigin==='cards')setScreen('cards');}else setScreen('cards');};
  const openCampaigns=()=>{setCampaignOrigin(screen==='programs'?'programs':'cards');setScreen('campaigns');};
  const toSource=(url:string)=>{if(core.safeURL(url))Linking.openURL(url).catch(()=>Alert.alert('No se pudo abrir el sitio'));};
@@ -115,6 +117,13 @@ export default function WalletScreen(props:Props){
   const key=program?experience.memberKey(program.id,item.id):item.id;
   return <MemberBenefitCard key={key} p={p} day={day} item={item} program={program} saved={memberSaved.includes(key)} onSave={program?()=>toggleMember(key):undefined}/>;
  };
+ // Guardada: primero los beneficios y los datos de la tarjeta al final. Sin guardar: al revés, para poder sumarla.
+ const programInfo=activeProgram&&panel(<>{header(activeProgram.program+' · '+activeProgram.name)}
+    {hint(activeProgram.note)}
+    {hint(activeProgram.status==='unconfirmed'?'Portal pendiente de confirmar. No se verificaron descuentos individuales.':'Revisado el '+activeProgram.checked.split('-').reverse().join('/')+'. Confirma cada convenio en su fuente oficial.')}
+    <Action p={p} text={selectedPrograms.includes(activeProgram.id)?'Quitar de mi billetera':'Guardar en mi billetera'} active={!selectedPrograms.includes(activeProgram.id)} icon={selectedPrograms.includes(activeProgram.id)?'remove-circle-outline':'add-circle-outline'} onPress={()=>onToggleProgram(activeProgram.id)}/>
+    <Action p={p} text={activeProgram.status==='unconfirmed'?'Abrir enlace por confirmar':'Consultar beneficios oficiales'} icon="open-outline" onPress={()=>toSource(activeProgram.url)}/>
+   </>);
  if(!ready)return <>{hint('Cargando tu billetera…')}</>;
  return <>
   {screen==='programs'&&<Back p={p} to={activeProgram&&programOrigin==='programs'?'Explorar':'Mi billetera'} onPress={backPrograms}/>}
@@ -171,30 +180,24 @@ export default function WalletScreen(props:Props){
   </>}
   {screen==='programs'&&activeProgram&&<>
    <ProgramFace item={activeProgram} saved={selectedPrograms.includes(activeProgram.id)}/>
-   {panel(<>{header(activeProgram.program+' · '+activeProgram.name)}
-    {activeProgram.region&&hint(activeProgram.region)}
-    {hint(activeProgram.note)}
-    {hint('Directorio revisado: '+activeProgram.checked.split('-').reverse().join('/'))}
-    {hint(activeProgram.status==='unconfirmed'?'Portal pendiente de confirmar. No se verificaron descuentos individuales.':'Consulta las condiciones de cada convenio en la fuente oficial.')}
-    <Action p={p} text={selectedPrograms.includes(activeProgram.id)?'Quitar de mi billetera':'Guardar en mi billetera'} active={!selectedPrograms.includes(activeProgram.id)} icon={selectedPrograms.includes(activeProgram.id)?'remove-circle-outline':'add-circle-outline'} onPress={()=>onToggleProgram(activeProgram.id)}/>
-    <Action p={p} text={activeProgram.status==='unconfirmed'?'Abrir enlace por confirmar':'Consultar beneficios oficiales'} icon="open-outline" onPress={()=>toSource(activeProgram.url)}/>
-   </>)}
+   {!selectedPrograms.includes(activeProgram.id)&&programInfo}
    {!!programLinks.length&&panel(<>{header('Accesos a convenios')}{programLinks.map(link=><View key={link.url} style={{gap:7,borderTopWidth:1,borderColor:p.line,paddingTop:10}}><Text style={{color:p.ink,fontSize:14,fontWeight:'700'}}>{link.label}</Text>{hint(link.note)}<Action text="Consultar convenio" p={p} icon="open-outline" onPress={()=>toSource(link.url)}/></View>)}</>)}
    {benefits.total>0&&<>
-    {header('Beneficios consultables')}
+    {header(copy.plural(benefits.total,'beneficio','beneficios'))}
     <View style={rowsStyle}>
-     <TextInput accessibilityLabel="Buscar beneficio de esta tarjeta" value={benefitQuery} onChangeText={setBenefitQuery} placeholder="Buscar beneficio" placeholderTextColor={p.muted} style={[s.input,{flex:1,color:p.ink,borderColor:p.line,backgroundColor:p.input}]} autoCorrect={false}/>
+     <TextInput accessibilityLabel="Buscar beneficio de esta tarjeta" value={benefitQuery} onChangeText={v=>{setBenefitQuery(v);setBenefitLimit(8)}} placeholder="Buscar beneficio" placeholderTextColor={p.muted} style={[s.input,{flex:1,color:p.ink,borderColor:p.line,backgroundColor:p.input}]} autoCorrect={false}/>
      {!!benefitQuery&&<Action text="Limpiar" p={p} onPress={()=>setBenefitQuery('')}/>}
     </View>
-    {benefits.categories.length>1&&<View style={s.wrap}><Action text="Todas" p={p} active={!benefitCategory} onPress={()=>setBenefitCategory('')}/>{benefits.categories.map(category=><Action key={category} text={category} p={p} active={benefitCategory===category} onPress={()=>setBenefitCategory(category)}/>)}</View>}
-    {hint(benefits.count+' de '+benefits.total+' fichas revisadas')}
+    {benefits.categories.length>1&&<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7,paddingHorizontal:14}} style={{flexGrow:0,marginHorizontal:-14}}>{['',...benefits.categories].map(category=><Action key={category} text={category||'Todas'} p={p} active={benefitCategory===category} onPress={()=>{setBenefitCategory(category);setBenefitLimit(8)}}/>)}</ScrollView>}
+    {(!!benefitQuery||!!benefitCategory)&&hint(benefits.count+' de '+benefits.total+' beneficios')}
     {!benefits.count&&panel(<>{hint('No encontramos beneficios con esos filtros.')}<Action text="Limpiar filtros" p={p} onPress={()=>{setBenefitQuery('');setBenefitCategory('')}}/></>)}
    </>}
-   {!!benefits.dated.length&&<>{header('Campañas con fecha ('+benefits.dated.length+')')}{hint('Revisa días de canje, condiciones y disponibilidad; la fecha no garantiza cupo ni elegibilidad.')}{benefits.dated.slice(0,moreBenefits===activeProgram.id?undefined:12).map(benefitCard)}{benefits.dated.length>12&&moreBenefits!==activeProgram.id&&<Action text={'Ver los '+benefits.dated.length+' beneficios'} p={p} onPress={()=>setMoreBenefits(activeProgram.id)}/>}</>}
-   {!!benefits.undated.length&&<>{header('Convenios publicados ('+benefits.undated.length+')')}{hint('Sin fecha final publicada. Confirma su vigencia antes de comprar; no se cuentan como descuentos activos.')}{benefits.undated.slice(0,moreBenefits===activeProgram.id?undefined:12).map(benefitCard)}{benefits.undated.length>12&&moreBenefits!==activeProgram.id&&<Action text={'Ver los '+benefits.undated.length+' beneficios'} p={p} onPress={()=>setMoreBenefits(activeProgram.id)}/>}</>}
+   {!!benefits.dated.length&&<>{benefits.undated.length>0&&header('Con fecha de término ('+benefits.dated.length+')')}{benefits.dated.slice(0,benefitLimit).map(benefitCard)}{moreBenefits(benefits.dated.length)}</>}
+   {!!benefits.undated.length&&<>{benefits.dated.length>0&&header('Sin fecha publicada ('+benefits.undated.length+')')}{hint('Confirma que sigan vigentes antes de comprar.')}{benefits.undated.slice(0,benefitLimit).map(benefitCard)}{moreBenefits(benefits.undated.length)}</>}
    {!!benefits.datedServices.length&&<>{header('Beneficios de servicio con fecha ('+benefits.datedServices.length+')')}{hint('Sujeto a tu contrato; no equivale a un descuento general ni a ahorro registrado.')}{benefits.datedServices.map(benefitCard)}</>}
    {!!benefits.services.length&&<>{header('Beneficios de servicio ('+benefits.services.length+')')}{hint('Incluye ventajas de plan, referidos o suscripciones adicionales. Revisa los futuros cargos y la vigencia antes de contratar.')}{benefits.services.map(benefitCard)}</>}
    {!benefits.total&&hint('No hay fichas revisadas recientemente. Consulta el portal oficial; no se confirma vigencia de promociones.')}
+   {selectedPrograms.includes(activeProgram.id)&&programInfo}
    {hint('Guardar una membresía no demuestra que seas vecino o cliente. No pedimos RUT, códigos privados, credenciales ni números de tarjeta.')}
   </>}
  </>;

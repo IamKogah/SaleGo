@@ -302,7 +302,13 @@ export default function SaleGo(){
  const skipOnboarding=()=>{if(ready&&!storageError)setOnboarding(v=>onboardingCore.skip(v));setOnboardingOpen(false)};
  const goSavingsFromOffer=(o:Benefit,mode:OfferContext['mode'])=>{const context=experience.offerContext(o,today,mode);if(!context)return;setSavingsSeed(context);setSavingsStartPurchase(false);setSavingsVisit(v=>v+1);setTab('Mi ahorro');setSheet(null);setPlanSeed(null)};
  const openPrograms=(kind:Program['kind'])=>{setWalletProgramId('');setWalletSearchOrigin(false);setWalletProgramKind(kind);setTab('Billetera');setSheet(null);setWalletScreen('programs');setWalletVisit(v=>v+1)};
- const openCampaigns=()=>{setWalletProgramId('');setWalletSearchOrigin(false);setTab('Billetera');setSheet(null);setWalletScreen('campaigns');setWalletVisit(v=>v+1)};
+ const membership=useMemo(()=>wallet.homeMembership(programs,selectedPrograms,programCampaigns,publishedConvenios,today),[selectedPrograms,today]);
+ // Con una tarjeta guardada abre su ficha; con varias, la billetera; sin ninguna, el directorio.
+ const goMembership=()=>{
+  const program=programs.find(x=>x.id===membership.id);
+  if(program){openProgramFromSearch(program);setWalletSearchOrigin(false);return}
+  if(membership.count||selectedPrograms.length)goTab('Billetera');else openPrograms('municipal');
+ };
  const addWalletCard=(c:WalletCard)=>{
    setBanks(v=>v.includes(c.bank)?v:[...v,c.bank]);
    if(c.type){setWalletCards(v=>wallet.cleanCards([...v,c],banksAll));if(walletStar===wallet.key({...c,type:'',network:'',tier:'',plan:''}))setWalletStar(wallet.key(c));}
@@ -374,13 +380,13 @@ export default function SaleGo(){
      <View style={{flexDirection:'row',justifyContent:'space-between',gap:6}}>{visibleBanks.map(b=><Pressable key={b} accessibilityRole="button" accessibilityState={{selected:bank===b}} onPress={()=>filterBank(b)} style={{flex:1,minWidth:0,alignItems:'center',gap:7}}>
       <View style={{borderRadius:13,borderWidth:1,borderColor:bank===b?p.gold:'transparent',padding:2}}><BankMark bank={b} size={34} p={p}/></View><Text numberOfLines={1} style={{color:bank===b?p.gold:p.ink,fontSize:10.5,letterSpacing:-.2,textAlign:'center',marginHorizontal:-6}}>{b.replace('Banco de Chile','B. de Chile').replace('BancoEstado','Estado').replace(/^Banco /,'')}</Text>
      </Pressable>)}</View>
+     {ready&&<View style={{borderTopWidth:1,borderColor:p.line,marginBottom:-8}}><ListRow p={p} first icon="benefits" title={membership.title} detail={membership.count?copy.plural(membership.count,'beneficio','beneficios'):''} onPress={goMembership}/></View>}
     </View>}
     </>}/>
     {!filtered&&ready&&!storageError&&onboarding.status==='pending'&&<Panel p={p} style={{paddingVertical:4,gap:0}}><NavigationRow p={p} icon="settings" title="Personaliza SaleGo" subtitle="Tus bancos, membresías e intereses en unos pasos" onPress={openOnboarding}/><Pressable accessibilityRole="button" onPress={skipOnboarding} style={{minHeight:44,justifyContent:'center',paddingHorizontal:8,alignSelf:'flex-start'}}><Hint p={p}>Ahora no</Hint></Pressable></Panel>}
     <Segments p={p} value={mine?'mine':onlyToday?'today':ranking?'ranking':'all'} options={[{id:'all',label:'Todos'},{id:'today',label:'Hoy'},{id:'mine',label:'Mis bancos'},{id:'ranking',label:'Ranking'}]} onChange={v=>{if(v==='mine'&&!banks.length){goTab('Billetera');return}setMine(v==='mine');setOnlyToday(v==='today');setRanking(v==='ranking');if(v==='mine')setBank('')}}/>
     {filtered&&<View style={[styles.row,{justifyContent:'space-between',flexWrap:'wrap'}]}><Label p={p} style={{color:p.gold,flex:1}}>{[bank,...cats,onlyToday?'Hoy':'',card,mine?'Mis bancos':'',ranking?'Ranking':'',q?'“'+q+'”':''].filter(Boolean).join(' · ')}</Label><Pressable accessibilityRole="button" onPress={reset} hitSlop={8}><Label p={p} style={{color:p.muted}}>Limpiar ×</Label></Pressable></View>}
     {filtered&&<Button p={p} title={q.trim()?'Buscar en todo SaleGo':'Mis beneficios'} refIcon={q.trim()?'search':'benefits'} onPress={q.trim()?()=>goGlobalSearch(q.trim()):goBenefitsWithQuery}/>}
-    {!filtered&&wallet.campaignNotices(programCampaigns,today).length>0&&<Button p={p} title="Campañas con requisitos" icon="pricetag-outline" onPress={openCampaigns}/>}
     {(filtered||live.length>0)&&<View style={[styles.row,{justifyContent:'space-between',gap:8,marginTop:4}]}><Label p={p} style={styles.heading}>{ranking?'Ranking de porcentajes':onlyToday?'Descuentos de hoy':mine?'Tus bancos':filtered?'Resultados':'Explora más descuentos'}</Label><Label p={p} style={{color:p.muted,fontSize:12}}>{displayRows.length} beneficios</Label></View>}
     {ranking&&<Hint p={p}>Porcentaje directo publicado, no ahorro garantizado.</Hint>}
     <Grid>{displayRows.slice(0,shown).map(renderCoupon)}</Grid>

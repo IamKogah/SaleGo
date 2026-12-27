@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-68 · Tu comuna en Inicio y ventanas más livianas
+
+- Inicio: la comuna o compañía guardada aparece en una línea dentro de «Tus bancos», con su cantidad de beneficios. Sin ninguna guardada, dice «Suma tu comuna». Sale el botón «Campañas con requisitos», que sigue en Billetera.
+- Buscar: primero bancos, tu comuna y tu compañía, con 3 resultados por sección; lo de otras comunas queda detrás de una sola línea.
+- Ficha de la comuna: rubros en una fila deslizable, 8 beneficios a la vez y, si está guardada, los datos de la tarjeta al final.
+- Tarjeta de beneficio compacta: requisito, fuente oficial y compartir aparecen al abrir «Ver condiciones».
+
 ## 27/12/2026 — MX-67 · Doce comunas y tres compañías más
 
 - 1.648 beneficios nuevos leídos en los portales oficiales: La Florida 288, Las Condes 266, Ñuñoa 183, Puente Alto 181, Lo Barnechea 172, Providencia 168, La Reina 132, Coquimbo 64, La Cisterna 61, Osorno 55, Huechuraba 53, Talagante 10, Gtd 7, Telsur 7 y Mundo 1.
