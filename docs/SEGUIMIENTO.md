@@ -42,6 +42,7 @@
 - [x] MX-44: catálogo diario de Bci, verificador de descuentos y ajustes de Gogo. Falta ejecutar el verificador contra los sitios reales y probar en iPhone.
 - [x] MX-45: bienvenida, billetera y Empresas rediseñadas. Falta probarlas en iPhone.
 - [x] MX-46: favoritos, beneficios, agenda, lista, buscador y avisos rediseñados. Falta probarlos en iPhone.
+- [x] Beta web actualizada el 26/12/2026 con MX-43 a MX-46. Falta el resumen de descuentos renovados.
 
 **Propuesta Gogo (pendiente de aprobación):** ampliar Emotions y Coach tras validar MX-43. Mensajes discretos, datos verificados, sin incentivo a gastar.
 

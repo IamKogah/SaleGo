@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — Beta web actualizada con MX-46
+
+- El fundador ejecutó `panel-empresas.cmd actualizar`: `salego-empresas-beta` quedó con MX-43 a MX-46. Sin cobros y sin borrar datos. Falta su revisión en el navegador y en iPhone.
+- Antes hubo que reparar un `git pull` a medio unir en su copia local; el código del repositorio no tenía el error.
+- Falta registrar cuántos descuentos renovó el verificador y si las 18 confirmaciones de Santander se compararon con la página oficial.
+
 ## 26/12/2026 — MX-46 · Favoritos, beneficios, agenda, lista, buscador y avisos
 
 - Lista de compras: se anota en una línea. «2 kg de arroz» separa cantidad, nombre y rubro sugerido (`shopping-core.js`); hay sugerencias de un toque y el rubro se puede editar.
