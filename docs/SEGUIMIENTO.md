@@ -54,6 +54,7 @@
 - [x] MX-55: beta web gratis, sin cuentas. Falta publicarla con `beta-gratis.cmd publicar` y repetirlo cada semana.
 - [x] MX-56: apariencia Día del Niño con crayones. Falta probarla en iPhone.
 - [x] MX-57: una apariencia para cada mes. Falta probarlas en iPhone.
+- [x] MX-58: un traje de Gogo para cada apariencia. Falta verlo en iPhone.
 - [ ] Cargar las promociones de enero de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago. Al 26/12 aún no estaban publicadas; revisar el 2 de enero.
 
 **Propuesta Gogo (pendiente de aprobación):** ampliar Emotions y Coach tras validar MX-43. Mensajes discretos, datos verificados, sin incentivo a gastar.

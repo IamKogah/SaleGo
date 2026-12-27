@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-58 · Un traje de Gogo para cada apariencia
+
+- A pedido del fundador, Gogo toma los colores del logo de cada apariencia y usa un traje propio en las doce.
+- Ocho trajes nuevos: San Valentín, Vuelta a clases, Pascua, Día de la Madre, Día del Padre, Invierno, Día del Niño y Videojuego retro. También quedan gratis en Gogo Closet → Temporadas.
+- Con «Por apariencia» se cambia solo; si la persona eligió otro traje, se respeta. Los temas Claro y Oscuro no cambian.
+- Pruebas 283/283 (1 nueva) y tipos sin errores; revisado en navegador en las doce apariencias. Falta verlo en un iPhone real.
+
 ## 27/12/2026 — MX-57 · Una apariencia para cada mes
 
 - Nueve apariencias nuevas: San Valentín, Vuelta a clases, Pascua, Día de la Madre, Día del Padre, Invierno, Fiestas Patrias, Halloween y Videojuego retro. Año Nuevo suma fuegos artificiales y Navidad, luces y galletas.

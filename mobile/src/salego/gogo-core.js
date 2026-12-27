@@ -15,6 +15,14 @@ const basicLooks=[
  {id:'classic',label:'Clásico',description:'La silueta original.'},
 ];
 const seasonalLooks=[
+ {id:'valentine',label:'San Valentín',description:'Antenas de corazón y una carta.'},
+ {id:'school',label:'Vuelta a clases',description:'Jockey, mochila y lápiz gigante.'},
+ {id:'easter',label:'Pascua',description:'Orejas de conejo y canasto de huevitos.'},
+ {id:'mother',label:'Día de la Madre',description:'Corona de flores y un ramo.'},
+ {id:'father',label:'Día del Padre',description:'Casco de taller, corbata y llave.'},
+ {id:'winter',label:'Invierno',description:'Gorro de lana, bufanda y chocolate.'},
+ {id:'kids',label:'Día del Niño',description:'Sombrero de papel y crayón gigante.'},
+ {id:'retro',label:'Videojuego retro',description:'Lentes de píxeles, antenas y control.'},
  {id:'summer',label:'Verano',description:'Sombrero playero y limonada.'},
  {id:'patrias',label:'Fiestas Patrias',description:'Chupalla, pañuelo y bandera.'},
  {id:'halloween',label:'Halloween',description:'Sombrero y calabaza.'},

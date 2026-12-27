@@ -9,13 +9,13 @@ import {Head,Hint,Palette,Panel,RefIcon,Row,RText,RButton,pressed,NavigationRow,
 import {gogoCore,GogoAchievement,GogoMessage,GogoMood,GogoOutfit,GogoState,GogoSmartTip,GogoMissionId,GogoMissionView,GogoLook} from './gogo-types';
 
 const art:{svg:(p:Palette,outfit:GogoOutfit,mood:GogoMood,blink?:boolean)=>string}=require('./gogo-art');
-// En las apariencias hechas a mano conserva su crema, mantequilla, lentes y audífonos: cambia el trazo
-// y suma contorno. Con «Por apariencia» se pone el traje de la fiesta si lo tiene.
+// En las apariencias hechas a mano, Gogo toma los colores del logo de esa apariencia, el trazo de su
+// material y un contorno. Con «Por apariencia» también se pone el traje de la fiesta.
 function craftedGogo(p:Palette,craft:Craft,outfit:GogoOutfit,mood:GogoMood,blink:boolean){
- const cream='#FFFDF6',butter='#FFC933',ink='#2B2740',look=outfit==='theme'&&craft.look?craft.look:outfit;
- const svg=art.svg({...p,dark:true,bg:ink,season:undefined,logo:{foreground:cream,ribbon:butter}},look,mood,blink);
- const lined=svg.replace(new RegExp('fill="(?:'+cream+'|'+butter+')" stroke="none" stroke-width="[\\d.]+"','g'),m=>m.replace(/stroke="none" stroke-width="[\d.]+"/,'stroke="'+ink+'" stroke-width="4"')).replace(/<ellipse cx="39" cy="149"[^>]*>/,m=>m+'<path d="M46 128A20 22 0 0 0 44 170" fill="none" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>');
- return craftCore.art(craft.kind,lined,1.5,60,.35);
+ const {foreground:top,ribbon:low}=p.logo,ink=p.dark?p.bg:'#2B2740';
+ const svg=art.svg({...p,season:undefined,smile:craft.smile} as Palette,outfit==='theme'?craft.look:outfit,mood,blink);
+ const lined=svg.replace(new RegExp('fill="(?:'+top+'|'+low+')" stroke="none" stroke-width="[\\d.]+"','g'),m=>m.replace(/stroke="none" stroke-width="[\d.]+"/,'stroke="'+ink+'" stroke-width="4"')).replace(/<ellipse cx="39" cy="149"[^>]*>/,m=>m+'<path d="M46 128A20 22 0 0 0 44 170" fill="none" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>');
+ return craftCore.art(craft.kind,lined,1.5,84,.35);
 }
 export function useGogoForeground(){
  const [active,setActive]=useState(()=>AppState.currentState!=='background'&&AppState.currentState!=='inactive');

@@ -9,13 +9,15 @@ function svg(p,outfit='theme',mood='wave',blink=false){
  const gold=hex(p?.season?.colors?.[2],'#E9BD70');
  const theme=p?.season?.motif==='ornaments'?'christmas':p?.season?.motif==='sparkles'?'new-year':p?.dark?'dark':'light';
  const look=outfit==='theme'?theme:outfit==='christmas-look'?'christmas':outfit==='new-year-look'?'new-year':outfit;
- const smile=theme==='christmas'?gold:theme==='new-year'?bg:bottom;
+ const smile=p?.smile?hex(p.smile,bottom):theme==='christmas'?gold:theme==='new-year'?bg:bottom;
  const path=(d,fill,stroke='none',w=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
  const rect=(x,y,w,h,rx,fill,stroke='none',sw=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
  const ellipse=(x,y,rx,ry,fill)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'"/>';
  const stroke=(d,c,w=4)=>path(d,'none',c,w);
  const star=(x,y,r,c)=>path('M'+x+' '+(y-r)+' Q'+(x+3)+' '+(y-3)+' '+(x+r)+' '+y+' Q'+(x+3)+' '+(y+3)+' '+x+' '+(y+r)+' Q'+(x-3)+' '+(y+3)+' '+(x-r)+' '+y+' Q'+(x-3)+' '+(y-3)+' '+x+' '+(y-r)+'Z',c);
- let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270">';
+ // Los trajes altos necesitan aire arriba para no cortar orejas, antenas ni sombreros.
+ const tall={valentine:28,easter:32,winter:22,kids:20,retro:26}[look]||0;
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 '+(-tall)+' 240 '+(270+tall)+'">';
  // Behind-body garment layers for the weekly looks, never over the face.
  if(look==='traveler'){
   s+=path('M40 103Q18 106 15 129L12 180Q12 198 32 200L61 197Q74 192 71 173L65 119Q60 103 40 103Z','#36363B','#E9BD70',3);
@@ -205,6 +207,58 @@ function svg(p,outfit='theme',mood='wave',blink=false){
   let board=rect(-23,-27,42,45,6,cream,ink,3)+rect(-10,-31,17,8,3,butter,ink,2);
   board+=stroke('M-16 -14l4 4 7-8M-16 0l4 4 7-8M1 -14h10M1 0h10',ink,3);
   s+=held(board);
+ }else if(look==='valentine'){
+  // Headband with two springy hearts; a sealed letter in the hand.
+  const love='#E8315B',deep='#7E1431',heartAt=(x,y,k,r)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+k+')">'+path('M0 16C-22 2 -18 -14 -9 -14C-3 -14 0 -10 0 -7C0 -10 3 -14 9 -14C18 -14 22 2 0 16Z',love,deep,2.6)+stroke('M-9 -7Q-6 -10 -3 -7','#FFC2CF',2.4)+'</g>';
+  s+=stroke('M54 56C76 24 124 12 168 32',deep,10)+stroke('M54 56C76 24 124 12 168 32',love,5.5);
+  s+=stroke('M86 28Q78 18 82 6M136 18Q140 8 150 2',deep,3.6)+heartAt(80,-2,.95,-14)+heartAt(154,-4,.95,16);
+  s+=held(path('M-24 -28H16V0H-24Z','#FFF9F0',deep,2.6)+stroke('M-24 -28L-4 -11L16 -28',deep,2.4)+heartAt(-4,-12,.5,0));
+ }else if(look==='school'){
+  // Backpack straps, a mortarboard-free school cap and a big pencil.
+  const blue='#3F78C5',red='#E5484D';
+  s+=path('M60 48C62 22 92 8 122 9C146 10 162 20 166 35C130 26 94 30 60 48Z',red,ink,2.8)+stroke('M112 9Q108 19 110 30',ink,2)+ellipse(114,8,5,4,butter);
+  s+=path('M140 27C162 24 184 28 196 38Q198 45 188 46C172 42 158 40 142 40Z',red,ink,2.6)+stroke('M150 34Q170 33 186 39','#FFB3B5',2.2);
+  s+=stroke('M62 112Q58 142 60 172M150 106Q160 128 158 158',ink,11)+stroke('M62 112Q58 142 60 172M150 106Q160 128 158 158',blue,6.5)+rect(53,138,15,11,2,butter,ink,2)+rect(151,128,15,11,2,butter,ink,2);
+  s+=held('<g transform="rotate(18)">'+path('M-9 -46H7V8H-9Z','#FFC933',ink,2.6)+path('M-9 -46L-1 -62L7 -46Z','#F6DDB4',ink,2.4)+path('M-4 -56L-1 -62L2 -56Z',ink)+stroke('M-1 -44V4','#D99A00',2)+'</g>');
+ }else if(look==='easter'){
+  // Bunny ears on a band and a basket of painted eggs.
+  const fur='#FFFFFF',pink='#F7B5CB',edge='#6A5877';
+  s+=path('M82 34C64 6 62 -20 74 -22C88 -22 98 6 100 28Z',fur,edge,2.8)+path('M85 22C76 4 73 -10 77 -13C84 -11 91 8 93 22Z',pink);
+  s+=path('M128 22C130 -4 144 -26 155 -22C165 -16 156 10 146 26Z',fur,edge,2.8)+path('M136 14C138 -2 147 -15 151 -12C155 -8 149 6 143 16Z',pink);
+  s+=stroke('M54 54C78 26 124 14 166 32',edge,9)+stroke('M54 54C78 26 124 14 166 32','#BFA3E8',5);
+  s+=held(stroke('M-22 -10Q-3 -46 17 -10',edge,6)+stroke('M-22 -10Q-3 -46 17 -10','#C98B4B',3)+ellipse(-12,-14,7,9,'#BFA3E8')+ellipse(-1,-17,7,9,'#FFD66B')+ellipse(10,-14,7,9,'#7CC6A2')+path('M-25 -10H20L14 10Q-3 16 -19 10Z','#DDA45F',edge,2.6)+stroke('M-22 -2H17M-12 -8L-9 11M2 -8L1 12','#A9713B',1.8));
+ }else if(look==='mother'){
+  // Flower crown and a bouquet.
+  const petal=(x,y,c,m,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+[0,1,2,3,4].map(i=>ellipse(Math.round(8*Math.cos(i*1.257)*10)/10,Math.round(8*Math.sin(i*1.257)*10)/10,6.6,6.6,c)).join('')+ellipse(0,0,4.6,4.6,m)+'</g>';
+  s+=stroke('M52 58C76 28 124 16 170 34','#2F5A36',7)+stroke('M52 58C76 28 124 16 170 34','#6FA66B',3.4);
+  s+=petal(61,46,'#F2A0B4','#FFD66B')+petal(83,30,'#FFFFFF','#E9B63A')+petal(109,20,'#D9506F','#FFD66B',1.15)+petal(136,19,'#FFFFFF','#E9B63A')+petal(160,28,'#9AA2E6','#FFD66B');
+  s+=held(stroke('M-14 -16L-3 8M-2 -22L-3 8M12 -16L-2 8','#3E7A47',3)+petal(-16,-22,'#D9506F','#FFD66B',.95)+petal(1,-31,'#FFFFFF','#E9B63A',.95)+petal(16,-21,'#9AA2E6','#FFD66B',.95)+path('M-15 -8L-3 14L11 -8Q-2 0 -15 -8Z','#FBE3EF','#932A48',2.4)+stroke('M-9 3Q-3 6 4 3','#932A48',3));
+ }else if(look==='father'){
+  // Workshop helmet, tie and wrench.
+  const steel='#C9DCEB',yellow='#FFC02E',edge='#0B2A47';
+  s+=path('M62 46C62 16 92 4 118 5C146 5 164 18 166 36C132 26 96 30 62 46Z',yellow,edge,2.8)+stroke('M98 8Q93 20 95 33M134 7Q138 17 137 28',edge,2.2)+stroke('M78 28Q84 18 92 14','#FFE9A8',3);
+  s+=path('M48 54C84 30 132 24 180 38Q188 43 180 48C136 38 92 44 56 64Q46 62 48 54Z',yellow,edge,2.8);
+  s+=path('M112 108H132L128 118L138 160L126 174L112 162L117 118Z','#C62631',edge,2.6)+stroke('M117 130L131 124M115 146L135 138',cream,3);
+  s+=held('<g transform="rotate(14)">'+path('M-7 10V-24Q-17 -30 -15 -42Q-13 -49 -8 -51V-39L-2 -35L5 -39V-51Q11 -47 12 -41Q13 -30 4 -24V10Z',steel,edge,2.6)+'</g>');
+ }else if(look==='winter'){
+  // Knit hat with a pom-pom, scarf and hot chocolate.
+  const wool='#A3263B',snow='#FFFFFF',edge='#12304A',sky='#8CC1E6';
+  s+=path('M58 48C56 16 88 2 116 3C146 4 164 18 166 34C130 24 92 28 58 48Z',wool,edge,2.8)+stroke('M70 30L80 21L90 25L100 16L110 21L121 13L131 19L142 13L152 22',snow,3)+ellipse(112,-3,13,13,edge)+ellipse(112,-3,10.5,10.5,snow);
+  s+=path('M50 48C88 24 130 20 168 33Q176 38 172 45Q168 49 162 47C124 36 86 42 58 61Q50 63 47 57Q46 51 50 48Z',snow,edge,2.6);
+  s+=path('M42 106C82 122 136 118 176 96L181 110C146 132 86 138 42 122Z',wool,edge,2.6)+path('M62 124L84 128L78 172L56 168Z',wool,edge,2.6)+stroke('M60 142L81 146M58 156L79 160',sky,3.4)+stroke('M92 125L94 133M118 122L121 131M146 113L150 122',sky,3.4);
+  s+=held(path('M-18 -22H10V2Q8 10 -4 10Q-16 10 -18 2Z','#2F7A5B',edge,2.6)+stroke('M10 -17Q20 -17 18 -8Q17 -1 10 -2',edge,3.4)+path('M-17 -22Q-12 -30 -6 -24Q-1 -32 9 -22Z',snow,edge,2)+stroke('M-10 -34Q-14 -40 -9 -45M2 -34Q-2 -40 3 -45',snow,3));
+ }else if(look==='kids'){
+  // Folded paper hat and a giant crayon.
+  const sheet='#FFFFFF',blue='#2374C6',edge='#2B2740';
+  s+=path('M50 56L108 -14L172 36C130 24 88 32 50 56Z',sheet,edge,2.8)+stroke('M108 -14L112 28',edge,1.8)+path('M42 60C84 30 134 22 182 36L180 48C134 36 90 44 48 72Z',sheet,edge,2.8);
+  s+=star(98,18,10,'#F2A900')+ellipse(128,18,5,5,'#E5383B')+stroke('M66 52Q76 45 88 43',blue,3.4)+stroke('M140 33Q152 33 162 36','#2B9348',3.4);
+  s+=held('<g transform="rotate(14)">'+path('M-12 -42H9V10H-12Z','#E5383B',edge,2.6)+path('M-10 -42L-5 -57H2L6 -42Z','#C22428',edge,2.4)+stroke('M-12 -33H9M-12 2H9',edge,3)+stroke('M-7 -14Q-2 -22 3 -14T4 -8',cream,3)+'</g>');
+ }else if(look==='retro'){
+  // Stepped arcade shades, antennae and a game controller.
+  const black='#0D0D22',cyan='#4DE3FF',pinkish='#FF5FA2';
+  s+=stroke('M88 24L78 2M136 14L146 -8',black,7)+stroke('M88 24L78 2M136 14L146 -8',cyan,3.5)+rect(69,-9,16,16,0,pinkish,black,2.6)+rect(139,-19,16,16,0,'#FFD83D',black,2.6);
+  s+=path('M94 46H132V38H176V50H172V68H166V75H146V68H140V56H134V74H128V84H106V77H100V60H94Z',black,cyan,2.6)+path('M106 54H114V62H106ZM146 46H154V54H146Z',cyan)+path('M116 64H122V71H116ZM156 56H162V63H156Z',pinkish);
+  s+=held(path('M-28 -24H22V2H12L6 -5H-12L-18 2H-28Z','#C9C9EC',black,2.8)+path('M-20 -19H-15V-14H-10V-9H-15V-4H-20V-9H-25V-14H-20Z',black)+ellipse(8,-10,4,4,pinkish)+ellipse(16,-16,4,4,'#3DE08A'));
  }else if(look==='star'){
   // A sewn badge sits on the lower ribbon; its companion wand is held.
   s+=ellipse(73,187,13,13,ink)+ellipse(73,187,10.5,10.5,bg)+star(73,187,8,butter);

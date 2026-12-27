@@ -293,7 +293,7 @@ test('MX-43 skipped weeks never remove rewards, second and third weeks unlock pe
  assert.deepEqual(gogo.clean(JSON.parse(JSON.stringify(s))),s);
  assert.deepEqual(finishWeek(s,'2027-01-18'),s);
 });
-test('MX-43 all seven free looks equip independently of theme, locked rewards cannot',()=>{
+test('MX-43 all free looks equip independently of theme, locked rewards cannot',()=>{
  for(const look of [...gogo.basicLooks,...gogo.seasonalLooks])assert.equal(gogo.choose(null,look.id).outfit,look.id);
  for(const id of ['constant','traveler','champion'])assert.equal(gogo.choose(null,id).outfit,'theme');
  assert.equal(gogo.choose(finishWeek(null,'2026-12-26'),'constant').outfit,'constant');
@@ -319,4 +319,17 @@ test('MX-43 new outfits keep the original body in every palette and mood',()=>{
    }
   }
  }
+});
+test('MX-58 cada apariencia del año viste a Gogo con su propio traje y los colores de su logo',()=>{
+ const free=new Set(gogo.seasonalLooks.map(l=>l.id)),used=new Set();
+ for(const o of theme.groups().year){
+  const p=theme.resolveTheme(o.id);if(!p.craft)continue;
+  assert.ok(free.has(p.craft.look),o.id);assert.ok(!used.has(p.craft.look));used.add(p.craft.look);
+  for(const mood of ['wave','think','discover','celebrate']){
+   const svg=art.svg({...p,season:undefined,smile:p.craft.smile},p.craft.look,mood),plain=art.svg({...p,season:undefined,smile:p.craft.smile},'classic',mood);
+   assert.notEqual(svg,plain);assert.ok(svg.includes('fill="'+p.logo.foreground+'"')&&svg.includes('fill="'+p.logo.ribbon+'"'));
+   assert.ok(!/NaN|undefined/.test(svg));assert.equal((svg.match(/<g /g)||[]).length,(svg.match(/<\/g>/g)||[]).length);
+  }
+ }
+ assert.equal(used.size,10);
 });
