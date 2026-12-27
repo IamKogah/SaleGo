@@ -16,16 +16,6 @@ const why=(r:Recommendation)=>r.reasons.map(x=>reasons[x]).join(' · ');
 type Open=(o:Benefit,date?:string)=>void;
 type Toggle=(id:string)=>void;
 
-export function PersonalOverview({p,items,today,compareCount,onOpen,onRecommendations,onCompare}:{p:Palette;items:Recommendation[];today:string;compareCount:number;onOpen:Open;onRecommendations:()=>void;onCompare:()=>void}){
- const first=items[0];
- return <Panel p={p} style={{gap:9}}>
-  <Row style={{justifyContent:'space-between',flexWrap:'wrap'}}><Head p={p}>Para ti</Head><RButton p={p} title="Ver recomendaciones" onPress={onRecommendations}/></Row>
-  {first?<NavigationRow p={p} icon="ranking" title={first.offer.name.trim()+' · '+first.offer.discount} subtitle={first.offer.bank+' · '+dateLabel(first.date,today)+' · '+why(first)} onPress={()=>onOpen(first.offer,first.date)}/>:<Hint p={p}>Personaliza tu selección de bancos, intereses o lista de compras para descubrir beneficios afines.</Hint>}
-  <View style={{height:1,backgroundColor:p.line}}/>
-  <NavigationRow p={p} icon="grid" title="Comparar beneficios" subtitle={compareCount?compareCount+' de '+personalCore.MAX_COMPARE+' seleccionados':'Revisa diferencias de condiciones y tarjetas'} onPress={onCompare}/>
- </Panel>;
-}
-
 export function RecommendationsScreen({renderItem,p,today,items,hasPreferences,membershipCount,compareIds,interests,onInterest,onWallet,onExplore,onBenefits,onCompare}:{renderItem:(r:Recommendation)=>React.ReactNode;p:Palette;today:string;items:Recommendation[];hasPreferences:boolean;membershipCount:number;compareIds:string[];interests:string[];onInterest:(interest:string)=>void;onWallet:()=>void;onExplore:()=>void;onBenefits:()=>void;onCompare:()=>void}){
  const [period,setPeriod]=useState('all'),[reason,setReason]=useState('all'),[limit,setLimit]=useState(10),[editing,setEditing]=useState(false);
  const rows=items.filter(x=>(period==='all'||x.date===today)&&(reason==='all'||x.reasons.includes(reason as Reason)));
@@ -89,9 +79,6 @@ export function CompareScreen({p,rows,today,ids,details,onToggle,onOpen,onClear}
  </>;
 }
 
-export function WeeklyLink({p,week,onPress}:{p:Palette;week:Weekly|null;onPress:()=>void}){
- return <NavigationRow p={p} icon="calendar" title="Resumen semanal" subtitle={week?.count?money(week.saved)+' de ahorro registrado · '+week.count+' compras':'Consulta tus compras de la semana'} onPress={onPress}/>;
-}
 export function WeeklyScreen({p,today,entries,onSavings,onPurchase}:{p:Palette;today:string;entries:Entry[];onSavings:()=>void;onPurchase:()=>void}){
  const [offset,setOffset]=useState<WeekOffset>(0);
  const week=personalCore.weekly(entries,today,offset);

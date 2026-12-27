@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-69 · Mi ahorro, Mis beneficios e Inicio más livianos
+
+- Mi ahorro: resumen, gastos y movimientos primero; los accesos van al final en líneas simples. La meta es una línea hasta que la defines. Sin compras o ingresos no se muestran bloques vacíos. «Quitar» un ingreso aparece al abrirlo.
+- Mis beneficios: «Todos» resume cada grupo (4 de bancos y 3 de cada comuna o compañía) con «Ver los N».
+- Inicio: un solo bloque final con Lista de compras, Para ti y Resumen semanal. Avisos sigue en la campana; Gogo y Comparador, en el menú.
+
 ## 27/12/2026 — MX-68 · Tu comuna en Inicio y ventanas más livianas
 
 - Inicio: la comuna o compañía guardada aparece en una línea dentro de «Tus bancos», con su cantidad de beneficios. Sin ninguna guardada, dice «Suma tu comuna». Sale el botón «Campañas con requisitos», que sigue en Billetera.

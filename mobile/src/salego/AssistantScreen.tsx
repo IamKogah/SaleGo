@@ -17,10 +17,6 @@ const weekDay=(day:string)=>weekdays[new Date(day+'T12:00:00Z').getUTCDay()];
 const why=(ids:AssistantReason[])=>ids.map(x=>reasons[x]).join(' · ');
 type Open=(o:Benefit,date?:string)=>void;
 
-export function AssistantLink({p,pending,onPress}:{p:Palette;pending:number;onPress:()=>void}){
- return <GogoLink p={p} pending={pending} onPress={onPress}/>;
-}
-
 type Props={p:Palette;gogo:GogoState;gogoProgress:GogoAchievement[];gogoTip:GogoMessage;smartTips:GogoSmartTip[];onSmartTip:(tip:GogoSmartTip)=>void;onMission:(id:GogoMissionId)=>void;onGogo:(state:GogoState)=>void;onSavings:()=>void;today:string;items:ShoppingItem[];schedule:ScheduledPurchase[];calendar:PersonalDay[];habits:Habit[];entries:Entry[];plans:Plan[];onSchedule:(id:string,date:string)=>void;onUnschedule:(id:string)=>void;onToggle:(id:string)=>void;onList:()=>void;onPlans:()=>void;onOpen:Open;onPurchase:()=>void;onBenefits:()=>void};
 export default function AssistantScreen({p,gogo,gogoProgress,gogoTip,smartTips,onSmartTip,onMission,onGogo,onSavings,today,items,schedule,calendar,habits,entries,plans,onSchedule,onUnschedule,onToggle,onList,onPlans,onOpen,onPurchase,onBenefits}:Props){
  const [view,setView]=useState('planner'),[picked,setPicked]=useState(today),[itemId,setItemId]=useState(''),[category,setCategory]=useState(''),[limit,setLimit]=useState(6),[recLimit,setRecLimit]=useState(6);

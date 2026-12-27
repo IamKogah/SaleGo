@@ -3,30 +3,28 @@ import {Pressable,View} from './drawn';
 
 import {TextInput} from './text';
 import {Alert} from './alert';
-import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Input,Choice,Segments,NavigationRow,Empty,pressed} from './ReferenceUI';
+import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Input,Choice,Segments,NavigationRow,ListRow,Empty,pressed} from './ReferenceUI';
 import {core} from './types';
 import {screenCore} from './screens-types';
 import {dailyCore,DailyState,ShoppingItem,Notice} from './daily-types';
-import {GogoLink} from './Gogo';
 import {copy} from './copy-types';
 import {shoppingCore} from './shopping-types';
 
 type Patch=React.Dispatch<React.SetStateAction<DailyState>>;
 const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
 const options=screenCore.CATEGORIES.map(v=>({id:v,label:v}));
-export function DailyOverview({p,daily,unread,actual,onList,onNotices,onSavings,weekSaved,weekCount,onWeekly,assistantPending,onAssistant}:{assistantPending:number;onAssistant:()=>void;p:Palette;daily:DailyState;unread:number;actual:number;onList:()=>void;onNotices:()=>void;onSavings:()=>void;weekSaved:number;weekCount:number;onWeekly:()=>void}){
+// Un solo bloque al final de Inicio. Avisos ya tiene su campana y Gogo su botón: aquí solo aparecen si hacen falta.
+export function DailyOverview({p,daily,actual,onList,onSavings,weekSaved,weekCount,onWeekly,assistantPending,onAssistant,onRecommendations,compareCount,onCompare}:{assistantPending:number;onAssistant:()=>void;p:Palette;daily:DailyState;actual:number;onList:()=>void;onSavings:()=>void;weekSaved:number;weekCount:number;onWeekly:()=>void;onRecommendations:()=>void;compareCount:number;onCompare:()=>void}){
  const pending=daily.items.filter(x=>!x.done).length,g=dailyCore.goalProgress(daily.goal,actual);
- return <Panel p={p} style={{gap:5}}>
-  <Head p={p}>Tu día</Head>
-  <NavigationRow p={p} icon="cart" title="Lista de compras" subtitle={daily.items.length?pending+' de '+daily.items.length+' pendientes':'Organiza lo que necesitas comprar'} onPress={onList}/>
-  <View style={{height:1,backgroundColor:p.line}}/>
-  <NavigationRow p={p} icon="bell" title="Tus avisos" subtitle={unread?unread+' sin leer':'Estás al día'} onPress={onNotices}/>
-  <View style={{height:1,backgroundColor:p.line}}/>
-  <GogoLink p={p} pending={assistantPending} onPress={onAssistant}/>
-  <View style={{height:1,backgroundColor:p.line}}/>
-  <NavigationRow p={p} icon="calendar" title="Resumen semanal" subtitle={weekCount?core.money(weekSaved)+' de ahorro registrado':'Consulta tu ahorro de la semana'} onPress={onWeekly}/>
-  {g.target!==null&&<><View style={{height:1,backgroundColor:p.line}}/><NavigationRow p={p} icon="wallet" title="Mi meta de ahorro" subtitle={core.money(g.saved)+' de '+core.money(g.target)+' · '+g.percent+'%'} onPress={onSavings}/></>}
- </Panel>;
+ const rows=[
+  {icon:'cart' as const,title:'Lista de compras',detail:pending?copy.plural(pending,'pendiente','pendientes'):'',go:onList},
+  {icon:'ranking' as const,title:'Para ti',detail:'',go:onRecommendations},
+  ...(g.target!==null?[{icon:'wallet' as const,title:'Mi meta de ahorro',detail:g.percent+'%',go:onSavings}]:[]),
+  {icon:'calendar' as const,title:'Resumen semanal',detail:weekCount?core.money(weekSaved):'',go:onWeekly},
+  ...(assistantPending?[{icon:'gogo' as const,title:'Compras programadas',detail:String(assistantPending),go:onAssistant}]:[]),
+  ...(compareCount?[{icon:'grid' as const,title:'Comparador',detail:compareCount+' de 3',go:onCompare}]:[]),
+ ];
+ return <Panel p={p} style={{gap:0,paddingVertical:3}}>{rows.map((x,n)=><ListRow key={x.title} p={p} first={!n} icon={x.icon} title={x.title} detail={x.detail} onPress={x.go}/>)}</Panel>;
 }
 export function ShoppingScreen({p,daily,patch,onBrowse,onEdit}:{p:Palette;daily:DailyState;patch:Patch;onBrowse:(category:string)=>void;onEdit:()=>void}){
  const [filter,setFilter]=useState('all'),[quick,setQuick]=useState(''),[editing,setEditing]=useState<string|null>(null);
@@ -84,13 +82,16 @@ export function ShoppingScreen({p,daily,patch,onBrowse,onEdit}:{p:Palette;daily:
 function Progress({p,percent}:{p:Palette;percent:number}){
  return <View style={{height:8,borderRadius:5,backgroundColor:p.active,overflow:'hidden'}}><View style={{height:8,width:(percent+'%') as `${number}%`,backgroundColor:p.gold,borderRadius:5}}/></View>;
 }
-export function GoalCard({p,target,actual,setGoal}:{p:Palette;target:number|null;actual:number;setGoal:(n:number|null)=>void}){
+export function GoalCard({p,target,actual,setGoal,first=false}:{first?:boolean;p:Palette;target:number|null;actual:number;setGoal:(n:number|null)=>void}){
  const [editing,setEditing]=useState(false),[value,setValue]=useState('');
  const g=dailyCore.goalProgress(target,actual);
+ const form=editing&&<><Input p={p} label="¿Cuánto quieres ahorrar al mes?" value={value} onChange={setValue} money/><Row><RButton p={p} title="Guardar" primary style={{flex:1}} onPress={()=>{const n=screenCore.parseMoney(value);if(n===null||n<=0){Alert.alert('Ingresa un monto válido mayor a cero');return}setGoal(n);setEditing(false)}}/><RButton p={p} title="Cancelar" style={{flex:1}} onPress={()=>setEditing(false)}/></Row>{target!==null&&<RButton p={p} title="Quitar meta" onPress={()=>{setGoal(null);setEditing(false)}}/>}</>;
+ // Sin meta es solo una línea más de la lista; la tarjeta aparece cuando hay avance que mostrar.
+ if(target===null)return editing?<View style={{gap:10,paddingVertical:12,borderTopWidth:first?0:1,borderColor:p.line}}>{form}</View>:<ListRow p={p} first={first} icon="wallet" title="Ponerme una meta" onPress={()=>{setValue('');setEditing(true)}}/>;
  return <Panel p={p} style={{gap:10}}>
   <Row style={{justifyContent:'space-between',flexWrap:'wrap'}}><Head p={p}>Mi meta mensual</Head><RButton p={p} title={target?'Editar meta':'Definir meta'} onPress={()=>{setValue(target?String(target):'');setEditing(true)}}/></Row>
   {g.target!==null?<><Row style={{justifyContent:'space-between',flexWrap:'wrap'}}><RText p={p} style={{fontSize:24,fontWeight:'800',color:p.gold}}>{core.money(g.saved)}</RText><Hint p={p}>de {core.money(g.target)} · {g.percent}%</Hint></Row><Progress p={p} percent={g.percent}/><Hint p={p}>{g.reached?'¡Meta alcanzada!':core.money(g.remaining)+' restantes para tu meta.'}</Hint></>:<Hint p={p}>Fija un objetivo opcional de ahorro para cada mes.</Hint>}
-  {editing&&<><Input p={p} label="¿Cuánto quieres ahorrar al mes?" value={value} onChange={setValue} money/><Row><RButton p={p} title="Guardar" primary style={{flex:1}} onPress={()=>{const n=screenCore.parseMoney(value);if(n===null||n<=0){Alert.alert('Ingresa un monto válido mayor a cero');return}setGoal(n);setEditing(false)}}/><RButton p={p} title="Cancelar" style={{flex:1}} onPress={()=>setEditing(false)}/></Row>{target!==null&&<RButton p={p} title="Quitar meta" onPress={()=>{setGoal(null);setEditing(false)}}/>}</>}
+  {form}
  </Panel>;
 }
 export function NoticeCenter({p,alerts,unreadIds,paused,onSettings,onReadAll,onOpen}:{p:Palette;alerts:Notice[];unreadIds:string[];paused:boolean;onSettings?:()=>void;onReadAll:()=>void;onOpen:(n:Notice)=>void}){

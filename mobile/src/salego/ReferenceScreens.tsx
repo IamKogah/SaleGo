@@ -90,7 +90,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
   {saved.length>favs.length&&<Hint p={p}>Algunos de tus favoritos ya terminaron.</Hint>}
  </>
 }
-export function SavingsScreen({initialMonth,importLink,p,today,entries,setEntries,extra,patch,onJump,seed,startPurchase,openOffer,all,goalCard,weeklyLink,assistantLink}:{initialMonth?:string;importLink?:React.ReactNode;assistantLink?:React.ReactNode;weeklyLink?:React.ReactNode;goalCard?:React.ReactNode;p:Palette;today:string;entries:Entry[];startPurchase?:boolean;setEntries:React.Dispatch<React.SetStateAction<Entry[]>>;extra:Extra;patch:Patch;onJump:(y:number)=>void;seed:OfferContext|null;openOffer:(o:Benefit)=>void;all:Benefit[]}){
+export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,extra,patch,onJump,seed,startPurchase,openOffer,all,goalCard}:{initialMonth?:string;tools?:React.ReactNode;goalCard?:React.ReactNode;p:Palette;today:string;entries:Entry[];startPurchase?:boolean;setEntries:React.Dispatch<React.SetStateAction<Entry[]>>;extra:Extra;patch:Patch;onJump:(y:number)=>void;seed:OfferContext|null;openOffer:(o:Benefit)=>void;all:Benefit[]}){
  const [view,setView]=useState(seed?.mode==='simulate'?'simulator':'summary');
  const [context,setContext]=useState<OfferContext|null>(seed);
  const [month,setMonth]=useState(initialMonth||today.slice(0,7)),[historyLimit,setHistoryLimit]=useState(20),[incomeLimit,setIncomeLimit]=useState(20),[editor,setEditor]=useState<'purchase'|'budget'|'income'|null>(seed?.mode==='purchase'||startPurchase?'purchase':null);
@@ -138,7 +138,7 @@ export function SavingsScreen({initialMonth,importLink,p,today,entries,setEntrie
    <View style={{alignItems:'center',gap:2}}><Hint p={p}>Ahorraste</Hint><RText p={p} style={{fontSize:42,lineHeight:48,fontWeight:'800',letterSpacing:-1.4,color:p.gold}}>{money(summary.saved)}</RText></View>
    <Row style={{alignItems:'stretch',gap:0}}>{([['Ingresos',summary.income],['Gastos',summary.paid],['Te queda',summary.balance]] as [string,number][]).map(([label,value],n)=><View key={label} style={{flex:1,minWidth:0,alignItems:'center',gap:4,borderLeftWidth:n?1:0,borderColor:p.line,paddingHorizontal:4}}><Hint p={p}>{label}</Hint><Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:16.5,fontWeight:'800',color:label==='Te queda'&&value<0?'#EA886A':p.ink}}>{value<0?'−'+money(-value):money(value)}</Text></View>)}</Row>
    {!editor&&<Row><RButton p={p} primary icon="plus" title="Anotar compra" onPress={()=>begin()} style={{flex:1}}/><RButton p={p} icon="plus" title="Anotar ingreso" onPress={()=>{setContext(null);setEditingEntryId('');setEstimate(undefined);setDate(today);setIncome('');setIncomeName('');setEditor('income');onJump(0)}} style={{flex:1}}/></Row>}
-   <Hint p={p}>Suma lo que anotas y tus cartolas. No es tu saldo bancario y se guarda solo en este dispositivo.{summary.missing>0?' Los gastos no incluyen compras sin monto pagado.':''}</Hint>
+   <Hint p={p}>No es tu saldo bancario. Se guarda solo en este dispositivo.{summary.missing>0?' Los gastos no incluyen compras sin monto pagado.':''}</Hint>
    {summary.count>0&&<View style={{borderRadius:12,backgroundColor:p.active,padding:12,gap:3}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>Lo simulado y lo real</RText><RText p={p} style={{fontSize:13,lineHeight:19}}>{'Ahorraste '+money(summary.paired)+' de '+money(summary.estimate)+' estimados en '+copy.plural(summary.count,'compra','compras')+'.'}</RText></View>}
   </Panel>
   <Panel p={p} style={{gap:13}}>
@@ -147,21 +147,24 @@ export function SavingsScreen({initialMonth,importLink,p,today,entries,setEntrie
   </Panel>
   </>} right={<>
   {!editor&&goalCard}
-  {!editor&&<Panel p={p} style={{gap:0,paddingVertical:5}}>{[importLink,assistantLink,weeklyLink].filter(Boolean).map((x,n)=><View key={n} style={{borderTopWidth:n?1:0,borderColor:p.line}}>{x}</View>)}</Panel>}
-  </>}/>
-  <Columns left={<>
-  <Panel p={p}><Head p={p}>Compras del mes</Head>
-   {monthEntries.length?monthEntries.slice(0,historyLimit).map(e=><View key={e.id} style={{gap:8,borderTopWidth:1,borderColor:p.line,paddingTop:10}}>
+  {monthEntries.length>0&&<Panel p={p}><Head p={p}>Compras del mes</Head>
+   {monthEntries.slice(0,historyLimit).map(e=><View key={e.id} style={{gap:8,borderTopWidth:1,borderColor:p.line,paddingTop:10}}>
     <Pressable accessibilityRole="button" accessibilityLabel={e.name+', opciones'} accessibilityState={{expanded:openRow===e.id}} onPress={()=>setOpenRow(v=>v===e.id?'':e.id)} style={pressed({flexDirection:'row',alignItems:'center',gap:10,minHeight:48},.99)}><View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'700'}}>{e.name}</RText><Hint p={p}>{copy.date(e.date,today)} · {screenCore.bucket(e.category||'Otros')}{e.batchId?' · Cartola':''}</Hint></View><View style={{alignItems:'flex-end',gap:3}}><RText p={p} style={{fontWeight:'800'}}>{e.paid===undefined?'Sin monto':money(e.paid)}</RText>{e.amount>0&&<RText p={p} style={{fontSize:12.5,fontWeight:'700',color:p.gold}}>Ahorraste {money(e.amount)}</RText>}</View><RefIcon name={openRow===e.id?'down':'right'} size={17} color={p.muted}/></Pressable>
     {openRow===e.id&&<>
     {e.offerId&&all.some(o=>o.id===e.offerId)&&<RButton p={p} title="Ver beneficio original" onPress={()=>{const offer=all.find(o=>o.id===e.offerId);if(offer)openOffer(offer)}}/>}
     <Row><RButton p={p} title="Editar" onPress={()=>editPurchase(e)} style={{flex:1}}/><RButton p={p} title="Quitar" onPress={()=>Alert.alert('Eliminar compra',e.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>{setEntries(v=>v.filter(x=>x.id!==e.id));if(editingEntryId===e.id){setEditor(null);setEditingEntryId('');setEstimate(undefined);setSuggestedPaid(undefined)}}}])} style={{flex:1}}/></Row>
     </>}
-   </View>):<Hint p={p}>Todavía no hay compras registradas este mes.</Hint>}
+   </View>)}
    {monthEntries.length>historyLimit&&<RButton p={p} title={'Mostrar más ('+historyLimit+' de '+monthEntries.length+')'} onPress={()=>setHistoryLimit(v=>v+30)}/>}
-  </Panel>
-  </>} right={<>
-  <Panel p={p}><Head p={p}>Ingresos del mes</Head>{monthIncomes.length?monthIncomes.slice(0,incomeLimit).map(x=><Row key={x.id}><View style={{flex:1}}><RText p={p} style={{fontWeight:'700'}}>{x.name}</RText><Hint p={p}>{copy.date(x.date,today)}{x.batchId?' · Cartola':''}</Hint></View><RText p={p} style={{fontWeight:'700'}}>{money(x.amount)}</RText><RButton p={p} title="Quitar" onPress={()=>Alert.alert('Eliminar ingreso',x.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>patch(v=>({...v,incomes:v.incomes.filter(i=>i.id!==x.id)}))}])}/></Row>):<Hint p={p}>No hay ingresos registrados este mes.</Hint>}{monthIncomes.length>incomeLimit&&<RButton p={p} title={'Mostrar más ('+incomeLimit+' de '+monthIncomes.length+')'} onPress={()=>setIncomeLimit(v=>v+30)}/>}</Panel>
+  </Panel>}
+  {monthIncomes.length>0&&<Panel p={p}><Head p={p}>Ingresos del mes</Head>
+   {monthIncomes.slice(0,incomeLimit).map(x=><View key={x.id} style={{gap:8,borderTopWidth:1,borderColor:p.line,paddingTop:10}}>
+    <Pressable accessibilityRole="button" accessibilityLabel={x.name+', opciones'} accessibilityState={{expanded:openRow===x.id}} onPress={()=>setOpenRow(v=>v===x.id?'':x.id)} style={pressed({flexDirection:'row',alignItems:'center',gap:10,minHeight:48},.99)}><View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'700'}}>{x.name}</RText><Hint p={p}>{copy.date(x.date,today)}{x.batchId?' · Cartola':''}</Hint></View><RText p={p} style={{fontWeight:'800'}}>{money(x.amount)}</RText><RefIcon name={openRow===x.id?'down':'right'} size={17} color={p.muted}/></Pressable>
+    {openRow===x.id&&<RButton p={p} title="Quitar" onPress={()=>Alert.alert('Eliminar ingreso',x.name,[{text:'Cancelar',style:'cancel'},{text:'Eliminar',style:'destructive',onPress:()=>patch(v=>({...v,incomes:v.incomes.filter(i=>i.id!==x.id)}))}])}/>}
+   </View>)}
+   {monthIncomes.length>incomeLimit&&<RButton p={p} title={'Mostrar más ('+incomeLimit+' de '+monthIncomes.length+')'} onPress={()=>setIncomeLimit(v=>v+30)}/>}
+  </Panel>}
+  {!editor&&tools}
   </>}/>
   </>}
   {view==='simulator'&&<View>
