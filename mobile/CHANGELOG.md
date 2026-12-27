@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-53 · Páginas públicas de privacidad y ayuda
+
+- `node scripts/build-legal.cjs` crea privacidad, términos, comercios y ayuda en `dist-legal/`, desde los mismos textos de la app. Así no quedan dos versiones distintas.
+- Ayuda explica cómo escribir, reportar un problema, subir una cartola y eliminar la cuenta aunque ya no tengas la app.
+- Mientras falten datos, las páginas dicen «Borrador» y piden no aparecer en buscadores. Con `--final` no se crean si queda algo pendiente.
+- Pruebas 272/272 (2 nuevas) y tipos sin errores; revisadas en navegador en claro y oscuro. Sin publicar.
+
 ## 27/12/2026 — MX-52 · Preparación de la App Store
 
 - La primera versión será solo para iPhone (`supportsTablet` en falso). Evita preparar y probar iPad por ahora.

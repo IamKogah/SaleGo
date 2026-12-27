@@ -49,6 +49,7 @@
 - [x] MX-50: letra grande, lectores de pantalla y tamaño de botones. Falta probarlo en iPhone.
 - [x] MX-51: app más liviana. Falta abrir una cartola PDF en iPhone.
 - [x] MX-52: ficha de la App Store preparada y primera versión solo para iPhone. Falta repetir las capturas en un iPhone.
+- [x] MX-53: páginas públicas de privacidad, términos, comercios y ayuda preparadas como borrador. Falta completar los datos y elegir la dirección web.
 - [ ] Cargar las promociones de enero de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago. Al 26/12 aún no estaban publicadas; revisar el 2 de enero.
 
 **Propuesta Gogo (pendiente de aprobación):** ampliar Emotions y Coach tras validar MX-43. Mensajes discretos, datos verificados, sin incentivo a gastar.

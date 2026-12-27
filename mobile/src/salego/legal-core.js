@@ -46,4 +46,4 @@ const merchants=[
  ['Término','Puedes dejar SaleGo cuando quieras con Mi cuenta → Eliminar mi cuenta. Se borran los datos y promociones de la empresa, como explica la política de privacidad.']
 ];
 const DOCS={privacy:{label:'Privacidad',title:'Política de privacidad',sections:privacy},terms:{label:'Términos',title:'Términos de uso',sections:terms},merchants:{label:'Comercios',title:'Condiciones para comercios',sections:merchants}};
-module.exports={VERSION,FECHA,ready:!!(RESPONSABLE&&FECHA),DOCS};
+module.exports={VERSION,FECHA,CONTACT:contact,ready:!!(RESPONSABLE&&FECHA),DOCS};
