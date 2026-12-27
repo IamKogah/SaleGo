@@ -10,6 +10,7 @@ import Svg,{Path} from 'react-native-svg';
 import type {Benefit} from './types';
 import {core} from './types';
 import MemberBenefitCard from './MemberBenefitCard';
+import {discovery} from './discovery-types';
 import {experience} from './experience-types';
 import {copy} from './copy-types';
 import {Back,ListRow,NavigationRow,Panel,Palette,RButton,pressed} from './ReferenceUI';
@@ -129,8 +130,8 @@ export default function WalletScreen(props:Props){
    </>);
  const askRemove=(c:WalletCard)=>Alert.alert('Quitar selección',c.type?'¿Quitar esta tarjeta declarada?':'¿Quitar este banco?', [{text:'Cancelar',style:'cancel'},{text:'Quitar',style:'destructive',onPress:()=>{onRemove(c);setOpened('')}}]);
  const sidePanel=(c:WalletCard)=>{
-  const id=wallet.key(c),now=wallet.walletDeals(rows,c,day),seen=new Set(now.map(o=>o.id)),tomorrow=new Date(Date.parse(day+'T12:00:00Z')+864e5).toISOString().slice(0,10);
-  const next=wallet.walletDeals(rows,c,tomorrow).filter(o=>!seen.has(o.id)),max=cols*5;
+  const id=wallet.key(c),now=discovery.showcase(wallet.walletDeals(rows,c,day),day),seen=new Set(now.map(o=>o.id)),tomorrow=new Date(Date.parse(day+'T12:00:00Z')+864e5).toISOString().slice(0,10);
+  const next=discovery.showcase(wallet.walletDeals(rows,c,tomorrow),tomorrow).filter(o=>!seen.has(o.id)),max=cols*5;
   return <>
    {panel(<><View style={[rowsStyle,{gap:12}]}><BankMark bank={c.bank} size={44} p={p}/><View style={{flex:1,minWidth:0,gap:2}}>{header(c.bank)}{hint((c.type?label(c)+' · ':'')+copy.plural(now.length,'descuento','descuentos')+' para hoy')}</View><Action text={star===id?'Favorita':'Marcar favorita'} icon={star===id?'star':'star-outline'} active={star===id} p={p} onPress={()=>onStar(star===id?'':id)}/></View>
     {now.length?<Grid cols={cols}>{now.slice(0,showAll?undefined:max).map(renderCoupon)}</Grid>:hint('Hoy no hay descuentos confirmados con esta tarjeta. Revisa los de otros días.')}
@@ -163,7 +164,7 @@ export default function WalletScreen(props:Props){
    <View style={[rowsStyle,{justifyContent:'space-between'}]}><Back p={p} to="Mi billetera" onPress={()=>setOpened('')}/><Action text={star===opened?'Favorita':'Marcar favorita'} icon={star===opened?'star':'star-outline'} active={star===opened} p={p} onPress={()=>onStar(star===opened?'':opened)}/></View>
    <Face card={active} p={p} Mark={BankMark} star={star===opened}/>{!!active.type&&hint(label(active))}{active.type!==''&&cards.length>1&&<View style={[rowsStyle,{justifyContent:'space-between'}]}><Action text="↑ Subir" p={p} onPress={()=>onMove(active,-1)}/>{hint((cards.findIndex(c=>wallet.key(c)===opened)+1)+' de '+cards.length)}<Action text="↓ Bajar" p={p} onPress={()=>onMove(active,1)}/></View>}
    {panel(<>{header(copy.plural(wallet.walletDeals(rows,active,day).length,'descuento','descuentos')+' para hoy')}
-    {wallet.walletDeals(rows,active,day).length?wallet.walletDeals(rows,active,day).slice(0,showAll?undefined:3).map(renderCoupon):hint('Hoy no hay descuentos confirmados con esta tarjeta. Revisa los de otros días.')}
+    {wallet.walletDeals(rows,active,day).length?discovery.showcase(wallet.walletDeals(rows,active,day),day).slice(0,showAll?undefined:3).map(renderCoupon):hint('Hoy no hay descuentos confirmados con esta tarjeta. Revisa los de otros días.')}
     {wallet.walletDeals(rows,active,day).length>3&&!showAll&&<Action p={p} text={'Ver todos ('+wallet.walletDeals(rows,active,day).length+')'} onPress={()=>setShowAll(true)}/>}
     <Action p={p} text={'Ver todos los de '+active.bank} onPress={()=>onBrowse(active.bank)} icon="search-outline"/>
     {active.bank==='Scotiabank'&&campaigns.some(x=>x.id==='scotia-jumbo-enero')&&<Action p={p} text="Jumbo enero · revisar inscripción" onPress={openCampaigns} icon="pricetag-outline"/>}

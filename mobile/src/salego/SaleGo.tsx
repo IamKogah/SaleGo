@@ -195,7 +195,7 @@ export default function SaleGo(){
  useEffect(()=>{const timer=setInterval(()=>setToday(core.day()),15000);return()=>clearInterval(timer)},[]);
  useEffect(()=>setLimit(15),[q,bank,cats,mine,ranking,onlyToday,card,tab]);
  const live=useMemo(()=>all.filter(o=>core.eligible(o,today)),[today]);
- const rows=useMemo(()=>{if(shoppingCategory&&!cats.length)return [];const selected=core.select(all,{q,bank,categories:cats,mine,banks,onlyToday,ranking,card},today).filter(o=>!mine||wallet.matchesWallet(o,banks,walletCards));return ranking?selected:experience.orderDiscovery(selected,extra.interests,today)},[q,bank,cats,mine,banks,onlyToday,ranking,card,today,walletCards,extra.interests,shoppingCategory]);
+ const rows=useMemo(()=>{if(shoppingCategory&&!cats.length)return [];const selected=core.select(all,{q,bank,categories:cats,mine,banks,onlyToday,ranking,card},today).filter(o=>!mine||wallet.matchesWallet(o,banks,walletCards));return ranking?selected:experience.orderDiscovery(q.trim()?selected:discovery.showcase(selected,today),extra.interests,today)},[q,bank,cats,mine,banks,onlyToday,ranking,card,today,walletCards,extra.interests,shoppingCategory]);
  const week=useMemo(()=>discovery.buildWeek(all,today,banks,walletCards,saved,extra.interests),[today,banks,walletCards,saved,extra.interests]);
  const recommendations=useMemo(()=>personalCore.recommendations(week,today,daily.items),[week,today,daily.items]);
  const comparisons=useMemo(()=>personalCore.comparison(all,compareIds,today),[compareIds,today]);
@@ -217,7 +217,7 @@ export default function SaleGo(){
  const smartTips=useMemo(()=>gogoCore.smartTips({today,schedule,items:daily.items,offers:all,saved,recommendations,goal:daily.goal,actual:gogoActual}),[today,schedule,daily.items,saved,recommendations,daily.goal,gogoActual]);
  const gogoTip=gogoCore.message({pending:assistantPending,opportunities:personalCalendar.find(d=>d.date===today)?.items.length||0,goal:daily.goal,actual:gogoActual});
  const filtered=!!shoppingCategory||!!q.trim()||!!bank||cats.length>0||onlyToday||!!card||mine||ranking;
- const displayRows=!filtered&&ready&&week[0]?.items[0]?rows.filter(o=>o.id!==week[0].items[0].offer.id):rows;
+ const top=ready&&week[0]?discovery.highlight(week[0].items):null,displayRows=!filtered&&top?rows.filter(o=>o.id!==top.offer.id):rows;
  // Inicio muestra seis para dejar a la vista el resto; al pedir más, se abre la lista completa.
  const brief=!filtered&&limit===15,shown=brief?(wide?9:6):limit;
  const watchBuckets=useMemo(()=>watchCore.personalized({rows:all,state:watch,today,banks,cards:walletCards,interests:extra.interests,saved}),[watch,today,banks,walletCards,extra.interests,saved]);

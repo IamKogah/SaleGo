@@ -9,6 +9,7 @@ import {programs,programCampaigns,publishedConvenios,WalletCard,CampaignNotice,P
 import {myBenefits,MyKind,MemberItem} from './my-benefits-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,Segments,Empty,SearchField,ListRow} from './ReferenceUI';
 import MemberBenefitCard from './MemberBenefitCard';
+import {discovery} from './discovery-types';
 import {experience} from './experience-types';
 import {copy} from './copy-types';
 
@@ -19,8 +20,8 @@ export default function MyBenefits({onJump,initialQuery,goAgenda,p,day,rows,bank
  const [kind,setKind]=useState<MyKind>('all'),[category,setCategory]=useState(''),[query,setQuery]=useState(initialQuery||''),[limit,setLimit]=useState(12);
  const [sectionLimits,setSectionLimits]=useState<Record<string,number>>({});
  const view=useMemo(()=>myBenefits(rows,programs,programCampaigns,publishedConvenios,banks,cards,selectedPrograms,day,{kind,category,query}),[rows,banks,cards,selectedPrograms,day,kind,category,query]);
- // Primero lo que se puede usar hoy; dentro de cada grupo se conserva el orden original.
- const bankRows=useMemo(()=>{const now=(o:Benefit)=>core.availability(o,day).today;return [...view.bankRows.filter(now),...view.bankRows.filter(o=>!now(o))]},[view,day]);
+ // Primero lo que se puede usar hoy, variando rubros. Al buscar se conserva el orden original.
+ const bankRows=useMemo(()=>{const now=(o:Benefit)=>core.availability(o,day).today;return query.trim()?[...view.bankRows.filter(now),...view.bankRows.filter(o=>!now(o))]:discovery.showcase(view.bankRows,day)},[view,day,query]);
  const changeKind=(next:MyKind)=>{setKind(next);setCategory('');setLimit(12);setSectionLimits({})};
  const reset=()=>{setKind('all');setCategory('');setQuery('');setLimit(12);setSectionLimits({})};
  // Sin filtros ni búsqueda, «Todos» es un resumen: pocos de cada grupo y una puerta al resto.

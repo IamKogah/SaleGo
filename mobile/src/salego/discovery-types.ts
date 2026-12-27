@@ -10,5 +10,6 @@ export const discovery:{
  scopeItems:(items:AgendaItem[],scope:AgendaScope)=>AgendaItem[];
  isHealth:(offer:Benefit)=>boolean;
  highlight:(items:AgendaItem[])=>AgendaItem|null;
+ showcase:(rows:Benefit[],date:string)=>Benefit[];
  planDate:(week:AgendaDay[],offerId:string,preferred?:string)=>string|null;
 }=require('./discovery-core');

@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-79 · Listas largas en un orden útil
+
+- Visto en la beta publicada con 1.149 fichas: los primeros lugares eran casi todos dentales, porque se mostraba el orden del catálogo.
+- `discovery.showcase` ordena Inicio, la billetera y Mis beneficios: primero lo que sirve hoy, un rubro distinto cada vez con su mejor porcentaje, y salud al final. No quita ni repite fichas. Los intereses elegidos siguen teniendo prioridad; al buscar o ver Ranking no cambia.
+- La ficha destacada ya no se repite en la lista de abajo.
+- Aplica a teléfono y computador. 306 pruebas.
+
 ## 27/12/2026 — MX-78 · «Lo mejor de hoy» sin salud y Mis beneficios en grilla
 
 - Los descuentos de salud y dentales ya no se destacan en «Lo mejor de hoy» ni en las ideas de Favoritos y del Simulador: suelen aplicarse sobre un arancel. Siguen en todas las listas. Farmacias sí puede destacarse. Aplica a teléfono y computador.

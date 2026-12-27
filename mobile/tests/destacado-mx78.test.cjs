@@ -13,3 +13,11 @@ test('Salud sigue en las listas del día',()=>{
  const items=[o('Clínica X','Salud'),o('Copec','Combustible')].map(x=>({...x,wallet:true}));
  assert.equal(d.scopeItems(items,'wallet').length,2);
 });
+test('El orden de las listas largas varía rubros, deja salud al final y no pierde ni repite fichas',()=>{
+ const core=require('../src/salego/core'),rows=core.merged(require('../src/salego/catalog-data').dataset).filter(x=>core.eligible(x,'2026-12-27'));
+ const out=d.showcase(rows,'2026-12-27'),today=out.filter(x=>core.availability(x,'2026-12-27').today);
+ assert.equal(out.length,rows.length);assert.equal(new Set(out.map(x=>x.id)).size,rows.length);
+ assert.deepEqual(out.slice(0,today.length),today);
+ assert.ok(out.slice(0,9).every(x=>!d.isHealth(x)));
+ assert.ok(new Set(out.slice(0,9).map(x=>x.category)).size>=6);
+});
