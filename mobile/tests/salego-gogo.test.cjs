@@ -369,3 +369,10 @@ test('MX-64 correo de contacto en los textos legales y en la opinión',()=>{
  const url=new URL(opinionMail(legal.CONTACT,'bien','Más bancos & tiendas?'));
  assert.equal(url.protocol,'mailto:');assert.equal(url.pathname,legal.CONTACT);assert.ok(url.searchParams.get('body').endsWith('Más bancos & tiendas?'));
 });
+test('MX-65 la página web toma el color de la apariencia y no deja una franja blanca',()=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{polish}=require('../scripts/build-web.cjs');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'sg-'));fs.writeFileSync(path.join(dir,'index.html'),'<html lang="en"><title>SaleGo</title>');polish(dir);
+ const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');fs.rmSync(dir,{recursive:true});
+ assert.ok(html.includes('html,body{background:#181612}')&&html.includes('prefers-color-scheme:light'));
+ for(const id of ['light','dark','christmas','new-year','halloween','dia-del-nino']){const p=theme.resolveTheme(id);assert.match(p.craft?p.bg:p.headerGradient[0],/^#[0-9a-f]{6}$/i)}
+});

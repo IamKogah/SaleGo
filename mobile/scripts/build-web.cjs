@@ -13,7 +13,7 @@ function polish(dir){
  for(const file of files(dir).filter(f=>/\.(js|html)$/.test(f))){
   const text=fs.readFileSync(file,'utf8');
   let next=text.replaceAll('/assets/node_modules/','/assets/lib/');
-  if(file.endsWith('.html'))next=next.replace('<html lang="en">','<html lang="es-CL">').replace('shrink-to-fit=no','viewport-fit=cover').replace('You need to enable JavaScript to run this app.','Activa JavaScript para usar SaleGo.').replace('</title>','</title><meta name="theme-color" content="#171719">');
+  if(file.endsWith('.html'))next=next.replace('<html lang="en">','<html lang="es-CL">').replace('shrink-to-fit=no','viewport-fit=cover').replace('You need to enable JavaScript to run this app.','Activa JavaScript para usar SaleGo.').replace('</title>','</title><meta name="theme-color" content="#181612"><style id="page-color">html,body{background:#181612}@media(prefers-color-scheme:light){html,body{background:#FAF5EC}}</style>');
   if(next!==text)fs.writeFileSync(file,next);
  }
  fs.rmSync(path.join(dir,'metadata.json'),{force:true});

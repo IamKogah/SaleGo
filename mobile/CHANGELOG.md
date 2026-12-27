@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-65 · Sin franja blanca en iPhone
+
+- En la versión web, el fondo de la página toma el color de la apariencia elegida. Safari lo usa para la franja de la hora, que antes quedaba blanca.
+- Mientras carga, usa un color claro u oscuro según el teléfono.
+- 289 pruebas de la app aprobadas. Falta confirmarlo en Safari de un iPhone.
+
 ## 27/12/2026 — MX-64 · Correo de contacto
 
 - El correo público de SaleGo aparece en los textos legales y en la página de ayuda. Nombre, RUT y domicilio del responsable siguen pendientes, así que esas páginas aún no se pueden publicar como definitivas.

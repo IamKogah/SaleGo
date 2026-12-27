@@ -61,6 +61,7 @@
 - [x] MX-62: Gogo no se reinicia al cambiar de pestaña. Falta verlo en iPhone.
 - [x] MX-63: aviso de cambio de mes, opiniones de la beta y ajustes de Apple.
 - [x] MX-64: correo de contacto en textos legales y opiniones de la beta.
+- [x] MX-65: sin franja blanca arriba en la web. Falta confirmarlo en iPhone.
 - [ ] Renovar los descuentos de enero desde el 1 de enero de 2027: casi todos terminan el 31 de diciembre.
 - [ ] Cargar las promociones de enero de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago. Al 26/12 aún no estaban publicadas; revisar el 2 de enero.
 

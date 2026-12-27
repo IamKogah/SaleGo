@@ -5,6 +5,7 @@ import {Animated,AppState,Image,Linking,Modal,Platform,ScrollView,StatusBar,Styl
 
 import {Text,TextInput,CrayonLetters} from './text';
 import {Alert} from './alert';
+import {pageColor} from './page-color';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from './Glyph';
 import { SvgXml } from 'react-native-svg';
@@ -320,6 +321,7 @@ export default function SaleGo(){
  const chips=(items:string[],value:string,onChange:(v:string)=>void)=><View style={styles.wrap}>{items.map(x=><Button key={x} p={p} title={x} active={value===x} onPress={()=>onChange(value===x?'':x)}/>)}</View>;
 
  const scenery=<FestiveScene p={p} width={wide?screen.width-236:screen.width}/>;
+ const topColor=p.craft?p.bg:p.headerGradient[0];useEffect(()=>pageColor(topColor),[topColor]);
  const background=p.craft?scenery:<><LinearGradient pointerEvents="none" colors={p.headerGradient} locations={[0,.18,.38,.55,.77,1]} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:300}}/>{!!p.scene&&scenery}</>;
  const wideTab=(['Inicio','Mi ahorro','Cerca de ti','Mis beneficios','Favoritos','Agenda'] as Tab[]).includes(tab);
  const sideMore:SideItem[]=[
