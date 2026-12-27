@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-76 · Pantallas de computador a dos columnas
+
+- Mi billetera (solo web ancha): tarjetas a la izquierda y, a la derecha, los descuentos de hoy de la elegida y los que se suman mañana. Al entrar abre la favorita o, sin favorita, la que tiene más para hoy.
+- Tarjetas vecinales y telefonía en grilla; al agregar banco, seis por fila y vista previa de la tarjeta.
+- Mi cuenta, Buscar, Lista de compras, Subir cartola, Para ti, Resumen semanal, Asistente y Avisos usan dos columnas o grillas. Comparador muestra las fichas lado a lado. La cuenta de empresas sigue en una columna.
+- El diseño ancho solo se activa en la web desde 1.000 píxeles (`useWide`). Comparación con la versión anterior a 393 de ancho: 17 de 20 pantallas idénticas píxel a píxel; las otras 3, sin diferencias de contenido ni posición a la vista.
+- Verificado: pruebas, tipos, compilación web e iPhone; 1920, 1366 y 1040 de ancho; claro, oscuro y Halloween.
+
 ## 27/12/2026 — MX-75 · Web de computador mejor alineada
 
 - El color del encabezado nace desde el borde superior en computador; antes heredaba la separación pensada para la hora del iPhone y se veía como una franja corrida. En teléfonos no cambia.

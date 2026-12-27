@@ -5,6 +5,7 @@ import {Alert} from './alert';
 import {core,Benefit} from './types';
 import {Program,WalletCard,programs,programCampaigns,publishedConvenios} from './wallet-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,Segments,NavigationRow,SearchField,Empty,ListRow} from './ReferenceUI';
+import {Columns,Grid} from './layout';
 import {searchCore,SearchHistory,SearchScope,SearchMember} from './search-types';
 import {copy} from './copy-types';
 import MemberBenefitCard from './MemberBenefitCard';
@@ -35,7 +36,7 @@ export default function SearchScreen({onFollow,p,today,rows,banks,cards,selected
  </Panel>:null;
  const memberSection=(title:string,list:SearchMember[],key:string)=>list.length>0?<View style={{gap:9}}>
   <Head p={p}>{title} ({list.length})</Head>
-  {list.slice(0,limits[key]||step).map(x=><MemberBenefitCard key={x.key} p={p} day={today} program={x.program} item={x.item} saved={memberSaved.includes(x.key)} onSave={()=>{record();toggleMember(x.key)}} onInspect={record}/>)}
+  <Grid>{list.slice(0,limits[key]||step).map(x=><MemberBenefitCard key={x.key} p={p} day={today} program={x.program} item={x.item} saved={memberSaved.includes(x.key)} onSave={()=>{record();toggleMember(x.key)}} onInspect={record}/>)}</Grid>
   {list.length>(limits[key]||step)&&<RButton p={p} title="Mostrar más" onPress={()=>more(key)}/>}
  </View>:null;
  return <>
@@ -45,10 +46,11 @@ export default function SearchScreen({onFollow,p,today,rows,banks,cards,selected
    <Row style={{flexWrap:'wrap'}}><RButton p={p} title="Solo mi billetera" active={mine} icon="card" onPress={()=>{setMine(!mine);setLimits({})}}/>{compareIds.length>0&&<RButton p={p} title={'Comparador ('+compareIds.length+'/3)'} icon="grid" onPress={onCompare}/>}</Row>
    {mine&&!banks.length&&!selected.length&&<RButton p={p} title="Configurar mi billetera" onPress={onWallet}/>}
   </>}
-  {!query.trim()?<>
+  {!query.trim()?<Columns left={<>
    {history.enabled&&history.queries.length>0&&<Panel p={p} style={{gap:0,paddingVertical:3}}>{history.queries.map((q,n)=><ListRow key={core.norm(q)} p={p} first={!n} icon="search" title={q} onPress={()=>change(q)}/>)}</Panel>}
    <View style={{gap:9}}><Head p={p}>Ideas para buscar</Head><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{[...categorySuggestions,...banks.slice(0,3)].map(x=><RButton key={x} p={p} title={x} onPress={()=>change(x)}/>)}</View></View>
-   {history.enabled&&recent.length>0&&<View style={{gap:9}}><Head p={p}>Vistos hace poco</Head>{recent.map(renderCoupon)}</View>}
+   {history.enabled&&recent.length>0&&<View style={{gap:9}}><Head p={p}>Vistos hace poco</Head><Grid cols={1}>{recent.map(renderCoupon)}</Grid></View>}
+   </>} right={<>
    <Panel p={p} style={{gap:0,paddingVertical:3}}>
     {!!onFollow&&<ListRow p={p} first icon="store" title="Comercios seguidos" onPress={onFollow}/>}
     <ListRow p={p} first={!onFollow} icon="grid" title="Comparador" detail={compareIds.length?compareIds.length+' de 3':''} onPress={onCompare}/>
@@ -56,12 +58,12 @@ export default function SearchScreen({onFollow,p,today,rows,banks,cards,selected
     {history.enabled&&(history.queries.length>0||history.views.length>0)&&<ListRow p={p} icon="trash" title="Borrar historial" onPress={()=>Alert.alert('Borrar historial','No elimina favoritos, billetera ni compras.',[{text:'Cancelar',style:'cancel'},{text:'Borrar',style:'destructive',onPress:onClearHistory}])}/>}
    </Panel>
    {canStore&&<Hint p={p}>Tus búsquedas se guardan solo si lo activas y quedan en este dispositivo.</Hint>}
-  </>:<>
+  </>}/>:<>
    {shown>0&&<Hint p={p}>{copy.plural(shown,'resultado','resultados')}</Hint>}
    {programResults()}
    {bank.length>0&&<View style={{gap:8}}>
     <Row style={{justifyContent:'space-between',flexWrap:'wrap'}}><Head p={p}>De bancos ({bank.length})</Head><RButton p={p} title={compareMode?'Listo':'Comparar'} active={compareMode} icon="grid" onPress={()=>setCompareMode(v=>!v)}/></Row>
-    {bank.slice(0,limits.bank||6).map(o=><View key={o.id} style={{gap:5}}>{renderCoupon(o)}{compareMode&&<RButton p={p} title={compareIds.includes(o.id)?'Quitar de comparación':'Añadir a comparación'} active={compareIds.includes(o.id)} onPress={()=>{record();onToggleCompare(o.id)}}/>}</View>)}
+    <Grid>{bank.slice(0,limits.bank||6).map(o=><View key={o.id} style={{gap:5}}>{renderCoupon(o)}{compareMode&&<RButton p={p} title={compareIds.includes(o.id)?'Quitar de comparación':'Añadir a comparación'} active={compareIds.includes(o.id)} onPress={()=>{record();onToggleCompare(o.id)}}/>}</View>)}</Grid>
     {bank.length>(limits.bank||6)&&<RButton p={p} title="Mostrar más descuentos" onPress={()=>more('bank')}/>}
    </View>}
    {memberSection('De tu comuna',own(municipal),'municipal')}
@@ -70,7 +72,7 @@ export default function SearchScreen({onFollow,p,today,rows,banks,cards,selected
     {memberSection(selected.length?'En otras comunas':'En comunas',rest(municipal),'otherMunicipal')}
     {memberSection(selected.length?'En otras compañías':'En compañías',rest(telecom),'otherTelecom')}
    </>:<Panel p={p} style={{gap:0,paddingVertical:3}}><ListRow p={p} first icon="pin" title={selected.length?'En otras comunas y compañías':'En comunas y compañías'} detail={String(rest(municipal).length+rest(telecom).length)} onPress={()=>setOthers(true)}/></Panel>)}
-   {conditional.length>0&&<View style={{gap:9}}><Head p={p}>Campañas con requisitos ({conditional.length})</Head><Hint p={p}>Revisa si cumples los requisitos de cada una.</Hint>{conditional.slice(0,limits.conditional||6).map(x=><MemberBenefitCard key={x.id} p={p} day={today} item={x} onInspect={record}/>)}{conditional.length>(limits.conditional||6)&&<RButton p={p} title="Mostrar más" onPress={()=>more('conditional')}/>}</View>}
+   {conditional.length>0&&<View style={{gap:9}}><Head p={p}>Campañas con requisitos ({conditional.length})</Head><Hint p={p}>Revisa si cumples los requisitos de cada una.</Hint><Grid>{conditional.slice(0,limits.conditional||6).map(x=><MemberBenefitCard key={x.id} p={p} day={today} item={x} onInspect={record}/>)}</Grid>{conditional.length>(limits.conditional||6)&&<RButton p={p} title="Mostrar más" onPress={()=>more('conditional')}/>}</View>}
    {!shown&&<Empty p={p} icon="search" title="No encontramos resultados" text="Prueba con otro comercio o rubro. Solo mostramos beneficios revisados esta semana." action={mine||scope!=='all'?'Buscar en todos':'Borrar búsqueda'} onPress={()=>{if(mine||scope!=='all'){setMine(false);setScope('all');setLimits({})}else change('')}}/>}
   </>}
  </>;

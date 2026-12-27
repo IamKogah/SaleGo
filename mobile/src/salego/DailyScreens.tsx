@@ -4,6 +4,7 @@ import {Pressable,View} from './drawn';
 import {TextInput} from './text';
 import {Alert} from './alert';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Input,Choice,Segments,NavigationRow,ListRow,Empty,pressed} from './ReferenceUI';
+import {Columns} from './layout';
 import {core} from './types';
 import {screenCore} from './screens-types';
 import {dailyCore,DailyState,ShoppingItem,Notice} from './daily-types';
@@ -45,7 +46,7 @@ export function ShoppingScreen({p,daily,patch,onBrowse,onEdit}:{p:Palette;daily:
   patch(v=>({...v,items:dailyCore.upsert(v.items,input,id)||v.items}));setQuick('');if(filter==='done')setFilter('all');
  };
  const ideas=['Pan','Leche','Huevos','Arroz','Detergente','Papel higiénico'].filter(x=>!items.some(y=>core.norm(y.name)===core.norm(x)));
- return <>
+ return <Columns left={
   <Panel p={p}>
    <Row style={{gap:8}}><TextInput accessibilityLabel="Agregar a la lista" value={quick} onChangeText={setQuick} onSubmitEditing={()=>add(quick)} submitBehavior="submit" returnKeyType="done" placeholder="Agrega algo. Ej.: 2 kg de arroz" placeholderTextColor={p.muted} maxLength={130} style={{flex:1,minWidth:0,minHeight:48,borderRadius:14,borderWidth:1,borderColor:p.line,backgroundColor:p.input,color:p.ink,fontSize:15,paddingHorizontal:14}}/><Pressable accessibilityRole="button" accessibilityLabel="Agregar" accessibilityState={{disabled:!quick.trim()}} disabled={!quick.trim()} onPress={()=>add(quick)} style={pressed({width:48,height:48,borderRadius:24,alignItems:'center',justifyContent:'center',backgroundColor:p.gold,opacity:quick.trim()?1:.45})}><RefIcon name="plus" size={22} color={p.onAccent}/></Pressable></Row>
    {items.length<3&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{ideas.map(x=><RButton key={x} p={p} title={x} icon="plus" onPress={()=>add(x)}/>)}</View>}
@@ -59,7 +60,7 @@ export function ShoppingScreen({p,daily,patch,onBrowse,onEdit}:{p:Palette;daily:
     <Row><RButton p={p} primary title="Guardar" style={{flex:1}} onPress={store}/><RButton p={p} title="Cancelar" style={{flex:1}} onPress={()=>setEditing(null)}/></Row>
    </View>}
    {items.length>4&&<Segments p={p} value={filter} options={[{id:'all',label:'Todos'},{id:'pending',label:'Pendientes'},{id:'done',label:'Listos'}]} onChange={setFilter}/>}
-  </Panel>
+  </Panel>} right={<>
   {options.map(({id:cat})=>{
    const group=shown.filter(x=>x.category===cat);if(!group.length)return null;
    return <Panel key={cat} p={p} style={{gap:10}}>
@@ -77,7 +78,7 @@ export function ShoppingScreen({p,daily,patch,onBrowse,onEdit}:{p:Palette;daily:
   {!shown.length&&(items.length?<Empty p={p} icon="check" title={filter==='pending'?'No te falta nada':'Aún no marcas nada'} text="Mira todos los artículos de tu lista." action="Ver todos" onPress={()=>setFilter('all')}/>:<Empty p={p} icon="cart" title="Tu lista está vacía" text="Escribe lo que necesitas y te mostramos los descuentos de ese rubro."/>)}
   {!!items.length&&pending<items.length&&<RButton p={p} title="Reutilizar lista" icon="check" onPress={()=>Alert.alert('Reutilizar lista','Conserva todos los artículos y vuelve a marcarlos como pendientes.',[{text:'Cancelar',style:'cancel'},{text:'Reutilizar',onPress:()=>{patch(v=>({...v,items:dailyCore.reuse(v.items)}));setFilter('pending')}}])}/>}
   <Hint p={p}>Se guarda en este dispositivo. Los descuentos son del rubro, no de cada artículo.</Hint>
- </>;
+ </>}/>;
 }
 function Progress({p,percent}:{p:Palette;percent:number}){
  return <View style={{height:8,borderRadius:5,backgroundColor:p.active,overflow:'hidden'}}><View style={{height:8,width:(percent+'%') as `${number}%`,backgroundColor:p.gold,borderRadius:5}}/></View>;

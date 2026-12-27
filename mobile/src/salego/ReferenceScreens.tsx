@@ -4,7 +4,7 @@ import {Linking,Share} from 'react-native';
 
 import {Text,TextInput} from './text';
 import {Alert} from './alert';
-import {Columns,Grid} from './layout';
+import {Columns,Grid,useWide} from './layout';
 import {DateField} from './DateField';
 import {copy} from './copy-types';
 import {core,Benefit} from './types';
@@ -193,7 +193,7 @@ function Disclosure({p,title,children,sub}:{p:Palette;title:string;children:Reac
  return <View style={{gap:12}}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>setOpen(!open)} style={[ui.row,{minHeight:44}]}><View style={{flex:1}}><RText p={p} style={{fontSize:14,fontWeight:'700'}}>{title}</RText>{sub&&<Hint p={p}>{sub}</Hint>}</View><RefIcon name={open?'down':'right'} color={p.muted} size={18}/></Pressable>{open&&children}</View>;
 }
 export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,openGogo,build,subscriptions,updateSubscriptions,goWatch,authProfile,setAuthProfile,businessWorkspace,updateBusiness,audience:chosen,setAudience,openOnboarding,onBusinessJump,authRestoring,authIssue,retryAuth}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:ThemeId;openAppearance:()=>void;openGogo?:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goWatch?:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void;businessWorkspace:BusinessWorkspace;updateBusiness:(f:(v:BusinessWorkspace)=>BusinessWorkspace)=>void;audience:Audience;setAudience:(v:Audience)=>void;openOnboarding?:()=>void;onBusinessJump:(y:number)=>void;authRestoring:boolean;authIssue:string;retryAuth:()=>void}){
- const audience:Audience=openBeta?'personas':chosen;
+ const audience:Audience=openBeta?'personas':chosen,wide=useWide();
  const [name,setName]=useState(extra.name),[editingName,setEditingName]=useState(false),[showPlans,setShowPlans]=useState(false),[feedback,setFeedback]=useState(false),[mood,setMood]=useState('');
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7));
  const person=subscriptionCore.subscriptionView(subscriptions,'personas',today);
@@ -212,8 +212,7 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
    {openGogo&&<ListRow p={p} icon="gogo" title="Gogo" onPress={openGogo}/>}
    {!!goWatch&&audience==='personas'&&<ListRow p={p} icon="bell" title="Avisos y comercios seguidos" onPress={goWatch}/>}
   </Panel>;
- return <>
-  {openBeta?<Panel p={p} style={{gap:12,borderColor:p.gold}}>
+ const top=<>{openBeta?<Panel p={p} style={{gap:12,borderColor:p.gold}}>
    <Row style={{justifyContent:'space-between'}}><Head p={p}>Beta gratis</Head><RefIcon name="gogo" color={p.gold} size={25}/></Row>
    <RText p={p} style={{fontSize:14.5,lineHeight:22}}>Todo gratis y sin cuenta. Lo que anotes queda solo en este navegador: si borras sus datos, se pierde.</RText>
    {!feedback&&<Row><RButton p={p} primary title="Compartir" icon="share" style={{flex:1}} onPress={()=>void shareText('Prueba SaleGo gratis: descuentos de tus bancos y control de gastos, sin crear una cuenta. '+globalThis.location?.origin)}/><RButton p={p} title="Dar mi opinión" style={{flex:1}} onPress={()=>setFeedback(true)}/></Row>}
@@ -225,9 +224,8 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
     <RButton p={p} primary title="Enviar por correo" onPress={()=>sendOpinion(()=>{Linking.openURL(copy.opinionMail(legal.CONTACT,mood,extra.feedback)).catch(()=>Alert.alert('No se pudo abrir tu correo','Escríbenos a '+legal.CONTACT))})}/>
     <RButton p={p} title="Compartir de otra forma" icon="share" onPress={()=>sendOpinion(()=>void shareText(copy.opinion(mood,extra.feedback)))}/>
    </View>:null}
-  </Panel>:<Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false);setEditingName(false)}}/>}
-  {audience==='personas'&&setup}
-  {!openBeta&&<AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile} restoring={authRestoring} restoreIssue={authIssue} retryRestore={retryAuth} compact={audience==='negocios'}/>}
+  </Panel>:<Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false);setEditingName(false)}}/>}</>;
+ const plan=<>{!openBeta&&<AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile} restoring={authRestoring} restoreIssue={authIssue} retryRestore={retryAuth} compact={audience==='negocios'}/>}
   {audience==='negocios'?<BusinessAccount p={p} today={today} authProfile={authProfile} workspace={businessWorkspace} update={updateBusiness} subscriptions={subscriptions} updateSubscriptions={updateSubscriptions} openWeb={()=>web('?empresas')} onJump={onBusinessJump}/>:<>
   {!store&&<Panel p={p} style={{gap:11,borderColor:p.gold}}>
    <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>Suscripción</Head><RText p={p} style={{fontWeight:'800',color:p.gold}}>SaleGo Free · local</RText><Hint p={p}>Planes desde $1.990 / mes</Hint></View><RefIcon name="card" color={p.gold} size={30}/></Row>
@@ -236,9 +234,8 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
    {!showPlans&&<Hint p={p}>Sin sesión de pago ni cobros reales vinculados.</Hint>}
   </Panel>}
   {!store&&showPlans&&<SubscriptionPanel p={p} today={today} subscriptions={subscriptions} update={updateSubscriptions} openWeb={()=>web()} audience="personas"/>}
-  </>}
-  {audience==='negocios'&&setup}
-  <Panel p={p} style={{gap:10}}>
+  </>}</>;
+ const more=<Panel p={p} style={{gap:10}}>
    {audience==='personas'&&<><Disclosure p={p} title="Mis intereses"><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(v=><RButton key={v} p={p} title={v} active={extra.interests.includes(v)} onPress={()=>patch(x=>({...x,interests:x.interests.includes(v)?x.interests.filter(i=>i!==v):[...x.interests,v]}))}/>)}</View><Hint p={p}>Los intereses priorizan resultados en Inicio sin ocultar otros descuentos.</Hint></Disclosure>{divide}</>}
    <Disclosure p={p} title={openBeta?"Tus datos":"Privacidad y sesión"}><Hint p={p}>{openBeta?'Tu billetera, favoritos, ahorro y preferencias se guardan solo en este navegador. No pedimos credenciales bancarias ni números de tarjeta.':<>Tu billetera, favoritos, ahorro, borradores comerciales y preferencias no se sincronizan ni se vinculan al correo. {store?'La cuenta usa Firebase Authentication, de Google.':'El acceso de pruebas usa Firebase Authentication.'} Recordar sesión usa almacenamiento cifrado opcional; nunca vincula tus datos de la app a la identidad. No pedimos credenciales bancarias ni números de tarjeta.</>}</Hint><Hint p={p}>Versión del catálogo {build}</Hint></Disclosure>
    {divide}
@@ -246,6 +243,7 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
    <LegalRow p={p}/>
    {!openBeta&&<>{divide}<NavigationRow p={p} icon="settings" title="Críticas y mejoras" onPress={()=>setFeedback(v=>!v)}/></>}
    {!openBeta&&feedback&&<><Hint p={p}>Tu opinión se guarda como borrador local. Puedes compartirla manualmente.</Hint><Input p={p} label="Tu sugerencia" value={extra.feedback} onChange={v=>patch(x=>({...x,feedback:v}))} maxLength={800}/><RButton p={p} title="Compartir sugerencia" onPress={()=>extra.feedback.trim()?void shareText('Sugerencia para SaleGo: '+extra.feedback.trim()):Alert.alert('Escribe tu sugerencia')}/></>}
-  </Panel>
- </>
+  </Panel>;
+ if(wide&&audience==='personas')return <Columns left={<>{top}{openBeta?more:plan}</>} right={<>{setup}{!openBeta&&more}</>}/>;
+ return <>{top}{audience==='personas'&&setup}{plan}{audience==='negocios'&&setup}{more}</>
 }

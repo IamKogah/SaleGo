@@ -7,6 +7,7 @@ import {copy} from './copy-types';
 import {screenCore,Entry} from './screens-types';
 import {personalCore,Recommendation,Reason,Comparison,Weekly,WeekOffset} from './personal-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,Segments,NavigationRow,Empty,ListRow,SearchField} from './ReferenceUI';
+import {Columns,Grid,useCols} from './layout';
 
 const reasons:Record<Reason,string>={wallet:'Tu billetera',list:'Rubro de tu lista',favorite:'Tu favorito',interest:'Tu interés'};
 const short=(day:string)=>day.slice(8)+'/'+day.slice(5,7);
@@ -17,24 +18,25 @@ type Open=(o:Benefit,date?:string)=>void;
 type Toggle=(id:string)=>void;
 
 export function RecommendationsScreen({renderItem,p,today,items,hasPreferences,membershipCount,compareIds,interests,onInterest,onWallet,onExplore,onBenefits,onCompare}:{renderItem:(r:Recommendation)=>React.ReactNode;p:Palette;today:string;items:Recommendation[];hasPreferences:boolean;membershipCount:number;compareIds:string[];interests:string[];onInterest:(interest:string)=>void;onWallet:()=>void;onExplore:()=>void;onBenefits:()=>void;onCompare:()=>void}){
+ const cols=useCols();
  const [period,setPeriod]=useState('all'),[reason,setReason]=useState('all'),[limit,setLimit]=useState(10),[editing,setEditing]=useState(false);
  const rows=items.filter(x=>(period==='all'||x.date===today)&&(reason==='all'||x.reasons.includes(reason as Reason)));
  const present=(Object.keys(reasons) as Reason[]).filter(id=>items.some(x=>x.reasons.includes(id)));
- return <>
+ return <Columns ratio={2.2} left={<>
   <Segments p={p} value={period} options={[{id:'today',label:'Hoy'},{id:'all',label:'Próximos 7 días'}]} onChange={v=>{setPeriod(v);setLimit(10)}}/>
   {present.length>1&&<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7}} style={{flexGrow:0,marginHorizontal:-14}}><View style={{width:7}}/>{(['all',...present] as ('all'|Reason)[]).map(id=><RButton key={id} p={p} title={id==='all'?'Todos':reasons[id]} active={reason===id} onPress={()=>{setReason(id);setLimit(10)}}/>)}<View style={{width:7}}/></ScrollView>}
   {rows.length>0&&<Hint p={p}>{copy.plural(rows.length,'descuento','descuentos')} según tus bancos, intereses, favoritos y lista</Hint>}
-  {rows.slice(0,limit).map(r=><View key={r.offer.id} style={{gap:5}}>{renderItem(r)}{reason==='all'&&r.reasons.some(x=>x!=='wallet')&&<RText p={p} style={{color:p.gold,fontWeight:'700',fontSize:12,paddingLeft:4}}>{why(r)}</RText>}</View>)}
+  <Grid cols={cols-1}>{rows.slice(0,limit).map(r=><View key={r.offer.id} style={{gap:5}}>{renderItem(r)}{reason==='all'&&r.reasons.some(x=>x!=='wallet')&&<RText p={p} style={{color:p.gold,fontWeight:'700',fontSize:12,paddingLeft:4}}>{why(r)}</RText>}</View>)}</Grid>
   {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+10)}/>}
   {!rows.length&&(hasPreferences?<Empty p={p} icon="search" title="Nada para ti con este filtro" text="Prueba con los próximos 7 días o agrega más intereses." action="Ver todos los descuentos" onPress={onExplore}/>:<Empty p={p} icon="ranking" title="Cuéntanos qué te sirve" text="Agrega tus bancos y elige tus intereses para ver aquí lo que más te conviene." action="Agregar mis bancos" onPress={onWallet}/>)}
+  </>} right={
   <Panel p={p} style={{gap:0,paddingVertical:3}}>
    <ListRow p={p} first icon="heart" title="Mis intereses" detail={interests.length?String(interests.length):'Ninguno'} onPress={()=>setEditing(v=>!v)}/>
    {editing&&<View style={{flexDirection:'row',flexWrap:'wrap',gap:6,paddingBottom:12}}>{screenCore.CATEGORIES.map(c=><RButton key={c} p={p} title={c} active={interests.includes(c)} onPress={()=>{onInterest(c);setLimit(10)}}/>)}</View>}
    <ListRow p={p} icon="card" title="Mi billetera" onPress={onWallet}/>
    <ListRow p={p} icon="grid" title="Comparador" detail={compareIds.length?compareIds.length+' de '+personalCore.MAX_COMPARE:''} onPress={onCompare}/>
    <ListRow p={p} icon="benefits" title="Vecinales y telefonía" detail={membershipCount?String(membershipCount):''} onPress={onBenefits}/>
-  </Panel>
- </>;
+  </Panel>}/>;
 }
 function ComparisonMatrix({p,details}:{p:Palette;details:Comparison[]}){
  const fields:{label:string;value:(d:Comparison)=>string}[]=[
@@ -60,12 +62,12 @@ export function CompareScreen({p,rows,today,ids,details,onToggle,onOpen,onClear}
  return <>
   <Row style={{justifyContent:'space-between'}}><Hint p={p}>{ids.length?ids.length+' de '+personalCore.MAX_COMPARE+' elegidos':'Elige hasta '+personalCore.MAX_COMPARE+' descuentos y mira sus condiciones lado a lado.'}</Hint>{ids.length>0&&<RButton p={p} title="Limpiar" onPress={onClear}/>}</Row>
   {!!details.length&&<ComparisonMatrix p={p} details={details}/>}
-  {details.map(d=><Panel p={p} key={d.offer.id} style={{gap:10,borderColor:d.fresh?p.line:p.gold}}>
+  <Grid cols={Math.max(2,details.length)}>{details.map(d=><Panel p={p} key={d.offer.id} style={{gap:10,borderColor:d.fresh?p.line:p.gold}}>
    <Row style={{justifyContent:'space-between',alignItems:'flex-start'}}><View style={{flex:1,gap:4}}><Hint p={p}>{d.offer.bank} · {d.offer.category}</Hint><Head p={p}>{d.offer.name.trim()}</Head></View><RButton p={p} title="Quitar" onPress={()=>onToggle(d.offer.id)}/></Row>
    {!d.fresh&&<Hint p={p}>Falta volver a revisarlo. Puede haber cambiado.</Hint>}
    <Hint p={p}>Condiciones</Hint><RText p={p} style={{fontSize:13,lineHeight:19}}>{d.offer.terms}</RText>
    <RButton p={p} title="Ver beneficio" icon="arrow" onPress={()=>onOpen(d.offer)}/>
-  </Panel>)}
+  </Panel>)}</Grid>
   {details.length>1&&<Panel p={p} style={{backgroundColor:p.active}}><Head p={p}>Antes de elegir</Head><Hint p={p}>{details.some(d=>!d.fresh)?'Hay descuentos por verificar. ':''}{new Set(details.map(d=>core.norm(d.offer.name))).size>1?'Los comercios pueden ser distintos. ':''}{details.some(d=>d.directPercent===null)?'Hay formatos de beneficio que no se comparan como porcentajes directos. ':''}Verifica producto, precio base, tarjeta, canal, vigencia y cupos. Un tope o mínimo no precisado no significa que no exista.</Hint></Panel>}
   {ids.length<personalCore.MAX_COMPARE&&<>
    {ids.length>0&&<Head p={p}>Agregar otro</Head>}
@@ -86,7 +88,7 @@ export function WeeklyScreen({p,today,entries,onSavings,onPurchase}:{p:Palette;t
  const max=Math.max(1,...week.days.map(d=>d.saved||0));
  return <>
   <Segments p={p} value={String(offset)} options={[{id:'0',label:'Esta semana'},{id:'-1',label:'Anterior'},{id:'-2',label:'Hace 2 sem.'}]} onChange={v=>setOffset(Number(v) as WeekOffset)}/>
-  {!week.count?<><Empty p={p} icon="wallet" title={offset===0?'Aún no anotas compras esta semana':'No anotaste compras esa semana'} text="Anota lo que pagaste y verás cuánto ahorraste por día y por rubro." action="Anotar una compra" onPress={onPurchase}/><RButton p={p} title="Ver historial en Mi ahorro" onPress={onSavings}/></>:<>
+  {!week.count?<><Empty p={p} icon="wallet" title={offset===0?'Aún no anotas compras esta semana':'No anotaste compras esa semana'} text="Anota lo que pagaste y verás cuánto ahorraste por día y por rubro." action="Anotar una compra" onPress={onPurchase}/><RButton p={p} title="Ver historial en Mi ahorro" onPress={onSavings}/></>:<Columns left={<>
   <Panel p={p} style={{gap:13,borderColor:p.gold}}>
    <Hint p={p}>{short(week.start)} al {short(week.through)} · {offset===0?'hasta hoy':'semana completa'} · {week.through.slice(0,4)}</Hint>
    <Hint p={p}>Ahorraste</Hint><RText p={p} style={{fontSize:34,fontWeight:'800',color:p.gold}}>{money(week.saved)}</RText>
@@ -103,11 +105,11 @@ export function WeeklyScreen({p,today,entries,onSavings,onPurchase}:{p:Palette;t
    </Row>)}
    <Hint p={p}>Los días que faltan aparecen con una raya.</Hint>
   </Panel>
+  </>} right={
   <Panel p={p}><Head p={p}>Ahorro por rubro</Head>
    {week.groups.length?week.groups.map(g=><Row key={g.category} style={{justifyContent:'space-between',borderTopWidth:1,borderColor:p.line,paddingTop:7}}><View style={{flex:1}}><RText p={p} style={{fontWeight:'700'}}>{g.category}</RText><Hint p={p}>{g.count} {g.count===1?'compra':'compras'}</Hint></View><Head p={p}>{money(g.saved)}</Head></Row>):<Hint p={p}>Todavía no hay compras registradas para este período.</Hint>}
    <RButton p={p} title="Anotar una compra" primary onPress={onPurchase}/><RButton p={p} title="Ver historial en Mi ahorro" onPress={onSavings}/>
    <Hint p={p}>Solo cuenta lo que anotaste. No incluye simulaciones.</Hint>
-  </Panel>
-  </>}
+  </Panel>}/>}
  </>;
 }

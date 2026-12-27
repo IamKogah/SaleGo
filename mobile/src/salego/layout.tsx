@@ -12,10 +12,12 @@ export function Columns({left,right,ratio=1}:{left:React.ReactNode;right:React.R
  if(!useWide())return <>{left}{right}</>;
  return <View style={{flexDirection:'row',alignItems:'stretch',gap:16}}><View style={{flex:ratio,minWidth:0,gap:12}}>{left}</View><View style={{flex:1,minWidth:0,gap:12}}>{right}</View></View>;
 }
-export function Grid({children}:{children:React.ReactNode}){
- const wide=useWide(),{width}=useWindowDimensions(),n=width>=1440?3:2;
+// Cuántas fichas caben por fila. En una columna angosta (junto a otra) se pasa `cols`.
+export function useCols(){const {width}=useWindowDimensions();return width>=1440?3:2}
+export function Grid({children,cols}:{children:React.ReactNode;cols?:number}){
+ const wide=useWide(),auto=useCols(),n=cols||auto;
  if(!wide)return <>{children}</>;
- return <View style={{flexDirection:'row',flexWrap:'wrap',marginHorizontal:-6,rowGap:12}}>{React.Children.toArray(children).map((c,i)=><View key={React.isValidElement(c)&&c.key?c.key:i} style={{width:n===3?'33.3333%':'50%',paddingHorizontal:6}}>{c}</View>)}</View>;
+ return <View style={{flexDirection:'row',flexWrap:'wrap',marginHorizontal:-6,rowGap:12}}>{React.Children.toArray(children).map((c,i)=><View key={React.isValidElement(c)&&c.key?c.key:i} style={{width:`${100/n}%`,paddingHorizontal:6}}>{c}</View>)}</View>;
 }
 export type SideItem={id:string;label:string;icon:RefIconName;active?:boolean;badge?:number;onPress:()=>void};
 export function Sidebar({p,logo,main,more,footer}:{p:Palette;logo:React.ReactNode;main:SideItem[];more:SideItem[];footer:SideItem[]}){

@@ -6,6 +6,7 @@ import {Entry,Plan,screenCore} from './screens-types';
 import {ShoppingItem} from './daily-types';
 import {assistantCore,AssistantReason,Habit,PersonalDay,ScheduledPurchase,StatsMode} from './assistant-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,Choice,Segments,NavigationRow} from './ReferenceUI';
+import {Columns} from './layout';
 import {GogoLink,GogoPanel} from './Gogo';
 import type {GogoAchievement,GogoMessage,GogoState,GogoSmartTip,GogoMissionId} from './gogo-types';
 
@@ -32,8 +33,8 @@ export default function AssistantScreen({p,gogo,gogoProgress,gogoTip,smartTips,o
   const first=calendar.find(d=>d.items.some(x=>screenCore.bucket(x.offer.category)===cat));
   setPicked(first?.date||today);setCategory(cat);setLimit(6);setView('planner');
  };
- return <>
-  <GogoPanel p={p} state={gogo} progress={gogoProgress} tip={gogoTip} smartTips={smartTips} onSmartTip={onSmartTip} today={today} onMission={onMission} onChange={onGogo} onList={onList} onBenefits={()=>{setPicked(today);setCategory('');setLimit(6);setView('planner')}} onSavings={onSavings}/>
+ return <Columns left={
+  <GogoPanel p={p} state={gogo} progress={gogoProgress} tip={gogoTip} smartTips={smartTips} onSmartTip={onSmartTip} today={today} onMission={onMission} onChange={onGogo} onList={onList} onBenefits={()=>{setPicked(today);setCategory('');setLimit(6);setView('planner')}} onSavings={onSavings}/>} right={<>
   <Segments p={p} value={view} options={[{id:'planner',label:'Plan semanal'},{id:'opportunities',label:'Oportunidades'},{id:'stats',label:'Estadísticas'}]} onChange={v=>{setView(v);setLimit(6)}}/>
   {view==='planner'&&<>
    <Panel p={p}>
@@ -89,7 +90,7 @@ export default function AssistantScreen({p,gogo,gogoProgress,gogoTip,smartTips,o
    </Panel>
   </>}
   {view==='stats'&&<Statistics p={p} today={today} entries={entries} onPurchase={onPurchase}/>}
- </>;
+ </>}/>;
 }
 
 function Statistics({p,today,entries,onPurchase}:{p:Palette;today:string;entries:Entry[];onPurchase:()=>void}){

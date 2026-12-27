@@ -5,6 +5,7 @@ import {ActivityIndicator} from 'react-native';
 import {TextInput} from './text';
 import {Alert} from './alert';
 import {Palette,Panel,Head,Hint,RText,RButton,Row,Segments,Choice,RefIcon,ui} from './ReferenceUI';
+import {Columns} from './layout';
 import {Check} from './LegalTexts';
 import {core} from './types';
 import {Entry,Income,screenCore} from './screens-types';
@@ -51,7 +52,7 @@ export default function StatementImport({p,today,entries,incomes,onAdd,onUndo,on
   setAdded({count:dates.length,month:dates[dates.length-1].slice(0,7)});setRows(null);onTop();
  };
  const reader=job&&<PdfReader key={job.password+job.data.length} job={job} onPages={pages=>{setJob(null);setBusy(false);try{show(statementCore.readPages(pages,today),true)}catch(e){setLocked(null);fail(e)}}} onError={code=>{setJob(null);setBusy(false);if(code!=='PASSWORD'&&code!=='WRONG_PASSWORD')setLocked(null);setMessage(statementCore.PDF_ERRORS[code])}}/>;
- if(rows)return <>
+ if(rows)return <Columns left={
   <Panel p={p}>
    <Head p={p}>Revisa antes de anotar</Head>
    <Hint p={p}>{fileName} · {rows.length} movimientos{skipped?' · '+skipped+' filas omitidas':''}</Hint>
@@ -60,7 +61,7 @@ export default function StatementImport({p,today,entries,incomes,onAdd,onUndo,on
    <Row style={{flexWrap:'wrap'}}><RButton p={p} title="Marcar todos salvo duplicados" onPress={()=>setRows(v=>v&&v.map(x=>({...x,include:!x.duplicate})))} style={{flex:1}}/><RButton p={p} title="Desmarcar todos" onPress={()=>setRows(v=>v&&v.map(x=>({...x,include:false})))} style={{flex:1}}/></Row>
    <RButton p={p} primary title={totals.count?'Anotar '+totals.count+(totals.count===1?' movimiento':' movimientos'):'Marca al menos un movimiento'} onPress={save}/>
    <RButton p={p} title="Cancelar" onPress={cancel}/>
-  </Panel>
+  </Panel>} right={
   <Panel p={p} style={{gap:4}}>{rows.slice(0,limit).map(x=><View key={x.key} style={{borderTopWidth:x.key==='0'?0:1,borderColor:p.line,paddingVertical:7,gap:7}}>
     <Row style={{alignItems:'center'}}>
      <View style={{flex:1}}><Check p={p} checked={x.include} label={x.name} onPress={()=>change(x.key,{include:!x.include})}/></View>
@@ -70,9 +71,8 @@ export default function StatementImport({p,today,entries,incomes,onAdd,onUndo,on
     {editing===x.key&&<View style={{gap:10,paddingBottom:6}}><Segments p={p} value={x.kind} options={[{id:'expense',label:'Gasto'},{id:'income',label:'Ingreso'}]} onChange={v=>change(x.key,{kind:v as ReviewRow['kind']})}/>{x.kind==='expense'&&<Choice p={p} label="Rubro" options={screenCore.CATEGORIES.map(c=>({id:c,label:c}))} value={x.category} onChange={category=>change(x.key,{category})}/>}</View>}
    </View>)}
    {rows.length>limit&&<RButton p={p} title={'Mostrar más ('+limit+' de '+rows.length+')'} onPress={()=>setLimit(v=>v+30)}/>}
-  </Panel>
- </>;
- return <>
+  </Panel>}/>;
+ return <Columns left={<>
   {added&&<Panel p={p} style={{borderColor:p.gold}}><Head p={p}>{added.count===1?'1 movimiento anotado':added.count+' movimientos anotados'}</Head><Hint p={p}>Ya están en tus ingresos y gastos. Si algo no calza, puedes deshacer la cartola más abajo.</Hint><RButton p={p} primary title="Ver en Mi ahorro" onPress={()=>onDone(added.month)}/></Panel>}
   <Panel p={p}>
    <Head p={p}>Elige tu cartola</Head>
@@ -81,8 +81,9 @@ export default function StatementImport({p,today,entries,incomes,onAdd,onUndo,on
    {!!message&&<View accessibilityLiveRegion="polite"><RText p={p} style={{color:p.gold,lineHeight:20}}>{message}</RText></View>}
    {locked&&!busy&&<><TextInput accessibilityLabel="Clave del PDF" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="off" textContentType="none" placeholder="Clave del PDF" placeholderTextColor={p.muted} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink}]}/><Hint p={p}>Es la clave para abrir este archivo, no la de tu banco. No se guarda.</Hint><RButton p={p} title="Abrir PDF" onPress={()=>{if(!password)return;setBusy(true);setMessage('');setJob({data:locked.data,password})}}/></>}
   </Panel>
+  </>} right={<>
   <Panel p={p}><Head p={p}>Tu información queda contigo</Head><Hint p={p}>SaleGo lee la cartola en este dispositivo. No la sube a internet ni guarda el archivo, su clave o tu número de cuenta. Solo quedan los movimientos que confirmes.</Hint></Panel>
   {batches.length>0&&<Panel p={p}><Head p={p}>Cartolas anotadas</Head>{batches.map(b=><Row key={b.id} style={{borderTopWidth:1,borderColor:p.line,paddingTop:10}}><View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'700'}}>{short(b.from)} al {short(b.to)}</RText><Hint p={p}>{b.count===1?'1 movimiento':b.count+' movimientos'} · +{money(b.income)} · −{money(b.expense)}</Hint></View><RButton p={p} title="Deshacer" onPress={()=>Alert.alert('Deshacer cartola','Se quitarán los movimientos de esta cartola que siguen en tu registro ('+b.count+').',[{text:'Cancelar',style:'cancel'},{text:'Deshacer',style:'destructive',onPress:()=>{onUndo(b.id);setAdded(null)}}])}/></Row>)}</Panel>}
   {reader}
- </>;
+ </>}/>;
 }

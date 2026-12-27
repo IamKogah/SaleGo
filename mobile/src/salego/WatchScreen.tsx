@@ -5,6 +5,7 @@ import {Platform,Switch} from 'react-native';
 import {core,Benefit} from './types';
 import {screenCore} from './screens-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Back,Segments,NavigationRow,Empty,SearchField} from './ReferenceUI';
+import {Columns,Grid} from './layout';
 import {WatchState,WatchPrefs,WatchBuckets,MerchantGroup,watchCore} from './watch-types';
 import {WatchEvent} from './daily-types';
 
@@ -38,7 +39,7 @@ export default function WatchScreen({p,today,state,rows,buckets,initialMode,even
  }
  return <>
   <Segments p={p} options={options} value={mode} onChange={v=>change(v as WatchMode)}/>
-  {mode==='settings'?<>
+  {mode==='settings'?<Columns left={<>
    <Panel p={p}><Head p={p}>Avisos personalizados</Head><Hint p={p}>Aparecen en la campana al abrir la app. No son notificaciones del teléfono.</Hint>
     {pref('paused','Pausar todos los avisos','Conserva tus comercios, favoritos, planes y preferencias.')}
     {pref('followed','Comercios seguidos','Cuando un comercio que sigues tiene descuento.')}
@@ -47,6 +48,7 @@ export default function WatchScreen({p,today,state,rows,buckets,initialMode,even
     {state.prefs.mine&&!bankCount&&<RButton p={p} title="Configurar mi billetera" onPress={onWallet}/>}
    </Panel>
    {state.prefs.interests&&<Panel p={p}><Head p={p}>Mis intereses</Head><Hint p={p}>Selecciona los rubros que te gustaría seguir.</Hint><View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{screenCore.CATEGORIES.map(r=><RButton p={p} key={r} title={r} active={interests.includes(r)} onPress={()=>onInterest(r)}/>)}</View></Panel>}
+   </>} right={<>
    <Panel p={p}><Head p={p}>Cuándo avisarme</Head>
     {pref('today','Descuentos de hoy','Los que puedes usar hoy.')}
     {pref('ending','Por terminar','Terminan hoy o en los próximos tres días.')}
@@ -54,12 +56,12 @@ export default function WatchScreen({p,today,state,rows,buckets,initialMode,even
    </Panel>
    <Panel p={p}><Head p={p}>Otros avisos</Head>{pref('favorites','Favoritos y membresías','Días y término de lo que guardaste.')}{pref('plans','Planes de compra','Recordatorios de hoy y mañana.')}</Panel>
    <RButton p={p} title="Ver mis avisos" icon="bell" primary onPress={onNotices}/>
-  </>:<>
-   {active?<><Back p={p} to="Comercios" onPress={()=>{setOpened('');setLimit(12)}}/>{card(active)}{active.rows.slice(0,limit).map(renderCoupon)}{active.rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+12)}/>}</>:<>
+  </>}/>:<>
+   {active?<><Back p={p} to="Comercios" onPress={()=>{setOpened('');setLimit(12)}}/>{card(active)}<Grid>{active.rows.slice(0,limit).map(renderCoupon)}</Grid>{active.rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+12)}/>}</>:<>
     {(mode==='explore'||following.length>5)&&<SearchField p={p} label="Buscar comercio" value={query} onChange={v=>{setQuery(v);setLimit(12)}} placeholder="Ej. Copec o Cruz Verde"/>}
     {mode==='following'&&following.length>0&&<Hint p={p}>{following.length} de {watchCore.MAX_FOLLOWS} comercios</Hint>}
     {mode==='following'&&!following.length&&<Empty p={p} icon="store" title="Aún no sigues comercios" text="Sigue tus tiendas de siempre y te avisamos en la app cuando tengan descuento." action="Explorar comercios" onPress={()=>change('explore')}/>}
-    {shown.slice(0,limit).map(card)}
+    <Grid>{shown.slice(0,limit).map(card)}</Grid>
     {shown.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+12)}/>}
     {!shown.length&&(mode==='explore'||following.length>0)&&<Empty p={p} icon="search" title="No encontramos ese comercio" text="Prueba con otro nombre." action="Borrar búsqueda" onPress={()=>setQuery('')}/>}
     {mode==='following'&&following.length>0&&<RButton p={p} title="Seguir más comercios" icon="store" onPress={()=>change('explore')}/>}
