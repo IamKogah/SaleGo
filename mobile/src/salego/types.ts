@@ -14,5 +14,5 @@ export const core: {
  availability:(o:Benefit,t?:string)=>{label:string;today:boolean}; select:(rows:Benefit[],filters:Filters,t?:string)=>Benefit[];
  coupon:(o:Benefit)=>{prefix:string;amount:string;label:string}; money:(n:number)=>string;
  percent:(o:Benefit)=>number|null; locations:(o:Benefit,l:Location[])=>Location[];
- safeURL:(url:string)=>boolean; capLabel:(o:Benefit)=>string; eventLabels:(o:Benefit)=>string[];
+ safeURL:(url:string)=>boolean; capLabel:(o:Benefit)=>string; capText:(o:Benefit)=>string; eventLabels:(o:Benefit)=>string[];
 } = require('./core');

@@ -450,8 +450,8 @@ test('MX-25 comparación no inventa mínimo ni tope o porcentaje: conserva texto
  const rows=[agendaOffer,variable,fixed],before=JSON.stringify(rows);
  const r=personal25.comparison(rows,rows.map(x=>x.id),agendaToday);
  assert.equal(r[0].directPercent,20);assert.equal(r[1].directPercent,null);assert.equal(r[2].directPercent,null);
- assert.equal(r[0].minimum,'No precisado en la ficha');assert.equal(r[2].minimum,catalogCore23.money(25000));
- assert.equal(r[1].cap,'No precisado en la ficha');assert.equal(r[1].offer.discount,'Hasta 40%');assert.equal(JSON.stringify(rows),before);
+ assert.equal(r[0].minimum,'No precisada');assert.equal(r[2].minimum,catalogCore23.money(25000));
+ assert.equal(r[1].cap,'No precisado');assert.equal(r[1].offer.discount,'Hasta 40%');assert.equal(JSON.stringify(rows),before);
 });
 test('MX-25 resumen lunes-domingo cruza año, mes y respeta el día de corte',()=>{
  assert.deepEqual(personal25.weekBounds('2027-01-01'),{start:'2026-12-28',end:'2027-01-03',through:'2027-01-01'});

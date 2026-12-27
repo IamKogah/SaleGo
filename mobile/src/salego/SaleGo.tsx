@@ -230,8 +230,8 @@ export default function SaleGo(){
  const toggleCompare=(id:string)=>{
   if(!ready||storageError)return;
   const change=personalCore.toggleCompare(compareIds,id,all,today);
-  if(change.status==='full'){Alert.alert('Comparador completo','Quita una ficha para comparar otra.',[{text:'Cancelar',style:'cancel'},{text:'Ver comparador',onPress:goCompare}]);return}
-  if(change.status==='unavailable'){Alert.alert('Ficha por verificar','Elige una ficha con revisión reciente para añadirla.');return}
+  if(change.status==='full'){Alert.alert('Comparador completo','Quita un descuento para comparar otro.',[{text:'Cancelar',style:'cancel'},{text:'Ver comparador',onPress:goCompare}]);return}
+  if(change.status==='unavailable'){Alert.alert('Descuento por verificar','Elige uno revisado esta semana.');return}
   setCompareIds(v=>personalCore.toggleCompare(v,id,all,today).ids);
  };
  const goAgenda=(scope:AgendaScope,origin:AgendaOrigin)=>{setAgendaScope(scope);setAgendaOrigin(origin);setAgendaVisit(v=>v+1);goTab('Agenda')};
@@ -306,7 +306,7 @@ export default function SaleGo(){
  const browseWalletBank=(b:string)=>{reset();setBank(b);setMine(true);setTab('Inicio');setSheet(null);};
  const moveWalletCard=(c:WalletCard,delta:number)=>{setWalletCards(v=>{const i=v.findIndex(x=>wallet.key(x)===wallet.key(c));const j=i+delta;if(i<0||j<0||j>=v.length)return v;const next=[...v];[next[i],next[j]]=[next[j],next[i]];return next;});};
  const renderCoupon=(o:Benefit)=><Coupon key={o.id} o={o} p={p} day={today} saved={saved.includes(o.id)} onOpen={()=>open(o)} onSave={()=>save(o.id)}/>;
- const renderAgendaItem=(item:AgendaItem,date:string)=><Coupon key={item.offer.id} o={item.offer} p={p} day={today} calendarDate={date} saved={item.favorite} onOpen={()=>open(item.offer,date)} onSave={()=>save(item.offer.id)}/>;
+ const renderAgendaItem=(item:Pick<AgendaItem,'offer'|'favorite'>,date:string)=><Coupon key={item.offer.id} o={item.offer} p={p} day={today} calendarDate={date} saved={item.favorite} onOpen={()=>open(item.offer,date)} onSave={()=>save(item.offer.id)}/>;
  const activeTab=tab==='Agenda'?(agendaOrigin==='Mis beneficios'?'Billetera':agendaOrigin):tab==='Mis beneficios'?'Billetera':tab==='Siguiendo'?(watchOrigin==='Mi cuenta'?'Mi cuenta':watchOrigin==='Favoritos'?'Favoritos':'Inicio'):tab==='Resumen semanal'||tab==='Asistente de ahorro'||tab==='Subir cartola'?'Mi ahorro':tab==='Lista de compras'||tab==='Para ti'||tab==='Comparador'||tab==='Buscar'||tab==='Cerca de ti'?'Inicio':tab;
  const hint=(str:string)=><Label p={p} style={{color:p.muted,lineHeight:20}}>{str}</Label>;
  const chips=(items:string[],value:string,onChange:(v:string)=>void)=><View style={styles.wrap}>{items.map(x=><Button key={x} p={p} title={x} active={value===x} onPress={()=>onChange(value===x?'':x)}/>)}</View>;
@@ -398,7 +398,7 @@ export default function SaleGo(){
    {tab==='Para ti'&&<>
     <Back p={p} to="Inicio" onPress={()=>{reset();goTab('Inicio')}}/>
     <Label p={p} style={styles.title}>Para ti</Label>
-    {ready&&!storageError?<RecommendationsScreen p={p} today={today} items={recommendations} hasPreferences={!!(banks.length||extra.interests.length||saved.length||daily.items.some(x=>!x.done))} membershipCount={personal.counts.municipal+personal.counts.telefonia} compareIds={compareIds} onOpen={open} onToggle={toggleCompare} interests={extra.interests} onInterest={interest=>setExtra(v=>({...v,interests:toggle(v.interests,interest)}))} onWallet={()=>goTab('Billetera')} onExplore={()=>{reset();goTab('Inicio')}} onBenefits={()=>goTab('Mis beneficios')} onCompare={goCompare}/>:hint(storageError?'No se pudo acceder a tus preferencias locales.':'Cargando recomendaciones…')}
+    {ready&&!storageError?<RecommendationsScreen renderItem={r=>renderAgendaItem({offer:r.offer,favorite:saved.includes(r.offer.id)},r.date)} p={p} today={today} items={recommendations} hasPreferences={!!(banks.length||extra.interests.length||saved.length||daily.items.some(x=>!x.done))} membershipCount={personal.counts.municipal+personal.counts.telefonia} compareIds={compareIds} interests={extra.interests} onInterest={interest=>setExtra(v=>({...v,interests:toggle(v.interests,interest)}))} onWallet={()=>goTab('Billetera')} onExplore={()=>{reset();goTab('Inicio')}} onBenefits={()=>goTab('Mis beneficios')} onCompare={goCompare}/>:hint(storageError?'No se pudo acceder a tus preferencias locales.':'Cargando recomendaciones…')}
    </>}
    {tab==='Comparador'&&<>
     <Back p={p} to={compareOrigin} onPress={()=>{if(compareOrigin!=='Buscar')reset();goTab(compareOrigin)}}/>
@@ -468,7 +468,7 @@ export default function SaleGo(){
         <Row style={{gap:9}}><BankMark p={p} bank={detail.bank} size={30}/><Label p={p} style={{flex:1,fontWeight:'700',fontSize:15}}>{detail.bank}</Label><View style={{flexDirection:'row',alignItems:'center',gap:6,paddingHorizontal:11,height:30,borderRadius:15,backgroundColor:p.active}}><View style={{width:7,height:7,borderRadius:4,backgroundColor:core.availability(detail,today).today?p.green:p.muted}}/><Label p={p} style={{fontSize:12.5,fontWeight:'700'}}>{core.availability(detail,today).label}</Label></View></Row>
         <View style={{gap:3}}><Label p={p} style={{fontSize:23,lineHeight:28,fontWeight:'800',letterSpacing:-.6}}>{detail.name.trim()}</Label><Text style={{color:p.gold,fontSize:detail.discount.length>14?25:42,lineHeight:detail.discount.length>14?31:47,fontWeight:'800',letterSpacing:-1}}>{detail.discount}</Text></View>
         <View style={{height:1,backgroundColor:p.line}}/>
-        {([['Rubro',detail.category],['Tarjeta',detail.card],['Tope',core.capLabel(detail)],['Compra mínima',typeof detail.minimum_clp==='number'&&detail.minimum_clp>0?core.money(detail.minimum_clp):''],['Vigencia',shortDate(detail.start)+' al '+shortDate(detail.end)],['Código',detail.coupon59||detail.coupon_code||detail.promo_code||''],['Fecha elegida',detailDate?shortDate(detailDate):''],['Revisado',shortDate(detail.checked)]] as [string,string][]).filter(x=>x[1]).map(([k,v])=><Row key={k} style={{alignItems:'flex-start',gap:12}}><Label p={p} style={{width:104,fontSize:13,lineHeight:19,color:p.muted}}>{k}</Label><Label p={p} style={{flex:1,fontSize:13.5,lineHeight:19,fontWeight:'600'}}>{v}</Label></Row>)}
+        {([['Rubro',detail.category],['Tarjeta',detail.card],['Tope',core.capText(detail)],['Compra mínima',typeof detail.minimum_clp==='number'&&detail.minimum_clp>0?core.money(detail.minimum_clp):''],['Vigencia',shortDate(detail.start)+' al '+shortDate(detail.end)],['Código',detail.coupon59||detail.coupon_code||detail.promo_code||''],['Fecha elegida',detailDate?shortDate(detailDate):''],['Revisado',shortDate(detail.checked)]] as [string,string][]).filter(x=>x[1]).map(([k,v])=><Row key={k} style={{alignItems:'flex-start',gap:12}}><Label p={p} style={{width:104,fontSize:13,lineHeight:19,color:p.muted}}>{k}</Label><Label p={p} style={{flex:1,fontSize:13.5,lineHeight:19,fontWeight:'600'}}>{v}</Label></Row>)}
        </Panel>
        {ready&&<Row style={{gap:4,alignItems:'flex-start'}}>
         <IconAction p={p} icon="heart" title={saved.includes(detail.id)?'Guardado':'Guardar'} active={saved.includes(detail.id)} onPress={()=>save(detail.id)}/>

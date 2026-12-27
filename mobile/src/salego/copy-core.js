@@ -21,9 +21,9 @@ const groupDigits=value=>String(value||'').replace(/\D/g,'').replace(/^0+(?=\d)/
 const todayCount=n=>n>0?plural(n,'descuento para hoy','descuentos para hoy'):'Sin descuentos confirmados para hoy';
 const mineCount=n=>n>0?plural(n,'es de tus bancos.','son de tus bancos.'):'Hoy no hay descuentos confirmados de tus bancos.';
 function limits(offer){
- const cap=core.capLabel(offer).replace(' · período sin confirmar',''),end=date(offer.end);
+ const cap=core.capText(offer),end=date(offer.end);
  const minimum=Number.isSafeInteger(offer.minimum_clp)&&offer.minimum_clp>0?'Compra mínima '+core.money(offer.minimum_clp):'';
- return [cap?'Tope '+cap:'Tope: revisa las condiciones',minimum,end?'Hasta el '+end:''].filter(Boolean).join(' · ');
+ return [cap?(cap==='Sin tope'?cap:'Tope '+cap):'Tope: revisa las condiciones',minimum,end?'Hasta el '+end:''].filter(Boolean).join(' · ');
 }
 // El tipo ya aparece arriba cuando la tarjeta no tiene categoría.
 const cardFooter=card=>[card.tier?card.type:'',card.plan].filter(Boolean).join(' · ');

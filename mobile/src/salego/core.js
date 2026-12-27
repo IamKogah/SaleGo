@@ -98,4 +98,19 @@ function locations(o, locales) {
   const url=o.url.replace(/\/$/,'');
   return locales.filter(l=> typeof l.benefitSource==='string'&&l.benefitSource.replace(/\/$/,'')===url && typeof l.address==='string'&&l.address.trim());
 }
-module.exports={reviewFor,day,eligible,availability,merged,select,coupon,percent,money,norm,safeURL,locations,capLabel:life.capLabel,eventLabels:life.eventLabels};
+// Tope para mostrar. Si la ficha no trae el dato aparte, se lee de las condiciones solo cuando hay un único monto.
+// No se usa para calcular ahorros. Ante dos montos o textos contradictorios devuelve ''.
+function capText(o){
+ const label=life.capLabel(o);
+ if(label)return label.replace(' · período sin confirmar','');
+ const text=String(o?.terms||''),none=/\bsin tope\b(?!\s+(?:monetario\s+)?(?:anunciad|informad|indicad|publicad|confirmad))/i.test(text);
+ const found=[...text.matchAll(/\btope(?:\s+(?:de|m[aá]ximo|total|mensual|diario|semanal)){0,3}\s*:?\s*\$\s?(\d{1,3}(?:\.\d{3})+|\d{4,7})(?!\d)(\s+(?:por|al)\s+(?:compra|cliente|persona|mesa|boleta|transacci[oó]n|d[ií]a|mes|tarjeta|descuento)\b)?/gi)];
+ const amounts=new Set(found.map(m=>m[1].replace(/\./g,'')));
+ const others=[...text.matchAll(/(?:m[aá]ximo|l[ií]mite|hasta)\s+(?:de\s+)?\$\s?([\d.]+)/gi)].map(m=>m[1].replace(/\./g,'')).filter(n=>n&&!amounts.has(n));
+ if(others.length||(none&&amounts.size))return '';
+ if(!amounts.size)return none?'Sin tope':'';
+ if(amounts.size>1)return '';
+ const amount=Number([...amounts][0]),unit=found.length===1&&found[0][2]?found[0][2].toLowerCase().replace(/\s+/g,' '):'';
+ return amount>0?money(amount)+unit:'';
+}
+module.exports={reviewFor,day,eligible,availability,merged,select,coupon,percent,money,norm,safeURL,locations,capLabel:life.capLabel,capText,eventLabels:life.eventLabels};

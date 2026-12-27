@@ -72,3 +72,17 @@ test('MX-46 anotar rápido separa cantidad, nombre y rubro',()=>{
  assert.equal(parse('   '),null);
  for(const x of ['bencina','zapatillas','sartén','jarabe','té'])assert.ok(CATEGORIES.includes(parse(x).category),x);
 });
+test('MX-47 tope leído de las condiciones solo cuando es inequívoco',()=>{
+ const c=require('../src/salego/core'),t=terms=>c.capText({terms});
+ assert.equal(t('Crédito Tope $ 40.000 — Sábado. Consulta las condiciones oficiales.'),'$40.000');
+ assert.equal(t('Tope $50.000 por mesa. Excluye propinas.'),'$50.000 por mesa');
+ assert.equal(t('Débito Online Sin tope — Todos los días.'),'Sin tope');
+ assert.equal(t('Tope $20.000 los lunes y tope $40.000 los martes.'),'');
+ assert.equal(t('Sin tope en local; tope $20.000 en web.'),'');
+ assert.equal(t('Tope $20.000 por compra, máximo $60.000 al mes.'),'');
+ assert.equal(t('Tope no informado. Compra desde $30.000.'),'');
+ assert.equal(t('No se indica tope monetario.'),'');
+ assert.equal(t('Sin tope anunciado. No acumulable.'),'');
+ assert.equal(c.capText({terms:'Tope $9.000.',cap_clp:3000,cap_period:'purchase'}),c.capLabel({cap_clp:3000,cap_period:'purchase'}));
+ assert.equal(c.capText({}),'');
+});

@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 26/12/2026 — MX-47 · Topes visibles, Para ti, comparador, comercios y resumen semanal
+
+- Error corregido: muchos descuentos nombran su tope en las condiciones, pero la app decía «revisa las condiciones» o «no precisado». `core.capText` lo lee solo si hay un único monto; con dos montos o textos contradictorios no muestra ninguno. No se usa para calcular ahorros. Con el catálogo del día, los descuentos con tope visible pasan de 43 a 238 de 285.
+- Para ti: descuentos primero, con el mismo cupón del resto de la app; intereses, billetera y comparador en una lista al final.
+- Comparador: buscador directo y filas cortas. Comercios y avisos: interruptores en vez de botones y textos corrientes.
+- Resumen semanal: sin compras muestra una sola acción en lugar de barras en cero.
+- App 265/265 (1 nueva; la prueba MX-25 cambia de texto), tipos sin errores, compilación web e iPhone correctas. Revisado en navegador en oscuro y claro; recorrido del comercio correcto. Falta verlo en un iPhone real. Sin dependencias nuevas, cobros ni despliegue.
+
 ## 26/12/2026 — Beta web actualizada con MX-46
 
 - El fundador ejecutó `panel-empresas.cmd actualizar`: `salego-empresas-beta` quedó con MX-43 a MX-46. Sin cobros y sin borrar datos. Falta su revisión en el navegador y en iPhone.
