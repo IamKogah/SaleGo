@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-62 · Gogo sigue donde iba
+
+- Al cambiar de pestaña, abrir una ventana o salir de la app y volver, Gogo ya no se reinicia: sigue asomado o dormido. La cuenta para asomarse también continúa entre pestañas.
+- En las pantallas donde no aparece solo se oculta y pausa su animación.
+- 286 pruebas de la app aprobadas. Falta verlo en iPhone.
+
 ## 27/12/2026 — MX-61 · Gogo se asoma por el lateral
 
 - Tras 30 segundos sin usarlo, Gogo se esconde y se asoma inclinado desde el lado donde está, izquierdo o derecho. Un minuto después se duerme ahí con sus «z z z». Reemplaza la siesta de pie de MX-60.

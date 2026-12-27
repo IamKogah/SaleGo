@@ -58,6 +58,7 @@
 - [x] MX-59: Liquid Glass en todas las apariencias. Falta verlo en iPhone.
 - [x] MX-60: Gogo se duerme en su lugar y ya no se corre. Falta verlo en iPhone.
 - [x] MX-61: Gogo se asoma por su lateral y luego se duerme ahí. Falta verlo en iPhone.
+- [x] MX-62: Gogo no se reinicia al cambiar de pestaña. Falta verlo en iPhone.
 - [ ] Cargar las promociones de enero de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago. Al 26/12 aún no estaban publicadas; revisar el 2 de enero.
 
 **Propuesta Gogo (pendiente de aprobación):** ampliar Emotions y Coach tras validar MX-43. Mensajes discretos, datos verificados, sin incentivo a gastar.

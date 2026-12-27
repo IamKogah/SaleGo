@@ -11,7 +11,7 @@ const SIZE=gogoCore.FLOAT_SIZE;
 const movement=(dx:number,dy:number)=>Math.abs(dx)+Math.abs(dy)>7;
 const nativeDriver=Platform.OS!=='web';
 type Margins={top:number;bottom:number;left:number;right:number};
-type Props={tuck?:Animated.Value;edgeLeft?:number;p:Palette;state:GogoState;margins:Margins;today:string;tips:GogoSmartTip[];onTipShown:(tip:GogoSmartTip,day:string)=>void;onTip:(tip:GogoSmartTip)=>void;onMove:(position:GogoPosition)=>void;onOpen:()=>void;onOptions:()=>void};
+type Props={hidden?:boolean;tuck?:Animated.Value;edgeLeft?:number;p:Palette;state:GogoState;margins:Margins;today:string;tips:GogoSmartTip[];onTipShown:(tip:GogoSmartTip,day:string)=>void;onTip:(tip:GogoSmartTip)=>void;onMove:(position:GogoPosition)=>void;onOpen:()=>void;onOptions:()=>void};
 
 // «z z z» que suben desde su cabeza hacia el centro de la pantalla. Sin animaciones, quedan fijas.
 function Snore({p,breath,moving,right}:{p:Palette;breath:Animated.Value;moving:boolean;right:boolean}){
@@ -26,7 +26,7 @@ function Snore({p,breath,moving,right}:{p:Palette;breath:Animated.Value;moving:b
 }
 
 // In-app overlay only. The pressable mascot and the small contextual tip receive touches.
-export default function GogoFloating({tuck,edgeLeft=0,p,state,margins,today,tips,onTipShown,onTip,onMove,onOpen,onOptions}:Props){
+export default function GogoFloating({hidden=false,tuck,edgeLeft=0,p,state,margins,today,tips,onTipShown,onTip,onMove,onOpen,onOptions}:Props){
  const [layout,setLayout]=useState({width:0,height:0});
  const [drag,setDrag]=useState<GogoPosition|null>(null);
  const [keyboard,setKeyboard]=useState(()=>Platform.OS!=='web'&&Keyboard.isVisible());
@@ -47,7 +47,7 @@ export default function GogoFloating({tuck,edgeLeft=0,p,state,margins,today,tips
  const bounds=useMemo(()=>gogoCore.floatBounds({...layout,top,bottom,left,right,size:SIZE}),[layout,top,bottom,left,right]);
  const base=useMemo(()=>bounds?gogoCore.floatPoint(state.position,bounds):null,[bounds,state.position]);
  const placement=gogoCore.tipPlacement(bounds,state.position,tipHeight);
- const eligibleToShow=!!placement&&foreground&&!keyboard&&!drag&&!docking;
+ const eligibleToShow=!!placement&&foreground&&!hidden&&!keyboard&&!drag&&!docking;
  const showing=eligibleToShow&&state.smartTips?tips.find(t=>t.key===visibleKey):undefined;
  const next=eligibleToShow&&!visibleKey?gogoCore.nextTip(state,tips,today):null;
  // Wait until the user has arrived at a browsing screen, then show at most one
@@ -64,13 +64,15 @@ export default function GogoFloating({tuck,edgeLeft=0,p,state,margins,today,tips
  },[visibleKey,wake]);
  // Después de un rato sin usarlo se asoma desde su lateral y más tarde se duerme ahí.
  // Solo se mueve el dibujo: la posición guardada y la zona táctil quedan donde estaban.
- const canPeek=state.discreet&&foreground&&!keyboard&&!drag&&!docking&&!showing;
+ // Al cambiar de pestaña, abrir una ventana o salir de la app solo se pausa la cuenta:
+ // si ya estaba asomado o dormido, sigue igual al volver.
+ const canPeek=state.discreet&&!keyboard&&!drag&&!docking&&!showing;
  const peeking=canPeek&&peekCycle===interaction,asleep=peeking&&sleepCycle===interaction;
  useEffect(()=>{
-  if(!canPeek||asleep)return;
+  if(!canPeek||asleep||hidden||!foreground)return;
   const timer=setTimeout(()=>peeking?setSleepCycle(interaction):setPeekCycle(interaction),peeking?gogoCore.NAP_DELAY:gogoCore.IDLE_DELAY);
   return()=>clearTimeout(timer);
- },[canPeek,peeking,asleep,interaction,state.position.x,state.position.y]);
+ },[canPeek,peeking,asleep,hidden,foreground,interaction,state.position.x,state.position.y]);
  useEffect(()=>{
   const end=peeking?1:0;
   doze.stopAnimation();
@@ -81,12 +83,12 @@ export default function GogoFloating({tuck,edgeLeft=0,p,state,margins,today,tips
  },[doze,peeking,motion]);
  useEffect(()=>{
   breath.stopAnimation();breath.setValue(0);
-  if(!motion||!asleep)return;
+  if(!motion||!asleep||hidden)return;
   // Respira y ronca por cerca de un minuto; luego queda quieto para no gastar batería.
   const snore=Animated.loop(Animated.timing(breath,{toValue:1,duration:3600,easing:Easing.linear,useNativeDriver:nativeDriver,isInteraction:false}),{iterations:16});
   snore.start(({finished})=>{if(finished)breath.setValue(.6)});
   return()=>snore.stop();
- },[breath,asleep,motion]);
+ },[breath,asleep,motion,hidden]);
  const side=state.position.x===0?-1:1;
  // Distancia hasta esconderlo por completo y hasta dejarlo asomado en el borde real.
  const edge=base?(side<0?base.x:Math.max(0,layout.width-base.x-SIZE)):0;
@@ -114,7 +116,7 @@ export default function GogoFloating({tuck,edgeLeft=0,p,state,margins,today,tips
   onPanResponderTerminationRequest:()=>true,
  }),[base,bounds,docking,motion,onMove,snapOffset,wake]);
  const point=bounds&&base?gogoCore.clampPoint(drag||base,bounds):null;
- return <View pointerEvents="box-none" style={[StyleSheet.absoluteFill,{left:edgeLeft,zIndex:20,overflow:'hidden'}]} onLayout={e=>{const {width,height}=e.nativeEvent.layout;setLayout(v=>width===v.width&&height===v.height?v:{width,height})}}>
+ return <View pointerEvents={hidden?'none':'box-none'} accessibilityElementsHidden={hidden} importantForAccessibility={hidden?'no-hide-descendants':'auto'} style={[StyleSheet.absoluteFill,{left:edgeLeft,zIndex:20,overflow:'hidden'},hidden&&{opacity:0,...(Platform.OS==='web'?{visibility:'hidden'}:{}) as object}]} onLayout={e=>{const {width,height}=e.nativeEvent.layout;setLayout(v=>width===v.width&&height===v.height?v:{width,height})}}>
   {!keyboard&&point&&<Animated.View {...pan.panHandlers} style={{position:'absolute',left:point.x,top:point.y,width:SIZE,height:SIZE,zIndex:21,...(tuck&&!drag?{opacity:tuck.interpolate({inputRange:[0,1],outputRange:[1,.28]})}:null),transform:[{translateX:snapOffset}]}}>
    <Pressable accessibilityRole="button" accessibilityLabel={'Gogo, asistente de ahorro'+(asleep?', durmiendo':peeking?', asomado':'')} accessibilityHint="Toca para abrir. Mantén pulsado para opciones o arrastra hasta el lateral deseado." accessibilityActions={[{name:'options',label:'Opciones de Gogo'},{name:'moveLeft',label:'Mover a la izquierda'},{name:'moveRight',label:'Mover a la derecha'}]}
     onAccessibilityAction={e=>{wake();const action=e.nativeEvent.actionName;if(action==='options')onOptions();else if(action==='moveLeft')onMove({...state.position,x:0});else if(action==='moveRight')onMove({...state.position,x:1})}}
@@ -122,7 +124,7 @@ export default function GogoFloating({tuck,edgeLeft=0,p,state,margins,today,tips
     style={{width:SIZE,height:SIZE,overflow:peeking?'visible':'hidden',alignItems:'center',justifyContent:'center',...(Platform.OS==='web'?{cursor:drag?'grabbing':'grab',touchAction:'none'}:{}) as object}}>
     <Animated.View pointerEvents="none" style={{width:SIZE,height:SIZE,alignItems:'center',justifyContent:'center',transform:[{translateX:doze.interpolate({inputRange:[0,.4,.55,1],outputRange:[0,gone,gone,peek]})},{rotate:doze.interpolate({inputRange:[0,.4,.55,1],outputRange:['0deg','0deg',leaning,leaning]})},{scaleY:breath.interpolate({inputRange:[0,.4,.55,1],outputRange:[1,1.045,1.045,1]})}]}}>
      {!peeking&&<View style={{position:'absolute',width:26,height:4,borderRadius:20,bottom:3,backgroundColor:p.ink,opacity:.09}}/>}
-     <GogoMascot p={p} size={gogoCore.VISUAL_SIZE} outfit={state.outfit} mood={asleep?'sleep':showing?.mood||'wave'} animate={motion&&!drag&&!docking&&!asleep} idle={!asleep}/>
+     <GogoMascot p={p} size={gogoCore.VISUAL_SIZE} outfit={state.outfit} mood={asleep?'sleep':showing?.mood||'wave'} animate={motion&&!hidden&&!drag&&!docking&&!asleep} idle={!asleep}/>
     </Animated.View>
    </Pressable>
    {asleep&&<Snore p={p} breath={breath} moving={motion} right={side>0}/>}

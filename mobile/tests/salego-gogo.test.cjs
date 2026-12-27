@@ -348,3 +348,9 @@ test('MX-60 Gogo dormido cierra los ojos y baja el brazo en todos los trajes, si
  assert.ok(gogo.PEEK_HIDDEN>.2&&gogo.PEEK_HIDDEN<.5&&gogo.NAP_DELAY>gogo.IDLE_DELAY);
  assert.ok(/overflow:peeking\?'visible'/.test(float)&&/layout\.width-base\.x-SIZE/.test(float));assert.ok(!/tuck\.interpolate\([^)]*\)[^}]*translateX/.test(float));
 });
+test('MX-62 Gogo sigue asomado al cambiar de pestaña, abrir una ventana o volver a la app',()=>{
+ const fs=require('node:fs'),path=require('node:path'),read=f=>fs.readFileSync(path.join(__dirname,'../src/salego',f),'utf8');
+ const app=read('SaleGo.tsx'),float=read('GogoFloating.tsx');
+ assert.ok(!/<GogoFloating[^>]*key=/.test(app));assert.ok(/<GogoFloating hidden=\{!gogoCore\.showFloating/.test(app));
+ const canPeek=float.match(/const canPeek=([^;]+);/)[1];assert.ok(!/foreground|hidden/.test(canPeek));
+});
