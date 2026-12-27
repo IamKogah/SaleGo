@@ -64,7 +64,7 @@ test('MX-56 las pantallas usan las cajas dibujables y los logos de bancos quedan
   const s=fs.readFileSync(path.join(dir,f),'utf8'),names=(/import \{([^}]*)\} from 'react-native';/.exec(s)?.[1]||'').split(',').map(v=>v.trim());
   assert.ok(!names.includes('View')&&!names.includes('Pressable')&&!s.includes("from 'expo-linear-gradient'"),f);
  }
- assert.match(fs.readFileSync(path.join(dir,'SaleGo.tsx'),'utf8'),/return <PlainView style=\{\{width:size,height:size/);
+ assert.match(fs.readFileSync(path.join(dir,'BankLogo.tsx'),'utf8'),/return <PlainView style=\{\{width:size,height:size/);
  const code=fs.readFileSync(path.join(dir,'drawn.tsx'),'utf8'),folder=path.join(__dirname,'../assets/craft'),used=[...code.matchAll(/assets\/craft\/([\w.]+)/g)].map(m=>m[1]);
  for(const f of used)assert.ok(fs.statSync(path.join(folder,f)).size<150000,f);
  for(const f of fs.readdirSync(folder).filter(f=>f!=='LICENCIAS.txt'))assert.ok(used.includes(f),'sobra '+f);

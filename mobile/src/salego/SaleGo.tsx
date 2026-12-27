@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {BankMark} from './BankLogo';
 import {Pressable,View,LinearGradient,DrawnProvider,FestiveScene} from './drawn';
 import {craftCore} from './craft-types';
-import {Animated,AppState,Image,Linking,Modal,Platform,ScrollView,StatusBar,StyleSheet,useColorScheme,useWindowDimensions,View as PlainView} from 'react-native';
+import {Animated,AppState,Linking,Modal,Platform,ScrollView,StatusBar,StyleSheet,useColorScheme,useWindowDimensions} from 'react-native';
 
 import {Text,TextInput,CrayonLetters} from './text';
 import {Alert} from './alert';
@@ -74,14 +75,6 @@ const catsAll=[...new Set(all.map(o=>o.category))].sort((a,b)=>a.localeCompare(b
 const shortDate=(d:string)=>copy.date(d);
 const toggle=(arr:string[],v:string)=>arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];
 
-const markSvg=(bank:string,svg:string)=>bank==='Banco de Chile'?svg.replace(/viewBox="[^"]*"/,'viewBox="450000 750000 4050000 4050000"'):/<svg[^>]*viewBox=/.test(svg)?svg:svg.replace(/<svg([^>]*?)width="(\d+)" height="(\d+)"/,'<svg$1width="$2" height="$3" viewBox="0 0 $2 $3"');
-function BankMark({bank,size=36,p}:{bank:string;size?:number;p:Palette}) {
- const asset=brand.banks[bank];
- // El logo de cada banco se muestra tal cual, también en las apariencias hechas a mano.
- return <PlainView style={{width:size,height:size,borderRadius:size*.24,backgroundColor:asset?(bank==='Tenpo'?'#000000':'#FFFFFF'):p.active,overflow:'hidden',alignItems:'center',justifyContent:'center'}}>
-  {asset?.svg?<SvgXml xml={markSvg(bank,asset.svg)} width={size*.86} height={size*.86}/>:asset?.uri?<Image source={{uri:asset.uri}} style={{width:size*.92,height:size*.92}} resizeMode="contain"/>:<Text style={{fontWeight:'800',fontSize:size*.32,color:p.gold}}>{bank.split(' ').slice(0,2).map(s=>s[0]).join('')}</Text>}
- </PlainView>;
-}
 function Icon({name,p,size=22,color}:{name:IconName;p:Palette;size?:number;color?:string}){return <Ionicons name={name} size={size} color={color||p.ink}/>;}
 function Title({children,p}:{children:React.ReactNode;p:Palette}){return <Text accessibilityRole="header" {...headingLevel(1)} style={[{color:p.ink},styles.title]}><CrayonLetters>{children}</CrayonLetters></Text>;}
 function Label({children,p,style,lines}:{children:React.ReactNode;p:Palette;style?:any;lines?:number}){return <Text numberOfLines={lines} style={[{color:p.ink,fontSize:14},style]}>{children}</Text>;}

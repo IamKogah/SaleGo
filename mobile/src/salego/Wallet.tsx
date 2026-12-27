@@ -1,11 +1,12 @@
 import React,{useState} from 'react';
+import {BankWord,bankLogos} from './BankLogo';
 import {Pressable,View,LinearGradient} from './drawn';
 import {Linking,ScrollView,StyleSheet} from 'react-native';
 
 import {Text,TextInput} from './text';
 import {Alert} from './alert';
 import Ionicons from './Glyph';
-import Svg,{Path,SvgXml} from 'react-native-svg';
+import Svg,{Path} from 'react-native-svg';
 import type {Benefit} from './types';
 import {core} from './types';
 import MemberBenefitCard from './MemberBenefitCard';
@@ -21,21 +22,18 @@ type Props={
  onBrowse:(bank:string)=>void; onMove:(card:WalletCard,delta:number)=>void; renderCoupon:(o:Benefit)=>React.ReactNode;
  BankMark:React.ComponentType<{bank:string;size?:number;p:Palette}>; initialScreen?:'cards'|'programs'|'campaigns'; initialProgramKind?:Program['kind']; initialProgramId?:string; ready:boolean;memberSaved:string[];toggleMember:(id:string)=>void;goBenefits:()=>void;
 };
-const colors:Record<string,string>={'Santander':'#DB071B','BancoEstado':'#D94D00','Bci':'#0051C4','Banco Falabella':'#008346','MACHBANK':'#7026BC','Mercado Pago':'#0086BD','Banco de Chile':'#103371','Itaú':'#D76000','Scotiabank':'#B41538','Tenpo':'#00685F','Banco BICE':'#204E92','Banco Security':'#503B85'};
 const label=(c:WalletCard)=>[c.type,c.network,c.tier,c.plan].filter(Boolean).join(' · ')||'Banco';
 const rowsStyle={flexDirection:'row' as const,alignItems:'center' as const,gap:8};
-const wordmarks:Record<string,string>=require('./wallet-wordmarks.json');
-const wordWidths:Record<string,number>={'Banco de Chile':145,'Bci':65,'BancoEstado':145};
 function Action({text,onPress,p,active=false,icon}:{text:string;onPress:()=>void;p:Palette;active?:boolean;icon?:React.ComponentProps<typeof Ionicons>['name']}){
  return <Pressable accessibilityRole="button" accessibilityState={{selected:active}} onPress={onPress} style={[s.action,{backgroundColor:active?p.active:p.surface,borderColor:active?p.gold:p.line}]}>{icon&&<Ionicons name={icon} color={active?p.gold:p.muted} size={17}/>}<Text style={{color:active?p.gold:p.ink,fontWeight:'700',fontSize:13,textAlign:'center',flexShrink:1}}>{text}</Text></Pressable>;
 }
 function Face({card,star,today}:{card:WalletCard;p:Palette;Mark:Props['BankMark'];star:boolean;today?:number}){
- const tone=colors[card.bank]||'#39445C';
+ const tone=bankLogos[card.bank]?.tone||'#39445C';
  return <View style={[s.face,{backgroundColor:tone}]}>
   <LinearGradient colors={['#00000020','transparent','#00000030']} start={{x:.05,y:0}} end={{x:1,y:1}} style={StyleSheet.absoluteFill}/>
   <View pointerEvents="none" style={StyleSheet.absoluteFill}><Svg width="100%" height="100%" viewBox="0 0 360 215" preserveAspectRatio="none">{Array.from({length:13},(_,i)=><Path key={i} d={`M-10 ${175+i*5} C130 ${160+i*6} 130 ${40+i*7} 240 ${82+i*5} S340 ${-10+i*7} 390 ${26+i*4}`} stroke="#FFE5A4" strokeWidth=".7" opacity={.64} fill="none"/>)}</Svg></View>
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',height:30,gap:8}}><View style={[rowsStyle,{flex:1}]}>
-    {wordmarks[card.bank]?<SvgXml xml={wordmarks[card.bank]} width={wordWidths[card.bank]} height={30}/>:<Text plain numberOfLines={1} adjustsFontSizeToFit style={{fontSize:17,fontWeight:'800',color:'#FFFFFF',flex:1}}>{card.bank}</Text>}
+    {bankLogos[card.bank]?<BankWord bank={card.bank}/>:<Text plain numberOfLines={1} adjustsFontSizeToFit style={{fontSize:17,fontWeight:'800',color:'#FFFFFF',flex:1}}>{card.bank}</Text>}
    </View><View style={rowsStyle}>{star&&<Ionicons name="star" color="#F2D36B" size={15}/>}{today!==undefined?<View style={{height:26,paddingHorizontal:11,borderRadius:13,justifyContent:'center',backgroundColor:today?'#FFFFFF':'#00000038'}}><Text style={{color:today?'#1B1814':'#FFFFFF',fontWeight:'800',fontSize:12.5}}>{today?today+' hoy':'Sin descuentos hoy'}</Text></View>:<Text style={{color:'#FFF',fontWeight:'700',fontSize:13}}>{card.tier||card.type}</Text>}</View></View>
   <View style={{position:'absolute',left:20,top:'44%',width:44,height:34,overflow:'hidden',borderRadius:6,borderWidth:1,borderColor:'#C29B58',backgroundColor:'#F0C96F'}}><LinearGradient colors={['#B68A3D','#F5D99A','#D7A957']} style={StyleSheet.absoluteFill}/><View style={{position:'absolute',left:13,width:16,borderLeftWidth:1,borderRightWidth:1,borderColor:'#AD884A',top:0,bottom:0}}/><View style={{position:'absolute',left:0,right:0,top:16,borderTopWidth:1,borderColor:'#AD884A'}}/></View>
   <View style={[rowsStyle,{justifyContent:'space-between'}]}><Text style={{color:'#FFF',fontSize:13,fontWeight:'700'}}>{today!==undefined?[card.type,card.tier,card.plan].filter(Boolean).join(' · '):copy.cardFooter(card)}</Text><Text style={{color:'#FFF',fontWeight:'800',fontSize:15}}>{card.network}</Text></View>

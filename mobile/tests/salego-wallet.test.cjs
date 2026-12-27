@@ -361,3 +361,9 @@ test('MX-70 la ficha dice en palabras qué días sirve',()=>{
  const jan=[...Array(10)].map((_,i)=>'2027-01-'+String(i+1).padStart(2,'0'));
  assert.equal(d([],{dates:jan,start:'2027-01-01',end:'2027-01-10'}),'Todos los días');assert.equal(d([],{dates:jan,start:'2027-01-01',end:'2027-01-20'}),'Confírmalos en la fuente');assert.equal(d([1,2],{excluded_dates:['2027-01-04']}),'Lunes y martes, con fechas excluidas');
 });
+test('MX-71 todos los bancos del catálogo tienen ícono y nombre original, en vector y sin fondos sueltos',()=>{
+ const logos=require('../src/salego/bank-logos.json'),dataset=require('../src/salego/catalog-data'),core=require('../src/salego/core');
+ const rows=core.merged(dataset.default||dataset.dataset||dataset),banks=[...new Set(rows.map(o=>o.bank))];
+ assert.ok(banks.length>=15);
+ for(const bank of banks){const l=logos[bank];assert.ok(l,'falta logo: '+bank);assert.match(l.tone,/^#[0-9A-F]{6}$/i);assert.match(l.icon.bg,/^#[0-9A-F]{6}$/i);for(const v of [l.icon,l.word]){assert.ok(v.p.length);for(const [c,d] of v.p){assert.match(c,/^#[0-9A-F]{6}$/i);assert.match(d,/^M[-MLCZe\d .]+Z$/)}}assert.ok(l.word.ratio>.9)}
+});

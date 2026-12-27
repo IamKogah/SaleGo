@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-71 · Logos de todos los bancos
+
+- Los 17 bancos y tarjetas del catálogo tienen logo. Faltaban Banco Consorcio, Coopeuch, Dale Coopeuch y Héroes Prepago.
+- Íconos en vector, centrados por su contorno y con el color del banco a sangre, sin bordes blancos.
+- En la billetera, todas las tarjetas llevan el nombre original del banco en blanco, como Banco de Chile.
+- `bank-logos.json` reemplaza a `wallet-wordmarks.json`. BICE, Consorcio, Internacional, Scotiabank, Dale y Héroes se tomaron de sus sitios oficiales el 27/12/2026; el resto, de copias públicas en vector. Son marcas de cada banco.
+
 ## 27/12/2026 — MX-70 · Ficha, Mi cuenta y Favoritos más livianos
 
 - La ficha de cada descuento dice en palabras qué días sirve («Domingo», «Lunes a viernes»). Si el dato no es claro, pide confirmarlo en la fuente.
