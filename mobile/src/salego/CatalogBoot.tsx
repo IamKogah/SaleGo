@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {ActivityIndicator,useColorScheme,View} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {core,dataset,Benefit,Catalog} from './types';
-const daily:{SOURCE:string;MAX_BYTES:number;clean:(raw:unknown,today:string)=>Benefit[]|null;apply:(snapshot:Catalog,rows:Benefit[])=>boolean;stale:(snapshot:Catalog,today:string)=>boolean}=require('./catalog-daily-core');
+const daily:{status:{failed:boolean};behind:(snapshot:Catalog,today:string)=>boolean;SOURCE:string;MAX_BYTES:number;clean:(raw:unknown,today:string)=>Benefit[]|null;apply:(snapshot:Catalog,rows:Benefit[])=>boolean;stale:(snapshot:Catalog,today:string)=>boolean}=require('./catalog-daily-core');
 const KEY='salego.catalog.v1',WAIT=2500;
 async function download(today:string){
  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),12000);
@@ -23,7 +23,7 @@ async function prepare(){
  if(!daily.stale(dataset,today))return;
  let open=true;
  await Promise.race([download(today).then(rows=>{if(open&&rows)daily.apply(dataset,rows)}),new Promise<void>(done=>setTimeout(done,WAIT))]);
- open=false;
+ open=false;daily.status.failed=daily.behind(dataset,today);
 }
 let ready=false,pending:Promise<void>|null=null;
 export default function CatalogBoot(){

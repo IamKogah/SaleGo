@@ -1,6 +1,7 @@
 'use strict';
 // Convierte la lista pública de beneficios de Banco de Chile en fichas de SaleGo.
 // Solo porcentajes con fecha de término escrita por el banco. Lo que no está claro se dice o se descarta; nunca se supone.
+const renewal=require('./renewal-core');
 const API='https://sitiospublicos.bancochile.cl/api/content/spaces/personas/types/beneficios/entries';
 const PAGE='https://sitiospublicos.bancochile.cl/personas/beneficios/detalle/';
 const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -64,7 +65,7 @@ function convert(entry,today){
  const info=[
   sentence(extract),
   where.names.length?'En '+where.names.slice(0,5).join(', ')+(where.names.length>5?' y otras comunas':'')+'.':'',
-  online&&store?'Presencial y online.':online?'Online.':store?'Presencial.':'',
+  /presencial|online/.test(norm(extract))?'':online&&store?'Presencial y online.':online?'Online.':store?'Presencial.':'',
   cap?'Tope $'+cap[1].replace(/\.$/,'')+(/por mesa/.test(norm(all))?' por mesa':'')+'.':'Tope no informado en la ficha.',
   code?'Código '+code[1]+'.':digits?'En la compra online, el código son los 6 primeros dígitos de tu tarjeta.':/c[oó]digo|cup[oó]n/i.test(all)?'Puede pedir un código: revísalo en la ficha oficial.':'',
   min?'Compra mínima $'+min[1].replace(/\.$/,'')+'.':'',
@@ -75,11 +76,21 @@ function convert(entry,today){
  const extra=/adicional/.test(main+' '+norm(plan?.Bajada))?' adicional':/(2da|segunda) unidad/.test(norm(extract))?' en la segunda unidad':'';
  const week=days(extract),keywords=norm(f.Keywords)+' '+norm(name);
  const category=CATEGORIES[m.category_name]||(/ropa|vestuario|calzado|zapat|moda|joya/.test(keywords)?'Vestuario':/hogar|mueble|decora|cama/.test(keywords)?'Hogar':/auto|lubricentro|neumatic/.test(keywords)?'Automotriz':/farmacia/.test(keywords)?'Farmacias':'Compras');
- return {ok:true,offer:{id:'bch-'+m.slug,name,bank:'Banco de Chile',category:/farmacia/.test(norm(name))?'Farmacias':category,discount:(pct[1]?'Hasta ':'')+pct[2]+'%'+extra,card,terms:info,url:PAGE+m.slug,start,end,checked:today,...(week?{days:week}:{day_unknown59:true}),...(code?{coupon_code:code[1]}:{}),...(online||store?{channels:[...(store?['presencial']:[]),...(online?['online']:[])]}:{}),reward_kind:'direct',manual696:true,commercial_start:start>today?start:null}};
+ const offer={id:'bch-'+m.slug,name,bank:'Banco de Chile',category:/farmacia/.test(norm(name))?'Farmacias':category,discount:(pct[1]?'Hasta ':'')+pct[2]+'%'+extra,card,terms:info,url:PAGE+m.slug,start,end,checked:today,...(week?{days:week}:{day_unknown59:true}),...(code?{coupon_code:code[1]}:{}),...(online||store?{channels:[...(store?['presencial']:[]),...(online?['online']:[])]}:{}),reward_kind:'direct',manual696:true,...(start>today?{commercial_start:start}:{})};
+ const near=week?renewal.calendar(offer,today):[];
+ return {ok:true,offer:near.length?{...offer,dates:near,...(start>today?{}:{commercial_start:null})}:offer};
 }
 function build(entries,today){
  const rows=[],skipped={},ids=new Set();
  for(const e of entries){const r=convert(e,today);if(!r.ok)skipped[r.reason]=(skipped[r.reason]||0)+1;else if(!ids.has(r.offer.id)){ids.add(r.offer.id);rows.push(r.offer)}}
  return {rows,skipped};
 }
-module.exports={API,PAGE,norm,plain,dates,days,places,convert,build};
+const link=o=>o.url.replace(/\/$/,'');
+// Une la lista leída con lo revisado a mano. Una ficha vigente revisada a mano siempre tiene prioridad.
+function attach(data,file,core,today=core.day()){
+ if(!file||!Array.isArray(file.entries)||!file.entries.length||!valid(file.reviewedOn))return data;
+ const live=core.merged(data,today).filter(o=>o.bank==='Banco de Chile'&&core.eligible(o,today)),urls=new Set(live.map(link)),names=new Set(live.map(o=>norm(o.name)+'|'+norm(o.discount))),ids=new Set(data.base.map(o=>o.id));
+ const extra=file.entries.filter(o=>o&&/^bch-[a-z0-9-]+$/.test(o.id)&&o.bank==='Banco de Chile'&&o.url===PAGE+o.id.slice(4)&&o.checked===file.reviewedOn&&valid(o.end)&&/^(Hasta )?\d{1,2}%/.test(o.discount)&&core.eligible(o,o.checked)&&!ids.has(o.id)&&!urls.has(link(o))&&!names.has(norm(o.name)+'|'+norm(o.discount)));
+ return extra.length?{...data,base:[...data.base,...extra]}:data;
+}
+module.exports={API,PAGE,attach,norm,plain,dates,days,places,convert,build};

@@ -68,6 +68,7 @@ const categories:{label:string;values:string[];icon:RefIconName}[]=[
 const tabs:{label:Tab;icon:RefIconName;menuIcon:IconName;symbol:string;selectedSymbol:string}[]=[{label:'Inicio',icon:'home',menuIcon:'home-outline',symbol:'house',selectedSymbol:'house.fill'},{label:'Billetera',icon:'card',menuIcon:'card-outline',symbol:'creditcard',selectedSymbol:'creditcard.fill'},{label:'Favoritos',icon:'heart',menuIcon:'heart-outline',symbol:'heart',selectedSymbol:'heart.fill'},{label:'Mi ahorro',icon:'wallet',menuIcon:'wallet-outline',symbol:'wallet.bifold',selectedSymbol:'wallet.bifold.fill'},{label:'Mi cuenta',icon:'user',menuIcon:'person-outline',symbol:'person',selectedSymbol:'person.fill'}];
 const nativeTabs=tabs.map(t=>({key:t.label,symbol:t.symbol,selectedSymbol:t.selectedSymbol}));
 const bankOrder=['MACHBANK','Tenpo','Banco de Chile','Bci','BancoEstado','Santander','Itaú'];
+const {status:dailyStatus}:{status:{failed:boolean}}=require('./catalog-daily-core');
 const key='salego.native.v1';
 const all=core.merged(dataset);
 const banksAll=[...new Set([...bankOrder.filter(b=>all.some(o=>o.bank===b)),...all.map(o=>o.bank)])];
@@ -367,6 +368,7 @@ export default function SaleGo(){
       <Text adjustsFontSizeToFit numberOfLines={1} style={{color:active?p.gold:p.ink,fontSize:11,fontWeight:'700'}}>{c.label}</Text></Pressable>})}
     </View>
     <Columns left={<>
+    {!filtered&&dailyStatus.failed&&<Panel p={p} style={{gap:0,paddingVertical:3}}><ListRow p={p} first icon="bell" title={Platform.OS==='web'?'Faltan descuentos de Bci':'Faltan descuentos de Bci. Cierra y abre la app para reintentar.'} detail={Platform.OS==='web'?'Reintentar':''} onPress={()=>{if(Platform.OS==='web')globalThis.location?.reload()}}/></Panel>}
     {!filtered&&ready&&<HomeDiscovery total={live.length} p={p} day={week[0]} hasBanks={personal.bankCount>0} mark={b=><BankMark bank={b} size={22} p={p}/>} onOpen={o=>open(o)} onToday={goToday}/>}
     </>} right={<>
     {!filtered&&ready&&<QuickActions p={p} items={[{icon:'pin',title:'Cerca de ti',onPress:()=>goNearby()},{icon:'plus',title:'Anotar',onPress:goQuickPurchase},{icon:'upload',title:'Cartola',onPress:()=>goStatement('Inicio')},{icon:'calendar',title:'Agenda',onPress:()=>goAgenda('all','Inicio')}]}/>}

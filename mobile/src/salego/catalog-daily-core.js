@@ -40,4 +40,7 @@ function apply(snapshot,rows){
  return true;
 }
 const stale=(snapshot,today)=>newest(snapshot.base.filter(daily))<today;
-module.exports={SOURCE,MAX_BYTES,clean,apply,newest,stale};
+// Avisa solo si la descarga falló y lo que hay tiene más de un día.
+const status={failed:false};
+const behind=(snapshot,today)=>newest(snapshot.base.filter(daily))<new Date(Date.parse(today)-86400000).toISOString().slice(0,10);
+module.exports={status,behind,SOURCE,MAX_BYTES,clean,apply,newest,stale};

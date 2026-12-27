@@ -6,6 +6,7 @@ node mobile/scripts/revisar-carpeta.cjs
 if errorlevel 1 exit /b 1
 node --test beta-access/open-beta.test.mjs
 if errorlevel 1 exit /b 1
+node mobile/scripts/traer-banco-chile.cjs
 node mobile/scripts/renovar-descuentos.cjs
 if errorlevel 1 echo Se publica con los descuentos que ya estaban revisados.
 if /i "%~1"=="publicar" (

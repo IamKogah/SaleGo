@@ -131,6 +131,8 @@ function daysText(o,today=day()){
  if(dates){const every=[...new Set(o.dates)].sort(),next=every.filter(d=>d>=today),all=next.length?next:every;
   // Lista larga: se resume por día de la semana solo si calza exacto con toda la vigencia;
   // si no, puede ser solo la ventana que revisamos y no una regla del banco.
+  // Las fechas que llenan toda la ventana de siete días solo repiten el día de la semana ya publicado.
+  if(listed&&life.valid(o.checked)&&every.join()===renewal.calendar({...o,dates:undefined},o.checked).join())return daysText({days:o.days,excluded_dates:o.excluded_dates});
   if(every.length>4){
    const wd=d=>new Date(d+'T12:00:00Z').getUTCDay(),used=new Set(every.map(wd)),span=[];
    if(life.valid(o.start)&&life.valid(o.end))for(let t=Date.parse(o.start);t<=Date.parse(o.end)&&span.length<800;t+=86400000)span.push(new Date(t).toISOString().slice(0,10));

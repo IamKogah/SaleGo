@@ -2,6 +2,15 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-72 · Lista oficial de Banco de Chile y aviso de catálogo incompleto
+
+- `beta-gratis.cmd` y `panel-empresas.cmd` leen la lista pública de beneficios de Banco de Chile antes de publicar (`scripts/traer-banco-chile.cjs`). Respeta robots.txt y espera 2 segundos entre páginas.
+- Solo entran porcentajes con fecha de término escrita por el banco. Se descartan cuotas, abonos, beneficios de un plan y fechas contradictorias. Sin día claro, la ficha pide confirmarlo; sin tope escrito, lo dice.
+- Lo revisado a mano y vigente tiene prioridad. Si la lista llega incompleta, cambia de formato o trae muchos menos descuentos, se conserva la lectura anterior.
+- Inicio avisa «Faltan descuentos de Bci» si la descarga diaria falló y lo guardado tiene más de un día.
+- La ficha vuelve a decir «Todos los días» o el día de la semana cuando las fechas revisadas solo repiten ese calendario.
+- `bank-chile.json` queda vacío en el repositorio: cada equipo guarda su propia lectura.
+
 ## 27/12/2026 — MX-71 · Logos de todos los bancos
 
 - Los 17 bancos y tarjetas del catálogo tienen logo. Faltaban Banco Consorcio, Coopeuch, Dale Coopeuch y Héroes Prepago.

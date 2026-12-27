@@ -28,7 +28,7 @@ function reader(request=fetch,wait=sleep){
   for(let hop=0;hop<4;hop++){
    if(!allowed(bank,url))throw Error('Redirige a otro sitio');
    const host=new URL(url).hostname,pause=DELAY-(Date.now()-(last.get(host)||0));if(pause>0)await wait(pause);last.set(host,Date.now());
-   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'User-Agent':UA,Accept:'text/html,text/plain'}});
+   const r=await request(url,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'User-Agent':UA,Accept:'text/html,application/json,text/plain'}});
    if(r.status>=300&&r.status<400&&r.headers.get('location')){url=new URL(r.headers.get('location'),url).href;continue}
    if(!r.ok)throw Object.assign(Error('El sitio respondió '+r.status),{status:r.status});
    const text=await r.text();if(text.length>4000000)throw Error('Página demasiado grande');return text;
@@ -70,7 +70,7 @@ async function main(args){
  }
  const put=(o,level)=>{entries[o.id]={checked:today,signature:renewal.signature(o),source:o.url,level}};
  if(args[0]==='confirmar'){
-  const list=rows.filter(o=>core.norm(o.bank)===core.norm(args.slice(1).join(' ')));
+  const list=rows.filter(o=>!/^bch-/.test(o.id)&&core.norm(o.bank)===core.norm(args.slice(1).join(' ')));
   if(!list.length){console.log('No hay fichas vigentes de ese banco.');return 1}
   const groups=Map.groupBy(list,o=>o.url),ask=require('node:readline/promises').createInterface({input:process.stdin,output:process.stdout});
   let n=0;
@@ -83,7 +83,7 @@ async function main(args){
  }
  // Lo que no se pudo renovar hoy no se vuelve a pedir hasta mañana, salvo con --todo.
  let tried={};try{const v=JSON.parse(fs.readFileSync(triedFile,'utf8'));if(v.day===today&&!args.includes('--todo'))tried=v.ids||{}}catch{}
- const due=rows.filter(o=>HOSTS[o.bank]&&age(o,today)>=FRESH&&!tried[o.id]&&/^\s*(hasta\s+)?\d{1,3}\s*%/i.test(o.discount)).sort((a,b)=>b.end.localeCompare(a.end));
+ const due=rows.filter(o=>!/^bch-/.test(o.id)&&HOSTS[o.bank]&&age(o,today)>=FRESH&&!tried[o.id]&&/^\s*(hasta\s+)?\d{1,3}\s*%/i.test(o.discount)).sort((a,b)=>b.end.localeCompare(a.end));
  if(!due.length)console.log('Descuentos al día: no hay páginas nuevas que revisar hoy.');
  else console.log('Revisando '+due.length+' descuentos en sus páginas oficiales. Puede tardar unos '+Math.max(1,Math.ceil(Math.max(0,...[...Map.groupBy(due,o=>o.bank).values()].map(x=>x.length))*3/60))+' minutos.');
  const read=reader(),fails=new Map(),blocked=new Map(),sum={};let done=0;
@@ -108,5 +108,5 @@ async function main(args){
  if(manual.length)console.log('  Para confirmar a mano: '+manual.join(', '));
  return 0;
 }
-module.exports={robots,reader,allowed,candidates,summary};
+module.exports={robots,reader,allowed,candidates,summary,load,save};
 if(require.main===module)main(process.argv.slice(2)).then(c=>{process.exitCode=c},e=>{console.error('No se pudo completar la revisión: '+e.message);process.exitCode=1});

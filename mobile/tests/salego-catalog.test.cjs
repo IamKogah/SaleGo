@@ -83,3 +83,49 @@ test('MX-49 los beneficios de Rutpay entran completos y respetan sus fechas',()=
  assert.equal(c.coupon(cash).label,'Devolución');assert.equal(c.percent(cash),null);
  assert.equal(c.eligible({...cash,reviewed_cashback:false},'2026-12-26'),false);
 });
+{
+ const bank=require('../src/salego/bank-chile-core'),core=require('../src/salego/core'),import_=require('../scripts/traer-banco-chile.cjs');
+ const ALL=['visa-credito-infinite','visa-credito-signature','visa-credito-platinum','visa-fan-credito','mastercard-credito-black','visa-debito-infinite','visa-debito-bch','visa-cuenta-fan','mastercard-credito-dorada'];
+ const COMMON='Exclusivo para clientes que paguen con Tarjetas emitidas por Banco de Chile y Banco Edwards y que soliciten el descuento al momento de pagar en compra presencial. No acumulable con otras promociones.';
+ const row=(slug,titulo,tipo,cond,vig,more={})=>({meta:{slug,category_name:'restaurantes-y-bares',private:false,...more.meta},fields:{Titulo:titulo,'Tipo Beneficio':tipo,Extracto:cond,Vigencia:vig,'Condiciones Comerciales':vig+' '+COMMON,Descripcion:'','Tarjetas Permitidas':ALL,Sucursales:'',Planes:{fields:[{Plan:'transversal',Tipo:'DTO',Valor:tipo.split(';')[0],Bajada:'dto.',Condiciones:cond}]},...more.fields}});
+ const T='2026-12-27',one=(...a)=>bank.convert(row(...a),T);
+ test('MX-72 convierte fichas reales de Banco de Chile sin suponer datos',()=>{
+  const a=one('la-trattoria','La Trattoria','30%; dto.','lunes a jueves presencial','Promoción válida hasta el 28 de febrero de 2027.',{fields:{Sucursales:'<ul><li>VACIO;Las violetas 1835;Región del Biobío; San pedro de la paz;VACIO</li></ul>'}}).offer;
+  assert.deepEqual([a.id,a.discount,a.days,a.end,a.checked,a.channels],['bch-la-trattoria','30%',[1,2,3,4],'2027-02-28',T,['presencial']]);
+  assert.match(a.terms,/^Lunes a jueves presencial\. En San pedro de la paz\. Tope no informado en la ficha\. No acumulable\./);assert.equal(core.daysText(a,T),'Lunes a jueves');assert.ok(core.eligible(a,T));
+  assert.equal(one('farmacias-la-botika','FARMACIAS LA BOTIKA','15%; dto.','miércoles','Promoción válida hasta el 31 de enero de 2027.').offer.name,'Farmacias la Botika');
+  const opt=one('innova-optica','Innova Óptica','Hasta 20%; dto.','presencial','Promoción válida hasta 20 de abril de 2027.').offer;
+  assert.equal(opt.day_unknown59,true);assert.equal(opt.days,undefined);assert.equal(opt.discount,'Hasta 20%');assert.equal(core.availability(opt,T).label,'Confirma día');
+  const justo=one('sushi-ryge-justo','Sushi Ryge – Justo','30%; dto.','todos los días online','Promoción válida hasta el 30 de junio de 2027.',{fields:{Descripcion:'<p>Ingresa el código BCHJUSTO26 como cupón de descuento. Tope de dto. $8.000. 2 usos mensuales por cliente</p>'}}).offer;
+  assert.equal(justo.coupon_code,'BCHJUSTO26');assert.match(justo.terms,/Tope \$8\.000\. Código BCHJUSTO26\. 2 usos mensuales por cliente\./);assert.equal(core.daysText(justo,T),'Todos los días');
+  assert.match(one('mulata','Mulata','40%; dto.','lunes','Promoción válida hasta el 31 de marzo de 2027.',{fields:{'Condiciones Comerciales':'Promoción válida hasta el 31 de marzo de 2027. Pago con Tarjetas de Crédito y Débito VISA. Tope de descuento máximo $50.000 por mesa. No incluye propinas'}}).offer.terms,/Tope \$50\.000 por mesa\..*Tiene exclusiones/);
+ });
+ test('MX-72 descarta cuotas, planes, fechas dudosas y promociones terminadas',()=>{
+  const why=(...a)=>one(...a).reason,ok='Promoción válida hasta el 31 de marzo de 2027.';
+  assert.equal(why('orbea','Orbea','','Paga hasta en 24 cuotas sin interés.',ok),'no es un porcentaje directo');
+  assert.equal(why('x-abono','Xx','20%; abono','lunes',ok),'no es un porcentaje directo');
+  assert.equal(why('fin','Fin','20%; dto.','lunes','Promoción válida hasta el 20 de diciembre de 2026.'),'terminada');
+  assert.equal(why('sf','Sin fecha','20%; dto.','lunes',''),'sin fecha de término');
+  assert.equal(why('plan','Plan','20%; dto.','lunes',ok,{fields:{Planes:{fields:[{Plan:'plan-travel-black',Valor:'20%'}]}}}),'solo para un plan');
+  assert.equal(why('dif','Dif','20%; dto.','lunes',ok,{fields:{'Condiciones Comerciales':'Promoción válida hasta el 30 de abril de 2027.'}}),'fechas contradictorias');
+  assert.equal(one('ene','Enero','20%; dto.','sábado','Promoción válida del 02 al 31 de enero de 2027.').offer.start,'2027-01-02');
+  assert.deepEqual(bank.days('lunes de diciembre'),[1]);assert.equal(bank.days('todos los días excepto feriados'),null);assert.deepEqual(bank.days('viernes a lunes'),[0,1,5,6]);
+ });
+ test('MX-72 la ficha revisada a mano tiene prioridad y una lectura dudosa no reemplaza la buena',async()=>{
+  const live=one('nuevo-local','Nuevo Local','20%; dto.','todos los días','Promoción válida hasta el 31 de marzo de 2027.').offer;
+  const hand={...live,id:'mano-1',terms:'Revisada a mano',checked:T},data=base=>({base,itau:[],tenpo:[],locales:[]}),file={reviewedOn:T,entries:[live]};
+  assert.equal(bank.attach(data([]),file,core,T).base.length,1);assert.equal(bank.attach(data([hand]),file,core,T).base.length,1);
+  assert.equal(bank.attach(data([{...hand,checked:'2026-12-14',start:'2026-12-14',dates:undefined}]),file,core,T).base.length,2);
+  assert.equal(bank.attach(data([]),{...file,entries:[{...live,url:'https://otro.cl/x'}]},core,T).base.length,0);
+  assert.equal(import_.confirmed([live],data([hand]),T).length,1);assert.equal(import_.confirmed([{...live,end:'2027-02-28'}],data([hand]),T).length,0);
+  assert.match(import_.check(Array(50),0),/Solo/);assert.match(import_.check(Array(210),500),/menos/);assert.equal(import_.check(Array(480),500),'');
+  const page=(n,total)=>async()=>JSON.stringify({entries:Array(n).fill({}),meta:{total_entries:total}});
+  assert.equal((await import_.download(page(50,100))).length,100);
+  let calls=0;await assert.rejects(import_.download(async()=>JSON.stringify({entries:calls++?[]:Array(50).fill({}),meta:{total_entries:400}})),/incompleta/);
+  await assert.rejects(import_.download(async()=>'{"entries":{}}'),/formato/);
+ });
+ test('MX-72 avisa si faltan los descuentos diarios de Bci',()=>{
+  const daily=require('../src/salego/catalog-daily-core'),snap=d=>({base:[{id:'bci-tabla-aaaaaaaa',checked:d}]});
+  assert.equal(daily.behind(snap('2026-12-27'),T),false);assert.equal(daily.behind(snap('2026-12-26'),T),false);assert.equal(daily.behind(snap('2026-12-24'),T),true);
+ });
+}

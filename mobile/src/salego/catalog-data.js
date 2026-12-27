@@ -25,4 +25,5 @@ function withMobileOffers(snapshot, batch = additions) {
   }
   return {...snapshot, base:[...snapshot.base,...extra]};
 }
-module.exports = {withMobileOffers, dataset:[additions,januaryAdditions,essentialsAdditions,rutpayAdditions].reduce((data,batch)=>withMobileOffers(data,batch),generated)};
+const bankChile = require('./bank-chile-core');
+module.exports = {withMobileOffers, dataset:bankChile.attach([additions,januaryAdditions,essentialsAdditions,rutpayAdditions].reduce((data,batch)=>withMobileOffers(data,batch),generated),require('./bank-chile.json'),core)};
