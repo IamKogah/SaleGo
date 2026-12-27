@@ -354,3 +354,11 @@ test('MX-62 Gogo sigue asomado al cambiar de pestaña, abrir una ventana o volve
  assert.ok(!/<GogoFloating[^>]*key=/.test(app));assert.ok(/<GogoFloating hidden=\{!gogoCore\.showFloating/.test(app));
  const canPeek=float.match(/const canPeek=([^;]+);/)[1];assert.ok(!/foreground|hidden/.test(canPeek));
 });
+test('MX-63 cambio de mes, opinión de la beta y ajustes de Apple',()=>{
+ const {catalogNotice,opinion}=require('../src/salego/copy-core'),app=require('../app.json').expo.ios,eas=require('../eas.json').build.production;
+ assert.equal(catalogNotice(274),null);assert.equal(catalogNotice(60),null);assert.notEqual(catalogNotice(0).title,catalogNotice(12).title);
+ assert.ok(!/\d|enero|mañana/.test(catalogNotice(0).text));
+ assert.equal(opinion('perdido','  No vi mi banco '),'Mi opinión de la beta de SaleGo\nMe perdí\nNo vi mi banco');assert.equal(opinion('','Bien'),'Mi opinión de la beta de SaleGo\nBien');
+ assert.equal(app.config.usesNonExemptEncryption,false);assert.equal(app.privacyManifests.NSPrivacyTracking,false);assert.equal(app.privacyManifests.NSPrivacyAccessedAPITypes.length,4);
+ assert.equal(eas.env.EXPO_PUBLIC_SALEGO_STORE,'true');assert.equal(eas.distribution,'store');
+});

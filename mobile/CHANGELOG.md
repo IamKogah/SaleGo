@@ -2,6 +2,13 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-63 · Cambio de mes, opiniones de la beta y ajustes de Apple
+
+- Si quedan pocos descuentos vigentes, como al cambiar de mes, Inicio explica que se están renovando en vez de mostrar una lista vacía. No promete fechas ni extiende promociones.
+- La beta gratis tiene «Dar mi opinión» en Mi cuenta: tres opciones y un comentario que se envía con el menú de compartir. No se guarda en ningún servidor.
+- Configuración para la App Store: idioma español, declaración de cifrado, uso de datos técnicos del sistema y perfil de compilación `production` en `eas.json`.
+- 287 pruebas de la app aprobadas. Pendiente para la versión de tienda: pantalla de inicio propia.
+
 ## 27/12/2026 — MX-62 · Gogo sigue donde iba
 
 - Al cambiar de pestaña, abrir una ventana o salir de la app y volver, Gogo ya no se reinicia: sigue asomado o dormido. La cuenta para asomarse también continúa entre pestañas.

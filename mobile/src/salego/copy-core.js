@@ -27,4 +27,8 @@ function limits(offer){
 }
 // El tipo ya aparece arriba cuando la tarjeta no tiene categoría.
 const cardFooter=card=>[card.tier?card.type:'',card.plan].filter(Boolean).join(' · ');
-module.exports={date,longDate,monthName,monthGrid,groupDigits,plural,todayCount,mineCount,limits,cardFooter};
+// Aviso cuando el catálogo está casi vacío, por ejemplo al cambiar el mes. No promete fechas ni cantidades.
+const catalogNotice=total=>total>=60?null:{title:total?'Estamos actualizando los descuentos':'Los descuentos se están renovando',text:'Muchas promociones terminaron. Las nuevas aparecen aquí apenas las confirmamos en la página oficial de cada banco.'};
+const MOODS=[{id:'bien',label:'Me gustó'},{id:'regular',label:'Más o menos'},{id:'perdido',label:'Me perdí'}];
+const opinion=(mood,note)=>['Mi opinión de la beta de SaleGo',MOODS.find(m=>m.id===mood)?.label,String(note||'').trim()].filter(Boolean).join('\n');
+module.exports={catalogNotice,MOODS,opinion,date,longDate,monthName,monthGrid,groupDigits,plural,todayCount,mineCount,limits,cardFooter};

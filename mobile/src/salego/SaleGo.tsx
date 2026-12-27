@@ -363,7 +363,7 @@ export default function SaleGo(){
       <Text adjustsFontSizeToFit numberOfLines={1} style={{color:active?p.gold:p.ink,fontSize:11,fontWeight:'700'}}>{c.label}</Text></Pressable>})}
     </View>
     <Columns left={<>
-    {!filtered&&ready&&<HomeDiscovery p={p} day={week[0]} hasBanks={personal.bankCount>0} mark={b=><BankMark bank={b} size={22} p={p}/>} onOpen={o=>open(o)} onToday={goToday}/>}
+    {!filtered&&ready&&<HomeDiscovery total={live.length} p={p} day={week[0]} hasBanks={personal.bankCount>0} mark={b=><BankMark bank={b} size={22} p={p}/>} onOpen={o=>open(o)} onToday={goToday}/>}
     </>} right={<>
     {!filtered&&ready&&<QuickActions p={p} items={[{icon:'pin',title:'Cerca de ti',onPress:()=>goNearby()},{icon:'plus',title:'Anotar',onPress:goQuickPurchase},{icon:'upload',title:'Cartola',onPress:()=>goStatement('Inicio')},{icon:'calendar',title:'Agenda',onPress:()=>goAgenda('all','Inicio')}]}/>}
     {!openBeta&&!filtered&&!shoppingCategory&&<MerchantFeed p={p} today={today} uid={authProfile?.uid||''} onLogin={()=>goTab('Mi cuenta')}/>}
@@ -379,10 +379,10 @@ export default function SaleGo(){
     {filtered&&<View style={[styles.row,{justifyContent:'space-between',flexWrap:'wrap'}]}><Label p={p} style={{color:p.gold,flex:1}}>{[bank,...cats,onlyToday?'Hoy':'',card,mine?'Mis bancos':'',ranking?'Ranking':'',q?'“'+q+'”':''].filter(Boolean).join(' · ')}</Label><Pressable accessibilityRole="button" onPress={reset} hitSlop={8}><Label p={p} style={{color:p.muted}}>Limpiar ×</Label></Pressable></View>}
     {filtered&&<Button p={p} title={q.trim()?'Buscar en todo SaleGo':'Mis beneficios'} refIcon={q.trim()?'search':'benefits'} onPress={q.trim()?()=>goGlobalSearch(q.trim()):goBenefitsWithQuery}/>}
     {!filtered&&wallet.campaignNotices(programCampaigns,today).length>0&&<Button p={p} title="Campañas con requisitos" icon="pricetag-outline" onPress={openCampaigns}/>}
-    <View style={[styles.row,{justifyContent:'space-between',gap:8,marginTop:4}]}><Label p={p} style={styles.heading}>{ranking?'Ranking de porcentajes':onlyToday?'Descuentos de hoy':mine?'Tus bancos':filtered?'Resultados':'Explora más descuentos'}</Label><Label p={p} style={{color:p.muted,fontSize:12}}>{displayRows.length} beneficios</Label></View>
+    {(filtered||live.length>0)&&<View style={[styles.row,{justifyContent:'space-between',gap:8,marginTop:4}]}><Label p={p} style={styles.heading}>{ranking?'Ranking de porcentajes':onlyToday?'Descuentos de hoy':mine?'Tus bancos':filtered?'Resultados':'Explora más descuentos'}</Label><Label p={p} style={{color:p.muted,fontSize:12}}>{displayRows.length} beneficios</Label></View>}
     {ranking&&<Hint p={p}>Porcentaje directo publicado, no ahorro garantizado.</Hint>}
     <Grid>{displayRows.slice(0,shown).map(renderCoupon)}</Grid>
-    {!rows.length&&<Panel p={p}><Head p={p}>Sin beneficios para mostrar</Head><Hint p={p}>{filtered?'Prueba otros filtros.':'No hay descuentos revisados esta semana.'}</Hint>{filtered&&<RButton p={p} title="Limpiar filtros" onPress={reset}/>}<RButton p={p} title="Mis beneficios" onPress={()=>goTab('Mis beneficios')}/></Panel>}
+    {!rows.length&&(filtered||live.length>0)&&<Panel p={p}><Head p={p}>Sin beneficios para mostrar</Head><Hint p={p}>{filtered?'Prueba otros filtros.':'No hay descuentos revisados esta semana.'}</Hint>{filtered&&<RButton p={p} title="Limpiar filtros" onPress={reset}/>}<RButton p={p} title="Mis beneficios" onPress={()=>goTab('Mis beneficios')}/></Panel>}
     {displayRows.length>shown&&<Button p={p} title={brief?'Ver los '+displayRows.length+' descuentos':'Mostrar más'} onPress={()=>setLimit(v=>brief?30:v+15)}/>}
     <Columns left={<>
     {!filtered&&ready&&!storageError&&!shoppingCategory&&<DailyOverview p={p} daily={daily} unread={unread.length} actual={monthSummary.saved} onList={goShopping} onNotices={()=>setSheet('notices')} onSavings={()=>goTab('Mi ahorro')} weekSaved={currentWeek?.saved||0} weekCount={currentWeek?.count||0} onWeekly={()=>goTab('Resumen semanal')} assistantPending={assistantPending} onAssistant={()=>goTab('Asistente de ahorro')}/>}

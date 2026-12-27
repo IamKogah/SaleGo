@@ -186,7 +186,7 @@ function Disclosure({p,title,children,sub}:{p:Palette;title:string;children:Reac
 }
 export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,openGogo,goSavings,build,subscriptions,updateSubscriptions,goBenefits,goWallet,goWatch,authProfile,setAuthProfile,businessWorkspace,updateBusiness,audience:chosen,setAudience,openOnboarding,onBusinessJump,authRestoring,authIssue,retryAuth}:{p:Palette;today:string;entries:Entry[];extra:Extra;patch:Patch;theme:ThemeId;openAppearance:()=>void;openGogo?:()=>void;goSavings:()=>void;build:string;subscriptions:Subscriptions;updateSubscriptions:(f:(value:Subscriptions)=>Subscriptions)=>void;goBenefits:()=>void;goWallet:()=>void;goWatch?:()=>void;authProfile:AuthProfile|null;setAuthProfile:(v:AuthProfile|null)=>void;businessWorkspace:BusinessWorkspace;updateBusiness:(f:(v:BusinessWorkspace)=>BusinessWorkspace)=>void;audience:Audience;setAudience:(v:Audience)=>void;openOnboarding?:()=>void;onBusinessJump:(y:number)=>void;authRestoring:boolean;authIssue:string;retryAuth:()=>void}){
  const audience:Audience=openBeta?'personas':chosen;
- const [name,setName]=useState(extra.name),[editingName,setEditingName]=useState(false),[showPlans,setShowPlans]=useState(false),[feedback,setFeedback]=useState(false);
+ const [name,setName]=useState(extra.name),[editingName,setEditingName]=useState(false),[showPlans,setShowPlans]=useState(false),[feedback,setFeedback]=useState(false),[mood,setMood]=useState('');
  const summary=screenCore.summarize(entries,extra.budgets,extra.incomes,today.slice(0,7));
  const person=subscriptionCore.subscriptionView(subscriptions,'personas',today);
  const divide=<View style={{height:1,backgroundColor:p.line}}/>;
@@ -200,6 +200,13 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
    <Row style={{justifyContent:'space-between'}}><Head p={p}>Beta gratis</Head><RefIcon name="gogo" color={p.gold} size={25}/></Row>
    <RText p={p} style={{fontSize:14.5,lineHeight:22}}>Usa todo sin pagar y sin crear una cuenta. Lo que anotes queda solo en este navegador: si borras sus datos o cambias de equipo, se pierde.</RText>
    <RButton p={p} primary title="Compartir SaleGo" icon="share" onPress={()=>void shareText('Prueba SaleGo gratis: descuentos de tus bancos y control de gastos, sin crear una cuenta. '+globalThis.location?.origin)}/>
+   {feedback?<View style={{gap:12}}>
+    <RText p={p} style={{fontWeight:'700'}}>¿Cómo te fue con SaleGo?</RText>
+    <Segments p={p} value={mood} options={copy.MOODS} onChange={setMood}/>
+    <Input p={p} label="¿Qué no entendiste o qué cambiarías?" value={extra.feedback} onChange={v=>patch(x=>({...x,feedback:v}))} maxLength={800}/>
+    <Hint p={p}>Se abre tu menú para compartir: mándasela a quien te invitó.</Hint>
+    <RButton p={p} title="Enviar mi opinión" icon="share" onPress={()=>mood||extra.feedback.trim()?void shareText(copy.opinion(mood,extra.feedback)):Alert.alert('Elige una opción o escribe tu opinión')}/>
+   </View>:<RButton p={p} title="Dar mi opinión" onPress={()=>setFeedback(true)}/>}
   </Panel>:<Segments p={p} value={audience} options={[{id:'personas',label:'Personas'},{id:'negocios',label:'Empresas'}]} onChange={v=>{setAudience(v as 'personas'|'negocios');setShowPlans(false);setFeedback(false);setEditingName(false)}}/>}
   {audience==='personas'&&setup}
   {!openBeta&&<AccountAccess p={p} profile={authProfile} onProfile={setAuthProfile} restoring={authRestoring} restoreIssue={authIssue} retryRestore={retryAuth} compact={audience==='negocios'}/>}
@@ -238,8 +245,8 @@ export function AccountScreen({p,today,entries,extra,patch,theme,openAppearance,
    <Head p={p}>Ayuda y más</Head>
    {!store&&<><NavigationRow p={p} icon="arrow" title="Abrir beta web" subtitle="Acceso independiente" onPress={()=>web()}/>{divide}</>}
    <LegalRow p={p}/>
-   {divide}<NavigationRow p={p} icon="settings" title="Críticas y mejoras" onPress={()=>setFeedback(v=>!v)}/>
-   {feedback&&<><Hint p={p}>{openBeta?'Escríbela y envíasela a quien te compartió SaleGo.':'Tu opinión se guarda como borrador local. Puedes compartirla manualmente.'}</Hint><Input p={p} label="Tu sugerencia" value={extra.feedback} onChange={v=>patch(x=>({...x,feedback:v}))} maxLength={800}/><RButton p={p} title="Compartir sugerencia" onPress={()=>extra.feedback.trim()?void shareText('Sugerencia para SaleGo: '+extra.feedback.trim()):Alert.alert('Escribe tu sugerencia')}/></>}
+   {!openBeta&&<>{divide}<NavigationRow p={p} icon="settings" title="Críticas y mejoras" onPress={()=>setFeedback(v=>!v)}/></>}
+   {!openBeta&&feedback&&<><Hint p={p}>Tu opinión se guarda como borrador local. Puedes compartirla manualmente.</Hint><Input p={p} label="Tu sugerencia" value={extra.feedback} onChange={v=>patch(x=>({...x,feedback:v}))} maxLength={800}/><RButton p={p} title="Compartir sugerencia" onPress={()=>extra.feedback.trim()?void shareText('Sugerencia para SaleGo: '+extra.feedback.trim()):Alert.alert('Escribe tu sugerencia')}/></>}
   </Panel>
  </>
 }

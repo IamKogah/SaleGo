@@ -7,18 +7,19 @@ import {copy} from './copy-types';
 import {Grid} from './layout';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,RefIconName,Segments,IconAction,Empty,ListRow,pressed} from './ReferenceUI';
 
-export function HomeDiscovery({p,day,hasBanks,mark,onOpen,onToday}:{p:Palette;day?:AgendaDay;hasBanks:boolean;mark:(bank:string)=>React.ReactNode;onOpen:(o:Benefit)=>void;onToday:()=>void}){
+export function HomeDiscovery({p,day,total,hasBanks,mark,onOpen,onToday}:{p:Palette;day?:AgendaDay;total:number;hasBanks:boolean;mark:(bank:string)=>React.ReactNode;onOpen:(o:Benefit)=>void;onToday:()=>void}){
  const featured=day?.items[0],count=day?.items.length||0;
- const mine=day?discovery.scopeItems(day.items,'wallet').length:0;
+ const mine=day?discovery.scopeItems(day.items,'wallet').length:0,notice=copy.catalogNotice(total);
  return <Panel p={p} style={{backgroundColor:p.active,borderColor:p.gold,gap:14}}>
-  <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:2}}><Head p={p}>{featured?'Lo mejor de hoy':'Descuentos de hoy'}</Head><Hint p={p}>{copy.todayCount(count)}{count>0&&hasBanks?' · '+copy.mineCount(mine):''}</Hint></View><RefIcon name="ranking" color={p.gold} size={26}/></Row>
+  <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:2}}><Head p={p}>{featured?'Lo mejor de hoy':notice?.title||'Descuentos de hoy'}</Head><Hint p={p}>{!featured&&notice?'Vuelve en unos días':copy.todayCount(count)}{count>0&&hasBanks?' · '+copy.mineCount(mine):''}</Hint></View><RefIcon name="ranking" color={p.gold} size={26}/></Row>
   {featured?<>
    <Pressable accessibilityRole="button" accessibilityLabel={featured.offer.name.trim()+', '+featured.offer.discount+', '+featured.offer.bank} onPress={()=>onOpen(featured.offer)} style={pressed({gap:10})}>
     <Row style={{gap:12}}><View style={{flex:1,gap:6}}><RText p={p} style={{fontSize:21,lineHeight:26,fontWeight:'800',letterSpacing:-.5}}>{featured.offer.name.trim()}</RText><Row style={{gap:7}}>{mark(featured.offer.bank)}<RText p={p} style={{flex:1,fontSize:13.5}}>{featured.offer.bank}{featured.wallet?' · Está en tu billetera':''}</RText></Row></View><RText p={p} style={{maxWidth:'46%',fontSize:featured.offer.discount.length>6?22:46,lineHeight:featured.offer.discount.length>6?27:50,fontWeight:'800',color:p.gold,letterSpacing:-1.5,textAlign:'right'}}>{featured.offer.discount}</RText></Row>
     <RText p={p} style={{fontSize:13,lineHeight:19}}>{copy.limits(featured.offer)}</RText>
    </Pressable>
    <Row><RButton p={p} title="Ver beneficio" primary onPress={()=>onOpen(featured.offer)} style={{flex:1}}/><RButton p={p} title={'Ver los '+count+' de hoy'} onPress={onToday} style={{flex:1}}/></Row>
-  </>:<Hint p={p}>Puedes consultar otros días en la agenda o revisar el catálogo y las fuentes oficiales.</Hint>}
+  </>:<Hint p={p}>{notice?.text||'Puedes consultar otros días en la agenda o revisar el catálogo y las fuentes oficiales.'}</Hint>}
+  {!!featured&&!!notice&&<Hint p={p}>{notice.text}</Hint>}
  </Panel>;
 }
 export function QuickActions({p,items}:{p:Palette;items:{icon:RefIconName;title:string;onPress:()=>void}[]}){
