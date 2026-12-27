@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-60 · Gogo se queda dormido
+
+- Tras 30 segundos sin usarlo, Gogo se duerme en su lugar: ojos cerrados, brazo abajo, respiración lenta y «z z z» con el color de la apariencia. Se despierta al tocarlo o arrastrarlo.
+- Ya no se corre hacia un lado al quedar inactivo ni al deslizar la pantalla; al deslizar solo se vuelve transparente un momento.
+- Funciona con todos sus trajes. Con las animaciones apagadas se ve dormido, pero quieto. La animación para sola cerca de un minuto después para cuidar la batería.
+- En ajustes, «Modo discreto» ahora se llama «Siesta de Gogo».
+- 285 pruebas de la app aprobadas. Falta verlo en iPhone.
+
 ## 27/12/2026 — MX-59 · Liquid Glass en todas las apariencias
 
 - El fundador notó que las apariencias de temporada perdían el vidrio. Vuelve la barra de Apple en iPhone con iOS 26 o superior, con el color de cada apariencia y el paisaje detrás.

@@ -78,7 +78,7 @@ const unit=n=>typeof n==='number'&&Number.isFinite(n)?clamp(n,0,1):1;
 // Migrate free-floating MX-41 positions to the nearest edge. Exact ties go right.
 const side=n=>unit(n)<.5?0:1;
 const cleanPosition=value=>({x:side(value?.x),y:unit(value?.y)});
-const FLOAT_SIZE=56, VISUAL_SIZE=54, PEEK_DISTANCE=12, TIP_DELAY=5000, TIP_DURATION=16000, IDLE_DELAY=30000;
+const FLOAT_SIZE=56, VISUAL_SIZE=54, TIP_DELAY=5000, TIP_DURATION=16000, IDLE_DELAY=30000;
 const metric=n=>typeof n==='number'&&Number.isFinite(n)?Math.max(0,n):0;
 function floatBounds({width,height,left=0,right=0,top=0,bottom=0,size=64}={}){
  const minX=metric(left),minY=metric(top),maxX=metric(width)-metric(right)-metric(size),maxY=metric(height)-metric(bottom)-metric(size);
@@ -178,4 +178,4 @@ function tipPlacement(bounds,position,height=148){
  return {x:left?base.x+FLOAT_SIZE+8:base.x-width-8,y,width};
 }
 
-module.exports={basicLooks,seasonalLooks,weeklyMissions,weekRewards,cleanMissions,missionsFor,recordMission,FLOAT_SIZE,VISUAL_SIZE,PEEK_DISTANCE,TIP_DELAY,TIP_DURATION,IDLE_DELAY,smartTips,nextTip,markTip,tipPlacement,unlocks,clean,achievements,reconcile,choose,message,cleanPosition,floatBounds,floatPoint,clampPoint,floatPosition,showFloating};
+module.exports={basicLooks,seasonalLooks,weeklyMissions,weekRewards,cleanMissions,missionsFor,recordMission,FLOAT_SIZE,VISUAL_SIZE,TIP_DELAY,TIP_DURATION,IDLE_DELAY,smartTips,nextTip,markTip,tipPlacement,unlocks,clean,achievements,reconcile,choose,message,cleanPosition,floatBounds,floatPoint,clampPoint,floatPosition,showFloating};

@@ -13,7 +13,7 @@ export type GogoMissionState={week:string;done:GogoMissionId[];weeks:string[]};
 export type GogoLook={id:GogoOutfit;label:string;description:string};
 export type GogoMission={id:GogoMissionId;label:string;description:string;action:string;done:boolean};
 export type GogoMissionView={start:string;end:string;items:GogoMission[];complete:number;total:number;completedWeeks:number;rewards:GogoAchievement[]};
-export type GogoMood='wave'|'celebrate'|'think'|'discover';
+export type GogoMood='wave'|'celebrate'|'think'|'discover'|'sleep';
 export type GogoPosition={x:number;y:number};
 export type GogoBounds={minX:number;maxX:number;minY:number;maxY:number};
 export type GogoState={outfit:GogoOutfit;unlocked:GogoReward[];motion:boolean;floating:boolean;position:GogoPosition;smartTips:boolean;discreet:boolean;tipDay:string;tipKeys:string[];missions:GogoMissionState};
@@ -23,7 +23,7 @@ export type GogoSmartTip={key:string;mood:GogoMood;title:string;message:string;l
 export const gogoCore:{
  basicLooks:GogoLook[]; seasonalLooks:GogoLook[];
  missionsFor:(state:unknown,today:string)=>GogoMissionView; recordMission:(state:unknown,action:GogoMissionId,today:string)=>GogoState; cleanMissions:(value:unknown)=>GogoMissionState;
- FLOAT_SIZE:number; VISUAL_SIZE:number; PEEK_DISTANCE:number; TIP_DELAY:number; TIP_DURATION:number; IDLE_DELAY:number;
+ FLOAT_SIZE:number; VISUAL_SIZE:number; TIP_DELAY:number; TIP_DURATION:number; IDLE_DELAY:number;
  smartTips:(input:{today:string;schedule:ScheduledPurchase[];items:ShoppingItem[];offers:Benefit[];saved:string[];recommendations:Recommendation[];goal:number|null;actual:number})=>GogoSmartTip[];
  nextTip:(state:unknown,tips:GogoSmartTip[],today:string)=>GogoSmartTip|null;
  markTip:(state:unknown,tip:GogoSmartTip,today:string)=>GogoState;

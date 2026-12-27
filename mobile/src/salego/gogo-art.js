@@ -35,7 +35,8 @@ function svg(p,outfit='theme',mood='wave',blink=false){
  s+=stroke('M77 231l14 2M150 230l12 2',face,3);
  // Arms behind the torso, round integrated mitten hands.
  s+=path('M66 116Q35 113 23 139Q17 157 36 168Q55 173 65 155Q67 143 79 143Z',top);
- s+=path(mood==='celebrate'?'M157 117Q180 89 194 49Q201 31 216 40Q232 48 221 67Q211 103 181 132Z':'M157 122Q189 97 199 76Q204 60 217 62Q236 66 230 83Q213 119 180 147Z',top);
+ const asleep=mood==='sleep';
+ s+=path(asleep?'M160 118Q190 122 206 146Q216 162 203 174Q188 182 178 168Q168 150 152 146Z':mood==='celebrate'?'M157 117Q180 89 194 49Q201 31 216 40Q232 48 221 67Q211 103 181 132Z':'M157 122Q189 97 199 76Q204 60 217 62Q236 66 230 83Q213 119 180 147Z',top);
  // Upper ribbon curves into the S stripe; lower section completes the rounded form.
  s+=path('M45 123C28 105 40 67 66 48C94 26 133 18 159 26C190 36 197 60 189 85C180 114 150 125 122 132C105 137 106 143 120 149C135 155 138 163 122 172C103 182 64 177 46 158C38 150 38 135 45 123Z',top);
  s+=path('M51 155C71 174 100 178 119 170C135 163 133 157 119 151C103 143 103 136 123 130C151 121 171 114 184 98C211 111 219 138 208 166C194 200 160 215 119 218C76 224 43 207 35 184C32 174 40 162 51 155Z',bottom);
@@ -43,7 +44,9 @@ function svg(p,outfit='theme',mood='wave',blink=false){
  s+=ellipse(39,149,20,22,top);
  s+=stroke('M29 132Q41 128 49 136',face,3);
  // Eyes, brows and mouth change with context, without changing branding.
- if(blink){
+ if(asleep){
+  s+=stroke('M106 64Q117 75 128 64M142 56Q153 67 164 56',face,5);
+ }else if(blink){
   s+=stroke('M109 65Q117 70 125 65M145 57Q153 62 161 57',face,4);
  }else if(mood==='celebrate'){
   s+=stroke('M110 62Q119 48 128 61M148 53Q158 39 166 52',face,6);
@@ -52,12 +55,12 @@ function svg(p,outfit='theme',mood='wave',blink=false){
   s+=ellipse(mood==='think'?113:121,66,5,10,top)+ellipse(mood==='think'?149:157,58,5,10,top);
   s+=stroke('M107 44Q117 37 125 42M143 35Q153 30 161 34',face,4);
  }
- s+=mood==='think'?stroke('M130 97Q139 92 145 96',smile,5):path('M120 90Q136 98 151 85Q156 86 153 93Q145 108 132 103Q123 101 120 90Z',smile);
+ s+=asleep?ellipse(137,93,6.5,5,smile):mood==='think'?stroke('M130 97Q139 92 145 96',smile,5):path('M120 90Q136 98 151 85Q156 86 153 93Q145 108 132 103Q123 101 120 90Z',smile);
  // Garments follow the existing tilted crown/torso; lenses are transparent so
  // facial expressions remain visible. All carried props share the moving wrist.
  // The local mitten layer in front of each prop makes the grip read naturally.
  const frame='#36363B',cream='#FAF6EE',butter='#E9BD70',ink='#171719';
- const hand=mood==='celebrate'?{x:209,y:49}:{x:214,y:76};
+ const hand=asleep?{x:206,y:164}:mood==='celebrate'?{x:209,y:49}:{x:214,y:76};
  const group=(x,y,content)=>'<g transform="translate('+x+' '+y+')">'+content+'</g>';
  const grip=path('M-15 4C-13 -1 -9 -5 -4 -4Q3 -3 2 1Q1 4 -5 5Q1 5 0 9Q-2 13 -8 12Q-13 11 -15 8Z',top)+stroke('M-9 -1Q-6 -3 -3 -2',face,2);
  const held=content=>group(hand.x,hand.y,content+grip);

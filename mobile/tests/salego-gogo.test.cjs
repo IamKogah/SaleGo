@@ -206,7 +206,7 @@ test('MX-42 bubble fits safe-area interior on either side or stays hidden when s
  }
  assert.equal(gogo.tipPlacement({minX:10,maxX:150,minY:10,maxY:250},{x:1,y:1}),null);
  assert.equal(gogo.tipPlacement(b,{x:1,y:1},900),null);
- assert.ok(gogo.VISUAL_SIZE<=55&&gogo.FLOAT_SIZE>=44&&gogo.FLOAT_SIZE-gogo.PEEK_DISTANCE>=44);
+ assert.ok(gogo.VISUAL_SIZE<=55&&gogo.FLOAT_SIZE>=44);
 });
 test('MX-42 blinking leaves original accessories and palette intact',()=>{
  const p=theme.resolveTheme('light');
@@ -332,4 +332,17 @@ test('MX-58 cada apariencia del año viste a Gogo con su propio traje y los colo
   }
  }
  assert.equal(used.size,10);
+});
+test('MX-60 Gogo dormido cierra los ojos y baja el brazo en todos los trajes, sin perder su forma',()=>{
+ for(const id of ['light','dark','christmas','new-year','halloween','retro']){
+  const p=theme.resolveTheme(id);
+  for(const look of [...gogo.basicLooks,...gogo.seasonalLooks].map(l=>l.id)){
+   const awake=art.svg(p,look,'wave'),asleep=art.svg(p,look,'sleep');
+   assert.notEqual(awake,asleep);assert.ok(asleep.includes('M106 64Q117 75 128 64')&&!asleep.includes('M107 44Q117 37 125 42'));
+   assert.ok(asleep.includes('M45 123C28 105 40 67 66 48')&&!/NaN|undefined/.test(asleep));
+   assert.equal((asleep.match(/<g /g)||[]).length,(asleep.match(/<\/g>/g)||[]).length);
+  }
+ }
+ const float=require('node:fs').readFileSync(require('node:path').join(__dirname,'../src/salego/GogoFloating.tsx'),'utf8');
+ assert.ok(!/peek|PEEK/.test(float));assert.ok(!/tuck\.interpolate\([^)]*\)[^}]*translateX/.test(float));
 });
