@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-59 · Liquid Glass en todas las apariencias
+
+- El fundador notó que las apariencias de temporada perdían el vidrio. Vuelve la barra de Apple en iPhone con iOS 26 o superior, con el color de cada apariencia y el paisaje detrás.
+- La letra de la barra es la de Apple. En la web, Android e iOS anterior sigue la barra dibujada.
+- Pruebas 284/284 (1 nueva), tipos sin errores y compilación de iPhone correcta. El vidrio solo se puede comprobar en un iPhone real.
+
 ## 27/12/2026 — MX-58 · Un traje de Gogo para cada apariencia
 
 - A pedido del fundador, Gogo toma los colores del logo de cada apariencia y usa un traje propio en las doce.

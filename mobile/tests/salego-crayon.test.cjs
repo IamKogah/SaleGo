@@ -70,3 +70,7 @@ test('MX-56 las pantallas usan las cajas dibujables y los logos de bancos quedan
  for(const f of fs.readdirSync(folder).filter(f=>f!=='LICENCIAS.txt'))assert.ok(used.includes(f),'sobra '+f);
  const notes=fs.readFileSync(path.join(folder,'LICENCIAS.txt'),'utf8');for(const n of ['finger-paint','gochi-hand','schoolbell','courgette','satisfy','permanent-marker','bubblegum-sans','architects-daughter','sniglet','londrina-solid','creepster','press-start-2p','vt323'])assert.ok(notes.includes('===== '+n),n);
 });
+test('MX-59 la barra con Liquid Glass de Apple se usa en todas las apariencias',()=>{
+ const app=fs.readFileSync(path.join(dir,'SaleGo.tsx'),'utf8'),bar=fs.readFileSync(path.join(dir,'TabBarSurface.tsx'),'utf8');
+ assert.match(app,/\{nativeTabBar\?<NativeTabBar p=\{p\}/);assert.match(bar,/tabBarTintColor:p\.gold/);assert.ok(!/standardAppearance|scrollEdgeAppearance|tabBarBackgroundColor/.test(bar));
+});

@@ -10,6 +10,8 @@ import type {Palette} from './theme-types';
 // El sistema dibuja la cápsula, la burbuja que se arrastra y la refracción, y
 // respeta «Reducir transparencia». En iPad Apple la ubica arriba, así que allí,
 // en Android, web e iOS anterior se conserva la barra propia.
+// Se usa en todas las apariencias, también las de temporada: solo cambia el color. No se le pasa una
+// apariencia propia (fondo o letra), porque eso puede reemplazar el vidrio de Apple.
 export const nativeTabBar=Platform.OS==='ios'&&!Platform.isPad&&isLiquidGlassAvailable();
 export type NativeTab={key:string;symbol:string;selectedSymbol:string};
 
