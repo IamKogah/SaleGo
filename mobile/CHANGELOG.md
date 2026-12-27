@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-50 · Lectura y uso para todas las edades
+
+- Letra grande: todo el texto pasa por `text.tsx`, que sigue el tamaño del teléfono hasta 1,5 veces. El monto del cupón y las pestañas tienen un límite menor para no cortarse.
+- Lectores de pantalla: títulos de pantalla y de sección, pestañas agrupadas, ventanas con nombre (web) y botones de cierre identificados.
+- El botón de cerrar y «Todos» de Tus bancos miden al menos 44 puntos.
+- Revisión con axe-core en 17 vistas y cuatro apariencias: sin fallas de contraste detectadas; axe no evalúa por completo el texto sobre degradados. Las fallas graves o críticas pasan de 4 tipos a 0. Queda un aviso moderado: la barra inferior no está marcada como navegación.
+- Pruebas 269/269 (1 nueva), tipos sin errores, compilación web e iPhone correctas; recorridos del comercio y de cartolas correctos. La letra grande se simuló en navegador: falta comprobarla en iPhone, igual que VoiceOver. Sin dependencias nuevas, cobros ni despliegue.
+
 ## 26/12/2026 — MX-49 · Rutpay y búsqueda de enero
 
 - Se revisaron fuentes oficiales de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago buscando enero de 2027. Al 26/12 no se encontró un calendario de enero publicado por ninguno. No se extendió ninguna fecha.

@@ -1,5 +1,6 @@
 import React,{useMemo,useState} from 'react';
-import {ActivityIndicator,Pressable,TextInput,View} from 'react-native';
+import {ActivityIndicator,Pressable,View} from 'react-native';
+import {TextInput} from './text';
 import {Alert} from './alert';
 import {Palette,Panel,Head,Hint,RText,RButton,Row,Segments,Choice,RefIcon,ui} from './ReferenceUI';
 import {Check} from './LegalTexts';

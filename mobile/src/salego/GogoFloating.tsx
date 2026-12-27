@@ -1,5 +1,6 @@
 import React,{useCallback,useEffect,useMemo,useState} from 'react';
-import {Animated,Easing,Keyboard,PanResponder,Platform,Pressable,StyleSheet,Text,View} from 'react-native';
+import {Animated,Easing,Keyboard,PanResponder,Platform,Pressable,StyleSheet,View} from 'react-native';
+import {Text} from './text';
 import type {Palette} from './ReferenceUI';
 import {GogoMascot,useGogoForeground,useGogoMotion} from './Gogo';
 import {gogoCore,GogoPosition,GogoSmartTip,GogoState} from './gogo-types';

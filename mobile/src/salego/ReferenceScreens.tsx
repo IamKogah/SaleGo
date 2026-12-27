@@ -1,5 +1,6 @@
 import React,{useState} from 'react';
-import {Linking,Pressable,Share,Text,TextInput,View} from 'react-native';
+import {Linking,Pressable,Share,View} from 'react-native';
+import {Text,TextInput} from './text';
 import {Alert} from './alert';
 import {Columns,Grid} from './layout';
 import {DateField} from './DateField';

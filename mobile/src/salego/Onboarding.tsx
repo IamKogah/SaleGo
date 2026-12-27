@@ -1,5 +1,7 @@
 import React,{useMemo,useState} from 'react';
-import {Platform,Keyboard,Modal,Pressable,ScrollView,TextInput,View} from 'react-native';
+import {useDialogName} from './a11y';
+import {Platform,Keyboard,Modal,Pressable,ScrollView,View} from 'react-native';
+import {TextInput} from './text';
 import {Hint,Palette,RButton,RefIcon,RefIconName,RText,Row,ui,pressed} from './ReferenceUI';
 import {Audience,OnboardingDraft,onboardingCore} from './onboarding-types';
 import type {Program} from './wallet-types';
@@ -23,12 +25,13 @@ export default function Onboarding({p,top,bottom,allBanks,banks,programs,selecte
  const point=(icon:RefIconName,title:string,text:string)=><Row style={{gap:14}}><View style={{width:46,height:46,borderRadius:23,alignItems:'center',justifyContent:'center',backgroundColor:p.active}}><RefIcon name={icon} color={p.gold} size={22}/></View><View style={{flex:1,gap:2}}><RText p={p} style={{fontSize:15.5,fontWeight:'800'}}>{title}</RText><Hint p={p}>{text}</Hint></View></Row>;
  const programList=(kind:Program['kind'])=>programs.filter(o=>o.kind===kind&&onboardingCore.matches([o.name,o.program,o.region].join(' '),query));
  const primary=step===0?'Empezar':step===STEPS-1?(today?'Ver mis '+copy.plural(today,'descuento de hoy','descuentos de hoy'):'Entrar a SaleGo'):'Continuar';
+ useDialogName('Bienvenida a SaleGo');
  return <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={()=>step?go(step-1):onClose()}>
   <View {...(Platform.OS==='web'?{tabIndex:-1 as const}:null)} style={{outlineWidth:0,flex:1,backgroundColor:p.bg,paddingTop:Math.max(top,12),paddingBottom:Math.max(bottom,12)}}>
    <View style={{width:'100%',maxWidth:560,alignSelf:'center',flex:1}}>
     <Row style={{paddingHorizontal:16,minHeight:52,gap:12}}>
      {step>0?<Pressable accessibilityRole="button" accessibilityLabel="Paso anterior" onPress={()=>go(step-1)} style={pressed({width:44,height:44,alignItems:'center',justifyContent:'center'},.92)}><RefIcon name="left" color={p.ink} size={23}/></Pressable>:<View style={{width:44}}/>}
-     <View accessible accessibilityLabel={`Paso ${step+1} de ${STEPS}`} style={{flex:1,flexDirection:'row',gap:6}}>{Array.from({length:STEPS},(_,i)=><View key={i} style={{flex:1,height:4,borderRadius:2,backgroundColor:i<=step?p.gold:p.line}}/>)}</View>
+     <View accessible accessibilityRole="image" accessibilityLabel={`Paso ${step+1} de ${STEPS}`} style={{flex:1,flexDirection:'row',gap:6}}>{Array.from({length:STEPS},(_,i)=><View key={i} style={{flex:1,height:4,borderRadius:2,backgroundColor:i<=step?p.gold:p.line}}/>)}</View>
      <Pressable accessibilityRole="button" onPress={()=>{Keyboard.dismiss();onSkip()}} style={pressed({minWidth:44,height:44,alignItems:'center',justifyContent:'center'})}><RText p={p} style={{fontSize:14.5,fontWeight:'700',color:p.muted}}>Omitir</RText></Pressable>
     </Row>
     <ScrollView key={step} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false} contentContainerStyle={{flexGrow:1,paddingHorizontal:22,paddingTop:14,paddingBottom:26,gap:22}}>

@@ -1,5 +1,6 @@
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
-import {Linking,Platform,Pressable,TextInput,View} from 'react-native';
+import {Linking,Platform,Pressable,View} from 'react-native';
+import {TextInput} from './text';
 import * as Location from 'expo-location';
 import {Alert} from './alert';
 import {Columns,useWide} from './layout';

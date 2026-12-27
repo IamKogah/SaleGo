@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Text,View} from 'react-native';
+import {View} from 'react-native';
+import {Text} from './text';
 import type {MapProps,Region} from './nearby-types';
 // La web usa Leaflet y OpenStreetMap, que ya sirve la beta desde el mismo sitio.
 let library:Promise<any>|null=null;

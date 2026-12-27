@@ -1,4 +1,5 @@
 import React,{useState} from 'react';
+import {useDialogName} from './a11y';
 import {Modal,Pressable,ScrollView,View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Ionicons} from '@expo/vector-icons';
@@ -7,6 +8,7 @@ import {LegalDoc,legal} from './legal-types';
 
 function LegalModal({p,doc,onChange,onClose}:{p:Palette;doc:LegalDoc;onChange:(v:LegalDoc)=>void;onClose:()=>void}){
  const insets=useSafeAreaInsets(),item=legal.DOCS[doc];
+ useDialogName('Textos legales');
  return <Modal visible animationType="slide" onRequestClose={onClose}><View style={{flex:1,backgroundColor:p.bg,paddingTop:insets.top+8}}>
   <Row style={{justifyContent:'space-between',paddingHorizontal:16,paddingBottom:10}}><RText p={p} style={{flex:1,fontSize:21,fontWeight:'800'}}>{item.title}</RText><Pressable accessibilityRole="button" accessibilityLabel="Cerrar textos legales" onPress={onClose} style={{minWidth:44,minHeight:44,alignItems:'flex-end',justifyContent:'center'}}><Ionicons name="close-circle-outline" size={28} color={p.ink}/></Pressable></Row>
   <View style={{paddingHorizontal:16}}><Segments p={p} value={doc} options={(Object.keys(legal.DOCS) as LegalDoc[]).map(id=>({id,label:legal.DOCS[id].label}))} onChange={v=>onChange(v as LegalDoc)}/></View>

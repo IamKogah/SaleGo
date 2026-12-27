@@ -1,5 +1,6 @@
 import React,{useState} from 'react';
-import {Pressable,TextInput,View} from 'react-native';
+import {Pressable,View} from 'react-native';
+import {TextInput} from './text';
 import {Alert} from './alert';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,Input,Choice,Segments,NavigationRow,Empty,pressed} from './ReferenceUI';
 import {core} from './types';

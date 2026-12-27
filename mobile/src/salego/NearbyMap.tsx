@@ -1,5 +1,6 @@
 import React,{useEffect,useRef} from 'react';
-import {Text,View} from 'react-native';
+import {View} from 'react-native';
+import {Text} from './text';
 import MapView,{Marker} from 'react-native-maps';
 import type {MapProps} from './nearby-types';
 // iPhone usa Apple Maps, sin clave ni costo. Android usa Google Maps: en Expo Go funciona sin clave propia.

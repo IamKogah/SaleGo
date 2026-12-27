@@ -1,5 +1,6 @@
 import React from 'react';
-import {Platform,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
+import {Platform,Pressable,ScrollView,View,useWindowDimensions} from 'react-native';
+import {Text} from './text';
 import {Palette,RefIcon,RefIconName} from './ReferenceUI';
 
 // Solo la web en pantallas grandes. En teléfonos y en la app todo queda en una columna, en el mismo orden.
@@ -22,6 +23,6 @@ export function Sidebar({p,logo,main,more,footer}:{p:Palette;logo:React.ReactNod
  const line=<View style={{height:1,backgroundColor:p.line,marginVertical:10}}/>;
  return <View style={{width:236,borderRightWidth:1,borderColor:p.line,backgroundColor:p.surface}}><ScrollView contentContainerStyle={{flexGrow:1,padding:14,gap:3}} showsVerticalScrollIndicator={false}>
   <View style={{paddingHorizontal:8,paddingTop:6,paddingBottom:16}}>{logo}</View>
-  {main.map(x=>row(x,true))}{line}{more.map(x=>row(x,false))}<View style={{flex:1}}/>{line}{footer.map(x=>row(x,false))}
+  <View accessibilityRole="tablist" style={{gap:3}}>{main.map(x=>row(x,true))}</View>{line}{more.map(x=>row(x,false))}<View style={{flex:1}}/>{line}{footer.map(x=>row(x,false))}
  </ScrollView></View>;
 }

@@ -778,3 +778,10 @@ test('MX-39 fechas legibles, calendario y montos con puntos',()=>{
  }
  for(const [raw,shown] of [['','']  ,['0','0'],['950','950'],['1500000','1.500.000'],['0012000','12.000'],['12a34','1.234']])assert.equal(c.groupDigits(raw),shown);
 });
+test('MX-50 todo el texto pasa por el componente con límite de tamaño',()=>{
+ const fs=require('node:fs'),path=require('node:path'),dir=path.join(__dirname,'../src/salego');
+ for(const f of fs.readdirSync(dir).filter(f=>f.endsWith('.tsx')&&f!=='text.tsx')){
+  const m=fs.readFileSync(path.join(dir,f),'utf8').match(/import \{([^}]*)\} from 'react-native';/);
+  assert.ok(!m||!m[1].split(',').map(x=>x.trim()).some(x=>x==='Text'||x==='TextInput'),f);
+ }
+});

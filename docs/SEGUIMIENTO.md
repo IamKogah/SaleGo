@@ -46,6 +46,7 @@
 - [x] MX-47: topes visibles, Para ti, comparador, comercios y resumen semanal. Falta publicarlo en la beta y probarlo en iPhone.
 - [x] MX-48: el panel avisa si la carpeta quedó a medias y termina con un resumen de descuentos por banco. Falta ejecutarlo en Windows.
 - [x] MX-49: cinco beneficios de Rutpay cargados.
+- [x] MX-50: letra grande, lectores de pantalla y tamaño de botones. Falta probarlo en iPhone.
 - [ ] Cargar las promociones de enero de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago. Al 26/12 aún no estaban publicadas; revisar el 2 de enero.
 
 **Propuesta Gogo (pendiente de aprobación):** ampliar Emotions y Coach tras validar MX-43. Mensajes discretos, datos verificados, sin incentivo a gastar.
