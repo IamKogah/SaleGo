@@ -10,7 +10,7 @@ export const WIDE=1000;
 export function useWide(){const {width}=useWindowDimensions();return Platform.OS==='web'&&width>=WIDE}
 export function Columns({left,right,ratio=1}:{left:React.ReactNode;right:React.ReactNode;ratio?:number}){
  if(!useWide())return <>{left}{right}</>;
- return <View style={{flexDirection:'row',alignItems:'flex-start',gap:16}}><View style={{flex:ratio,minWidth:0,gap:12}}>{left}</View><View style={{flex:1,minWidth:0,gap:12}}>{right}</View></View>;
+ return <View style={{flexDirection:'row',alignItems:'stretch',gap:16}}><View style={{flex:ratio,minWidth:0,gap:12}}>{left}</View><View style={{flex:1,minWidth:0,gap:12}}>{right}</View></View>;
 }
 export function Grid({children}:{children:React.ReactNode}){
  const wide=useWide(),{width}=useWindowDimensions(),n=width>=1440?3:2;

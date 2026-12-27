@@ -4,13 +4,13 @@ import {Pressable,View} from './drawn';
 import {core,Benefit} from './types';
 import {discovery,AgendaDay,AgendaItem,AgendaScope} from './discovery-types';
 import {copy} from './copy-types';
-import {Grid} from './layout';
+import {Grid,useWide} from './layout';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon,RefIconName,Segments,IconAction,Empty,ListRow,pressed} from './ReferenceUI';
 
 export function HomeDiscovery({p,day,total,hasBanks,mark,onOpen,onToday}:{p:Palette;day?:AgendaDay;total:number;hasBanks:boolean;mark:(bank:string)=>React.ReactNode;onOpen:(o:Benefit)=>void;onToday:()=>void}){
  const featured=day?.items[0],count=day?.items.length||0;
  const mine=day?discovery.scopeItems(day.items,'wallet').length:0,notice=copy.catalogNotice(total);
- return <Panel p={p} style={{backgroundColor:p.active,borderColor:p.gold,gap:14}}>
+ return <Panel p={p} style={{backgroundColor:p.active,borderColor:p.gold,gap:14,...(useWide()?{flexGrow:1,justifyContent:'space-between' as const}:{})}}>
   <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:2}}><Head p={p}>{featured?'Lo mejor de hoy':notice?.title||'Descuentos de hoy'}</Head><Hint p={p}>{!featured&&notice?'Vuelve en unos días':copy.todayCount(count)}{count>0&&hasBanks?' · '+copy.mineCount(mine):''}</Hint></View><RefIcon name="ranking" color={p.gold} size={26}/></Row>
   {featured?<>
    <Pressable accessibilityRole="button" accessibilityLabel={featured.offer.name.trim()+', '+featured.offer.discount+', '+featured.offer.bank} onPress={()=>onOpen(featured.offer)} style={pressed({gap:10})}>
@@ -23,7 +23,8 @@ export function HomeDiscovery({p,day,total,hasBanks,mark,onOpen,onToday}:{p:Pale
  </Panel>;
 }
 export function QuickActions({p,items}:{p:Palette;items:{icon:RefIconName;title:string;onPress:()=>void}[]}){
- return <Row style={{gap:4,alignItems:'flex-start'}}>{items.map(x=><IconAction key={x.title} p={p} {...x}/>)}</Row>;
+ const wide=useWide();
+ return <Row style={{gap:4,alignItems:'flex-start'}}>{items.map(x=><IconAction key={x.title} p={p} tone={wide?p.surface:undefined} {...x}/>)}</Row>;
 }
 
 const weekday=(date:string)=>['dom','lun','mar','mié','jue','vie','sáb'][new Date(date+'T12:00:00Z').getUTCDay()];

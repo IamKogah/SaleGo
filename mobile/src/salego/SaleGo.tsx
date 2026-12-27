@@ -337,7 +337,9 @@ export default function SaleGo(){
 
  const scenery=<FestiveScene p={p} width={wide?screen.width-236:screen.width}/>;
  const topColor=p.craft?p.bg:p.headerGradient[0];useEffect(()=>pageColor(topColor),[topColor]);
- const background=p.craft?scenery:<><LinearGradient pointerEvents="none" colors={p.headerGradient} locations={[0,.18,.38,.55,.77,1]} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:300}}/>{!!p.scene&&scenery}</>;
+ // En teléfonos el color parte bajo la hora, para no cortar la barra de Safari. En computador nace desde el borde superior.
+ const glow=wide?{colors:[p.headerGradient[2],p.headerGradient[3],p.bg] as const,locations:[0,.35,1] as const,height:340}:{colors:p.headerGradient,locations:[0,.18,.38,.55,.77,1] as const,height:300};
+ const background=p.craft?scenery:<><LinearGradient pointerEvents="none" colors={glow.colors} locations={glow.locations} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:glow.height}}/>{!!p.scene&&scenery}</>;
  const wideTab=(['Inicio','Mi ahorro','Cerca de ti','Mis beneficios','Favoritos','Agenda'] as Tab[]).includes(tab);
  const sideMore:SideItem[]=[
   {id:'Buscar',label:'Buscar',icon:'search',onPress:()=>goGlobalSearch()},
@@ -357,7 +359,7 @@ export default function SaleGo(){
   tuckTimer.current=setTimeout(()=>{tuckTimer.current=null;move(0)},700);
  };
  useDialogName(sheet==='detail'?'Beneficio':sheet==='filters'?'Filtros':sheet==='categories'?'Categorías':sheet==='notices'?'Avisos':sheet==='appearance'?'Apariencia':sheet==='gogo'?'Gogo':'Menú',sheet!==null);
- const content=<ScrollView {...mainArea} ref={scroll} key={tab} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} onScroll={tuckGogo} scrollEventThrottle={100} contentContainerStyle={{paddingTop:insets.top+(wide?28:8),paddingBottom:insets.bottom+(wide?40:89)+(gogoActive.floating?62:0),paddingHorizontal:wide?28:14,gap:wide?16:12,maxWidth:wide?(wideTab?1240:800):700,width:'100%',alignSelf:'center'}}>
+ const content=<ScrollView {...mainArea} ref={scroll} key={tab} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} onScroll={tuckGogo} scrollEventThrottle={100} contentContainerStyle={{paddingTop:insets.top+(wide?28:8),paddingBottom:insets.bottom+(wide?40:89)+(gogoActive.floating?62:0),paddingHorizontal:wide?28:14,gap:wide?16:12,maxWidth:wide?(wideTab?1400:800):700,width:'100%',alignSelf:'center'}}>
    {!wide&&<View style={[styles.row,{justifyContent:'space-between'}]}>
     <SvgXml xml={logoXml} width={tab==='Inicio'?145:111} height={tab==='Inicio'?50:38}/>
     <View style={[styles.row,{gap:8}]}>
@@ -377,8 +379,8 @@ export default function SaleGo(){
     </View>
     <View style={{flexDirection:'row',gap:7}}>
      {categories.map(c=>{const active=c.values.some(v=>cats.includes(v))||(c.label==='Más'&&cats.some(v=>!categories.some(k=>k.values.includes(v))));return <Pressable key={c.label} accessibilityRole="button" accessibilityState={{selected:active}} onPress={()=>c.label==='Más'?setSheet('categories'):setCats(active?[]:c.values)} style={{flex:1,alignItems:'center',gap:6}}>
-      <View style={{height:48,width:'100%',borderRadius:13,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:active?p.active:p.surface,alignItems:'center',justifyContent:'center'}}><RefIcon name={c.icon} color={active?p.gold:p.ink} size={23}/></View>
-      <Text adjustsFontSizeToFit numberOfLines={1} style={{color:active?p.gold:p.ink,fontSize:11,fontWeight:'700'}}>{c.label}</Text></Pressable>})}
+      <View style={{height:48,width:'100%',borderRadius:13,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:active?p.active:p.surface,flexDirection:'row',gap:10,alignItems:'center',justifyContent:'center'}}><RefIcon name={c.icon} color={active?p.gold:p.ink} size={23}/>{wide&&<Text style={{color:active?p.gold:p.ink,fontSize:14,fontWeight:'700'}}>{c.label}</Text>}</View>
+      {!wide&&<Text adjustsFontSizeToFit numberOfLines={1} style={{color:active?p.gold:p.ink,fontSize:11,fontWeight:'700'}}>{c.label}</Text>}</Pressable>})}
     </View>
     <Columns left={<>
     {!filtered&&dailyStatus.failed&&<Panel p={p} style={{gap:0,paddingVertical:3}}><ListRow p={p} first icon="bell" title={Platform.OS==='web'?'Faltan descuentos de Bci':'Faltan descuentos de Bci. Cierra y abre la app para reintentar.'} detail={Platform.OS==='web'?'Reintentar':''} onPress={()=>{if(Platform.OS==='web')globalThis.location?.reload()}}/></Panel>}

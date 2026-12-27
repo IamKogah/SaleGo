@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-75 · Web de computador mejor alineada
+
+- El color del encabezado nace desde el borde superior en computador; antes heredaba la separación pensada para la hora del iPhone y se veía como una franja corrida. En teléfonos no cambia.
+- Inicio usa mejor el ancho (hasta 1.400), las categorías llevan el nombre dentro del botón y «Lo mejor de hoy» llega a la misma altura que la columna de al lado.
+- Verificado: pruebas, tipos y compilación web; 1920 y 1366 de ancho; claro, oscuro, Navidad y Halloween; teléfono sin cambios.
+
 ## 27/12/2026 — MX-74 · Tarjeta Cencosud Scotiabank
 
 - Nuevo emisor «Cencosud»: logo trazado desde el sitio oficial, tarjeta en la billetera y en la bienvenida.
