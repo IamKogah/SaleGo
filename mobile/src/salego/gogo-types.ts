@@ -23,7 +23,7 @@ export type GogoSmartTip={key:string;mood:GogoMood;title:string;message:string;l
 export const gogoCore:{
  basicLooks:GogoLook[]; seasonalLooks:GogoLook[];
  missionsFor:(state:unknown,today:string)=>GogoMissionView; recordMission:(state:unknown,action:GogoMissionId,today:string)=>GogoState; cleanMissions:(value:unknown)=>GogoMissionState;
- FLOAT_SIZE:number; VISUAL_SIZE:number; TIP_DELAY:number; TIP_DURATION:number; IDLE_DELAY:number;
+ FLOAT_SIZE:number; VISUAL_SIZE:number; TIP_DELAY:number; TIP_DURATION:number; IDLE_DELAY:number; NAP_DELAY:number; PEEK_HIDDEN:number; PEEK_LEAN:number;
  smartTips:(input:{today:string;schedule:ScheduledPurchase[];items:ShoppingItem[];offers:Benefit[];saved:string[];recommendations:Recommendation[];goal:number|null;actual:number})=>GogoSmartTip[];
  nextTip:(state:unknown,tips:GogoSmartTip[],today:string)=>GogoSmartTip|null;
  markTip:(state:unknown,tip:GogoSmartTip,today:string)=>GogoState;

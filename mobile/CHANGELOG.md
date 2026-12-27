@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-61 · Gogo se asoma por el lateral
+
+- Tras 30 segundos sin usarlo, Gogo se esconde y se asoma inclinado desde el lado donde está, izquierdo o derecho. Un minuto después se duerme ahí con sus «z z z». Reemplaza la siesta de pie de MX-60.
+- Se corta en el borde real de la pantalla y no en su recuadro. En computador, por la izquierda, se asoma desde detrás del menú.
+- Solo se mueve el dibujo: su posición guardada y la zona para tocarlo no cambian.
+- En ajustes, la opción se llama «Descanso de Gogo».
+- 285 pruebas de la app aprobadas. Falta verlo en iPhone.
+
 ## 27/12/2026 — MX-60 · Gogo se queda dormido
 
 - Tras 30 segundos sin usarlo, Gogo se duerme en su lugar: ojos cerrados, brazo abajo, respiración lenta y «z z z» con el color de la apariencia. Se despierta al tocarlo o arrastrarlo.

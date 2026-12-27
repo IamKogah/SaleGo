@@ -344,5 +344,7 @@ test('MX-60 Gogo dormido cierra los ojos y baja el brazo en todos los trajes, si
   }
  }
  const float=require('node:fs').readFileSync(require('node:path').join(__dirname,'../src/salego/GogoFloating.tsx'),'utf8');
- assert.ok(!/peek|PEEK/.test(float));assert.ok(!/tuck\.interpolate\([^)]*\)[^}]*translateX/.test(float));
+ // Al menos la mitad de Gogo queda a la vista y se corta en el borde de la pantalla, no en su recuadro.
+ assert.ok(gogo.PEEK_HIDDEN>.2&&gogo.PEEK_HIDDEN<.5&&gogo.NAP_DELAY>gogo.IDLE_DELAY);
+ assert.ok(/overflow:peeking\?'visible'/.test(float)&&/layout\.width-base\.x-SIZE/.test(float));assert.ok(!/tuck\.interpolate\([^)]*\)[^}]*translateX/.test(float));
 });
