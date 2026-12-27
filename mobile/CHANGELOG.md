@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-78 · «Lo mejor de hoy» sin salud y Mis beneficios en grilla
+
+- Los descuentos de salud y dentales ya no se destacan en «Lo mejor de hoy» ni en las ideas de Favoritos y del Simulador: suelen aplicarse sobre un arancel. Siguen en todas las listas. Farmacias sí puede destacarse. Aplica a teléfono y computador.
+- Mis beneficios en computador: vecinales y telefonía en grilla. Agenda y Cerca de ti ya usaban todo el ancho.
+- Los filtros por rubro bajan de línea en computador (`Strip`), porque con mouse no se podía llegar a los del final. En el teléfono se siguen deslizando.
+
 ## 27/12/2026 — MX-77 · Las cinco pantallas principales en computador
 
 - Favoritos: los guardados junto a «Tus favoritos esta semana»; vacío, muestra lo mejor de tus bancos hoy para guardar. Vecinales y Telefonía proponen beneficios de las tarjetas guardadas. Mis planes abre el formulario al lado.

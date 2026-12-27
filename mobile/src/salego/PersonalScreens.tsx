@@ -7,7 +7,7 @@ import {copy} from './copy-types';
 import {screenCore,Entry} from './screens-types';
 import {personalCore,Recommendation,Reason,Comparison,Weekly,WeekOffset} from './personal-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,Segments,NavigationRow,Empty,ListRow,SearchField} from './ReferenceUI';
-import {Columns,Grid,useCols} from './layout';
+import {Columns,Grid,useCols,Strip} from './layout';
 
 const reasons:Record<Reason,string>={wallet:'Tu billetera',list:'Rubro de tu lista',favorite:'Tu favorito',interest:'Tu interés'};
 const short=(day:string)=>day.slice(8)+'/'+day.slice(5,7);
@@ -24,7 +24,7 @@ export function RecommendationsScreen({renderItem,p,today,items,hasPreferences,m
  const present=(Object.keys(reasons) as Reason[]).filter(id=>items.some(x=>x.reasons.includes(id)));
  return <Columns ratio={2.2} left={<>
   <Segments p={p} value={period} options={[{id:'today',label:'Hoy'},{id:'all',label:'Próximos 7 días'}]} onChange={v=>{setPeriod(v);setLimit(10)}}/>
-  {present.length>1&&<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7}} style={{flexGrow:0,marginHorizontal:-14}}><View style={{width:7}}/>{(['all',...present] as ('all'|Reason)[]).map(id=><RButton key={id} p={p} title={id==='all'?'Todos':reasons[id]} active={reason===id} onPress={()=>{setReason(id);setLimit(10)}}/>)}<View style={{width:7}}/></ScrollView>}
+  {present.length>1&&<Strip>{(['all',...present] as ('all'|Reason)[]).map(id=><RButton key={id} p={p} title={id==='all'?'Todos':reasons[id]} active={reason===id} onPress={()=>{setReason(id);setLimit(10)}}/>)}</Strip>}
   {rows.length>0&&<Hint p={p}>{copy.plural(rows.length,'descuento','descuentos')} según tus bancos, intereses, favoritos y lista</Hint>}
   <Grid cols={cols-1}>{rows.slice(0,limit).map(r=><View key={r.offer.id} style={{gap:5}}>{renderItem(r)}{reason==='all'&&r.reasons.some(x=>x!=='wallet')&&<RText p={p} style={{color:p.gold,fontWeight:'700',fontSize:12,paddingLeft:4}}>{why(r)}</RText>}</View>)}</Grid>
   {rows.length>limit&&<RButton p={p} title="Mostrar más" onPress={()=>setLimit(v=>v+10)}/>}

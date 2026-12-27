@@ -19,6 +19,11 @@ export function Grid({children,cols}:{children:React.ReactNode;cols?:number}){
  if(!wide)return <>{children}</>;
  return <View style={{flexDirection:'row',flexWrap:'wrap',marginHorizontal:-6,rowGap:12}}>{React.Children.toArray(children).map((c,i)=><View key={React.isValidElement(c)&&c.key?c.key:i} style={{width:`${100/n}%`,paddingHorizontal:6}}>{c}</View>)}</View>;
 }
+// Filtros en una fila que se desliza con el dedo. Con mouse no se puede deslizar bien, así que en computador bajan de línea.
+export function Strip({children}:{children:React.ReactNode}){
+ if(useWide())return <View style={{flexDirection:'row',flexWrap:'wrap',gap:7}}>{children}</View>;
+ return <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7,paddingHorizontal:14}} style={{flexGrow:0,marginHorizontal:-14}}>{children}</ScrollView>;
+}
 export type SideItem={id:string;label:string;icon:RefIconName;active?:boolean;badge?:number;onPress:()=>void};
 export function Sidebar({p,logo,main,more,footer}:{p:Palette;logo:React.ReactNode;main:SideItem[];more:SideItem[];footer:SideItem[]}){
  const row=(x:SideItem,tab:boolean)=><Pressable key={x.id} accessibilityRole={tab?'tab':'button'} accessibilityState={{selected:!!x.active}} accessibilityLabel={x.label+(x.badge?' · '+x.badge+' sin leer':'')} onPress={x.onPress} style={state=>({flexDirection:'row',alignItems:'center',gap:12,minHeight:44,paddingHorizontal:12,borderRadius:13,backgroundColor:x.active||(state as {hovered?:boolean}).hovered?p.active:'transparent'})}>

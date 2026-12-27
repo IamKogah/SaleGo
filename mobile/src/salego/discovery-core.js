@@ -33,4 +33,9 @@ function planDate(week,offerId,preferred){
  const matching=week.filter(day=>day.items.some(row=>row.offer.id===offerId));
  return matching.find(day=>day.date===preferred)?.date||matching[0]?.date||null;
 }
-module.exports={buildWeek,scopeItems,planDate};
+// Los descuentos de salud suelen aplicarse sobre un arancel, no sobre un precio conocido:
+// siguen en todas las listas, pero no se destacan como lo mejor del día. Farmacias sí puede destacarse.
+const HEALTH=/\b(dental|odonto\w*|ortodonc\w*|clinica|centro medico|oftalm\w*|optica)\b/;
+function isHealth(offer){return core.norm(offer.category)==='salud'||HEALTH.test(core.norm(offer.name));}
+function highlight(items){return items.find(x=>!isHealth(x.offer))||null;}
+module.exports={buildWeek,scopeItems,planDate,isHealth,highlight};

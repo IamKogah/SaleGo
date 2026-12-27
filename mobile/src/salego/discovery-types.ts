@@ -8,5 +8,7 @@ export type PlanSeed={offerId:string;date:string};
 export const discovery:{
  buildWeek:(rows:Benefit[],today:string,banks:string[],cards:WalletCard[],saved:string[],interests:string[])=>AgendaDay[];
  scopeItems:(items:AgendaItem[],scope:AgendaScope)=>AgendaItem[];
+ isHealth:(offer:Benefit)=>boolean;
+ highlight:(items:AgendaItem[])=>AgendaItem|null;
  planDate:(week:AgendaDay[],offerId:string,preferred?:string)=>string|null;
 }=require('./discovery-core');

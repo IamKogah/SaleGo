@@ -23,7 +23,7 @@ import type {AuthProfile} from './auth-types';
 import {ThemeId,themeCore} from './theme-types';
 import {Subscriptions,subscriptionCore} from './subscription-types';
 import {experience,OfferContext} from './experience-types';
-import type {PlanSeed} from './discovery-types';
+import {discovery,PlanSeed} from './discovery-types';
 import type {FavoriteView} from './daily-types';
 import MemberBenefitCard from './MemberBenefitCard';
 import {pressed,Palette,RefIcon,RText,Head,Hint,Row,Panel,RButton,Input,Choice,ui,Segments,NavigationRow,Empty,ListRow,SearchField} from './ReferenceUI';
@@ -51,7 +51,7 @@ export function FavoritesScreen({p,all,saved,banks,cards,today,extra,patch,rende
  React.useEffect(()=>setLimit(15),[q,period,only,bank,cat,view]);
  // Solo en computador: ideas para guardar y los favoritos de la semana, para usar el espacio con algo que sirva.
  const wide=useWide(),cols=useCols();
- const ideas=wide&&view==='bank'&&!favs.length?all.filter(o=>core.eligible(o,today)&&core.availability(o,today).today&&core.percent(o)!==null&&(!banks.length||wallet.matchesWallet(o,banks,cards))).sort((a,b)=>(core.percent(b)||0)-(core.percent(a)||0)).slice(0,cols*3):[];
+ const ideas=wide&&view==='bank'&&!favs.length?all.filter(o=>core.eligible(o,today)&&core.availability(o,today).today&&core.percent(o)!==null&&!discovery.isHealth(o)&&(!banks.length||wallet.matchesWallet(o,banks,cards))).sort((a,b)=>(core.percent(b)||0)-(core.percent(a)||0)).slice(0,cols*3):[];
  const memberIdeas=wide&&(view==='municipal'||view==='telefonia')&&!memberLive.length?programs.filter(x=>x.kind===memberKind&&selectedPrograms.includes(x.id)).flatMap(program=>wallet.programConvenios(publishedConvenios,today,program.id).slice(0,cols*2).map(item=>({program,item}))).slice(0,cols*3):[];
  const weekPanel=()=>{const days=Array.from({length:7},(_,i)=>new Date(Date.parse(today+'T12:00:00Z')+i*864e5).toISOString().slice(0,10)).map(d=>({d,list:favs.filter(o=>core.eligible(o,d)&&core.availability(o,d).today)}));
   return <Panel p={p} style={{gap:4}}><Head p={p}>Tus favoritos esta semana</Head>
@@ -142,7 +142,7 @@ export function SavingsScreen({initialMonth,tools,p,today,entries,setEntries,ext
  const validCalc=staleSource?{reason:'La ficha de origen requiere revisión. Quita el origen para realizar una simulación manual con condiciones confirmadas.'}:screenCore.smartDiscount69(simInput);
  const simKey=JSON.stringify([simInput,staleSource]);React.useEffect(()=>{setResult(null)},[simKey]);
  React.useEffect(()=>setConfirm(false),[kind,amount,prior,rate,minimum,mode,scope,capPeriod,cap]);
- const picks=wide&&view==='simulator'?all.filter(o=>core.eligible(o,today)&&core.availability(o,today).today&&experience.offerContext(o,today,'simulate')?.rate).sort((a,b)=>(core.percent(b)||0)-(core.percent(a)||0)).slice(0,6):[];
+ const picks=wide&&view==='simulator'?all.filter(o=>core.eligible(o,today)&&core.availability(o,today).today&&!discovery.isHealth(o)&&experience.offerContext(o,today,'simulate')?.rate).sort((a,b)=>(core.percent(b)||0)-(core.percent(a)||0)).slice(0,6):[];
  const outcome=()=>result&&('reason' in result?<Hint p={p}>{result.reason}</Hint>:<><Row style={{justifyContent:'space-between'}}><View><Hint p={p}>Ahorro estimado</Hint><RText p={p} style={{fontSize:24,fontWeight:'800',color:p.gold}}>{money(result.totalSaving)}</RText></View><View><Hint p={p}>Pagarías</Hint><RText p={p} style={{fontSize:24,fontWeight:'800'}}>{money(result.final)}</RText></View></Row><RButton p={p} title="Registrar compra real" onPress={()=>begin(result.totalSaving,result.final,!!context)}/></>);
  // Va en la columna más corta: con compras anotadas, la izquierda; sin compras, la derecha.
  const busy=monthEntries.length>0,progress=wide&&<Panel p={p} style={{gap:12}}><Head p={p}>Tu ahorro mes a mes</Head>{months.some(x=>x.saved>0)?months.map(x=><Pressable key={x.m} accessibilityRole="button" accessibilityLabel={'Ver '+copy.monthName(x.m)+', ahorraste '+money(x.saved)} onPress={()=>setMonth(x.m)} style={{flexDirection:'row',alignItems:'center',gap:12,minHeight:30}}>

@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 import {BankWord,bankLogos} from './BankLogo';
 import {Pressable,View,LinearGradient} from './drawn';
-import {Linking,ScrollView,StyleSheet} from 'react-native';
+import {Linking,StyleSheet} from 'react-native';
 
 import {Text,TextInput} from './text';
 import {Alert} from './alert';
@@ -14,7 +14,7 @@ import {experience} from './experience-types';
 import {copy} from './copy-types';
 import {Back,ListRow,NavigationRow,Panel,Palette,RButton,pressed} from './ReferenceUI';
 import {BankGrid} from './BankGrid';
-import {Columns,Grid,useCols,useWide} from './layout';
+import {Columns,Grid,useCols,useWide,Strip} from './layout';
 import {wallet,programs,programCampaigns,publishedConvenios,WalletCard,CardType,Program,CampaignNotice,ProgramConvenio} from './wallet-types';
 
 type Props={
@@ -205,7 +205,7 @@ export default function WalletScreen(props:Props){
      <TextInput accessibilityLabel="Buscar beneficio de esta tarjeta" value={benefitQuery} onChangeText={v=>{setBenefitQuery(v);setBenefitLimit(8)}} placeholder="Buscar beneficio" placeholderTextColor={p.muted} style={[s.input,{flex:1,color:p.ink,borderColor:p.line,backgroundColor:p.input}]} autoCorrect={false}/>
      {!!benefitQuery&&<Action text="Limpiar" p={p} onPress={()=>setBenefitQuery('')}/>}
     </View>
-    {benefits.categories.length>1&&<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7,paddingHorizontal:14}} style={{flexGrow:0,marginHorizontal:-14}}>{['',...benefits.categories].map(category=><Action key={category} text={category||'Todas'} p={p} active={benefitCategory===category} onPress={()=>{setBenefitCategory(category);setBenefitLimit(8)}}/>)}</ScrollView>}
+    {benefits.categories.length>1&&<Strip>{['',...benefits.categories].map(category=><Action key={category} text={category||'Todas'} p={p} active={benefitCategory===category} onPress={()=>{setBenefitCategory(category);setBenefitLimit(8)}}/>)}</Strip>}
     {(!!benefitQuery||!!benefitCategory)&&hint(benefits.count+' de '+benefits.total+' beneficios')}
     {!benefits.count&&panel(<>{hint('No encontramos beneficios con esos filtros.')}<Action text="Limpiar filtros" p={p} onPress={()=>{setBenefitQuery('');setBenefitCategory('')}}/></>)}
    </>}
