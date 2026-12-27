@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-74 · Tarjeta Cencosud Scotiabank
+
+- Nuevo emisor «Cencosud»: logo trazado desde el sitio oficial, tarjeta en la billetera y en la bienvenida.
+- 75 descuentos leídos el 27/12/2026 en tarjetacencosud.cl (`offers-2026-12-27.json`), con días, topes y códigos de las condiciones legales. 74 vencen el 31/12/2026; Smart Fit, el 30/07/2027. En enero hay que volver a leerlos.
+- Fuera de carga: lo que ya no tiene un día útil antes de vencer (viernes y sábados, incluido PedidosYa), Paris.cl (sin fecha de término escrita), cuotas, seguros y donaciones.
+- «Sobre arancel» y «en copago» no compiten en «Lo mejor de hoy» ni en el ranking. Los exclusivos de la tarjeta Black lo dicen en el nombre.
+- Verificado: 303 pruebas, tipos, compilación web e iPhone, claro y oscuro. Sin revisar en un teléfono real. Uso del logo sujeto a autorización de la marca antes de App Store.
+
 ## 27/12/2026 — MX-73 · Confianza básica (Fase 1 de la auditoría)
 
 - Atrás del navegador y de Android recorre las pantallas y cierra las ventanas antes de salir (`back-core.js`, `back.ts`). Las vistas internas de Billetera y Mi ahorro aún no cuentan como pasos.

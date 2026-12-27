@@ -69,7 +69,7 @@ const categories:{label:string;values:string[];icon:RefIconName}[]=[
 ];
 const tabs:{label:Tab;icon:RefIconName;menuIcon:IconName;symbol:string;selectedSymbol:string}[]=[{label:'Inicio',icon:'home',menuIcon:'home-outline',symbol:'house',selectedSymbol:'house.fill'},{label:'Billetera',icon:'card',menuIcon:'card-outline',symbol:'creditcard',selectedSymbol:'creditcard.fill'},{label:'Favoritos',icon:'heart',menuIcon:'heart-outline',symbol:'heart',selectedSymbol:'heart.fill'},{label:'Mi ahorro',icon:'wallet',menuIcon:'wallet-outline',symbol:'wallet.bifold',selectedSymbol:'wallet.bifold.fill'},{label:'Mi cuenta',icon:'user',menuIcon:'person-outline',symbol:'person',selectedSymbol:'person.fill'}];
 const nativeTabs=tabs.map(t=>({key:t.label,symbol:t.symbol,selectedSymbol:t.selectedSymbol}));
-const bankOrder=['MACHBANK','Tenpo','Banco de Chile','Bci','BancoEstado','Santander','Itaú'];
+const bankOrder=['MACHBANK','Tenpo','Banco de Chile','Bci','BancoEstado','Santander','Itaú','Cencosud'];
 const {status:dailyStatus}:{status:{failed:boolean}}=require('./catalog-daily-core');
 const key='salego.native.v1';
 const all=core.merged(dataset);
