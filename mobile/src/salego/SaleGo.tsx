@@ -39,6 +39,7 @@ import {onboardingCore,OnboardingPreference,OnboardingDraft,Audience} from './on
 import { experience, OfferContext } from './experience-types';
 import { myBenefits } from './my-benefits-types';
 import {copy} from './copy-types';
+import {legal} from './legal-types';
 import {themeCore,ThemeId} from './theme-types';
 import AppearancePicker,{SeasonalGreeting} from './AppearancePicker';
 import {HomeDiscovery,QuickActions,AgendaScreen} from './DiscoveryScreens';
@@ -309,8 +310,8 @@ export default function SaleGo(){
  const [toast,setToast]=useState<{text:string;undo:()=>void}|null>(null),toastTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(toastTimer.current)clearTimeout(toastTimer.current)},[]);
  useBack({tab,sheet},v=>{setSheet(null);if(v.tab!==tab)goTab(v.tab as Tab)});
- const [moreTerms,setMoreTerms]=useState(false),[moreLocales,setMoreLocales]=useState(false),[moreOptions,setMoreOptions]=useState(false);
- useEffect(()=>{setMoreTerms(false);setMoreLocales(false);setMoreOptions(false)},[detail?.id,sheet]);
+ const [moreTerms,setMoreTerms]=useState(false),[moreLocales,setMoreLocales]=useState(false),[moreOptions,setMoreOptions]=useState(false),[problem,setProblem]=useState('');
+ useEffect(()=>{setMoreTerms(false);setMoreLocales(false);setMoreOptions(false);setProblem('')},[detail?.id,sheet]);
  const membership=useMemo(()=>wallet.homeMembership(programs,selectedPrograms,programCampaigns,publishedConvenios,today),[selectedPrograms,today]);
  // Con una tarjeta guardada abre su ficha; con varias, la billetera; sin ninguna, el directorio.
  const goMembership=()=>{
@@ -509,13 +510,21 @@ export default function SaleGo(){
        <Hint p={p}>{'Revisado el '+shortDate(detail.checked)+'. Confirma cupos y condiciones en la fuente oficial antes de pagar.'}</Hint>
        <Label p={p} style={styles.heading}>Condiciones</Label><Label p={p} lines={moreTerms?undefined:4} style={{lineHeight:21}}>{detail.terms}</Label>{detail.terms.length>190&&<RButton p={p} title={moreTerms?'Mostrar menos':'Leer todo'} onPress={()=>setMoreTerms(v=>!v)}/>}{!!detail.variant59&&hint('Variante: '+detail.variant59)}{core.eventLabels(detail).map((v,i)=><Label p={p} key={i}>{v}</Label>)}
        {core.locations(detail,dataset.locales).length>0&&<><Label p={p} style={styles.heading}>Locales informados</Label>{core.eligible(detail,today)&&<RButton p={p} title="Ver en el mapa" icon="pin" onPress={()=>goNearby(detail)}/>}{core.locations(detail,dataset.locales).slice(0,moreLocales?25:3).map((l,i)=><View key={i}><Label p={p}>{l.name}</Label>{hint(l.address)}</View>)}{!moreLocales&&core.locations(detail,dataset.locales).length>3&&<RButton p={p} title={'Ver los '+Math.min(25,core.locations(detail,dataset.locales).length)+' locales'} onPress={()=>setMoreLocales(true)}/>}{moreLocales&&core.locations(detail,dataset.locales).length>25&&hint('Consulta el listado completo en las condiciones oficiales.')}</>}
-       {ready&&<View style={{gap:7}}><Panel p={p} style={{gap:0,paddingVertical:3}}>
+       {ready&&<View style={{gap:7}}>{!problem&&<Panel p={p} style={{gap:0,paddingVertical:3}}>
         <ListRow p={p} first icon="cart" title="Anotar esta compra" onPress={()=>goSavingsFromOffer(detail,'purchase')}/>
+        <ListRow p={p} icon="close" title="No me funcionó" onPress={()=>setProblem('rechazado')}/>
         {!moreOptions?<ListRow p={p} icon="more" title="Más opciones" onPress={()=>setMoreOptions(true)}/>:<>
         {!!experience.offerContext(detail,today,'simulate')&&<ListRow p={p} icon="wallet" title="Simular ahorro" onPress={()=>goSavingsFromOffer(detail,'simulate')}/>}
         {!storageError&&(core.eligible(detail,today)||compareIds.includes(detail.id))&&<><ListRow p={p} icon="grid" title={compareIds.includes(detail.id)?'Quitar de la comparación':'Agregar a la comparación'} onPress={()=>toggleCompare(detail.id)}/>{compareIds.length>0&&<ListRow p={p} icon="right" title="Ver comparación" detail={compareIds.length+' de '+personalCore.MAX_COMPARE} onPress={goCompare}/>}</>}
         </>}
-       </Panel></View>}
+       </Panel>}
+       {!!problem&&<Panel p={p} style={{gap:12,borderColor:p.gold}}>
+        <Label p={p} style={{fontSize:16,fontWeight:'800'}}>¿Qué pasó en {detail.name.trim()}?</Label>
+        <Segments p={p} value={problem} options={copy.PROBLEMS} onChange={setProblem}/>
+        <Hint p={p}>Se abre tu correo con el aviso listo para {legal.CONTACT}. Solo incluye los datos de este descuento.</Hint>
+        <RButton p={p} primary title="Enviar aviso" onPress={()=>{Linking.openURL(copy.problemMail(legal.CONTACT,detail,problem,today)).catch(()=>Alert.alert('No se pudo abrir tu correo','Escríbenos a '+legal.CONTACT))}}/>
+        <Row><RButton p={p} title="Compartir" icon="share" style={{flex:1}} onPress={()=>void shareText(copy.problem(detail,problem,today))}/><RButton p={p} title="Cancelar" style={{flex:1}} onPress={()=>setProblem('')}/></Row>
+       </Panel>}</View>}
       </>}
      </ScrollView>
      <Toast p={p} text={toast?.text||''} bottom={Math.max(insets.bottom,16)+8} onUndo={()=>{toast?.undo();setToast(null)}}/>

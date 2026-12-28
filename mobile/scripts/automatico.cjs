@@ -23,13 +23,14 @@ function taskXml({folder,time,day,user}){
 }
 const readState=()=>{try{const v=JSON.parse(fs.readFileSync(stateFile,'utf8'));return v&&typeof v==='object'?v:{}}catch{return {}}};
 // Publicar no asegura que la lectura del banco haya funcionado: se informa aparte.
-const readOn=()=>{try{return JSON.parse(fs.readFileSync(path.resolve(__dirname,'../src/salego/bank-chile.json'),'utf8')).reviewedOn||''}catch{return ''}};
-function describe(state,now=new Date(),bank=''){
+const one=f=>{try{return JSON.parse(fs.readFileSync(path.resolve(__dirname,'../src/salego',f),'utf8')).reviewedOn||''}catch{return ''}};
+const readOn=()=>({'Banco de Chile':one('bank-chile.json'),Cencosud:one('cencosud.json')});
+function describe(state,now=new Date(),banks={}){
  const when=v=>new Date(v).toLocaleString('es-CL',{dateStyle:'short',timeStyle:'short'}),out=[];
  out.push(state.ok?'Última actualización publicada: '+when(state.ok)+'.':'Todavía no hay una actualización automática publicada.');
  if(state.failed&&(!state.ok||state.failed>state.ok))out.push('El último intento falló: '+when(state.failed)+'. El detalle está en mobile\\.automatico.log.');
  if(state.ok&&now-Date.parse(state.ok)>3*864e5)out.push('AVISO: van más de 3 días sin actualizar. A los 7 la app empieza a ocultar descuentos.');
- if(bank)out.push('Banco de Chile: lista leída por última vez el '+bank.split('-').reverse().join('/')+'.');
+ for(const [name,day] of Object.entries(banks))out.push(name+': '+(day?'leído por última vez el '+day.split('-').reverse().join('/')+'.':'todavía sin lectura automática.'));
  return out;
 }
 async function run({attempt,wait=ms=>new Promise(r=>setTimeout(r,ms)),save=s=>fs.writeFileSync(stateFile,JSON.stringify(s)),state=readState(),now=()=>new Date().toISOString(),log=console.log}){

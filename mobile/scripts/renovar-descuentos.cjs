@@ -5,7 +5,7 @@
 //      node scripts/renovar-descuentos.cjs confirmar Santander   confirmación a mano, comparando con la página
 const fs=require('node:fs'),path=require('node:path');
 const src=path.resolve(__dirname,'../src/salego'),file=path.join(src,'renewals.json'),triedFile=path.resolve(__dirname,'../.renovacion.json');
-const HOSTS={'Banco de Chile':'sitiospublicos.bancochile.cl','Itaú':'itaubeneficios.cl','Banco Falabella':'www.bancofalabella.cl','Banco Security':'personas.bancosecurity.cl','Banco BICE':'banco.bice.cl','Scotiabank':'www.scotiabankchile.cl','MACHBANK':'www.machbank.cl','Tenpo':'www.tenpo.cl'};
+const HOSTS={'Cencosud':'www.tarjetacencosud.cl','Banco de Chile':'sitiospublicos.bancochile.cl','Itaú':'itaubeneficios.cl','Banco Falabella':'www.bancofalabella.cl','Banco Security':'personas.bancosecurity.cl','Banco BICE':'banco.bice.cl','Scotiabank':'www.scotiabankchile.cl','MACHBANK':'www.machbank.cl','Tenpo':'www.tenpo.cl'};
 const UA='SaleGoBot/1.0',DELAY=2000,FRESH=2;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const allowed=(bank,url)=>{try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.port&&u.hostname===HOSTS[bank]}catch{return false}};
@@ -83,7 +83,7 @@ async function main(args){
  }
  // Lo que no se pudo renovar hoy no se vuelve a pedir hasta mañana, salvo con --todo.
  let tried={};try{const v=JSON.parse(fs.readFileSync(triedFile,'utf8'));if(v.day===today&&!args.includes('--todo'))tried=v.ids||{}}catch{}
- const due=rows.filter(o=>!/^bch-/.test(o.id)&&HOSTS[o.bank]&&age(o,today)>=FRESH&&!tried[o.id]&&/^\s*(hasta\s+)?\d{1,3}\s*%/i.test(o.discount)).sort((a,b)=>b.end.localeCompare(a.end));
+ const due=rows.filter(o=>!/^bch-/.test(o.id)&&o.bank!=='Cencosud'&&HOSTS[o.bank]&&age(o,today)>=FRESH&&!tried[o.id]&&/^\s*(hasta\s+)?\d{1,3}\s*%/i.test(o.discount)).sort((a,b)=>b.end.localeCompare(a.end));
  if(!due.length)console.log('Descuentos al día: no hay páginas nuevas que revisar hoy.');
  else console.log('Revisando '+due.length+' descuentos en sus páginas oficiales. Puede tardar unos '+Math.max(1,Math.ceil(Math.max(0,...[...Map.groupBy(due,o=>o.bank).values()].map(x=>x.length))*3/60))+' minutos.');
  const read=reader(),fails=new Map(),blocked=new Map(),sum={};let done=0;

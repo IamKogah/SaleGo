@@ -32,10 +32,14 @@ const catalogNotice=total=>total>=60?null:{title:total?'Estamos actualizando los
 const MOODS=[{id:'bien',label:'Me gustó'},{id:'regular',label:'Más o menos'},{id:'perdido',label:'Me perdí'}];
 const opinion=(mood,note)=>['Mi opinión de la beta de SaleGo',MOODS.find(m=>m.id===mood)?.label,String(note||'').trim()].filter(Boolean).join('\n');
 const opinionMail=(address,mood,note)=>'mailto:'+address+'?subject='+encodeURIComponent('Opinión de la beta de SaleGo')+'&body='+encodeURIComponent(opinion(mood,note));
+// Aviso de un descuento que no se pudo usar. Solo lleva los datos públicos de la ficha y el motivo elegido.
+const PROBLEMS=[{id:'rechazado',label:'No me lo aplicaron'},{id:'terminado',label:'Ya terminó'},{id:'distinto',label:'Era distinto'}];
+const problem=(offer,reason,today)=>['Un descuento de SaleGo no funcionó','Comercio: '+String(offer.name).trim(),'Banco: '+offer.bank,'Descuento: '+offer.discount,'Tarjeta que pedía: '+offer.card,'Fecha del aviso: '+today,'Ficha: '+offer.id,'Fuente: '+offer.url,'Motivo: '+(PROBLEMS.find(x=>x.id===reason)?.label||''),'¿Qué te dijeron? '].join('\n');
+const problemMail=(address,offer,reason,today)=>'mailto:'+address+'?subject='+encodeURIComponent('No funcionó: '+String(offer.name).trim()+' con '+offer.bank)+'&body='+encodeURIComponent(problem(offer,reason,today));
 // Qué campo falta o está mal, en palabras de la persona.
 const amount=v=>/^\d{1,10}$/.test(String(v??'').trim());
 const dateProblem=(value,today)=>!isDate(value)?'Elige una fecha.':value>today?'La fecha no puede ser futura.':'';
 const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v));
 const purchaseProblems=(input,today)=>clean({name:String(input.name||'').trim()?'':'Escribe dónde compraste.',date:dateProblem(input.date,today),paid:amount(input.paid)?'':'Escribe cuánto pagaste.',saved:amount(input.saved)?'':'Escribe cuánto ahorraste. Si no ahorraste, pon 0.'});
 const incomeProblems=(input,today)=>clean({name:String(input.name||'').trim()?'':'Escribe de dónde viene, por ejemplo Sueldo.',amount:amount(input.amount)&&Number(input.amount)>0?'':'Escribe un monto mayor que cero.',date:dateProblem(input.date,today)});
-module.exports={purchaseProblems,incomeProblems,opinionMail,catalogNotice,MOODS,opinion,date,longDate,monthName,monthGrid,groupDigits,plural,todayCount,mineCount,limits,cardFooter};
+module.exports={PROBLEMS,problem,problemMail,purchaseProblems,incomeProblems,opinionMail,catalogNotice,MOODS,opinion,date,longDate,monthName,monthGrid,groupDigits,plural,todayCount,mineCount,limits,cardFooter};

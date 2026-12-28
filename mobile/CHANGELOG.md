@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-81 · «No me funcionó» y lectura automática de Cencosud
+
+- Cada ficha tiene «No me funcionó»: eliges el motivo y se abre tu correo con el aviso para salego.contacto@gmail.com, solo con datos públicos del descuento. También se puede compartir de otra forma.
+- `traer-cencosud.cjs` lee dos páginas públicas de Tarjeta Cencosud (robots.txt lo permite) dentro de `beta-gratis.cmd`, `panel-empresas.cmd` y la tarea diaria. `probar` muestra el resultado sin guardar.
+- Conserva la redacción revisada a mano solo si porcentaje, tope y días siguen iguales. Si algo cambió, usa lo nuevo cuando está claro o deja la ficha fuera. Agrega beneficios y restaurantes nuevos con fecha escrita. Ignora las promociones antiguas que la página guarda ocultas.
+- Fuera: Rappi y PedidosYa (códigos semanales), y las que no escriben fecha, día o porcentaje en sus condiciones, como Paris.cl, Natura y Sky Costanera. Se guardan solo lecturas con al menos 20 fichas y 60 % de las que seguían vigentes.
+- Verificado con 317 pruebas y con los textos leídos del sitio el 27/12/2026. Falta la primera lectura desde el computador de Matías.
+
 ## 27/12/2026 — MX-80 · Actualización diaria automática en el computador
 
 - `automatico.cmd activar [HH:MM]` crea una tarea de Windows que cada día revisa los descuentos y publica la beta gratis; `estado`, `correr` y `desactivar` la controlan. Se enciende solo si el dueño lo ejecuta.
