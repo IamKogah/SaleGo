@@ -157,7 +157,8 @@
       "https://www.tenpo.cl/beneficios/sokobox-diciembre-2026": 1,
       "https://www.tenpo.cl/beneficios/streat-burger-diciembre-2026": 1,
       "https://www.tenpo.cl/beneficios/tienda-colo-colo-diciembre-2026": 1,
-      "https://www.tenpo.cl/beneficios/we-are-four-diciembre-2026": 1
+      "https://www.tenpo.cl/beneficios/we-are-four-diciembre-2026": 1,
+      "https://www.tenpo.cl/beneficios/papa-johns-mastercard-diciembre-2026": 1
     },
     "BancoEstado": {
       "https://nwm.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/bieneeeneficios-que-te-vienen-bien---bancoestado-personas/casaideas---bancoestado--bieeeneficios-que-te-vienen-bien.html": 5,
@@ -185,15 +186,18 @@
       "https://www.bancofalabella.cl/descuentos/detalle/concierto-luis-miguel-chile": 1,
       "https://www.bancofalabella.cl/descuentos/detalle/descuentos-exclusivos-tottus": 1,
       "https://www.bancofalabella.cl/descuentos/detalle/destino-del-mes": 1,
-      "https://www.bancofalabella.cl/descuentos/detalle/dmng-nikkei": 0,
-      "https://www.bancofalabella.cl/descuentos/detalle/e-kart": 0,
-      "https://www.bancofalabella.cl/descuentos/detalle/fpuntos-whatsapp": 0,
+      "https://www.bancofalabella.cl/descuentos/detalle/dmng-nikkei": 1,
+      "https://www.bancofalabella.cl/descuentos/detalle/e-kart": 1,
+      "https://www.bancofalabella.cl/descuentos/detalle/fpuntos-whatsapp": 1,
       "https://www.bancofalabella.cl/descuentos/detalle/hoteles-del-mes": 0,
       "https://www.bancofalabella.cl/descuentos/detalle/neli": 0,
       "https://www.bancofalabella.cl/descuentos/detalle/promociones-fpuntos-navidad": 0,
       "https://www.bancofalabella.cl/descuentos/detalle/beneficios-viajeros-mastercard": 0,
       "https://www.bancofalabella.cl/descuentos/detalle/tottus-40-dcto-la-pizka": 0,
-      "https://www.bancofalabella.cl/descuentos/detalle/zapatillas-on-90000-fpuntos": 0
+      "https://www.bancofalabella.cl/descuentos/detalle/zapatillas-on-90000-fpuntos": 0,
+      "https://www.bancofalabella.cl/descuentos/detalle/la-maestranza": 0,
+      "https://www.bancofalabella.cl/descuentos/detalle/la-santoria": 0,
+      "https://www.bancofalabella.cl/descuentos/detalle/rocoto": 0
     }
   },
   "rows": [
@@ -3017,7 +3021,7 @@
     {
       "bank": "Itaú",
       "url": "https://itaubeneficios.cl/miercoles-gourmet/la-campina-cocina-francesa/",
-      "checked": "2026-12-11",
+      "checked": "2026-12-28",
       "hash": "32339bd16b2303d2474a90f256989918a832a6066007bf0a78aa69e2cb06c400",
       "name": "La Campiña Cocina Francesa",
       "record": {
@@ -3033,7 +3037,7 @@
         ],
         "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
         "url": "https://itaubeneficios.cl/miercoles-gourmet/la-campina-cocina-francesa/",
-        "checked": "2026-12-11",
+        "checked": "2026-12-28",
         "source_hash": "c4fab0fa9e46a67c5ae3693758e5098f032d15f6ba1feb15c365606b8591a4cb",
         "id": "itau-ficha-2922276ce9f5a34603b5",
         "row_hash": "2922276ce9f5a34603b58c0fa7143bd50111d34a25e055fa4df182924aec2621"
@@ -3095,40 +3099,12 @@
       "reason": "Revisión humana obligatoria",
       "status": "review_required",
       "excerpt": "La Campiña Cocina Francesa Inicio Beneficios La Campiña Cocina Francesa La Campiña Cocina Francesa Miércoles Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Dirección: Web: https://xn--lacampiafrancesa-dub.cl/ Email: Teléfono: Miércoles Gourmet Miércoles Gourmet Beneficio 40% de descuento todos los miércoles desde las 13:00 a 23:00. Pagando con Tarjeta de Crédito Legend Itaú Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debe mencionar al momento de pedir la cuenta que pagará con Tarjeta de Crédito Legend Itaú , o billetera digital Tarjeta de Crédito Legend, Visa Business, Mastercard Business Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas) Descripción Un rincón donde la cocina tradicional de Francia se vive sin formalidades. Aquí se viene a disfrutar, a conversar y a viajar con cada plato. Servicios Restricciones Personas naturales sin giro comercial que sean titulares de Tarjeta de Crédito Legend Itaú emitidas en Chile ( excluye tarjetas de débito Condell ,tarjetas de crédito Black, Signature Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjeta de Crédito Legend Itaú $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
-      "truncated": false,
-      "quality": {
-        "kind": "porcentaje",
-        "percentages": [
-          40
-        ],
-        "fixed_clp": [],
-        "day_evidence": "dias_mencionados_revisar",
-        "flags": [
-          "revisar alcance del tope"
-        ],
-        "approval": "review_required",
-        "caps": [
-          {
-            "clp": 100000,
-            "scope": "monthly",
-            "holder": true,
-            "context": "maximo descuento mensual con tarjeta de credito legend itau $100.000 por cliente titular"
-          }
-        ],
-        "excluded_dates": [],
-        "date_ranges": [
-          [
-            "2026-12-01",
-            "2026-12-31"
-          ]
-        ],
-        "minimum_clp": []
-      }
+      "truncated": false
     },
     {
       "bank": "Itaú",
       "url": "https://itaubeneficios.cl/miercoles-gourmet/martina-lounge-bar-3/",
-      "checked": "2026-12-11",
+      "checked": "2026-12-28",
       "hash": "fc356356256bbc0b9a59173e80a60f8a4540bbe571a3b0e42161e765249d57b2",
       "name": "Martina Lounge bar",
       "record": {
@@ -3144,7 +3120,7 @@
         ],
         "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
         "url": "https://itaubeneficios.cl/miercoles-gourmet/martina-lounge-bar-3/",
-        "checked": "2026-12-11",
+        "checked": "2026-12-28",
         "source_hash": "c75912bde514133f62997dad5a726a22e1af5683cd29df15f676c6c9042eaa67",
         "id": "itau-ficha-9d57c65e88081802321f",
         "row_hash": "9d57c65e88081802321f9fe218aed146d09268d5980455f397fa2e6f2b66931f"
@@ -3209,40 +3185,12 @@
       "reason": "Revisión humana obligatoria",
       "status": "review_required",
       "excerpt": "Martina Lounge bar Inicio Beneficios Martina Lounge bar Martina Lounge bar Miércoles Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Dirección: Email: Teléfono: Redes: Miércoles Gourmet Miércoles Gourmet Beneficio 40% de descuento todos los miércoles con tu Tarjeta de Crédito Legend Itaú Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Legend Itaú o con tu billetera digital Tarjeta de Crédito Legend Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Descripción Martina lounge bar se caracteriza por mantener un concepto femenino que resalta en su variada y exquisita gama de coctelería de autor, con excelente y cuidada preparacion y decoracion, ademas de una amplia carta de hamburguesas, tablas y quesadillas que resaltan por su calidad y contundencia. Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas de Crédito Legend y Black (mastercard black y visa signature) emitidas en Chile. ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
-      "truncated": false,
-      "quality": {
-        "kind": "porcentaje",
-        "percentages": [
-          40
-        ],
-        "fixed_clp": [],
-        "day_evidence": "dias_mencionados_revisar",
-        "flags": [
-          "revisar alcance del tope"
-        ],
-        "approval": "review_required",
-        "caps": [
-          {
-            "clp": 100000,
-            "scope": "monthly",
-            "holder": true,
-            "context": "maximo descuento mensual con tarjetas de credito legend y black (mastercard black y visa signature) $100.000 por cliente titular"
-          }
-        ],
-        "excluded_dates": [],
-        "date_ranges": [
-          [
-            "2026-12-01",
-            "2026-12-31"
-          ]
-        ],
-        "minimum_clp": []
-      }
+      "truncated": false
     },
     {
       "bank": "Itaú",
       "url": "https://itaubeneficios.cl/miercoles-gourmet/pizzeria-popular-3/",
-      "checked": "2026-12-11",
+      "checked": "2026-12-28",
       "hash": "2f1c68445bf452f253f8cf9e0e4d9e8422ddef1e54cebc8233b53f52b2a17595",
       "name": "PIZZERIA POPULAR",
       "record": {
@@ -3258,7 +3206,7 @@
         ],
         "terms": "Requiere tarjeta elegible. Consulta topes, modalidad, exclusiones y condiciones completas en la fuente oficial. No se garantiza stock.",
         "url": "https://itaubeneficios.cl/miercoles-gourmet/pizzeria-popular-3/",
-        "checked": "2026-12-11",
+        "checked": "2026-12-28",
         "source_hash": "e4102a36a761e99cf23297e7e4ed4f98441390b061269046ddbbce0f5f3d1076",
         "id": "itau-ficha-9bae9aa12992ee0a92ba",
         "row_hash": "9bae9aa12992ee0a92ba3be56324a9e75486b5361049865a43e2ad147c90a470"
@@ -3323,35 +3271,7 @@
       "reason": "Revisión humana obligatoria",
       "status": "review_required",
       "excerpt": "PIZZERIA POPULAR Inicio Beneficios PIZZERIA POPULAR PIZZERIA POPULAR Miércoles Gourmet 40% de dcto. Válido desde 01-12-2026 hasta el 31-12-2026 Dirección: Email: Teléfono: Redes: Miércoles Gourmet Miércoles Gourmet Beneficio 40% de descuento todos los miércoles con tu Tarjeta de Crédito Legend Itaú Condiciones: Válido exclusivamente para consumo en el local. ¿Cómo obtener tu descuento? Debes mencionar, al momento de pedir la cuenta, que pagarás con tu Tarjeta de Crédito Legend Itaú o con tu billetera digital Tarjeta de Crédito Legend Itaú. El descuento se aplicará sobre el total del consumo (excluye propinas). Descripción Popular | Rincón nuestro es una cadena argentina de restaurantes, con presencia internacional en mas de 6 paises, especializada en pizzas, milanesas y más. Cuenta con atención en su primer local en chile, nuestro horno número 90, ubicado en Alonso de Córdova 4236, Vitacura Servicios Restricciones Por personas naturales sin giro comercial que sean titulares de Tarjetas de Crédito Legend y Black (mastercard black y visa signature) emitidas en Chile. ( excluye tarjetas de débito Condell ,tarjetas de crédito Gold, Platinum y Rappi Card by Itau ). No acumulables con otras promociones o descuentos. Excluye propinas. Máximo descuento mensual con Tarjetas de Crédito Legend y Black (mastercard black y visa signature) $100.000 por cliente titular. La entrega de los bienes y prestación de servicios no bancarios son de exclusiva responsabilidad de los comercios que los otorgan, no cabiéndole a Banco Itaú Chile intervención alguna en su entrega o en la ulterior atención que ellos demanden. El pago con tarjetas de crédito puede tener costos asociados. Consulta al emisor para mayor información. Infórmese sobre la garantía estatal de los depósitos en su banco o en www .cmfchile .cl ",
-      "truncated": false,
-      "quality": {
-        "kind": "porcentaje",
-        "percentages": [
-          40
-        ],
-        "fixed_clp": [],
-        "day_evidence": "dias_mencionados_revisar",
-        "flags": [
-          "revisar alcance del tope"
-        ],
-        "approval": "review_required",
-        "caps": [
-          {
-            "clp": 100000,
-            "scope": "monthly",
-            "holder": true,
-            "context": "maximo descuento mensual con tarjetas de credito legend y black (mastercard black y visa signature) $100.000 por cliente titular"
-          }
-        ],
-        "excluded_dates": [],
-        "date_ranges": [
-          [
-            "2026-12-01",
-            "2026-12-31"
-          ]
-        ],
-        "minimum_clp": []
-      }
+      "truncated": false
     },
     {
       "bank": "Itaú",
@@ -12861,7 +12781,7 @@
     {
       "bank": "Tenpo",
       "url": "https://www.tenpo.cl/beneficios/comunidad-feliz-diciembre-2026",
-      "checked": "2026-12-14",
+      "checked": "2026-12-28",
       "hash": "280e7a67072d8b6b05e459f03e7f4570ab85ebd91cc126d0e9948145f43edfc1",
       "name": "Hasta $10.000 Tenpesos de devolución.",
       "record": null,
@@ -13257,7 +13177,7 @@
     {
       "bank": "Tenpo",
       "url": "https://www.tenpo.cl/beneficios/tienda-colo-colo-diciembre-2026",
-      "checked": "2026-12-14",
+      "checked": "2026-12-28",
       "hash": "8fd2a5213c4e1f5d67bfed9fc3ea49281227ffae319a0a3cb6a5d88319ed7819",
       "name": "Hasta 20% de devolución en Tenpesos.",
       "record": null,
@@ -13607,7 +13527,7 @@
     {
       "bank": "Tenpo",
       "url": "https://www.tenpo.cl/beneficios/jumbo-prime-diciembre-2026",
-      "checked": "2026-12-14",
+      "checked": "2026-12-28",
       "hash": "bc59d2256f640f3ec5aa9a7485c8776eee702145114128992761518009f1461c",
       "name": "50% de dscto en tu membresía Jumbo Prime",
       "record": null,
@@ -14702,6 +14622,176 @@
       "status": "review_required",
       "excerpt": "Cargando detalle del beneficio Destino del mes Horarios sucursales por Navidad Hola! Te informamos que el jueves 24 de diciembre todas nuestras sucursales cerrarán a las 17:00 hrs y el viernes 25 se encontrarán cerradas. Planificate con estos horarios. ¡Feliz Navidad! Destino del mes Desde 60.000 Fpuntos Todos los días Disfruta de tu beneficio en Destino del mes ¡Quedan pocos días! A través de Viajes Falabella Válido hasta 27 de diciembre de 2026 Ir al sitio Modalidad: Online Ubicación: Región Metropolitana de Santiago , 14 + Exclusivo con: Ir al sitio Aprovecha el destino del mes: Chile ¡A través de Viajes Falabella! 60.000 Fpuntos Concepción Concepción/ Santiago Serena Serena/ Santiago Temuco Temuco/ Santiago Antofagasta Antofagasta/ Santiago Copiapó 85 .000 Fpuntos Calama Calama/ Santiago Puerto Montt Puerto Montt/ Santiago Valdivia 110.000 Fpuntos Osorno Iquique Iquique/ Santiago Arica Arica/ Santiago Punta Arenas Viaja del 1 de enero de 2027 al 31 de julio de 2027. Cupos: 450 pasajes. ¿Sabes qué es Destino del mes? Agencia de viajes chilena (desde 1998) con presencia en Chile, Argentina, Colombia y Perú, parte de Despegar desde 2019. Ofrece vuelos, hoteles, paquetes, autos, cruceros y asistencia 24 h, con atención personalizada y múltiples formas de pago, incluyendo CMR Puntos. Conoce todos nuestros beneficios aquí ¿Te gusta este beneficio? 👍 Me gusta 👎 No me gusta ",
       "truncated": false
+    },
+    {
+      "bank": "Tenpo",
+      "url": "https://www.tenpo.cl/beneficios/papa-johns-mastercard-diciembre-2026",
+      "checked": "2026-12-28",
+      "hash": "96035b196ca9bcf80c1b5d7cf6dbc3e2384c3415c41f658d453a500d9cde732a",
+      "name": "25% Dcto en Papa Johns",
+      "record": null,
+      "evidence": {
+        "caps": [],
+        "minimum_clp": [],
+        "explicit_no_cap": false,
+        "flags": [
+          "coupon",
+          "exclusions"
+        ],
+        "status": "review_required",
+        "card_context": [
+          "papa johns - mastercard si necesitas ayuda inmediata, visita emergencia ¿necesitas ayuda urgente",
+          "raves de la pagina web o app de papa johns pagando con tarjetas tenpo mastercard"
+        ],
+        "percentages": [
+          25
+        ],
+        "date_ranges": [],
+        "specific_dates": [],
+        "conflicting_caps": false,
+        "scope": "page_fallback",
+        "precision": {
+          "caps": [],
+          "excluded_dates": [],
+          "unresolved_date_exclusions": false,
+          "benefit_cards": [],
+          "restriction_cards": [],
+          "excluded_cards": [],
+          "soft_error": false
+        }
+      },
+      "reason": "Vigencia completa no explícita o contradictoria",
+      "status": "review_required",
+      "excerpt": "Papa johns - Mastercard Si necesitas ayuda inmediata, visita Emergencia ¿Necesitas ayuda urgente? Comunícate con nuestro Servicio al Cliente al 600 006 1110 disponible 24/7. ¡Hazte cliente! Tenpo es una cuenta digital costo $0 ¡Escanea este código QR y descárgala! 25% Dcto en Papa Johns Obtén 25% de descuento todos los domingos. Descuento exclusivo por compras a través de la página web o App de Papa Johns pagando con Tarjetas Tenpo Mastercard. Para acceder al descuento se deben ingresar los primeros seis dígitos de la tarjeta como cupón de descuento antes de pagar. Descuento no acumulable con otras promociones, ofertas ni convenios. No aplica sobre costo de despacho ni propina. Domingos del mes Revisa términos y condiciones aquí Términos y condiciones en www.tenpo.cl Conoce más ",
+      "truncated": false
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/detalle/dmng-nikkei",
+      "checked": "2026-12-28",
+      "hash": "46b41d705980b2a9249adfebb8b9d777321c745b55d6c6f19e58b11646690843",
+      "name": "Dmng Nikkei",
+      "record": null,
+      "evidence": {
+        "caps": [],
+        "minimum_clp": [],
+        "explicit_no_cap": true,
+        "flags": [
+          "exclusions",
+          "variable"
+        ],
+        "status": "review_required",
+        "card_context": [
+          "gando detalle del beneficio contactanos cerrar lo mas buscado tarjeta cmr cuentas beneficios avances super avance seguros elite - beneficios regiones - beneficios restaurant",
+          "o con: sigue estos pasos has tu reserva en dmng nikkei usa tu tarjeta cmr o debito banco falabella como medio de pago y listo",
+          " ya tienes tu 40% dcto con cmr y 30% con debito banco falabella"
+        ],
+        "percentages": [
+          30,
+          40
+        ],
+        "date_ranges": [],
+        "specific_dates": [],
+        "conflicting_caps": false,
+        "scope": "page_fallback",
+        "precision": {
+          "caps": [],
+          "excluded_dates": [],
+          "unresolved_date_exclusions": false,
+          "benefit_cards": [],
+          "restriction_cards": [],
+          "excluded_cards": [],
+          "soft_error": false
+        }
+      },
+      "reason": "Porcentaje ausente o ambiguo",
+      "status": "review_required",
+      "excerpt": "Cargando detalle del beneficio Contáctanos Cerrar Lo más buscado Tarjeta CMR Cuentas Beneficios Avances Súper Avance Seguros Elite - Beneficios Regiones - Beneficios Restaurantes Antojos Tiendas Viajes Dmng Nikkei Dmng Nikkei Hasta 40% Sin Tope LU MA MI JU VI SA DO Disfruta de tu beneficio en Dmng Nikkei Exclusivo presencial Válido hasta 31 de diciembre de 2027 Modalidad: Presencial Ubicación: Región Metropolitana de Santiago Exclusivo con: Sigue estos pasos Has tu reserva en Dmng Nikkei Usa tu tarjeta CMR o Débito Banco Falabella como medio de pago Y listo! Ya tienes tu 40% dcto con CMR y 30% con Débito Banco Falabella. Condiciones: *Solo Presencial Todos los miércoles *Dirección: El Rodeo 12699, Local 5, Lo Barnechea, Las Condes, Región Metropolitana ¿Sabes qué es Dmng Nikkei? Dominga Nikkei Lounge en Lo Barnechea ofrece cocina nikkei de autor con sushi gourmet, ceviches, tiraditos y tempuras. Destaca por su ambiente moderno y platos elaborados con ingredientes frescos. Conoce todos nuestros beneficios aquí ¿Te gusta este beneficio? 👍 Me gusta 👎 No me gusta ",
+      "truncated": false
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/detalle/e-kart",
+      "checked": "2026-12-28",
+      "hash": "582374f0319fe41f164e985e7a42ec8801ba81360cb6a73be31b46f3159952cc",
+      "name": "Entradas para Eliseo e-Karts en Santiago",
+      "record": null,
+      "evidence": {
+        "caps": [],
+        "minimum_clp": [],
+        "explicit_no_cap": false,
+        "flags": [
+          "exclusions"
+        ],
+        "status": "review_required",
+        "card_context": [
+          "gando detalle del beneficio contactanos cerrar lo mas buscado tarjeta cmr cuentas beneficios avances super avance seguros elite - beneficios regiones - beneficios restaurant",
+          "ta de tu beneficio en entradas para eliseo e-karts en santiago con tu cmr o debito banco falabella valido hasta 31 de diciembre de 2027 ¡compra tus entradas",
+          " venta exclusiva hasta 31 de diciembre exclusivo con tu tarjeta de credito cmr y debito banco falabella ¡compra tus entradas",
+          " el 20% de descuento con tu tarjeta de credito cmr o tarjeta de debito banco falabella estara disponible hasta el 31 de diciembre del 2027",
+          " ¿aun no tienes tu cmr para este beneficio",
+          " si aun no tienes tu tarjeta de credito cmr o cuenta corriente de banco falabella, solicitala aqui 100% online y accede a todos los beneficios "
+        ],
+        "percentages": [
+          20,
+          100
+        ],
+        "date_ranges": [],
+        "specific_dates": [],
+        "conflicting_caps": false,
+        "scope": "page_fallback",
+        "precision": {
+          "caps": [],
+          "excluded_dates": [],
+          "unresolved_date_exclusions": false,
+          "benefit_cards": [],
+          "restriction_cards": [],
+          "excluded_cards": [],
+          "soft_error": false
+        }
+      },
+      "reason": "Porcentaje ausente o ambiguo",
+      "status": "review_required",
+      "excerpt": "Cargando detalle del beneficio Contáctanos Cerrar Lo más buscado Tarjeta CMR Cuentas Beneficios Avances Súper Avance Seguros Elite - Beneficios Regiones - Beneficios Restaurantes Antojos Tiendas Viajes Eliseo e-Karts – Venta Exclusiva | Banco Falabella Entradas para Eliseo e-Karts en Santiago 20% Descuento Todos los días Disfruta de tu beneficio en Entradas para Eliseo e-Karts en Santiago Con tu CMR o Débito Banco Falabella Válido hasta 31 de diciembre de 2027 ¡Compra tus entradas! Modalidad: Online Ubicación: Región Metropolitana de Santiago Exclusivo con: ¡Compra tus entradas! Venta Exclusiva hasta 31 de diciembre exclusivo con tu tarjeta de crédito CMR y Débito Banco Falabella ¡Compra tus entradas! https://eliseoekarts.cl/#precios . ¿Hasta cuándo puedo aprovechar el 20% de descuento en Eliseo E-Karts? ¡Aprovecha la oportunidad de vivir la adrenalina del karting por menos! El 20% de descuento con tu Tarjeta de Crédito CMR o Tarjeta de Débito Banco Falabella estará disponible hasta el 31 de diciembre del 2027. ¿Cuál es el precio de las entradas? En Eliseo E-Karts encontrarás distintas alternativas según la estatura de cada piloto: Pista Kids: $11.990, para niños de 0,90 a 1,29 metros. Pista Junior: $13.592, para pilotos de 1,30 a 1,44 metros. Pista Adultos: $15.992, para pilotos desde 1,45 metros. Pista Velocidad Experto: $22.990, para pilotos bajo 39,5 segundos y mínimo 4 personas. ¡Consigue tus entradas para disfrutar la adrenalina del go kart en Eliseo e-Karts! https://eliseoekarts.cl/#precios . ¿Pueden participar niños en las carreras de karting? ¡Claro que sí! En Eliseo E-Karts también hay espacio para los pequeños pilotos. Los niños pueden disfrutar de una experiencia adaptada a su estatura: Kids: desde 0,90 hasta 1,29 metros. Junior: desde 1,30 hasta 1,44 metros. Así, grandes y chicos pueden vivir la emoción del karting en pistas adecuadas para cada categoría. ¿Qué hace diferente la experiencia de karting en Eliseo E-Karts? Eliseo E-Karts cuenta con una pista techada de dos niveles, curvas enlazadas y horquillas cerradas. Además, sus karts eléctricos ofrecen aceleración inmediata y cada vuelta se cronometra para que puedas conocer tus tiempos. ¿Aún no tienes tu CMR para este beneficio? ¡Obtén la tuya ya! Si aún no tienes tu Tarjeta de Crédito CMR o Cuenta Corriente de Banco Falabella, solicítala aquí 100% online y accede a todos los beneficios y descuentos que tenemos para ti. ¿Te gusta este beneficio? 👍 Me gusta 👎 No me gusta ",
+      "truncated": false
+    },
+    {
+      "bank": "Banco Falabella",
+      "url": "https://www.bancofalabella.cl/descuentos/detalle/fpuntos-whatsapp",
+      "checked": "2026-12-28",
+      "hash": "9d8f553bb8a03213f78ea422596cbea3c04d5766f22e3158fbf0df2fd8c54ef8",
+      "name": "Fpuntos Whatsapp",
+      "record": null,
+      "evidence": {
+        "caps": [],
+        "minimum_clp": [],
+        "explicit_no_cap": false,
+        "flags": [
+          "exclusions"
+        ],
+        "status": "review_required",
+        "card_context": [
+          "gando detalle del beneficio contactanos cerrar lo mas buscado tarjeta cmr cuentas beneficios avances super avance seguros elite - beneficios regiones - beneficios restaurant"
+        ],
+        "percentages": [],
+        "date_ranges": [],
+        "specific_dates": [],
+        "conflicting_caps": false,
+        "scope": "page_fallback",
+        "precision": {
+          "caps": [],
+          "excluded_dates": [],
+          "unresolved_date_exclusions": false,
+          "benefit_cards": [],
+          "restriction_cards": [],
+          "excluded_cards": [],
+          "soft_error": false
+        }
+      },
+      "reason": "Beneficio mixto o no porcentual: revisar manualmente",
+      "status": "review_required",
+      "excerpt": "Cargando detalle del beneficio Contáctanos Cerrar Lo más buscado Tarjeta CMR Cuentas Beneficios Avances Súper Avance Seguros Elite - Beneficios Regiones - Beneficios Restaurantes Antojos Tiendas Viajes Únete a nuestro canal de Whatsapp Fpuntos Whatsapp Todos los días Disfruta de tu beneficio en Fpuntos Whatsapp Únete a nuestro canal de Whatsapp Válido hasta 31 de diciembre de 2027 Únete aquí Modalidad: Online Ubicación: Todas las regiones del país Exclusivo con: Únete aquí ¡Los mejores canjes de Fpuntos, en tu WhatsApp! 📲 Sigue nuestro canal y entérate antes de las novedades para aprovechar tus Fpuntos. Te avisamos cada vez que llega una de tus campañas favoritas: 🎁 Canjea Ya ✈️ Viaja Ya 🌎 Destino del Mes 🔥 Ultra Rebajados 🎉 Y todas las sorpresas de Fpuntos ¡Únete al canal y no te pierdas ninguna oportunidad! ¿Qué es canal de Fpuntos? El canal de WhatsApp de Fpuntos es un espacio donde compartimos novedades y te avisamos cuando llegan campañas como Canjea Ya, Viaja Ya, Destino del Mes y Ultra Rebajados. Sigue el canal y activa las notificaciones para enterarte antes de los mejores canjes y descubrir todas las sorpresas que tenemos para ti. Conoce todos nuestros beneficios aquí ¿Te gusta este beneficio? 👍 Me gusta 👎 No me gusta Canje y acumulación de puntos sujeto a términos y condiciones de Reglamento del Programa Fpuntos vigente https://www.fpuntos.cl/reglamento-fpuntos-vigente.",
+      "truncated": false
     }
   ],
   "checked": {
@@ -14726,9 +14816,9 @@
     "https://itaubeneficios.cl/restaurantes/happy-point/": 19,
     "https://itaubeneficios.cl/restaurantes/maske-sandwich/": 20,
     "https://itaubeneficios.cl/sabado-gourmet/vinoteca/": 21,
-    "https://www.tenpo.cl/beneficios/tienda-colo-colo-diciembre-2026": 22,
-    "https://www.tenpo.cl/beneficios/comunidad-feliz-diciembre-2026": 23,
-    "https://www.tenpo.cl/beneficios/jumbo-prime-diciembre-2026": 24,
+    "https://www.tenpo.cl/beneficios/tienda-colo-colo-diciembre-2026": 46,
+    "https://www.tenpo.cl/beneficios/comunidad-feliz-diciembre-2026": 47,
+    "https://www.tenpo.cl/beneficios/jumbo-prime-diciembre-2026": 48,
     "https://itaubeneficios.cl/viernes-gourmet/miscelaneo-restobar-2/": 25,
     "https://itaubeneficios.cl/martes-gourmet/alma-restaurant-4/": 26,
     "https://itaubeneficios.cl/martes-gourmet/bar-la-santoria-2/": 27,
@@ -14737,7 +14827,10 @@
     "https://itaubeneficios.cl/martes-gourmet/tanaka/": 33,
     "https://itaubeneficios.cl/mascotas/laika/": 37,
     "https://itaubeneficios.cl/miercoles-gourmet/capogrossi/": 38,
-    "https://itaubeneficios.cl/miercoles-gourmet/dekulto/": 39
+    "https://itaubeneficios.cl/miercoles-gourmet/dekulto/": 39,
+    "https://itaubeneficios.cl/miercoles-gourmet/la-campina-cocina-francesa/": 43,
+    "https://itaubeneficios.cl/miercoles-gourmet/martina-lounge-bar-3/": 44,
+    "https://itaubeneficios.cl/miercoles-gourmet/pizzeria-popular-3/": 45
   },
   "history": {
     "itau-ficha-deca9b3ef10388805040": [
@@ -15148,6 +15241,15 @@
         "attempted_this_run": true,
         "run": "SaleGo59-auditoria (1).zip",
         "date": "2026-12-11"
+      },
+      {
+        "name": "La Campiña Cocina Francesa",
+        "url": "https://itaubeneficios.cl/miercoles-gourmet/la-campina-cocina-francesa/",
+        "id": "itau-ficha-2922276ce9f5a34603b5",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-28",
+        "run": "52336924013-1-2026-12-28T16:28:20.854569+00:00"
       }
     ],
     "itau-ficha-9d57c65e88081802321f": [
@@ -15159,6 +15261,15 @@
         "attempted_this_run": true,
         "run": "SaleGo59-auditoria (1).zip",
         "date": "2026-12-11"
+      },
+      {
+        "name": "Martina Lounge bar",
+        "url": "https://itaubeneficios.cl/miercoles-gourmet/martina-lounge-bar-3/",
+        "id": "itau-ficha-9d57c65e88081802321f",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-28",
+        "run": "52336924013-1-2026-12-28T16:28:20.854569+00:00"
       }
     ],
     "itau-ficha-9bae9aa12992ee0a92ba": [
@@ -15170,6 +15281,15 @@
         "attempted_this_run": true,
         "run": "SaleGo59-auditoria (1).zip",
         "date": "2026-12-11"
+      },
+      {
+        "name": "PIZZERIA POPULAR",
+        "url": "https://itaubeneficios.cl/miercoles-gourmet/pizzeria-popular-3/",
+        "id": "itau-ficha-9bae9aa12992ee0a92ba",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-28",
+        "run": "52336924013-1-2026-12-28T16:28:20.854569+00:00"
       }
     ],
     "itau-ficha-0ecd9b5c75c760744ed2": [
@@ -15578,6 +15698,15 @@
         "attempted_this_run": true,
         "date": "2026-12-14",
         "run": "49344877218-1-2026-12-14T17:13:28.484341+00:00"
+      },
+      {
+        "name": "Tienda Colo-Colo",
+        "url": "https://www.tenpo.cl/beneficios/tienda-colo-colo-diciembre-2026",
+        "id": "tenpo59-tienda-colo-colo",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-28",
+        "run": "52336924013-1-2026-12-28T16:28:20.854569+00:00"
       }
     ],
     "tenpo59-comunidad-feliz": [
@@ -15589,6 +15718,15 @@
         "attempted_this_run": true,
         "date": "2026-12-14",
         "run": "49344877218-1-2026-12-14T17:13:28.484341+00:00"
+      },
+      {
+        "name": "Comunidad Feliz",
+        "url": "https://www.tenpo.cl/beneficios/comunidad-feliz-diciembre-2026",
+        "id": "tenpo59-comunidad-feliz",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-28",
+        "run": "52336924013-1-2026-12-28T16:28:20.854569+00:00"
       }
     ],
     "tenpo59-jumbo-prime": [
@@ -15600,6 +15738,15 @@
         "attempted_this_run": true,
         "date": "2026-12-14",
         "run": "49344877218-1-2026-12-14T17:13:28.484341+00:00"
+      },
+      {
+        "name": "Jumbo Prime",
+        "url": "https://www.tenpo.cl/beneficios/jumbo-prime-diciembre-2026",
+        "id": "tenpo59-jumbo-prime",
+        "status": "texto_sin_cambios_desde_cierre",
+        "attempted_this_run": true,
+        "date": "2026-12-28",
+        "run": "52336924013-1-2026-12-28T16:28:20.854569+00:00"
       }
     ]
   }
