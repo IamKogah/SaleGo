@@ -69,6 +69,16 @@ function stateLabel(item,today){
  if(item.state==='published')return item.start>today?'Aprobada · empieza pronto':'Publicada';
  return {pending:'En revisión',rejected:item.note?'Necesita corrección':'No aprobada',withdrawn:'Retirada'}[item.state];
 }
+// Estadísticas de la propia empresa: solo totales.
+function cleanStats(v){
+ if(!v||typeof v!=='object'||!('company' in v))fail('UNAVAILABLE');
+ if(!v.company)return {company:null};
+ if(!validDate(v.since)||!validDate(v.until)||!Array.isArray(v.days)||!Array.isArray(v.promotions))fail('UNAVAILABLE');
+ const totals=x=>({views:count(x?.views),codes:count(x?.codes),redeemed:count(x?.redeemed)});
+ return {company:text(v.company,70),since:v.since,until:v.until,totals:totals(v.totals),
+  days:v.days.slice(0,31).filter(d=>validDate(d?.day)).map(d=>({day:d.day,views:count(d.views),redeemed:count(d.redeemed)})),
+  promotions:v.promotions.slice(0,30).map(x=>{const c=cleanPromo(x);return c&&STATES.includes(x.state)?{...c,state:x.state,note:'',...totals(x)}:null}).filter(Boolean)};
+}
 async function call(fetcher,path,{token,body,timeoutMs=12000}={}){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
  try{
@@ -94,6 +104,7 @@ function createRemote({fetcher,token}){
   // Sin sesión ni identidad: solo la promoción y el motivo.
   report:(id,reason)=>call(fetcher,'/mobile/v1/promotions',{body:{action:'report',id,reason}}),
   state:async()=>cleanState(await business()),
+  stats:async()=>cleanStats(await call(fetcher,'/mobile/v1/stats',{token:await token()})),
   register:company=>business({action:'register',...company,adult:true,terms:VERSION}),
   submit:body=>business(body),
   withdraw:id=>business({action:'withdraw',id})
@@ -104,4 +115,4 @@ const eraser=fetcher=>async idToken=>{
  try{await call(fetcher,'/mobile/v1/business',{token:idToken,body:{action:'erase'}})}
  catch(e){if(e.code!=='UNAVAILABLE')throw e}
 };
-module.exports={ORIGIN,REASONS,prettyCode,cleanCode,codeView,timeLeft,percent,offerLabel,payload,cleanFeed,cleanState,stateLabel,createRemote,eraser};
+module.exports={ORIGIN,REASONS,prettyCode,cleanCode,codeView,timeLeft,percent,offerLabel,payload,cleanFeed,cleanState,cleanStats,stateLabel,createRemote,eraser};

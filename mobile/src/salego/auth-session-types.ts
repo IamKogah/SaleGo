@@ -1,5 +1,5 @@
 import type {AuthProfile,SessionCredential,SessionRecord} from './auth-types';
-export type GoogleReturn={intent:'login';remember:boolean;token:string;error?:undefined;cancelled?:undefined}|{intent:'delete';uid:string;token:string;error?:undefined;cancelled?:undefined}|{error:string;cancelled?:undefined}|{cancelled:true;error?:undefined};
+export type GoogleReturn={intent:'login';remember:boolean;token:string;portal?:true;error?:undefined;cancelled?:undefined}|{intent:'delete';uid:string;token:string;portal?:true;error?:undefined;cancelled?:undefined}|{error:string;cancelled?:undefined}|{cancelled:true;error?:undefined};
 // redirect y takeReturn existen solo en la web: Google se abre en la misma página y vuelve.
 export type GoogleAdapter={available:boolean;chooseToken:()=>Promise<string|null>;signOut:()=>Promise<void>;redirect?:(v:{intent:'login'|'delete';remember?:boolean;uid?:string;email?:string})=>boolean;takeReturn?:()=>GoogleReturn|null};
 export type SecureSessionStorage={

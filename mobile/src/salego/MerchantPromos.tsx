@@ -10,6 +10,7 @@ import type {AuthProfile} from './auth-types';
 import type {BusinessProfile,PromotionDraft} from './business-types';
 import {CodeView,Company,FeedPromo,OwnPromo,RemoteState,remoteCore} from './remote-types';
 import {remote} from './auth-runtime';
+import {count} from './usage';
 
 const dateLabel=(value:string)=>value.split('-').reverse().join('/');
 const errorOf=(e:unknown)=>e instanceof Error&&e.message?e.message:'No pudimos completar la operación.';
@@ -85,7 +86,7 @@ export function MerchantFeed({p,today,uid,onLogin}:{p:Palette;today:string;uid:s
   <Row style={{justifyContent:'space-between'}}><View style={{flex:1,gap:4}}><Head p={p}>Promociones de comercios</Head><Hint p={p}>Publicadas por cada comercio y revisadas por SaleGo</Hint></View><RefIcon name="store" color={p.gold} size={25}/></Row>
   {(all?shown:shown.slice(0,3)).map(v=>{
    const active=open===v.id;
-   return <View key={v.id} style={{gap:2}}><Pressable accessibilityRole="button" accessibilityState={{expanded:active}} accessibilityLabel={v.merchant+', '+remoteCore.offerLabel(v)+(v.kind?'':' de descuento')} onPress={()=>setOpen(active?'':v.id)} style={{borderRadius:16,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:p.bg,padding:13,gap:6}}>
+   return <View key={v.id} style={{gap:2}}><Pressable accessibilityRole="button" accessibilityState={{expanded:active}} accessibilityLabel={v.merchant+', '+remoteCore.offerLabel(v)+(v.kind?'':' de descuento')} onPress={()=>{if(!active)count('promo',v.id);setOpen(active?'':v.id)}} style={{borderRadius:16,borderWidth:1,borderColor:active?p.gold:p.line,backgroundColor:p.bg,padding:13,gap:6}}>
     <Row style={{justifyContent:'space-between',gap:10}}><View style={{flex:1,gap:3}}><RText p={p} style={{fontWeight:'800',fontSize:15}}>{v.merchant}</RText>{!!v.title&&<RText p={p} style={{fontSize:13}}>{v.title}</RText>}</View><RText p={p} style={{fontWeight:'800',fontSize:24,color:p.gold}}>{remoteCore.offerLabel(v)}</RText></Row>
     <Hint p={p}>{v.place} · hasta el {dateLabel(v.end)}</Hint>
     {active?<RText p={p} style={{fontSize:13,lineHeight:20}}>{v.terms||'Consulta las condiciones en el comercio.'}</RText>:<RText p={p} style={{fontSize:12,fontWeight:'700',color:p.gold}}>Ver condiciones</RText>}

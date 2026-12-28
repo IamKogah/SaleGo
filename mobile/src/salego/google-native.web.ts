@@ -20,7 +20,7 @@ export const googleNative:GoogleAdapter={
  signOut:async()=>{},
  redirect(options){
   const state=random(),nonce=random();
-  try{sessionStorage.setItem(SLOT,JSON.stringify({state,nonce,at:Date.now(),intent:options.intent,uid:options.uid,remember:options.remember===true}))}
+  try{sessionStorage.setItem(SLOT,JSON.stringify({state,nonce,at:Date.now(),intent:options.intent,uid:options.uid,remember:options.remember===true,portal:/[?&]empresas\b/.test(location.search)}))}
   catch{return false}
   location.assign(core.authUrl({clientId,redirect:location.origin+'/',state,nonce,email:options.email}));
   return true;

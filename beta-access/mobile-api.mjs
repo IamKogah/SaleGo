@@ -3,9 +3,12 @@
 import {validPromo} from './memberships.mjs';
 import {register} from './business.mjs';
 import {active,report} from './company-admin.mjs';
+import {company as companyUsage,count,record} from './usage.mjs';
 
 export const project='salego-beta';
 export const keysUrl='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+// The free public web lives on another origin. Only it may call from a browser; no cookies are used.
+export const publicWeb='https://salego-beta.pages.dev';
 export const founderSlots=10;
 export const founderMs=90*86400000;
 export const termsVersion='borrador-2';
@@ -111,6 +114,7 @@ async function issue(db,viewer,b){
  const done=await sql(db,`INSERT INTO promo_activity(promo,viewer,saved,code,expires) SELECT p.id,?,0,?,? ${livePromo} AND p.id=? AND p.owner<>?
   ON CONFLICT(promo,viewer) DO UPDATE SET code=excluded.code,expires=excluded.expires WHERE redeemed IS NULL AND coalesce(promo_activity.expires,0)<=?`,
   viewer,code,now+codeMs,today,today,now,b.id,viewer,now).run();
+ if(done.meta.changes)await count(db,'code',b.id);
  const after=await codeState(db,viewer,b.id);
  return done.meta.changes||after.status!=='none'?reply(after):fail('Esta promoción no está disponible para ti. No puedes canjear las de tu propia empresa.',409);
 }
@@ -163,6 +167,7 @@ async function erase(db,owner){
  await db.batch([
   sql(db,"DELETE FROM promo_activity WHERE viewer=? OR promo IN (SELECT id FROM promotions WHERE owner=?)",owner,owner),
   sql(db,"DELETE FROM company_records WHERE NOT(kind='access' AND value='suspend') AND (target=? OR actor=? OR target IN (SELECT id FROM promotions WHERE owner=?))",owner,owner,owner),
+  sql(db,"DELETE FROM usage_daily WHERE kind IN ('promo','code') AND target IN (SELECT id FROM promotions WHERE owner=?)",owner),
   sql(db,'DELETE FROM promotions WHERE owner=?',owner),
   sql(db,"DELETE FROM memberships WHERE owner=? AND provider IS NULL",owner),
   sql(db,'DELETE FROM business_profiles WHERE owner=?',owner)
@@ -170,6 +175,14 @@ async function erase(db,owner){
  return reply({ok:true});
 }
 export async function mobile(req,env){
+ const shared=req.headers.get('origin')===publicWeb;
+ if(req.method==='OPTIONS')return new Response(null,{status:shared?204:403,headers:shared?{'Access-Control-Allow-Origin':publicWeb,'Access-Control-Allow-Methods':'GET, POST','Access-Control-Allow-Headers':'authorization, content-type','Access-Control-Max-Age':'86400',Vary:'Origin'}:{'Cache-Control':'no-store'}});
+ const res=await answer(req,env);
+ if(shared)res.headers.set('Access-Control-Allow-Origin',publicWeb);
+ res.headers.append('Vary','Origin');
+ return res;
+}
+async function answer(req,env){
  const db=env.SALEGO_DB,path=new URL(req.url).pathname;
  try{
   if(path==='/mobile/v1/promotions'){
@@ -178,11 +191,17 @@ export async function mobile(req,env){
    const b=await body(req);
    return b?await flag(db,b):fail('Solicitud inválida.');
   }
-  if(!['/mobile/v1/business','/mobile/v1/codes'].includes(path))return fail('Ruta no disponible.',404);
+  if(path==='/mobile/v1/usage'){
+   if(req.method!=='POST')return fail('Método no permitido.',405);
+   const b=await body(req);
+   return b&&await record(db,b)?reply({ok:true}):fail('Solicitud inválida.');
+  }
+  if(!['/mobile/v1/business','/mobile/v1/codes','/mobile/v1/stats'].includes(path))return fail('Ruta no disponible.',404);
   if(!['GET','POST'].includes(req.method))return fail('Método no permitido.',405);
   const uid=await identify(req.headers.get('authorization'));
   if(!uid)return fail('Tu sesión ya no es válida. Vuelve a iniciar sesión.',401);
   const owner=await sign(env,'mobile-profile:'+project+'/'+uid);
+  if(path==='/mobile/v1/stats')return req.method==='GET'?reply(await companyUsage(db,owner)):fail('Método no permitido.',405);
   const codes=path==='/mobile/v1/codes';
   if(req.method==='GET')return codes?reply(await codeState(db,owner,(new URL(req.url).searchParams.get('promo')||'').slice(0,100))):await state(db,owner);
   const b=await body(req);

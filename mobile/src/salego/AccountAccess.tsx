@@ -16,7 +16,7 @@ const explain=(code:string)=>store&&setupCodes.includes(code)?unavailable:authCo
 type Mode='register'|'login'|'reset';
 type Age='own'|'guardian'|null;
 const device=openBeta?'navegador':'teléfono';
-export default function AccountAccess({p,profile,onProfile,compact=false,restoring,restoreIssue,retryRestore}:{p:Palette;profile:AuthProfile|null;onProfile:(v:AuthProfile|null)=>void;compact?:boolean;restoring:boolean;restoreIssue:string;retryRestore:()=>void}){
+export default function AccountAccess({p,profile,onProfile,compact=false,business=false,restoring,restoreIssue,retryRestore}:{p:Palette;profile:AuthProfile|null;onProfile:(v:AuthProfile|null)=>void;compact?:boolean;business?:boolean;restoring:boolean;restoreIssue:string;retryRestore:()=>void}){
  const [mode,setMode]=useState<Mode|null>(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[resend,setResend]=useState(false),[age,setAge]=useState<Age>(null);
  const [expanded,setExpanded]=useState(false),[connection,setConnection]=useState('');
  const [storageAvailable,setStorageAvailable]=useState(false),[remember,setRemember]=useState(openBeta),[clearFailed,setClearFailed]=useState(false),[deleting,setDeleting]=useState(false);
@@ -99,7 +99,7 @@ export default function AccountAccess({p,profile,onProfile,compact=false,restori
    {(profile.provider!=='google.com'||!!googleNative.redirect)&&!busy&&<Pressable accessibilityRole="button" onPress={()=>{setMessage('');if(profile.provider==='google.com'){removeGoogle();return}setPassword('');setDeleting(true)}} style={{minHeight:44,alignItems:'center',justifyContent:'center'}}><RText p={p} style={{fontSize:13,fontWeight:'700',color:p.muted}}>Eliminar mi cuenta</RText></Pressable>}</>
   :<View style={{gap:11,borderTopWidth:1,borderColor:p.line,paddingTop:13}}>
    <Head p={p}>Eliminar mi cuenta</Head>
-   <Hint p={p}>{openBeta?'Se borran de forma permanente tu correo y tu acceso. Tu billetera, favoritos y ahorro no se borran, porque solo están en este navegador.':'Se borran de forma permanente tu correo, tu acceso, tus canjes y, si tienes una empresa, sus datos y promociones en SaleGo. Tu billetera, favoritos, ahorro y borradores no se borran, porque solo están en este teléfono.'}</Hint>
+   <Hint p={p}>{openBeta?'Se borran de forma permanente tu correo, tu acceso y, si tienes una empresa, sus datos y promociones. Tu billetera, favoritos y ahorro no se borran, porque solo están en este navegador.':'Se borran de forma permanente tu correo, tu acceso, tus canjes y, si tienes una empresa, sus datos y promociones en SaleGo. Tu billetera, favoritos, ahorro y borradores no se borran, porque solo están en este teléfono.'}</Hint>
    <TextInput accessibilityLabel="Contraseña para eliminar la cuenta" placeholder="Tu contraseña" placeholderTextColor={p.muted} value={password} onChangeText={setPassword} editable={!busy} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" maxLength={128} style={[ui.input,{borderColor:p.line,backgroundColor:p.bg,color:p.ink}]}/>
    {!!message&&<Text accessibilityLiveRegion="polite" style={{color:p.ink,lineHeight:19,fontSize:13}}>{message}</Text>}
    {busy?<Hint p={p}>Eliminando cuenta…</Hint>:<><RButton p={p} title="Eliminar cuenta definitivamente" primary onPress={confirmRemoval}/><RButton p={p} title="Cancelar" onPress={()=>{setDeleting(false);setPassword('');setMessage('')}}/></>}
@@ -110,7 +110,7 @@ export default function AccountAccess({p,profile,onProfile,compact=false,restori
   {!!restoreIssue&&<Panel p={p} style={{gap:6}}><Hint p={p}>{restoreIssue}</Hint><RButton p={p} title="Reintentar sesión guardada" onPress={retryRestore}/><RButton p={p} title="Borrar sesión guardada" onPress={()=>void logout()}/></Panel>}
   {clearFailed&&<Panel p={p}><Hint p={p}>{message}</Hint><RButton p={p} title="Reintentar cerrar sesión" onPress={()=>void logout()}/></Panel>}
   {!clearFailed&&!!message&&!mode&&<RText p={p}>{message}</RText>}
-  <Hint p={p}>{openBeta?'La cuenta es opcional y todavía no guarda tus datos en internet: siguen solo en este navegador. Para llevarlos a otro equipo usa «Guardar copia».':'Usa cualquier correo y crea una contraseña nueva para SaleGo. Tu billetera y tu ahorro siguen solo en este dispositivo.'}</Hint>
+  <Hint p={p}>{business?'Entra con la cuenta con la que registraste tu empresa. Verás solo tus propias estadísticas.':openBeta?'La cuenta es opcional y todavía no guarda tus datos en internet: siguen solo en este navegador. Para llevarlos a otro equipo usa «Guardar copia».':'Usa cualquier correo y crea una contraseña nueva para SaleGo. Tu billetera y tu ahorro siguen solo en este dispositivo.'}</Hint>
   {!configured&&store&&<RText p={p}>{unavailable}</RText>}
   {!configured&&!store&&<Panel p={p} style={{gap:7,backgroundColor:p.bg}}><RText p={p} style={{fontWeight:'800',color:p.gold}}>Acceso por correo sin configurar</RText><Hint p={p}>En el PC ejecuta node scripts/setup-beta-auth.cjs dentro de mobile y reinicia Expo. Solo pide la API key pública de salego-beta.</Hint><Hint p={p}>Diagnóstico: {configStatus}</Hint></Panel>}
   {!!connection&&<Text accessibilityLiveRegion="polite" style={{color:p.muted,fontSize:13,lineHeight:19}}>{connection}</Text>}

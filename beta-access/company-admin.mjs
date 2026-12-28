@@ -1,4 +1,5 @@
 import {tiers} from './memberships.mjs';
+import {overview} from './usage.mjs';
 export {registration,register} from './business.mjs';
 export {page,enhance} from './company-ui.mjs';
 const reply=data=>Response.json(data);
@@ -40,7 +41,7 @@ export async function dashboard(db,owner,today,configured=false){
  metrics.testCount=covered.length;
  metrics.testValue=covered.reduce((sum,t)=>sum+tiers[t.plan].amount,0);
  const activity=await list(db,"SELECT created FROM promotions WHERE state!='sandbox' AND created>=?",now-31*86400000);
- return reply({metrics,companies,offers,reports,today,now,tests,configured,activity});
+ return reply({metrics,companies,offers,reports,today,now,tests,configured,activity,usage:await overview(db)});
 }
 const upsert=' ON CONFLICT(kind,target) DO UPDATE SET actor=excluded.actor,value=excluded.value,note=excluded.note,stamp=excluded.stamp';
 const result=r=>r.meta.changes?reply({ok:true}):error();

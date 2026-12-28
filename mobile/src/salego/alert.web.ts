@@ -1,9 +1,12 @@
 // react-native-web no muestra Alert: aquí se usa el diálogo del navegador con los mismos botones.
 type Button={text?:string;style?:'default'|'cancel'|'destructive';onPress?:()=>void};
+type Colors={dark:boolean;ink:string;muted:string;line:string;surface:string;gold:string;primaryGradient:readonly string[];onPrimary:string};
+// La apariencia activa. Mientras no llega se usan los colores claros de SaleGo.
+let colors:Colors={dark:false,ink:'#171719',muted:'#5c564d',line:'#d3cabb',surface:'#ffffff',gold:'#8a621b',primaryGradient:['#FFE77F','#FFC247'],onPrimary:'#261B07'};
+export function alertColors(p:Colors){colors=p}
 export const Alert={
  alert(title:string,message?:string,buttons?:Button[]){
-  const rgb=(getComputedStyle(document.body).backgroundColor.match(/\d+/g)||['24','22','18']).map(Number),light=rgb[0]*.3+rgb[1]*.59+rgb[2]*.11>140;
-  const ink=light?'#171719':'#faf6ee',soft=light?'#5c564d':'#d8d1c5',line=light?'#d3cabb':'#4a4336',surface=light?'#ffffff':'#23201c';
+  const {ink,muted:soft,line,surface}=colors;
   const previous=document.activeElement as HTMLElement|null,box=document.createElement('dialog');
   box.setAttribute('aria-label',title);
   box.style.cssText='border:1px solid '+line+';border-radius:20px;padding:20px;width:min(88vw,360px);box-sizing:border-box;background:'+surface+';color:'+ink+';font:15px/1.5 system-ui,sans-serif';
@@ -15,7 +18,8 @@ export const Alert={
   for(const item of [...list].sort((a,b)=>Number(a.style==='cancel')-Number(b.style==='cancel'))){
    const button=document.createElement('button'),quiet=item.style==='cancel';
    button.type='button';button.textContent=item.text||'Aceptar';
-   button.style.cssText='min-height:46px;border-radius:13px;font:700 15px system-ui,sans-serif;cursor:pointer;border:1px solid '+(quiet?line:'transparent')+';background:'+(quiet?'transparent':item.style==='destructive'?'#b3402f':'#e9bd70')+';color:'+(quiet||item.style==='destructive'?'#faf6ee':'#171719');
+   const danger=item.style==='destructive',fill=quiet?'transparent':danger?(colors.dark?'#FFB4A6':'#A3271B'):'linear-gradient(120deg,'+colors.primaryGradient.join(',')+')';
+   button.style.cssText='min-height:46px;border-radius:13px;font:700 15px system-ui,sans-serif;cursor:pointer;outline-color:'+colors.gold+';border:1px solid '+(quiet?line:'transparent')+';background:'+fill+';color:'+(quiet?ink:danger?(colors.dark?'#3a0d06':'#ffffff'):colors.onPrimary);
    button.onclick=()=>{chosen=item;box.close()};
    row.append(button);
   }

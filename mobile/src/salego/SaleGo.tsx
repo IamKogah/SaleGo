@@ -7,7 +7,7 @@ import {craftCore} from './craft-types';
 import {Animated,AppState,Linking,Modal,Platform,ScrollView,StatusBar,StyleSheet,useColorScheme,useWindowDimensions} from 'react-native';
 
 import {Text,TextInput,CrayonLetters} from './text';
-import {Alert} from './alert';
+import {Alert,alertColors} from './alert';
 import {pageColor} from './page-color';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from './Glyph';
@@ -18,6 +18,9 @@ import TabBarSurface,{NativeTabBar,nativeTabBar} from './TabBarSurface';
 import { Benefit, brand, core, dataset } from './types';
 import {MerchantFeed} from './MerchantPromos';
 import {openAccounts,openBeta} from './build-mode';
+import {BusinessPortal} from './BusinessPortal';
+import AccountAccess from './AccountAccess';
+import {count,startUsage} from './usage';
 import {shareText} from './share';
 import WalletScreen from './Wallet';
 import SearchScreen from './SearchScreen';
@@ -146,6 +149,7 @@ export default function SaleGo(){
  const [businessWorkspace,setBusinessWorkspace]=useState<BusinessWorkspace>(()=>businessCore.cleanWorkspace(null));
  const [authProfile,setAuthProfile]=useState<AuthProfile|null>(null);
  const [authRestoring,setAuthRestoring]=useState(true),[authIssue,setAuthIssue]=useState('');
+ const [portal,setPortal]=useState(()=>openAccounts&&Platform.OS==='web'&&/[?&]empresas\b/.test(globalThis.location?.search||''));
  const authGeneration=useRef(0),authBusy=useRef(false),authMounted=useRef(false);
  const changeAuthProfile=(profile:AuthProfile|null)=>{authGeneration.current++;setAuthProfile(profile);setAuthIssue('');setAuthRestoring(false)};
  const restoreAuth=React.useCallback(async()=>{
@@ -155,6 +159,7 @@ export default function SaleGo(){
   // En la web, Google recarga la página: aquí se termina de entrar o de eliminar la cuenta.
   const back=authConfigured&&googleNative.takeReturn?googleNative.takeReturn():null;
   if(back&&!back.cancelled){
+   if(back.error===undefined&&back.portal)setPortal(true);
    setTab('Mi cuenta');
    try{
     if(back.error!==undefined)throw Object.assign(Error(),{code:back.error});
@@ -243,7 +248,7 @@ export default function SaleGo(){
  const visibleBanks=(banks.length?banks:bankOrder).filter(b=>banksAll.includes(b)).slice(0,5);
  // Aviso breve con «Deshacer». Se anuncia también a los lectores de pantalla.
  const notify=(text:string,undo:()=>void)=>{if(toastTimer.current)clearTimeout(toastTimer.current);setToast({text,undo});toastTimer.current=setTimeout(()=>setToast(null),5000)};
- const open=(o:Benefit,date?:string)=>{const day=core.day();if(ready&&!storageError&&core.eligible(o,day)&&o.start<=day&&o.end>=day)setGogo(v=>gogoCore.recordMission(v,'conditions',day));if(ready&&!storageError)setSearchHistory(v=>{const next=searchCore.rememberView(v,o,today);return tab==='Buscar'&&core.eligible(o,today)?searchCore.rememberQuery(next,globalQuery):next});setDetail(o);setDetailDate(date||'');setSheet('detail')};
+ const open=(o:Benefit,date?:string)=>{count('bank',o.bank);const day=core.day();if(ready&&!storageError&&core.eligible(o,day)&&o.start<=day&&o.end>=day)setGogo(v=>gogoCore.recordMission(v,'conditions',day));if(ready&&!storageError)setSearchHistory(v=>{const next=searchCore.rememberView(v,o,today);return tab==='Buscar'&&core.eligible(o,today)?searchCore.rememberQuery(next,globalQuery):next});setDetail(o);setDetailDate(date||'');setSheet('detail')};
  const save=(id:string)=>{if(!ready)return;const had=saved.includes(id);setSaved(v=>toggle(v,id));notify(had?'Quitado de favoritos':'Guardado en favoritos',()=>setSaved(v=>v.includes(id)===had?v:toggle(v,id)))};
  const flipMember=(id:string)=>setMemberSaved(v=>experience.cleanMemberFavorites(toggle(v,id),programs,programCampaigns,publishedConvenios));
  const toggleMember=(id:string)=>{if(!ready)return;notify(memberSaved.includes(id)?'Quitado de favoritos':'Guardado en favoritos',()=>flipMember(id));flipMember(id)};
@@ -353,7 +358,7 @@ export default function SaleGo(){
  const chips=(items:string[],value:string,onChange:(v:string)=>void)=><View style={styles.wrap}>{items.map(x=><Button key={x} p={p} title={x} active={value===x} onPress={()=>onChange(value===x?'':x)}/>)}</View>;
 
  const scenery=<FestiveScene p={p} width={wide?screen.width-236:screen.width}/>;
- const topColor=p.craft?p.bg:p.headerGradient[0];useEffect(()=>pageColor(topColor),[topColor]);
+ const topColor=p.craft?p.bg:p.headerGradient[0];useEffect(()=>pageColor(topColor),[topColor]);useEffect(()=>alertColors(p),[p]);
  // En teléfonos el color parte bajo la hora, para no cortar la barra de Safari. En computador nace desde el borde superior.
  const glow=wide?{colors:[p.headerGradient[2],p.headerGradient[3],p.bg] as const,locations:[0,.35,1] as const,height:340}:{colors:p.headerGradient,locations:[0,.18,.38,.55,.77,1] as const,height:300};
  const background=p.craft?scenery:<><LinearGradient pointerEvents="none" colors={glow.colors} locations={glow.locations} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:glow.height}}/>{!!p.scene&&scenery}</>;
@@ -488,6 +493,12 @@ export default function SaleGo(){
    {tab!=='Inicio'&&<Label p={p} style={{fontSize:11.7,lineHeight:18,color:p.muted}}>SaleGo es independiente de los bancos. Verifica vigencia, cupos y condiciones en la fuente oficial antes de comprar.</Label>}
   </ScrollView>;
 
+ useEffect(()=>{if(ready)return startUsage(today,!wide)},[ready,today]);
+ useEffect(()=>{if(ready&&!portal)count('screen',tab)},[ready,tab,portal]);
+ if(portal)return <DrawnProvider p={p}><View style={{flex:1,backgroundColor:p.bg}}><StatusBar barStyle={dark?'light-content':'dark-content'}/>
+  <BusinessPortal p={p} logo={<SvgXml xml={logoXml} width={138} height={47}/>} signedIn={!!authProfile} onExit={()=>{globalThis.history?.replaceState(globalThis.history.state,'','/');setPortal(false);setTab('Inicio')}}
+   access={<AccountAccess business p={p} profile={authProfile} onProfile={changeAuthProfile} restoring={authRestoring} restoreIssue={authIssue} retryRestore={restoreAuth}/>}/>
+ </View></DrawnProvider>;
  return <DrawnProvider p={p}><View key={p.craft?'craft':'normal'} style={{flex:1,backgroundColor:p.bg}}>
   <StatusBar barStyle={dark?'light-content':'dark-content'}/>
   {nativeTabBar?<NativeTabBar p={p} tabs={nativeTabs} active={activeTab} onSelect={key=>{const t=tabs.find(x=>x.label===key);if(t)goTab(t.label)}} background={background}>{content}</NativeTabBar>:<><View style={{flex:1,flexDirection:'row'}}>{sidebar}<View style={{flex:1,minWidth:0}}>{background}{content}</View></View>

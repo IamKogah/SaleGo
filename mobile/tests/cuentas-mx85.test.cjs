@@ -56,7 +56,7 @@ test('MX-85 las cuentas no se encienden sin responsable, sin correo activo ni co
 });
 test('MX-85 la web se conecta a las cuentas solo cuando están encendidas',()=>{
  assert.equal(open.headersFor(false),open.HEADERS);assert.ok(!/googleapis/.test(open.HEADERS));
- const on=open.headersFor(true);assert.match(on,/connect-src 'self' https:\/\/raw[^;]+ https:\/\/identitytoolkit\.googleapis\.com https:\/\/securetoken\.googleapis\.com;/);assert.match(on,/script-src 'self';/);
+ const on=open.headersFor(true);assert.match(on,/connect-src 'self' https:\/\/raw[^;]+ https:\/\/identitytoolkit\.googleapis\.com https:\/\/securetoken\.googleapis\.com https:\/\/salego-empresas-beta[^; ]+workers\.dev;/);assert.match(on,/script-src 'self';/);
  assert.ok(fs.readFileSync(path.join(__dirname,'../.gitignore'),'utf8').includes('.cuentas-beta.json'));
 });
 test('MX-85 la privacidad dice quién responde y no se arma sin esos datos',()=>{

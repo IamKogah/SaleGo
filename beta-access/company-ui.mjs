@@ -79,6 +79,11 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 .ring{display:grid;place-items:center;width:105px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ffcf69 var(--pct),var(--rest) 0)}.ring b{display:grid;place-items:center;border-radius:50%;width:78%;aspect-ratio:1;background:#221f1b;font-size:24px;color:white}
 .pay{border-top:1px solid var(--line);padding:12px 0}#testing{margin:16px 0}#testing[hidden],#handover[hidden],#url[hidden]{display:none}#testing summary{cursor:pointer;color:var(--gold);padding-block:12px}
 #testing select{padding:10px;border-radius:12px;background:#181715;font-size:16px;max-width:100%;margin-top:10px}#testing [role=status]{margin-top:12px}
+[hidden]{display:none!important}.tiles,.pair{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.pair{grid-template-columns:1fr 1fr}
+.flow{display:flex;align-items:end;gap:3px;height:130px;border-bottom:1px solid var(--line)}.flow i{flex:1;min-width:2px;border-radius:4px 4px 0 0;background:var(--gold)}
+.rank{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:10px;align-items:center}.rank i{height:8px;border-radius:8px;background:#3a342a}.rank i b{display:block;height:100%;border-radius:8px;background:var(--gold)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px 8px;text-align:right;border-top:1px solid var(--line)}th{font-size:13px;color:#cec6b9;border:0}th:first-child,td:first-child{text-align:left}
+@media(max-width:660px){.tiles{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}}
 @media(max-width:660px){#charts{grid-template-columns:1fr}.bar span{font-size:11px}}
 </style>
 <main><header><b>Sale<em>Go</em> <span> / Administración</span></b><a href="/?empresas">Volver a Empresas</a></header>
@@ -95,7 +100,7 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 }
 function dashboardUI(){
  const $=s=>document.querySelector(s),status=$('output'),search=$('#search'),dialog=$('dialog'),note=$('textarea');
- const tabs=['Promociones','Empresas','Suscripciones','Reportes'];
+ const tabs=['Promociones','Empresas','Suscripciones','Reportes','Estadísticas'];
  const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const date=n=>new Date(n).toLocaleDateString('es-CL',{timeZone:'America/Santiago'});
  let data,tab=location.search.includes("prueba=retorno")?2:0,commands=[],busy=false;
@@ -165,8 +170,23 @@ function dashboardUI(){
   if(op==='cancel'&&!confirm('¿Cancelar la renovación de prueba?'))return;
   load({action:'test-payment',op,plan,amount,accept:true});
  };
+ function usageUI(){
+  const u=data.usage;
+  if(!u)return '<article><h3>Aún no disponible</h3><p>Falta agregar la tabla de estadísticas.</p></article>';
+  const max=Math.max(1,...u.days.map(d=>d[1])),short=d=>d.slice(8)+'/'+d.slice(5,7);
+  const tile=(name,value,extra='')=>'<div class="tile"><span>'+name+'</span><strong>'+value.toLocaleString('es-CL')+'</strong>'+(extra?'<span>'+extra+'</span>':'')+'</div>';
+  const share=(a,b)=>a+b?Math.round(100*a/(a+b))+'%':'–';
+  const rank=(title,list)=>{const top=Math.max(1,...list.map(r=>r[1]));return '<article><h3>'+title+'</h3>'+(list.map(([name,n])=>'<div class="rank"><span>'+esc(name)+'</span><i><b style="width:'+100*n/top+'%"></b></i><em>'+n+'</em></div>').join('')||'<p>Sin datos todavía.</p>')+'</article>'};
+  return '<div class="tiles">'+tile('Visitas hoy',u.today)+tile('Últimos 7 días',u.week)+tile('Últimos 30 días',u.month)+tile('Primera visita',u.fresh,'en 30 días')+'</div>'+
+   '<article><small>'+short(u.since)+' al '+short(u.until)+'</small><h3>Visitas por día</h3><div class="flow" role="img" aria-label="'+u.month+' visitas en 30 días. Máximo diario: '+(u.month?max:0)+'">'+u.days.map(([d,n])=>'<i title="'+short(d)+': '+n+'" style="height:'+(n?Math.max(3,100*n/max):1)+'%"></i>').join('')+'</div><p>Una visita es un navegador en un día. Teléfono '+share(u.phone,u.computer)+' · Computador '+share(u.computer,u.phone)+'</p></article>'+
+   '<div class="pair">'+rank('Secciones más abiertas',u.screens)+rank('Bancos más consultados',u.banks)+'</div>'+
+   '<article><h3>Empresas · últimos 30 días</h3>'+(u.companies.length?'<div class="scroll"><table><thead><tr><th>Empresa</th><th>Vistas</th><th>Códigos</th><th>Canjes</th></tr></thead><tbody>'+u.companies.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+c.views+'</td><td>'+c.codes+'</td><td>'+c.redeemed+'</td></tr>').join('')+'</tbody></table></div>':'<p>Sin empresas todavía.</p>')+'</article>'+
+   '<p style="margin-top:12px">Conteo anónimo y aproximado. No identifica a las personas y puede incluir tus propias visitas.</p>';
+ }
  function draw(){
   if(!data)return;
+  const stats=tab===4;
+  for(const id of ['#charts','#finance','#metrics','#search'])$(id).hidden=stats;
   commands=[];charts();finance();paymentUI();
   const {metrics:m,offers,companies,reports,now,today}=data;
   const pending=offers.filter(p=>p.state==='pending'&&p.ends>=today).length;
@@ -174,6 +194,7 @@ function dashboardUI(){
   $('#metrics').innerHTML=[['Pendientes',pending],['Perfiles',m.profiles],['Empresas',m.companies],['Vigentes',m.live]].map(([k,v])=>'<div class="tile"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
   $('nav').innerHTML=tabs.map((t,i)=>'<button aria-current="'+(i===tab)+'" data-tab="'+i+'">'+t+(i===3&&open?' · '+open:'')+'</button>').join('');
   $('h2').textContent=tabs[tab];
+  if(stats){$('#count').textContent='';$('#list').innerHTML=usageUI();return}
   const map=new Map(companies.map(c=>[c.id,c]));
   const promo=new Map(offers.map(o=>[o.id,o]));
   search.placeholder=tab===1||tab===2?'Buscar por comercio':'Buscar por comercio o comuna';

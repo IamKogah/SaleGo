@@ -17,7 +17,7 @@ function token(sub,claims={},{key=pair.privateKey,head={}}={}){
 }
 function setup(t){
  const db=new DatabaseSync(':memory:');t.after(()=>db.close());
- for(const n of ['memberships','admin','business'])db.exec(readFileSync(new URL('./'+n+'.sql',import.meta.url),'utf8'));
+ for(const n of ['memberships','admin','business','usage'])db.exec(readFileSync(new URL('./'+n+'.sql',import.meta.url),'utf8'));
  const key=randomBytes(32),real=globalThis.fetch;
  forgetKeys();
  globalThis.fetch=async url=>{assert.equal(url,keysUrl);return Response.json({keys:[{...pair.publicKey.export({format:'jwk'}),kid:'k1'}]},{headers:{'cache-control':'public, max-age=600'}})};

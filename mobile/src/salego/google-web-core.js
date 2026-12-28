@@ -26,7 +26,7 @@ function readReturn({hash,pending,clientId,now}){
  if(q.get('error'))return q.get('error')==='access_denied'?{cancelled:true}:{error:'INVALID_IDP_RESPONSE'};
  const token=q.get('id_token')||'',c=claims(token);
  if(!c||c.nonce!==p.nonce||c.aud!==clientId||!['https://accounts.google.com','accounts.google.com'].includes(c.iss)||!(c.exp*1000>now))return {error:'INVALID_IDP_RESPONSE'};
- if(p.intent==='delete')return typeof p.uid==='string'&&p.uid?{intent:'delete',uid:p.uid,token}:{error:'INVALID_IDP_RESPONSE'};
- return {intent:'login',remember:p.remember===true,token};
+ if(p.intent==='delete')return typeof p.uid==='string'&&p.uid?{intent:'delete',uid:p.uid,token,...(p.portal===true?{portal:true}:{})}:{error:'INVALID_IDP_RESPONSE'};
+ return {intent:'login',remember:p.remember===true,token,...(p.portal===true?{portal:true}:{})};
 }
 module.exports={LIFE,validClient,authUrl,isReturn,readReturn};

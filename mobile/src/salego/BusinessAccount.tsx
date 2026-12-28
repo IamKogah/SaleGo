@@ -11,6 +11,7 @@ import {store} from './build-mode';
 import {copy} from './copy-types';
 import type {AuthProfile} from './auth-types';
 import {PublishPanel,usePublisher} from './MerchantPromos';
+import {BusinessStats} from './BusinessStats';
 import SubscriptionPanel from './SubscriptionPanel';
 
 type Props={p:Palette;today:string;authProfile:AuthProfile|null;workspace:BusinessWorkspace;update:(f:(v:BusinessWorkspace)=>BusinessWorkspace)=>void;subscriptions:Subscriptions;updateSubscriptions:(f:(v:Subscriptions)=>Subscriptions)=>void;openWeb:()=>void;onJump:(y:number)=>void};
@@ -39,7 +40,7 @@ function PromotionPreview({p,item,profile,today}:{p:Palette;item:PromotionDraft;
  </Panel>;
 }
 export default function BusinessAccount({p,today,authProfile,workspace,update,subscriptions,updateSubscriptions,openWeb,onJump}:Props){
- const layoutY=useRef(0);
+ const layoutY=useRef(0),[showStats,setShowStats]=useState(false);
  const jump=()=>onJump(layoutY.current);
  const [section,setSection]=useState<Section>('overview'),[filter,setFilter]=useState<Filter>('all'),[query,setQuery]=useState('');
  const [editingProfile,setEditingProfile]=useState(false),[profile,setProfile]=useState<BusinessProfile>(workspace.profile||newProfile());
@@ -163,6 +164,7 @@ export default function BusinessAccount({p,today,authProfile,workspace,update,su
     <RButton p={p} title="Cancelar" onPress={cancelDraft}/>
    </Panel>:<>
     <PublishPanel p={p} today={today} publisher={publisher} profile={authProfile} business={workspace.profile}/>
+    {publisher.signedIn&&!!publisher.state?.company&&<><RButton p={p} title={showStats?'Ocultar estadísticas':'Ver mis estadísticas'} icon="ranking" onPress={()=>setShowStats(v=>!v)}/>{showStats&&<BusinessStats p={p}/>}</>}
     <Panel p={p}>
      <Head p={p}>Mis borradores</Head>
      <RButton p={p} title="Crear promoción" primary onPress={()=>startDraft()}/>

@@ -4,7 +4,7 @@ cd /d "%~dp0" || exit /b 1
 node -e "if(Number(process.versions.node.split('.')[0])<24)process.exit(1)" || exit /b 1
 node mobile/scripts/revisar-carpeta.cjs
 if errorlevel 1 exit /b 1
-node --test beta-access/companies.test.mjs beta-access/company-admin.test.mjs beta-access/memberships.test.mjs beta-access/mobile-api.test.mjs beta-access/prepare-d1.test.mjs beta-access/web-app.test.mjs
+node --test beta-access/companies.test.mjs beta-access/company-admin.test.mjs beta-access/memberships.test.mjs beta-access/mobile-api.test.mjs beta-access/prepare-d1.test.mjs beta-access/web-app.test.mjs beta-access/usage.test.mjs
 if errorlevel 1 exit /b 1
 node mobile/scripts/traer-banco-chile.cjs
 node mobile/scripts/traer-cencosud.cjs

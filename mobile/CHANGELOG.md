@@ -2,6 +2,19 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 28/12/2026 — MX-87 · Portal de empresas y estadísticas del administrador
+
+- Empresas: dirección propia `salego-beta.pages.dev/empresas`, que no aparece en la app de las personas. Con su cuenta ven solo sus totales de 30 días: vistas, códigos, canjes, vistas por día y detalle por promoción. El servidor filtra por la identidad verificada. También en la cuenta de empresa de la app.
+- Administrador: pestaña «Estadísticas» en `/admin`, limitado a la cuenta de GitHub autorizada. Visitas por día, primera visita, teléfono o computador, secciones, bancos y tabla de empresas.
+- Conteo anónimo (`usage_daily`: día, qué se contó y cuántas veces). Sin cuenta, IP, identificador ni recorrido. Vocabulario fijo, tope diario y respeto a la señal «no rastrear». Explicado en los textos de privacidad. Es aproximado.
+- El servidor acepta llamadas de navegador solo desde la beta gratis. Eliminar la cuenta desde la beta gratis ahora también borra los datos de empresa (se resuelve la limitación de MX-85).
+- Orden de publicación: primero `panel-empresas.cmd actualizar` (agrega la tabla sin borrar datos) y después `beta-gratis.cmd publicar`.
+- 334 pruebas de la app y 77 del servidor. Esquema y paquete comprobados en local con Wrangler; portal y panel revisados con datos simulados. Falta comprobar en Cloudflare.
+
+## 28/12/2026 — MX-86 · Los avisos siguen la apariencia
+
+- Los avisos de confirmación de la web usan los colores de la apariencia activa. «Cancelar» se lee en apariencias claras.
+
 ## 28/12/2026 — MX-85 · Cuentas opcionales con correo y Google en la beta gratis
 
 - Apagadas por defecto. `cuentas-beta.cmd activar` comprueba en Firebase que el correo esté habilitado, detecta el cliente de Google y pide el nombre y domicilio de quien responde por los datos. La configuración queda en `.cuentas-beta.json`, fuera de GitHub. `beta-gratis.cmd` la usa al compilar; sin ella, la web sigue sin cuentas ni conexión a Firebase.

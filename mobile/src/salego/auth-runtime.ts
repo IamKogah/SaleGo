@@ -9,7 +9,7 @@ const enabled=process.env.EXPO_PUBLIC_SALEGO_AUTH_BETA_ENABLED;
 const apiKey=process.env.EXPO_PUBLIC_SALEGO_BETA_FIREBASE_API_KEY;
 export const configStatus=authCore.configurationStatus(enabled,apiKey);
 export const authConfigured=(!openBeta||openAccounts)&&configStatus==='READY';
-export const authClient=authCore.createAuth({enabled,key:apiKey,fetcher:fetch,beforeDelete:openBeta?null:remoteCore.eraser(fetch)});
+export const authClient=authCore.createAuth({enabled,key:apiKey,fetcher:fetch,beforeDelete:openBeta&&!openAccounts?null:remoteCore.eraser(fetch)});
 export const authSession=sessionCore.createSession({client:authClient,storage:secureSessionStorage});
 export const remote=remoteCore.createRemote({fetcher:fetch,token:()=>authSession.token()});
 export {googleNative};

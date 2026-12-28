@@ -23,7 +23,9 @@ const HEADERS=`/*
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 `;
-const ACCOUNT_HOSTS=' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com;';
+// Portal de empresas y contador anónimo: mismo servidor, que solo acepta esta web.
+const SERVER=require('../src/salego/remote-core').ORIGIN;
+const ACCOUNT_HOSTS=' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com '+SERVER+';';
 const headersFor=on=>on?HEADERS.replace('/IamKogah/SaleGo/;','/IamKogah/SaleGo/'+ACCOUNT_HOSTS):HEADERS;
 const MANIFEST={name:'SaleGo Beta',short_name:'SaleGo',lang:'es-CL',start_url:'/',scope:'/',display:'standalone',background_color:'#171719',theme_color:'#171719',icons:[192,512].map(n=>({src:`/icon-${n}.png`,sizes:`${n}x${n}`,type:'image/png'}))};
 function dress(dir,address,on=false){
@@ -33,6 +35,8 @@ function dress(dir,address,on=false){
  fs.cpSync(path.join(site,'vendor'),path.join(dir,'vendor'),{recursive:true});
  fs.writeFileSync(path.join(dir,'manifest.webmanifest'),JSON.stringify(MANIFEST));
  fs.writeFileSync(path.join(dir,'_headers'),headersFor(on));
+ // Dirección propia para empresas. Solo existe con las cuentas encendidas.
+ if(on){fs.mkdirSync(path.join(dir,'empresas'),{recursive:true});fs.writeFileSync(path.join(dir,'empresas','index.html'),'<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/?empresas"><title>Empresas · SaleGo</title><body style="font:18px/1.5 system-ui;background:#171719;color:#faf6ee;padding:40px"><a style="color:#e9bd70" href="/?empresas">Abrir el portal de empresas</a></body></html>')}
  // Sin esta página, Cloudflare respondería el inicio cuando falta un archivo y ocultaría el error.
  fs.writeFileSync(path.join(dir,'404.html'),'<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No encontrada · SaleGo</title><body style="font:18px/1.5 system-ui;background:#171719;color:#faf6ee;text-align:center;padding:20vh 20px"><h1>Esta página no existe</h1><p><a style="color:#f0c56b" href="/">Ir a SaleGo</a></p></body></html>');
  const file=path.join(dir,'index.html'),title='SaleGo · Beta gratis',about='Los descuentos de tus bancos y el control de tus gastos, en un solo lugar. Gratis y sin crear una cuenta.';
