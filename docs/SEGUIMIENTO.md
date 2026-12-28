@@ -84,6 +84,7 @@
 - [x] MX-85: Cuentas opcionales con correo y Google en la beta gratis, encendidas el 28/12/2026. Falta confirmar la prueba con cuentas reales.
 - [x] MX-86: Avisos de la web con los colores de la apariencia.
 - [x] MX-87: Portal de empresas y pestaña «Estadísticas» del administrador. Falta publicar servidor y web.
+- [x] MX-88: Portal de empresas y panel del administrador con las apariencias de SaleGo. Falta publicar.
 - [ ] Volver a leer los convenios municipales antes del 26 de enero de 2027. Vitacura exige iniciar sesión.
 - [ ] Volver a leer Puerto Montt y Entel antes del 3 de enero: no publican fecha de término.
 - [ ] Renovar los descuentos de enero desde el 1 de enero de 2027: casi todos terminan el 31 de diciembre.

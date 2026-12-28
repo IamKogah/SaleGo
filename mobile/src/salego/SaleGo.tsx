@@ -149,6 +149,7 @@ export default function SaleGo(){
  const [businessWorkspace,setBusinessWorkspace]=useState<BusinessWorkspace>(()=>businessCore.cleanWorkspace(null));
  const [authProfile,setAuthProfile]=useState<AuthProfile|null>(null);
  const [authRestoring,setAuthRestoring]=useState(true),[authIssue,setAuthIssue]=useState('');
+ const [portalLook,setPortalLook]=useState(false);
  const [portal,setPortal]=useState(()=>openAccounts&&Platform.OS==='web'&&/[?&]empresas\b/.test(globalThis.location?.search||''));
  const authGeneration=useRef(0),authBusy=useRef(false),authMounted=useRef(false);
  const changeAuthProfile=(profile:AuthProfile|null)=>{authGeneration.current++;setAuthProfile(profile);setAuthIssue('');setAuthRestoring(false)};
@@ -495,8 +496,8 @@ export default function SaleGo(){
 
  useEffect(()=>{if(ready)return startUsage(today,!wide)},[ready,today]);
  useEffect(()=>{if(ready&&!portal)count('screen',tab)},[ready,tab,portal]);
- if(portal)return <DrawnProvider p={p}><View style={{flex:1,backgroundColor:p.bg}}><StatusBar barStyle={dark?'light-content':'dark-content'}/>
-  <BusinessPortal p={p} logo={<SvgXml xml={logoXml} width={138} height={47}/>} signedIn={!!authProfile} onExit={()=>{globalThis.history?.replaceState(globalThis.history.state,'','/');setPortal(false);setTab('Inicio')}}
+ if(portal)return <DrawnProvider p={p}><View key={p.craft?'craft':'normal'} style={{flex:1,backgroundColor:p.bg}}><StatusBar barStyle={dark?'light-content':'dark-content'}/>
+  <BusinessPortal p={p} logo={<SvgXml xml={logoXml} width={138} height={47}/>} signedIn={!!authProfile} picking={portalLook} setPicking={setPortalLook} theme={theme} system={system} onTheme={setTheme} background={p.craft?<FestiveScene p={p} width={screen.width}/>:<><LinearGradient pointerEvents="none" colors={glow.colors} locations={glow.locations} start={{x:.5,y:0}} end={{x:.5,y:1}} style={{position:'absolute',top:0,left:0,right:0,height:glow.height}}/>{!!p.scene&&<FestiveScene p={p} width={screen.width}/>}</>} onExit={()=>{globalThis.history?.replaceState(globalThis.history.state,'','/');setPortal(false);setTab('Inicio')}}
    access={<AccountAccess business p={p} profile={authProfile} onProfile={changeAuthProfile} restoring={authRestoring} restoreIssue={authIssue} retryRestore={restoreAuth}/>}/>
  </View></DrawnProvider>;
  return <DrawnProvider p={p}><View key={p.craft?'craft':'normal'} style={{flex:1,backgroundColor:p.bg}}>

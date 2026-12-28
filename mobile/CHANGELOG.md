@@ -2,6 +2,12 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 28/12/2026 — MX-88 · Portal de empresas y panel del administrador con apariencias
+
+- Portal de empresas: fondo, adornos y letras de la apariencia elegida, la misma de la app en ese navegador, con botón «Apariencia» propio.
+- Panel `/admin`: selector con las mismas apariencias. Usa sus colores y una franja de temporada, sin los dibujos. La elección queda en ese navegador. Colores generados con `mobile/scripts/temas-panel.cjs`; una prueba avisa si quedan desactualizados.
+- 335 pruebas de la app y 77 del servidor.
+
 ## 28/12/2026 — MX-87 · Portal de empresas y estadísticas del administrador
 
 - Empresas: dirección propia `salego-beta.pages.dev/empresas`, que no aparece en la app de las personas. Con su cuenta ven solo sus totales de 30 días: vistas, códigos, canjes, vistas por día y detalle por promoción. El servidor filtra por la identidad verificada. También en la cuenta de empresa de la app.

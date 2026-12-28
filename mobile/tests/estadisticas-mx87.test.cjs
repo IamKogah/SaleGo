@@ -27,3 +27,7 @@ test('MX-87 la empresa recibe solo totales válidos y con su sesión',async()=>{
  const v=await r.stats();assert.deepEqual(seen,[ORIGIN+'/mobile/v1/stats','Bearer t']);
  assert.deepEqual(v.totals,{views:3,codes:0,redeemed:1});assert.equal(v.days.length,1);
 });
+test('MX-88 el panel del administrador usa los colores actuales de cada apariencia',()=>{
+ const {FILE,source}=require('../scripts/temas-panel.cjs');
+ assert.equal(fs.readFileSync(FILE,'utf8').replaceAll('\r\n','\n'),source(),'Ejecuta node mobile/scripts/temas-panel.cjs');
+});
