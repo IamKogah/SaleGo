@@ -76,6 +76,7 @@
 - [x] MX-77: Web de computador: Inicio, Favoritos, Mi ahorro y Mi cuenta aprovechan el ancho con contenido útil.
 - [x] MX-78: «Lo mejor de hoy» no destaca salud ni dental; Mis beneficios en grilla en computador.
 - [x] MX-79: Inicio, billetera y Mis beneficios muestran primero lo útil hoy, variando rubros.
+- [x] MX-80: Actualización diaria automática en Windows con `automatico.cmd activar`. Falta encenderla y confirmar la primera pasada.
 - [ ] Volver a leer los convenios municipales antes del 26 de enero de 2027. Vitacura exige iniciar sesión.
 - [ ] Volver a leer Puerto Montt y Entel antes del 3 de enero: no publican fecha de término.
 - [ ] Renovar los descuentos de enero desde el 1 de enero de 2027: casi todos terminan el 31 de diciembre.

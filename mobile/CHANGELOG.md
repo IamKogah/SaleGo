@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 27/12/2026 — MX-80 · Actualización diaria automática en el computador
+
+- `automatico.cmd activar [HH:MM]` crea una tarea de Windows que cada día revisa los descuentos y publica la beta gratis; `estado`, `correr` y `desactivar` la controlan. Se enciende solo si el dueño lo ejecuta.
+- Corre con el usuario normal, sin administrador ni claves. Si el computador estaba apagado, corre al encenderlo. Reintenta una vez y, si falla, deja la ventana abierta con el motivo.
+- No ejecuta `git pull` ni toca la beta privada.
+- Alcance: lista completa de Banco de Chile y renovación de las fichas que siguen iguales en los demás bancos con lectura permitida. No busca promociones nuevas de otros bancos ni Cencosud.
+- Verificado con pruebas y XML válido. Sin probar en un Windows real.
+
 ## 27/12/2026 — MX-79 · Listas largas en un orden útil
 
 - Visto en la beta publicada con 1.149 fichas: los primeros lugares eran casi todos dentales, porque se mostraba el orden del catálogo.
