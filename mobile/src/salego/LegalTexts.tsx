@@ -7,10 +7,11 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Ionicons from './Glyph';
 import {Head,Hint,Palette,Panel,RButton,RefIcon,Row,RText,Segments} from './ReferenceUI';
 import {LegalDoc,legal} from './legal-types';
-import {openBeta} from './build-mode';
+import {openAccounts,openBeta} from './build-mode';
 
+const owner={nombre:process.env.EXPO_PUBLIC_SALEGO_OWNER_NAME||'',domicilio:process.env.EXPO_PUBLIC_SALEGO_OWNER_ADDRESS||''};
 function LegalModal({p,doc,onChange,onClose}:{p:Palette;doc:LegalDoc;onChange:(v:LegalDoc)=>void;onClose:()=>void}){
- const insets=useSafeAreaInsets(),item=openBeta?{title:'Sobre esta beta',sections:legal.OPEN}:legal.DOCS[doc];
+ const insets=useSafeAreaInsets(),item=openAccounts?{title:'Privacidad y condiciones',sections:legal.openWith(owner)}:openBeta?{title:'Sobre esta beta',sections:legal.OPEN}:legal.DOCS[doc];
  useDialogName('Textos legales');
  return <Modal visible animationType="slide" onRequestClose={onClose}><View style={{flex:1,backgroundColor:p.bg,paddingTop:insets.top+8}}>
   <Row style={{justifyContent:'space-between',paddingHorizontal:16,paddingBottom:10}}><RText p={p} style={{flex:1,fontSize:21,fontWeight:'800'}}>{item.title}</RText><Pressable accessibilityRole="button" accessibilityLabel="Cerrar textos legales" onPress={onClose} style={{minWidth:44,minHeight:44,alignItems:'flex-end',justifyContent:'center'}}><Ionicons name="close-circle-outline" size={28} color={p.ink}/></Pressable></Row>
@@ -24,7 +25,7 @@ function LegalModal({p,doc,onChange,onClose}:{p:Palette;doc:LegalDoc;onChange:(v
 }
 export function LegalRow({p}:{p:Palette}){
  const [doc,setDoc]=useState<LegalDoc|null>(null);
- return <><Pressable accessibilityRole="button" onPress={()=>setDoc('privacy')} style={{minHeight:44,flexDirection:'row',alignItems:'center'}}><RText p={p} style={{flex:1,fontSize:14,fontWeight:'700'}}>{openBeta?'Sobre esta beta':'Privacidad y términos'}</RText><RefIcon name="right" color={p.muted} size={18}/></Pressable>{doc&&<LegalModal p={p} doc={doc} onChange={setDoc} onClose={()=>setDoc(null)}/>}</>;
+ return <><Pressable accessibilityRole="button" onPress={()=>setDoc('privacy')} style={{minHeight:44,flexDirection:'row',alignItems:'center'}}><RText p={p} style={{flex:1,fontSize:14,fontWeight:'700'}}>{openBeta&&!openAccounts?'Sobre esta beta':'Privacidad y términos'}</RText><RefIcon name="right" color={p.muted} size={18}/></Pressable>{doc&&<LegalModal p={p} doc={doc} onChange={setDoc} onClose={()=>setDoc(null)}/>}</>;
 }
 export function LegalLink({p,title,start}:{p:Palette;title:string;start:LegalDoc}){
  const [doc,setDoc]=useState<LegalDoc|null>(null);

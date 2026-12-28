@@ -2,6 +2,22 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 28/12/2026 — MX-85 · Cuentas opcionales con correo y Google en la beta gratis
+
+- Apagadas por defecto. `cuentas-beta.cmd activar` comprueba en Firebase que el correo esté habilitado, detecta el cliente de Google y pide el nombre y domicilio de quien responde por los datos. La configuración queda en `.cuentas-beta.json`, fuera de GitHub. `beta-gratis.cmd` la usa al compilar; sin ella, la web sigue sin cuentas ni conexión a Firebase.
+- Google en la web entra por redirección de página completa, sin código de terceros. La respuesta se acepta solo si coinciden intento, cliente, emisor y plazo, y se borra de la dirección. La dirección de vuelta autorizada debe ser `https://salego-beta.pages.dev/`.
+- «Eliminar mi cuenta» también para Google: pide elegir la misma cuenta y no crea otra si se elige una distinta.
+- «Recordar sesión» en la web guarda solo la credencial de renovación, en ese navegador. La cuenta no sincroniza datos y la pantalla lo dice. «Privacidad y condiciones» propia de esta beta.
+- Limitación: al eliminar una cuenta desde la beta gratis no se borran datos de empresa de la beta privada (hoy solo hay empresas de prueba).
+- Recorrido completo en navegador con las reglas de seguridad reales y Firebase y Google simulados. Falta probar con el proyecto real. Revisión legal pendiente.
+
+## 28/12/2026 — MX-84 · Guardar y recuperar copia
+
+- Mi cuenta: «Guardar copia» entrega un archivo con bancos, favoritos, gastos, metas y preferencias. «Recuperar copia» muestra qué trae, pide confirmar y se puede deshacer. No pasa por ningún servidor; no incluye la sesión ni datos de empresa.
+- Al recuperar, todo pasa por la misma limpieza que al abrir la app. Un archivo ajeno o dañado no cambia nada.
+- Billetera en computador: «Subir» y «Bajar» quedan dentro del panel del banco.
+- 330 pruebas de la app y 6 de la beta. Compilan web e iPhone; falta probar guardar y recuperar en un teléfono real.
+
 ## 28/12/2026 — MX-83 · Billetera sin «Mañana se suman»
 
 - A pedido de Matías se quita ese bloque de la billetera de computador. Los descuentos de mañana siguen en Agenda.

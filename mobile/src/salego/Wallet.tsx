@@ -148,9 +148,8 @@ export default function WalletScreen(props:Props){
   return <>
    {panel(<><View style={[rowsStyle,{gap:12}]}><BankMark bank={c.bank} size={44} p={p}/><View style={{flex:1,minWidth:0,gap:2}}>{header(c.bank)}{hint((c.type?label(c)+' · ':'')+copy.plural(now.length,'descuento','descuentos')+' para hoy')}</View><Action text={star===id?'Favorita':'Marcar favorita'} icon={star===id?'star':'star-outline'} active={star===id} p={p} onPress={()=>onStar(star===id?'':id)}/></View>
     {now.length?<Grid cols={cols}>{now.slice(0,showAll?undefined:max).map(renderCoupon)}</Grid>:hint('Hoy no hay descuentos confirmados con esta tarjeta. Revisa los de otros días.')}
-    <View style={rowsStyle}>{now.length>max&&!showAll&&<View style={{flex:1}}><Action p={p} text={'Ver todos ('+now.length+')'} onPress={()=>setShowAll(true)}/></View>}<View style={{flex:1}}><Action p={p} text={'Buscar en '+c.bank} onPress={()=>onBrowse(c.bank)} icon="search-outline"/></View><Action p={p} text="Quitar" icon="trash-outline" onPress={()=>askRemove(c)}/></View>
+    <View style={rowsStyle}>{now.length>max&&!showAll&&<View style={{flex:1}}><Action p={p} text={'Ver todos ('+now.length+')'} onPress={()=>setShowAll(true)}/></View>}<View style={{flex:1}}><Action p={p} text={'Buscar en '+c.bank} onPress={()=>onBrowse(c.bank)} icon="search-outline"/></View>{c.type!==''&&cards.length>1&&<><Action text="↑ Subir" p={p} onPress={()=>onMove(c,-1)}/><Action text="↓ Bajar" p={p} onPress={()=>onMove(c,1)}/></>}<Action p={p} text="Quitar" icon="trash-outline" onPress={()=>askRemove(c)}/></View>
    </>)}
-   {c.type!==''&&cards.length>1&&<View style={rowsStyle}><Action text="↑ Subir" p={p} onPress={()=>onMove(c,-1)}/><Action text="↓ Bajar" p={p} onPress={()=>onMove(c,1)}/></View>}
   </>;
  };
  if(!ready)return <>{hint('Cargando tu billetera…')}</>;

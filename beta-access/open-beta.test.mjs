@@ -48,3 +48,8 @@ test('The published page is checked before the link is offered',async()=>{
  await check('https://a.pages.dev',page(200,true));
  await assert.rejects(check('https://a.pages.dev',page(500,true)));await assert.rejects(check('https://a.pages.dev',page(200,false)),/seguridad/);
 });
+test('With optional accounts only their own public key is allowed in the build',t=>{
+ const key='AIza'+'k'.repeat(35),dir=sample(t,'"'+key+'"');open.dress(dir,'https://salego-beta.pages.dev',true);
+ assert.ok(open.verify(dir,key)>8);assert.throws(()=>open.verify(dir),/clave/);assert.throws(()=>open.verify(dir,'AIza'+'z'.repeat(35)),/clave/);
+ assert.match(readFileSync(join(dir,'_headers'),'utf8'),/identitytoolkit\.googleapis\.com/);
+});

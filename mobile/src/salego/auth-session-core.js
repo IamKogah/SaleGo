@@ -114,6 +114,15 @@ function createSession({client,storage=null,now=Date.now}){
    catch{return {status:'deleted',cleared:!storage}}
   });
  }
- return {available:async()=>{try{return await usable()}catch{return false}},login,google,restore,logout,token,deleteAccount};
+ // Tras volver de Google la página se recargó, por eso el identificador llega con el intento.
+ function deleteGoogle(uid,token){
+  return run(async()=>{
+   await client.deleteGoogleAccount(uid,token);
+   ++epoch;memory=null;bearer=null;remembered=false;signedOut=true;
+   try{await clear();return {status:'deleted',cleared:true}}
+   catch{return {status:'deleted',cleared:!storage}}
+  });
+ }
+ return {available:async()=>{try{return await usable()}catch{return false}},login,google,restore,logout,token,deleteAccount,deleteGoogle};
 }
 module.exports={SLOT,cleanRecord,createSession};

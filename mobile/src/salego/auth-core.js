@@ -37,7 +37,7 @@ function errorText(code){
  if(['NEED_CONFIRMATION','FEDERATED_USER_ID_ALREADY_LINKED'].includes(code))return 'Este correo requiere acceso con el método anterior. No se vinculó ninguna cuenta automáticamente.';
  if(code==='INVALID_IDP_RESPONSE')return 'Google no pudo confirmar la identidad. Revisa la configuración del proveedor.';
  if(['INVALID_REFRESH_TOKEN','TOKEN_EXPIRED','USER_NOT_FOUND','PROJECT_NUMBER_MISMATCH','INVALID_GRANT','CREDENTIAL_TOO_OLD_LOGIN_AGAIN'].includes(code))return 'Tu sesión ya no es válida. Vuelve a iniciar sesión.';
- if(code==='ACCOUNT_MISMATCH')return 'La contraseña corresponde a otra cuenta. No se eliminó nada.';
+ if(code==='ACCOUNT_MISMATCH')return 'Ese acceso corresponde a otra cuenta. No se eliminó nada.';
  if(code==='DELETE_UNCONFIRMED')return 'No pudimos confirmar si la cuenta se eliminó. Revisa tu conexión e intenta iniciar sesión para comprobarlo.';
  if(code==='REMOTE_DELETE')return 'No pudimos eliminar los datos de tu empresa en SaleGo, así que tu cuenta sigue activa. Intenta de nuevo.';
  if(code==='SESSION_STORAGE')return 'No se pudo acceder al almacenamiento seguro. Revisa la configuración y vuelve a intentarlo.';
@@ -104,6 +104,18 @@ function createAuth({key,enabled,fetcher,now=Date.now,timeoutMs=15000,beforeDele
   if(result.status==='verification-required'&&resend){await verifyEmail(response.idToken);return {result:{status:'verification-sent'},response};}
   return {result,response};
  }
+ // Primero los datos de empresa del servidor: después ya no habría identidad para pedirlo.
+ async function erase(idToken){
+  if(beforeDelete){try{await beforeDelete(idToken)}catch{fail('REMOTE_DELETE')}}
+  try{await request('accounts:delete',{idToken})}
+  catch(e){fail(['NETWORK','TIMEOUT','INVALID_RESPONSE'].includes(e.code)?'DELETE_UNCONFIRMED':e.code)}
+  return 'deleted';
+ }
+ const googleRequest=token=>({
+  postBody:'id_token='+encodeURIComponent(token)+'&providerId=google.com',
+  requestUri:'http://localhost',returnIdpCredential:false,returnSecureToken:true
+ });
+ const googleToken=token=>validToken(token)&&token.split('.').length===3;
  return {
   checkProject,
   async register(email,password){
@@ -120,13 +132,10 @@ function createAuth({key,enabled,fetcher,now=Date.now,timeoutMs=15000,beforeDele
    return withRefresh(result,response,'password');
   },
   async googleSession(googleIdToken){
-   if(!validToken(googleIdToken)||googleIdToken.split('.').length!==3)fail('INVALID_IDP_RESPONSE');
+   if(!googleToken(googleIdToken))fail('INVALID_IDP_RESPONSE');
    const started=now();
    await checkProject();
-   const response=await request('accounts:signInWithIdp',{
-    postBody:'id_token='+encodeURIComponent(googleIdToken)+'&providerId=google.com',
-    requestUri:'http://localhost',returnIdpCredential:false,returnSecureToken:true
-   });
+   const response=await request('accounts:signInWithIdp',googleRequest(googleIdToken));
    if(response.needConfirmation===true||response.pendingToken)fail('NEED_CONFIRMATION');
    if(response.providerId!==GOOGLE||!validEmail(response.email))fail('INVALID_IDP_RESPONSE');
    const result=await lookupIdentity(response,started,response.email,GOOGLE);
@@ -162,11 +171,18 @@ function createAuth({key,enabled,fetcher,now=Date.now,timeoutMs=15000,beforeDele
    if(typeof uid!=='string'||!uid)fail('INVALID_INPUT');
    const response=await authenticate('signInWithPassword',email,password);
    if(response.localId!==uid)fail('ACCOUNT_MISMATCH');
-   // Primero los datos de empresa del servidor: después ya no habría identidad para pedirlo.
-   if(beforeDelete){try{await beforeDelete(response.idToken)}catch{fail('REMOTE_DELETE')}}
-   try{await request('accounts:delete',{idToken:response.idToken})}
-   catch(e){fail(['NETWORK','TIMEOUT','INVALID_RESPONSE'].includes(e.code)?'DELETE_UNCONFIRMED':e.code)}
-   return 'deleted';
+   return erase(response.idToken);
+  },
+  // Con Google se vuelve a elegir la cuenta. autoCreate:false evita crear otra si se elige una distinta.
+  async deleteGoogleAccount(uid,googleIdToken){
+   if(typeof uid!=='string'||!uid||!googleToken(googleIdToken))fail('INVALID_IDP_RESPONSE');
+   await checkProject();
+   let response;
+   try{response=await request('accounts:signInWithIdp',{...googleRequest(googleIdToken),autoCreate:false})}
+   catch(e){fail(['USER_NOT_FOUND','EMAIL_NOT_FOUND'].includes(e.code)?'ACCOUNT_MISMATCH':e.code)}
+   if(response.localId!==uid)fail('ACCOUNT_MISMATCH');
+   if(response.needConfirmation===true||response.providerId!==GOOGLE||!validToken(response.idToken))fail('INVALID_IDP_RESPONSE');
+   return erase(response.idToken);
   },
   async reset(email){
    if(!validEmail(email))fail('INVALID_INPUT');

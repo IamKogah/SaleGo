@@ -80,6 +80,8 @@
 - [x] MX-81: «No me funcionó» en cada ficha y lectura automática de Cencosud. Falta confirmar la primera lectura en Windows.
 - [x] MX-82: Billetera de computador con descuentos por banco, comuna y compañía al lado de sus tarjetas, y logos de telefonía.
 - [x] MX-83: Billetera de computador sin «Mañana se suman»; sigue en Agenda.
+- [x] MX-84: Guardar y recuperar copia; «Subir» y «Bajar» dentro del panel del banco.
+- [x] MX-85: Cuentas opcionales con correo y Google en la beta gratis, listas y apagadas. Falta encenderlas con `cuentas-beta.cmd activar` y probar con el Firebase real.
 - [ ] Volver a leer los convenios municipales antes del 26 de enero de 2027. Vitacura exige iniciar sesión.
 - [ ] Volver a leer Puerto Montt y Entel antes del 3 de enero: no publican fecha de término.
 - [ ] Renovar los descuentos de enero desde el 1 de enero de 2027: casi todos terminan el 31 de diciembre.
@@ -96,7 +98,7 @@
 5. [ ] Pagar la cuenta de Apple e inscribirse en su programa para pequeños negocios.
 6. [ ] Integrar los pagos de Apple y Google para SaleGo Plus.
 7. [ ] Completar los datos del responsable, revisar con un abogado y publicar la política de privacidad y los términos de uso. Necesario antes de recibir datos de comercios reales.
-8. [ ] Agregar eliminación de cuenta para Google cuando se habilite ese acceso.
+8. [ ] Eliminación de cuenta con Google: lista en la web (MX-85); falta en la app de iPhone y Android.
 9. [ ] Crear una clave de Google Maps para Android antes de publicar en Google Play.
 
 ## Atención

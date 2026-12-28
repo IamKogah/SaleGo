@@ -56,5 +56,22 @@ const open=[
  ['Es una prueba','Puede fallar, cambiar o cerrarse. Tus registros son una ayuda para organizarte, no asesoría financiera.'],
  ['Dudas y sugerencias','Escríbele a la persona que te compartió el enlace.']
 ];
+// Con cuentas opcionales: los datos de quien responde se escriben al compilar y no están en el repositorio.
+const openWith=({nombre,domicilio})=>{
+ if(!nombre||!domicilio)throw Error('Falta indicar quién responde por los datos.');
+ const [,browser,technical,...rest]=open;
+ return [
+  ['','Esta versión de prueba es gratis y sin pagos. Puedes usarla completa sin crear una cuenta.'],
+  ['Quién responde por tus datos',`${nombre}, domicilio en ${domicilio}. Escribe a ${contact}.`],
+  browser,
+  ['Si creas una cuenta','Guardamos tu correo, un identificador, la fecha en que la creaste y la última vez que entraste. Con Google recibimos también el nombre y la foto pública de esa cuenta; no recibimos tu contraseña de Google. Sirven solo para reconocerte: tus bancos, compras y favoritos no se unen a tu cuenta.','Lo hacemos con tu consentimiento, que das al crearla y puedes retirar cuando quieras. No vendemos tus datos ni los usamos para publicidad.','Los administra Firebase Authentication, de Google, que los procesa en Estados Unidos. Se guardan hasta que elimines tu cuenta en Mi cuenta → Eliminar mi cuenta.'],
+  ['Tus derechos',`Puedes pedir ver, corregir, eliminar, bloquear o llevarte tus datos, u oponerte a su uso. Escribe a ${contact} desde el correo de tu cuenta. Es gratis.`],
+  ['Menores de edad','Si tienes menos de 14 años, tu madre, padre o representante legal debe autorizar tu cuenta. Esa persona también puede pedirnos verla o eliminarla.'],
+  [technical[0],...technical.slice(1),'- Google: solo si creas una cuenta o entras con ella.'],
+  ...rest.slice(0,-1),
+  ['Tu cuenta','Usa datos verdaderos y cuida tu contraseña. No intentes entrar a cuentas ajenas ni interrumpir el servicio. Si cerramos la prueba, te avisaremos y borraremos las cuentas.'],
+  ['Dudas y sugerencias',`Escríbenos a ${contact}.`]
+ ];
+};
 const DOCS={privacy:{label:'Privacidad',title:'Política de privacidad',sections:privacy},terms:{label:'Términos',title:'Términos de uso',sections:terms},merchants:{label:'Comercios',title:'Condiciones para comercios',sections:merchants}};
-module.exports={VERSION,FECHA,CONTACT:contact,ready:!!(RESPONSABLE&&FECHA),DOCS,OPEN:open};
+module.exports={VERSION,FECHA,CONTACT:contact,ready:!!(RESPONSABLE&&FECHA),DOCS,OPEN:open,openWith};

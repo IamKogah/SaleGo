@@ -17,7 +17,7 @@ import {headingLevel,mainArea,useDialogName} from './a11y';
 import TabBarSurface,{NativeTabBar,nativeTabBar} from './TabBarSurface';
 import { Benefit, brand, core, dataset } from './types';
 import {MerchantFeed} from './MerchantPromos';
-import {openBeta} from './build-mode';
+import {openAccounts,openBeta} from './build-mode';
 import {shareText} from './share';
 import WalletScreen from './Wallet';
 import SearchScreen from './SearchScreen';
@@ -29,7 +29,7 @@ import { Back, IconAction, ListRow, pressed, Palette, RefIcon, RefIconName, Segm
 import { FavoritesScreen, SavingsScreen, AccountScreen } from './ReferenceScreens';
 import {authCore} from './auth-types';
 import type {AuthProfile} from './auth-types';
-import {authSession,authConfigured} from './auth-runtime';
+import {authSession,authConfigured,googleNative} from './auth-runtime';
 import {businessCore,BusinessWorkspace} from './business-types';
 import { Entry, Extra, screenCore } from './screens-types';
 import { Subscriptions, subscriptionCore } from './subscription-types';
@@ -152,6 +152,16 @@ export default function SaleGo(){
   if(authBusy.current)return;
   const generation=++authGeneration.current;
   authBusy.current=true;setAuthRestoring(true);setAuthIssue('');setAuthProfile(null);
+  // En la web, Google recarga la página: aquí se termina de entrar o de eliminar la cuenta.
+  const back=authConfigured&&googleNative.takeReturn?googleNative.takeReturn():null;
+  if(back&&!back.cancelled){
+   setTab('Mi cuenta');
+   try{
+    if(back.error!==undefined)throw Object.assign(Error(),{code:back.error});
+    if(back.intent==='login'){const token=back.token;await authSession.google(async()=>token,back.remember)}
+    else{const gone=await authSession.deleteGoogle(back.uid,back.token);Alert.alert('Tu cuenta se eliminó',gone.cleared?'Lo guardado en este navegador sigue aquí.':'No se pudo borrar la sesión guardada en este navegador. Borra los datos del sitio.')}
+   }catch(e){Alert.alert(back.error===undefined&&back.intent==='delete'?'No se eliminó tu cuenta':'No se pudo entrar con Google',authCore.errorText((e as {code?:string})?.code||'REQUEST_FAILED'))}
+  }
   try{const profile=authConfigured?await authSession.restore():null;if(authMounted.current&&generation===authGeneration.current)setAuthProfile(profile)}
   catch(e){if(authMounted.current&&generation===authGeneration.current)setAuthIssue(authCore.errorText((e as {code?:string})?.code||'REQUEST_FAILED'))}
   finally{authBusy.current=false;if(authMounted.current&&generation===authGeneration.current)setAuthRestoring(false)}
@@ -168,31 +178,37 @@ export default function SaleGo(){
  const [walletProgramKind,setWalletProgramKind]=useState<Program['kind']>('municipal');
  const [walletScreen,setWalletScreen]=useState<'cards'|'programs'|'campaigns'>('cards'),[walletVisit,setWalletVisit]=useState(0);
  const [walletProgramId,setWalletProgramId]=useState(''),[walletSearchOrigin,setWalletSearchOrigin]=useState(false);
+ // Una sola puerta para lo guardado y para las copias: primero se limpia todo y recién después se aplica.
+ const load=(data:any)=>{
+  const cleanBanks:string[]=Array.isArray(data.banks)?[...new Set<string>(data.banks.filter((x:unknown)=>typeof x==='string'&&banksAll.includes(x)))]:[];
+  const cleanCards=wallet.cleanCards(data.walletCards,cleanBanks),cleanDaily=dailyCore.clean(data.daily);
+  const clean={
+   saved:Array.isArray(data.saved)?[...new Set<string>(data.saved.filter((x:unknown)=>typeof x==='string'))]:[],
+   memberSaved:experience.cleanMemberFavorites(data.memberSaved,programs,programCampaigns,publishedConvenios),
+   star:typeof data.walletStar==='string'&&wallet.deck(cleanCards,cleanBanks,'').some(c=>wallet.key(c)===data.walletStar)?data.walletStar:'',
+   programs:Array.isArray(data.selectedPrograms)?wallet.cleanProgramIds(programs,data.selectedPrograms):[],
+   theme:data.theme===undefined?'system' as const:themeCore.cleanTheme(data.theme),
+   gogo:gogoCore.clean(data.gogo),
+   entries:screenCore.cleanEntries(data.entries),
+   extra:screenCore.cleanExtra(data.extra,core.day()),
+   schedule:assistantCore.cleanSchedule(data.shoppingSchedule,cleanDaily.items),
+   compare:personalCore.cleanCompare(data.compareIds,all),
+   history:searchCore.cleanHistory(data.searchHistory,all),
+   watch:watchCore.observe(watchCore.clean(data.watch),all,core.day()),
+   subscriptions:subscriptionCore.cleanSubscriptions(data.subscriptions,core.day()),
+   onboarding:onboardingCore.clean(data.onboarding)
+  };
+  setSaved(clean.saved);setMemberSaved(clean.memberSaved);setBanks(cleanBanks);setWalletCards(cleanCards);setWalletStar(clean.star);setSelectedPrograms(clean.programs);
+  setTheme(clean.theme);setGogo(clean.gogo);setEntries(clean.entries);setExtra(clean.extra);setDaily(cleanDaily);setShoppingSchedule(clean.schedule);
+  setCompareIds(clean.compare);setSearchHistory(clean.history);setWatch(clean.watch);setSubscriptions(clean.subscriptions);setOnboarding(clean.onboarding);
+ };
+ const snapshot=()=>({theme,gogo,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,businessWorkspace,onboarding,daily,compareIds,searchHistory,watch,shoppingSchedule:assistantCore.cleanSchedule(shoppingSchedule,daily.items)});
  useEffect(()=>{let active=true;AsyncStorage.getItem(key).then(raw=>{
    if(!active||!raw)return;const data=JSON.parse(raw);
-   if(Array.isArray(data.saved))setSaved([...new Set<string>(data.saved.filter((x:unknown)=>typeof x==='string'))]);
-   setMemberSaved(experience.cleanMemberFavorites(data.memberSaved,programs,programCampaigns,publishedConvenios));
-   const restoredBanks:string[]=Array.isArray(data.banks)?[...new Set<string>(data.banks.filter((x:unknown)=>typeof x==='string'&&banksAll.includes(x)))]:[];
-   setBanks(restoredBanks);
-   const restoredCards=wallet.cleanCards(data.walletCards,restoredBanks);
-   setWalletCards(restoredCards);
-   if(typeof data.walletStar==='string'&&wallet.deck(restoredCards,restoredBanks,'').some(c=>wallet.key(c)===data.walletStar))setWalletStar(data.walletStar);
-   if(Array.isArray(data.selectedPrograms))setSelectedPrograms(wallet.cleanProgramIds(programs,data.selectedPrograms));
-   setTheme(data.theme===undefined?'system':themeCore.cleanTheme(data.theme));
-   setGogo(gogoCore.clean(data.gogo));
-   setEntries(screenCore.cleanEntries(data.entries));
-   setExtra(screenCore.cleanExtra(data.extra,core.day()));
-   const restoredDaily=dailyCore.clean(data.daily);
-   setDaily(restoredDaily);
-   setShoppingSchedule(assistantCore.cleanSchedule(data.shoppingSchedule,restoredDaily.items));
-   setCompareIds(personalCore.cleanCompare(data.compareIds,all));
-   setSearchHistory(searchCore.cleanHistory(data.searchHistory,all));
-   setWatch(watchCore.observe(watchCore.clean(data.watch),all,core.day()));
-   setSubscriptions(subscriptionCore.cleanSubscriptions(data.subscriptions,core.day()));
+   load(data);
    setBusinessWorkspace(businessCore.cleanWorkspace(data.businessWorkspace));
-   setOnboarding(onboardingCore.clean(data.onboarding));
  }).catch(()=>{if(active)setStorageError(true)}).finally(()=>{if(active)setReady(true)});return()=>{active=false};},[]);
- useEffect(()=>{if(ready&&!storageError)AsyncStorage.setItem(key,JSON.stringify({theme,gogo,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,businessWorkspace,onboarding,daily,compareIds,searchHistory,watch,shoppingSchedule:assistantCore.cleanSchedule(shoppingSchedule,daily.items)})).catch(()=>setStorageError(true));},[ready,theme,gogo,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,businessWorkspace,onboarding,daily,compareIds,searchHistory,watch,shoppingSchedule,storageError]);
+ useEffect(()=>{if(ready&&!storageError)AsyncStorage.setItem(key,JSON.stringify(snapshot())).catch(()=>setStorageError(true));},[ready,theme,gogo,saved,banks,entries,walletCards,walletStar,selectedPrograms,extra,subscriptions,memberSaved,businessWorkspace,onboarding,daily,compareIds,searchHistory,watch,shoppingSchedule,storageError]);
  useEffect(()=>{const timer=setInterval(()=>setToday(core.day()),15000);return()=>clearInterval(timer)},[]);
  useEffect(()=>setLimit(15),[q,bank,cats,mine,ranking,onlyToday,card,tab]);
  const live=useMemo(()=>all.filter(o=>core.eligible(o,today)),[today]);
@@ -468,7 +484,7 @@ export default function SaleGo(){
    {tab==='Mis beneficios'&&<><Back p={p} to="Mi billetera" onPress={()=>goTab('Billetera')}/><Title p={p}>Mis beneficios</Title>{ready?<MyBenefits key={benefitsVisit} onJump={()=>scroll.current?.scrollTo({y:0,animated:false})} initialQuery={benefitsQuery} goAgenda={()=>goAgenda('wallet','Mis beneficios')} p={p} day={today} rows={live} banks={banks} cards={walletCards} selectedPrograms={selectedPrograms} renderCoupon={renderCoupon} goWallet={()=>goTab('Billetera')} memberSaved={memberSaved} toggleMember={toggleMember}/>:hint('Cargando tus beneficios…')}</>}
    {tab==='Favoritos'&&<><Title p={p}>Tus favoritos</Title>{ready?<FavoritesScreen selectedPrograms={selectedPrograms} follows={storageError?undefined:watch.follows.length} goFollows={()=>openWatch('following','Favoritos')} key={planVisit} p={p} all={all} saved={saved} banks={banks} cards={walletCards} today={today} extra={extra} patch={setExtra} renderCoupon={renderCoupon} seed={planSeed} initialView={favoriteView} clearSeed={()=>setPlanSeed(null)} openOffer={open} goAgenda={()=>goAgenda('favorites','Favoritos')} memberSaved={memberSaved} toggleMember={toggleMember} goDiscover={()=>{reset();goTab('Inicio')}} goBenefits={()=>goTab('Mis beneficios')}/>:hint('Cargando favoritos…')}</>}
    {tab==='Mi ahorro'&&<><Title p={p}>Mi ahorro</Title>{ready?<SavingsScreen key={savingsVisit} initialMonth={savingsMonth||undefined} tools={<Panel p={p} style={{gap:0,paddingVertical:3}}>{!storageError&&<ListRow p={p} first icon="upload" title="Subir cartola" onPress={()=>goStatement('Mi ahorro')}/>}{!storageError&&daily.goal===null&&goalCard}<ListRow p={p} first={storageError} icon="calendar" title="Resumen semanal" onPress={()=>goTab('Resumen semanal')}/>{!storageError&&<ListRow p={p} icon="gogo" title="Asistente de ahorro" detail={assistantPending?copy.plural(assistantPending,'pendiente','pendientes'):''} onPress={()=>goTab('Asistente de ahorro')}/>}</Panel>} p={p} today={today} goalCard={!storageError&&daily.goal!==null?goalCard:null} seed={savingsSeed} startPurchase={savingsStartPurchase} openOffer={open} all={all} entries={entries} setEntries={setEntries} extra={extra} patch={setExtra} onJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})}/>:hint('Cargando ahorro…')}</>}
-   {tab==='Mi cuenta'&&<><Title p={p}>Mi cuenta</Title>{ready?<AccountScreen p={p} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} openAppearance={()=>setSheet('appearance')} openGogo={!storageError?()=>setSheet('gogo'):undefined} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} authProfile={authProfile} setAuthProfile={changeAuthProfile} authRestoring={authRestoring} authIssue={authIssue} retryAuth={()=>void restoreAuth()} businessWorkspace={businessWorkspace} updateBusiness={setBusinessWorkspace} audience={onboarding.audience} setAudience={chooseAudience} openOnboarding={!storageError?openOnboarding:undefined} onBusinessJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})} goWatch={!storageError?()=>openWatch('settings','Mi cuenta'):undefined}/>:hint('Cargando perfil…')}</>}
+   {tab==='Mi cuenta'&&<><Title p={p}>Mi cuenta</Title>{ready?<AccountScreen p={p} backup={!storageError?{snapshot,restore:data=>{const before=snapshot();load(data);notify('Copia recuperada',()=>load(before))}}:undefined} today={today} entries={entries} extra={extra} patch={setExtra} theme={theme} openAppearance={()=>setSheet('appearance')} openGogo={!storageError?()=>setSheet('gogo'):undefined} build={dataset.build} subscriptions={subscriptions} updateSubscriptions={setSubscriptions} authProfile={authProfile} setAuthProfile={changeAuthProfile} authRestoring={authRestoring} authIssue={authIssue} retryAuth={()=>void restoreAuth()} businessWorkspace={businessWorkspace} updateBusiness={setBusinessWorkspace} audience={onboarding.audience} setAudience={chooseAudience} openOnboarding={!storageError?openOnboarding:undefined} onBusinessJump={y=>scroll.current?.scrollTo({y:Math.max(0,y),animated:true})} goWatch={!storageError?()=>openWatch('settings','Mi cuenta'):undefined}/>:hint('Cargando perfil…')}</>}
    {tab!=='Inicio'&&<Label p={p} style={{fontSize:11.7,lineHeight:18,color:p.muted}}>SaleGo es independiente de los bancos. Verifica vigencia, cupos y condiciones en la fuente oficial antes de comprar.</Label>}
   </ScrollView>;
 

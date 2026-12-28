@@ -54,3 +54,6 @@ yarn-error.*
 # Actualización automática en el computador
 .automatico.json
 .automatico.log
+
+# Cuentas opcionales de la beta gratis (clave pública y responsable)
+.cuentas-beta.json
