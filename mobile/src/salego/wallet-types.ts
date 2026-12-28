@@ -22,6 +22,7 @@ export const wallet:{
  cleanProgramIds:(rows:Program[],selected:unknown)=>string[];
  toggleProgram:(rows:Program[],selected:unknown,id:string)=>string[];
  programDirectory:(rows:Program[],selected:string[],filters:{query?:string;kind?:ProgramFilter;onlySaved?:boolean})=>{groups:{region:string;items:Program[]}[];companies:Program[];count:number};
+ programSample:(view:{dated:CampaignNotice[];undated:ProgramConvenio[];datedServices:CampaignNotice[];services:ProgramConvenio[]},limit:number)=>(CampaignNotice|ProgramConvenio)[];
  programBenefitView:(campaigns:CampaignNotice[],convenios:ProgramConvenio[],day:string,programId:string,category?:string,query?:string)=>{categories:string[];total:number;count:number;dated:CampaignNotice[];undated:ProgramConvenio[];datedServices:CampaignNotice[];services:ProgramConvenio[]};
  programRegions:(rows:Program[],query?:string)=>{region:string;items:Program[]}[];
  campaignNotices:(items:CampaignNotice[],day:string,programId?:string)=>CampaignNotice[];

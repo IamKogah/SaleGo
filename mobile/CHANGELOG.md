@@ -2,6 +2,14 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 28/12/2026 — MX-82 · Cada grupo de tarjetas con sus descuentos al lado y logos de telefonía
+
+- Billetera en computador: bancos, tarjetas vecinales y telefonía tienen cada uno su panel al lado. Al tocar una comuna o compañía cambia solo su panel; «Ver los N» abre la ficha completa. La muestra varía rubros (`programSample`). «Mañana se suman» pasa a todo el ancho.
+- Logos en vector de Entel, WOM, Claro, Mundo, Virgin Mobile, VTR, Gtd, Telsur y Movistar (`telecom-logos.json`), tomados de sus sitios oficiales el 28/12/2026, en la tarjeta, el panel y cada beneficio. También en el teléfono. Uso sujeto a autorización de cada marca antes de App Store.
+- El foco del teclado se marca en la tarjeta: el contorno del navegador dibujaba un marco blanco alrededor de las demás.
+- Teléfono: al abrir una tarjeta desde más abajo, la pantalla empieza arriba.
+- Verificado con 319 pruebas; 1920 y 1100 de ancho, claro, oscuro y Año Nuevo; teléfono en web. Sin revisar en un iPhone real.
+
 ## 27/12/2026 — MX-81 · «No me funcionó» y lectura automática de Cencosud
 
 - Cada ficha tiene «No me funcionó»: eliges el motivo y se abre tu correo con el aviso para salego.contacto@gmail.com, solo con datos públicos del descuento. También se puede compartir de otra forma.

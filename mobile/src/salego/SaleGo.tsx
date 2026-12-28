@@ -462,7 +462,7 @@ export default function SaleGo(){
    {tab==='Billetera'&&<>
     {walletSearchOrigin&&<Back p={p} to="Buscar" onPress={()=>goTab('Buscar')}/>}
     <Title p={p}>Mi billetera</Title>
-    <WalletScreen key={walletVisit} initialScreen={walletScreen} initialProgramKind={walletProgramKind} initialProgramId={walletProgramId} ready={ready} p={p} BankMark={BankMark} banks={banks} allBanks={banksAll} cards={walletCards} star={walletStar} selectedPrograms={selectedPrograms} day={today} rows={live}
+    <WalletScreen key={walletVisit} onJump={()=>scroll.current?.scrollTo({y:0,animated:false})} initialScreen={walletScreen} initialProgramKind={walletProgramKind} initialProgramId={walletProgramId} ready={ready} p={p} BankMark={BankMark} banks={banks} allBanks={banksAll} cards={walletCards} star={walletStar} selectedPrograms={selectedPrograms} day={today} rows={live}
      onAdd={addWalletCard} onRemove={removeWalletCard} onStar={setWalletStar} onToggleProgram={id=>setSelectedPrograms(v=>wallet.toggleProgram(programs,v,id))} onBrowse={browseWalletBank} onMove={moveWalletCard} renderCoupon={renderCoupon} memberSaved={memberSaved} toggleMember={toggleMember} goBenefits={()=>goTab('Mis beneficios')}/>
    </>}
    {tab==='Mis beneficios'&&<><Back p={p} to="Mi billetera" onPress={()=>goTab('Billetera')}/><Title p={p}>Mis beneficios</Title>{ready?<MyBenefits key={benefitsVisit} onJump={()=>scroll.current?.scrollTo({y:0,animated:false})} initialQuery={benefitsQuery} goAgenda={()=>goAgenda('wallet','Mis beneficios')} p={p} day={today} rows={live} banks={banks} cards={walletCards} selectedPrograms={selectedPrograms} renderCoupon={renderCoupon} goWallet={()=>goTab('Billetera')} memberSaved={memberSaved} toggleMember={toggleMember}/>:hint('Cargando tus beneficios…')}</>}

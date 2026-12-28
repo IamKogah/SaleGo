@@ -158,4 +158,10 @@ function homeMembership(programs,selected,campaigns,convenios,date){
  const count=saved.reduce((sum,p)=>sum+programBenefitView(campaigns,convenios,date,p.id).total,0);
  return {id:saved.length===1?saved[0].id:'',title:saved.length>2?'Tus tarjetas guardadas':saved.map(p=>p.name).join(' y '),count};
 }
-module.exports={homeMembership,TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,cleanProgramIds,toggleProgram,programRegions,programDirectory,campaignNotices,programConvenios,programBenefitView};
+// Muestra corta de una tarjeta: un rubro distinto cada vez, primero lo que tiene fecha y sin repetir.
+function programSample(view,limit){
+ const groups=new Map();for(const x of [...view.dated,...view.undated,...view.datedServices,...view.services]){if(!groups.has(x.category))groups.set(x.category,[]);groups.get(x.category).push(x);}
+ const out=[],lists=[...groups.values()];for(let i=0;out.length<limit&&lists.some(l=>i<l.length);i++)for(const l of lists)if(i<l.length&&out.length<limit)out.push(l[i]);
+ return out;
+}
+module.exports={programSample,homeMembership,TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,cleanProgramIds,toggleProgram,programRegions,programDirectory,campaignNotices,programConvenios,programBenefitView};

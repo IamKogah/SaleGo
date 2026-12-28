@@ -5,6 +5,7 @@ import {Linking,Share} from 'react-native';
 import {Alert} from './alert';
 import {core} from './types';
 import type {Program,CampaignNotice,ProgramConvenio,ProgramOfferKind} from './wallet-types';
+import {TelecomMark} from './BankLogo';
 import {searchCore} from './search-types';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon} from './ReferenceUI';
 const dateLabel=(value:string)=>value.split('-').reverse().join('/');
@@ -16,7 +17,7 @@ export default function MemberBenefitCard({p,day,program,item,saved,onSave,onIns
  return <Panel p={p} style={{gap:9}}>
   <Row style={{alignItems:'flex-start'}}>
    <View style={{flex:1,gap:4}}>
-    <Hint p={p}>{program?.name||(dated?item.provider:'Convenio')} · {item.category}</Hint>
+    <View style={{flexDirection:'row',alignItems:'center',gap:6}}>{program?.kind==='telefonia'&&<TelecomMark id={program.id} size={18}/>}<Hint p={p}>{program?.name||(dated?item.provider:'Convenio')} · {item.category}</Hint></View>
     <Head p={p}>{item.name}</Head>
     <RText p={p} style={{fontWeight:'800',fontSize:20,color:p.gold}}>{dated?item.discount:item.offerLabel}</RText>
    </View>
