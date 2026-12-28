@@ -74,7 +74,7 @@ export default function WalletScreen(props:Props){
  const {p,banks,allBanks,cards,star,selectedPrograms,day,rows,onAdd,onRemove,onStar,onToggleProgram,onBrowse,onMove,renderCoupon,BankMark,ready,memberSaved,toggleMember,goBenefits}=props;
  const [screen,setScreen]=useState<'cards'|'programs'|'add'|'campaigns'>(props.initialScreen||'cards');
  const [chosen,setChosen]=useState<string>(''),[query,setQuery]=useState(''),[type,setType]=useState<CardType|''>(''),[network,setNetwork]=useState(''),[tier,setTier]=useState(''),[plan,setPlan]=useState('');
- const [opened,setOpened]=useState(''),[showAll,setShowAll]=useState(false),[showNext,setShowNext]=useState(false),[picked,setPicked]=useState<Partial<Record<Program['kind'],string>>>({}),[focus,setFocus]=useState('');
+ const [opened,setOpened]=useState(''),[showAll,setShowAll]=useState(false),[picked,setPicked]=useState<Partial<Record<Program['kind'],string>>>({}),[focus,setFocus]=useState('');
  // El foco del teclado se marca en la tarjeta: el contorno del navegador rodeaba también lo que queda tapado.
  const focusable=(id:string)=>({onFocus:()=>setFocus(id),onBlur:()=>setFocus('')});
  const [programOpened,setProgramOpened]=useState(props.initialProgramId||''),[programQuery,setProgramQuery]=useState('');
@@ -134,12 +134,6 @@ export default function WalletScreen(props:Props){
     <Action p={p} text={activeProgram.status==='unconfirmed'?'Abrir enlace por confirmar':'Consultar beneficios oficiales'} icon="open-outline" onPress={()=>toSource(activeProgram.url)}/>
    </>);
  const askRemove=(c:WalletCard)=>Alert.alert('Quitar selección',c.type?'¿Quitar esta tarjeta declarada?':'¿Quitar este banco?', [{text:'Cancelar',style:'cancel'},{text:'Quitar',style:'destructive',onPress:()=>{onRemove(c);setOpened('')}}]);
- // Va a todo el ancho, bajo las tarjetas y los descuentos de hoy, para no dejar un hueco a la izquierda.
- const nextPanel=(c:WalletCard)=>{
-  const seen=new Set(wallet.walletDeals(rows,c,day).map(o=>o.id)),tomorrow=new Date(Date.parse(day+'T12:00:00Z')+864e5).toISOString().slice(0,10),n=cols+1;
-  const next=discovery.showcase(wallet.walletDeals(rows,c,tomorrow),tomorrow).filter(o=>!seen.has(o.id));
-  return next.length>0&&panel(<>{header('Mañana se suman '+next.length+' con '+c.bank)}<Grid cols={n}>{next.slice(0,showNext?undefined:n*2).map(renderCoupon)}</Grid>{next.length>n*2&&!showNext&&<Action p={p} text={'Ver los '+next.length+' de mañana'} onPress={()=>setShowNext(true)}/>}</>);
- };
  // Beneficios de la comuna o compañía elegida, al lado de sus tarjetas.
  const programPanel=(item:Program,rowsShown:number)=>{
   const view=wallet.programBenefitView(programCampaigns,publishedConvenios,day,item.id,'',''),few=wallet.programSample(view,cols*rowsShown),links=(item.links||[]).filter(link=>core.safeURL(link.url)).slice(0,2);
@@ -168,11 +162,10 @@ export default function WalletScreen(props:Props){
   {screen==='cards'&&(wide||!active)&&<>
    <Columns ratio={.56} left={<>
    {deck.length?<>
-    <View style={{overflow:'visible'}}>{deck.map((c,i)=>{const n=wallet.walletDeals(rows,c,day).length;return <Pressable key={wallet.key(c)} {...focusable(wallet.key(c))} accessibilityRole="button" accessibilityState={wide?{selected:side===c}:undefined} accessibilityLabel={c.bank+' '+label(c)+', '+copy.plural(n,'descuento','descuentos')+' hoy'} onPress={()=>{setOpened(wallet.key(c));setShowAll(false);setShowNext(false)}} style={[{height:i===deck.length-1?undefined:62,zIndex:i,overflow:'visible'},s.quiet]}><Face card={c} p={p} Mark={BankMark} star={star===wallet.key(c)} today={n} chosen={!!side&&deck.length>1&&wallet.key(side)===wallet.key(c)} focused={focus===wallet.key(c)}/></Pressable>})}</View>
+    <View style={{overflow:'visible'}}>{deck.map((c,i)=>{const n=wallet.walletDeals(rows,c,day).length;return <Pressable key={wallet.key(c)} {...focusable(wallet.key(c))} accessibilityRole="button" accessibilityState={wide?{selected:side===c}:undefined} accessibilityLabel={c.bank+' '+label(c)+', '+copy.plural(n,'descuento','descuentos')+' hoy'} onPress={()=>{setOpened(wallet.key(c));setShowAll(false)}} style={[{height:i===deck.length-1?undefined:62,zIndex:i,overflow:'visible'},s.quiet]}><Face card={c} p={p} Mark={BankMark} star={star===wallet.key(c)} today={n} chosen={!!side&&deck.length>1&&wallet.key(side)===wallet.key(c)} focused={focus===wallet.key(c)}/></Pressable>})}</View>
     <View style={rowsStyle}><RButton p={p} primary icon="plus" title="Agregar banco" onPress={begin} style={{flex:1}}/><RButton p={p} icon="benefits" title="Mis beneficios" onPress={goBenefits} style={{flex:1}}/></View>
    </>:<Panel p={p} style={{alignItems:'center',gap:12,paddingVertical:28}}><Ionicons name="card-outline" size={38} color={p.gold}/><Text style={{color:p.ink,fontSize:20,fontWeight:'800',letterSpacing:-.5,textAlign:'center'}}>Agrega tus bancos</Text><Text style={{color:p.muted,fontSize:14,lineHeight:21,textAlign:'center',maxWidth:290}}>Verás qué descuentos tienes hoy con cada uno. Nunca pedimos números de tarjeta ni claves.</Text><RButton p={p} primary icon="plus" title="Agregar banco" onPress={begin}/></Panel>}
   </>} right={side?sidePanel(side):null}/>
-   {side&&nextPanel(side)}
    {([['municipal','Tarjetas vecinales','Agregar comuna',municipal.saved],['telefonia','Telefonía e internet','Agregar compañía',telecom.saved]] as [Program['kind'],string,string,Program[]][]).filter(x=>x[3].length).map(([kind,title,add,list])=>{const now=wide?list.find(x=>x.id===picked[kind])||list[0]:undefined,cards=<View key={kind} style={{gap:11,marginTop:6}}><View style={[rowsStyle,{justifyContent:'space-between'}]}>{header(title)}<Pressable accessibilityRole="button" accessibilityLabel={add} onPress={()=>goPrograms(kind)} hitSlop={6} style={pressed({minHeight:44,justifyContent:'center'})}><Text style={{color:p.gold,fontWeight:'700',fontSize:14.5}}>Agregar</Text></Pressable></View>{programStack(list,false,now)}</View>;return now?<Columns key={kind} ratio={.56} left={cards} right={programPanel(now,list.length>3?3:2)}/>:cards})}
    <View style={{gap:7}}>{hint(municipal.saved.length&&telecom.saved.length?'Más opciones':'Suma más beneficios')}<Panel p={p} style={{gap:0,paddingVertical:3}}>{[
      ...(municipal.saved.length?[]:[{icon:'pin' as const,title:'Tarjeta vecinal de tu comuna',go:()=>goPrograms('municipal')}]),

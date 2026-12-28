@@ -2,6 +2,10 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 28/12/2026 — MX-83 · Billetera sin «Mañana se suman»
+
+- A pedido de Matías se quita ese bloque de la billetera de computador. Los descuentos de mañana siguen en Agenda.
+
 ## 28/12/2026 — MX-82 · Cada grupo de tarjetas con sus descuentos al lado y logos de telefonía
 
 - Billetera en computador: bancos, tarjetas vecinales y telefonía tienen cada uno su panel al lado. Al tocar una comuna o compañía cambia solo su panel; «Ver los N» abre la ficha completa. La muestra varía rubros (`programSample`). «Mañana se suman» pasa a todo el ancho.

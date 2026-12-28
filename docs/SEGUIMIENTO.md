@@ -79,6 +79,7 @@
 - [x] MX-80: Actualización diaria automática en Windows con `automatico.cmd activar`. Falta encenderla y confirmar la primera pasada.
 - [x] MX-81: «No me funcionó» en cada ficha y lectura automática de Cencosud. Falta confirmar la primera lectura en Windows.
 - [x] MX-82: Billetera de computador con descuentos por banco, comuna y compañía al lado de sus tarjetas, y logos de telefonía.
+- [x] MX-83: Billetera de computador sin «Mañana se suman»; sigue en Agenda.
 - [ ] Volver a leer los convenios municipales antes del 26 de enero de 2027. Vitacura exige iniciar sesión.
 - [ ] Volver a leer Puerto Montt y Entel antes del 3 de enero: no publican fecha de término.
 - [ ] Renovar los descuentos de enero desde el 1 de enero de 2027: casi todos terminan el 31 de diciembre.
