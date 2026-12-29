@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "sources": {
     "BancoEstado": {
       "discovered": 0,
@@ -75,7 +75,7 @@
       }
     },
     "Banco Falabella": {
-      "discovered": 16,
+      "discovered": 17,
       "checked_ok": 6,
       "errors": [],
       "planned_details": 6,
@@ -94,16 +94,18 @@
     },
     "Itaú": {
       "discovered": 103,
-      "checked_ok": 18,
-      "errors": [],
+      "checked_ok": 17,
+      "errors": [
+        "https://itaubeneficios.cl/de-compras/caracol-natural/: HTTP Error 404: Not Found"
+      ],
       "planned_details": 18,
       "new_budget": 18,
-      "detail_candidates": 9,
-      "detail_incomplete": 9,
+      "detail_candidates": 7,
+      "detail_incomplete": 10,
       "detail_approved": 0,
       "monitor": {
-        "status": "operativo",
-        "http_ok": 19,
+        "status": "parcial",
+        "http_ok": 18,
         "browser_attempts": 0,
         "browser_ok": 0,
         "browser_errors": [],
@@ -116,11 +118,11 @@
       "errors": [],
       "planned_details": 12,
       "new_budget": 12,
-      "detail_candidates": 0,
-      "detail_incomplete": 12,
+      "detail_candidates": 1,
+      "detail_incomplete": 11,
       "detail_approved": 0,
       "monitor": {
-        "status": "sin_fichas",
+        "status": "operativo",
         "http_ok": 13,
         "browser_attempts": 0,
         "browser_ok": 0,
@@ -170,5 +172,5 @@
   "pending": 158,
   "published": 188,
   "collector_version": "4.4",
-  "retained_pending": 46
+  "retained_pending": 47
 }
