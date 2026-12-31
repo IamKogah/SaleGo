@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "sources": {
     "BancoEstado": {
       "discovered": 0,
@@ -75,7 +75,7 @@
       }
     },
     "Banco Falabella": {
-      "discovered": 16,
+      "discovered": 19,
       "checked_ok": 6,
       "errors": [],
       "planned_details": 6,
@@ -93,19 +93,17 @@
       }
     },
     "Itaú": {
-      "discovered": 103,
-      "checked_ok": 17,
-      "errors": [
-        "https://itaubeneficios.cl/de-compras/kitchen-center/: HTTP Error 404: Not Found"
-      ],
+      "discovered": 98,
+      "checked_ok": 18,
+      "errors": [],
       "planned_details": 18,
       "new_budget": 18,
-      "detail_candidates": 5,
-      "detail_incomplete": 12,
+      "detail_candidates": 11,
+      "detail_incomplete": 7,
       "detail_approved": 0,
       "monitor": {
-        "status": "parcial",
-        "http_ok": 18,
+        "status": "operativo",
+        "http_ok": 19,
         "browser_attempts": 0,
         "browser_ok": 0,
         "browser_errors": [],
@@ -118,11 +116,11 @@
       "errors": [],
       "planned_details": 12,
       "new_budget": 12,
-      "detail_candidates": 1,
-      "detail_incomplete": 11,
+      "detail_candidates": 0,
+      "detail_incomplete": 12,
       "detail_approved": 0,
       "monitor": {
-        "status": "operativo",
+        "status": "sin_fichas",
         "http_ok": 13,
         "browser_attempts": 0,
         "browser_ok": 0,
@@ -172,5 +170,5 @@
   "pending": 160,
   "published": 188,
   "collector_version": "4.4",
-  "retained_pending": 49
+  "retained_pending": 48
 }
