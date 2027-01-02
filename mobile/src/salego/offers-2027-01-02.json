@@ -1,0 +1,298 @@
+{
+ "reviewedOn": "2027-01-01",
+ "scope": "Rutpay, Scotiabank y Tenpo: páginas oficiales en su versión del 01/01/2027, consultadas el 02/01/2027",
+ "entries": [
+  {
+   "id": "mob70-ene27-rutpay-cinepolis",
+   "name": "Cinépolis — Rutpay",
+   "bank": "BancoEstado",
+   "category": "Panoramas",
+   "discount": "50%",
+   "card": "Rutpay de BancoEstado",
+   "terms": "Entradas 2D de sala tradicional con el código de la Mini app Cinépolis en Rutpay, pagando con Rutpay en boletería. Máximo 4 entradas por cliente al mes. Excluye IMAX, VIP, Junior, Pluus, 4DX, ATMOS, preestrenos y eventos especiales; el costo por servicio no se descuenta. No acumulable. Hasta agotar fondos.",
+   "url": "https://www.rutpay.cl/content/rutpay/cl/es/inicio-rutpay-bancoestado.html",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "checked": "2027-01-01",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "channels": [
+    "presencial"
+   ],
+   "reward_kind": "direct",
+   "manual696": true,
+   "evidence": [
+    "https://www.rutpay.cl/content/rutpay/cl/es/inicio-rutpay-bancoestado.html"
+   ],
+   "commercial_start_verified": true
+  },
+  {
+   "id": "mob70-ene27-rutpay-cinepolis-combo",
+   "name": "Cinépolis combo — Rutpay",
+   "bank": "BancoEstado",
+   "category": "Panoramas",
+   "discount": "30%",
+   "card": "Rutpay de BancoEstado",
+   "terms": "Combo de cabritas medianas más bebida mediana, presentando el código en boletería y pagando con Rutpay. Máximo 4 combos por cliente al mes. No acumulable. Hasta agotar fondos.",
+   "url": "https://www.rutpay.cl/content/rutpay/cl/es/inicio-rutpay-bancoestado.html",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "checked": "2027-01-01",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "channels": [
+    "presencial"
+   ],
+   "reward_kind": "direct",
+   "manual696": true,
+   "evidence": [
+    "https://www.rutpay.cl/content/rutpay/cl/es/inicio-rutpay-bancoestado.html"
+   ],
+   "commercial_start_verified": true
+  },
+  {
+   "id": "mob70-ene27-rutpay-copec",
+   "name": "Copec — Rutpay",
+   "bank": "BancoEstado",
+   "category": "Combustible",
+   "discount": "$50 por litro",
+   "card": "Rutpay de BancoEstado",
+   "terms": "Martes de enero pagando con Rutpay en estaciones Copec habilitadas. Hasta 50 litros por carga de gasolina, diésel o kerosene. No acumulable. Hasta agotar fondos; la página no informa cuántas cargas permite.",
+   "url": "https://www.rutpay.cl/content/rutpay/cl/es/inicio-rutpay-bancoestado.html",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "checked": "2027-01-01",
+   "days": [
+    2
+   ],
+   "channels": [
+    "presencial"
+   ],
+   "reward_kind": "direct",
+   "manual696": true,
+   "evidence": [
+    "https://www.rutpay.cl/content/rutpay/cl/es/inicio-rutpay-bancoestado.html"
+   ],
+   "commercial_start_verified": true,
+   "dates": [
+    "2027-01-05",
+    "2027-01-12",
+    "2027-01-19",
+    "2027-01-26"
+   ]
+  },
+  {
+   "id": "mob70-ene27-rutpay-ahumada",
+   "name": "Farmacias Ahumada — Rutpay",
+   "bank": "BancoEstado",
+   "category": "Farmacias",
+   "discount": "40% en productos que cambian según el día",
+   "card": "Rutpay de BancoEstado",
+   "terms": "Solo en local. Miércoles 6, 13, 20 y 27: dermocosmética seleccionada. Viernes 1, 8, 15, 22 y 29: medicamentos y vitaminas, más dermocosmética y mundo bebé seleccionados. Tope $25.000 por cliente al día. Hasta 1.000 unidades por producto o agotar fondos. No acumulable.",
+   "url": "https://www.rutpay.cl/content/rutpay/cl/es/inicio-rutpay-bancoestado.html",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "checked": "2027-01-01",
+   "days": [
+    3,
+    5
+   ],
+   "channels": [
+    "presencial"
+   ],
+   "reward_kind": "direct",
+   "manual696": true,
+   "evidence": [
+    "https://www.rutpay.cl/content/rutpay/cl/es/inicio-rutpay-bancoestado.html"
+   ],
+   "commercial_start_verified": true,
+   "cap_clp": 25000,
+   "cap_period": "day",
+   "dates": [
+    "2027-01-01",
+    "2027-01-06",
+    "2027-01-08",
+    "2027-01-13",
+    "2027-01-15",
+    "2027-01-20",
+    "2027-01-22",
+    "2027-01-27",
+    "2027-01-29"
+   ]
+  },
+  {
+   "id": "mob70-ene27-rutpay-gasco",
+   "name": "Gasco — Rutpay",
+   "bank": "BancoEstado",
+   "category": "Hogar",
+   "discount": "$4.000 de descuento",
+   "card": "Rutpay de BancoEstado",
+   "terms": "Cupón para recargas de gas de 11 o 15 kg en la Mini app Gasco dentro de Rutpay, pagando con Rutpay. Compra mínima $20.000. Un cupón por cliente en toda la campaña. No acumulable. Hasta agotar fondos.",
+   "url": "https://www.rutpay.cl/content/rutpay/cl/es/inicio-rutpay-bancoestado.html",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "checked": "2027-01-01",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "channels": [
+    "online"
+   ],
+   "reward_kind": "direct",
+   "manual696": true,
+   "evidence": [
+    "https://www.rutpay.cl/content/rutpay/cl/es/inicio-rutpay-bancoestado.html"
+   ],
+   "commercial_start_verified": true,
+   "minimum_clp": 20000
+  },
+  {
+   "id": "mob70-ene27-scotiabank-shell",
+   "name": "Shell — Scotiabank",
+   "bank": "Scotiabank",
+   "category": "Combustible",
+   "discount": "Hasta $200 por litro",
+   "card": "Débito o crédito Scotiabank según tipo; excluye Cencosud Scotiabank y otras",
+   "terms": "Jueves de enero en la App Shell con la tarjeta enrolada y boleta. Por litro: $200 con Wealth Management, ScotiaSingular y Singular Infinite; $150 con Signature, Singular Signature e Infinite Air; $100 con Mastercard Black y Visa Business; $50 con Visa Débito, Platinum y Gold. Hasta 40 litros por carga y 2 usos al mes. Hasta agotar el fondo de $30.000.000.",
+   "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "checked": "2027-01-01",
+   "days": [
+    4
+   ],
+   "channels": [
+    "presencial"
+   ],
+   "reward_kind": "direct",
+   "manual696": true,
+   "evidence": [
+    "https://www.scotiabankchile.cl/planes-cuenta-corriente"
+   ],
+   "commercial_start_verified": true,
+   "dates": [
+    "2027-01-07",
+    "2027-01-14",
+    "2027-01-21",
+    "2027-01-28"
+   ]
+  },
+  {
+   "id": "mob70-ene27-scotiabank-copec",
+   "name": "Copec — Scotiabank",
+   "bank": "Scotiabank",
+   "category": "Combustible",
+   "discount": "Hasta $100 por litro",
+   "card": "Débito o crédito Scotiabank según tipo; excluye Cencosud Scotiabank y otras",
+   "terms": "Miércoles de enero en la App Copec, con Full Copec, la tarjeta registrada y boleta. Un uso por cliente cada miércoles. El monto depende de tu tarjeta y el banco publica dos tablas distintas: confírmalo en la app antes de cargar.",
+   "url": "https://www.scotiabankchile.cl/planes-cuenta-corriente",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "checked": "2027-01-01",
+   "days": [
+    3
+   ],
+   "channels": [
+    "presencial"
+   ],
+   "reward_kind": "direct",
+   "manual696": true,
+   "evidence": [
+    "https://www.scotiabankchile.cl/planes-cuenta-corriente",
+    "https://www.scotiarewards.cl/scclubfront"
+   ],
+   "commercial_start_verified": true,
+   "dates": [
+    "2027-01-06",
+    "2027-01-13",
+    "2027-01-20",
+    "2027-01-27"
+   ]
+  },
+  {
+   "id": "mob70-ene27-tenpo-despegar",
+   "name": "Despegar — Tenpo",
+   "bank": "Tenpo",
+   "category": "Viajes",
+   "discount": "$50.000 de descuento",
+   "card": "Tarjeta de crédito Tenpo",
+   "terms": "Martes de enero en compras desde $500.000, pagando solo con tarjeta de crédito Tenpo. Hasta agotar stock. Revisa las bases de Tenpo antes de pagar.",
+   "url": "https://www.tenpo.cl/beneficios/despegar",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "checked": "2027-01-01",
+   "days": [
+    2
+   ],
+   "channels": [
+    "online"
+   ],
+   "reward_kind": "direct",
+   "manual696": true,
+   "evidence": [
+    "https://www.tenpo.cl/beneficios/despegar",
+    "https://www.tenpo.cl/bases"
+   ],
+   "commercial_start_verified": true,
+   "minimum_clp": 500000,
+   "dates": [
+    "2027-01-05",
+    "2027-01-12",
+    "2027-01-19",
+    "2027-01-26"
+   ]
+  },
+  {
+   "id": "mob70-ene27-tenpo-extralife",
+   "name": "Extra Life — Tenpo",
+   "bank": "Tenpo",
+   "category": "Compras",
+   "discount": "20%",
+   "card": "Tarjetas Tenpo",
+   "terms": "Del 1 al 31 de enero o hasta agotar stock. La página de Tenpo no informa tope, mínimo ni cantidad de usos: revísalo en las bases antes de comprar.",
+   "url": "https://www.tenpo.cl/beneficios",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "checked": "2027-01-01",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "channels": [
+    "online"
+   ],
+   "reward_kind": "direct",
+   "manual696": true,
+   "evidence": [
+    "https://www.tenpo.cl/beneficios",
+    "https://www.tenpo.cl/bases"
+   ],
+   "commercial_start_verified": true
+  }
+ ]
+}

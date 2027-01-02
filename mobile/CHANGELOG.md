@@ -2,6 +2,15 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 02/01/2027 — MX-89 · Promociones de enero
+
+- Nueve beneficios con fechas de enero publicadas por la fuente oficial (`offers-2027-01-02.json`, páginas en su versión del 01/01/2027): Rutpay (Cinépolis entradas y combo, Copec martes, Farmacias Ahumada, Gasco), Scotiabank (Shell jueves, Copec miércoles) y Tenpo (Despegar martes, Extra Life).
+- La devolución de Rutpay en ferias libres sigue publicada hasta el 31/01/2027.
+- No cargado: otras cinco de Tenpo (combustible, Samsung, Colo-Colo, Comunidad Feliz, Neat) porque sus bases no se pudieron abrir; Ruta Gourmet de Scotiabank, sin lista de restaurantes ni días; PedidosYa, Cruz Verde y Cabify de Scotiabank, sin fecha; MACHBANK y Mercado Pago, sin fuente oficial de enero. No se extendió ninguna fecha.
+- Scotiabank publica dos tablas distintas de monto por litro para Copec: la ficha pide confirmarlo en la app.
+- Una ficha terminada ya no impide cargar la del mes siguiente del mismo comercio.
+- 337 pruebas de la app y 77 del servidor.
+
 ## 28/12/2026 — MX-88 · Portal de empresas y panel del administrador con apariencias
 
 - Portal de empresas: fondo, adornos y letras de la apariencia elegida, la misma de la app en ese navegador, con botón «Apariencia» propio.
