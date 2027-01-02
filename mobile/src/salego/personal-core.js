@@ -43,8 +43,8 @@ function comparison(rows,ids,today){
  return cleanCompare(ids,rows).map(id=>{
   const offer=rows.find(o=>o.id===id),fresh=core.eligible(offer,today);
   return {offer,fresh,status:fresh?core.availability(offer,today).label:'Por verificar',
-   cap:core.capLabel(offer)||'No precisado en la ficha',
-   minimum:screen.money(offer.minimum_clp)?core.money(offer.minimum_clp):'No precisado en la ficha',
+   cap:core.capText(offer)||'No precisado',
+   minimum:screen.money(offer.minimum_clp)?core.money(offer.minimum_clp):'No precisada',
    directPercent:fresh?core.percent(offer):null};
  });
 }

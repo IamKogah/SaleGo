@@ -41,7 +41,7 @@ function notices(rows,saved,plans,memberSaved,programs,campaigns,convenios,today
  const result=[],tomorrow=add(today,1),end=add(today,3);
  const favorites=rows.filter(o=>saved.includes(o.id)&&core.eligible(o,today));
  const count=favorites.filter(o=>core.availability(o,today).today).length;
- if(count)result.push({id:'favorites-today:'+today,kind:'agenda',title:count+' '+(count===1?'favorito con calendario de hoy':'favoritos con calendario de hoy'),description:'Consulta los días y condiciones publicados.'});
+ if(count)result.push({id:'favorites-today:'+today,kind:'agenda',title:count+' '+(count===1?'favorito con descuento hoy':'favoritos con descuento hoy'),description:'Revisa las condiciones antes de ir.'});
  for(const plan of plans.filter(p=>p.date===today||p.date===tomorrow).sort((a,b)=>a.date.localeCompare(b.date))){
   const confirmed=screen.planChoices(rows,plan.offerIds,plan.date,today).length;
   result.push({id:'plan:'+plan.id+':'+plan.date,kind:'plans',title:(plan.date===today?'Hoy · ':'Mañana · ')+plan.name,description:confirmed+' de '+plan.offerIds.length+' beneficios con calendario confirmado. Revisa tu plan.'});

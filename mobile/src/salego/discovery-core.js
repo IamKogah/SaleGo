@@ -33,4 +33,27 @@ function planDate(week,offerId,preferred){
  const matching=week.filter(day=>day.items.some(row=>row.offer.id===offerId));
  return matching.find(day=>day.date===preferred)?.date||matching[0]?.date||null;
 }
-module.exports={buildWeek,scopeItems,planDate};
+// Los descuentos de salud suelen aplicarse sobre un arancel, no sobre un precio conocido:
+// siguen en todas las listas, pero no se destacan como lo mejor del día. Farmacias sí puede destacarse.
+const HEALTH=/\b(dental|odonto\w*|ortodonc\w*|clinica|centro medico|oftalm\w*|optica)\b/;
+function isHealth(offer){return core.norm(offer.category)==='salud'||HEALTH.test(core.norm(offer.name));}
+function highlight(items){return items.find(x=>!isHealth(x.offer))||null;}
+// Orden para mostrar listas largas: primero lo que sirve ese día, un rubro distinto cada vez
+// (el mejor porcentaje de cada uno), y al final salud. No quita ni repite fichas.
+const FIRST=['Gastronomía','Súper','Farmacias','Combustible','Panoramas','Compras','Delivery','Transporte','Viajes','Hogar'];
+const place=c=>{const i=FIRST.indexOf(c);return i<0?(c==='Otros'?99:50):i};
+function varied(rows){
+ const groups=new Map();
+ for(const o of rows){const k=screen.bucket(o.category);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(o);}
+ const lists=[...groups].sort((a,b)=>place(a[0])-place(b[0])||a[0].localeCompare(b[0],'es')).map(([,list])=>
+  list.map((o,i)=>[o,i,core.percent(o)??0]).sort((a,b)=>b[2]-a[2]||a[1]-b[1]).map(x=>x[0]));
+ const out=[];
+ for(let i=0;lists.some(l=>i<l.length);i++)for(const l of lists)if(i<l.length)out.push(l[i]);
+ return out;
+}
+function showcase(rows,date){
+ const now=[],later=[],health=[[],[]];
+ for(const o of rows){const on=core.availability(o,date).today;if(isHealth(o))health[on?0:1].push(o);else(on?now:later).push(o);}
+ return [...varied(now),...health[0],...varied(later),...health[1]];
+}
+module.exports={buildWeek,scopeItems,planDate,isHealth,highlight,showcase};

@@ -1,5 +1,7 @@
 import React,{useState} from 'react';
-import {Platform,StyleProp,View,ViewStyle} from 'react-native';
+import {View} from './drawn';
+import {Platform,StyleProp,ViewStyle} from 'react-native';
+
 import {isLiquidGlassAvailable} from 'expo-glass-effect';
 import {Tabs} from 'react-native-screens';
 import type {Palette} from './theme-types';
@@ -8,6 +10,8 @@ import type {Palette} from './theme-types';
 // El sistema dibuja la cápsula, la burbuja que se arrastra y la refracción, y
 // respeta «Reducir transparencia». En iPad Apple la ubica arriba, así que allí,
 // en Android, web e iOS anterior se conserva la barra propia.
+// Se usa en todas las apariencias, también las de temporada: solo cambia el color. No se le pasa una
+// apariencia propia (fondo o letra), porque eso puede reemplazar el vidrio de Apple.
 export const nativeTabBar=Platform.OS==='ios'&&!Platform.isPad&&isLiquidGlassAvailable();
 export type NativeTab={key:string;symbol:string;selectedSymbol:string};
 
@@ -24,5 +28,5 @@ export function NativeTabBar({p,tabs,active,onSelect,background,children}:{p:Pal
 }
 
 export default function TabBarSurface({p,style,children}:{p:Palette;style:StyleProp<ViewStyle>;children:React.ReactNode}){
- return <View style={[style,{backgroundColor:p.surface,borderColor:p.line}]}>{children}</View>;
+ return <View accessibilityRole="tablist" style={[style,{backgroundColor:p.surface,borderColor:p.line},Platform.OS==='web'&&{marginHorizontal:'auto'}]}>{children}</View>;
 }

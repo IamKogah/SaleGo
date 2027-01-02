@@ -76,8 +76,8 @@ function personalized({rows,state,today,banks,cards,interests,saved}){
  for(const event of EVENTS)buckets[event].sort((a,b)=>event==='ending'?a.offer.end.localeCompare(b.offer.end)||a.offer.name.localeCompare(b.offer.name,'es'):a.offer.name.localeCompare(b.offer.name,'es'));
  return buckets;
 }
-const eventTitle={new:'Fichas nuevas en tu catálogo',ending:'Beneficios próximos a vencer',today:'Beneficios con calendario de hoy'};
-const descriptions={new:'Detectados al cargar otra versión del catálogo local, no confirma fecha de lanzamiento.',ending:'Vigencia publicada hasta hoy o los próximos tres días. Revisa el calendario.',today:'Según días publicados, no confirma cupos ni elegibilidad.'};
+const eventTitle={new:'Descuentos nuevos',ending:'Por terminar',today:'Descuentos de hoy'};
+const descriptions={new:'Nuevos en SaleGo, no necesariamente en el banco.',ending:'Terminan hoy o en los próximos tres días.',today:'Confirma cupos y requisitos antes de ir.'};
 function signature(items){
  // Stable short signature lets a changed set of results become unread again
  // while retaining the existing daily read model.
@@ -86,7 +86,7 @@ function signature(items){
  return (hash>>>0).toString(36);
 }
 function notices(buckets,today){
- return EVENTS.filter(e=>buckets[e].length).map(e=>({id:'watch:'+e+':'+today+':'+signature(buckets[e]),kind:'watch',watchEvent:e,title:eventTitle[e],description:buckets[e].length+' '+(buckets[e].length===1?'ficha':'fichas')+' · '+descriptions[e]}));
+ return EVENTS.filter(e=>buckets[e].length).map(e=>({id:'watch:'+e+':'+today+':'+signature(buckets[e]),kind:'watch',watchEvent:e,title:eventTitle[e],description:buckets[e].length+' '+(buckets[e].length===1?'descuento':'descuentos')+' · '+descriptions[e]}));
 }
 function combine(base,buckets,state,today){
  if(state.prefs.paused)return [];

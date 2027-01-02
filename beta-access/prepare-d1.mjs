@@ -1,7 +1,7 @@
 // Isolated database preparation. Never deploy or copy demo data.
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {cpSync,existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -49,7 +49,7 @@ function lookup(run){
  if(found.length!==1||!(/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(found[0].uuid)))throw Error('No se pudo identificar la base de pruebas.');
  return found[0].uuid;
 }
-export function remote(mode,run,configure,expected,onVerified=()=>{},extended=expected,previous=expected){
+export function remote(mode,run,configure,expected,onVerified=()=>{},extended=expected,previous=expected,older=expected){
  if(!['revisar','crear'].includes(mode))throw Error('Modo inválido.');
  let id=lookup(run);
  if(!id&&mode==='crear'){
@@ -65,7 +65,7 @@ export function remote(mode,run,configure,expected,onVerified=()=>{},extended=ex
   current=inspect(run,'--remote');
  }
  if(!current.length&&mode==='revisar')return 'Base de pruebas vacía. Para inicializarla usa preparar-beta.cmd crear';
- if(JSON.stringify(current)!==JSON.stringify(expected)&&JSON.stringify(current)!==JSON.stringify(extended)&&JSON.stringify(current)!==JSON.stringify(previous))throw Error('La estructura remota no coincide. No se intentará reemplazar ni eliminar tablas.');
+ if(JSON.stringify(current)!==JSON.stringify(expected)&&JSON.stringify(current)!==JSON.stringify(extended)&&JSON.stringify(current)!==JSON.stringify(previous)&&JSON.stringify(current)!==JSON.stringify(older))throw Error('La estructura remota no coincide. No se intentará reemplazar ni eliminar tablas.');
  onVerified(id);
  return 'D1 remota verificada · '+name+' · '+(current.length-2)+' tablas y 2 índices. Sin despliegue.';
 }
@@ -84,7 +84,7 @@ export async function prepare(mode,afterChecks){
   }
   configure(localId);
   writeFileSync(join(dir,'schema.sql'),schema);
-  for(const f of ['company-admin','company-ui','business','check-binding','integration','memberships','worker','release-check','e11-hashes']){
+  for(const f of ['mobile-api','company-admin','company-ui','business','check-binding','integration','memberships','usage','themes','worker','release-check','e11-hashes']){
    writeFileSync(join(dir,f+'.mjs'),readFileSync(join(here,f+'.mjs')));
   }
   for(const [path,hash] of Object.entries(hashes)){
@@ -95,6 +95,9 @@ export async function prepare(mode,afterChecks){
    mkdirSync(dirname(dest),{recursive:true});
    writeFileSync(dest,bytes);
   }
+  // Built on this computer by mobile/scripts/build-web.cjs; never stored in the public repository.
+  const web=join(here,'../mobile/dist');
+  if(existsSync(join(web,'index.html'))&&readFileSync(join(web,'index.html'),'utf8').includes('src="/app/'))cpSync(web,join(dir,'.private-e11','app'),{recursive:true});
   run('d1','execute','SALEGO_DB','--local','--file','schema.sql','--yes');
   const expected=inspect(run,'--local');
   if(expected.length!==5)throw Error('Esquema local incompleto.');
@@ -108,15 +111,22 @@ export async function prepare(mode,afterChecks){
   if(digest(business)!=='24f5e1f9e774675f3eb252df56a5d1607cf74e853896c673f8ef41d90d1cd735')throw Error('Esquema comercial sin verificar.');
   writeFileSync(join(dir,'business.sql'),business);
   run('d1','execute','SALEGO_DB','--local','--file','business.sql','--yes');
+  const commercial=inspect(run,'--local');
+  if(commercial.length!==8)throw Error('Esquema comercial incompleto.');
+  const usage=readFileSync(join(here,'usage.sql'),'utf8').replaceAll('\r\n','\n');
+  if(digest(usage)!=='6e3824e656ff2a88cab51592513061423705996620cccff0eff6cacd5cf44ad3')throw Error('Esquema de estadísticas sin verificar.');
+  writeFileSync(join(dir,'usage.sql'),usage);
+  run('d1','execute','SALEGO_DB','--local','--file','usage.sql','--yes');
   const extended=inspect(run,'--local');
-  if(extended.length!==8)throw Error('Esquema comercial incompleto.');
+  if(extended.length!==9)throw Error('Esquema de estadísticas incompleto.');
   function migrate(){
    if(mode!=='conectar'||!verifiedId)throw Error('Se requiere conexión verificada.');
    const before=JSON.stringify(inspect(run,'--remote'));
    if(before===JSON.stringify(extended))return;
-   if(before!==JSON.stringify(previous)&&before!==JSON.stringify(expected))throw Error('Base modificada. Actualización detenida.');
+   if(![commercial,previous,expected].some(v=>before===JSON.stringify(v)))throw Error('Base modificada. Actualización detenida.');
    if(before===JSON.stringify(expected))run('d1','execute','SALEGO_DB','--remote','--file','admin.sql','--yes');
-   run('d1','execute','SALEGO_DB','--remote','--file','business.sql','--yes');
+   if(before!==JSON.stringify(commercial))run('d1','execute','SALEGO_DB','--remote','--file','business.sql','--yes');
+   run('d1','execute','SALEGO_DB','--remote','--file','usage.sql','--yes');
    if(JSON.stringify(inspect(run,'--remote'))!==JSON.stringify(extended))throw Error('No se confirmó la tabla de administración.');
   }
   run('deploy','--dry-run');
@@ -126,7 +136,7 @@ export async function prepare(mode,afterChecks){
    console.log('Cuenta y catálogo locales verificados. Acceso anónimo bloqueado.');
   }
   if(mode!=='local'){
-   const result=remote(mode==='conectar'?'revisar':mode,run,configure,expected,id=>{verifiedId=id},extended,previous);
+   const result=remote(mode==='conectar'?'revisar':mode,run,configure,expected,id=>{verifiedId=id},extended,previous,commercial);
    console.log(result);
    if(mode==='conectar'){
     if(!verifiedId||verifiedId===localId)throw Error('No se confirmó la base de pruebas.');

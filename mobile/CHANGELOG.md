@@ -2,6 +2,482 @@
 
 Registro de ingeniería de la rama `feat/salego-mobile`. Cada entrada distingue cambios de código, evidencia de pruebas, publicación en GitHub y despliegue real. El registro de Notion se mantiene como destino solicitado por el fundador; el 25/12/2026 no pudo crearse por el límite de bloques de ese workspace. Se conserva esta bitácora como respaldo hasta que Notion permita escribir. No registrar secretos.
 
+## 02/01/2027 — MX-89 · Promociones de enero
+
+- Nueve beneficios con fechas de enero publicadas por la fuente oficial (`offers-2027-01-02.json`, páginas en su versión del 01/01/2027): Rutpay (Cinépolis entradas y combo, Copec martes, Farmacias Ahumada, Gasco), Scotiabank (Shell jueves, Copec miércoles) y Tenpo (Despegar martes, Extra Life).
+- La devolución de Rutpay en ferias libres sigue publicada hasta el 31/01/2027.
+- No cargado: otras cinco de Tenpo (combustible, Samsung, Colo-Colo, Comunidad Feliz, Neat) porque sus bases no se pudieron abrir; Ruta Gourmet de Scotiabank, sin lista de restaurantes ni días; PedidosYa, Cruz Verde y Cabify de Scotiabank, sin fecha; MACHBANK y Mercado Pago, sin fuente oficial de enero. No se extendió ninguna fecha.
+- Scotiabank publica dos tablas distintas de monto por litro para Copec: la ficha pide confirmarlo en la app.
+- Una ficha terminada ya no impide cargar la del mes siguiente del mismo comercio.
+- 337 pruebas de la app y 77 del servidor.
+
+## 28/12/2026 — MX-88 · Portal de empresas y panel del administrador con apariencias
+
+- Portal de empresas: fondo, adornos y letras de la apariencia elegida, la misma de la app en ese navegador, con botón «Apariencia» propio.
+- Panel `/admin`: selector con las mismas apariencias. Usa sus colores y una franja de temporada, sin los dibujos. La elección queda en ese navegador. Colores generados con `mobile/scripts/temas-panel.cjs`; una prueba avisa si quedan desactualizados.
+- 335 pruebas de la app y 77 del servidor.
+
+## 28/12/2026 — MX-87 · Portal de empresas y estadísticas del administrador
+
+- Empresas: dirección propia `salego-beta.pages.dev/empresas`, que no aparece en la app de las personas. Con su cuenta ven solo sus totales de 30 días: vistas, códigos, canjes, vistas por día y detalle por promoción. El servidor filtra por la identidad verificada. También en la cuenta de empresa de la app.
+- Administrador: pestaña «Estadísticas» en `/admin`, limitado a la cuenta de GitHub autorizada. Visitas por día, primera visita, teléfono o computador, secciones, bancos y tabla de empresas.
+- Conteo anónimo (`usage_daily`: día, qué se contó y cuántas veces). Sin cuenta, IP, identificador ni recorrido. Vocabulario fijo, tope diario y respeto a la señal «no rastrear». Explicado en los textos de privacidad. Es aproximado.
+- El servidor acepta llamadas de navegador solo desde la beta gratis. Eliminar la cuenta desde la beta gratis ahora también borra los datos de empresa (se resuelve la limitación de MX-85).
+- Orden de publicación: primero `panel-empresas.cmd actualizar` (agrega la tabla sin borrar datos) y después `beta-gratis.cmd publicar`.
+- 334 pruebas de la app y 77 del servidor. Esquema y paquete comprobados en local con Wrangler; portal y panel revisados con datos simulados. Falta comprobar en Cloudflare.
+
+## 28/12/2026 — MX-86 · Los avisos siguen la apariencia
+
+- Los avisos de confirmación de la web usan los colores de la apariencia activa. «Cancelar» se lee en apariencias claras.
+
+## 28/12/2026 — MX-85 · Cuentas opcionales con correo y Google en la beta gratis
+
+- Apagadas por defecto. `cuentas-beta.cmd activar` comprueba en Firebase que el correo esté habilitado, detecta el cliente de Google y pide el nombre y domicilio de quien responde por los datos. La configuración queda en `.cuentas-beta.json`, fuera de GitHub. `beta-gratis.cmd` la usa al compilar; sin ella, la web sigue sin cuentas ni conexión a Firebase.
+- Google en la web entra por redirección de página completa, sin código de terceros. La respuesta se acepta solo si coinciden intento, cliente, emisor y plazo, y se borra de la dirección. La dirección de vuelta autorizada debe ser `https://salego-beta.pages.dev/`.
+- «Eliminar mi cuenta» también para Google: pide elegir la misma cuenta y no crea otra si se elige una distinta.
+- «Recordar sesión» en la web guarda solo la credencial de renovación, en ese navegador. La cuenta no sincroniza datos y la pantalla lo dice. «Privacidad y condiciones» propia de esta beta.
+- Limitación: al eliminar una cuenta desde la beta gratis no se borran datos de empresa de la beta privada (hoy solo hay empresas de prueba).
+- Recorrido completo en navegador con las reglas de seguridad reales y Firebase y Google simulados. Falta probar con el proyecto real. Revisión legal pendiente.
+
+## 28/12/2026 — MX-84 · Guardar y recuperar copia
+
+- Mi cuenta: «Guardar copia» entrega un archivo con bancos, favoritos, gastos, metas y preferencias. «Recuperar copia» muestra qué trae, pide confirmar y se puede deshacer. No pasa por ningún servidor; no incluye la sesión ni datos de empresa.
+- Al recuperar, todo pasa por la misma limpieza que al abrir la app. Un archivo ajeno o dañado no cambia nada.
+- Billetera en computador: «Subir» y «Bajar» quedan dentro del panel del banco.
+- 330 pruebas de la app y 6 de la beta. Compilan web e iPhone; falta probar guardar y recuperar en un teléfono real.
+
+## 28/12/2026 — MX-83 · Billetera sin «Mañana se suman»
+
+- A pedido de Matías se quita ese bloque de la billetera de computador. Los descuentos de mañana siguen en Agenda.
+
+## 28/12/2026 — MX-82 · Cada grupo de tarjetas con sus descuentos al lado y logos de telefonía
+
+- Billetera en computador: bancos, tarjetas vecinales y telefonía tienen cada uno su panel al lado. Al tocar una comuna o compañía cambia solo su panel; «Ver los N» abre la ficha completa. La muestra varía rubros (`programSample`). «Mañana se suman» pasa a todo el ancho.
+- Logos en vector de Entel, WOM, Claro, Mundo, Virgin Mobile, VTR, Gtd, Telsur y Movistar (`telecom-logos.json`), tomados de sus sitios oficiales el 28/12/2026, en la tarjeta, el panel y cada beneficio. También en el teléfono. Uso sujeto a autorización de cada marca antes de App Store.
+- El foco del teclado se marca en la tarjeta: el contorno del navegador dibujaba un marco blanco alrededor de las demás.
+- Teléfono: al abrir una tarjeta desde más abajo, la pantalla empieza arriba.
+- Verificado con 319 pruebas; 1920 y 1100 de ancho, claro, oscuro y Año Nuevo; teléfono en web. Sin revisar en un iPhone real.
+
+## 27/12/2026 — MX-81 · «No me funcionó» y lectura automática de Cencosud
+
+- Cada ficha tiene «No me funcionó»: eliges el motivo y se abre tu correo con el aviso para salego.contacto@gmail.com, solo con datos públicos del descuento. También se puede compartir de otra forma.
+- `traer-cencosud.cjs` lee dos páginas públicas de Tarjeta Cencosud (robots.txt lo permite) dentro de `beta-gratis.cmd`, `panel-empresas.cmd` y la tarea diaria. `probar` muestra el resultado sin guardar.
+- Conserva la redacción revisada a mano solo si porcentaje, tope y días siguen iguales. Si algo cambió, usa lo nuevo cuando está claro o deja la ficha fuera. Agrega beneficios y restaurantes nuevos con fecha escrita. Ignora las promociones antiguas que la página guarda ocultas.
+- Fuera: Rappi y PedidosYa (códigos semanales), y las que no escriben fecha, día o porcentaje en sus condiciones, como Paris.cl, Natura y Sky Costanera. Se guardan solo lecturas con al menos 20 fichas y 60 % de las que seguían vigentes.
+- Verificado con 317 pruebas y con los textos leídos del sitio el 27/12/2026. Falta la primera lectura desde el computador de Matías.
+
+## 27/12/2026 — MX-80 · Actualización diaria automática en el computador
+
+- `automatico.cmd activar [HH:MM]` crea una tarea de Windows que cada día revisa los descuentos y publica la beta gratis; `estado`, `correr` y `desactivar` la controlan. Se enciende solo si el dueño lo ejecuta.
+- Corre con el usuario normal, sin administrador ni claves. Si el computador estaba apagado, corre al encenderlo. Reintenta una vez y, si falla, deja la ventana abierta con el motivo.
+- No ejecuta `git pull` ni toca la beta privada.
+- Alcance: lista completa de Banco de Chile y renovación de las fichas que siguen iguales en los demás bancos con lectura permitida. No busca promociones nuevas de otros bancos ni Cencosud.
+- Verificado con pruebas y XML válido. Sin probar en un Windows real.
+
+## 27/12/2026 — MX-79 · Listas largas en un orden útil
+
+- Visto en la beta publicada con 1.149 fichas: los primeros lugares eran casi todos dentales, porque se mostraba el orden del catálogo.
+- `discovery.showcase` ordena Inicio, la billetera y Mis beneficios: primero lo que sirve hoy, un rubro distinto cada vez con su mejor porcentaje, y salud al final. No quita ni repite fichas. Los intereses elegidos siguen teniendo prioridad; al buscar o ver Ranking no cambia.
+- La ficha destacada ya no se repite en la lista de abajo.
+- Aplica a teléfono y computador. 306 pruebas.
+
+## 27/12/2026 — MX-78 · «Lo mejor de hoy» sin salud y Mis beneficios en grilla
+
+- Los descuentos de salud y dentales ya no se destacan en «Lo mejor de hoy» ni en las ideas de Favoritos y del Simulador: suelen aplicarse sobre un arancel. Siguen en todas las listas. Farmacias sí puede destacarse. Aplica a teléfono y computador.
+- Mis beneficios en computador: vecinales y telefonía en grilla. Agenda y Cerca de ti ya usaban todo el ancho.
+- Los filtros por rubro bajan de línea en computador (`Strip`), porque con mouse no se podía llegar a los del final. En el teléfono se siguen deslizando.
+
+## 27/12/2026 — MX-77 · Las cinco pantallas principales en computador
+
+- Favoritos: los guardados junto a «Tus favoritos esta semana»; vacío, muestra lo mejor de tus bancos hoy para guardar. Vecinales y Telefonía proponen beneficios de las tarjetas guardadas. Mis planes abre el formulario al lado.
+- Mi ahorro: «Tu ahorro mes a mes» (seis meses) en la columna más corta. Simulador con el resultado al lado y descuentos de hoy para probar.
+- Mi cuenta: «Tu mes en SaleGo» y los intereses a la vista. Inicio: nueve descuentos y accesos en fila.
+- Teléfono y computador: los montos largos como «$10.000» ya no se cortan en la ficha.
+- Todo lo anterior, salvo ese arreglo, solo aparece en la web desde 1.000 píxeles (`useWide`).
+
+## 27/12/2026 — MX-76 · Pantallas de computador a dos columnas
+
+- Mi billetera (solo web ancha): tarjetas a la izquierda y, a la derecha, los descuentos de hoy de la elegida y los que se suman mañana. Al entrar abre la favorita o, sin favorita, la que tiene más para hoy.
+- Tarjetas vecinales y telefonía en grilla; al agregar banco, seis por fila y vista previa de la tarjeta.
+- Mi cuenta, Buscar, Lista de compras, Subir cartola, Para ti, Resumen semanal, Asistente y Avisos usan dos columnas o grillas. Comparador muestra las fichas lado a lado. La cuenta de empresas sigue en una columna.
+- El diseño ancho solo se activa en la web desde 1.000 píxeles (`useWide`). Comparación con la versión anterior a 393 de ancho: 17 de 20 pantallas idénticas píxel a píxel; las otras 3, sin diferencias de contenido ni posición a la vista.
+- Verificado: pruebas, tipos, compilación web e iPhone; 1920, 1366 y 1040 de ancho; claro, oscuro y Halloween.
+
+## 27/12/2026 — MX-75 · Web de computador mejor alineada
+
+- El color del encabezado nace desde el borde superior en computador; antes heredaba la separación pensada para la hora del iPhone y se veía como una franja corrida. En teléfonos no cambia.
+- Inicio usa mejor el ancho (hasta 1.400), las categorías llevan el nombre dentro del botón y «Lo mejor de hoy» llega a la misma altura que la columna de al lado.
+- Verificado: pruebas, tipos y compilación web; 1920 y 1366 de ancho; claro, oscuro, Navidad y Halloween; teléfono sin cambios.
+
+## 27/12/2026 — MX-74 · Tarjeta Cencosud Scotiabank
+
+- Nuevo emisor «Cencosud»: logo trazado desde el sitio oficial, tarjeta en la billetera y en la bienvenida.
+- 75 descuentos leídos el 27/12/2026 en tarjetacencosud.cl (`offers-2026-12-27.json`), con días, topes y códigos de las condiciones legales. 74 vencen el 31/12/2026; Smart Fit, el 30/07/2027. En enero hay que volver a leerlos.
+- Fuera de carga: lo que ya no tiene un día útil antes de vencer (viernes y sábados, incluido PedidosYa), Paris.cl (sin fecha de término escrita), cuotas, seguros y donaciones.
+- «Sobre arancel» y «en copago» no compiten en «Lo mejor de hoy» ni en el ranking. Los exclusivos de la tarjeta Black lo dicen en el nombre.
+- Verificado: 303 pruebas, tipos, compilación web e iPhone, claro y oscuro. Sin revisar en un teléfono real. Uso del logo sujeto a autorización de la marca antes de App Store.
+
+## 27/12/2026 — MX-73 · Confianza básica (Fase 1 de la auditoría)
+
+- Atrás del navegador y de Android recorre las pantallas y cierra las ventanas antes de salir (`back-core.js`, `back.ts`). Las vistas internas de Billetera y Mi ahorro aún no cuentan como pasos.
+- Inicio reserva su espacio mientras carga: el salto medido baja de 0,37 a 0,009.
+- Casillas, opciones, pestañas e interruptores informan su estado a los lectores de pantalla en la web.
+- Anotar compra e ingreso marcan cada campo con su mensaje. Los cuadros de aviso respetan el tema claro.
+- Guardar o quitar un favorito muestra un aviso con «Deshacer».
+- Sin elección previa, la apariencia sigue la del teléfono. Quien ya tenía una la conserva.
+- Gogo se asoma por el borde tras 8 segundos sin uso (antes 30).
+- La ficha y el destacado dicen «Tope no informado» cuando el banco no lo escribe.
+- Textos: «Misiones de la semana», «Ropero de Gogo», «Comercios seguidos» y «Avisos y comercios seguidos».
+
+## 27/12/2026 — MX-72 · Lista oficial de Banco de Chile y aviso de catálogo incompleto
+
+- `beta-gratis.cmd` y `panel-empresas.cmd` leen la lista pública de beneficios de Banco de Chile antes de publicar (`scripts/traer-banco-chile.cjs`). Respeta robots.txt y espera 2 segundos entre páginas.
+- Solo entran porcentajes con fecha de término escrita por el banco. Se descartan cuotas, abonos, beneficios de un plan y fechas contradictorias. Sin día claro, la ficha pide confirmarlo; sin tope escrito, lo dice.
+- Lo revisado a mano y vigente tiene prioridad. Si la lista llega incompleta, cambia de formato o trae muchos menos descuentos, se conserva la lectura anterior.
+- Inicio avisa «Faltan descuentos de Bci» si la descarga diaria falló y lo guardado tiene más de un día.
+- La ficha vuelve a decir «Todos los días» o el día de la semana cuando las fechas revisadas solo repiten ese calendario.
+- `bank-chile.json` queda vacío en el repositorio: cada equipo guarda su propia lectura.
+
+## 27/12/2026 — MX-71 · Logos de todos los bancos
+
+- Los 17 bancos y tarjetas del catálogo tienen logo. Faltaban Banco Consorcio, Coopeuch, Dale Coopeuch y Héroes Prepago.
+- Íconos en vector, centrados por su contorno y con el color del banco a sangre, sin bordes blancos.
+- En la billetera, todas las tarjetas llevan el nombre original del banco en blanco, como Banco de Chile.
+- `bank-logos.json` reemplaza a `wallet-wordmarks.json`. BICE, Consorcio, Internacional, Scotiabank, Dale y Héroes se tomaron de sus sitios oficiales el 27/12/2026; el resto, de copias públicas en vector. Son marcas de cada banco.
+
+## 27/12/2026 — MX-70 · Ficha, Mi cuenta y Favoritos más livianos
+
+- La ficha de cada descuento dice en palabras qué días sirve («Domingo», «Lunes a viernes»). Si el dato no es claro, pide confirmarlo en la fuente.
+- Condiciones largas y listas de locales quedan resumidas, con «Leer todo» y «Ver los N locales». Simular y comparar pasan a «Más opciones».
+- Mi cuenta: una sola lista de ajustes, sin repetir accesos que ya están en la barra o el menú.
+- Favoritos: los filtros por fecha aparecen con más de 5 guardados o si hay alguno por verificar.
+
+## 27/12/2026 — MX-69 · Mi ahorro, Mis beneficios e Inicio más livianos
+
+- Mi ahorro: resumen, gastos y movimientos primero; los accesos van al final en líneas simples. La meta es una línea hasta que la defines. Sin compras o ingresos no se muestran bloques vacíos. «Quitar» un ingreso aparece al abrirlo.
+- Mis beneficios: «Todos» resume cada grupo (4 de bancos y 3 de cada comuna o compañía) con «Ver los N».
+- Inicio: un solo bloque final con Lista de compras, Para ti y Resumen semanal. Avisos sigue en la campana; Gogo y Comparador, en el menú.
+
+## 27/12/2026 — MX-68 · Tu comuna en Inicio y ventanas más livianas
+
+- Inicio: la comuna o compañía guardada aparece en una línea dentro de «Tus bancos», con su cantidad de beneficios. Sin ninguna guardada, dice «Suma tu comuna». Sale el botón «Campañas con requisitos», que sigue en Billetera.
+- Buscar: primero bancos, tu comuna y tu compañía, con 3 resultados por sección; lo de otras comunas queda detrás de una sola línea.
+- Ficha de la comuna: rubros en una fila deslizable, 8 beneficios a la vez y, si está guardada, los datos de la tarjeta al final.
+- Tarjeta de beneficio compacta: requisito, fuente oficial y compartir aparecen al abrir «Ver condiciones».
+
+## 27/12/2026 — MX-67 · Doce comunas y tres compañías más
+
+- 1.648 beneficios nuevos leídos en los portales oficiales: La Florida 288, Las Condes 266, Ñuñoa 183, Puente Alto 181, Lo Barnechea 172, Providencia 168, La Reina 132, Coquimbo 64, La Cisterna 61, Osorno 55, Huechuraba 53, Talagante 10, Gtd 7, Telsur 7 y Mundo 1.
+- Cada campaña conserva la fecha de término de su portal. Los convenios municipales sin término publicado se muestran hasta 30 días desde la lectura, con el aviso de confirmar antes de ir; los de telefonía, 7 días.
+- Fuera de la carga: alcohol, productos para adultos, cannabis, ofertas vencidas y convenios sin un beneficio claro. Vitacura exige iniciar sesión.
+- Los datos se guardan en filas compactas (`programs-2026-12-27-b.json`).
+
+## 27/12/2026 — MX-66 · Beneficios de comunas y telefonía
+
+- 298 fichas nuevas leídas en los portales oficiales: Renca, San Bernardo, Peñalolén, San Pedro de la Paz, Puerto Montt, Claro Club, Club Entel y Club WOM.
+- Claro Club pasa de «por confirmar» a confirmado.
+- Los convenios de comunas y telefonía con término publicado a más de dos meses se revisan cada 30 días. Los demás, y todos los bancos, siguen con 7 días.
+- Las listas largas muestran 12 beneficios y un botón para ver el resto.
+- No se incluyeron ventas de alcohol, concursos ni beneficios con condiciones vencidas.
+- 290 pruebas de la app aprobadas.
+
+## 27/12/2026 — MX-65 · Sin franja blanca en iPhone
+
+- En la versión web, el fondo de la página toma el color de la apariencia elegida. Safari lo usa para la franja de la hora, que antes quedaba blanca.
+- Mientras carga, usa un color claro u oscuro según el teléfono.
+- 289 pruebas de la app aprobadas. Falta confirmarlo en Safari de un iPhone.
+
+## 27/12/2026 — MX-64 · Correo de contacto
+
+- El correo público de SaleGo aparece en los textos legales y en la página de ayuda. Nombre, RUT y domicilio del responsable siguen pendientes, así que esas páginas aún no se pueden publicar como definitivas.
+- En la beta, «Dar mi opinión» abre el correo con el mensaje listo. También se puede compartir de otra forma.
+- 288 pruebas de la app aprobadas.
+
+## 27/12/2026 — MX-63 · Cambio de mes, opiniones de la beta y ajustes de Apple
+
+- Si quedan pocos descuentos vigentes, como al cambiar de mes, Inicio explica que se están renovando en vez de mostrar una lista vacía. No promete fechas ni extiende promociones.
+- La beta gratis tiene «Dar mi opinión» en Mi cuenta: tres opciones y un comentario que se envía con el menú de compartir. No se guarda en ningún servidor.
+- Configuración para la App Store: idioma español, declaración de cifrado, uso de datos técnicos del sistema y perfil de compilación `production` en `eas.json`.
+- 287 pruebas de la app aprobadas. Pendiente para la versión de tienda: pantalla de inicio propia.
+
+## 27/12/2026 — MX-62 · Gogo sigue donde iba
+
+- Al cambiar de pestaña, abrir una ventana o salir de la app y volver, Gogo ya no se reinicia: sigue asomado o dormido. La cuenta para asomarse también continúa entre pestañas.
+- En las pantallas donde no aparece solo se oculta y pausa su animación.
+- 286 pruebas de la app aprobadas. Falta verlo en iPhone.
+
+## 27/12/2026 — MX-61 · Gogo se asoma por el lateral
+
+- Tras 30 segundos sin usarlo, Gogo se esconde y se asoma inclinado desde el lado donde está, izquierdo o derecho. Un minuto después se duerme ahí con sus «z z z». Reemplaza la siesta de pie de MX-60.
+- Se corta en el borde real de la pantalla y no en su recuadro. En computador, por la izquierda, se asoma desde detrás del menú.
+- Solo se mueve el dibujo: su posición guardada y la zona para tocarlo no cambian.
+- En ajustes, la opción se llama «Descanso de Gogo».
+- 285 pruebas de la app aprobadas. Falta verlo en iPhone.
+
+## 27/12/2026 — MX-60 · Gogo se queda dormido
+
+- Tras 30 segundos sin usarlo, Gogo se duerme en su lugar: ojos cerrados, brazo abajo, respiración lenta y «z z z» con el color de la apariencia. Se despierta al tocarlo o arrastrarlo.
+- Ya no se corre hacia un lado al quedar inactivo ni al deslizar la pantalla; al deslizar solo se vuelve transparente un momento.
+- Funciona con todos sus trajes. Con las animaciones apagadas se ve dormido, pero quieto. La animación para sola cerca de un minuto después para cuidar la batería.
+- En ajustes, «Modo discreto» ahora se llama «Siesta de Gogo».
+- 285 pruebas de la app aprobadas. Falta verlo en iPhone.
+
+## 27/12/2026 — MX-59 · Liquid Glass en todas las apariencias
+
+- El fundador notó que las apariencias de temporada perdían el vidrio. Vuelve la barra de Apple en iPhone con iOS 26 o superior, con el color de cada apariencia y el paisaje detrás.
+- La letra de la barra es la de Apple. En la web, Android e iOS anterior sigue la barra dibujada.
+- Pruebas 284/284 (1 nueva), tipos sin errores y compilación de iPhone correcta. El vidrio solo se puede comprobar en un iPhone real.
+
+## 27/12/2026 — MX-58 · Un traje de Gogo para cada apariencia
+
+- A pedido del fundador, Gogo toma los colores del logo de cada apariencia y usa un traje propio en las doce.
+- Ocho trajes nuevos: San Valentín, Vuelta a clases, Pascua, Día de la Madre, Día del Padre, Invierno, Día del Niño y Videojuego retro. También quedan gratis en Gogo Closet → Temporadas.
+- Con «Por apariencia» se cambia solo; si la persona eligió otro traje, se respeta. Los temas Claro y Oscuro no cambian.
+- Pruebas 283/283 (1 nueva) y tipos sin errores; revisado en navegador en las doce apariencias. Falta verlo en un iPhone real.
+
+## 27/12/2026 — MX-57 · Una apariencia para cada mes
+
+- Nueve apariencias nuevas: San Valentín, Vuelta a clases, Pascua, Día de la Madre, Día del Padre, Invierno, Fiestas Patrias, Halloween y Videojuego retro. Año Nuevo suma fuegos artificiales y Navidad, luces y galletas.
+- Cada una usa un material propio: papel, cuaderno, acuarela, bordado, plano, lana, papel picado, telarañas o píxeles. `craft-core.js` calcula los trazos, `seasonal-art.js` tiene los dibujos originales y `theme-season.js`, los colores.
+- Apariencia ahora separa «Siempre» y «Para cada mes». Ninguna se activa sola.
+- Se eligieron letras con números claros para los montos. Los logos y nombres de bancos no cambian. Gogo usa su traje en Fiestas Patrias, Halloween, Navidad y Año Nuevo.
+- Trece letras de uso libre, con licencias en `assets/craft`; en la web se descargan solo al elegir cada apariencia. Sin dependencias nuevas.
+- Pruebas 282/282, con contraste revisado en las diez apariencias dibujadas; tipos sin errores; web e iPhone compilan. Falta probarlas en un iPhone real.
+
+## 27/12/2026 — MX-56 · Apariencia Día del Niño, con crayones
+
+- Nueva apariencia manual: tarjetas, botones, líneas, íconos, logo, títulos y fondo se redibujan con trazo de crayón y letra infantil. Gogo conserva sus colores y accesorios, con contorno dibujado.
+- `drawn.tsx` reemplaza las cajas normales solo en esta apariencia; `crayon-core.js` calcula los trazos. Los logos de bancos no se modifican.
+- En esta apariencia, el iPhone usa la barra propia en vez de la de Apple, porque la de Apple no se puede dibujar.
+- Tres letras de uso libre (190 KB, licencias en `assets/crayon`), que en la web se descargan solo al elegirla. Sin dependencias nuevas.
+- Pruebas 279/279 (5 nuevas, con contraste de colores), tipos sin errores, web e iPhone compilan. Revisada en teléfono y computador; los otros temas se ven igual. Falta probarla en un iPhone real.
+
+## 27/12/2026 — MX-55 · Beta web gratis para compartir
+
+- `beta-gratis.cmd` prepara una web aparte, sin cuentas, comercios, pagos ni base de datos. Con `publicar` la sube a Cloudflare Pages y entrega el enlace.
+- Lo que anota cada persona queda en su navegador. Mi cuenta explica que es gratis y permite compartir el enlace. «Sobre esta beta» cuenta qué se guarda y quién recibe datos técnicos.
+- La compilación se detiene si encuentra una clave, un archivo privado o una pieza faltante. Pide no aparecer en buscadores y no incluye descuentos confirmados a mano.
+- Recorrido completo en teléfono y computador con el simulador de Cloudflare: 19 pantallas, mapa y cartola PDF, sin errores. Falta publicarla.
+- En computador, Compartir copia el texto si el navegador no tiene menú para compartir. El mapa de la web privada ahora informa el sitio, como pide OpenStreetMap.
+
+## 27/12/2026 — MX-54 · Ofertas 2x1 de comercios
+
+- El comercio puede elegir 2x1. Se muestra como «2x1» para las personas, el comercio y quien revisa, sin cambiar las tablas de la base.
+- Recorrido de envío, aprobación, código y canje correcto en navegador. La web antigua no muestra las 2x1.
+- Pruebas: 274 de la app y 72 de la beta aprobadas, 2 de la beta omitidas. Tipos sin errores. Sin publicar.
+
+## 27/12/2026 — MX-53 · Páginas públicas de privacidad y ayuda
+
+- `node scripts/build-legal.cjs` crea privacidad, términos, comercios y ayuda en `dist-legal/`, desde los mismos textos de la app. Así no quedan dos versiones distintas.
+- Ayuda explica cómo escribir, reportar un problema, subir una cartola y eliminar la cuenta aunque ya no tengas la app.
+- Mientras falten datos, las páginas dicen «Borrador» y piden no aparecer en buscadores. Con `--final` no se crean si queda algo pendiente.
+- Pruebas 272/272 (2 nuevas) y tipos sin errores; revisadas en navegador en claro y oscuro. Sin publicar.
+
+## 27/12/2026 — MX-52 · Preparación de la App Store
+
+- La primera versión será solo para iPhone (`supportsTablet` en falso). Evita preparar y probar iPad por ahora.
+- El fundador delegó la elección y la cuenta de Apple irá como persona. Textos de la tienda, respuestas de privacidad y cinco capturas de muestra listos fuera del repositorio.
+- El modo tienda se compiló y se revisó en navegador: Mi cuenta y Empresas no muestran textos de beta, simulaciones ni prueba de conexión. Falta la compilación real de iPhone.
+- Sin dependencias nuevas, cobros ni despliegue.
+
+## 27/12/2026 — MX-51 · App más liviana
+
+- El lector de cartolas PDF (1,5 MB) se carga solo al abrir un PDF, y se incluye una sola colección de íconos en vez de quince.
+- En Expo Go, la descarga inicial baja de 11,0 a 8,9 MB. En la web, el código baja de 3,57 a 3,14 MB y los archivos de 42 a 24. En la app instalada el lector sigue incluido, así que solo baja lo de los íconos.
+- Pruebas 270/270 (1 nueva), tipos sin errores, compilación web e iPhone correctas; recorridos de cartolas y del comercio correctos en navegador. Falta abrir una cartola PDF en un iPhone real.
+- El fundador abrió la app en Expo Go el 27/12, tras un corte de conexión. Sin dependencias nuevas, cobros ni despliegue.
+
+## 27/12/2026 — MX-50 · Lectura y uso para todas las edades
+
+- Letra grande: todo el texto pasa por `text.tsx`, que sigue el tamaño del teléfono hasta 1,5 veces. El monto del cupón y las pestañas tienen un límite menor para no cortarse.
+- Lectores de pantalla: títulos de pantalla y de sección, pestañas agrupadas, ventanas con nombre (web) y botones de cierre identificados.
+- El botón de cerrar y «Todos» de Tus bancos miden al menos 44 puntos.
+- Revisión con axe-core en 17 vistas y cuatro apariencias: sin fallas de contraste detectadas; axe no evalúa por completo el texto sobre degradados. Las fallas graves o críticas pasan de 4 tipos a 0. Queda un aviso moderado: la barra inferior no está marcada como navegación.
+- Pruebas 269/269 (1 nueva), tipos sin errores, compilación web e iPhone correctas; recorridos del comercio y de cartolas correctos. La letra grande se simuló en navegador: falta comprobarla en iPhone, igual que VoiceOver. Sin dependencias nuevas, cobros ni despliegue.
+
+## 26/12/2026 — MX-49 · Rutpay y búsqueda de enero
+
+- Se revisaron fuentes oficiales de Scotiabank, BancoEstado, MACHBANK, Tenpo y Mercado Pago buscando enero de 2027. Al 26/12 no se encontró un calendario de enero publicado por ninguno. No se extendió ninguna fecha.
+- Cinco beneficios de la página oficial de Rutpay (`offers-2026-12-26.json`): devolución de $5.000 en ferias libres hasta el 31/01/2027, y Cinépolis, Cineplanet, Librería Nacional y Unimarc hasta el 31/12/2026.
+- La capa móvil admite devoluciones revisadas; se muestran como devolución y no entran a cálculos de descuento.
+- Pruebas 268/268 (1 nueva; MX-09 pasa a comparar solo su propio lote), tipos sin errores y compilación web correcta. Sin dependencias nuevas, cobros ni despliegue.
+
+## 26/12/2026 — MX-48 · Panel que avisa y resume
+
+- `revisar-carpeta.cjs`: antes de las pruebas, el panel detecta una actualización de Git a medias, nombra los archivos y se detiene. También avisa si `git pull` trae otra rama. Solo lee.
+- `renovar-descuentos.cjs resumen`: al terminar, el panel muestra por banco cuántos descuentos se ven hoy, cuántos seguirán en siete días, cuántos terminan y cuántos faltan por revisar.
+- Probado aquí con la mezcla real de `feat/planes-negocios`, que dejaba 5 archivos de prueba fallando. Pruebas 267/267 (2 nuevas). `panel-empresas.cmd` no se ejecutó en Windows. Sin dependencias nuevas, cobros ni despliegue.
+
+## 26/12/2026 — MX-47 · Topes visibles, Para ti, comparador, comercios y resumen semanal
+
+- Error corregido: muchos descuentos nombran su tope en las condiciones, pero la app decía «revisa las condiciones» o «no precisado». `core.capText` lo lee solo si hay un único monto; con dos montos o textos contradictorios no muestra ninguno. No se usa para calcular ahorros. Con el catálogo del día, los descuentos con tope visible pasan de 43 a 238 de 285.
+- Para ti: descuentos primero, con el mismo cupón del resto de la app; intereses, billetera y comparador en una lista al final.
+- Comparador: buscador directo y filas cortas. Comercios y avisos: interruptores en vez de botones y textos corrientes.
+- Resumen semanal: sin compras muestra una sola acción en lugar de barras en cero.
+- App 265/265 (1 nueva; la prueba MX-25 cambia de texto), tipos sin errores, compilación web e iPhone correctas. Revisado en navegador en oscuro y claro; recorrido del comercio correcto. Falta verlo en un iPhone real. Sin dependencias nuevas, cobros ni despliegue.
+
+## 26/12/2026 — Beta web actualizada con MX-46
+
+- El fundador ejecutó `panel-empresas.cmd actualizar`: `salego-empresas-beta` quedó con MX-43 a MX-46. Sin cobros y sin borrar datos. Falta su revisión en el navegador y en iPhone.
+- Antes hubo que reparar un `git pull` a medio unir en su copia local; el código del repositorio no tenía el error.
+- Falta registrar cuántos descuentos renovó el verificador y si las 18 confirmaciones de Santander se compararon con la página oficial.
+
+## 26/12/2026 — MX-46 · Favoritos, beneficios, agenda, lista, buscador y avisos
+
+- Lista de compras: se anota en una línea. «2 kg de arroz» separa cantidad, nombre y rubro sugerido (`shopping-core.js`); hay sugerencias de un toque y el rubro se puede editar.
+- Favoritos: el buscador y los filtros aparecen desde seis favoritos; los períodos sin resultados no se muestran. Agenda y comercios seguidos pasan a una lista al final.
+- Mis beneficios: buscador y rubros a la vista, y primero lo que se puede usar hoy.
+- Agenda, buscador y avisos: menos paneles, los filtros aparecen cuando hacen falta y hay un estado vacío común (`Empty`) con una sola acción.
+- Textos: «fichas», «evidencia» y «proyección» pasan a palabras corrientes. Se conservan los avisos de requisitos, cupos y vigencia sin confirmar; se quitaron los repetidos en una misma pantalla.
+- Dos pruebas existentes actualizadas por el cambio de texto (MX-28 y Gogo); la regla que comprueban es la misma.
+- App 264/264 (1 nueva), tipos sin errores, compilación web e iPhone correctas. Revisado en navegador en oscuro, claro y computador; recorrido del comercio hasta el canje correcto. Falta verlo en un iPhone real. Sin dependencias nuevas, cobros ni despliegue.
+
+## 26/12/2026 — MX-45 · Bienvenida, billetera y Empresas
+
+- Bienvenida: se abre sola una vez y solo si la app está vacía (`shouldWelcome`). Cuatro pasos: Gogo saluda, bancos por logo con el conteo de descuentos de hoy, intereses y tarjetas vecinales o telefonía. Al terminar muestra los descuentos de hoy de los bancos elegidos. Se puede omitir en cualquier paso; quien ya usa la app conserva la tarjeta de Inicio.
+- Billetera: cada tarjeta muestra cuántos descuentos tiene hoy, en vez de la palabra «Banco». Los bancos se agregan desde una cuadrícula de logos (`BankGrid.tsx`). Sin tarjetas hay un estado inicial con un solo botón, y las secciones vacías pasan a una lista compacta.
+- Empresas: guía de tres pasos (comercio, promoción, envío a revisión) hasta el primer envío. Porcentajes de un toque, fechas legibles y acciones secundarias de cada borrador bajo «Más opciones». Suscripción, rendimiento y portal quedan en una sola lista. Los ajustes personales van al final.
+- Otros: nombres de banco sin cortes en Inicio e íconos propios para transporte, delivery, panoramas y teléfono.
+- App 263/263 (1 nueva), tipos sin errores, compilación web e iPhone correctas. Recorridos en navegador: bienvenida, billetera, comercio completo hasta el canje, cartolas y mapa; oscuro, claro y computador sin desborde. Falta verlo en un iPhone real. Lint no se ejecutó por falta de red. Sin dependencias nuevas, sin cobros y sin despliegue.
+
+## 26/12/2026 — MX-44 · Descuentos al día y ajustes de Gogo
+
+- Problema: el catálogo de la app era una copia fija. Las fichas se ocultan 7 días después de su revisión, así que el 2/01/2027 no quedaba ninguna.
+- Bci diario: al abrir, la app descarga de `main` el catálogo que ya se revisa solo cada mañana (`CatalogBoot.tsx`, `catalog-daily-core.js`). Valida cada ficha, acepta solo enlaces de www.bci.cl, guarda la última copia y espera como máximo 2,5 s. Sin conexión o con una respuesta inválida, sigue con lo que trae. Hoy pasa de 122 a 285 descuentos visibles.
+- Otros bancos: `npm run renovar` lee las páginas oficiales y renueva solo si coinciden comercio, fecha de término, porcentaje y día. No cambia condiciones ni alarga vigencias. Respeta robots.txt, se identifica como SaleGoBot y pide una página cada 2 s por sitio. Se ejecuta también en `panel-empresas.cmd`.
+- Banco de Chile no publica el porcentaje como texto: ahí se confirma comercio y fecha de término, y queda anotado como nivel «vigencia». Santander bloquea la lectura automática: se confirma a mano con `renovar-descuentos.cjs confirmar Santander`.
+- Gogo: se aparta hacia el borde mientras se desplaza la pantalla y hay espacio al final para que no tape el último botón. Corregido el error de tipos en `GogoFloating.tsx`.
+- Privacidad: se informa que la app descarga el catálogo público desde GitHub.
+- App 262/262 (5 nuevas), beta del panel 42/42, tipos sin errores, compilación web e iPhone correctas. En navegador: descarga normal, sin conexión, respuesta falsa y respuesta lenta. El verificador se probó con páginas simuladas; falta ejecutarlo contra los sitios reales. No se renovó ninguna ficha de otros bancos en este cambio.
+
+## 26/12/2026 — MX-43 · Gogo Missions y Gogo Closet
+
+- El fundador confirmó MX-42.1 en su app y aprobó Missions y Closet. Misiones de lunes a domingo según el calendario de Chile: abrir la lista, consultar una ficha bancaria elegible y vigente (se registra al abrir el detalle), y abrir el resumen semanal. Cada acción cuenta una vez por semana, desde cualquier acceso de la app. Si no hay ficha vigente, esa misión queda pendiente. No requieren comprar, ahorrar un mínimo, introducir datos financieros ni activar avisos. Sin rachas obligatorias ni penalizaciones.
+- Premios permanentes por 1, 2 y 3 semanas completadas (pueden ser no consecutivas): Constante (medalla y pulsera), Viajero (mochila y brújula) y Capitán (capa y escudo). El armario ofrece 13 conjuntos: dos básicos, cinco de temporada gratuitos todo el año (Verano, Fiestas Patrias, Halloween, Navidad y Año Nuevo), tres logros anteriores y tres premios semanales. Se equipan conjuntos completos, no accesorios individuales. El dibujo conserva la paleta de la apariencia de la app y la silueta; los nuevos accesorios se integran con el cuerpo y sus poses. No hay compras, caducidad ni Plus.
+- Asistente con secciones desplegables Missions, Closet y Ajustes; progreso, próximas recompensas, vistas previas y bloqueos explícitos. Persistencia local en AsyncStorage y migración de MX-42.1 sin perder posición, apariencia, ajustes ni desbloqueos. El premio y la selección sobreviven al reinicio. Sin nuevos servicios, dependencias, precios, catálogo o cambios en producción.
+- Validación: 256 pruebas aprobadas, 0 fallidas y 1 omitida (paridad de cartolas); 7 nuevas pruebas de semana, duplicados, premios, restauración, looks gratuitos y SVG. Las 160 combinaciones de arte anteriores (4 temas × 5 conjuntos × 4 poses × 2 estados de parpadeo) son idénticas. TypeScript sin errores; exportación local iOS/Android/web correcta. Navegador móvil simulado de 393 × 852: completar las tres misiones desde sus acciones, comprobar el desbloqueo, equipar Constante, confirmar Viajero bloqueado, equipar Verano y recargar con progreso y selección conservados. Lint conserva errores existentes en SaleGo.tsx y advertencias CommonJS; el smoke de iOS no pudo iniciar Metro. Pendiente prueba en iPhone físico.
+- Notion sin espacio documentado; seguimiento en GitHub. Presupuesto cero; sin despliegue.
+
+## 26/12/2026 — MX-42.1 · Gogo accesorios integrados
+
+- El fundador aprobó los accesorios existentes, pero pidió integrarlos mejor en el personaje. Se refinó solamente la ilustración vectorial: gorra y sombreros ajustados a la inclinación de la cabeza, lentes transparentes centrados en los ojos que conservan parpadeos y expresiones, audífonos siguiendo el contorno, bolso curvado con correa y solapa, bufanda envolviendo el torso y corbatín bajo la cara. El café, regalo, lupa, libreta y varitas se agrupan en un punto de agarre de la mano que acompaña también el brazo levantado en celebración; la mano se dibuja por encima del objeto. Estrella integra una insignia cosida en la cinta inferior en vez de una estrella flotante.
+- Se mantienen silueta y logo originales, colores exactos de temas, nombre de apariencias, expresiones, condiciones de desbloqueo, estado persistente, tamaños, acople, animaciones y Smart Tips de MX-42. El clásico sin accesorios produce exactamente los mismos SVG que antes en cinco temas, cuatro expresiones y dos estados de parpadeo (40 combinaciones comprobadas).
+- Validación: 249 pruebas aprobadas, 0 fallidas, 1 omitida (paridad de cartolas); tres nuevas pruebas de puntos de agarre, lentes y geometría. Renderizadas las ocho apariencias a escala del arte y en celebración; navegador móvil simulado 393×852 confirmó el SVG de 54 pt de las ocho variantes sin excepciones JS, incluidos los grupos de transformación. TypeScript sin errores y exportaciones iOS/Android/web correctas; lint de archivos modificados sin errores, global mantiene incidencias anteriores. Smoke iOS automatizado no pudo arrancar el servidor Metro; pendiente prueba visual en iPhone físico.
+- Sin nuevas dependencias, cambios de catálogo, precios, autenticación, permisos o despliegue. Notion sin espacio documentado; seguimiento en GitHub.
+
+## 26/12/2026 — MX-42 · Gogo Smart Tips
+
+- Aprobado por el fundador después de MX-41.1: conservar el personaje y accesorios, reducir el tamaño y suavizar acople, animaciones y modo discreto, con mensajes contextuales útiles.
+- Mascota visual de 54 pt (−15,6% frente a 64 pt), objetivo táctil de 56 pt, sombra sutil. Al soltarla se desliza horizontalmente durante 230 ms al lateral seguro más cercano, sin sobrepasarlo. Efectos breves de respiración, parpadeo y saludo, no un bucle continuo. Tras 30 s sin interacción, se asoma 12 pt desde el borde de su área segura; conserva el objetivo táctil. Preferencias independientes de animaciones, consejos flotantes y modo discreto en Mi cuenta → Gogo, además de posición y visibilidad. Respeta movimiento reducido y conserva accesorios previos.
+- Smart Tips locales: recordatorio de artículos pendientes programados para hoy o antes, celebración de meta mensual con ahorro registrado hasta hoy, favorito vigente próximo a vencer dentro de 3 días y ficha de la billetera relacionada con un artículo pendiente. Los últimos dos requieren revisión reciente, vigencia y día explícito confirmado; excluyen ofertas privadas/de pago, fechas u horarios no confirmados y fichas vencidas/desactualizadas. Se indican las condiciones a revisar, no se afirma elegibilidad ni ahorro estimado.
+- Solo en Inicio sin filtros, tras 5 s, máximo un globo por día, se cierra al tocar la X, mover a Gogo, abrir su asistente o tras 16 s; muestra únicamente si hay espacio suficiente. La lectura se guarda localmente (24 claves recientes, sin cuentas o identificadores nuevos); limita repeticiones de fichas y celebración mensual. El asistente conserva los consejos relevantes de hoy para consulta manual. Pulsar lleva a la lista, Mi ahorro o la ficha vigente (revalidada al abrir). No hay push, IA externa, red nueva ni incentivo a comprar.
+- Validación: 246 pruebas aprobadas, 0 fallidas y 1 omitida (paridad de cartolas con fuentes web no materializados); nueve pruebas nuevas, TypeScript sin errores y exportaciones locales iOS, Android y web correctas. Lint de los archivos de Gogo: cero errores y dos advertencias CommonJS previas; lint global conserva las mismas incidencias anteriores. Navegador móvil simulado 393×852 con datos ficticios, temas claro y oscuro: confirmados tamaño, arrastre y anclaje, persistencia al recargar, globo diario y cierre, consulta en asistente, modo discreto a 30 s, opciones, enlace a lista, movimiento reducido y pulsación larga; sin excepciones JS. Smoke automatizado iOS no arrancó Metro en este entorno; falta probar nuevo comportamiento en iPhone físico.
+- Sin nuevas dependencias del proyecto, cambios de catálogo, precios, autenticación, permisos, servicios de pago, gasto ni despliegue. Notion continúa con límite de bloques documentado; registro de respaldo en GitHub.
+
+## 26/12/2026 — MX-41.1 · Gogo Dock
+
+- El fundador confirmó que MX-41 funciona en su iPhone y prefirió que Gogo quedara siempre acoplado a uno de los laterales en vez de quedar en cualquier punto.
+- Durante el arrastre Gogo sigue el dedo; al soltarlo se acopla al borde seguro izquierdo o derecho más cercano, manteniendo su altura. En empate elige el derecho. Las posiciones antiguas se migran automáticamente al lateral más cercano, sin perder accesorios, visibilidad ni ajustes. Se conservan las protecciones de navegación, teclado, modales y formularios.
+- Validación: 237 pruebas aprobadas, 0 fallidas y 1 omitida (paridad de cartolas); 3 nuevas pruebas de migración y anclaje, además de actualizar las de rotación y persistencia. Typecheck sin errores y exportaciones locales iOS, Android y web correctas. Lint de archivos modificados: 0 errores, 1 advertencia CommonJS previa; lint global mantiene incidencias previas. Smoke automatizado iOS no pudo arrancar Metro en este entorno; el nuevo acople requiere verificación en el iPhone del fundador.
+- Próximas ideas (propuestas, no implementadas): Smart Tips contextuales y limitados a información verificada, Missions de ahorro y planificación sin incitación al gasto, Closet con apariencias estacionales, Emotions discretas, Coach para planificar y comparar. Priorizar Smart Tips; notificaciones de Gogo opcionales.
+- Sin dependencias nuevas, despliegue, cambios de catálogo, autenticación ni costes. Notion sin capacidad de escritura documentada; seguimiento de respaldo en GitHub.
+
+## 26/12/2026 — MX-41 · Gogo Floating Experience
+
+- El fundador verificó que Gogo aparece en la app y propuso separarlo de los íconos de navegación para que sea una mascota flotante y movible. El acceso de Tu día usa ahora un ícono de conversación y destello de línea dorada, coherente con Ink & Butter.
+- Gogo conserva el aspecto y accesorios seleccionados; flota inicialmente en la esquina inferior derecha, por encima de la navegación. Tocar abre el asistente, arrastrar cambia la posición y mantener pulsado abre los ajustes. Guarda la posición normalizada y la visibilidad localmente, también al cambiar tamaño o tema.
+- El contenedor transparente deja pasar las pulsaciones fuera de la mascota; se respeta el área segura, se oculta en pantallas delicadas, modales y teclado nativo, y no invade la barra de navegación. La mascota puede cubrir parte del contenido mientras está visible; se puede arrastrar u ocultar. Animación breve opcional, compatible con movimiento reducido. Mi cuenta → Gogo permite ocultar/mostrar, desactivar animaciones, restablecer posición y acceder al asistente; las opciones y accesorios previos se conservan.
+- Validación: 234 pruebas aprobadas, 0 fallidas, 1 omitida (paridad de cartolas con los fuentes web no materializados); TypeScript sin errores y exportaciones locales iOS, Android y web correctas. Prueba táctil simulada en navegador a 393×852: arrastre sin abrir el asistente, persistencia al recargar, toque, pulsación larga, ocultar, recuperar desde Mi cuenta y navegación correctos, sin excepciones JS. Lint del nuevo componente sin errores; lint global conserva incidencias preexistentes. La prueba automatizada iOS no pudo arrancar el servidor; pendiente confirmar gestos en un iPhone físico.
+- Sin dependencias nuevas, cambios de catálogo, precios, autenticación, permisos ni servicios de pago. Sin despliegue. Notion sigue sin espacio para añadir bloques; bitácora y seguimiento en GitHub como respaldo.
+
+## 26/12/2026 — MX-40 · Gogo Experience 1.0 (candidata)
+
+- El fundador eligió Gogo 2.5 B como mascota y aprobó los cuatro estilos: Claro (gorra, bolso y café), Oscuro (audífonos y lentes), Navidad (gorrito, bufanda y regalo), Año Nuevo (sombrero de fiesta, corbatín y estrella). Identidad oficial SaleGo e isotipos intactos; Sistema toma Claro/Oscuro. Implementación vectorial original basada en las ilustraciones aprobadas, utilizando exactamente los roles cromáticos de los temas.
+- Gogo aparece en Tu día y Mi ahorro, y acompaña el asistente local existente con mensajes según agenda, lista pendiente y meta de ahorro registrada; no usa IA externa, no estima ni garantiza ahorros, ni recomienda comprar más.
+- Expresiones de saludo, descubrimiento, reflexión y celebración; animación breve, desactivable, respeta movimiento reducido. Colección local persistente: aspecto del tema y versión clásica gratuitos; Explorador (3 favoritos distintos), Organizador (1 artículo programado), Estrella (meta de ahorro definida). No hay compras, cobros ni recompensas monetarias. Desbloqueos no se pierden al editar listas; equipo y movimiento se guardan localmente.
+- Pruebas: 9 nuevas aprobadas; suite local 227 aprobadas, 0 fallidas, 1 omitida (paridad web de cartolas requiere los fuentes web completos, no materializados aquí). Sintaxis JS y tipo TS puro comprobados, render SVG de cuatro temas comprobado. Validación TSX/typecheck/lint/Expo e iPhone pendiente por CLI y dependencias de Expo ausentes en este entorno. No desplegar sin pruebas en dispositivo.
+- Sin nuevas dependencias, cambios de catálogo, precios (Plus $1.990/mes), autenticación, permisos, Firebase, Sync, producción ni gasto. Preparado sobre feat/publicar-promociones, base MX-39 cd43721. Notion no permite añadir bloques; bitácora de respaldo.
+- Validación posterior: se instalaron las herramientas y dependencias localmente con Expo CLI. Corregida la importación de NavigationRow, la inicialización del valor animado y la reconciliación de accesorios antes de guardar. Typecheck sin errores; exportación iOS local correcta (1.507 módulos); 227 pruebas aprobadas, 1 omitida. Lint global no pasa por incidencias previas (incluido código de cartolas generado); archivos nuevos de Gogo sin errores de lint, dos advertencias CommonJS conforme al patrón existente. No se suben los cambios de dependencias/configuración de lint creados localmente. Falta probar en iPhone físico; no se publica ni despliega.
+
+## 26/12/2026 — MX-39 · Revisión de diseño
+
+- Inicio: destacado más simple, cuatro accesos rápidos y descuentos más arriba (seis a la vista y «Ver los N descuentos»). «Tu día» y «Para ti» quedan después.
+- Ficha: datos en tabla, acciones con íconos, un solo botón principal y el resto en «Más opciones». Menú agrupado, sin repetir las pestañas de abajo.
+- Mi ahorro: el mes primero, con ingresos, gastos y saldo alineados; gasto por rubro con barras; las opciones de cada compra aparecen al tocarla.
+- Formularios: calendario propio (`DateField.tsx`), montos con puntos mientras se escriben y opciones en fichas. Sin dependencias nuevas.
+- Corregidos: logo de Itaú en blanco (el SVG no traía `viewBox`), logo de Banco de Chile cortado, textos cortados en categorías y «Telefonía». Fechas legibles, botón volver único y respuesta visual al tocar.
+- Mi cuenta: sin avisos técnicos de Expo Go ni de Google mientras no esté disponible.
+- App 219/219 (1 nueva), tipos y compilación web e iPhone correctas. Revisado en temas oscuro, claro y Navidad, en teléfono y computador, y repetidos los recorridos de cartolas, mapa y comercios. Pendiente: probar en iPhone y publicar la web.
+
+## 26/12/2026 — MX-38.1 · Entrada directa a la web nueva
+
+- Abrir `/app/` sin sesión mostraba «Sin acceso.». Ahora lleva a la pantalla de entrada y, al iniciar sesión, vuelve a `/app/`. El acceso sigue siendo privado y los permisos no cambian.
+- Beta 66 aprobadas (1 nueva), 2 omitidas; el conjunto del panel pasa a 42. Pendiente: publicar.
+
+## 26/12/2026 — MX-38 · Diseño de la web para computador
+
+- Desde 1.000 px de ancho, la web usa menú lateral, descuentos en dos o tres columnas, mapa con la lista al lado, y compras e ingresos en columnas. Las fichas se abren en una ventana centrada.
+- Solo cambia la web en pantallas grandes (`src/salego/layout.tsx`). En la app y en teléfonos se mantiene una columna, en el mismo orden.
+- App 218/218, tipos y compilación web e iPhone correctas. Revisado en navegador a 393, 1.000, 1.366 y 1.920 px, sin errores ni desborde lateral, y repetidos los recorridos de cartolas, mapa y comercios. Pendiente: publicar.
+
+## 26/12/2026 — MX-37 · Mapa y cartolas en la app
+
+- «Cerca de ti»: mapa con los locales de beneficios vigentes, filtros por día, bancos, región, comuna y distancia, y lista con «Cómo llegar». Apple Maps en iPhone, Google Maps en Android y OpenStreetMap en la web. La ubicación es opcional, se pide al tocar el botón y no se guarda.
+- «Subir cartola»: CSV, Excel (.xlsx) y PDF con texto, también con clave. Se lee en el dispositivo, se revisa antes de anotar y se puede deshacer por cartola. No se guardan el archivo, su clave ni el número de cuenta. PDF.js funciona en un WebView oculto y sin red.
+- El lector es el mismo de la web: `npm run sync:cartola` lo copia desde `site/`. Una prueba avisa si se separan.
+- Dependencias nuevas, todas incluidas en Expo Go: `react-native-maps`, `expo-location`, `expo-document-picker`, `expo-file-system`, `react-native-webview`. Se declaran también `expo-secure-store`, `react-dom` y `react-native-web`; esta última faltaba y podía impedir la compilación web de MX-36.
+- Privacidad: se agregan cartolas y ubicación al texto preliminar. `VERSION` sigue en `borrador-2` porque las condiciones de comercios no cambiaron.
+- `panel-empresas.cmd` instala solo las piezas nuevas de la app si faltan en el equipo.
+- App 218/218 (6 nuevas), beta 65 aprobadas y 2 omitidas; tipos, instalación limpia y compilación web, iPhone y Android correctas. Recorrido en navegador con cartolas ficticias y el servidor real en local. Expo Go compatible según `agent-cli status`. Lint sin ejecutar por falta de red. Pendiente: probar en iPhone con cartolas reales.
+- Antes de publicar en Google Play, el mapa de Android necesita una clave propia de Google Maps.
+
+## 26/12/2026 — MX-36 · La app en la web beta
+
+- La web beta ofrece la app completa en `/app/`, con el mismo código y servidor, detrás del mismo acceso privado. La web anterior se mantiene y muestra un aviso para abrir la nueva. La web pública (`main`) no cambia.
+- `panel-empresas.cmd` compila la versión web en el equipo del fundador; el resultado no se guarda en el repositorio. Sin esa compilación, la web queda como antes.
+- Los avisos de confirmación ahora funcionan en el navegador. Al marcar un borrador como listo, la lista muestra enseguida «Enviar a revisión». Barra inferior centrada en pantallas grandes.
+- En la web la sesión de la app no se recuerda al recargar y los datos locales son de cada navegador.
+- App 212/212 y beta 65 aprobadas (3 nuevas), 2 omitidas. Recorrido completo en navegador contra el código real del servidor, con base local y acceso de Firebase simulado: registro, envío, aprobación, código y canje. Pendiente: publicar y probar en Cloudflare.
+
+## 26/12/2026 — MX-35 · Códigos de canje
+
+- Cliente: «Obtener código» en una promoción de comercio, con sesión iniciada. Diez caracteres, 10 minutos y un uso por persona; la pantalla cambia sola cuando el comercio confirma.
+- Comercio: «Validar un código» en Empresas → Promociones y total de canjes por promoción. No ve quién canjeó. No puede canjear sus propias promociones ni códigos de otro comercio.
+- Servidor: `/mobile/v1/codes`, sobre la tabla `promo_activity` existente: sin migración ni cobros. Textos legales actualizados a `borrador-2` en la app y el servidor.
+- App 212/212 (1 nueva) y beta 62 aprobadas (1 nueva), 2 omitidas; typecheck, exportación web/iOS y revisión en navegador con respuestas simuladas correctos. Pendiente: actualizar el servidor beta y probar con dos cuentas reales.
+
+## 26/12/2026 — MX-32 y MX-33 probados
+
+- El fundador actualizó `salego-empresas-beta` y confirmó que funciona todo el recorrido de prueba: registro de empresa, envío, aprobación en el panel, publicación en Inicio, reporte y retiro. Ensayo previo en su equipo: 37/37 pruebas y paquete verificado. Datos de prueba; cobros desactivados.
+
+## 26/12/2026 — Identificador de la app
+
+- `app.salego.mobile` en iPhone y Android, sin país, a pedido del fundador. Se evita `com.salego`, que ya usa otra app en Google Play. Se puede cambiar hasta la primera publicación. Sin registrar en Apple ni Google.
+
+## 26/12/2026 — MX-34 · Preparación para las tiendas
+
+- Modo tienda (`EXPO_PUBLIC_SALEGO_STORE=true` al compilar): sin planes ni compras simuladas, enlaces a la beta web o al portal, diagnósticos ni textos de prueba. Apagado por defecto: la versión de prueba conserva todo.
+- `npm run check:store`: revisa ocho requisitos locales antes de publicar. No compila ni envía. Hoy cumple uno: el ícono.
+- Ícono rehecho a 1024 px desde el logo vectorial, sin transparencia; mismo diseño.
+- 211/211 pruebas (2 nuevas), typecheck y exportación web/iOS correctos; ambas versiones revisadas en navegador. Lint no ejecutado por falta de red. Sin compilación nativa, cuenta de Apple, despliegue ni gasto.
+- Pendiente antes de publicar: recordar la sesión al cerrar la app, que requiere expo-secure-store y una compilación propia.
+
+## 26/12/2026 — MX-33 · Reportes, edad y textos legales
+
+- «Reportar promoción» en cada promoción de comercio, con seis motivos y sin cuenta. No guarda quién reporta; hay un solo reporte abierto por promoción y aparece en Reportes del panel actual.
+- Crear cuenta pide indicar 14 años o más, o menor de 14 con autorización de un adulto. Es una declaración, no una verificación de identidad.
+- Datos de empresa: exige declarar mayoría de edad y representación, y aceptar los textos. El servidor lo valida y guarda la versión aceptada.
+- «Privacidad y términos» en Mi cuenta, en el registro y en Empresas. Marcados como versión preliminar hasta completar `RESPONSABLE` y `FECHA` en `mobile/src/salego/legal-core.js`. Al cambiar la versión, repetirla en `beta-access/mobile-api.mjs`; una prueba comprueba que coincidan.
+- App 209/209 (2 nuevas) y beta 61 aprobadas (2 nuevas), 2 omitidas; typecheck, exportación iOS/Android/web y revisión en navegador con respuestas simuladas correctos. Sin merge, despliegue ni cobros.
+
+## 26/12/2026 — MX-32 · Publicar promociones de comercios
+
+- Fundador confirmó MX-31 en iPhone y pidió seguir. Empresas → Promociones suma «Publicación en SaleGo»: datos de la empresa, envío a revisión, estado, corrección pedida y retiro. Inicio muestra «Promociones de comercios» solo si hay aprobadas y vigentes.
+- Servidor: entrada `/mobile/v1/` en `beta-access/mobile-api.mjs`. Valida la firma del token de Firebase de salego-beta, con correo verificado. Usa las tablas existentes: sin migración. El listado de aprobadas es público y no incluye RUT ni contacto; todo lo demás exige sesión.
+- Revisión en el panel de administración actual. Oferta de lanzamiento: 10 comercios y 90 días contados desde la primera aprobación; hasta 3 promociones a la vez y 10 envíos por día. Sin cobros.
+- Por ahora solo porcentajes exactos: 2x1 y «hasta 30%» quedan como borrador. Eliminar la cuenta borra antes los datos de empresa y se detiene si no lo confirma; se conserva una suspensión, sin datos de la empresa.
+- App 207/207 (6 nuevas) y beta 59 aprobadas (6 nuevas), 2 omitidas; typecheck y exportación iOS/Android/web correctos; pantallas revisadas en navegador con respuestas simuladas. Pendiente: ensayo del paquete con Wrangler, actualizar el servidor beta y probar con cuentas reales. Sin merge ni despliegue.
+
 ## 26/12/2026 — MX-31 · Barra de pestañas nativa de Apple
 
 - Con la referencia del fundador, el iPhone con iOS 26 o superior pasa de una barra propia con fondo de vidrio (MX-30) a la barra nativa de Apple: cápsula flotante y burbuja que se arrastra entre pestañas. Usa `Tabs` de react-native-screens, que ya es dependencia: sin instalaciones ni cambios en package.json.

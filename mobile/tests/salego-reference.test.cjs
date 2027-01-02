@@ -124,7 +124,7 @@ test('MX-15 registro de compra requiere montos reales incluso cuando hay una est
 // MX-21: one theme registry for the full app, including stored legacy values.
 const theme=require('../src/salego/theme-core');
 test('apariencia conserva claro, oscuro, sistema y Navidad y agrega Año Nuevo',()=>{
- assert.deepEqual(theme.options.map(o=>o.id),['system','light','dark','christmas','new-year']);
+ assert.deepEqual(theme.options.map(o=>o.id),['system','light','dark','christmas','new-year','san-valentin','vuelta-a-clases','pascua','dia-de-la-madre','dia-del-padre','invierno','dia-del-nino','fiestas-patrias','halloween','retro']);
  for(const option of theme.options) {
   assert.equal(theme.cleanTheme(JSON.parse(JSON.stringify({theme:option.id})).theme),option.id);
   assert.equal(theme.themeLabel(option.id),option.label);
@@ -450,8 +450,8 @@ test('MX-25 comparación no inventa mínimo ni tope o porcentaje: conserva texto
  const rows=[agendaOffer,variable,fixed],before=JSON.stringify(rows);
  const r=personal25.comparison(rows,rows.map(x=>x.id),agendaToday);
  assert.equal(r[0].directPercent,20);assert.equal(r[1].directPercent,null);assert.equal(r[2].directPercent,null);
- assert.equal(r[0].minimum,'No precisado en la ficha');assert.equal(r[2].minimum,catalogCore23.money(25000));
- assert.equal(r[1].cap,'No precisado en la ficha');assert.equal(r[1].offer.discount,'Hasta 40%');assert.equal(JSON.stringify(rows),before);
+ assert.equal(r[0].minimum,'No precisada');assert.equal(r[2].minimum,catalogCore23.money(25000));
+ assert.equal(r[1].cap,'No precisado');assert.equal(r[1].offer.discount,'Hasta 40%');assert.equal(JSON.stringify(rows),before);
 });
 test('MX-25 resumen lunes-domingo cruza año, mes y respeta el día de corte',()=>{
  assert.deepEqual(personal25.weekBounds('2027-01-01'),{start:'2026-12-28',end:'2027-01-03',through:'2027-01-01'});
@@ -725,7 +725,7 @@ test('MX-28 nuevas fichas detectadas solo tras baseline, conserva lecturas del d
  assert.deepEqual(watch28.observe(state,next,'2026-12-30').added,[]);
  const r=watch28.personalized({...input28,rows:next,state});
  assert.deepEqual(r.new.map(x=>x.offer.id),['new28']);assert.equal(r.today.some(x=>x.offer.id==='new28'),false);
- const combined=watch28.combine([],r,state,agendaToday);assert.ok(combined[0].description.includes('no confirma fecha de lanzamiento'));
+ const combined=watch28.combine([],r,state,agendaToday);assert.ok(combined[0].description.includes('no necesariamente en el banco'));
  assert.equal(watch28.personalized({...input28,rows:next,state,today:'2026-12-30'}).new.length,0);
 });
 test('MX-28 campana integra avisos existentes y pausa sin borrar preferencias',()=>{
@@ -761,10 +761,49 @@ test('MX-29 contadores en singular, plural y sin resultados',()=>{
  assert.equal(copy29.plural(1,'guardada','guardadas'),'1 guardada');
 });
 test('MX-29 tope y vigencia del destacado sin inventar un tope ausente',()=>{
- assert.equal(copy29.limits({cap_clp:3000,end:'2026-12-31'}),'Tope $3.000 · Hasta el 31/12/2026');
- assert.equal(copy29.limits({end:'2026-12-31'}),'Tope: revisa las condiciones · Hasta el 31/12/2026');
+ assert.equal(copy29.limits({cap_clp:3000,end:'2026-12-31'}),'Tope $3.000 · Hasta el '+copy29.date('2026-12-31'));
+ assert.equal(copy29.limits({end:'2026-12-31'}),'Tope no informado · Hasta el '+copy29.date('2026-12-31'));
  assert.match(copy29.limits({cap_clp:5000,minimum_clp:15000,end:'2026-12-31'}),/Compra mínima \$15\.000/);
 });
 test('MX-29 tarjeta no repite su tipo',()=>{
  assert.equal(copy29.cardFooter({type:'Prepago'}),'');assert.equal(copy29.cardFooter({type:'Crédito',tier:'Gold'}),'Crédito');assert.equal(copy29.cardFooter({type:'Débito',plan:'Joven'}),'Joven');
 });
+
+test('MX-39 fechas legibles, calendario y montos con puntos',()=>{
+ const c=require('../src/salego/copy-core'),t='2026-12-26';
+ assert.equal(c.date('2026-12-09',t),'9 dic');assert.equal(c.date('2027-08-01',t),'1 ago 2027');assert.equal(c.date('01/02/2026',t),'');
+ assert.equal(c.longDate(t,t),'Hoy, 26 dic');assert.equal(c.longDate('2026-12-24',t),'jue 24 dic');assert.equal(c.monthName('2027-01'),'enero 2027');
+ for(const [month,days,first] of [['2026-12',31,1],['2027-02',28,0],['2028-02',29,1],['2026-11',30,6]]){
+  const grid=c.monthGrid(month),cells=grid.flat();assert.ok(grid.every(w=>w.length===7));assert.equal(cells.filter(Boolean).length,days);assert.equal(cells.findIndex(Boolean),first);
+ }
+ for(const [raw,shown] of [['','']  ,['0','0'],['950','950'],['1500000','1.500.000'],['0012000','12.000'],['12a34','1.234']])assert.equal(c.groupDigits(raw),shown);
+});
+test('MX-50 todo el texto pasa por el componente con límite de tamaño',()=>{
+ const fs=require('node:fs'),path=require('node:path'),dir=path.join(__dirname,'../src/salego');
+ for(const f of fs.readdirSync(dir).filter(f=>f.endsWith('.tsx')&&f!=='text.tsx')){
+  const m=fs.readFileSync(path.join(dir,f),'utf8').match(/import \{([^}]*)\} from 'react-native';/);
+  assert.ok(!m||!m[1].split(',').map(x=>x.trim()).some(x=>x==='Text'||x==='TextInput'),f);
+ }
+});
+test('MX-51 lo pesado no viaja al abrir la app',()=>{
+ const fs=require('node:fs'),path=require('node:path'),dir=path.join(__dirname,'../src/salego');
+ for(const f of fs.readdirSync(dir).filter(f=>/\.(tsx?|js)$/.test(f))){
+  const text=fs.readFileSync(path.join(dir,f),'utf8');
+  assert.doesNotMatch(text,/from '@expo\/vector-icons'/,f);
+  assert.doesNotMatch(text,/(?:require\(|from )'\.\/generated\/cartola-pdf\.json'/,f);
+ }
+});
+test('MX-73 atrás recorre las pantallas y nunca reabre una ventana cerrada',()=>{
+ const b=require('../src/salego/back-core'),at=(tab,sheet=null)=>({tab,sheet}),run=(...list)=>list.reduce((s,n)=>b.move(s.trail,n),{trail:[at('Inicio')]});
+ const ficha=run(at('Billetera'),at('Billetera','detail'));assert.equal(ficha.step,1);assert.deepEqual(b.back(ficha.trail).at(-1),at('Billetera'));assert.deepEqual(b.back(b.back(ficha.trail)).at(-1),at('Inicio'));
+ const cerrada=b.move(ficha.trail,at('Billetera'));assert.equal(cerrada.step,-1);assert.equal(cerrada.trail.length,2);
+ const menu=run(at('Inicio','menu'),at('Agenda'));assert.equal(menu.step,0);assert.deepEqual(menu.trail,[at('Inicio'),at('Agenda')]);assert.deepEqual(b.back(menu.trail),[at('Inicio')]);
+ assert.equal(b.move([at('Inicio')],at('Inicio')).step,0);assert.deepEqual(b.back([at('Mi ahorro')]),[at('Inicio')]);
+});
+test('MX-73 cada campo explica qué falta',()=>{
+ const c=require('../src/salego/copy-core'),T='2026-12-27';
+ assert.deepEqual(Object.keys(c.purchaseProblems({name:' ',date:'2026-12-28',paid:'',saved:''},T)),['name','date','paid','saved']);
+ assert.deepEqual(c.purchaseProblems({name:'Pan',date:T,paid:'1000',saved:'0'},T),{});
+ assert.deepEqual(Object.keys(c.incomeProblems({name:'Sueldo',date:T,amount:'0'},T)),['amount']);
+});
+

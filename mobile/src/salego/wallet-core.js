@@ -111,13 +111,17 @@ const validOfferKind=item=>item.offerKind===undefined||OFFER_KINDS.includes(item
 const isService=item=>item.offerKind!==undefined&&item.offerKind!=='merchant';
 // These notices are intentionally not Benefit objects: no calendar-of-today,
 // ranking, wallet compatibility, calculator or savings ledger integration.
+// Todo se revisa cada 7 días, salvo los convenios de comunas y telefonía cuyo portal publica una
+// fecha de término a más de dos meses de la revisión: esos admiten hasta 30 días. Los convenios
+// municipales permanentes, sin término publicado, también admiten 30 días si la lectura lo indica.
+const reviewWindow=item=>item.reviewDays===30&&item.programId&&Date.parse(item.end)-Date.parse(item.checked)>60*86400000?30:7;
 function campaignNotices(items,date,programId=''){
  if(!life.valid(date))return [];
  const seen=new Set();
  return (Array.isArray(items)?items:[]).filter(item=>{
   if(!item||!validOfferKind(item)||item.scope!=='conditional'||!['announcement','verified'].includes(item.status)||typeof item.id!=='string'||seen.has(item.id)||
      (item.programId||'')!==programId||!core.safeURL(item.url)||!life.valid(item.start)||!life.valid(item.end)||!life.valid(item.checked)||
-     item.start>item.end||item.checked>date||date>item.end||Date.parse(date)-Date.parse(item.checked)>7*86400000||
+     item.start>item.end||item.checked>date||date>item.end||Date.parse(date)-Date.parse(item.checked)>reviewWindow(item)*86400000||
      Date.parse(item.start)-Date.parse(date)>7*86400000||
      !['name','provider','category','discount','windowLabel','requirement','terms'].every(k=>typeof item[k]==='string'&&item[k].trim()))return false;
   seen.add(item.id);return true;
@@ -133,7 +137,7 @@ function programConvenios(items,date,programId){
      ['bank','card','discount','start','end','scope'].some(k=>Object.prototype.hasOwnProperty.call(item,k))||
      !['id','name','category','offerLabel','requirement','terms'].every(k=>typeof item[k]==='string'&&item[k].trim())||
      seen.has(item.id)||!core.safeURL(item.url)||!life.valid(item.checked)||
-     item.checked>date||Date.parse(date)-Date.parse(item.checked)>7*86400000)return false;
+     item.checked>date||Date.parse(date)-Date.parse(item.checked)>(item.reviewDays===30?30:7)*86400000)return false;
   seen.add(item.id);return true;
  });
 }
@@ -147,4 +151,17 @@ function programBenefitView(campaigns,convenios,date,programId,category='',query
  const d=dated.filter(matches),u=published.filter(matches);
  return {categories,total:all.length,count:d.length+u.length,dated:d.filter(item=>!isService(item)),undated:u.filter(item=>!isService(item)),datedServices:d.filter(isService),services:u.filter(isService)};
 }
-module.exports={TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,cleanProgramIds,toggleProgram,programRegions,programDirectory,campaignNotices,programConvenios,programBenefitView};
+// Una sola línea para Inicio: la comuna o compañía guardada y cuántas fichas revisadas tiene.
+function homeMembership(programs,selected,campaigns,convenios,date){
+ const saved=['municipal','telefonia'].flatMap(kind=>programDeck(programs,selected,kind).saved);
+ if(!saved.length)return {id:'',title:'Suma tu comuna',count:0};
+ const count=saved.reduce((sum,p)=>sum+programBenefitView(campaigns,convenios,date,p.id).total,0);
+ return {id:saved.length===1?saved[0].id:'',title:saved.length>2?'Tus tarjetas guardadas':saved.map(p=>p.name).join(' y '),count};
+}
+// Muestra corta de una tarjeta: un rubro distinto cada vez, primero lo que tiene fecha y sin repetir.
+function programSample(view,limit){
+ const groups=new Map();for(const x of [...view.dated,...view.undated,...view.datedServices,...view.services]){if(!groups.has(x.category))groups.set(x.category,[]);groups.get(x.category).push(x);}
+ const out=[],lists=[...groups.values()];for(let i=0;out.length<limit&&lists.some(l=>i<l.length);i++)for(const l of lists)if(i<l.length&&out.length<limit)out.push(l[i]);
+ return out;
+}
+module.exports={programSample,homeMembership,TYPES,NETWORKS,TIERS,PLANS,key,cleanCards,match,matchesWallet,deck,walletDeals,programDeck,cleanProgramIds,toggleProgram,programRegions,programDirectory,campaignNotices,programConvenios,programBenefitView};

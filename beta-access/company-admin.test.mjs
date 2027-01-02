@@ -11,7 +11,7 @@ import {configuration,updatePanel} from './launch-companies.mjs';
 function setup(t){
  const db=new DatabaseSync(':memory:');
  t.after(()=>db.close());
- for(const name of ['memberships','admin','admin','business','business'])db.exec(readFileSync(new URL('./'+name+'.sql',import.meta.url),'utf8'));
+ for(const name of ['memberships','admin','admin','business','business','usage','usage'])db.exec(readFileSync(new URL('./'+name+'.sql',import.meta.url),'utf8'));
  const key=randomBytes(32);
  const env={...configuration('test','fixtureClientId00001','456').vars,BETA_SESSION_KEY:key.toString('base64url'),
   GITHUB_CLIENT_SECRET:'fixture',BETA_ALLOWED_GITHUB_IDS:'367581084,456,789',

@@ -1,8 +1,8 @@
 import type {Benefit} from './types';
-export type Entry={id:string;name:string;amount:number;date:string;paid?:number;category?:string;estimate?:number;offerId?:string};
+export type Entry={id:string;name:string;amount:number;date:string;paid?:number;category?:string;estimate?:number;offerId?:string;batchId?:string};
 export type Budget={month:string;category:string;limit:number};
 export type Plan={id:string;name:string;date:string;offerIds:string[]};
-export type Income={id:string;name:string;date:string;amount:number};
+export type Income={id:string;name:string;date:string;amount:number;batchId?:string};
 export type Extra={plans:Plan[];budgets:Budget[];incomes:Income[];name:string;feedback:string;interests:string[]};
 export type Summary={paid:number;saved:number;estimate:number;paired:number;count:number;missing:number;income:number;balance:number;groups:{category:string;paid:number;saved:number;limit:number|null}[]};
 export const screenCore:{

@@ -41,7 +41,7 @@ test('directorios oficiales separados de promociones; sin reactivar Club Movista
  assert.equal(new Set(programs.map(x=>x.id)).size,programs.length);
  assert.ok(programs.some(x=>x.kind==='municipal'));assert.ok(programs.some(x=>x.kind==='telefonia'));
  assert.ok(programs.every(x=>x.url.startsWith('https://')&&!('discount' in x)&&!('end' in x)));
- assert.equal(programs.find(x=>x.id==='movistar').program,'Beneficios de servicio');assert.match(programs.find(x=>x.id==='movistar').note,/dejó de estar disponible/);assert.equal(programs.find(x=>x.id==='claro').status,'unconfirmed');
+ assert.equal(programs.find(x=>x.id==='movistar').program,'Beneficios de servicio');assert.match(programs.find(x=>x.id==='movistar').note,/dejó de estar disponible/);assert.equal(programs.find(x=>x.id==='claro').status,'portal');
 });
 const campaigns=require('../src/salego/program-campaigns.json');
 test('MX-10 ordena membresías guardadas por tipo, no inventa tarjetas de pago',()=>{
@@ -52,7 +52,7 @@ test('MX-10 ordena membresías guardadas por tipo, no inventa tarjetas de pago',
  assert.deepEqual(telecom.saved.map(x=>x.id),['wom']);
  assert.equal(municipal.available.length,17);
  assert.equal(telecom.available.length,8);
- assert.equal(telecom.available.find(x=>x.id==='claro').status,'unconfirmed');
+ assert.equal(telecom.available.find(x=>x.id==='claro').status,'portal');
  assert.deepEqual(w.programDeck([...programs,programs[0],{...programs[0],id:'unsafe',url:'http://foo'}],[],'municipal').available,programs.filter(x=>x.kind==='municipal'));
  assert.equal(w.deck([],[],'').length,0);
  for(const item of programs)assert.ok((item.links||[]).every(link=>link.url.startsWith('https://')&&link.label&&link.note));
@@ -318,4 +318,52 @@ test('MX-16 vecinales y telecomunicaciones conservan selecciones en directorios 
  assert.deepEqual(t.companies.map(p=>p.id).sort(),['movistar','wom']);
  assert.equal(t.groups.length,0);
  assert.deepEqual(w.cleanProgramIds(programs,selected),selected);
+});
+
+test('MX-66 convenios de comunas y telefonía revisados el 27/12: completos, vigentes y sin datos personales',()=>{
+ const data=require('../src/salego/program-data'),all=[...data.campaigns,...data.convenios],day='2026-12-27',ids=new Set(data.programs.map(p=>p.id));
+ assert.equal(new Set(all.map(x=>x.id)).size,all.length);assert.ok(all.every(x=>!x.programId||ids.has(x.programId)));
+ const view=(id,d=day)=>w.programBenefitView(data.campaigns,data.convenios,d,id).total;
+ assert.deepEqual(['renca','san-bernardo','penalolen','san-pedro-de-la-paz','puerto-montt','claro','entel','wom'].map(id=>view(id)),[31,51,51,30,67,52,35,14]);
+ // Nada pasa de su fecha publicada, y solo los de término lejano duran más de una semana sin otra revisión.
+ assert.equal(view('san-pedro-de-la-paz','2027-01-01'),0);assert.equal(view('renca','2027-01-20'),29);assert.equal(view('renca','2027-01-27'),0);assert.equal(view('puerto-montt','2027-01-04'),0);
+ const long=data.campaigns.find(x=>x.programId==='renca'&&x.reviewDays===30);
+ assert.equal(w.campaignNotices([{...long,end:'2027-01-31'}],'2027-01-10','renca').length,0);assert.equal(w.campaignNotices([{...long,programId:undefined}],'2027-01-10').length,0);
+ const fresh=all.filter(x=>/^[a-z-]+-27-/.test(x.id));assert.equal(fresh.length,298);
+ assert.ok(fresh.every(x=>!/@|\+56|\b9\d{8}\b/.test(JSON.stringify(x))&&x.url.startsWith('https://')&&(x.discount||x.offerLabel).length<=62));
+});
+test('MX-67 segunda lectura: doce comunas y telefonía, con vigencia propia y sin datos personales',()=>{
+ const data=require('../src/salego/program-data'),all=[...data.campaigns,...data.convenios];
+ const view=(id,d='2026-12-27')=>w.programBenefitView(data.campaigns,data.convenios,d,id).total;
+ const fresh=all.filter(x=>/-27b-/.test(x.id)),count=id=>fresh.filter(x=>x.programId===id).length;
+ assert.equal(fresh.length,1648);assert.equal(new Set(all.map(x=>x.id)).size,all.length);
+ for(const id of ['la-florida','las-condes','nunoa','puente-alto','lo-barnechea','providencia','la-reina','coquimbo','la-cisterna','osorno','huechuraba','talagante','gtd','telsur','mundo']){
+  assert.ok(count(id)>0,id);assert.equal(view(id),all.filter(x=>x.programId===id).length,id);
+ }
+ assert.ok(fresh.every(x=>x.url.startsWith('https://')&&!/%[sc]|undefined/.test(JSON.stringify(x))&&!/@|\+56|\b9\d{8}\b/.test(JSON.stringify(x))&&(x.discount||x.offerLabel).length<=62));
+ // Con fecha: nunca pasan de su término. Sin fecha: 30 días en comunas, 7 en telefonía.
+ assert.ok(w.campaignNotices(data.campaigns,'2027-01-20','huechuraba').every(x=>x.end>='2027-01-20'));
+ assert.ok(view('la-reina','2027-01-26')>100);assert.equal(view('la-reina','2027-01-27'),0);assert.equal(view('mundo','2027-01-04'),0);assert.equal(view('gtd','2027-01-04'),0);
+});
+test('MX-68 Inicio resume la comuna guardada en una línea',()=>{
+ const data=require('../src/salego/program-data'),home=ids=>w.homeMembership(data.programs,ids,data.campaigns,data.convenios,'2026-12-27');
+ assert.deepEqual(home([]),{id:'',title:'Suma tu comuna',count:0});
+ const one=home(['la-florida']);assert.equal(one.id,'la-florida');assert.equal(one.title,'La Florida');assert.equal(one.count,289);
+ const two=home(['la-florida','gtd']);assert.equal(two.id,'');assert.equal(two.title,'La Florida y Gtd');assert.ok(two.count>one.count);
+ assert.equal(home(['la-florida','gtd','renca']).title,'Tus tarjetas guardadas');
+});
+test('MX-70 la ficha dice en palabras qué días sirve',()=>{
+ const core=require('../src/salego/core'),d=(days,more={},today='2026-12-27')=>core.daysText({days,...more},today);
+ assert.equal(d([0,1,2,3,4,5,6]),'Todos los días');assert.equal(d([1,2,3,4,5]),'Lunes a viernes');assert.equal(d([1,2]),'Lunes y martes');
+ assert.equal(d([0]),'Domingo');assert.equal(d([5,6,0]),'Viernes a domingo');assert.equal(d([1,3,5]),'Lunes, miércoles y viernes');
+ assert.equal(d([]),'Confírmalos en la fuente');assert.equal(d([1],{day_unknown59:true}),'Confírmalos en la fuente');
+ assert.equal(d([],{dates:['2027-01-05','2027-01-12']}),'Solo el 05/01 y 12/01');assert.equal(d([],{dates:['2027-01-05','2027-01-12']},'2027-01-06'),'Solo el 12/01');
+ const jan=[...Array(10)].map((_,i)=>'2027-01-'+String(i+1).padStart(2,'0'));
+ assert.equal(d([],{dates:jan,start:'2027-01-01',end:'2027-01-10'}),'Todos los días');assert.equal(d([],{dates:jan,start:'2027-01-01',end:'2027-01-20'}),'Confírmalos en la fuente');assert.equal(d([1,2],{excluded_dates:['2027-01-04']}),'Lunes y martes, con fechas excluidas');
+});
+test('MX-71 todos los bancos del catálogo tienen ícono y nombre original, en vector y sin fondos sueltos',()=>{
+ const logos=require('../src/salego/bank-logos.json'),dataset=require('../src/salego/catalog-data'),core=require('../src/salego/core');
+ const rows=core.merged(dataset.default||dataset.dataset||dataset),banks=[...new Set(rows.map(o=>o.bank))];
+ assert.ok(banks.length>=15);
+ for(const bank of banks){const l=logos[bank];assert.ok(l,'falta logo: '+bank);assert.match(l.tone,/^#[0-9A-F]{6}$/i);assert.match(l.icon.bg,/^#[0-9A-F]{6}$/i);for(const v of [l.icon,l.word]){assert.ok(v.p.length);for(const [c,d] of v.p){assert.match(c,/^#[0-9A-F]{6}$/i);assert.match(d,/^M[-MLCZe\d .]+Z$/)}}assert.ok(l.word.ratio>.9)}
 });

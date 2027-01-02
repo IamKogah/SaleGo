@@ -1,6 +1,8 @@
 import React,{useState} from 'react';
-import {Alert,Text,View} from 'react-native';
-import {LinearGradient} from 'expo-linear-gradient';
+import {View,LinearGradient} from './drawn';
+
+import {Text} from './text';
+import {Alert} from './alert';
 import {Palette,Panel,Head,Hint,RText,Row,RButton,RefIcon} from './ReferenceUI';
 import {core} from './types';
 import {Audience,BillingPeriod,DemoMode,SubscriptionPlan,Subscriptions,subscriptionCore} from './subscription-types';

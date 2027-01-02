@@ -1,2 +1,2 @@
-import SaleGo from '../salego/SaleGo';
-export default SaleGo;
+import CatalogBoot from '../salego/CatalogBoot';
+export default CatalogBoot;

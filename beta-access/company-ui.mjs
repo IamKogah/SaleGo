@@ -1,3 +1,4 @@
+import {themes} from './themes.mjs';
 // The browser functions are self-contained. No user inputs are interpolated in executable code.
 export function enhance(admin){
  return '<script>('+attach.toString()+')('+Boolean(admin)+')</script>';
@@ -50,39 +51,46 @@ export function page(admin){
  if(!admin)return new Response('Sin acceso.',{status:403});
  return new Response(`<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Administración · SaleGo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#141310;color:#fcf7ee;font:16px/1.45 system-ui;color-scheme:dark;--gold:#ffd36d;--line:#433c31}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(var(--glow),var(--bg) 300px) no-repeat var(--bg);min-height:100vh;color:var(--ink);font:16px/1.45 system-ui}
+:root{color-scheme:dark;--bg:#181612;--surface:#26221f;--ink:#faf6ee;--muted:#c4beb4;--line:#4b473f;--gold:#e7bc6d;--active:#483927;--input:#26221f;--from:#ffe77f;--to:#ffc247;--on:#261b07;--glow:#503613;--alt:#af9aff}
+#season{position:fixed;inset:0 0 auto;height:5px}#look{width:auto;max-width:100%;font:inherit;font-size:14px;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:10px 12px;min-height:44px}
 main{max-width:1050px;margin:auto;padding:22px clamp(16px,4vw,42px) calc(50px + env(safe-area-inset-bottom))}
 header,nav,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
 header{border-bottom:1px solid var(--line);padding-bottom:16px}header b{font-size:23px;letter-spacing:-1px}
 em,a,small,output{color:var(--gold);font-style:normal}a{padding:10px 0;text-decoration:none}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,40px);letter-spacing:-1.4px}h2{font-size:21px}h3{font-size:18px}p,span,time{color:#cec6b9;font-size:14px}
-button,input,textarea{font:inherit;background:#26231e;color:inherit;border:1px solid var(--line);border-radius:13px;padding:10px 14px;min-height:44px;cursor:pointer}
-button{font-size:14px;font-weight:600}button:hover,:focus-visible{outline:2px solid var(--gold)}[aria-current=true],.primary{background:var(--gold);color:#211804;border-color:transparent}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,40px);letter-spacing:-1.4px}h2{font-size:21px}h3{font-size:18px}p,span,time{color:var(--muted);font-size:14px}
+button,input,textarea{font:inherit;background:var(--input);color:inherit;border:1px solid var(--line);border-radius:13px;padding:10px 14px;min-height:44px;cursor:pointer}
+button{font-size:14px;font-weight:600}button:hover,:focus-visible{outline:2px solid var(--gold)}[aria-current=true],.primary{background:linear-gradient(115deg,var(--from),var(--to));color:var(--on);border-color:transparent}
 nav,.actions{justify-content:flex-start}nav{margin:23px 0}nav button{flex:1}
 .row{margin:20px 0}#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
-article,.tile,dialog{padding:18px;border-radius:19px;background:#221f1b;border:1px solid var(--line);overflow-wrap:anywhere}
-.tile{display:grid;gap:6px}.tile:first-child{background:linear-gradient(115deg,#48351b,#2d261c);border-color:#75542a}
+article,.tile,dialog{padding:18px;border-radius:19px;background:var(--surface);color:var(--ink);border:1px solid var(--line);overflow-wrap:anywhere}
+.tile{display:grid;gap:6px}.tile:first-child{background:var(--active);border-color:var(--gold)}
 strong{font-size:30px;letter-spacing:-1px}article{display:grid;gap:9px;margin-top:12px}article b{color:var(--gold)}.actions{margin-top:6px}
 small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#000a}textarea,input{width:100%;cursor:text}textarea{margin:12px 0}output{display:block;margin:8px 0}
 
 @media(max-width:550px){nav button{flex:1 1 42%}.tile{padding:10px;gap:3px}.tile span{font-size:13px}strong{font-size:24px}#metrics{gap:6px}article{padding:15px}nav{margin:16px 0}.row{margin:14px 0}}
 @media(max-width:355px){.tile{padding:8px}.tile span{font-size:12px}}
 #finance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;margin:12px 0 18px}
-#finance article{margin:0;gap:5px}#finance article:nth-child(2){border-color:#68512a;background:linear-gradient(125deg,#372c1a,#221f1b)}
+#finance article{margin:0;gap:5px}#finance article:nth-child(2){border-color:var(--gold);background:var(--active)}
 #finance article:nth-child(2) strong{color:var(--gold)}
-#finance small{color:#e0d7c9}#finance strong{font-variant-numeric:tabular-nums}
-#testing .pay{display:grid;gap:5px}#testing small{color:#c7bca9}
+#finance small{color:var(--muted)}#finance strong{font-variant-numeric:tabular-nums}
+#testing .pay{display:grid;gap:5px}#testing small{color:var(--muted)}
 @media(max-width:620px){#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
 #charts article{margin:0;min-width:0}.bars,.mix,.bar{display:flex;align-items:center;gap:10px}.mix{justify-content:space-evenly}.bars{height:120px;align-items:end;justify-content:space-between;gap:2px}
-.bar{flex:1;flex-direction:column;gap:4px}.bar span{font-size:12px}.bar i{width:65%;border-radius:6px 6px 2px 2px;background:linear-gradient(#ffda7b,#b58238)}
-.ring{display:grid;place-items:center;width:105px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ffcf69 var(--pct),var(--rest) 0)}.ring b{display:grid;place-items:center;border-radius:50%;width:78%;aspect-ratio:1;background:#221f1b;font-size:24px;color:white}
+.bar{flex:1;flex-direction:column;gap:4px}.bar span{font-size:12px}.bar i{width:65%;border-radius:6px 6px 2px 2px;background:var(--gold)}
+.ring{display:grid;place-items:center;width:105px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--gold) var(--pct),var(--rest) 0)}.ring b{display:grid;place-items:center;border-radius:50%;width:78%;aspect-ratio:1;background:var(--surface);font-size:24px;color:var(--ink)}
 .pay{border-top:1px solid var(--line);padding:12px 0}#testing{margin:16px 0}#testing[hidden],#handover[hidden],#url[hidden]{display:none}#testing summary{cursor:pointer;color:var(--gold);padding-block:12px}
-#testing select{padding:10px;border-radius:12px;background:#181715;font-size:16px;max-width:100%;margin-top:10px}#testing [role=status]{margin-top:12px}
+#testing select{padding:10px;border-radius:12px;background:var(--input);color:var(--ink);border:1px solid var(--line);font-size:16px;max-width:100%;margin-top:10px}#testing [role=status]{margin-top:12px}
+[hidden]{display:none!important}.tiles,.pair{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.pair{grid-template-columns:1fr 1fr}
+.flow{display:flex;align-items:end;gap:3px;height:130px;border-bottom:1px solid var(--line)}.flow i{flex:1;min-width:2px;border-radius:4px 4px 0 0;background:var(--gold)}
+.rank{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:10px;align-items:center}.rank i{height:8px;border-radius:8px;background:var(--active)}.rank i b{display:block;height:100%;border-radius:8px;background:var(--gold)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px 8px;text-align:right;border-top:1px solid var(--line)}th{font-size:13px;color:var(--muted);border:0}th:first-child,td:first-child{text-align:left}
+@media(max-width:660px){.tiles{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}}
 @media(max-width:660px){#charts{grid-template-columns:1fr}.bar span{font-size:11px}}
 </style>
-<main><header><b>Sale<em>Go</em> <span> / Administración</span></b><a href="/?empresas">Volver a Empresas</a></header>
-<div class="row"><div><small>BETA PRIVADA</small><h1>Resumen general</h1></div><button id="reload">Actualizar</button></div>
+<div id="season" aria-hidden="true"></div><main><header><b>Sale<em>Go</em> <span> / Administración</span></b><a href="/?empresas">Volver a Empresas</a></header>
+<div class="row"><div><small>BETA PRIVADA</small><h1>Resumen general</h1></div><div class="actions"><select id="look" aria-label="Apariencia"><option value="system">Sistema</option>${themes.map(t=>`<option value="${t.id}">${t.label}</option>`).join("")}</select><button id="reload">Actualizar</button></div></div>
 <section id="metrics"></section><section id="finance" aria-label="Suscripciones y simulaciones"></section>
 <section id="charts"></section><nav aria-label="Administración"></nav><div class="row"><h2></h2><span id="count"></span></div>
 <article id="handover" hidden style="margin-bottom:16px"><h3>Pago de prueba pendiente</h3>
@@ -91,11 +99,30 @@ small{font-weight:650}dialog{width:min(92%,420px)}dialog::backdrop{background:#0
 <p role="status"></p><p>Vuelve a esta ventana para consultar el pago. No compartas el enlace.</p></article>
 <article id="testing" hidden></article><input id="search" type="search" placeholder="Buscar por comercio o comuna" aria-label="Buscar"><output role="status"></output><section id="list"></section></main>
 <dialog><form method="dialog"><h3></h3><p></p><textarea maxlength="300" minlength="3" aria-label="Cambio solicitado" placeholder="Explica qué debe corregir el negocio"></textarea><div class="actions"><button value="cancel" formnovalidate>Cancelar</button><button class="primary" value="yes">Confirmar</button></div></form></dialog>
-<script>(${dashboardUI.toString()})()</script></html>`,{headers:{'Content-Type':'text/html; charset=utf-8'}});
+<script>(${appearance.toString()})(${JSON.stringify(themes)});(${dashboardUI.toString()})()</script></html>`,{headers:{'Content-Type':'text/html; charset=utf-8'}});
+}
+// The administrator chooses it here and it stays in this browser. Without a choice it follows the private web app.
+function appearance(themes){
+ const look=document.querySelector('#look'),system=matchMedia('(prefers-color-scheme: light)'),slot='salego.admin.apariencia';
+ const known=v=>v==='system'||themes.some(t=>t.id===v);
+ const read=()=>{try{
+  const own=localStorage.getItem(slot);if(known(own))return own;
+  const app=JSON.parse(localStorage.getItem('salego.native.v1')||'null')?.theme;if(known(app))return app;
+ }catch{}return 'dark'};
+ let choice=read();
+ function paint(){
+  const id=choice==='system'?(system.matches?'light':'dark'):choice,t=themes.find(x=>x.id===id),root=document.documentElement;
+  for(const k of ['bg','surface','ink','muted','line','gold','active','input','from','to','on','glow'])root.style.setProperty('--'+k,t[k]);
+  root.style.setProperty('--alt',t.dark?'#af9aff':'#1f7a8c');root.style.colorScheme=t.dark?'dark':'light';
+  document.querySelector('#season').style.background=t.season?'linear-gradient(90deg,'+t.season.join(',')+')':'none';
+  look.value=choice;
+ }
+ look.onchange=()=>{choice=look.value;try{localStorage.setItem(slot,choice)}catch{}paint()};
+ system.addEventListener('change',paint);paint();
 }
 function dashboardUI(){
  const $=s=>document.querySelector(s),status=$('output'),search=$('#search'),dialog=$('dialog'),note=$('textarea');
- const tabs=['Promociones','Empresas','Suscripciones','Reportes'];
+ const tabs=['Promociones','Empresas','Suscripciones','Reportes','Estadísticas'];
  const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const date=n=>new Date(n).toLocaleDateString('es-CL',{timeZone:'America/Santiago'});
  let data,tab=location.search.includes("prueba=retorno")?2:0,commands=[],busy=false;
@@ -114,7 +141,7 @@ function dashboardUI(){
   const plus=active.filter(c=>c.plan==='business').length;
   const pct=active.length?100*plus/active.length:0;
   $('#charts').innerHTML='<article><small>Últimos 7 días · Chile</small><h3>Promociones enviadas</h3><div class="bars">'+bars+'</div></article>'+
-   '<article><small>'+m.live+(m.live===1?' promoción vigente':' promociones vigentes')+'</small><h3>Planes de empresas en la beta</h3><div class="mix"><div class="ring" style="--pct:'+pct+'%;--rest:'+(active.length?'#af9aff':'#4c4439')+'"><b>'+active.length+'</b></div><div><p><b>●</b> Plus · '+plus+'</p><p><b style="color:#af9aff">●</b> Premium · '+(active.length-plus)+'</p><p>Incluye pruebas gratuitas · Excluye simulaciones</p></div></div></article>';
+   '<article><small>'+m.live+(m.live===1?' promoción vigente':' promociones vigentes')+'</small><h3>Planes de empresas en la beta</h3><div class="mix"><div class="ring" style="--pct:'+pct+'%;--rest:'+(active.length?'var(--alt)':'var(--line)')+'"><b>'+active.length+'</b></div><div><p><b>●</b> Plus · '+plus+'</p><p><b style="color:var(--alt)">●</b> Premium · '+(active.length-plus)+'</p><p>Incluye pruebas gratuitas · Excluye simulaciones</p></div></div></article>';
  }
  const plans={personal:['Personas Plus',1990],business:['Negocios Plus',9990],premium:['Negocios Premium',19990]};
  function finance(){
@@ -165,8 +192,23 @@ function dashboardUI(){
   if(op==='cancel'&&!confirm('¿Cancelar la renovación de prueba?'))return;
   load({action:'test-payment',op,plan,amount,accept:true});
  };
+ function usageUI(){
+  const u=data.usage;
+  if(!u)return '<article><h3>Aún no disponible</h3><p>Falta agregar la tabla de estadísticas.</p></article>';
+  const max=Math.max(1,...u.days.map(d=>d[1])),short=d=>d.slice(8)+'/'+d.slice(5,7);
+  const tile=(name,value,extra='')=>'<div class="tile"><span>'+name+'</span><strong>'+value.toLocaleString('es-CL')+'</strong>'+(extra?'<span>'+extra+'</span>':'')+'</div>';
+  const share=(a,b)=>a+b?Math.round(100*a/(a+b))+'%':'–';
+  const rank=(title,list)=>{const top=Math.max(1,...list.map(r=>r[1]));return '<article><h3>'+title+'</h3>'+(list.map(([name,n])=>'<div class="rank"><span>'+esc(name)+'</span><i><b style="width:'+100*n/top+'%"></b></i><em>'+n+'</em></div>').join('')||'<p>Sin datos todavía.</p>')+'</article>'};
+  return '<div class="tiles">'+tile('Visitas hoy',u.today)+tile('Últimos 7 días',u.week)+tile('Últimos 30 días',u.month)+tile('Primera visita',u.fresh,'en 30 días')+'</div>'+
+   '<article><small>'+short(u.since)+' al '+short(u.until)+'</small><h3>Visitas por día</h3><div class="flow" role="img" aria-label="'+u.month+' visitas en 30 días. Máximo diario: '+(u.month?max:0)+'">'+u.days.map(([d,n])=>'<i title="'+short(d)+': '+n+'" style="height:'+(n?Math.max(3,100*n/max):1)+'%"></i>').join('')+'</div><p>Una visita es un navegador en un día. Teléfono '+share(u.phone,u.computer)+' · Computador '+share(u.computer,u.phone)+'</p></article>'+
+   '<div class="pair">'+rank('Secciones más abiertas',u.screens)+rank('Bancos más consultados',u.banks)+'</div>'+
+   '<article><h3>Empresas · últimos 30 días</h3>'+(u.companies.length?'<div class="scroll"><table><thead><tr><th>Empresa</th><th>Vistas</th><th>Códigos</th><th>Canjes</th></tr></thead><tbody>'+u.companies.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+c.views+'</td><td>'+c.codes+'</td><td>'+c.redeemed+'</td></tr>').join('')+'</tbody></table></div>':'<p>Sin empresas todavía.</p>')+'</article>'+
+   '<p style="margin-top:12px">Conteo anónimo y aproximado. No identifica a las personas y puede incluir tus propias visitas.</p>';
+ }
  function draw(){
   if(!data)return;
+  const stats=tab===4;
+  for(const id of ['#charts','#finance','#metrics','#search'])$(id).hidden=stats;
   commands=[];charts();finance();paymentUI();
   const {metrics:m,offers,companies,reports,now,today}=data;
   const pending=offers.filter(p=>p.state==='pending'&&p.ends>=today).length;
@@ -174,6 +216,7 @@ function dashboardUI(){
   $('#metrics').innerHTML=[['Pendientes',pending],['Perfiles',m.profiles],['Empresas',m.companies],['Vigentes',m.live]].map(([k,v])=>'<div class="tile"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
   $('nav').innerHTML=tabs.map((t,i)=>'<button aria-current="'+(i===tab)+'" data-tab="'+i+'">'+t+(i===3&&open?' · '+open:'')+'</button>').join('');
   $('h2').textContent=tabs[tab];
+  if(stats){$('#count').textContent='';$('#list').innerHTML=usageUI();return}
   const map=new Map(companies.map(c=>[c.id,c]));
   const promo=new Map(offers.map(o=>[o.id,o]));
   search.placeholder=tab===1||tab===2?'Buscar por comercio':'Buscar por comercio o comuna';
@@ -215,7 +258,7 @@ function dashboardUI(){
      if(c.until_ms>now)actions+=button(c.plan==='premium'?'Pasar a Plus':'Pasar a Premium',c.plan==='premium'?'business':'premium',c)+button('Finalizar prueba','stop',c);
     }
    }
-   cards.push('<article><small>'+tag+(c?.mine?' · Tu cuenta':'')+'</small><h3>'+(p?'<b>'+esc(p.discount)+'%</b> · ':'')+esc(title)+'</h3>'+info+(actions?'<div class="actions">'+actions+'</div>':'')+'</article>');
+   cards.push('<article><small>'+tag+(c?.mine?' · Tu cuenta':'')+'</small><h3>'+(p?'<b>'+esc(p.kind||p.discount+'%')+'</b> · ':'')+esc(title)+'</h3>'+info+(actions?'<div class="actions">'+actions+'</div>':'')+'</article>');
   }
   $('#count').textContent=(tab===2?'Empresas · ':'')+cards.length+(cards.length===1?' resultado':' resultados');
   $('#list').innerHTML=(tab===2?'<h3>Planes de empresas y pruebas gratuitas</h3>':'')+(cards.join('')||'<article>'+(search.value?'No hay coincidencias.':tab===3?'Sin reportes por ahora.':'Sin registros por ahora.')+'</article>');
